@@ -4,6 +4,8 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.TrafficStats
 import android.os.BatteryManager
 import android.os.Build
@@ -18,7 +20,9 @@ data class Reading(
     val batteryPct: Int?, val batteryTempC: Float?, val charging: Boolean, val currentMa: Int?, val voltageV: Float?,
     val cpuPct: Int?, val cpuMhz: Int?, val thermal: String?,
     val ramUsedMb: Long, val ramTotalMb: Long, val storageUsedGb: Float, val storageTotalGb: Float,
-    val rxKBs: Float, val txKBs: Float, val refreshHz: Float
+    val rxKBs: Float, val txKBs: Float, val refreshHz: Float,
+    val cores: Int = 0, val soc: String = "", val health: String? = null, val powerW: Float? = null, val chargeMin: Int? = null,
+    val headroomPct: Int? = null, val netType: String = "Offline", val linkMbps: Int? = null, val resolution: String = ""
 )
 
 class Sampler(private val ctx: Context) {
@@ -27,6 +31,34 @@ class Sampler(private val ctx: Context) {
     private var lastT = System.nanoTime()
     private var lastIdle = -1L
     private var lastTotal = -1L
+    private var headroom: Int? = null
+    private var headroomAt = 0L
+
+    private fun headroomNow(pm: PowerManager): Int? {
+        if (Build.VERSION.SDK_INT < 30) return null
+        val t = System.nanoTime()
+        if (t - headroomAt > 10_000_000_000L) {   // Android rate-limits this call
+            headroomAt = t
+            val f = try { pm.getThermalHeadroom(10) } catch (e: Exception) { Float.NaN }
+            headroom = if (f.isNaN() || f < 0) null else (f * 100).toInt().coerceAtMost(200)
+        }
+        return headroom
+    }
+
+    private fun net(): Pair<String, Int?> {
+        return try {
+            val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            val c = cm.getNetworkCapabilities(cm.activeNetwork) ?: return Pair("Offline", null)
+            val kind = when {
+                c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
+                c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile data"
+                c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+                else -> "Connected"
+            }
+            val mbps = c.linkDownstreamBandwidthKbps / 1000
+            Pair(kind, if (mbps > 0) mbps else null)
+        } catch (e: Exception) { Pair("n/a", null) }
+    }
 
     private fun cpuLoad(): Int? {
         return try {
@@ -92,11 +124,25 @@ class Sampler(private val ctx: Context) {
         }
         val wm = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
         @Suppress("DEPRECATION") val hz = wm.defaultDisplay.refreshRate
+        val pmx = ctx.getSystemService(Context.POWER_SERVICE) as PowerManager
+        val healthStr = when (b?.getIntExtra(BatteryManager.EXTRA_HEALTH, 0)) {
+            BatteryManager.BATTERY_HEALTH_GOOD -> "Good"; BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheating"
+            BatteryManager.BATTERY_HEALTH_COLD -> "Cold"; BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over voltage"
+            BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"; else -> null
+        }
+        val charging = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
+        var chargeMin: Int? = null
+        if (charging && Build.VERSION.SDK_INT >= 28) { val ms = bm.computeChargeTimeRemaining(); if (ms > 0) chargeMin = (ms / 60000).toInt() }
+        val pw = if (volt > 0 && ma != null) volt / 1000f * ma / 1000f else null
+        val soc = if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL != Build.UNKNOWN) (Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL).trim() else Build.HARDWARE
+        val dm = ctx.resources.displayMetrics
+        val (netKind, mbps) = net()
         return Reading(
             if (level >= 0) level * 100 / scale else null, if (temp != Int.MIN_VALUE) temp / 10f else null,
-            status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL, ma, if (volt > 0) volt / 1000f else null,
+            charging, ma, if (volt > 0) volt / 1000f else null,
             cpuLoad(), cpuMhz(), thermal,
-            (mi.totalMem - mi.availMem) / 1048576, mi.totalMem / 1048576, totalGb - freeGb, totalGb, rxs, txs, hz
+            (mi.totalMem - mi.availMem) / 1048576, mi.totalMem / 1048576, totalGb - freeGb, totalGb, rxs, txs, hz,
+            Runtime.getRuntime().availableProcessors(), soc, healthStr, pw, chargeMin, headroomNow(pmx), netKind, mbps, "${dm.widthPixels}x${dm.heightPixels}"
         )
     }
 }

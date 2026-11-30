@@ -31,10 +31,18 @@ class OverlayService : Service() {
     private val tick = object : Runnable {
         override fun run() {
             val v = tv ?: return
+            val pm = getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+            if (!pm.isInteractive) { h.postDelayed(this, 5000); return }   // screen off: do no work
             val r = sampler.read()
-            val cpu = if (r.cpuPct != null) "${r.cpuPct}%" else "n/a"
-            v.text = "OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}  ${fmt(r.batteryTempC, "°C", 1)}\nCPU $cpu\nRAM ${if (r.ramTotalMb > 0) (r.ramUsedMb * 100 / r.ramTotalMb).toString() + "%" else "n/a"}\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s"
-            h.postDelayed(this, 1000)
+            val sb = StringBuilder("OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}")
+            if (r.batteryTempC != null) sb.append("  ${fmt(r.batteryTempC, "°C", 1)}")
+            if (r.powerW != null) sb.append("  ${fmt(r.powerW, "W", 1)}")
+            if (r.cpuPct != null) sb.append("\nCPU ${r.cpuPct}%")
+            if (r.headroomPct != null) sb.append("\nTHERM ${r.headroomPct}% of limit")
+            if (r.ramTotalMb > 0) sb.append("\nRAM ${r.ramUsedMb * 100 / r.ramTotalMb}%")
+            sb.append("\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s")
+            v.text = sb.toString()
+            h.postDelayed(this, getSharedPreferences("od", MODE_PRIVATE).getLong("interval", 2000L))
         }
     }
 

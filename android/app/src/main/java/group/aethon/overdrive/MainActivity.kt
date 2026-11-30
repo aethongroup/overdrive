@@ -60,13 +60,13 @@ class MainActivity : Activity() {
         val sub = TextView(this); sub.text = "AETHON"; sub.setTextColor(MUTE); sub.textSize = 11f; sub.letterSpacing = 0.45f
         root.addView(title); root.addView(sub)
         val sp = LinearLayout.LayoutParams(-1, dp(16)); root.addView(View(this), sp)
-        root.addView(card("Battery", "Level", "Temperature", "Current", "Voltage", "Charging"))
-        root.addView(card("Processor", "CPU load", "CPU clock", "Thermal state"))
+        root.addView(card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"))
+        root.addView(card("Processor", "Chip", "CPU cores", "CPU load", "CPU clock", "Thermal state", "Thermal load"))
         root.addView(card("Memory and storage", "RAM used", "Storage used"))
-        root.addView(card("Network", "Download", "Upload"))
-        root.addView(card("Display", "Refresh rate"))
+        root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
+        root.addView(card("Display", "Refresh rate", "Resolution"))
         val note = TextView(this); note.setTextColor(MUTE); note.textSize = 12f
-        note.text = "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those show n/a. Nothing here is estimated. FPS of other apps is not available on Android."
+        note.text = "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say "Hidden by Android". Nothing here is estimated. Link speed is the figure the network reports, not a speed test. FPS of other apps is not available on Android."
         root.addView(note)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
         root.addView(btn("Show overlay over other apps") { startOverlay() })
@@ -78,6 +78,14 @@ class MainActivity : Activity() {
             if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
         }
         root.addView(styleBtn)
+        val ivs = longArrayOf(1000, 2000, 5000)
+        fun ivText() = "Overlay refresh: " + (getSharedPreferences("od", MODE_PRIVATE).getLong("interval", 2000L) / 1000) + " s (longer saves battery)"
+        val ivBtn = btn(ivText()) {}
+        ivBtn.setOnClickListener {
+            val p = getSharedPreferences("od", MODE_PRIVATE); val cur = p.getLong("interval", 2000L)
+            p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
+        }
+        root.addView(ivBtn)
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root); setContentView(sc)
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
     }
@@ -93,12 +101,19 @@ class MainActivity : Activity() {
         override fun run() {
             val r = sampler.read()
             fun set(k: String, v: String) { vals[k]?.text = v }
-            set("Level", fmt(r.batteryPct, "%")); set("Temperature", fmt(r.batteryTempC, "°C", 1)); set("Current", fmt(r.currentMa, "mA"))
+            val na = "Not reported"
+            set("Level", fmt(r.batteryPct, "%")); set("Health", r.health ?: na); set("Temperature", fmt(r.batteryTempC, "°C", 1))
+            set("Power", if (r.powerW != null) fmt(r.powerW, "W", 2) else na); set("Current", fmt(r.currentMa, "mA").let { if (it == "n/a") na else it })
             set("Voltage", fmt(r.voltageV, "V", 2)); set("Charging", if (r.charging) "Yes" else "No")
-            set("CPU load", fmt(r.cpuPct, "%")); set("CPU clock", fmt(r.cpuMhz, "MHz")); set("Thermal state", r.thermal ?: "n/a")
+            set("Time to full", if (!r.charging) "Not charging" else if (r.chargeMin != null) "${r.chargeMin} min" else "Calculating")
+            set("Chip", r.soc.ifEmpty { na }); set("CPU cores", r.cores.toString())
+            set("CPU load", if (r.cpuPct != null) "${r.cpuPct}%" else "Hidden by Android"); set("CPU clock", if (r.cpuMhz != null) "${r.cpuMhz} MHz" else "Hidden by Android")
+            set("Thermal state", r.thermal ?: na); set("Thermal load", if (r.headroomPct != null) "${r.headroomPct}% of throttle limit" else na)
             set("RAM used", "${r.ramUsedMb} / ${r.ramTotalMb} MB"); set("Storage used", String.format(java.util.Locale.US, "%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb))
-            set("Download", fmt(r.rxKBs, "KB/s", 1)); set("Upload", fmt(r.txKBs, "KB/s", 1)); set("Refresh rate", fmt(r.refreshHz, "Hz"))
-            h.postDelayed(this, 1000)
+            set("Connection", r.netType); set("Link speed", if (r.linkMbps != null) "${r.linkMbps} Mbps" else na)
+            set("Download", fmt(r.rxKBs, "KB/s", 1)); set("Upload", fmt(r.txKBs, "KB/s", 1))
+            set("Refresh rate", fmt(r.refreshHz, "Hz")); set("Resolution", r.resolution)
+            h.postDelayed(this, 2000)
         }
     }
     override fun onResume() { super.onResume(); h.post(tick) }
