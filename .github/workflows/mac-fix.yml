@@ -24,13 +24,16 @@ jobs:
           set -e
           ls -l dist/*.dmg
           gh release upload v0.5.0 dist/*.dmg --repo ${{ github.repository }} --clobber
-          gh release edit v0.5.0 --repo ${{ github.repository }} --notes "Multi-platform release.
-
-- Windows installer (.exe)
-- macOS .dmg (Apple Silicon and Intel)
-- Linux AppImage and .deb
-- Android phone monitor (.apk, signed)
-
-Limits: unsigned installers; FPS via PresentMon on Windows only; no GPU fan control; Android cannot read CPU/GPU data; Linux/macOS have no FPS. Untested on real hardware. Unavailable values show n/a.
-
-Web page: https://overdrive-aethon.pages.dev"
+          printf '%s\n' \
+            'Multi-platform release.' \
+            '' \
+            '- Windows installer (.exe)' \
+            '- macOS .dmg (Apple Silicon and Intel)' \
+            '- Linux AppImage and .deb' \
+            '- Android phone monitor (.apk, signed)' \
+            '' \
+            'Limits: unsigned installers; FPS via PresentMon on Windows only; no GPU fan control; Android cannot read CPU/GPU data; Linux/macOS have no FPS. Untested on real hardware. Unavailable values show n/a.' \
+            '' \
+            'Web page: https://overdrive-aethon.pages.dev' \
+            > notes.md
+          gh release edit v0.5.0 --repo ${{ github.repository }} --notes-file notes.md
