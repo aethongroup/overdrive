@@ -1,7 +1,10 @@
 const { contextBridge, ipcRenderer } = require('electron');
 const inv = (c) => (...a) => ipcRenderer.invoke(c, ...a);
+const on = (c) => (f) => ipcRenderer.on(c, (_e, s) => f(s));
 contextBridge.exposeInMainWorld('od', {
   info: inv('info'), caps: inv('caps'), bench: inv('bench'), profiles: inv('profiles'), saveProfile: inv('profile-save'), applyProfile: inv('profile-apply'),
-  gpuPower: inv('gpu-power'), gpuReset: inv('gpu-reset'), gpuLock: inv('gpu-lock'), overlay: inv('overlay'), themes: inv('themes'), setOverlay: inv('overlay-set'), onTheme: (f) => ipcRenderer.on('theme', (_e, s) => f(s)),
-  onSample: (f) => ipcRenderer.on('sample', (_e, s) => f(s)), onBenchStep: (f) => ipcRenderer.on('bench-step', (_e, s) => f(s))
+  gpuPower: inv('gpu-power'), gpuReset: inv('gpu-reset'), gpuLock: inv('gpu-lock'), overlay: inv('overlay'), themes: inv('themes'), setOverlay: inv('overlay-set'),
+  preset: inv('preset'), move: inv('move'), logStart: inv('log-start'), logStop: inv('log-stop'), logOpen: inv('log-open'), assign: inv('assign'),
+  onSample: on('sample'), onBenchStep: on('bench-step'), onTheme: on('theme'), onSettings: on('settings'), onMove: on('movemode'), onLog: on('log-state'),
+  onGame: on('game'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state')
 });

@@ -1,31 +1,25 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, globalShortcut, screen, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
 const profiles = require('./profiles');
 const themes = require('./themes');
+const { PRESETS } = require('./presets');
 
-let win, overlay, pm = null, timer = null, lastFps = null;
-const DEF = { theme: 'overdrive', position: 'top-left', scale: 1, opacity: 1 };
-const sfile = () => path.join(app.getPath('userData'), 'settings.json');
+let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
+const pre = path.join(__dirname, 'preload.js');
+const dir = () => app.getPath('userData');
+const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {} };
+const sfile = () => path.join(dir(), 'settings.json');
 function settings() { try { return Object.assign({}, DEF, JSON.parse(fs.readFileSync(sfile(), 'utf8'))); } catch { return Object.assign({}, DEF); } }
 function saveSettings(p) {
   const s = Object.assign(settings(), p);
-  s.theme = themes.get(s.theme).id; if (!themes.POSITIONS.includes(s.position)) s.position = DEF.position;
+  s.theme = themes.get(s.theme).id; if (s.position !== 'custom' && !themes.POSITIONS.includes(s.position)) s.position = DEF.position;
   s.scale = Math.min(2, Math.max(0.6, Number(s.scale) || 1)); s.opacity = Math.min(1, Math.max(0.3, Number(s.opacity) || 1));
-  fs.mkdirSync(app.getPath('userData'), { recursive: true }); fs.writeFileSync(sfile(), JSON.stringify(s, null, 2)); return s;
+  fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(sfile(), JSON.stringify(s, null, 2)); return s;
 }
-function applyOverlayLook() {
-  if (!overlay) return;
-  const s = settings(), t = themes.get(s.theme);
-  const { screen } = require('electron');
-  overlay.setBounds(themes.place(screen.getPrimaryDisplay(), t.size, s.position, s.scale));
-  overlay.setOpacity(s.opacity);
-  overlay.webContents.send('theme', { theme: t, scale: s.scale });
-}
-const dir = () => app.getPath('userData');
-const pre = path.join(__dirname, 'preload.js');
+const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
 function createWindow() {
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#06080f', title: 'OVERDRIVE', autoHideMenuBar: true,
@@ -34,59 +28,136 @@ function createWindow() {
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
 }
+function applyOverlayLook() {
+  if (!overlay || overlay.isDestroyed()) return;
+  const s = settings(), t = themes.get(s.theme);
+  overlay.setBounds(themes.place(screen.getPrimaryDisplay(), t.size, s.position, s.scale, s.custom));
+  overlay.setOpacity(s.opacity);
+  overlay.webContents.send('theme', { theme: t, scale: 1 });
+}
 function toggleOverlay(on) {
-  if (!on) { if (overlay) { overlay.close(); overlay = null; } return false; }
+  if (!on) { if (overlay) { overlay.close(); overlay = null; } moveMode = false; return false; }
   if (overlay) return true;
   overlay = new BrowserWindow({ width: 270, height: 190, frame: false, transparent: true, alwaysOnTop: true, focusable: false, skipTaskbar: true, resizable: false, hasShadow: false,
     webPreferences: { preload: pre, contextIsolation: true } });
   overlay.setAlwaysOnTop(true, 'screen-saver'); overlay.setIgnoreMouseEvents(true);
   overlay.loadFile(path.join(__dirname, 'ui', 'overlay.html'));
   overlay.webContents.once('did-finish-load', applyOverlayLook);
+  overlay.on('moved', () => { if (moveMode && overlay) { const b = overlay.getBounds(); saveSettings({ position: 'custom', custom: { x: b.x, y: b.y } }); send('settings', settings()); } });
   overlay.on('closed', () => { overlay = null; });
   return true;
+}
+function setMoveMode(on) {
+  if (!overlay) return false;
+  moveMode = on; overlay.setIgnoreMouseEvents(!on); overlay.setFocusable(on);
+  overlay.webContents.executeJavaScript(`document.body.classList.toggle('drag', ${on})`).catch(() => {});
+  send('movemode', on); return on;
+}
+function setOverlay(on) {
+  const r = toggleOverlay(on);
+  if (r && !pm && !demo) { const h = engine.startPresentMon((f) => { if (f) { lastFps = f; lastFpsAt = Date.now(); } else if (Date.now() - lastFpsAt > 3000) lastFps = null; }); if (h.ok) pm = h; }
+  if (!r && pm) { pm.stop(); pm = null; lastFps = null; }
+  send('overlay-state', { on: r, perGameFps: !!pm || !!demo });
+  return { on: r, perGameFps: !!pm || !!demo };
+}
+// ---- session logging ----
+function startLog() {
+  if (log) return { on: true };
+  log = engine.createSessionLog();
+  const d = path.join(app.getPath('documents'), 'OVERDRIVE'); fs.mkdirSync(d, { recursive: true });
+  logFile = path.join(d, `session-${new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19)}.csv`);
+  send('log-state', { on: true, file: logFile }); return { on: true, file: logFile };
+}
+function stopLog() {
+  if (!log) return { on: false };
+  const n = log.count(), f = logFile;
+  if (n > 0) fs.writeFileSync(f, log.toCsv());
+  log = null; logFile = null; send('log-state', { on: false, file: n > 0 ? f : null, rows: n }); return { on: false, file: n > 0 ? f : null, rows: n };
+}
+// ---- profiles ----
+async function applyProfile(id) {
+  const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
+  const out = { plan: await engine.setPowerPlan(p.powerPlan) };
+  const caps = await engine.capabilities();
+  out.gpu = caps.powerLimit ? await engine.setGpuPowerLimit(caps.powerLimit.defaultW * p.gpuPowerPct / 100) : { ok: false, error: 'No NVIDIA power control on this PC.' };
+  if (p.overlay) out.overlay = setOverlay(true);
+  return { ok: true, results: out };
+}
+async function applyPreset(id) {
+  const p = PRESETS.find((x) => x.id === id); if (!p) return { ok: false, error: 'Preset not found.' };
+  saveSettings({ theme: p.theme, position: p.position, scale: p.scale, opacity: p.opacity, autoHide: p.autoHide });
+  setOverlay(true); applyOverlayLook();
+  const pr = await applyProfile(p.profile);
+  if (p.logging) startLog(); else if (log) stopLog();
+  send('settings', settings());
+  return { ok: true, profile: pr.results, logging: !!log };
+}
+// ---- main loop ----
+function cycleTheme() {
+  const s = settings(), i = themes.THEMES.findIndex((t) => t.id === s.theme);
+  const n = saveSettings({ theme: themes.THEMES[(i + 1) % themes.THEMES.length].id }); applyOverlayLook(); send('settings', n);
 }
 function startLoop() {
   const tick = async () => {
     try {
       const s = await engine.sample(); s.fps = lastFps;
-      if (win) win.webContents.send('sample', s);
-      if (overlay) overlay.webContents.send('sample', s);
+      send('sample', s);
+      if (overlay && !overlay.isDestroyed()) {
+        overlay.webContents.send('sample', s);
+        const st = settings();
+        if (st.autoHide && (pm || demo) && !moveMode) {
+          const idle = !lastFps;
+          if (idle && overlay.isVisible()) overlay.hide(); else if (!idle && !overlay.isVisible()) overlay.showInactive();
+        } else if (!overlay.isVisible()) overlay.showInactive();
+      }
+      if (log) log.push(s);
+      const game = lastFps ? lastFps.app : null;
+      if (game !== curGame) {
+        curGame = game; send('game', game);
+        const pid = game && settings().autoProfiles[game];
+        if (pid) { const r = await applyProfile(pid); send('auto-profile', { game, profile: pid, ok: r.ok }); }
+      }
     } catch (e) { /* skip tick */ }
     timer = setTimeout(tick, 1000);
   };
   tick();
 }
-function setOverlay(on) {
-  const r = toggleOverlay(on);
-  if (r && !pm) { const h = engine.startPresentMon((f) => { lastFps = f; }); if (h.ok) pm = h; }
-  if (!r && pm) { pm.stop(); pm = null; lastFps = null; }
-  return { on: r, perGameFps: !!pm };
+function startDemo() {
+  // Synthetic frames for screenshots only (OVERDRIVE_DEMO=1). Never used in a normal run.
+  const tr = engine.createFpsTracker(); demo = true;
+  setInterval(() => { const now = Date.now(); for (let i = 0; i < 70; i++) { const spike = Math.random() < 0.03; tr.push('DemoGame.exe', spike ? 18 + Math.random() * 14 : 6.5 + Math.random() * 2.5, now - (70 - i) * 7); } lastFps = tr.read(now); lastFpsAt = now; }, 500);
 }
 app.whenReady().then(() => {
   ipcMain.handle('info', () => engine.staticInfo());
   ipcMain.handle('caps', () => engine.capabilities());
   ipcMain.handle('bench', async () => {
-    const r = await engine.benchmark((step) => win && win.webContents.send('bench-step', step));
-    fs.mkdirSync(dir(), { recursive: true });
-    fs.writeFileSync(path.join(dir(), 'last-benchmark.json'), JSON.stringify(r, null, 2));
+    const r = await engine.benchmark((step) => send('bench-step', step));
+    fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), 'last-benchmark.json'), JSON.stringify(r, null, 2));
     return r;
   });
   ipcMain.handle('profiles', () => profiles.load(dir()));
   ipcMain.handle('profile-save', (_e, p) => profiles.upsert(dir(), p));
-  ipcMain.handle('profile-apply', async (_e, id) => {
-    const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
-    const out = { plan: await engine.setPowerPlan(p.powerPlan) };
-    const caps = await engine.capabilities();
-    out.gpu = caps.powerLimit ? await engine.setGpuPowerLimit(caps.powerLimit.defaultW * p.gpuPowerPct / 100) : { ok: false, error: 'No NVIDIA power control on this PC.' };
-    out.overlay = setOverlay(p.overlay);
-    return { ok: true, results: out };
-  });
+  ipcMain.handle('profile-apply', (_e, id) => applyProfile(id));
   ipcMain.handle('gpu-power', (_e, w) => engine.setGpuPowerLimit(w));
   ipcMain.handle('gpu-reset', () => engine.resetGpu());
   ipcMain.handle('gpu-lock', (_e, a, b) => engine.lockGpuClocks(a, b));
   ipcMain.handle('overlay', (_e, on) => setOverlay(on));
-  ipcMain.handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings() }));
+  ipcMain.handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings(), presets: PRESETS }));
   ipcMain.handle('overlay-set', (_e, p) => { const s = saveSettings(p); applyOverlayLook(); return s; });
-  createWindow(); startLoop();
+  ipcMain.handle('preset', (_e, id) => applyPreset(id));
+  ipcMain.handle('move', (_e, on) => setMoveMode(on));
+  ipcMain.handle('log-start', () => startLog());
+  ipcMain.handle('log-stop', () => stopLog());
+  ipcMain.handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'OVERDRIVE')));
+  ipcMain.handle('assign', (_e, game, pid) => { const s = settings(); const m = Object.assign({}, s.autoProfiles); if (pid) m[game] = pid; else delete m[game]; return saveSettings({ autoProfiles: m }); });
+  createWindow();
+  if (process.env.OVERDRIVE_DEMO === '1') startDemo();
+  startLoop();
+  const reg = (k, f) => { try { globalShortcut.register(k, f); } catch (e) { /* key taken by another app */ } };
+  reg('CommandOrControl+Shift+F', () => setOverlay(!overlay));
+  reg('CommandOrControl+Shift+L', () => (log ? stopLog() : startLog()));
+  reg('CommandOrControl+Shift+T', cycleTheme);
+  reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
 });
-app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); app.quit(); });
+app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); globalShortcut.unregisterAll(); app.quit(); });
+app.on('will-quit', () => globalShortcut.unregisterAll());

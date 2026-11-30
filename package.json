@@ -1,7 +1,7 @@
 {
   "name": "overdrive",
   "productName": "OVERDRIVE",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "OVERDRIVE by AETHON. Real-time PC hardware monitor, FPS overlay, benchmark and profiles by AETHON Technology Group",
   "main": "src/main.js",
   "author": "AETHON Technology Group",

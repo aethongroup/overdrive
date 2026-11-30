@@ -38,7 +38,7 @@ const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : 'Failed: ' + (r.err
 $('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
 $('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');
-$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : 'Overlay on. FPS needs PresentMon, which this build does not have, so FPS shows n/a.'; };
+$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
 $('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = 'Overlay off.'; };
 od.onBenchStep((s) => { $('bMsg').textContent = 'Testing ' + s + '...'; });
 $('bRun').onclick = async () => {
@@ -63,22 +63,51 @@ $('pSave').onclick = async () => {
 };
 drawProfiles();
 
-// ---- Overlay themes ----
-let cfg = null, lastS = null;
-od.onSample((s) => { lastS = s; document.querySelectorAll('.tc .ov').forEach((el) => OVR.draw(el, el._t, s, 1)); });
-od.themes().then((m) => {
-  cfg = m.settings; $('tCount').textContent = m.themes.length;
-  $('ovPos').innerHTML = m.positions.map((p) => `<option value="${p}">${p.replace('-', ' ')}</option>`).join('');
-  $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity;
-  $('tGrid').innerHTML = '';
-  m.themes.forEach((t) => {
+// ---- Overlay styles, presets, logging, auto profiles ----
+let cfg = null, lastS = null, lastGame = null, allThemes = [], moving = false;
+const SAMPLE = { cpu: { load: 42, tempC: 61, perCore: [30, 55, 20, 80, 45, 60, 25, 70] }, ram: { pct: 55 }, battery: { pct: 76, charging: false }, gpus: [{ load: 78, tempC: 68, vramUsedMB: 4200, vramTotalMB: 8192, powerW: 180, coreMHz: 1900 }],
+  fps: { fps: 144, frameMs: 6.9, avg: 141, min: 98, max: 160, low1: 112, low01: 90, graph: Array.from({ length: 90 }, (_, i) => 6.5 + Math.abs(Math.sin(i / 5)) * 2 + (i % 31 === 0 ? 14 : 0)) } };
+od.onSample((s) => { lastS = s; if (s.fps) lastGame = s.fps.app; $('gName').textContent = lastGame || 'none'; if ($('fps').classList.contains('on')) document.querySelectorAll('.tc .ov').forEach((el) => OVR.draw(el, el._t, s.fps ? s : Object.assign({}, s, { fps: null }), el._z)); });
+function drawGrid() {
+  const q = $('tFind').value.trim().toLowerCase(); $('tGrid').innerHTML = '';
+  const list = allThemes.filter((t) => !q || (t.name + ' ' + t.layout).toLowerCase().includes(q)); $('tCount').textContent = allThemes.length + (q ? `, ${list.length} shown` : '');
+  list.forEach((t) => {
     const d = document.createElement('div'); d.className = 'tc' + (t.id === cfg.theme ? ' on' : ''); d.dataset.id = t.id;
     d.innerHTML = `<h4>${t.name}</h4><div class="pv"><div class="ov"></div></div>`;
-    const o = d.querySelector('.ov'); o._t = t; OVR.draw(o, t, lastS || { cpu: { load: 42, tempC: 61 }, ram: { pct: 55 }, gpus: [{ load: 78, tempC: 68, vramUsedMB: 4200, vramTotalMB: 8192, powerW: 180, coreMHz: 1900 }], fps: { fps: 144, frameMs: 6.9 } }, 1);
+    const o = d.querySelector('.ov'); o._t = t; o._z = Math.min(1, 290 / t.size[0]); OVR.draw(o, t, SAMPLE, o._z);
     d.onclick = async () => { cfg = await od.setOverlay({ theme: t.id }); document.querySelectorAll('.tc').forEach((x) => x.classList.toggle('on', x.dataset.id === t.id)); };
     $('tGrid').appendChild(d);
   });
+}
+function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; }
+od.themes().then((m) => {
+  cfg = m.settings; allThemes = m.themes;
+  $('ovPos').innerHTML = m.positions.map((p) => `<option value="${p}">${p.replace('-', ' ')}</option>`).join('') + '<option value="custom">custom (dragged)</option>';
+  syncCfg(); drawGrid(); drawAssign();
+  $('pGrid').innerHTML = m.presets.map((p) => `<div class="pc" data-id="${p.id}"><b>${p.name}</b><span>${p.desc}</span></div>`).join('');
+  $('pGrid').querySelectorAll('.pc').forEach((c) => c.onclick = async () => {
+    $('presetMsg').textContent = 'Applying...'; const r = await od.preset(c.dataset.id); cfg = (await od.themes()).settings; syncCfg(); drawGrid();
+    const x = r.profile || {}; $('presetMsg').textContent = r.ok ? `Preset applied. Power plan: ${x.plan && x.plan.ok ? 'set' : (x.plan && x.plan.error) || 'n/a'}. GPU limit: ${x.gpu && x.gpu.ok ? 'set' : (x.gpu && x.gpu.error) || 'n/a'}.${r.logging ? ' Session log is recording.' : ''}` : r.error;
+  });
 });
-$('ovPos').onchange = () => od.setOverlay({ position: $('ovPos').value });
-$('ovScale').onchange = () => od.setOverlay({ scale: +$('ovScale').value });
-$('ovOp').onchange = () => od.setOverlay({ opacity: +$('ovOp').value });
+od.onSettings((s) => { cfg = s; syncCfg(); drawGrid(); });
+$('tFind').oninput = () => drawGrid();
+$('ovPos').onchange = async () => { cfg = await od.setOverlay({ position: $('ovPos').value }); };
+$('ovScale').onchange = async () => { cfg = await od.setOverlay({ scale: +$('ovScale').value }); };
+$('ovOp').onchange = async () => { cfg = await od.setOverlay({ opacity: +$('ovOp').value }); };
+$('ahide').onchange = async () => { cfg = await od.setOverlay({ autoHide: $('ahide').checked }); };
+$('mvBtn').onclick = async () => { await od.overlay(true); moving = await od.move(!moving); $('mvBtn').textContent = moving ? 'Done moving' : 'Move overlay (drag)'; };
+od.onMove((on) => { moving = on; $('mvBtn').textContent = on ? 'Done moving' : 'Move overlay (drag)'; });
+let logging = false;
+$('logBtn').onclick = async () => { const r = logging ? await od.logStop() : await od.logStart(); logging = r.on; };
+od.onLog((s) => { logging = s.on; $('logBtn').textContent = s.on ? 'Stop session log' : 'Start session log'; $('logMsg').textContent = s.on ? 'Recording one row per second...' : s.file ? `Saved ${s.rows} rows: ${s.file}` : 'No rows recorded.'; });
+$('logOpen').onclick = () => od.logOpen();
+// per-game auto profiles
+async function drawAssign() {
+  const [pl, m] = await Promise.all([od.profiles(), od.themes()]); const map = m.settings.autoProfiles || {};
+  $('gProf').innerHTML = pl.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+  $('gList').innerHTML = Object.keys(map).map((g) => `<div class="row"><span>${g} → ${(pl.find((p) => p.id === map[g]) || { name: map[g] }).name}</span><button class="ghost" data-g="${g}">Remove</button></div>`).join('') || '<div class="sub">No games assigned yet.</div>';
+  $('gList').querySelectorAll('button').forEach((b) => b.onclick = async () => { await od.assign(b.dataset.g, null); drawAssign(); });
+}
+$('gAssign').onclick = async () => { if (!lastGame) { $('gMsg').textContent = 'No game detected yet. Start a game with the overlay on (PresentMon needed).'; return; } await od.assign(lastGame, $('gProf').value); $('gMsg').textContent = `${lastGame} will use this profile.`; drawAssign(); };
+od.onAutoProfile((r) => { $('gMsg').textContent = r.ok ? `Applied profile for ${r.game}.` : `Could not apply profile for ${r.game}.`; });

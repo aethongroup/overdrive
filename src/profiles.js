@@ -3,7 +3,8 @@ const fs = require('fs'); const path = require('path');
 const DEFAULTS = [
   { id: 'balanced', name: 'Balanced', powerPlan: 'balanced', gpuPowerPct: 100, overlay: false },
   { id: 'quiet', name: 'Quiet', powerPlan: 'saver', gpuPowerPct: 70, overlay: false },
-  { id: 'gaming', name: 'Gaming', powerPlan: 'performance', gpuPowerPct: 100, overlay: true }
+  { id: 'gaming', name: 'Gaming', powerPlan: 'performance', gpuPowerPct: 100, overlay: true },
+  { id: 'battery', name: 'Laptop battery', powerPlan: 'saver', gpuPowerPct: 60, overlay: true }
 ];
 const file = (dir) => path.join(dir, 'profiles.json');
 function load(dir) { try { return JSON.parse(fs.readFileSync(file(dir), 'utf8')); } catch { return DEFAULTS.slice(); } }

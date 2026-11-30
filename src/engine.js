@@ -25,6 +25,7 @@ async function sample() {
   const [load, temp, speed, mem, gfx, net, disk] = await Promise.all([
     si.currentLoad(), si.cpuTemperature(), si.cpuCurrentSpeed(), si.mem(), si.graphics(), si.networkStats(), si.fsStats().catch(() => null)
   ]);
+  const bat = await si.battery().catch(() => null);
   return {
     t: Date.now(),
     cpu: { load: +load.currentLoad.toFixed(1), perCore: load.cpus.map((c) => +c.load.toFixed(0)), tempC: num(temp.main), clockGHz: num(speed.avg) || null },
@@ -34,6 +35,7 @@ async function sample() {
       vramUsedMB: num(g.memoryUsed), vramTotalMB: num(g.memoryTotal), fanPct: num(g.fanSpeed),
       powerW: num(g.powerDraw), powerLimitW: num(g.powerLimit), coreMHz: num(g.clockCore), memMHz: num(g.clockMemory)
     })),
+    battery: bat && bat.hasBattery ? { pct: num(bat.percent), charging: !!bat.isCharging, ac: !!bat.acConnected } : null,
     net: { rxKBs: +(net.reduce((a, n) => a + (n.rx_sec || 0), 0) / 1024).toFixed(1), txKBs: +(net.reduce((a, n) => a + (n.tx_sec || 0), 0) / 1024).toFixed(1) },
     disk: disk ? { readMBs: +((disk.rx_sec || 0) / 2 ** 20).toFixed(1), writeMBs: +((disk.wx_sec || 0) / 2 ** 20).toFixed(1) } : null
   };
@@ -140,21 +142,51 @@ function presentMonPath() {
   const cands = [process.env.OVERDRIVE_PRESENTMON, path.join(process.resourcesPath || '', 'vendor', 'PresentMon.exe'), path.join(__dirname, '..', 'vendor', 'PresentMon.exe')].filter(Boolean);
   return cands.find((p) => { try { return fs.statSync(p).isFile(); } catch { return false; } }) || null;
 }
+const pct = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
+// Per-game frame statistics over the last 60 s: avg/min/max FPS, 1% and 0.1% lows, frame-time graph.
 function createFpsTracker() {
-  const frames = new Map();
+  const apps = new Map();
+  const WIN = 60000;
   return {
-    push(app, ms, now = Date.now()) { const a = frames.get(app) || []; a.push([now, ms]); frames.set(app, a); },
+    push(app, ms, now = Date.now()) {
+      let a = apps.get(app); if (!a) { a = { frames: [], last: 0 }; apps.set(app, a); }
+      a.frames.push([now, ms]); a.last = now;
+      if (a.frames.length > 20000 || (a.frames.length > 1 && now - a.frames[0][0] > WIN * 2)) a.frames = a.frames.filter((f) => now - f[0] <= WIN);
+    },
     read(now = Date.now()) {
       let best = null;
-      for (const [app, arr] of frames) {
-        while (arr.length && now - arr[0][0] > 1000) arr.shift();
-        if (!arr.length) { frames.delete(app); continue; }
-        const avg = arr.reduce((a, b) => a + b[1], 0) / arr.length;
-        const worst = Math.max(...arr.map((x) => x[1]));
-        if (!best || arr.length > best.n) best = { app, fps: Math.round(1000 / avg), frameMs: +avg.toFixed(1), low: Math.round(1000 / worst), n: arr.length };
+      for (const [app, a] of apps) {
+        if (now - a.last > 2000) { if (now - a.last > 30000) apps.delete(app); continue; }
+        const recent = a.frames.filter((f) => now - f[0] <= 1000);
+        if (!recent.length) continue;
+        if (!best || recent.length > best.recent.length) best = { app, a, recent };
       }
-      return best;
+      if (!best) return null;
+      const win = best.a.frames.filter((f) => now - f[0] <= WIN).map((f) => f[1]);
+      const sorted = win.slice().sort((x, y) => x - y);
+      const avgMs = win.reduce((s, v) => s + v, 0) / win.length;
+      const recMs = best.recent.reduce((s, f) => s + f[1], 0) / best.recent.length;
+      const fpsOf = (ms) => Math.round(1000 / ms);
+      return {
+        app: best.app, fps: fpsOf(recMs), frameMs: +recMs.toFixed(1), avg: fpsOf(avgMs),
+        min: fpsOf(sorted[sorted.length - 1]), max: fpsOf(sorted[0]),
+        low1: fpsOf(pct(sorted, 99)), low01: fpsOf(pct(sorted, 99.9)),
+        graph: best.a.frames.slice(-90).map((f) => +f[1].toFixed(1)), frames: win.length
+      };
     }
+  };
+}
+// Session log: one row per second, exported as CSV.
+const LOG_COLS = ['time', 'app', 'fps', 'avg_fps', 'low1_fps', 'low01_fps', 'frame_ms', 'cpu_pct', 'cpu_temp_c', 'gpu_pct', 'gpu_temp_c', 'gpu_power_w', 'gpu_clock_mhz', 'vram_mb', 'ram_pct'];
+function createSessionLog() {
+  const rows = [];
+  return {
+    push(s) {
+      const g = (s.gpus && s.gpus[0]) || {}, f = s.fps || {};
+      rows.push([new Date(s.t).toISOString(), f.app, f.fps, f.avg, f.low1, f.low01, f.frameMs, s.cpu.load, s.cpu.tempC, g.load, g.tempC, g.powerW, g.coreMHz, g.vramUsedMB, s.ram.pct]);
+    },
+    count: () => rows.length,
+    toCsv() { return [LOG_COLS.join(',')].concat(rows.map((r) => r.map((v) => (v === null || v === undefined ? '' : String(v).replace(/,/g, ' '))).join(','))).join('\n') + '\n'; }
   };
 }
 function parsePresentMonLine(line, cols) {
@@ -185,4 +217,4 @@ function startPresentMon(onFps) {
   return { ok: true, stop() { clearInterval(timer); p.kill(); } };
 }
 
-module.exports = { staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, parsePresentMonLine, presentMonPath };
+module.exports = { staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, createSessionLog, parsePresentMonLine, presentMonPath };

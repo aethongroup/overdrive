@@ -1,30 +1,81 @@
 'use strict';
-// Overlay themes. layout: stack (rows), bar (one line), big (huge FPS), hud (FPS + graph + bars), side (narrow column).
-// fields: fps, frame, cpu, cputemp, gpu, gputemp, vram, ram, power, clock, time
-const T = (id, name, layout, fields, css, size) => ({ id, name, layout, fields, css, size });
-const THEMES = [
-  T('minimal', 'Minimal', 'bar', ['fps'], { bg: 'rgba(0,0,0,.35)', fg: '#ffffff', accent: '#ffffff', border: 'transparent', font: 'Segoe UI, sans-serif', radius: '8px' }, [120, 44]),
-  T('fps-big', 'FPS Big', 'big', ['fps'], { bg: 'transparent', fg: '#ffffff', accent: '#4de1ff', border: 'transparent', font: 'Segoe UI, sans-serif', radius: '0' }, [220, 100]),
-  T('compact-bar', 'Compact Bar', 'bar', ['fps', 'cpu', 'gpu', 'ram'], { bg: 'rgba(6,8,15,.78)', fg: '#e8ecf8', accent: '#4de1ff', border: '#4de1ff55', font: 'Consolas, monospace', radius: '10px' }, [360, 44]),
-  T('full-stats', 'Full Stats', 'stack', ['fps', 'frame', 'cpu', 'cputemp', 'gpu', 'gputemp', 'vram', 'ram', 'power', 'clock'], { bg: 'rgba(6,8,15,.8)', fg: '#e8ecf8', accent: '#4de1ff', border: '#4de1ff55', font: 'Consolas, monospace', radius: '12px' }, [250, 300]),
-  T('gaming-hud', 'Gaming HUD', 'hud', ['fps', 'frame', 'cpu', 'gpu', 'ram'], { bg: 'rgba(8,10,20,.82)', fg: '#e8ecf8', accent: '#3ddc97', border: '#3ddc9766', font: 'Bahnschrift, Segoe UI, sans-serif', radius: '6px' }, [280, 190]),
-  T('streamer', 'Streamer', 'stack', ['fps', 'cpu', 'gpu', 'ram', 'time'], { bg: 'rgba(24,16,48,.85)', fg: '#f3ecff', accent: '#b388ff', border: '#b388ff88', font: 'Segoe UI, sans-serif', radius: '16px' }, [230, 170]),
-  T('neon-cyan', 'Neon Cyan', 'stack', ['fps', 'cpu', 'gpu', 'ram'], { bg: 'rgba(0,12,20,.7)', fg: '#c9f6ff', accent: '#00e5ff', border: '#00e5ff', font: 'Consolas, monospace', radius: '4px' }, [220, 140]),
-  T('neon-pink', 'Neon Pink', 'stack', ['fps', 'cpu', 'gpu', 'ram'], { bg: 'rgba(20,0,14,.7)', fg: '#ffd6ee', accent: '#ff3da6', border: '#ff3da6', font: 'Consolas, monospace', radius: '4px' }, [220, 140]),
-  T('retro-terminal', 'Retro Terminal', 'stack', ['fps', 'frame', 'cpu', 'gpu', 'ram'], { bg: 'rgba(0,10,0,.85)', fg: '#33ff66', accent: '#33ff66', border: '#33ff6688', font: 'Consolas, Courier New, monospace', radius: '0' }, [240, 160]),
-  T('glass', 'Glass', 'stack', ['fps', 'cpu', 'gpu', 'ram'], { bg: 'rgba(255,255,255,.14)', fg: '#ffffff', accent: '#ffffff', border: 'rgba(255,255,255,.35)', font: 'Segoe UI, sans-serif', radius: '18px' }, [220, 140]),
-  T('crimson', 'Crimson Racing', 'hud', ['fps', 'frame', 'cpu', 'gpu', 'ram'], { bg: 'rgba(18,4,6,.85)', fg: '#ffe3e6', accent: '#ff3b4e', border: '#ff3b4e88', font: 'Bahnschrift, Segoe UI, sans-serif', radius: '6px' }, [280, 190]),
-  T('sidebar', 'Sidebar', 'side', ['fps', 'cpu', 'cputemp', 'gpu', 'gputemp', 'ram'], { bg: 'rgba(6,8,15,.78)', fg: '#e8ecf8', accent: '#8b5cff', border: '#8b5cff55', font: 'Segoe UI, sans-serif', radius: '10px' }, [130, 250]),
-  T('mono-white', 'Mono White', 'stack', ['fps', 'cpu', 'gpu', 'ram'], { bg: 'rgba(255,255,255,.92)', fg: '#10131c', accent: '#10131c', border: '#10131c33', font: 'Segoe UI, sans-serif', radius: '10px' }, [220, 140]),
-  T('temps', 'Temps Focus', 'stack', ['fps', 'cputemp', 'gputemp', 'power'], { bg: 'rgba(20,10,0,.8)', fg: '#ffe9cc', accent: '#ffb84d', border: '#ffb84d77', font: 'Consolas, monospace', radius: '10px' }, [220, 140]),
-  T('overdrive', 'OVERDRIVE', 'hud', ['fps', 'frame', 'cpu', 'gpu', 'ram'], { bg: 'rgba(6,8,15,.85)', fg: '#e8ecf8', accent: '#4de1ff', border: '#8b5cff99', font: 'Bahnschrift, Segoe UI, sans-serif', radius: '12px' }, [280, 190])
+// Ready-made overlay styles. Built from hand-picked palettes and layouts, so every style is complete out of the box.
+// layout: bar (one line) | stack (rows) | hud (rows with bars) | graph (frame-time graph) | side (narrow column) | big (huge FPS) | cores (per-core bars)
+// fields: fps frame avg low1 low01 minavgmax graph cpu cputemp cores gpu gputemp vram ram power clock battery time
+const P = (name, bg, fg, ac, bd, font, r, glow) => ({ name, bg, fg, ac, bd, font, r, glow: glow || 'none' });
+const SEG = 'Segoe UI, system-ui, sans-serif', MONO = 'Consolas, Courier New, monospace', TECH = 'Bahnschrift, Segoe UI, sans-serif', ROUND = 'Trebuchet MS, Segoe UI, sans-serif';
+const PAL = {
+  overdrive: P('OVERDRIVE', 'rgba(6,8,15,.86)', '#e8ecf8', '#4de1ff', '#8b5cff99', TECH, '12px', '0 0 12px #4de1ff55'),
+  cyan: P('Neon Cyan', 'rgba(0,12,20,.72)', '#c9f6ff', '#00e5ff', '#00e5ff', MONO, '4px', '0 0 10px #00e5ff99'),
+  pink: P('Neon Pink', 'rgba(20,0,14,.72)', '#ffd6ee', '#ff3da6', '#ff3da6', MONO, '4px', '0 0 10px #ff3da699'),
+  matrix: P('Matrix', 'rgba(0,10,0,.88)', '#33ff66', '#33ff66', '#33ff6688', MONO, '0', '0 0 8px #33ff6688'),
+  glass: P('Glass', 'rgba(255,255,255,.14)', '#ffffff', '#ffffff', 'rgba(255,255,255,.35)', SEG, '18px'),
+  paper: P('Paper', 'rgba(250,248,242,.94)', '#1d2330', '#d9480f', '#1d233033', SEG, '10px'),
+  crimson: P('Crimson', 'rgba(18,4,6,.86)', '#ffe3e6', '#ff3b4e', '#ff3b4e88', TECH, '6px', '0 0 10px #ff3b4e66'),
+  amber: P('Amber CRT', 'rgba(14,8,0,.88)', '#ffcf7a', '#ffb000', '#ffb00088', MONO, '2px', '0 0 8px #ffb00077'),
+  sunset: P('Sunset', 'rgba(30,10,30,.84)', '#ffe9f1', '#ff8a5c', '#ff5c8a99', ROUND, '16px', '0 0 12px #ff5c8a55'),
+  ocean: P('Ocean', 'rgba(2,16,34,.84)', '#d6efff', '#38bdf8', '#38bdf877', SEG, '14px'),
+  forest: P('Forest', 'rgba(6,20,12,.86)', '#e0f5e6', '#4ade80', '#4ade8077', SEG, '12px'),
+  royal: P('Royal', 'rgba(14,8,34,.86)', '#ece6ff', '#a78bfa', '#a78bfa99', SEG, '14px', '0 0 12px #a78bfa55'),
+  ice: P('Ice', 'rgba(220,240,255,.88)', '#0b2540', '#0284c7', '#0284c755', SEG, '12px'),
+  graphite: P('Graphite', 'rgba(28,30,36,.9)', '#e4e6ec', '#9aa4b8', '#9aa4b844', SEG, '8px'),
+  gold: P('Gold', 'rgba(20,16,4,.88)', '#fff3c4', '#facc15', '#facc1588', 'Georgia, serif', '10px', '0 0 10px #facc1555'),
+  toxic: P('Toxic', 'rgba(8,14,0,.86)', '#eaffb0', '#a3e635', '#a3e63599', TECH, '4px', '0 0 10px #a3e63577'),
+  vapor: P('Vaporwave', 'rgba(26,8,48,.82)', '#ffe0ff', '#22d3ee', '#f472b6', ROUND, '14px', '0 0 14px #f472b688'),
+  esred: P('Esports Red', 'rgba(10,10,12,.92)', '#ffffff', '#ff2d2d', '#ff2d2d', TECH, '0', '0 0 8px #ff2d2d88'),
+  esblue: P('Esports Blue', 'rgba(4,10,24,.92)', '#ffffff', '#2d8bff', '#2d8bff', TECH, '0', '0 0 8px #2d8bff88'),
+  midnight: P('Midnight', 'rgba(2,2,10,.92)', '#c8cdea', '#6366f1', '#6366f155', SEG, '10px'),
+  candy: P('Candy', 'rgba(255,240,248,.92)', '#4a1d3a', '#ec4899', '#ec489966', ROUND, '20px'),
+  lava: P('Lava', 'rgba(24,4,0,.88)', '#ffe2cf', '#ff5a1f', '#ff5a1f99', TECH, '8px', '0 0 12px #ff5a1f66'),
+  steel: P('Steel', 'rgba(16,22,30,.9)', '#dbe7f5', '#7dd3fc', '#475569', MONO, '3px'),
+  mint: P('Mint', 'rgba(232,255,246,.9)', '#063d2c', '#10b981', '#10b98166', SEG, '16px'),
+  stealth: P('Stealth', 'rgba(0,0,0,.4)', '#d0d0d0', '#ffffff', 'transparent', SEG, '6px')
+};
+const FIELDS = {
+  min: ['fps'], bar: ['fps', 'cpu', 'gpu', 'ram'], lows: ['fps', 'low1', 'low01', 'cpu', 'gpu'], full: ['fps', 'frame', 'cpu', 'cputemp', 'gpu', 'gputemp', 'vram', 'ram', 'power', 'clock'],
+  graph: ['fps', 'graph', 'low1', 'low01', 'minavgmax'], cores: ['fps', 'cpu', 'cores', 'cputemp', 'gpu', 'gputemp', 'ram'], temps: ['fps', 'cputemp', 'gputemp', 'power'],
+  stream: ['fps', 'cpu', 'gpu', 'ram', 'time'], side: ['fps', 'cpu', 'cputemp', 'gpu', 'gputemp', 'ram'], hud: ['fps', 'frame', 'low1', 'cpu', 'gpu', 'ram'], battery: ['fps', 'cputemp', 'gputemp', 'power', 'battery']
+};
+const LAYOUTS = [
+  ['Bar', 'bar', 'lows'], ['Stack', 'stack', 'bar'], ['HUD', 'hud', 'hud'], ['Graph', 'graph', 'graph'],
+  ['Sidebar', 'side', 'side'], ['Big FPS', 'big', 'min'], ['Cores', 'cores', 'cores'], ['Pro', 'stack', 'full']
 ];
-const POSITIONS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
-function get(id) { return THEMES.find((t) => t.id === id) || THEMES.find((t) => t.id === 'overdrive'); }
-function place(display, size, pos, scale) {
-  const w = Math.round(size[0] * scale), h = Math.round(size[1] * scale), a = display.workArea, m = 16;
-  const x = pos.endsWith('right') ? a.x + a.width - w - m : a.x + m;
-  const y = pos.startsWith('bottom') ? a.y + a.height - h - m : a.y + m;
+function size(layout, fields) {
+  const n = fields.length, g = fields.includes('graph') ? 46 : 0, c = fields.includes('cores') ? 34 : 0;
+  if (layout === 'bar') return [Math.max(130, n * 104), 46];
+  if (layout === 'big') return [230, 104];
+  if (layout === 'side') return [136, 22 + n * 34];
+  if (layout === 'hud') return [290, 46 + n * 29];
+  return [262, 44 + (n - (g ? 1 : 0) - (c ? 1 : 0)) * 21 + g + c];
+}
+const mk = (id, name, layout, fieldKey, pal) => {
+  const f = Array.isArray(fieldKey) ? fieldKey : FIELDS[fieldKey], p = PAL[pal];
+  return { id, name, layout, fields: f, size: size(layout, f), css: { bg: p.bg, fg: p.fg, accent: p.ac, border: p.bd, font: p.font, radius: p.r, glow: p.glow } };
+};
+const THEMES = [
+  // Hand-named essentials
+  mk('minimal', 'Minimal', 'bar', 'min', 'stealth'),
+  mk('fps-big', 'FPS Big', 'big', 'min', 'overdrive'),
+  mk('competitive', 'Competitive', 'bar', ['fps', 'low1', 'cpu', 'gpu', 'gputemp'], 'esred'),
+  mk('benchmark', 'Benchmark', 'graph', ['fps', 'graph', 'minavgmax', 'low1', 'low01', 'cpu', 'gpu', 'power', 'clock'], 'overdrive'),
+  mk('frametime-graph', 'Frame-time Graph', 'graph', 'graph', 'cyan'),
+  mk('battery-saver', 'Laptop Battery', 'stack', 'battery', 'forest'),
+  mk('streamer', 'Streamer', 'stack', 'stream', 'royal'),
+  mk('overdrive', 'OVERDRIVE', 'hud', 'hud', 'overdrive')
+];
+Object.keys(PAL).forEach((k, i) => {
+  [LAYOUTS[i % LAYOUTS.length], LAYOUTS[(i + 3) % LAYOUTS.length]].forEach(([ln, layout, fk]) => {
+    const id = `${k}-${layout}-${fk}`; if (!THEMES.some((t) => t.id === id)) THEMES.push(mk(id, `${PAL[k].name} ${ln}`, layout, fk, k));
+  });
+});
+const POSITIONS = ['top-left', 'top-center', 'top-right', 'middle-left', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right'];
+const get = (id) => THEMES.find((t) => t.id === id) || THEMES.find((t) => t.id === 'overdrive');
+function place(display, sz, pos, scale, custom) {
+  const w = Math.round(sz[0] * scale), h = Math.round(sz[1] * scale), a = display.workArea, m = 16;
+  if (pos === 'custom' && custom) return { x: Math.min(Math.max(custom.x, a.x), a.x + a.width - w), y: Math.min(Math.max(custom.y, a.y), a.y + a.height - h), width: w, height: h };
+  const [v, hz] = pos.split('-');
+  const x = hz === 'right' ? a.x + a.width - w - m : hz === 'center' ? a.x + Math.round((a.width - w) / 2) : a.x + m;
+  const y = v === 'bottom' ? a.y + a.height - h - m : v === 'middle' ? a.y + Math.round((a.height - h) / 2) : a.y + m;
   return { x, y, width: w, height: h };
 }
-module.exports = { THEMES, POSITIONS, get, place };
+module.exports = { THEMES, POSITIONS, PAL, get, place };
