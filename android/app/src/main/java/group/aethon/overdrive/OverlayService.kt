@@ -33,7 +33,7 @@ class OverlayService : Service() {
             val v = tv ?: return
             val r = sampler.read()
             val cpu = if (r.cpuPct != null) "${r.cpuPct}%" else "n/a"
-            v.text = "OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}  ${fmt(r.batteryTempC, "°C", 1)}\nCPU $cpu\nRAM ${r.ramUsedMb * 100 / r.ramTotalMb}%\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s"
+            v.text = "OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}  ${fmt(r.batteryTempC, "°C", 1)}\nCPU $cpu\nRAM ${if (r.ramTotalMb > 0) (r.ramUsedMb * 100 / r.ramTotalMb).toString() + "%" else "n/a"}\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s"
             h.postDelayed(this, 1000)
         }
     }
@@ -43,7 +43,10 @@ class OverlayService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == "STOP") { stopSelf(); return START_NOT_STICKY }
         startForeground(7, notification())
+        if (!android.provider.Settings.canDrawOverlays(this)) { stopSelf(); return START_NOT_STICKY }
+        if (intent?.action == "RESTYLE") hide()
         if (tv == null) show()
+        getSharedPreferences("od", MODE_PRIVATE).edit().putBoolean("running", true).apply()
         return START_STICKY
     }
 
@@ -51,7 +54,9 @@ class OverlayService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(NotificationChannel("od", "OVERDRIVE overlay", NotificationManager.IMPORTANCE_MIN))
         return Notification.Builder(this, "od").setContentTitle("OVERDRIVE overlay is on").setContentText("Open the app to turn it off")
-            .setSmallIcon(android.R.drawable.ic_menu_info_details).build()
+            .setSmallIcon(android.R.drawable.ic_menu_info_details)
+            .addAction(Notification.Action.Builder(null, "Turn off", android.app.PendingIntent.getService(this, 0,
+                Intent(this, OverlayService::class.java).setAction("STOP"), android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build()
     }
 
     private fun show() {
@@ -77,10 +82,15 @@ class OverlayService : Service() {
         h.post(tick)
     }
 
-    override fun onDestroy() {
+    private fun hide() {
         h.removeCallbacksAndMessages(null)
         tv?.let { try { wm?.removeView(it) } catch (e: Exception) { } }
         tv = null
+    }
+
+    override fun onDestroy() {
+        hide()
+        getSharedPreferences("od", MODE_PRIVATE).edit().putBoolean("running", false).apply()
         super.onDestroy()
     }
 }

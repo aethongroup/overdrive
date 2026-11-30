@@ -74,7 +74,8 @@ class MainActivity : Activity() {
         val styleBtn = btn("Overlay style: " + STYLES[getSharedPreferences("od", MODE_PRIVATE).getInt("style", 0)].name) {}
         styleBtn.setOnClickListener {
             val p = getSharedPreferences("od", MODE_PRIVATE); val n = (p.getInt("style", 0) + 1) % STYLES.size
-            p.edit().putInt("style", n).apply(); styleBtn.text = "Overlay style: " + STYLES[n].name + " (restart overlay to apply)"
+            p.edit().putInt("style", n).apply(); styleBtn.text = "Overlay style: " + STYLES[n].name
+            if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
         }
         root.addView(styleBtn)
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root); setContentView(sc)
@@ -95,7 +96,7 @@ class MainActivity : Activity() {
             set("Level", fmt(r.batteryPct, "%")); set("Temperature", fmt(r.batteryTempC, "°C", 1)); set("Current", fmt(r.currentMa, "mA"))
             set("Voltage", fmt(r.voltageV, "V", 2)); set("Charging", if (r.charging) "Yes" else "No")
             set("CPU load", fmt(r.cpuPct, "%")); set("CPU clock", fmt(r.cpuMhz, "MHz")); set("Thermal state", r.thermal ?: "n/a")
-            set("RAM used", "${r.ramUsedMb} / ${r.ramTotalMb} MB"); set("Storage used", String.format("%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb))
+            set("RAM used", "${r.ramUsedMb} / ${r.ramTotalMb} MB"); set("Storage used", String.format(java.util.Locale.US, "%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb))
             set("Download", fmt(r.rxKBs, "KB/s", 1)); set("Upload", fmt(r.txKBs, "KB/s", 1)); set("Refresh rate", fmt(r.refreshHz, "Hz"))
             h.postDelayed(this, 1000)
         }

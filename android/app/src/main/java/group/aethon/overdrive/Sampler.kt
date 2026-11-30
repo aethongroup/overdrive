@@ -101,4 +101,4 @@ class Sampler(private val ctx: Context) {
     }
 }
 
-fun fmt(v: Number?, unit: String, digits: Int = 0): String = if (v == null) "n/a" else String.format("%.${digits}f %s", v.toDouble(), unit).trim()
+fun fmt(v: Number?, unit: String, digits: Int = 0): String = if (v == null) "n/a" else String.format(java.util.Locale.US, "%.${digits}f %s", v.toDouble(), unit).trim()
