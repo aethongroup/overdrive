@@ -1,0 +1,86 @@
+package group.aethon.overdrive
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.PixelFormat
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.view.WindowManager
+import android.widget.TextView
+
+/** Floating monitor drawn over other apps. Needs the "Display over other apps" permission. */
+class OverlayService : Service() {
+    private var wm: WindowManager? = null
+    private var tv: TextView? = null
+    private var lp: WindowManager.LayoutParams? = null
+    private val h = Handler(Looper.getMainLooper())
+    private lateinit var sampler: Sampler
+
+    private val tick = object : Runnable {
+        override fun run() {
+            val v = tv ?: return
+            val r = sampler.read()
+            val cpu = if (r.cpuPct != null) "${r.cpuPct}%" else "n/a"
+            v.text = "OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}  ${fmt(r.batteryTempC, "°C", 1)}\nCPU $cpu\nRAM ${r.ramUsedMb * 100 / r.ramTotalMb}%\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s"
+            h.postDelayed(this, 1000)
+        }
+    }
+
+    override fun onBind(i: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == "STOP") { stopSelf(); return START_NOT_STICKY }
+        startForeground(7, notification())
+        if (tv == null) show()
+        return START_STICKY
+    }
+
+    private fun notification(): Notification {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(NotificationChannel("od", "OVERDRIVE overlay", NotificationManager.IMPORTANCE_MIN))
+        return Notification.Builder(this, "od").setContentTitle("OVERDRIVE overlay is on").setContentText("Open the app to turn it off")
+            .setSmallIcon(android.R.drawable.ic_menu_info_details).build()
+    }
+
+    private fun show() {
+        sampler = Sampler(this)
+        val st = STYLES[getSharedPreferences("od", MODE_PRIVATE).getInt("style", 0).coerceIn(0, STYLES.size - 1)]
+        val t = TextView(this)
+        t.setTextColor(st.fg); t.textSize = 12f; t.typeface = Typeface.MONOSPACE; t.setPadding(24, 16, 24, 16)
+        val bg = GradientDrawable(); bg.setColor(st.bg); bg.cornerRadius = 24f; bg.setStroke(2, st.accent); t.background = bg
+        wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val p = WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT)
+        p.gravity = Gravity.TOP or Gravity.START; p.x = 24; p.y = 120
+        var sx = 0f; var sy = 0f; var px = 0; var py = 0
+        t.setOnTouchListener { _: View, e: MotionEvent ->
+            when (e.action) {
+                MotionEvent.ACTION_DOWN -> { sx = e.rawX; sy = e.rawY; px = p.x; py = p.y }
+                MotionEvent.ACTION_MOVE -> { p.x = px + (e.rawX - sx).toInt(); p.y = py + (e.rawY - sy).toInt(); wm?.updateViewLayout(t, p) }
+            }
+            true
+        }
+        wm?.addView(t, p); tv = t; lp = p
+        h.post(tick)
+    }
+
+    override fun onDestroy() {
+        h.removeCallbacksAndMessages(null)
+        tv?.let { try { wm?.removeView(it) } catch (e: Exception) { } }
+        tv = null
+        super.onDestroy()
+    }
+}

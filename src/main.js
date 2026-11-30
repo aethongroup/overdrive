@@ -7,6 +7,7 @@ const profiles = require('./profiles');
 const themes = require('./themes');
 const { PRESETS } = require('./presets');
 
+if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
 const dir = () => app.getPath('userData');
