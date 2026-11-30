@@ -160,8 +160,10 @@ function createFpsTracker() {
 function parsePresentMonLine(line, cols) {
   const p = line.split(',');
   if (p.length < cols.length) return null;
-  const ai = cols.includes('ProcessName') ? cols.indexOf('ProcessName') : cols.indexOf('Application');
-  const mi = cols.includes('msBetweenPresents') ? cols.indexOf('msBetweenPresents') : cols.indexOf('FrameTime');
+  const low = cols.map((c) => c.trim().toLowerCase());
+  let ai = low.indexOf('application'); if (ai < 0) ai = low.indexOf('processname');
+  let mi = low.indexOf('msbetweenpresents'); if (mi < 0) mi = low.indexOf('frametime');
+  if (ai < 0 || mi < 0) return null;
   const ms = parseFloat(p[mi]);
   return p[ai] && ms > 0 ? { app: p[ai], ms } : null;
 }
