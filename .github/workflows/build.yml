@@ -1,0 +1,28 @@
+name: OVERDRIVE Windows installer
+on:
+  push: { branches: [main], tags: ['v*'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - name: Fetch PresentMon (MIT) for per-game FPS
+        shell: bash
+        run: |
+          mkdir -p vendor
+          url=$(curl -s https://api.github.com/repos/GameTechDev/PresentMon/releases/latest | grep browser_download_url | grep -i 'PresentMon-.*x64.exe' | head -1 | cut -d '"' -f4)
+          echo "PresentMon url: $url"
+          if [ -n "$url" ]; then curl -L "$url" -o vendor/PresentMon.exe; else echo "none" > vendor/README.txt; fi
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: OVERDRIVE-Setup, path: dist/*.exe }
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with: { files: dist/*.exe }

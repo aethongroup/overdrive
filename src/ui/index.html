@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OVERDRIVE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="stylesheet" href="overlay.css"><style>.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.tc{background:#0a0f1d;border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;position:relative;overflow:hidden;min-height:120px}.tc.on{border-color:var(--a)}.tc h4{margin:0 0 8px;font-size:12px;color:var(--mute);letter-spacing:.1em}.pv{background:linear-gradient(135deg,#1f2a44,#0b1020);border-radius:8px;padding:10px;display:flex;justify-content:flex-start}.pv .ov{width:auto;height:auto;min-width:0}
+:root{--bg:#06080f;--card:#0d1220;--line:#1b2440;--tx:#e8ecf8;--mute:#8a94b3;--a:#4de1ff;--b:#8b5cff;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff5c7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 Segoe UI,system-ui,sans-serif}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%}.brand{margin-left:10px;font-weight:800;font-size:20px;letter-spacing:.2em;line-height:1}.brand small{display:block;font-size:9px;letter-spacing:.45em;color:var(--mute);font-weight:600;margin-top:3px}.brand b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:none;border:0;color:var(--mute);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}nav button.on{background:var(--card);color:var(--tx)}
+main{padding:18px;max-width:1200px;margin:auto}.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 4px;font-size:12px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.big{font-size:34px;font-weight:700}.sub{color:var(--mute);font-size:12px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}
+canvas{width:100%;height:60px;display:block;margin-top:6px}
+.row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
+button.act{background:linear-gradient(90deg,var(--a),var(--b));color:#04101a;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+input,select{background:#080c18;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 10px;font:inherit}
+.msg{margin-top:8px;font-size:12px;color:var(--mute)}.na{color:var(--mute)}
+</style></head><body>
+<div class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>
+<span class="brand"><b>OVERDRIVE</b><small>AETHON</small></span>
+<nav><button data-t="mon" class="on">Monitor</button><button data-t="ctl">Control</button><button data-t="fps">FPS Overlay</button><button data-t="bench">Benchmark</button><button data-t="prof">Profiles</button></nav></div>
+<main>
+<section class="tab on" id="mon"><div class="grid">
+<div class="card"><h3>CPU</h3><div class="big" id="cpuL">--</div><div class="bar"><i id="cpuB"></i></div><div class="sub" id="cpuN"></div><canvas id="cpuC"></canvas><div class="row"><span>Temperature</span><span id="cpuT">n/a</span></div><div class="row"><span>Clock</span><span id="cpuK">n/a</span></div></div>
+<div class="card"><h3>GPU</h3><div class="big" id="gpuL">--</div><div class="bar"><i id="gpuB"></i></div><div class="sub" id="gpuN"></div><canvas id="gpuC"></canvas><div class="row"><span>Temperature</span><span id="gpuT">n/a</span></div><div class="row"><span>Core / Memory clock</span><span id="gpuK">n/a</span></div><div class="row"><span>VRAM</span><span id="gpuV">n/a</span></div><div class="row"><span>Power</span><span id="gpuP">n/a</span></div><div class="row"><span>Fan</span><span id="gpuF">n/a</span></div></div>
+<div class="card"><h3>RAM</h3><div class="big" id="ramL">--</div><div class="bar"><i id="ramB"></i></div><div class="sub" id="ramN"></div><canvas id="ramC"></canvas></div>
+<div class="card"><h3>Disk and network</h3><div class="row"><span>Disk read</span><span id="dR">n/a</span></div><div class="row"><span>Disk write</span><span id="dW">n/a</span></div><div class="row"><span>Network down</span><span id="nR">n/a</span></div><div class="row"><span>Network up</span><span id="nT">n/a</span></div><div class="msg" id="mach"></div></div>
+</div></section>
+<section class="tab" id="ctl"><div class="grid">
+<div class="card"><h3>GPU power limit</h3><div class="sub" id="plInfo">Checking...</div><p><input id="plW" type="number" style="width:90px"> W <button class="act" id="plSet">Apply</button> <button class="ghost" id="plReset">Reset to default</button></p><div class="msg" id="plMsg"></div></div>
+<div class="card"><h3>GPU clock lock</h3><p><input id="lkMin" type="number" value="300" style="width:80px"> to <input id="lkMax" type="number" placeholder="max MHz" style="width:90px"> MHz <button class="act" id="lkSet">Lock</button></p><div class="msg" id="lkMsg">NVIDIA only. Reset returns to automatic.</div></div>
+<div class="card"><h3>What this PC supports</h3><div id="capList" class="sub">Checking...</div></div>
+</div></section>
+<section class="tab" id="fps"><div class="card"><h3>FPS overlay</h3><p>Always-on-top display with FPS and live stats. Pick a theme, position and size. Changes apply live.</p>
+<p><button class="act" id="ovOn">Show overlay</button> <button class="ghost" id="ovOff">Hide overlay</button></p>
+<p>Position <select id="ovPos"></select> &nbsp; Size <input id="ovScale" type="range" min="0.6" max="2" step="0.1"> &nbsp; Opacity <input id="ovOp" type="range" min="0.3" max="1" step="0.05"></p><div class="msg" id="ovMsg"></div></div>
+<div class="card" style="margin-top:14px"><h3>Themes (<span id="tCount"></span>)</h3><div class="tg" id="tGrid"></div></div></section>
+<section class="tab" id="bench"><div class="card"><h3>Benchmark</h3><p>CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.</p><button class="act" id="bRun">Run benchmark</button><div class="msg" id="bMsg"></div><div id="bOut"></div></div></section>
+<section class="tab" id="prof"><div class="card"><h3>Profiles</h3><div id="pList"></div><hr style="border-color:var(--line)"><p>New profile: <input id="pName" placeholder="Name"> <select id="pPlan"><option value="balanced">Balanced</option><option value="saver">Power saver</option><option value="performance">High performance</option></select> GPU power <input id="pPct" type="number" value="100" min="40" max="100" style="width:70px">% <label><input type="checkbox" id="pOv"> overlay</label> <button class="act" id="pSave">Save</button></p><div class="msg" id="pMsg"></div></div></section>
+</main><script src="render.js"></script><script src="app.js"></script></body></html>
