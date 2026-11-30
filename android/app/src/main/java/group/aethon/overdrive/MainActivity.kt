@@ -66,7 +66,7 @@ class MainActivity : Activity() {
         root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
         root.addView(card("Display", "Refresh rate", "Resolution"))
         val note = TextView(this); note.setTextColor(MUTE); note.textSize = 12f
-        note.text = "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say "Hidden by Android". Nothing here is estimated. Link speed is the figure the network reports, not a speed test. FPS of other apps is not available on Android."
+        note.text = "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. FPS of other apps is not available on Android."
         root.addView(note)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
         root.addView(btn("Show overlay over other apps") { startOverlay() })
