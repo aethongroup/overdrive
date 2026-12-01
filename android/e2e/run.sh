@@ -87,6 +87,8 @@ expect "[ON]  USAGE ACCESS ALLOWED" "usage allowed shows ON"
 cat $PERMLOG
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 
+# launcher icon check: home screen and app drawer
+adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell input swipe 540 1900 540 400 300; sleep 2; shot launcher-drawer
 # ---- scroll checks: small phone, landscape, every screen scrolled to the very end ----
 scroll_end(){ for i in 1 2 3 4 5 6; do adb shell input swipe 540 1500 540 200 250; done; sleep 1; }
 for mode in "small:480x854:240" "landscape:0:0"; do
