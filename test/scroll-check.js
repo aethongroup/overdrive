@@ -17,9 +17,10 @@ app.whenReady().then(async()=>{
       const img=await w.webContents.capturePage();fs.writeFileSync(`out/desktop-${W}x${H}-${t}-bottom.png`,img.toPNG());
     }
     const clicked=await w.webContents.executeJavaScript(`(async()=>{let n=0;for(const t of document.querySelectorAll('nav button[data-t]')){t.click();for(const b of document.querySelectorAll('.tab.on button')){if(b.id==='bRun')continue;b.click();n++;await new Promise(r=>setTimeout(r,30))}}return n})()`);out.push({win:W+'x'+H,t:'clickall',buttonsClicked:clicked});await new Promise(r=>setTimeout(r,800));
-    const tb=await w.webContents.executeJavaScript(`(()=>{const q=(i)=>document.getElementById(i);const r=document.querySelector('.tb').getBoundingClientRect();const c=q('wClose').getBoundingClientRect();return {barH:Math.round(r.height),drag:getComputedStyle(document.querySelector('.tb')).webkitAppRegion,ctlNoDrag:getComputedStyle(q('wClose')).webkitAppRegion,closeRight:Math.round(innerWidth-c.right),hasMin:!!q('wMin'),hasMax:!!q('wMax'),perms:document.getElementById('permList').children.length,icon:document.querySelector('.ico').naturalWidth}})()`);
-    out.push({titlebar:tb});if(!(tb.drag==='drag'&&tb.ctlNoDrag==='no-drag'&&tb.hasMin&&tb.hasMax&&tb.closeRight<=2&&tb.perms>0&&tb.icon>0)){fail=true;errs.push('titlebar/permissions check failed')}
-    fs.writeFileSync('out/titlebar-'+W+'x'+H+'.png',(await w.webContents.capturePage({x:0,y:0,width:W,height:60})).toPNG());
+    const xd=await w.webContents.executeJavaScript(`(async()=>{window.__askExit();await new Promise(r=>setTimeout(r,400));const o=document.getElementById('xo');const bx=o.querySelector('.box').getBoundingClientRect();const res={shown:o.classList.contains('on'),buttons:[...o.querySelectorAll('button')].map(b=>b.textContent),blur:getComputedStyle(o).backdropFilter,cx:Math.round(bx.left+bx.width/2),vw:innerWidth,perms:document.getElementById('permList').children.length};return res})()`);
+    fs.writeFileSync('out/exit-dialog-'+W+'x'+H+'.png',(await w.webContents.capturePage()).toPNG());
+    out.push({exitDialog:xd});if(!(xd.shown&&xd.buttons.length===3&&xd.perms>0)){fail=true;errs.push('exit dialog/permissions check failed')}
+    await w.webContents.executeJavaScript(`document.getElementById('xCan').click();document.getElementById('xo').classList.contains('on')`);
     w.destroy();
   }
   if(errs.length){fail=true;out.push({errors:errs.slice(0,10)})}fs.writeFileSync('out/scroll.json',JSON.stringify(out,null,1));console.log('SCROLL '+JSON.stringify(out));

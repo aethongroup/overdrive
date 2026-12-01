@@ -239,6 +239,33 @@ class MainActivity : Activity() {
         for (r in rows) permButtons[r.key]?.text = (if (r.check()) "[ON]  ${r.on}" else "[OFF] ${r.off}").uppercase()
     }
 
+    // ---- exit confirmation ----------------------------------------------------------------------------------
+    private fun exitDialog() {
+        val ar = java.util.Locale.getDefault().language == "ar"
+        val t = if (ar) arrayOf("الخروج من OVERDRIVE؟", "الأوفرلاي بيقفل لما تخرج. التصغير بيسيبه شغال.", "خروج", "تصغير", "إلغاء")
+                else arrayOf("EXIT OVERDRIVE?", "The overlay stops when you exit. Minimize keeps it running.", "EXIT", "MINIMIZE", "CANCEL")
+        val d = android.app.Dialog(this)
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        val box = LinearLayout(this); box.orientation = LinearLayout.VERTICAL; box.setPadding(dp(20), dp(20), dp(20), dp(16))
+        box.layoutDirection = if (ar) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+        val bg = GradientDrawable(); bg.setColor(Color.parseColor("#F2141418")); bg.setStroke(dp(1), Color.parseColor("#3A3A42"))
+        box.background = LayerDrawable(arrayOf(bg, GradientDrawable().apply { setColor(RED) })).also { it.setLayerInset(1, 0, 0, 0, dp(0)); it.setLayerHeight(1, dp(3)); it.setLayerGravity(1, Gravity.TOP) }
+        val h1 = TextView(this); h1.text = t[0]; mono(h1, 17f, Color.WHITE, true); h1.letterSpacing = 0.1f
+        val p1 = TextView(this); p1.text = t[1]; mono(p1, 12f, MUTE); p1.setPadding(0, dp(8), 0, dp(16))
+        box.addView(h1); box.addView(p1)
+        fun b(txt: String, primary: Boolean, f: () -> Unit): Button { val x = btn(txt) { d.dismiss(); f() }; x.text = txt; if (primary) x.setBackgroundColor(RED); return x }
+        box.addView(b(t[2], true) { stopService(Intent(this, OverlayService::class.java)); finishAndRemoveTask() })
+        box.addView(b(t[3], false) { moveTaskToBack(true) })
+        box.addView(b(t[4], false) { })
+        d.setContentView(box)
+        d.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+        d.window?.setLayout((resources.displayMetrics.widthPixels * 0.88f).toInt().coerceAtMost(dp(420)), android.view.WindowManager.LayoutParams.WRAP_CONTENT)
+        d.window?.setDimAmount(0.65f)
+        d.show()
+    }
+    @Deprecated("back")
+    override fun onBackPressed() { exitDialog() }
+
     // ------------------------------------------------------------------------------------------------------------
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)

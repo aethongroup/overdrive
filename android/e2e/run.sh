@@ -105,6 +105,17 @@ to_perms "default home app"; tap_text "default home app"; sleep 3; shot perm-hom
 cat $PERMLOG
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 
+# ---- exit confirmation: Back opens the dialog; Cancel keeps the app; Minimize sends it to background; Exit closes it ----
+EXL=$OUT/exit-result.txt; : > $EXL
+relaunch; adb shell input keyevent KEYCODE_BACK; sleep 2; shot exit-dialog; dump
+if grep -qi "EXIT OVERDRIVE" $OUT/ui.xml && grep -qi "MINIMIZE" $OUT/ui.xml && grep -qi "CANCEL" $OUT/ui.xml; then echo "PASS exit dialog shows Exit/Minimize/Cancel" >> $EXL; else echo "FAIL exit dialog not shown" >> $EXL; echo "exit:dialog" >> $OUT/problems.txt; fi
+tap_text "CANCEL"; sleep 1; adb shell dumpsys activity activities | grep -c "ResumedActivity.*group.aethon.overdrive" > $OUT/exit-cancel.txt
+if [ "$(cat $OUT/exit-cancel.txt)" -ge 1 ]; then echo "PASS cancel keeps app open" >> $EXL; else echo "FAIL cancel closed app" >> $EXL; echo "exit:cancel" >> $OUT/problems.txt; fi
+adb shell input keyevent KEYCODE_BACK; sleep 2; dump; tap_text "MINIMIZE"; sleep 2
+if adb shell dumpsys activity activities | grep "ResumedActivity" | grep -q "group.aethon.overdrive"; then echo "FAIL minimize left app in front" >> $EXL; echo "exit:minimize" >> $OUT/problems.txt; else echo "PASS minimize sends app to background" >> $EXL; fi
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3; adb shell input keyevent KEYCODE_BACK; sleep 2; dump; tap_text "EXIT"; sleep 3
+if adb shell pidof $PKG >/dev/null 2>&1 && adb shell dumpsys activity activities | grep "ResumedActivity" | grep -q "group.aethon.overdrive"; then echo "FAIL exit did not close" >> $EXL; echo "exit:exit" >> $OUT/problems.txt; else echo "PASS exit closes app" >> $EXL; fi
+cat $EXL
 # launcher icon check: home screen and app drawer
 adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell input swipe 540 1900 540 400 300; sleep 2; shot launcher-drawer
 # ---- scroll checks: small phone, landscape, every screen scrolled to the very end ----
