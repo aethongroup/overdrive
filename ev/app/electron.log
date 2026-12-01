@@ -1,0 +1,13 @@
+[8132:1201/184731.647:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184731.660:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 1 time(s)
+[8132:1201/184731.765:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184731.776:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 2 time(s)
+[8132:1201/184731.897:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184731.927:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 3 time(s)
+[8132:1201/184732.125:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184732.149:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 4 time(s)
+[8132:1201/184732.217:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184732.241:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 5 time(s)
+[8132:1201/184732.306:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=18
+[8132:1201/184732.321:WARNING:gpu_process_host.cc(1416)] The GPU process has crashed 6 time(s)
+[8132:1201/184732.321:FATAL:gpu_data_manager_impl_private.cc(423)] GPU process isn't usable. Goodbye.
