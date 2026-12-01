@@ -27,8 +27,12 @@ jobs:
         run: |
           set -e
           mkdir -p work
-          curl -sL 'https://drive.google.com/uc?export=download&id=${{ matrix.src }}' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); require('electron').app.commandLine.appendSwitch('in-process-gpu'); }" > ci-guard.js
+          cat work/src/main.js >> ci-guard.js
+          mv ci-guard.js work/src/main.js
+          head -3 work/src/main.js
           (cd work && npm install && npm test)
           mkdir -p work/vendor
           url=$(curl -s https://api.github.com/repos/GameTechDev/PresentMon/releases/latest | grep browser_download_url | grep -i 'PresentMon-.*x64.exe' | head -1 | cut -d '"' -f4)
@@ -307,8 +311,12 @@ jobs:
         run: |
           set -e
           mkdir -p work out
-          curl -sL 'https://drive.google.com/uc?export=download&id=${{ matrix.src }}' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); require('electron').app.commandLine.appendSwitch('in-process-gpu'); }" > ci-guard.js
+          cat work/src/main.js >> ci-guard.js
+          mv ci-guard.js work/src/main.js
+          head -3 work/src/main.js
           (cd work && npm install)
           node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --linux AppImage deb --publish never) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
