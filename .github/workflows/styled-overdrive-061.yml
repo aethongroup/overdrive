@@ -15,7 +15,7 @@ jobs:
           - p: OVERDRIVE
             src: 17m3tHh-t6iGrH6GlPWW6ZXKXBkfEO_8H
             ver: 0.6.1
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -266,6 +266,7 @@ jobs:
           Write-Host ("distinct icon colours: " + $px.Count)
           if ($px.Count -lt 8) { throw "installed exe has no real icon" }
           $env:AETHON_NOGPU = "1"  # CI runner has no GPU; the guard in main.js is a no-op unless this is set
+          $env:__COMPAT_LAYER = "RunAsInvoker"  # exe is requireAdministrator; elevation breaks the GPU child on the runner
           $p = Start-Process -FilePath $exe -ArgumentList '--remote-debugging-port=9333','--enable-logging','--log-file=evidence\app\electron.log' -PassThru
           node apptest.js 2>&1 | Tee-Object -FilePath evidence\app\apptest.log
           $code = $LASTEXITCODE
