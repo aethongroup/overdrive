@@ -29,7 +29,7 @@ jobs:
           mkdir -p work
           curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
-          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); }" > ci-guard.js
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
           mv ci-guard.js work/src/main.js
           head -3 work/src/main.js
@@ -153,9 +153,13 @@ jobs:
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const fail=m=>{console.log('FAIL: '+m);process.exit(1);};setTimeout(()=>{console.log('FAIL: global watchdog 600s');process.exit(1);},600000);
           const P=9333;
-          async function conn(url){const ws=new WebSocket(url);ws.on('error',e=>{console.log('WS ERR '+e);process.exit(1);});ws.on('close',()=>console.log('WS CLOSE'));await new Promise(r=>ws.on('open',r));console.log('WS OPEN');let id=0;const pend={};
-            ws.on('message',m=>{m=JSON.parse(m);if(m.id&&pend[m.id]){clearTimeout(pend[m.id].to);pend[m.id].r(m);delete pend[m.id];}});
-            const send=(method,params={})=>new Promise((r,j)=>{const i=++id;pend[i]={r,to:setTimeout(()=>{delete pend[i];j(new Error('CDP timeout on '+method));},60000)};ws.send(JSON.stringify({id:i,method,params}));});
+          let BID=0;const BPEND={};let BWS=null;
+          async function bws(){const v=JSON.parse(await get('http://127.0.0.1:'+P+'/json/version'));const ws=new WebSocket(v.webSocketDebuggerUrl);ws.on('error',e=>{console.log('BWS ERR '+e);process.exit(1);});ws.on('close',()=>console.log('BWS CLOSE'));await new Promise(r=>ws.on('open',r));console.log('BWS OPEN');
+            ws.on('message',m=>{m=JSON.parse(m);if(m.id&&BPEND[m.id]){clearTimeout(BPEND[m.id].to);BPEND[m.id].r(m);delete BPEND[m.id];}});
+            BWS=ws;}
+          const bcmd=(method,params={},sessionId)=>new Promise((r,j)=>{const i=++BID;BPEND[i]={r,to:setTimeout(()=>{delete BPEND[i];j(new Error('CDP timeout on '+method));},60000)};const m={id:i,method,params};if(sessionId)m.sessionId=sessionId;BWS.send(JSON.stringify(m));});
+          async function conn(targetId){const a=await bcmd('Target.attachToTarget',{targetId:targetId,flatten:true});const sid=a.result.sessionId;
+            const send=(method,params={})=>bcmd(method,params,sid);
             const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.result&&r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0,300));return r.result.result.value;};
             const shot=async n=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('evidence/app/'+n+'.png',Buffer.from(r.result.data,'base64'));};
             return {send,ev,shot};}
@@ -178,7 +182,7 @@ jobs:
           run(L);await new Promise(r=>setTimeout(r,500));return {id:0,result:{}};}
           return {id:0,error:{message:'unsupported '+method}};};})();
             const B={send:bsend};console.log('B ready');
-            const C=await conn(main.webSocketDebuggerUrl);
+            await bws(); const C=await conn(main.id);
             const win=async()=>{const w=await B.send('Browser.getWindowForTarget',{targetId:main.id});return w.result;};
             const setb=async b=>{const w=await win();await B.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:b});await sleep(1200);};
             console.log('C ready');await C.send('Page.enable');console.log('page enabled'); await sleep(5000);
@@ -221,7 +225,7 @@ jobs:
             await C.ev('document.getElementById("ovOn").click()');
             let n=0;for(let i=0;i<20&&!n;i++){await sleep(500);n=await ovCount();}
             ok('overlay-open-by-button',n); if(!n)fail('overlay window did not open');
-            const ov=(await pages()).find(x=>x.url.includes('overlay.html')); const O=await conn(ov.webSocketDebuggerUrl); await sleep(2500); await O.shot('overlay-window');
+            const ov=(await pages()).find(x=>x.url.includes('overlay.html')); const O=await conn(ov.id); await sleep(2500); await O.shot('overlay-window');
             ok('overlay-text',await O.ev('document.body.innerText.replace(/\\n/g," | ").slice(0,160)'));
             keys('^+f');await sleep(1800); let n2=await ovCount(); ok('hotkey-ctrl-shift-F-hide',n2); if(n2!==0)fail('Ctrl+Shift+F did not hide overlay');
             keys('^+f');await sleep(2500); let n3=await ovCount(); ok('hotkey-ctrl-shift-F-show',n3); if(n3!==1)fail('Ctrl+Shift+F did not show overlay');
@@ -313,7 +317,7 @@ jobs:
           mkdir -p work out
           curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
-          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); }" > ci-guard.js
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
           mv ci-guard.js work/src/main.js
           head -3 work/src/main.js
