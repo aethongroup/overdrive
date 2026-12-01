@@ -7,6 +7,7 @@ app.whenReady().then(async()=>{
     const w=new BrowserWindow({width:W,height:H,show:true,webPreferences:{preload:path.join(__dirname,'mock-preload.js'),sandbox:false}});
     w.webContents.on('console-message',(e,l,m)=>{if(l>=3)errs.push(m)});w.webContents.on('render-process-gone',()=>errs.push('renderer crashed'));
     await w.loadFile(path.join(__dirname,'../src/ui/index.html'));await new Promise(r=>setTimeout(r,2500));
+    out.push({win:W+'x'+H,probe:await w.webContents.executeJavaScript(`({cpu:document.getElementById('cpuL').textContent,gpu:document.getElementById('gpuL').textContent,games:document.getElementById('gList').children.length,gamesText:document.getElementById('gList').textContent.slice(0,80),od:Object.keys(window.od||{}).length,themes:document.querySelectorAll('#tGrid > *').length,presets:document.querySelectorAll('#pGrid .pc').length,profiles:document.querySelectorAll('#pList .row').length,caps:document.getElementById('capList').textContent.slice(0,60)})`)});
     const tabs=await w.webContents.executeJavaScript(`[...document.querySelectorAll('nav button[data-t]')].map(b=>b.dataset.t)`);
     for(const t of tabs){
       await w.webContents.executeJavaScript(`document.querySelector('nav button[data-t="${t}"]').click()`);await new Promise(r=>setTimeout(r,500));fs.writeFileSync(`out/desktop-${W}x${H}-${t}-top.png`,(await w.webContents.capturePage()).toPNG());
