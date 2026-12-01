@@ -17,6 +17,9 @@ app.whenReady().then(async()=>{
       const img=await w.webContents.capturePage();fs.writeFileSync(`out/desktop-${W}x${H}-${t}-bottom.png`,img.toPNG());
     }
     const clicked=await w.webContents.executeJavaScript(`(async()=>{let n=0;for(const t of document.querySelectorAll('nav button[data-t]')){t.click();for(const b of document.querySelectorAll('.tab.on button')){if(b.id==='bRun')continue;b.click();n++;await new Promise(r=>setTimeout(r,30))}}return n})()`);out.push({win:W+'x'+H,t:'clickall',buttonsClicked:clicked});await new Promise(r=>setTimeout(r,800));
+    const tb=await w.webContents.executeJavaScript(`(()=>{const q=(i)=>document.getElementById(i);const r=document.querySelector('.tb').getBoundingClientRect();const c=q('wClose').getBoundingClientRect();return {barH:Math.round(r.height),drag:getComputedStyle(document.querySelector('.tb')).webkitAppRegion,ctlNoDrag:getComputedStyle(q('wClose')).webkitAppRegion,closeRight:Math.round(innerWidth-c.right),hasMin:!!q('wMin'),hasMax:!!q('wMax'),perms:document.getElementById('permList').children.length,icon:document.querySelector('.ico').naturalWidth}})()`);
+    out.push({titlebar:tb});if(!(tb.drag==='drag'&&tb.ctlNoDrag==='no-drag'&&tb.hasMin&&tb.hasMax&&tb.closeRight<=2&&tb.perms>0&&tb.icon>0)){fail=true;errs.push('titlebar/permissions check failed')}
+    fs.writeFileSync('out/titlebar-'+W+'x'+H+'.png',(await w.webContents.capturePage({x:0,y:0,width:W,height:60})).toPNG());
     w.destroy();
   }
   if(errs.length){fail=true;out.push({errors:errs.slice(0,10)})}fs.writeFileSync('out/scroll.json',JSON.stringify(out,null,1));console.log('SCROLL '+JSON.stringify(out));

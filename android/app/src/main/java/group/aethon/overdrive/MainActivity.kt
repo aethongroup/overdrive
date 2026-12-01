@@ -14,6 +14,10 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.app.NotificationManager
+import android.app.AlarmManager
+import android.app.role.RoleManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -127,6 +131,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
         super.onRequestPermissionsResult(code, perms, res)
+        if (code >= 100) { refreshPerms(); toast(if (res.isNotEmpty() && res.all { it == PackageManager.PERMISSION_GRANTED }) "Allowed" else "Not allowed. Tap the button again to retry, or open Settings."); return }
         if (code == 1) {
             if (res.isNotEmpty() && res[0] == PackageManager.PERMISSION_GRANTED) toast("Notifications allowed")
             else toast("Notifications are off. The overlay still runs, but its Turn off button is hidden. Tap the button again to retry.")
@@ -157,12 +162,81 @@ class MainActivity : Activity() {
 
     private fun permButton(key: String, f: () -> Unit): Button { val b = btn("") { f() }; permButtons[key] = b; return b }
 
+    private class Row(val key: String, val on: String, val off: String, val check: () -> Boolean, val ask: () -> Unit)
+    private val rows = ArrayList<Row>()
+    private val rtCodes = HashMap<Int, String>()
+
+    private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+    private fun runtimeRow(key: String, perms: Array<String>, on: String, off: String) {
+        if (perms.isEmpty()) return
+        val idx = 100 + rows.size
+        rtCodes[idx] = on
+        rows.add(Row(key, on, off, { perms.all { granted(it) } }) {
+            if (perms.all { granted(it) }) { toast("$on already"); return@Row }
+            val asked = prefs().getBoolean("asked_$key", false)
+            if (asked && perms.none { shouldShowRequestPermissionRationale(it) }) {
+                toast("Android will not ask again. Open Settings, then Permissions, and turn it on."); openAppSettings(); return@Row
+            }
+            prefs().edit().putBoolean("asked_$key", true).apply()
+            requestPermissions(perms.filter { !granted(it) }.toTypedArray(), idx)
+        })
+    }
+    private fun specialRow(key: String, on: String, off: String, check: () -> Boolean, intent: () -> Intent) {
+        rows.add(Row(key, on, off, check) {
+            if (check()) { toast("$on already"); return@Row }
+            toast("Find OVERDRIVE in the list and turn it on, then come back")
+            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast("Open Settings and look for OVERDRIVE") } }
+        })
+    }
+    private fun homeGranted(): Boolean {
+        val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
+    }
+    private fun askHome() {
+        if (homeGranted()) { toast("OVERDRIVE is already the home app"); return }
+        try {
+            if (Build.VERSION.SDK_INT >= 29) startActivityForResult((getSystemService(RoleManager::class.java)).createRequestRoleIntent(RoleManager.ROLE_HOME), 200)
+            else startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+        } catch (e: Exception) { try { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) } catch (e2: Exception) { openAppSettings() } }
+    }
+
+    private fun buildRows() {
+        rows.clear()
+        rows.add(Row("notif", "Notifications allowed", "Allow notifications", { notifGranted() }) { askNotifications() })
+        rows.add(Row("overlay", "Display over apps allowed", "Allow display over apps", { overlayGranted() }) { askOverlay() })
+        rows.add(Row("battery", "Battery optimisation off", "Keep alive: ignore battery limits", { batteryGranted() }) { askBattery() })
+        rows.add(Row("usage", "Usage access allowed (shows front app)", "Allow usage access (shows front app)", { usageGranted() }) { askUsage() })
+        specialRow("nlist", "Notification access allowed", "Allow notification access",
+            { (Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: "").contains(packageName) },
+            { Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS) })
+        specialRow("allfiles", "All files access allowed", "Allow all files access",
+            { if (Build.VERSION.SDK_INT >= 30) Environment.isExternalStorageManager() else granted(Manifest.permission.READ_EXTERNAL_STORAGE) },
+            { if (Build.VERSION.SDK_INT >= 30) Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$packageName")) else Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")) })
+        runtimeRow("media", if (Build.VERSION.SDK_INT >= 33) arrayOf("android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_AUDIO") else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), "Photos, videos and audio allowed", "Allow photos, videos and audio")
+        runtimeRow("camera", arrayOf(Manifest.permission.CAMERA), "Camera allowed", "Allow camera")
+        runtimeRow("mic", arrayOf(Manifest.permission.RECORD_AUDIO), "Microphone allowed", "Allow microphone")
+        runtimeRow("loc", arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), "Location allowed", "Allow location")
+        runtimeRow("contacts", arrayOf(Manifest.permission.READ_CONTACTS), "Contacts allowed", "Allow contacts")
+        runtimeRow("cal", arrayOf(Manifest.permission.READ_CALENDAR), "Calendar allowed", "Allow calendar")
+        runtimeRow("phone", arrayOf(Manifest.permission.READ_PHONE_STATE), "Phone state allowed", "Allow phone state")
+        runtimeRow("sms", arrayOf(Manifest.permission.READ_SMS), "SMS allowed", "Allow SMS")
+        runtimeRow("bt", if (Build.VERSION.SDK_INT >= 31) arrayOf("android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_SCAN") else arrayOf(), "Nearby Bluetooth allowed", "Allow nearby Bluetooth")
+        runtimeRow("wifi", if (Build.VERSION.SDK_INT >= 33) arrayOf("android.permission.NEARBY_WIFI_DEVICES") else arrayOf(), "Nearby Wi-Fi allowed", "Allow nearby Wi-Fi")
+        specialRow("writeset", "Modify system settings allowed", "Allow modify system settings", { Settings.System.canWrite(this) },
+            { Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName")) })
+        specialRow("dnd", "Do Not Disturb access allowed", "Allow Do Not Disturb access",
+            { (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).isNotificationPolicyAccessGranted },
+            { Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) })
+        if (Build.VERSION.SDK_INT >= 31) specialRow("alarm", "Exact alarms allowed", "Allow exact alarms",
+            { (getSystemService(Context.ALARM_SERVICE) as AlarmManager).canScheduleExactAlarms() },
+            { Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", Uri.parse("package:$packageName")) })
+        specialRow("install", "Install unknown apps allowed", "Allow install unknown apps", { packageManager.canRequestPackageInstalls() },
+            { Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")) })
+        rows.add(Row("home", "Default home app: OVERDRIVE", "Set as default home app", { homeGranted() }) { askHome() })
+    }
+
     private fun refreshPerms() {
-        fun set(k: String, ok: Boolean, on: String, off: String) { permButtons[k]?.text = (if (ok) "[ON]  $on" else "[OFF] $off").uppercase() }
-        set("notif", notifGranted(), "Notifications allowed", "Allow notifications")
-        set("overlay", overlayGranted(), "Display over apps allowed", "Allow display over apps")
-        set("battery", batteryGranted(), "Battery optimisation off", "Keep alive: ignore battery limits")
-        set("usage", usageGranted(), "Usage access allowed (shows front app)", "Allow usage access (shows front app)")
+        for (r in rows) permButtons[r.key]?.text = (if (r.check()) "[ON]  ${r.on}" else "[OFF] ${r.off}").uppercase()
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -189,8 +263,8 @@ class MainActivity : Activity() {
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
 
         val pc = panel(); title(pc, "Permissions"); root.addView(pc)
-        pc.addView(permButton("notif") { askNotifications() }); pc.addView(permButton("overlay") { askOverlay() })
-        pc.addView(permButton("battery") { askBattery() }); pc.addView(permButton("usage") { askUsage() })
+        buildRows()
+        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
 
         root.addView(btn("Show overlay over other apps") { startOverlay() })
         root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })

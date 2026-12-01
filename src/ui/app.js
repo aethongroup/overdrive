@@ -127,3 +127,30 @@ async function loadGames() {
 }
 $('libAdd').onclick = async () => { const m = await od.gameAdd(); if (m && m.error) $('libMsg').textContent = m.error; loadGames(); };
 loadGames();
+
+(function () {
+  const L = { allowed: 'ALLOWED', denied: 'DENIED', unknown: 'NOT REPORTED', 'not-needed': 'NOT NEEDED ON THIS SYSTEM' };
+  async function perms() {
+    const l = document.getElementById('permList'); if (!l) return; l.textContent = '';
+    const rows = await od.perms();
+    for (const r of rows) {
+      const d = document.createElement('div'); d.className = 'row';
+      const sp = document.createElement('span'); sp.textContent = r.label + ': ' + L[r.state]; d.appendChild(sp);
+      if (r.canOpen) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Open settings'; b.onclick = async () => { await od.permOpen(r.key); document.getElementById('permMsg').textContent = 'Settings opened. Change it, come back and press Refresh.'; }; d.appendChild(b); }
+      l.appendChild(d);
+    }
+  }
+  document.getElementById('permRefresh').onclick = perms;
+  document.querySelector('nav button[data-t="perms"]').addEventListener('click', perms);
+  perms();
+})();
+
+(function () {
+  const mx = document.getElementById('wMax');
+  const st = (m) => { mx.innerHTML = m ? '&#10064;' : '&#9633;'; mx.title = m ? 'Restore' : 'Maximize'; mx.setAttribute('aria-label', mx.title); };
+  document.getElementById('wMin').onclick = () => od.win('min');
+  mx.onclick = async () => st(await od.win('max'));
+  document.getElementById('wClose').onclick = () => od.win('close');
+  document.querySelector('.tb').addEventListener('dblclick', async (e) => { if (e.target.closest('button')) return; st(await od.win('max')); });
+  od.onMax && od.onMax(st);
+})();
