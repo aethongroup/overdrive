@@ -8,53 +8,35 @@ permissions:
   contents: read
   actions: read
 jobs:
-  probe:
-    runs-on: windows-latest
+  linuxprobe:
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: setup-OVERDRIVE
+          name: linux-OVERDRIVE
           run-id: 46756091528
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install OVERDRIVE from the run-5 setup
-        shell: pwsh
+      - name: Install the deb
         run: |
-          $env:AETHON_SETUP_DIR = "$env:RUNNER_TEMP\probe"
-          $env:AETHON_SETUP_NOLAUNCH = "1"
-          $env:AETHON_SETUP_AUTOCLOSE = "1"
-          $env:AETHON_SETUP_AUTO = "en"
-          $p = Start-Process -FilePath "$PWD\OVERDRIVE-Setup.exe" -PassThru
-          if (-not $p.WaitForExit(150000)) { $p.Kill(); throw "setup timed out" }
-          Write-Host "setup exit: $($p.ExitCode)"
-          if (-not (Test-Path "$env:RUNNER_TEMP\probe\OVERDRIVE.exe")) { throw "install missing" }
-      - name: Probe attempts with screenshots
-        shell: pwsh
+          ls -l
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ./*.deb || (sudo dpkg -i ./*.deb; sudo apt-get -f -y install)
+          which xvfb-run || sudo apt-get install -y -qq xvfb
+          ls /opt /usr/bin | grep -i overdrive || true
+      - name: Probe under xvfb
         run: |
-          New-Item -ItemType Directory -Force probe-out | Out-Null
-          Set-Content -Path probe3.js -Encoding utf8 -Value @'
+          mkdir -p probe-out
+          cat > probe.js <<'JSEOF'
           const http=require('http'),WebSocket=require('ws');
-          const {spawn,execSync}=require('child_process');
-          const fs=require('fs');
-          const EXE=process.env.OD_EXE;
           const get=u=>new Promise((r,j)=>http.get(u,s=>{let d='';s.on('data',c=>d+=c);s.on('end',()=>r(d));}).on('error',j));
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const P=9333;
-          function kill(){try{execSync('taskkill /F /T /IM OVERDRIVE.exe',{stdio:'ignore'});}catch(e){}}
-          function shot(name){
-            const ps="Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=New-Object System.Drawing.Bitmap([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width,[System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height); $g=[System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0,0,0,0,$b.Size); $b.Save('probe-out\\shot-"+name+".png'); $g.Dispose(); $b.Dispose()";
-            try{execSync('powershell -NoProfile -Command "'+ps.replace(/"/g,'\\"')+'"',{stdio:'ignore'});}catch(e){console.log('shot failed',String(e));}
-          }
-          async function attempt(name,extra){
-            kill(); await sleep(2000);
-            const args=['--remote-debugging-port='+P,'--enable-logging','--log-file=probe-out\\electron-'+name+'.log',...extra];
-            const c=spawn(EXE,args,{detached:true,stdio:'ignore',env:process.env}); c.unref();
+          (async()=>{
             let main=null,all=[];
-            for(let i=0;i<30;i++){try{all=JSON.parse(await get('http://127.0.0.1:'+P+'/json'));main=all.find(x=>x.type==='page'&&x.url.includes('index.html'));}catch(e){}if(main)break;await sleep(1000);}
-            fs.writeFileSync('probe-out/targets-'+name+'.json',JSON.stringify(all,null,1));
-            await sleep(12000);
-            shot(name);
-            if(!main){console.log('ATTEMPT '+name+': NO WINDOW');return false;}
+            for(let i=0;i<40;i++){try{all=JSON.parse(await get('http://127.0.0.1:'+P+'/json'));main=all.find(x=>x.type==='page'&&x.url.includes('index.html'));}catch(e){}if(main)break;await sleep(1000);}
+            console.log('targets:',JSON.stringify(all.map(x=>x.type+':'+x.url)));
+            if(!main){console.log('LINUX PROBE: NO WINDOW');process.exit(2);}
             try{
               const v=JSON.parse(await get('http://127.0.0.1:'+P+'/json/version'));
               const ws=new WebSocket(v.webSocketDebuggerUrl);
@@ -64,54 +46,29 @@ jobs:
               const cmd=(method,params,sessionId)=>new Promise((res,rej)=>{const i=++id;pend[i]=res;setTimeout(()=>rej(new Error('timeout '+method)),15000);const m={id:i,method,params:params||{}};if(sessionId)m.sessionId=sessionId;ws.send(JSON.stringify(m));});
               const a=await cmd('Target.attachToTarget',{targetId:main.id,flatten:true});
               const sid=a.result.sessionId;
-              const r=await cmd('Runtime.evaluate',{expression:'1+1',returnByValue:true},sid);
+              await cmd('Page.enable',{},sid);
               const t=await cmd('Runtime.evaluate',{expression:'document.title',returnByValue:true},sid);
-              console.log('ATTEMPT '+name+': RESPONSIVE title='+JSON.stringify(t.result));
-              const png=await cmd('Page.captureScreenshot',{format:'png'},sid).catch(e=>null);
-              if(png&&png.result&&png.result.data)fs.writeFileSync('probe-out/cdp-'+name+'.png',Buffer.from(png.result.data,'base64'));
-              ws.close(); return true;
-            }catch(e){console.log('ATTEMPT '+name+': UNRESPONSIVE '+String(e));return false;}
-          }
-          (async()=>{
-            console.log('exe:',EXE);
-            for(const [n,f] of [['baseline',[]],['compositor',['--run-all-compositor-stages-before-draw','--disable-new-content-rendering-timeout','--disable-frame-rate-limit']],['no-occlusion',['--disable-features=CalculateNativeWinOcclusion']]]){
-              const ok=await attempt(n,f); console.log('VERDICT '+n+': '+(ok?'RESPONSIVE':'dead'));
-              if(ok)break;
-            }
-            kill(); process.exit(0);
+              console.log('title:',JSON.stringify(t.result));
+              const nav=await cmd('Runtime.evaluate',{expression:'[...document.querySelectorAll("nav button")].map(b=>b.textContent)',returnByValue:true},sid);
+              console.log('nav:',JSON.stringify(nav.result));
+              const png=await cmd('Page.captureScreenshot',{format:'png'},sid);
+              if(png.result&&png.result.data)require('fs').writeFileSync('probe-out/linux-cdp.png',Buffer.from(png.result.data,'base64'));
+              console.log('LINUX PROBE: RESPONSIVE');
+              process.exit(0);
+            }catch(e){console.log('LINUX PROBE: UNRESPONSIVE '+String(e));process.exit(3);}
           })();
-          '@
-          npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 1
-          $env:__COMPAT_LAYER = 'RunAsInvoker'
-          $env:OD_EXE = "$env:RUNNER_TEMP\probe\OVERDRIVE.exe"
-          node probe3.js
-      - name: Playwright verdict
-        shell: pwsh
-        run: |
-          Set-Content -Path pw.js -Encoding utf8 -Value @'
-          const { _electron } = require('playwright-core');
-          (async()=>{
-            try{
-              const app = await _electron.launch({ executablePath: process.env.OD_EXE, env: Object.assign({}, process.env) });
-              const win = await app.firstWindow({ timeout: 30000 });
-              console.log('PLAYWRIGHT: window found');
-              await win.waitForTimeout(8000);
-              console.log('PLAYWRIGHT title:', await win.title());
-              await win.screenshot({ path: 'probe-out/pw-window.png' });
-              console.log('PLAYWRIGHT VERDICT: RESPONSIVE');
-              await app.close().catch(()=>{});
-            }catch(e){ console.log('PLAYWRIGHT VERDICT: DEAD ' + String(e).slice(0,300)); }
-            try{ require('child_process').execSync('taskkill /F /T /IM OVERDRIVE.exe',{stdio:'ignore'}); }catch(e){}
-            process.exit(0);
-          })();
-          '@
-          npm install playwright-core --no-audit --no-fund 2>&1 | Select-Object -Last 1
-          $env:__COMPAT_LAYER = 'RunAsInvoker'
-          $env:OD_EXE = "$env:RUNNER_TEMP\probe\OVERDRIVE.exe"
-          node pw.js
+          JSEOF
+          npm install ws@8 --no-audit --no-fund 2>&1 | tail -1
+          EXE=$(ls /usr/bin/overdrive /usr/bin/OVERDRIVE 2>/dev/null | head -1)
+          [ -z "$EXE" ] && EXE=$(find /opt -maxdepth 2 -type f -name '*verdrive*' | head -1)
+          echo "exe: $EXE"
+          export AETHON_NOGPU=1
+          (xvfb-run -a "$EXE" --remote-debugging-port=9333 --no-sandbox > probe-out/app.out 2>&1 &)
+          node probe.js; echo "probe exit: $?"
+          tail -25 probe-out/app.out || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: probe3-out
+          name: linux-probe-out
           path: probe-out
           compression-level: 0
