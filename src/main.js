@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, Menu, globalShortcut, screen, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, globalShortcut, screen, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
@@ -129,6 +129,24 @@ function startDemo() {
   setInterval(() => { const now = Date.now(); for (let i = 0; i < 70; i++) { const spike = Math.random() < 0.03; tr.push('DemoGame.exe', spike ? 18 + Math.random() * 14 : 6.5 + Math.random() * 2.5, now - (70 - i) * 7); } lastFps = tr.read(now); lastFpsAt = now; }, 500);
 }
 app.whenReady().then(() => {
+  // Games library: saved list of .exe paths, launched detached. Absolute .exe paths only.
+  const gfile = () => path.join(dir(), 'games.json');
+  const gload = () => { try { const a = JSON.parse(fs.readFileSync(gfile(), 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
+  const gsave = (a) => fs.writeFileSync(gfile(), JSON.stringify(a, null, 1));
+  const okExe = (p) => typeof p === 'string' && path.isAbsolute(p) && path.extname(p).toLowerCase() === '.exe' && fs.existsSync(p);
+  ipcMain.handle('games', () => gload());
+  ipcMain.handle('game-add', async () => {
+    const r = await dialog.showOpenDialog(win, { title: 'Add a game', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] });
+    if (r.canceled || !r.filePaths[0]) return { ok: false };
+    const p = r.filePaths[0]; if (!okExe(p)) return { ok: false, error: 'Pick an .exe file' };
+    const a = gload(); if (!a.some((x) => x.path === p)) { a.push({ name: path.basename(p, path.extname(p)), path: p }); gsave(a); } return { ok: true };
+  });
+  ipcMain.handle('game-remove', (_e, p) => { gsave(gload().filter((x) => x.path !== p)); return true; });
+  ipcMain.handle('game-launch', (_e, p) => {
+    if (!gload().some((x) => x.path === p) || !okExe(p)) return { ok: false, error: 'Not in your library or file is missing' };
+    try { const c = require('child_process').spawn(p, [], { detached: true, stdio: 'ignore', cwd: path.dirname(p) }); c.on('error', () => {}); c.unref(); return { ok: true }; }
+    catch (e) { return { ok: false, error: String(e.message || e) }; }
+  });
   ipcMain.handle('info', () => engine.staticInfo());
   ipcMain.handle('caps', () => engine.capabilities());
   ipcMain.handle('bench', async () => {

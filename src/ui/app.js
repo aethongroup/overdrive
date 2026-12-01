@@ -7,7 +7,7 @@ document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
 const hist = { cpu: [], gpu: [], ram: [] };
 function spark(id, arr) {
   const c = $(id), w = c.width = c.clientWidth * 2, h = c.height = 120, x = c.getContext('2d');
-  x.clearRect(0, 0, w, h); x.strokeStyle = '#4de1ff'; x.lineWidth = 3; x.beginPath();
+  x.clearRect(0, 0, w, h); x.strokeStyle = '#FF8A1F'; x.lineWidth = 3; x.beginPath();
   arr.forEach((v, i) => { const px = (i / 59) * w, py = h - (v / 100) * (h - 6) - 3; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
 }
 function push(k, v) { hist[k].push(v ?? 0); if (hist[k].length > 60) hist[k].shift(); }
@@ -111,3 +111,19 @@ async function drawAssign() {
 }
 $('gAssign').onclick = async () => { if (!lastGame) { $('gMsg').textContent = 'No game detected yet. Start a game with the overlay on (PresentMon needed).'; return; } await od.assign(lastGame, $('gProf').value); $('gMsg').textContent = `${lastGame} will use this profile.`; drawAssign(); };
 od.onAutoProfile((r) => { $('gMsg').textContent = r.ok ? `Applied profile for ${r.game}.` : `Could not apply profile for ${r.game}.`; });
+
+// ---- Games library ----
+async function loadGames() {
+  const g = await od.games(); const l = $('gList'); l.textContent = '';
+  if (!g.length) { l.textContent = 'No games yet.'; l.className = 'glist sub'; return; } l.className = 'glist';
+  g.forEach((x) => {
+    const r = document.createElement('div'); r.className = 'it';
+    const n = document.createElement('span'); n.textContent = x.name + '  ' + x.path; n.title = x.path;
+    const b = document.createElement('span');
+    const run = document.createElement('button'); run.className = 'act'; run.textContent = 'Launch'; run.onclick = async () => { const m = await od.gameLaunch(x.path); $('gMsg').textContent = m.ok ? 'Launched ' + x.name : (m.error || 'Could not launch'); };
+    const del = document.createElement('button'); del.className = 'ghost'; del.textContent = 'Remove'; del.onclick = async () => { await od.gameRemove(x.path); loadGames(); };
+    b.append(run, ' ', del); r.append(n, b); l.append(r);
+  });
+}
+$('gAdd').onclick = async () => { const m = await od.gameAdd(); if (m && m.error) $('gMsg').textContent = m.error; loadGames(); };
+loadGames();
