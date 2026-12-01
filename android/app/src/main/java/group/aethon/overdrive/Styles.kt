@@ -6,7 +6,7 @@ import android.graphics.Color
 data class OStyle(val name: String, val bg: Int, val fg: Int, val accent: Int)
 
 val STYLES = listOf(
-    OStyle("OVERDRIVE", Color.argb(220, 6, 8, 15), Color.parseColor("#E8ECF8"), Color.parseColor("#4DE1FF")),
+    OStyle("OVERDRIVE", Color.argb(240, 14, 14, 16), Color.parseColor("#FFE9DC"), Color.parseColor("#FF3B30")),
     OStyle("Neon Pink", Color.argb(190, 20, 0, 14), Color.parseColor("#FFD6EE"), Color.parseColor("#FF3DA6")),
     OStyle("Matrix", Color.argb(225, 0, 10, 0), Color.parseColor("#33FF66"), Color.parseColor("#33FF66")),
     OStyle("Amber CRT", Color.argb(225, 14, 8, 0), Color.parseColor("#FFCF7A"), Color.parseColor("#FFB000")),

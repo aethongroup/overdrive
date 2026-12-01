@@ -22,7 +22,7 @@ data class Reading(
     val ramUsedMb: Long, val ramTotalMb: Long, val storageUsedGb: Float, val storageTotalGb: Float,
     val rxKBs: Float, val txKBs: Float, val refreshHz: Float,
     val cores: Int = 0, val soc: String = "", val health: String? = null, val powerW: Float? = null, val chargeMin: Int? = null,
-    val headroomPct: Int? = null, val netType: String = "Offline", val linkMbps: Int? = null, val resolution: String = ""
+    val headroomPct: Int? = null, val fgApp: String? = null, val netType: String = "Offline", val linkMbps: Int? = null, val resolution: String = ""
 )
 
 class Sampler(private val ctx: Context) {
@@ -43,6 +43,20 @@ class Sampler(private val ctx: Context) {
             headroom = if (f.isNaN() || f < 0) null else (f * 100).toInt().coerceAtMost(200)
         }
         return headroom
+    }
+
+    /** Needs the Usage access permission. Returns the app that was most recently moved to the foreground. */
+    private fun foregroundApp(): String? {
+        return try {
+            val ao = ctx.getSystemService(Context.APP_OPS_SERVICE) as android.app.AppOpsManager
+            @Suppress("DEPRECATION")
+            if (ao.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), ctx.packageName) != android.app.AppOpsManager.MODE_ALLOWED) return null
+            val um = ctx.getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
+            val now = System.currentTimeMillis()
+            val ev = um.queryEvents(now - 60_000, now); val e = android.app.usage.UsageEvents.Event(); var last: String? = null
+            while (ev.hasNextEvent()) { ev.getNextEvent(e); if (e.eventType == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND) last = e.packageName }
+            last?.let { try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(it, 0)).toString() } catch (x: Exception) { it.substringAfterLast('.') } }
+        } catch (e: Exception) { null }
     }
 
     private fun net(): Pair<String, Int?> {
@@ -142,7 +156,7 @@ class Sampler(private val ctx: Context) {
             charging, ma, if (volt > 0) volt / 1000f else null,
             cpuLoad(), cpuMhz(), thermal,
             (mi.totalMem - mi.availMem) / 1048576, mi.totalMem / 1048576, totalGb - freeGb, totalGb, rxs, txs, hz,
-            Runtime.getRuntime().availableProcessors(), soc, healthStr, pw, chargeMin, headroomNow(pmx), netKind, mbps, "${dm.widthPixels}x${dm.heightPixels}"
+            Runtime.getRuntime().availableProcessors(), soc, healthStr, pw, chargeMin, headroomNow(pmx), foregroundApp(), netKind, mbps, "${dm.widthPixels}x${dm.heightPixels}"
         )
     }
 }

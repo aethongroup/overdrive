@@ -38,6 +38,7 @@ class OverlayService : Service() {
             if (r.batteryTempC != null) sb.append("  ${fmt(r.batteryTempC, "°C", 1)}")
             if (r.powerW != null) sb.append("  ${fmt(r.powerW, "W", 1)}")
             if (r.cpuPct != null) sb.append("\nCPU ${r.cpuPct}%")
+            if (r.fgApp != null) sb.append("\nAPP ${r.fgApp}")
             if (r.headroomPct != null) sb.append("\nTHERM ${r.headroomPct}% of limit")
             if (r.ramTotalMb > 0) sb.append("\nRAM ${r.ramUsedMb * 100 / r.ramTotalMb}%")
             sb.append("\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s")
