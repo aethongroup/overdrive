@@ -29,7 +29,7 @@ jobs:
           mkdir -p work
           curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
-          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('use-gl','angle'); _a.commandLine.appendSwitch('use-angle','swiftshader'); }" > ci-guard.js
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
           mv ci-guard.js work/src/main.js
           head -3 work/src/main.js
@@ -313,7 +313,7 @@ jobs:
           mkdir -p work out
           curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/a33843f' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
-          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('use-gl','angle'); _a.commandLine.appendSwitch('use-angle','swiftshader'); }" > ci-guard.js
+          printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { require('electron').app.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
           mv ci-guard.js work/src/main.js
           head -3 work/src/main.js
