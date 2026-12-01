@@ -145,19 +145,3 @@ loadGames();
   perms();
 })();
 
-(function () {
-  const T = { en: ['Exit OVERDRIVE?', 'The overlay and any running log stop when you exit. Minimize keeps it running in the taskbar.', 'Exit', 'Minimize', 'Cancel'],
-    ar: ['الخروج من OVERDRIVE؟', 'الأوفرلاي وأي تسجيل شغال هيقفلوا لما تخرج. التصغير بيخليه شغال في شريط المهام.', 'خروج', 'تصغير', 'إلغاء'] };
-  const ar = /^ar/i.test(navigator.language || ''); const t = ar ? T.ar : T.en;
-  const o = document.getElementById('xo'); o.dir = ar ? 'rtl' : 'ltr';
-  document.getElementById('xT').textContent = t[0]; document.getElementById('xP').textContent = t[1];
-  document.getElementById('xExit').textContent = t[2]; document.getElementById('xMin').textContent = t[3]; document.getElementById('xCan').textContent = t[4];
-  const show = () => { o.classList.add('on'); document.getElementById('xExit').focus(); }, hide = () => o.classList.remove('on');
-  document.getElementById('xExit').onclick = () => od.exitAct('exit');
-  document.getElementById('xMin').onclick = () => { hide(); od.exitAct('min'); };
-  document.getElementById('xCan').onclick = hide;
-  o.addEventListener('click', (e) => { if (e.target === o) hide(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && o.classList.contains('on')) hide(); });
-  od.onAskExit(show);
-  window.__askExit = show;
-})();

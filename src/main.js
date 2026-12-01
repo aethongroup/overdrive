@@ -23,7 +23,7 @@ function permState(kind, key) {
 }
 
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
-let quitting = false, win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
+let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
 const dir = () => app.getPath('userData');
 const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {} };
@@ -42,7 +42,6 @@ function createWindow() {
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false } });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
-  win.on('close', (e) => { if (!quitting && win && !win.isDestroyed()) { e.preventDefault(); if (win.isMinimized()) win.restore(); send('ask-exit', true); } });
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
 }
 function applyOverlayLook() {
@@ -152,7 +151,6 @@ app.whenReady().then(() => {
   const okExe = (p) => typeof p === 'string' && path.isAbsolute(p) && path.extname(p).toLowerCase() === '.exe' && fs.existsSync(p);
   ipcMain.handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
   ipcMain.handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
-  ipcMain.handle('exit-act', (_e, a) => { if (!win) return false; if (a === 'exit') { quitting = true; app.quit(); } else if (a === 'min') win.minimize(); return true; });
   ipcMain.handle('games', () => gload());
   ipcMain.handle('game-add', async () => {
     const r = await dialog.showOpenDialog(win, { title: 'Add a game', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] });
@@ -200,4 +198,3 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); globalShortcut.unregisterAll(); app.quit(); });
 app.on('will-quit', () => globalShortcut.unregisterAll());
 
-app.on('before-quit', () => { quitting = true; });
