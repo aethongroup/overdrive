@@ -5,7 +5,7 @@
 const P = (name, bg, fg, ac, bd, font, r, glow) => ({ name, bg, fg, ac, bd, font, r, glow: glow || 'none' });
 const SEG = 'Segoe UI, system-ui, sans-serif', MONO = 'Consolas, Courier New, monospace', TECH = 'Bahnschrift, Segoe UI, sans-serif', ROUND = 'Trebuchet MS, Segoe UI, sans-serif';
 const PAL = {
-  overdrive: P('OVERDRIVE', 'rgba(6,8,15,.86)', '#e8ecf8', '#4de1ff', '#8b5cff99', TECH, '12px', '0 0 12px #4de1ff55'),
+  overdrive: P('OVERDRIVE', 'rgba(14,14,16,.9)', '#F2EDE8', '#FF8A1F', '#FF3B3099', TECH, '12px', '0 0 12px #FF3B3055'),
   cyan: P('Neon Cyan', 'rgba(0,12,20,.72)', '#c9f6ff', '#00e5ff', '#00e5ff', MONO, '4px', '0 0 10px #00e5ff99'),
   pink: P('Neon Pink', 'rgba(20,0,14,.72)', '#ffd6ee', '#ff3da6', '#ff3da6', MONO, '4px', '0 0 10px #ff3da699'),
   matrix: P('Matrix', 'rgba(0,10,0,.88)', '#33ff66', '#33ff66', '#33ff6688', MONO, '0', '0 0 8px #33ff6688'),

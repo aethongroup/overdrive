@@ -23,3 +23,4 @@ input,select{border-radius:0;background:#0A0A0C;border:1px solid var(--line);fon
 .glist .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .glist .it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:#0A0A0C}::-webkit-scrollbar-thumb{background:var(--line);border:2px solid #0A0A0C}::-webkit-scrollbar-thumb:hover{background:var(--b)}
+:root{--fg:#F2EDE8}
