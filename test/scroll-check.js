@@ -4,7 +4,7 @@ app.commandLine.appendSwitch('no-sandbox');app.on('window-all-closed',()=>{});
 app.whenReady().then(async()=>{
   const out=[];const errs=[];let fail=false;fs.mkdirSync('out',{recursive:true});
   for(const [W,H] of [[900,600],[1180,760]]){
-    const w=new BrowserWindow({width:W,height:H,show:true,webPreferences:{preload:path.join(__dirname,'mock-preload.js')}});
+    const w=new BrowserWindow({width:W,height:H,show:true,webPreferences:{preload:path.join(__dirname,'mock-preload.js'),sandbox:false}});
     w.webContents.on('console-message',(e,l,m)=>{if(l>=3)errs.push(m)});w.webContents.on('render-process-gone',()=>errs.push('renderer crashed'));
     await w.loadFile(path.join(__dirname,'../src/ui/index.html'));await new Promise(r=>setTimeout(r,2500));
     const tabs=await w.webContents.executeJavaScript(`[...document.querySelectorAll('nav button[data-t]')].map(b=>b.dataset.t)`);
