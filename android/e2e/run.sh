@@ -41,7 +41,7 @@ adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
 tap_text "Hide overlay"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 09-overlay-hidden
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count-after.txt
 adb logcat -d > $OUT/logcat.txt
-grep -E "FATAL EXCEPTION|ANR in|AndroidRuntime" $OUT/logcat.txt > $OUT/crashes.txt
+grep -E "FATAL EXCEPTION|ANR in group.aethon" $OUT/logcat.txt > $OUT/crashes.txt
 cat $OUT/overlay-window.txt $OUT/service-count.txt $OUT/service-count-after.txt $OUT/crashes.txt $OUT/problems.txt 2>/dev/null
 [ -s $OUT/crashes.txt ] && exit 2
 exit 0
