@@ -118,7 +118,7 @@ jobs:
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const fail=m=>{console.log('FAIL: '+m);process.exit(1);};
           const P=9333;
-          async function conn(url){const ws=new WebSocket(url);await new Promise(r=>ws.on('open',r));let id=0;const pend={};
+          async function conn(url){const ws=new WebSocket(url);ws.on('error',e=>{console.log('WS ERR '+e);process.exit(1);});ws.on('close',()=>console.log('WS CLOSE'));await new Promise(r=>ws.on('open',r));console.log('WS OPEN');let id=0;const pend={};
             ws.on('message',m=>{m=JSON.parse(m);if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id];}});
             const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}));});
             const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.result&&r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0,300));return r.result.result.value;};
@@ -142,11 +142,11 @@ jobs:
           if(method==='Browser.setWindowBounds'){const b=params.bounds||{};const L=[];if(b.windowState==='maximized')L.push('[void][W]::ShowWindow($h,3)');else if(b.windowState==='minimized')L.push('[void][W]::ShowWindow($h,6)');else{L.push('[void][W]::ShowWindow($h,9)');if(b.width)L.push('[void][W]::MoveWindow($h,'+(b.left||0)+','+(b.top||0)+','+b.width+','+b.height+',$true)');}
           run(L);await new Promise(r=>setTimeout(r,500));return {id:0,result:{}};}
           return {id:0,error:{message:'unsupported '+method}};};})();
-            const B={send:bsend};
+            const B={send:bsend};console.log('B ready');
             const C=await conn(main.webSocketDebuggerUrl);
             const win=async()=>{const w=await B.send('Browser.getWindowForTarget',{targetId:main.id});return w.result;};
             const setb=async b=>{const w=await win();await B.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:b});await sleep(1200);};
-            await C.send('Page.enable'); await sleep(5000);
+            console.log('C ready');await C.send('Page.enable');console.log('page enabled'); await sleep(5000);
             await C.shot('01-start');
             // title bar
             const tb=JSON.parse(await C.ev('JSON.stringify({wc:!!document.querySelector(".wc"),drag:getComputedStyle(document.querySelector(".tb")).webkitAppRegion,btns:[...document.querySelectorAll(".wc button")].map(b=>[b.title,b.getBoundingClientRect().width,b.getBoundingClientRect().height]),dots:document.querySelectorAll(".dot").length,brand:document.querySelector(".brand").innerText.replace(/\\n/g," ")})'));
