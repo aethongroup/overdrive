@@ -28,6 +28,7 @@
     "productName": "OVERDRIVE",
     "files": [
       "src/**/*",
+      "build/icon.png",
       "package.json"
     ],
     "extraResources": [

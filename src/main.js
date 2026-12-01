@@ -23,7 +23,7 @@ function saveSettings(p) {
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
 function createWindow() {
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#06080f', title: 'OVERDRIVE', autoHideMenuBar: true,
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#06080f', title: 'OVERDRIVE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false } });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
