@@ -13,7 +13,7 @@ function spark(id, arr) {
 function push(k, v) { hist[k].push(v ?? 0); if (hist[k].length > 60) hist[k].shift(); }
 od.onSample((s) => {
   $('cpuL').textContent = s.cpu.load.toFixed(0) + '%'; $('cpuB').style.width = s.cpu.load + '%';
-  $('cpuN').textContent = s.cpu.perCore.length + ' threads'; $('cpuT').textContent = fmt(s.cpu.tempC, '°C'); $('cpuK').textContent = fmt(s.cpu.clockGHz, 'GHz', 2);
+  $('cpuN').textContent = s.cpu.perCore.length + (s.cpu.perCore.length === 1 ? ' thread' : ' threads'); $('cpuT').textContent = fmt(s.cpu.tempC, '°C'); $('cpuK').textContent = fmt(s.cpu.clockGHz, 'GHz', 2);
   const g = s.gpus[0];
   if (g) {
     $('gpuL').textContent = g.load === null ? 'n/a' : g.load + '%'; $('gpuB').style.width = (g.load || 0) + '%'; $('gpuN').textContent = g.model;

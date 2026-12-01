@@ -34,7 +34,7 @@ class OverlayService : Service() {
             val pm = getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
             if (!pm.isInteractive) { h.postDelayed(this, 5000); return }   // screen off: do no work
             val r = sampler.read()
-            val sb = StringBuilder("OVERDRIVE\nBAT ${fmt(r.batteryPct, "%")}")
+            val sb = StringBuilder("REDLINE\nBAT ${fmt(r.batteryPct, "%")}")
             if (r.batteryTempC != null) sb.append("  ${fmt(r.batteryTempC, "°C", 1)}")
             if (r.powerW != null) sb.append("  ${fmt(r.powerW, "W", 1)}")
             if (r.cpuPct != null) sb.append("\nCPU ${r.cpuPct}%")
@@ -61,8 +61,8 @@ class OverlayService : Service() {
 
     private fun notification(): Notification {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("od", "OVERDRIVE overlay", NotificationManager.IMPORTANCE_MIN))
-        return Notification.Builder(this, "od").setContentTitle("OVERDRIVE overlay is on").setContentText("Open the app to turn it off")
+        nm.createNotificationChannel(NotificationChannel("od", "REDLINE overlay", NotificationManager.IMPORTANCE_MIN))
+        return Notification.Builder(this, "od").setContentTitle("REDLINE overlay is on").setContentText("Open the app to turn it off")
             .setSmallIcon(android.R.drawable.ic_menu_info_details)
             .addAction(Notification.Action.Builder(null, "Turn off", android.app.PendingIntent.getService(this, 0,
                 Intent(this, OverlayService::class.java).setAction("STOP"), android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build()

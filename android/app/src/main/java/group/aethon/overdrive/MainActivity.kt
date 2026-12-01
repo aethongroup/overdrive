@@ -141,12 +141,12 @@ class MainActivity : Activity() {
 
     private fun askOverlay() {
         if (overlayGranted()) { toast("Display over other apps is already allowed"); return }
-        toast("Turn on 'Allow display over other apps' for OVERDRIVE, then come back")
+        toast("Turn on 'Allow display over other apps' for REDLINE, then come back")
         startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
     }
 
     private fun askBattery() {
-        if (batteryGranted()) { toast("Battery optimisation is already off for OVERDRIVE"); return }
+        if (batteryGranted()) { toast("Battery optimisation is already off for REDLINE"); return }
         try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) }
         catch (e: Exception) {
             try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (e2: Exception) { openAppSettings() }
@@ -155,12 +155,17 @@ class MainActivity : Activity() {
 
     private fun askUsage() {
         if (usageGranted()) { toast("Usage access is already allowed"); return }
-        toast("Find OVERDRIVE in the list and turn on 'Permit usage access'")
+        toast("Find REDLINE in the list and turn on 'Permit usage access'")
         try { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))) }
         catch (e: Exception) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
     }
 
-    private fun permButton(key: String, f: () -> Unit): Button { val b = btn("") { f() }; permButtons[key] = b; return b }
+    private fun permButton(key: String, f: () -> Unit): Button {
+        val b = btn("") { f() }; permButtons[key] = b
+        b.layoutParams = LinearLayout.LayoutParams(-1, -2).also { it.setMargins(0, 0, 0, dp(6)) }
+        b.minHeight = dp(46); b.setPadding(dp(14), dp(10), dp(14), dp(10)); b.gravity = Gravity.START or Gravity.CENTER_VERTICAL
+        return b
+    }
 
     private class Row(val key: String, val on: String, val off: String, val check: () -> Boolean, val ask: () -> Unit)
     private val rows = ArrayList<Row>()
@@ -184,8 +189,8 @@ class MainActivity : Activity() {
     private fun specialRow(key: String, on: String, off: String, check: () -> Boolean, intent: () -> Intent) {
         rows.add(Row(key, on, off, check) {
             if (check()) { toast("$on already"); return@Row }
-            toast("Find OVERDRIVE in the list and turn it on, then come back")
-            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast("Open Settings and look for OVERDRIVE") } }
+            toast("Find REDLINE in the list and turn it on, then come back")
+            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast("Open Settings and look for REDLINE") } }
         })
     }
     private fun homeGranted(): Boolean {
@@ -193,7 +198,7 @@ class MainActivity : Activity() {
         return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
     }
     private fun askHome() {
-        if (homeGranted()) { toast("OVERDRIVE is already the home app"); return }
+        if (homeGranted()) { toast("REDLINE is already the home app"); return }
         try {
             if (Build.VERSION.SDK_INT >= 29) startActivityForResult((getSystemService(RoleManager::class.java)).createRequestRoleIntent(RoleManager.ROLE_HOME), 200)
             else startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
@@ -232,11 +237,16 @@ class MainActivity : Activity() {
             { Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", Uri.parse("package:$packageName")) })
         specialRow("install", "Install unknown apps allowed", "Allow install unknown apps", { packageManager.canRequestPackageInstalls() },
             { Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")) })
-        rows.add(Row("home", "Default home app: OVERDRIVE", "Set as default home app", { homeGranted() }) { askHome() })
+        rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }
 
     private fun refreshPerms() {
-        for (r in rows) permButtons[r.key]?.text = (if (r.check()) "[ON]  ${r.on}" else "[OFF] ${r.off}").uppercase()
+        for (r in rows) permButtons[r.key]?.let { b ->
+            val ok = r.check()
+            b.text = (if (ok) "[ON]  ${r.on}" else "[OFF] ${r.off}").uppercase()
+            val bg = GradientDrawable(); bg.setColor(CARD); bg.setStroke(dp(2), if (ok) Color.parseColor("#34C759") else RED)
+            b.background = bg; b.setTextColor(if (ok) Color.parseColor("#C8F5D4") else HOT); b.textSize = 12f
+        }
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -245,9 +255,8 @@ class MainActivity : Activity() {
         sampler = Sampler(this)
         window.statusBarColor = BG; window.navigationBarColor = BG
         val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL; root.setPadding(dp(14), dp(20), dp(14), dp(24))
-        val title = TextView(this); title.text = "OVERDRIVE"; mono(title, 30f, RED, true); title.letterSpacing = 0.08f
-        val sub = TextView(this); sub.text = "BY AETHON"; mono(sub, 9f, MUTE); sub.letterSpacing = 0.35f
-        root.addView(title); root.addView(sub)
+        val title = TextView(this); title.text = "REDLINE"; mono(title, 30f, RED, true); title.letterSpacing = 0.08f
+                root.addView(title)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
 
         val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
