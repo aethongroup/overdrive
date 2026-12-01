@@ -43,9 +43,10 @@ adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/servic
 
 
 # ---- permission flows: grant, deny, retry, ON/OFF text ----
-PERMLOG=$OUT/permission-result.txt; : > $PERMLOG
+PN=0; PERMLOG=$OUT/permission-result.txt; : > $PERMLOG
 relaunch(){ adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4; }
-expect(){ dump; if python3 - "$1" <<'PY'
+to_perms(){ for i in 1 2 3 4 5 6; do adb shell input swipe 540 1700 540 400 150; done; sleep 1; }
+expect(){ to_perms; shot perm-state-$((++PN)); dump; if python3 - "$1" <<'PY'
 import sys,xml.etree.ElementTree as ET
 t=sys.argv[1].lower()
 sys.exit(0 if any(t in (n.get('text') or '').lower() for n in ET.parse('out/ui.xml').iter('node')) else 1)
@@ -62,26 +63,26 @@ PY
 adb shell pm clear $PKG >/dev/null; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; shot perm-01-notif-dialog
 tap_id permission_deny_button; sleep 2; shot perm-02-notif-denied
 expect "[OFF] ALLOW NOTIFICATIONS" "notifications denied shows OFF"
-tap_text "Allow notifications"; sleep 2; shot perm-03-notif-retry-dialog
+to_perms; tap_text "Allow notifications"; sleep 2; shot perm-03-notif-retry-dialog
 tap_id permission_allow_button; sleep 2; shot perm-04-notif-allowed
 expect "[ON]  NOTIFICATIONS ALLOWED" "notifications retry+allow shows ON"
 # overlay: deny -> OFF, button opens the Settings screen, allow -> ON
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny; relaunch; shot perm-05-overlay-off
 expect "[OFF] ALLOW DISPLAY OVER APPS" "overlay denied shows OFF"
-tap_text "Allow display over apps"; sleep 3; shot perm-06-overlay-settings
+to_perms; tap_text "Allow display over apps"; sleep 3; shot perm-06-overlay-settings
 adb shell dumpsys window | grep -ciE "SubSettings|ManageAppOverlay|AppInfo|Settings" > $OUT/overlay-settings-open.txt
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; adb shell am force-stop com.android.settings; relaunch; shot perm-07-overlay-on
 expect "[ON]  DISPLAY OVER APPS ALLOWED" "overlay allowed shows ON"
 # battery
 adb shell cmd deviceidle whitelist -$PKG >/dev/null; relaunch; shot perm-08-battery-off
 expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
-tap_text "Keep alive"; sleep 3; shot perm-09-battery-dialog
+to_perms; tap_text "Keep alive"; sleep 3; shot perm-09-battery-dialog
 adb shell cmd deviceidle whitelist +$PKG >/dev/null; adb shell input keyevent KEYCODE_BACK; relaunch; shot perm-10-battery-on
 expect "[ON]  BATTERY OPTIMISATION OFF" "battery whitelisted shows ON"
 # usage access
 adb shell appops set $PKG GET_USAGE_STATS deny; relaunch; shot perm-11-usage-off
 expect "[OFF] ALLOW USAGE ACCESS" "usage denied shows OFF"
-tap_text "Allow usage access"; sleep 3; shot perm-12-usage-settings
+to_perms; tap_text "Allow usage access"; sleep 3; shot perm-12-usage-settings
 adb shell appops set $PKG GET_USAGE_STATS allow; adb shell am force-stop com.android.settings; relaunch; shot perm-13-usage-on
 expect "[ON]  USAGE ACCESS ALLOWED" "usage allowed shows ON"
 cat $PERMLOG
