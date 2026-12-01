@@ -1,0 +1,5 @@
+CHECK page-url: file:///D:/a/_temp/upd/resources/app.asar/src/ui/index.html
+B ready
+BWS OPEN
+C ready
+FAIL: Error: CDP timeout on Page.enable
