@@ -262,9 +262,6 @@ class MainActivity : Activity() {
         root.addView(note)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
 
-        val pc = panel(); title(pc, "Permissions"); root.addView(pc)
-        buildRows()
-        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
 
         root.addView(btn("Show overlay over other apps") { startOverlay() })
         root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
@@ -283,6 +280,10 @@ class MainActivity : Activity() {
             p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
         }
         root.addView(ivBtn)
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
+        val pc = panel(); title(pc, "Permissions"); root.addView(pc)
+        buildRows()
+        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root); setContentView(sc)
         refreshPerms()
         if (Build.VERSION.SDK_INT >= 33 && !prefs().getBoolean("askedNotif", false)) askNotifications()

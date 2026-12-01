@@ -108,19 +108,19 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 # launcher icon check: home screen and app drawer
 adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell input swipe 540 1900 540 400 300; sleep 2; shot launcher-drawer
 # ---- scroll checks: small phone, landscape, every screen scrolled to the very end ----
-scroll_end(){ for i in 1 2 3 4 5 6; do adb shell input swipe 540 1500 540 200 250; done; sleep 1; }
+scroll_end(){ for i in $(seq 1 16); do adb shell input swipe 540 1500 540 200 250; done; sleep 1; }
 for mode in "small:480x854:240" "landscape:0:0"; do
   name=${mode%%:*}; rest=${mode#*:}; size=${rest%%:*}; dens=${rest#*:}
   if [ "$name" = small ]; then adb shell wm size $size; adb shell wm density $dens; else adb shell wm size reset; adb shell wm density reset; adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; fi
   adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
   W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); echo "scroll test $name $W"
   shot scroll-$name-top
-  for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 300 700 300 100 200; done; sleep 1; shot scroll-$name-bottom
+  for i in $(seq 1 18); do adb shell input swipe 300 700 300 100 200; done; sleep 1; shot scroll-$name-bottom
   dump; python3 - $name <<'PY' >> $OUT/scroll-result.txt
 import sys,re,xml.etree.ElementTree as ET
 nodes=[n for n in ET.parse('out/ui.xml').iter('node')]
 txt=[(n.get('text') or '') for n in nodes]
-last=[n for n in nodes if 'overlay refresh' in (n.get('text') or '').lower()]
+last=[n for n in nodes if 'default home app' in (n.get('text') or '').lower()]
 scr=[n for n in nodes if n.get('scrollable')=='true']
 print(sys.argv[1],'last button visible:',bool(last),'bounds:',last[0].get('bounds') if last else None)
 PY
