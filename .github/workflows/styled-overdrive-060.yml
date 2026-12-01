@@ -226,9 +226,11 @@ jobs:
           $px = @{}; for ($x=0;$x -lt $bm.Width;$x+=2){ for ($y=0;$y -lt $bm.Height;$y+=2){ $px[$bm.GetPixel($x,$y).ToArgb()] = 1 } }
           Write-Host ("distinct icon colours: " + $px.Count)
           if ($px.Count -lt 8) { throw "installed exe has no real icon" }
-          $p = Start-Process -FilePath $exe -ArgumentList '--remote-debugging-port=9333' -PassThru
+          $env:ELECTRON_ENABLE_LOGGING='1'; $p = Start-Process -FilePath $exe -ArgumentList '--remote-debugging-port=9333' -PassThru -RedirectStandardError evidence\app\app-stderr.log -RedirectStandardOutput evidence\app\app-stdout.log
           node apptest.js 2>&1 | Tee-Object -FilePath evidence\app\apptest.log
           $code = $LASTEXITCODE
+          Write-Host ("app process exited: " + $p.HasExited)
+          Get-Content evidence\app\app-stderr.log -Tail 40 -ErrorAction SilentlyContinue
           Add-Type -AssemblyName System.Windows.Forms
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
