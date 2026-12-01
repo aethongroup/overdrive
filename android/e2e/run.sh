@@ -27,14 +27,14 @@ tap_text "Overlay style"; sleep 1; shot 04-style-next
 tap_text "Overlay refresh"; sleep 1; shot 05-refresh-next
 # overlay permission flow: not granted yet
 tap_text "Show overlay"; sleep 3; shot 06-after-show-without-permission
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
-tap_text "Show overlay"; sleep 4
-adb shell input keyevent KEYCODE_HOME; sleep 3; shot 07-overlay-on-home
+# user flips the switch in Settings and comes back: overlay must start by itself
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; sleep 1
+adb shell am force-stop com.android.settings
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
+adb shell input keyevent KEYCODE_HOME; sleep 4; shot 07-overlay-on-home
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count.txt
-adb shell dumpsys window windows | grep -i "overdrive" | head -3 > $OUT/overlay-window.txt
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
+adb shell dumpsys window windows | grep -iE "overdrive.*(Overlay|Application)|TYPE_APPLICATION_OVERLAY" | head -5 > $OUT/overlay-window.txt
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
 tap_text "Overlay style"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 08-overlay-restyled
 adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2

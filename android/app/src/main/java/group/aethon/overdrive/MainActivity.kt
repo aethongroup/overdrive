@@ -92,6 +92,9 @@ class MainActivity : Activity() {
 
     private fun startOverlay() {
         if (!Settings.canDrawOverlays(this)) {
+            // Android needs the user to flip this switch in Settings. Remember we asked, and start the overlay when they come back.
+            getSharedPreferences("od", MODE_PRIVATE).edit().putBoolean("pendingOverlay", true).apply()
+            android.widget.Toast.makeText(this, "Turn on 'Allow display over other apps' for OVERDRIVE, then come back", android.widget.Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))); return
         }
         startForegroundService(Intent(this, OverlayService::class.java))
@@ -116,6 +119,13 @@ class MainActivity : Activity() {
             h.postDelayed(this, 2000)
         }
     }
-    override fun onResume() { super.onResume(); h.post(tick) }
+    override fun onResume() {
+        super.onResume(); h.post(tick)
+        val p = getSharedPreferences("od", MODE_PRIVATE)
+        if (p.getBoolean("pendingOverlay", false)) {
+            p.edit().putBoolean("pendingOverlay", false).apply()
+            if (Settings.canDrawOverlays(this)) startOverlay()
+        }
+    }
     override fun onPause() { super.onPause(); h.removeCallbacks(tick) }
 }

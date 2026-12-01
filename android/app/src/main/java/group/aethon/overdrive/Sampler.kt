@@ -78,7 +78,7 @@ class Sampler(private val ctx: Context) {
         for (i in 0 until Runtime.getRuntime().availableProcessors()) {
             try {
                 val t = File("/sys/devices/system/cpu/cpu$i/cpufreq/scaling_cur_freq").readText().trim().toLongOrNull()
-                if (t != null && t > 0) vals.add((t / 1000).toInt())
+                if (t != null && t >= 1000) vals.add((t / 1000).toInt())   // kHz -> MHz; ignore bogus tiny values
             } catch (e: Exception) { /* blocked on most phones */ }
         }
         return if (vals.isEmpty()) null else vals.max()
