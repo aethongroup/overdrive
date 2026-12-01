@@ -1,0 +1,104 @@
+name: OVERDRIVE CDP probe (debug)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/od-debug.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - combo: A-baked-all-switches
+            envset: '1'
+            args: ''
+          - combo: B-disable-gpu-only
+            envset: '0'
+            args: '--disable-gpu'
+          - combo: C-in-process-gpu-only
+            envset: '0'
+            args: '--in-process-gpu'
+          - combo: D-disable-gpu-plus-sandbox-off
+            envset: '0'
+            args: '--disable-gpu --disable-gpu-sandbox --disable-gpu-compositing'
+          - combo: E-single-process
+            envset: '0'
+            args: '--single-process'
+          - combo: F-no-flags-control
+            envset: '0'
+            args: ''
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: setup-OVERDRIVE
+          run-id: 46756091528
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install OVERDRIVE from the run-5 setup
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse | Select-Object -First 10 | ForEach-Object { Write-Host $_.FullName }
+          $env:AETHON_SETUP_DIR = "$env:RUNNER_TEMP\probe"
+          $env:AETHON_SETUP_NOLAUNCH = "1"
+          $env:AETHON_SETUP_AUTOCLOSE = "1"
+          $env:AETHON_SETUP_AUTO = "en"
+          $p = Start-Process -FilePath "$PWD\OVERDRIVE-Setup.exe" -PassThru
+          if (-not $p.WaitForExit(150000)) { $p.Kill(); throw "setup timed out" }
+          Write-Host "setup exit: $($p.ExitCode)"
+          if (-not (Test-Path "$env:RUNNER_TEMP\probe\OVERDRIVE.exe")) { throw "install missing" }
+      - name: Probe CDP responsiveness
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force probe-out | Out-Null
+          Set-Content -Path probe.js -Encoding utf8 -Value @'
+          const http=require('http'),WebSocket=require('ws');
+          const get=u=>new Promise((r,j)=>http.get(u,s=>{let d='';s.on('data',c=>d+=c);s.on('end',()=>r(d));}).on('error',j));
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const P=9333;
+          (async()=>{
+            let main=null;
+            for(let i=0;i<60;i++){try{main=JSON.parse(await get('http://127.0.0.1:'+P+'/json')).find(x=>x.type==='page'&&x.url.includes('index.html'));}catch(e){}if(main)break;await sleep(1000);}
+            console.log('main target:', main?main.url:'NONE');
+            if(!main){console.log('PROBE RESULT: NO WINDOW');process.exit(2);}
+            const v=JSON.parse(await get('http://127.0.0.1:'+P+'/json/version'));
+            const ws=new WebSocket(v.webSocketDebuggerUrl);
+            await new Promise(r=>ws.on('open',r));
+            let id=0;const pend={};
+            ws.on('message',m=>{m=JSON.parse(m);if(m.id&&pend[m.id])pend[m.id](m);});
+            const cmd=(method,params,sessionId)=>new Promise((res,rej)=>{const i=++id;pend[i]=res;setTimeout(()=>rej(new Error('timeout '+method)),25000);const m={id:i,method,params:params||{}};if(sessionId)m.sessionId=sessionId;ws.send(JSON.stringify(m));});
+            try{
+              const a=await cmd('Target.attachToTarget',{targetId:main.id,flatten:true});
+              const sid=a.result.sessionId;
+              const r=await cmd('Runtime.evaluate',{expression:'1+1',returnByValue:true},sid);
+              console.log('evaluate result:', JSON.stringify(r.result));
+              const t=await cmd('Runtime.evaluate',{expression:'document.title',returnByValue:true},sid);
+              console.log('page title:', JSON.stringify(t.result));
+              console.log('PROBE RESULT: RESPONSIVE');
+              process.exit(0);
+            }catch(e){console.log('PROBE RESULT: UNRESPONSIVE', String(e));process.exit(3);}
+          })();
+          '@
+          npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 1
+          $exe = "$env:RUNNER_TEMP\probe\OVERDRIVE.exe"
+          if ('${{ matrix.envset }}' -eq '1') { $env:AETHON_NOGPU = '1' } else { Remove-Item Env:AETHON_NOGPU -ErrorAction SilentlyContinue }
+          $argList = @('--remote-debugging-port=9333','--enable-logging','--log-file=probe-out\electron.log')
+          if ('${{ matrix.args }}' -ne '') { $argList += ('${{ matrix.args }}' -split ' ') }
+          Write-Host ("combo: ${{ matrix.combo }} | args: " + ($argList -join ' '))
+          $p = Start-Process -FilePath $exe -ArgumentList $argList -PassThru
+          node probe.js 2>&1 | Tee-Object -FilePath probe-out\probe.log
+          Write-Host ("probe exit code: " + $LASTEXITCODE)
+          Write-Host ("app alive after probe: " + (-not $p.HasExited))
+          Write-Host "--- electron.log tail ---"
+          Get-Content probe-out\electron.log -Tail 25 -ErrorAction SilentlyContinue
+          Get-Process | Where-Object { $_.ProcessName -eq 'OVERDRIVE' } | Stop-Process -Force -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.combo }}
+          path: probe-out
+          compression-level: 0
