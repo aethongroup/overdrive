@@ -26,7 +26,7 @@ UI=$OUT/ui.xml
 tap_text "Overlay style"; sleep 1; shot 04-style-next
 tap_text "Overlay refresh"; sleep 1; shot 05-refresh-next
 # overlay permission flow: not granted yet
-tap_text "Show overlay"; sleep 3; shot 06-after-show-without-permission
+adb shell input swipe 540 600 540 1600 200; sleep 1; tap_text "Show overlay"; sleep 3; shot 06-after-show-without-permission
 # user flips the switch in Settings and comes back: overlay must start by itself
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; sleep 1
 adb shell am force-stop com.android.settings
