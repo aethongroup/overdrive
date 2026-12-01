@@ -40,8 +40,30 @@ adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
 tap_text "Hide overlay"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 09-overlay-hidden
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count-after.txt
+
+# ---- scroll checks: small phone, landscape, every screen scrolled to the very end ----
+scroll_end(){ for i in 1 2 3 4 5 6; do adb shell input swipe 540 1500 540 200 250; done; sleep 1; }
+for mode in "small:480x854:240" "landscape:0:0"; do
+  name=${mode%%:*}; rest=${mode#*:}; size=${rest%%:*}; dens=${rest#*:}
+  if [ "$name" = small ]; then adb shell wm size $size; adb shell wm density $dens; else adb shell wm size reset; adb shell wm density reset; adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; fi
+  adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
+  W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); echo "scroll test $name $W"
+  shot scroll-$name-top
+  for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 300 700 300 100 200; done; sleep 1; shot scroll-$name-bottom
+  dump; python3 - $name <<'PY' >> $OUT/scroll-result.txt
+import sys,re,xml.etree.ElementTree as ET
+nodes=[n for n in ET.parse('out/ui.xml').iter('node')]
+txt=[(n.get('text') or '') for n in nodes]
+last=[n for n in nodes if 'overlay refresh' in (n.get('text') or '').lower()]
+scr=[n for n in nodes if n.get('scrollable')=='true']
+print(sys.argv[1],'last button visible:',bool(last),'bounds:',last[0].get('bounds') if last else None)
+PY
+done
+adb shell settings put system user_rotation 0; adb shell wm size reset; adb shell wm density reset
+cat $OUT/scroll-result.txt; grep -q "last button visible: True" $OUT/scroll-result.txt && ! grep -q "visible: False" $OUT/scroll-result.txt || echo "scroll:last button not reachable" >> $OUT/problems.txt
 adb logcat -d > $OUT/logcat.txt
 grep -E "FATAL EXCEPTION|ANR in group.aethon" $OUT/logcat.txt > $OUT/crashes.txt
 cat $OUT/overlay-window.txt $OUT/service-count.txt $OUT/service-count-after.txt $OUT/crashes.txt $OUT/problems.txt 2>/dev/null
 [ -s $OUT/crashes.txt ] && exit 2
+[ -s $OUT/problems.txt ] && exit 3
 exit 0
