@@ -13,24 +13,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - combo: A-baked-all-switches
-            envset: '1'
-            args: ''
-          - combo: B-disable-gpu-only
+          - combo: G-invoker-disable-gpu
             envset: '0'
+            invoker: '1'
             args: '--disable-gpu'
-          - combo: C-in-process-gpu-only
+          - combo: H-invoker-no-flags
             envset: '0'
-            args: '--in-process-gpu'
-          - combo: D-disable-gpu-plus-sandbox-off
-            envset: '0'
-            args: '--disable-gpu --disable-gpu-sandbox --disable-gpu-compositing'
-          - combo: E-single-process
-            envset: '0'
-            args: '--single-process'
-          - combo: F-no-flags-control
-            envset: '0'
+            invoker: '1'
             args: ''
+          - combo: I-invoker-in-process-gpu
+            envset: '0'
+            invoker: '1'
+            args: '--in-process-gpu'
+          - combo: J-invoker-baked-guard
+            envset: '1'
+            invoker: '1'
+            args: ''
+          - combo: K-invoker-swiftshader
+            envset: '0'
+            invoker: '1'
+            args: '--use-gl=angle --use-angle=swiftshader'
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -86,6 +88,7 @@ jobs:
           npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 1
           $exe = "$env:RUNNER_TEMP\probe\OVERDRIVE.exe"
           if ('${{ matrix.envset }}' -eq '1') { $env:AETHON_NOGPU = '1' } else { Remove-Item Env:AETHON_NOGPU -ErrorAction SilentlyContinue }
+          if ('${{ matrix.invoker }}' -eq '1') { $env:__COMPAT_LAYER = 'RunAsInvoker'; Write-Host 'RunAsInvoker set' }
           $argList = @('--remote-debugging-port=9333','--enable-logging','--log-file=probe-out\electron.log')
           if ('${{ matrix.args }}' -ne '') { $argList += ('${{ matrix.args }}' -split ' ') }
           Write-Host ("combo: ${{ matrix.combo }} | args: " + ($argList -join ' '))
