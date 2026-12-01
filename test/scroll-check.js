@@ -1,6 +1,6 @@
 // Electron scroll check: for each tab, a small window must be able to scroll to the end of the content.
 const {app,BrowserWindow}=require('electron');const path=require('path');const fs=require('fs');
-app.commandLine.appendSwitch('no-sandbox');
+app.commandLine.appendSwitch('no-sandbox');app.on('window-all-closed',()=>{});
 app.whenReady().then(async()=>{
   const out=[];let fail=false;fs.mkdirSync('out',{recursive:true});
   for(const [W,H] of [[900,600],[1180,760]]){

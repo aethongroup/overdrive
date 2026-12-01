@@ -9,6 +9,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: xvfb-run -a -s "-screen 0 1280x800x24" npx electron --no-sandbox --disable-gpu test/scroll-check.js
+      - run: test -s out/scroll.json && cat out/scroll.json | head -80
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: scroll-out, path: out }
