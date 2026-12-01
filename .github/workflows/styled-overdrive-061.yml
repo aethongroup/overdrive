@@ -1,0 +1,351 @@
+name: AETHON Setup Styled release OVERDRIVE desktop 0.6.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/styled-overdrive-061.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: OVERDRIVE
+            src: 17m3tHh-t6iGrH6GlPWW6ZXKXBkfEO_8H
+            ver: 0.6.1
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the real installer (payload)
+        shell: bash
+        run: |
+          set -e
+          mkdir -p work
+          curl -sL 'https://drive.google.com/uc?export=download&id=${{ matrix.src }}' -o src.tgz
+          tar -xzf src.tgz -C work --strip-components=1
+          (cd work && npm install && npm test)
+          mkdir -p work/vendor
+          url=$(curl -s https://api.github.com/repos/GameTechDev/PresentMon/releases/latest | grep browser_download_url | grep -i 'PresentMon-.*x64.exe' | head -1 | cut -d '"' -f4)
+          if [ -n "$url" ]; then curl -L "$url" -o work/vendor/PresentMon.exe; fi
+          ls -l work/vendor
+          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --win nsis --x64 --publish never -c.nsis.artifactName=${{ matrix.p }}-Payload.exe) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
+          ls -l work/dist
+          du -sb work/dist/win-unpacked | cut -f1 > unpacked.size
+          cat unpacked.size
+      - name: Build the styled setup host
+        shell: bash
+        run: |
+          set -e
+          curl -sL 'https://drive.google.com/uc?export=download&id=1tiGxCHQ3PRUbIYiTcEvuQid1j3XE_k98' -o kit.tgz
+          tar -xzf kit.tgz
+          python3 -c "import json,os;p='ui/styles/index.json';k=['minimal-light','dark-glass','neon-cyber','windows-fluent','bold-type','terminal'];assert all(os.path.isdir('ui/styles/'+x) for x in k);json.dump(k,open(p,'w'));print('SETUP STYLE POOL (exactly',len(k),'):',k)"
+          cd host
+          dotnet build -c Release -o out0 2>&1 | tail -15
+          mkdir -p res
+          cp out0/Microsoft.Web.WebView2.Core.dll out0/Microsoft.Web.WebView2.WinForms.dll res/
+          L=$(ls ~/.nuget/packages/microsoft.web.webview2/*/runtimes/win-x64/native/WebView2Loader.dll | tail -1) || true
+          [ -z "$L" ] && L=$(find out0 -name WebView2Loader.dll | head -1)
+          echo "loader: $L"
+          cp "$L" res/WebView2Loader.dll
+          cp ../work/dist/${{ matrix.p }}-Payload.exe res/payload.exe
+          SIZE=$(cat ../unpacked.size)
+          printf '{"product":"${{ matrix.p }}","tagline":"by AETHON","publisher":"AETHON Technology Group","descriptor":"","exe":"${{ matrix.p }}.exe","dir":"${{ matrix.p }}","size":%s}' "$SIZE" > res/meta.json
+          python -c "
+          import zipfile,os
+          z=zipfile.ZipFile('res/ui.zip','w',zipfile.ZIP_DEFLATED)
+          for r,d,f in os.walk('../ui'):
+              for n in f:
+                  p=os.path.join(r,n); z.write(p,os.path.relpath(p,'../ui').replace(os.sep,'/'))
+          z.close()"
+          dotnet build -c Release -o out1 2>&1 | tail -8
+          cp out1/AethonSetup.exe ../${{ matrix.p }}-Setup.exe
+          ls -l ../${{ matrix.p }}-Setup.exe
+      - name: Run the setup three times
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $styles = @()
+          foreach ($i in 1,2,3) {
+            $env:AETHON_SETUP_SHOTS = "$PWD\evidence\run$i"
+            $env:AETHON_SETUP_DIR = "$env:RUNNER_TEMP\inst$i"
+            $env:AETHON_SETUP_NOLAUNCH = "1"
+            $env:AETHON_SETUP_AUTOCLOSE = "1"
+            $env:AETHON_SETUP_AUTO = @("ar","ja","es")[$i-1]
+            $p = Start-Process -FilePath "$PWD\${{ matrix.p }}-Setup.exe" -PassThru
+            if (-not $p.WaitForExit(120000)) {
+              Write-Host "run $i timed out"
+              Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+              $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+              New-Item -ItemType Directory -Force "evidence\run$i" | Out-Null
+              $bmp.Save("$PWD\evidence\run$i\hang-screen.png")
+              Get-Process | Where-Object { $_.ProcessName -match "Setup|Payload|payload|AethonSetup" } | ForEach-Object { Write-Host "proc" $_.ProcessName $_.Id }
+              $p.Kill()
+            }
+            if (Test-Path "$env:TEMP\aethon-setup-log.txt") { Write-Host "--- host log"; Get-Content "$env:TEMP\aethon-setup-log.txt"; Remove-Item "$env:TEMP\aethon-setup-log.txt" }
+            Write-Host "run $i exit code: $($p.ExitCode)"
+            Write-Host ("installed exe exists: " + (Test-Path "$env:RUNNER_TEMP\inst$i\${{ matrix.p }}.exe"))
+            Get-ChildItem "evidence\run$i" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.Name $_.Length }
+            if (Test-Path "$env:TEMP\aethon-setup-error.txt") { Get-Content "$env:TEMP\aethon-setup-error.txt" }
+            if ($p.ExitCode -ne 0 -or -not (Test-Path "$env:RUNNER_TEMP\inst$i\${{ matrix.p }}.exe")) { throw "run $i failed" }
+            $shots = Get-ChildItem "evidence\run$i" -Filter "*-c-done.png" -ErrorAction SilentlyContinue
+            if (-not $shots) { throw "run $i has no done screenshot" }
+            foreach ($w in "w-language","w-folder") { if (-not (Get-ChildItem "evidence\run$i" -Filter "*-$w*.png" -ErrorAction SilentlyContinue)) { throw "run $i missing wizard shot $w" } }
+            $want = @("ar","ja","es")[$i-1]; $got = (Get-Content "$env:RUNNER_TEMP\inst$i\setup-language.txt" -ErrorAction SilentlyContinue)
+            Write-Host "wizard language chosen: $got"
+            if ($got -ne $want) { throw "wizard language not applied: wanted $want got $got" }
+            $styles += ($shots[0].Name -replace '-c-done.png','')
+          }
+          Write-Host ("styles: " + ($styles -join ", "))
+          if ($styles[0] -eq $styles[1] -or $styles[1] -eq $styles[2]) { throw "same style twice in a row" }
+          Write-Host "last style file:"; Get-Content "$env:LOCALAPPDATA\AETHON\setup-last-style.txt"
+      - name: Update over the previous version (0.5.0 then 0.6.1, same folder)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence\update | Out-Null
+          $old = "$PWD\OVERDRIVE-old-Setup.exe"
+          Invoke-WebRequest -Uri "https://github.com/aethongroup/overdrive/releases/download/v0.5.0/OVERDRIVE-Setup-0.5.0.exe" -OutFile $old
+          $dir = "$env:RUNNER_TEMP\upd"
+          $env:AETHON_SETUP_DIR = $dir; $env:AETHON_SETUP_NOLAUNCH = "1"; $env:AETHON_SETUP_AUTOCLOSE = "1"; $env:AETHON_SETUP_SHOTS = ""
+          $env:AETHON_SETUP_AUTO = "en"
+          $p = Start-Process -FilePath $old -ArgumentList "/S","/D=$dir" -PassThru; if (-not $p.WaitForExit(150000)) { $p.Kill(); throw "old setup timed out" }
+          Write-Host "old installer exit: $($p.ExitCode)"
+          $uk = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall","HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+          function Entries { Get-ChildItem $uk -ErrorAction SilentlyContinue | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like "OVERDRIVE*" } }
+          function Fp { $f = if (Test-Path "$dir\resources\app.asar") { "$dir\resources\app.asar" } else { "$dir\resources\app\src\main.js" }; (Get-FileHash $f).Hash.Substring(0,12) }
+          Get-ChildItem $dir -ErrorAction SilentlyContinue | Select-Object -First 15 | ForEach-Object { Write-Host "old dir: $($_.Name)" }
+          $e0 = @(Entries)
+          if (-not (Test-Path "$dir\OVERDRIVE.exe")) { throw "old build not installed into $dir" }
+          $oldVer = "dv=" + (($e0 | ForEach-Object { $_.DisplayVersion }) -join ",") + " fp=" + (Fp)
+          New-Item -ItemType Directory -Force "$env:APPDATA\OVERDRIVE" | Out-Null
+          Set-Content "$env:APPDATA\OVERDRIVE\update-marker.txt" "keep-me"
+          $env:AETHON_SETUP_AUTO = "es"
+          $p = Start-Process -FilePath "$PWD\OVERDRIVE-Setup.exe" -PassThru; if (-not $p.WaitForExit(150000)) { $p.Kill(); throw "new setup timed out" }
+          $e1 = @(Entries)
+          $newVer = "dv=" + (($e1 | ForEach-Object { $_.DisplayVersion }) -join ",") + " fp=" + (Fp)
+          $marker = Test-Path "$env:APPDATA\OVERDRIVE\update-marker.txt"
+          $r = "old=$oldVer new=$newVer entriesAfterOld=$($e0.Count) entriesAfterNew=$($e1.Count) markerKept=$marker setupLanguageFile=$(Get-Content $dir\setup-language.txt)"
+          Write-Host $r
+          $r | Set-Content evidence\update\update-result.txt
+          if ($e1.Count -ne 1) { throw "expected exactly one Apps entry after update, got $($e1.Count)" }
+          if ($newVer -eq $oldVer) { throw "app was not updated: $newVer" }
+          if (-not $marker) { throw "user data was lost on update" }
+      - name: Test the installed app (title bar, every tab, overlay, hotkeys, games, close)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence\app | Out-Null
+          Set-Content -Path apptest.js -Encoding utf8 -Value @'
+          let DONE=false;process.on('exit',c=>{if(!DONE&&c===0){console.log('FAIL: exited before completion');process.exitCode=1;}});
+          const http=require('http'),WebSocket=require('ws'),fs=require('fs'),cp=require('child_process');
+          const get=u=>new Promise((r,j)=>http.get(u,s=>{let d='';s.on('data',c=>d+=c);s.on('end',()=>r(d));}).on('error',j));
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const fail=m=>{console.log('FAIL: '+m);process.exit(1);};
+          const P=9333;
+          async function conn(url){const ws=new WebSocket(url);ws.on('error',e=>{console.log('WS ERR '+e);process.exit(1);});ws.on('close',()=>console.log('WS CLOSE'));await new Promise(r=>ws.on('open',r));console.log('WS OPEN');let id=0;const pend={};
+            ws.on('message',m=>{m=JSON.parse(m);if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id];}});
+            const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}));});
+            const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.result&&r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0,300));return r.result.result.value;};
+            const shot=async n=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('evidence/app/'+n+'.png',Buffer.from(r.result.data,'base64'));};
+            return {send,ev,shot};}
+          const pages=async()=>JSON.parse(await get('http://127.0.0.1:'+P+'/json')).filter(x=>x.type==='page');
+          const keys=(k)=>cp.execSync('powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait(\''+k+'\')"');
+          const procs=(n)=>cp.execSync('powershell -NoProfile -Command "(Get-Process -Name '+n+' -ErrorAction SilentlyContinue | Measure-Object).Count"').toString().trim();
+          const R={};const ok=(k,v)=>{R[k]=v;console.log('CHECK '+k+': '+(typeof v==='string'?v:JSON.stringify(v)));};
+          (async()=>{
+            let main;
+            for(let i=0;i<90;i++){try{main=(await pages()).find(x=>x.url.includes('index.html'));if(main)break;}catch(e){}await sleep(1000);}
+            if(!main)fail('no main window');
+            ok('page-url',main.url); if(!main.url.startsWith('file:'))fail('not a local file');
+            const v=JSON.parse(await get('http://127.0.0.1:'+P+'/json/version'));
+            const bsend=(()=>{const cpx=require('child_process');const PORT=9333;
+          const hdr=['Add-Type @"','using System;using System.Runtime.InteropServices;','public struct R2{public int L,T,Rt,B;}','public class W{[DllImport("user32.dll")]public static extern bool IsZoomed(IntPtr h);[DllImport("user32.dll")]public static extern bool IsIconic(IntPtr h);[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int c);[DllImport("user32.dll")]public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int hh,bool r);[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,ref R2 r);}','"@','$op=(Get-NetTCPConnection -LocalPort '+PORT+' -State Listen -ErrorAction SilentlyContinue|Select-Object -First 1).OwningProcess','$h=(Get-Process -Id $op).MainWindowHandle'];
+          const run=(lines)=>cpx.execSync('powershell -NoProfile -EncodedCommand '+Buffer.from(hdr.concat(lines).join('\n'),'utf16le').toString('base64')).toString().trim();
+          const rd=()=>{const o=run(['$r=New-Object R2','[void][W]::GetWindowRect($h,[ref]$r)','$st="normal";if([W]::IsIconic($h)){$st="minimized"}elseif([W]::IsZoomed($h)){$st="maximized"}','Write-Output ("$st "+$r.L+" "+$r.T+" "+($r.Rt-$r.L)+" "+($r.B-$r.T))']).split(' ');return {windowState:o[0],left:+o[1],top:+o[2],width:+o[3],height:+o[4]};};
+          return async(method,params={})=>{if(method==='Browser.getWindowForTarget')return {id:0,result:{windowId:1,bounds:rd()}};
+          if(method==='Browser.setWindowBounds'){const b=params.bounds||{};const L=[];if(b.windowState==='maximized')L.push('[void][W]::ShowWindow($h,3)');else if(b.windowState==='minimized')L.push('[void][W]::ShowWindow($h,6)');else{L.push('[void][W]::ShowWindow($h,9)');if(b.width)L.push('[void][W]::MoveWindow($h,'+(b.left||0)+','+(b.top||0)+','+b.width+','+b.height+',$true)');}
+          run(L);await new Promise(r=>setTimeout(r,500));return {id:0,result:{}};}
+          return {id:0,error:{message:'unsupported '+method}};};})();
+            const B={send:bsend};console.log('B ready');
+            const C=await conn(main.webSocketDebuggerUrl);
+            const win=async()=>{const w=await B.send('Browser.getWindowForTarget',{targetId:main.id});return w.result;};
+            const setb=async b=>{const w=await win();await B.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:b});await sleep(1200);};
+            console.log('C ready');await C.send('Page.enable');console.log('page enabled'); await sleep(5000);
+            await C.shot('01-start');
+            // title bar
+            const tb=JSON.parse(await C.ev('JSON.stringify({wc:!!document.querySelector(".wc"),drag:getComputedStyle(document.querySelector(".tb")).webkitAppRegion,btns:[...document.querySelectorAll(".wc button")].map(b=>[b.title,b.getBoundingClientRect().width,b.getBoundingClientRect().height]),dots:document.querySelectorAll(".dot").length,brand:document.querySelector(".brand").innerText.replace(/\\n/g," ")})'));
+            ok('title-bar',tb); if(!tb.wc||tb.drag!=='drag'||tb.btns.length!==3||tb.dots!==0)fail('custom title bar wrong');
+            let w0=await win(); ok('window-start',w0.bounds.windowState); if(w0.bounds.windowState!=='normal')fail('not normal at start');
+            await C.ev('document.getElementById("wMax").click()');await sleep(1800);
+            let w1=await win(); ok('after-max',w1.bounds.windowState); if(w1.bounds.windowState!=='maximized')fail('max button');
+            await C.shot('02-maximized');
+            await C.ev('document.getElementById("wMax").click()');await sleep(1800);
+            let w2=await win(); ok('after-restore',w2.bounds.windowState); if(w2.bounds.windowState!=='normal')fail('restore button');
+            await C.ev('document.getElementById("wMin").click()');await sleep(1800);
+            let w3=await win(); ok('after-min',w3.bounds.windowState); if(w3.bounds.windowState!=='minimized')fail('min button');
+            await setb({windowState:'normal'}); if((await win()).bounds.windowState!=='normal')fail('restore from minimized');
+            // live monitor data
+            await sleep(4000);
+            const mon=JSON.parse(await C.ev('JSON.stringify({cpu:document.getElementById("cpuL").textContent,ram:document.getElementById("ramL").textContent,cpuN:document.getElementById("cpuN").textContent})'));
+            ok('monitor-live',mon); if(/^-+$/.test(mon.cpu.trim()))fail('CPU readout never updated');
+            // every tab at two window sizes: reachable, scrolls to the end, no sideways overflow
+            const tabs=JSON.parse(await C.ev('JSON.stringify([...document.querySelectorAll("nav button[data-t]")].map(b=>b.dataset.t))'));
+            ok('tabs',tabs);
+            for(const [W,H] of [[900,600],[1180,760]]){
+              await setb({windowState:'normal',left:40,top:40,width:W,height:H});
+              for(const t of tabs){
+                await C.ev('[...document.querySelectorAll("nav button[data-t]")].find(b=>b.dataset.t==="'+t+'").click()');await sleep(700);
+                const r=JSON.parse(await C.ev('(()=>{const e=document.scrollingElement;e.scrollTo(0,1e7);const tab=document.querySelector(".tab.on");return JSON.stringify({id:tab&&tab.id,vis:!!(tab&&tab.offsetParent),tall:e.scrollHeight>innerHeight+2,atEnd:Math.round(e.scrollTop)>=e.scrollHeight-innerHeight-2,hx:e.scrollWidth>innerWidth+1,navHx:document.querySelector("nav").scrollWidth>document.querySelector("nav").clientWidth+1,tbH:document.querySelector(".tb").getBoundingClientRect().height})})()'));
+                console.log(W+'x'+H+' '+t+' '+JSON.stringify(r));
+                if(!r.vis||r.id!==t)fail(t+' tab not shown'); if(r.tall&&!r.atEnd)fail(W+'x'+H+' '+t+' cannot scroll to end'); if(r.hx)fail(W+'x'+H+' '+t+' sideways overflow');
+                await C.ev('document.scrollingElement.scrollTo(0,0)');
+                if(t==='fps'||t==='games'||t==='prof')await C.shot('tab-'+W+'-'+t);
+              }
+            }
+            ok('tabs-all-scroll','pass');
+            await setb({windowState:'normal',left:40,top:40,width:1180,height:760});
+            // overlay + hotkeys
+            await C.ev('document.querySelector("nav button[data-t=fps]").click()');await sleep(500);
+            const ovCount=async()=>(await pages()).filter(x=>x.url.includes('overlay.html')).length;
+            await C.ev('document.getElementById("ovOn").click()');
+            let n=0;for(let i=0;i<20&&!n;i++){await sleep(500);n=await ovCount();}
+            ok('overlay-open-by-button',n); if(!n)fail('overlay window did not open');
+            const ov=(await pages()).find(x=>x.url.includes('overlay.html')); const O=await conn(ov.webSocketDebuggerUrl); await sleep(2500); await O.shot('overlay-window');
+            ok('overlay-text',await O.ev('document.body.innerText.replace(/\\n/g," | ").slice(0,160)'));
+            keys('^+f');await sleep(1800); let n2=await ovCount(); ok('hotkey-ctrl-shift-F-hide',n2); if(n2!==0)fail('Ctrl+Shift+F did not hide overlay');
+            keys('^+f');await sleep(2500); let n3=await ovCount(); ok('hotkey-ctrl-shift-F-show',n3); if(n3!==1)fail('Ctrl+Shift+F did not show overlay');
+            const th0=await C.ev('od.themes().then(x=>x.settings.theme)'); keys('^+t'); await sleep(1500); const th1=await C.ev('od.themes().then(x=>x.settings.theme)');
+            ok('hotkey-ctrl-shift-T-theme',th0+' -> '+th1); if(th0===th1)fail('Ctrl+Shift+T did not change style');
+            await C.ev('document.getElementById("ovOff").click()');await sleep(1500); ok('overlay-hide-by-button',await ovCount());
+            // games library: real Add dialog, real Launch
+            await C.ev('document.querySelector("nav button[data-t=games]").click()');await sleep(600);
+            cp.exec('powershell -NoProfile -Command "Add-Type -AssemblyName Microsoft.VisualBasic,System.Windows.Forms; Start-Sleep 5; try{[Microsoft.VisualBasic.Interaction]::AppActivate(\'Add a game\')}catch{}; Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait(\'C:\\Windows\\System32\\notepad.exe\'); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait(\'{ENTER}\')"');
+            await C.ev('document.getElementById("libAdd").click()');
+            let g=0;for(let i=0;i<50&&!g;i++){await sleep(500);g=await C.ev('document.querySelectorAll("#libList .it").length');}
+            ok('games-added-via-dialog',g); await C.shot('games-added'); if(!g)fail('game was not added through the Add dialog');
+            ok('games-row-text',await C.ev('document.querySelector("#libList .it").innerText.replace(/\\n/g," | ")'));
+            const before=procs('notepad'); await C.ev('[...document.querySelectorAll("#libList .it button")].find(b=>b.textContent==="Launch").click()');
+            let after=before;for(let i=0;i<20&&after===before;i++){await sleep(500);after=procs('notepad');}
+            ok('game-launched-process-count',before+' -> '+after+' / msg: '+await C.ev('document.getElementById("libMsg").textContent')); if(after===before)fail('launched game process did not start');
+            cp.execSync('powershell -NoProfile -Command "Stop-Process -Name notepad -Force -ErrorAction SilentlyContinue"');
+            await C.ev('[...document.querySelectorAll("#libList .it button")].find(b=>b.textContent==="Remove").click()');await sleep(1000);
+            ok('games-removed',await C.ev('document.getElementById("libList").innerText')); 
+            // close button really closes
+            await C.shot('99-before-close');
+            await C.ev('document.getElementById("wClose").click()');
+            let gone=false;for(let i=0;i<20;i++){await sleep(1000);if(procs('OVERDRIVE')==='0'){gone=true;break;}}
+            ok('close-button-closes-app',gone); if(!gone)fail('close button did not close the app');
+            fs.writeFileSync('evidence/app/report.json',JSON.stringify(R,null,1));
+            DONE=true;console.log('APPTEST PASS');process.exit(0);
+          })().catch(e=>fail(String(e)));
+          
+          '@
+          npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 2
+          $exe = "$env:RUNNER_TEMP\upd\OVERDRIVE.exe"
+          if (-not (Test-Path $exe)) { throw "installed exe missing" }
+          Add-Type -AssemblyName System.Drawing
+          $ic = [System.Drawing.Icon]::ExtractAssociatedIcon($exe)
+          $bm = $ic.ToBitmap(); $bm.Save("$PWD\evidence\app\exe-icon.png")
+          Write-Host ("exe icon size: " + $bm.Width + "x" + $bm.Height)
+          $px = @{}; for ($x=0;$x -lt $bm.Width;$x+=2){ for ($y=0;$y -lt $bm.Height;$y+=2){ $px[$bm.GetPixel($x,$y).ToArgb()] = 1 } }
+          Write-Host ("distinct icon colours: " + $px.Count)
+          if ($px.Count -lt 8) { throw "installed exe has no real icon" }
+          $env:AETHON_NOGPU = "1"  # CI runner has no GPU; the guard in main.js is a no-op unless this is set
+          $p = Start-Process -FilePath $exe -ArgumentList '--remote-debugging-port=9333','--disable-gpu','--enable-logging','--log-file=evidence\app\electron.log' -PassThru
+          node apptest.js 2>&1 | Tee-Object -FilePath evidence\app\apptest.log
+          $code = $LASTEXITCODE
+          Write-Host ("app process exited: " + $p.HasExited)
+          Get-Content evidence\app\electron.log -Tail 40 -ErrorAction SilentlyContinue
+          Add-Type -AssemblyName System.Windows.Forms
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\evidence\app\desktop-screen.png")
+          Get-Process | Where-Object { $_.ProcessName -eq 'OVERDRIVE' } | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($code -ne 0) { throw "app test failed" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-${{ matrix.p }}
+          path: |
+            ${{ matrix.p }}-Setup.exe
+            evidence
+          compression-level: 0
+      - name: Publish evidence branch
+        if: always()
+        shell: bash
+        run: |
+          set -e
+          git config user.name "aethon-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan od061-evidence-${{ matrix.p }}
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p ev && cp -r evidence/* ev/ 2>/dev/null || true
+          git add ev
+          git commit -m "installer evidence" || exit 0
+          git push -f origin od061-evidence-${{ matrix.p }}
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: OVERDRIVE
+            src: 17m3tHh-t6iGrH6GlPWW6ZXKXBkfEO_8H
+            ver: 0.6.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build Linux packages
+        run: |
+          set -e
+          mkdir -p work out
+          curl -sL 'https://drive.google.com/uc?export=download&id=${{ matrix.src }}' -o src.tgz
+          tar -xzf src.tgz -C work --strip-components=1
+          (cd work && npm install)
+          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --linux AppImage deb --publish never) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
+          cp work/dist/*.AppImage work/dist/*.deb out/
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.p }}
+          path: out/*
+          compression-level: 0
+  publish:
+    needs: [build, linux]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: OVERDRIVE
+            tag: od-v0.6.1
+            ver: 0.6.1
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: setup-${{ matrix.p }}
+          path: win
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-${{ matrix.p }}
+          path: lin
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -lR win lin | head -30
+          test -f win/${{ matrix.p }}-Setup.exe
+          if [ "$(gh release view od-v0.6.1 --repo ${{ github.repository }} --json isDraft -q .isDraft 2>/dev/null)" = "true" ]; then gh release delete od-v0.6.1 --repo ${{ github.repository }} --yes; fi
+          gh release create ${{ matrix.tag }} --draft win/${{ matrix.p }}-Setup.exe lin/*.AppImage lin/*.deb --repo ${{ github.repository }} --title "${{ matrix.p }} Desktop v${{ matrix.ver }}" --notes "OVERDRIVE v0.6.1 for Windows and Linux. A real desktop app with a custom title bar, live hardware monitor, FPS overlay with hotkeys, benchmark, profiles and a games library. Windows Setup (a random style out of six each run, language and folder pages) plus Linux AppImage and deb. Free. Tested on a Windows CI runner (installs, every tab, overlay, hotkeys, add and launch a game, window buttons) and built on Ubuntu; not tested on a physical gaming PC, and GPU controls need a supported NVIDIA card. Unsigned: Windows SmartScreen may warn (More info, Run anyway). No macOS build in this release."
