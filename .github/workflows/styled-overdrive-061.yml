@@ -289,7 +289,7 @@ jobs:
             const C=await conn(main.id);
             await C.send('Page.enable'); await sleep(5000);
             await C.shot('01-start');
-            const tb=JSON.parse(await C.ev('JSON.stringify({wc:!!document.querySelector(".wc"),drag:getComputedStyle(document.querySelector(".tb")).webkitAppRegion,btns:[...document.querySelectorAll(".wc button")].map(b=>[b.title,b.getBoundingClientRect().width]),brand:document.querySelector(".brand").innerText.replace(/\n/g," ")})'));
+            const tb=JSON.parse(await C.ev('JSON.stringify({wc:!!document.querySelector(".wc"),drag:getComputedStyle(document.querySelector(".tb")).webkitAppRegion,btns:[...document.querySelectorAll(".wc button")].map(b=>[b.title,b.getBoundingClientRect().width]),brand:document.querySelector(".brand").innerText.replace(/\\n/g," ")})'));
             ok('title-bar',tb); if(!tb.wc||tb.drag!=='drag'||tb.btns.length!==3)fail('custom title bar wrong');
             // maximize / restore via the custom title bar buttons, verified from the renderer
             const ow=()=>C.ev('window.outerWidth');
@@ -334,7 +334,7 @@ jobs:
             let n=0;for(let i=0;i<20&&!n;i++){await sleep(500);n=await ovCount();}
             ok('overlay-open-by-button',n); if(!n)fail('overlay window did not open');
             const ov=(await pages()).find(x=>x.url.includes('overlay.html')); const O=await conn(ov.id); await sleep(2500); await O.shot('overlay-window');
-            ok('overlay-text',await O.ev('document.body.innerText.replace(/\n/g," | ").slice(0,160)'));
+            ok('overlay-text',await O.ev('document.body.innerText.replace(/\\n/g," | ").slice(0,160)'));
             sh('xdotool key ctrl+shift+f'); await sleep(1800); let n2=await ovCount(); ok('hotkey-hide',n2); if(n2!==0)fail('Ctrl+Shift+F did not hide overlay');
             sh('xdotool key ctrl+shift+f'); await sleep(2500); let n3=await ovCount(); ok('hotkey-show',n3); if(n3!==1)fail('Ctrl+Shift+F did not show overlay');
             const th0=await C.ev('od.themes().then(x=>x.settings.theme)'); sh('xdotool key ctrl+shift+t'); await sleep(1500);
