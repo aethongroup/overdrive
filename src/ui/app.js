@@ -118,7 +118,7 @@ async function loadGames() {
   if (!g.length) { l.textContent = 'No games yet.'; l.className = 'glist sub'; return; } l.className = 'glist';
   g.forEach((x) => {
     const r = document.createElement('div'); r.className = 'it';
-    const n = document.createElement('span'); n.textContent = x.name + '  ' + x.path; n.title = x.path;
+    const n = document.createElement('span'); const nb = document.createElement('b'); nb.textContent = x.name; const np = document.createElement('div'); np.className = 'sub'; np.textContent = x.path; n.append(nb, np); n.title = x.path;
     const b = document.createElement('span');
     const run = document.createElement('button'); run.className = 'act'; run.textContent = 'Launch'; run.onclick = async () => { const m = await od.gameLaunch(x.path); $('libMsg').textContent = m.ok ? 'Launched ' + x.name : (m.error || 'Could not launch'); };
     const del = document.createElement('button'); del.className = 'ghost'; del.textContent = 'Remove'; del.onclick = async () => { await od.gameRemove(x.path); loadGames(); };
