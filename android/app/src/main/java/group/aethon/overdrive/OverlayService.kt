@@ -39,7 +39,7 @@ class OverlayService : Service() {
             if (r.powerW != null) sb.append("  ${fmt(r.powerW, "W", 1)}")
             if (r.cpuPct != null) sb.append("\nCPU ${r.cpuPct}%")
             if (r.fgApp != null) sb.append("\nAPP ${r.fgApp}")
-            if (r.headroomPct != null) sb.append("\nTHERM ${r.headroomPct}% " + tr("of limit"))
+            if (r.headroomPct != null) sb.append("\nTHERM ${r.headroomPct}% of limit")
             if (r.ramTotalMb > 0) sb.append("\nRAM ${r.ramUsedMb * 100 / r.ramTotalMb}%")
             sb.append("\nNET ↓${fmt(r.rxKBs, "", 0)} ↑${fmt(r.txKBs, "", 0)} KB/s")
             v.text = sb.toString()
@@ -61,10 +61,10 @@ class OverlayService : Service() {
 
     private fun notification(): Notification {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("od", tr("REDLINE overlay"), NotificationManager.IMPORTANCE_MIN))
-        return Notification.Builder(this, "od").setContentTitle(tr("REDLINE overlay is on")).setContentText(tr("Open the app to turn it off"))
+        nm.createNotificationChannel(NotificationChannel("od", "REDLINE overlay", NotificationManager.IMPORTANCE_MIN))
+        return Notification.Builder(this, "od").setContentTitle("REDLINE overlay is on").setContentText("Open the app to turn it off")
             .setSmallIcon(android.R.drawable.ic_menu_info_details)
-            .addAction(Notification.Action.Builder(null, tr("Turn off"), android.app.PendingIntent.getService(this, 0,
+            .addAction(Notification.Action.Builder(null, "Turn off", android.app.PendingIntent.getService(this, 0,
                 Intent(this, OverlayService::class.java).setAction("STOP"), android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build()
     }
 

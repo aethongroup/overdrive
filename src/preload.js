@@ -5,8 +5,7 @@ contextBridge.exposeInMainWorld('od', {
   info: inv('info'), caps: inv('caps'), bench: inv('bench'), profiles: inv('profiles'), saveProfile: inv('profile-save'), applyProfile: inv('profile-apply'),
   gpuPower: inv('gpu-power'), gpuReset: inv('gpu-reset'), gpuLock: inv('gpu-lock'), overlay: inv('overlay'), themes: inv('themes'), setOverlay: inv('overlay-set'),
   preset: inv('preset'), move: inv('move'), logStart: inv('log-start'), logStop: inv('log-stop'), logOpen: inv('log-open'), assign: inv('assign'),
-  perms: inv('perms'), permOpen: inv('perm-open'),  games: inv('games'), gameAdd: inv('game-add'), gameRemove: inv('game-remove'), gameLaunch: inv('game-launch'),
+  win: (c) => ipcRenderer.send('win:cmd', c), games: inv('games'), gameAdd: inv('game-add'), gameRemove: inv('game-remove'), gameLaunch: inv('game-launch'),
   onSample: on('sample'), onBenchStep: on('bench-step'), onTheme: on('theme'), onSettings: on('settings'), onMove: on('movemode'), onLog: on('log-state'),
-  onGame: on('game'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state'),
-  winMin: inv('win-min'), winMax: inv('win-max'), winClose: inv('win-close'), onWinState: on('win-state')
+  onGame: on('game'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state')
 });

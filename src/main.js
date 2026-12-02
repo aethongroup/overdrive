@@ -6,26 +6,7 @@ const engine = require('./engine');
 const profiles = require('./profiles');
 const themes = require('./themes');
 const { PRESETS } = require('./presets');
-const { systemPreferences, Notification } = require('electron');
-const PERMS = [
-  ['camera', 'Camera', 'ms-settings:privacy-webcam', 'media'], ['microphone', 'Microphone', 'ms-settings:privacy-microphone', 'media'],
-  ['location', 'Location', 'ms-settings:privacy-location', null], ['notifications', 'Notifications', 'ms-settings:notifications', 'notif'],
-  ['contacts', 'Contacts', 'ms-settings:privacy-contacts', null], ['calendar', 'Calendar', 'ms-settings:privacy-calendar', null],
-  ['files', 'All files', 'ms-settings:privacy-broadfilesystemaccess', null], ['admin', 'Administrator rights (GPU power limit, clock lock)', null, 'admin']];
-function permState(kind, key) {
-  try {
-    if (process.platform !== 'win32') return kind === 'admin' ? (process.getuid && process.getuid() === 0 ? 'allowed' : 'denied') : 'not-needed';
-    if (kind === 'media') { const v = systemPreferences.getMediaAccessStatus(key); return v === 'granted' ? 'allowed' : v === 'denied' || v === 'restricted' ? 'denied' : 'unknown'; }
-    if (kind === 'notif') return Notification.isSupported() ? 'unknown' : 'denied';
-    if (kind === 'admin') { try { require('child_process').execFileSync('net', ['session'], { stdio: 'ignore', timeout: 4000 }); return 'allowed'; } catch (e) { return 'denied'; } }
-  } catch (e) { /* fall through */ }
-  return 'unknown';
-}
 
-{ // keep settings and profiles from the OVERDRIVE name (same app, renamed REDLINE)
-  const old = path.join(app.getPath('appData'), 'OVERDRIVE');
-  app.setPath('userData', fs.existsSync(old) ? old : path.join(app.getPath('appData'), 'REDLINE'));
-}
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
@@ -41,14 +22,13 @@ function saveSettings(p) {
 }
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
+ipcMain.on('win:cmd', (_e, c) => { if (!win || win.isDestroyed()) return; if (c === 'min') win.minimize(); else if (c === 'max') { win.isMaximized() ? win.unmaximize() : win.maximize(); } else if (c === 'close') win.close(); });
 function createWindow() {
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#06080f', title: 'OVERDRIVE', frame: false, icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false } });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
-  win.on('maximize', () => send('win-state', true));
-  win.on('unmaximize', () => send('win-state', false));
 }
 function applyOverlayLook() {
   if (!overlay || overlay.isDestroyed()) return;
@@ -86,7 +66,7 @@ function setOverlay(on) {
 function startLog() {
   if (log) return { on: true };
   log = engine.createSessionLog();
-  const d = path.join(app.getPath('documents'), 'REDLINE'); fs.mkdirSync(d, { recursive: true });
+  const d = path.join(app.getPath('documents'), 'OVERDRIVE'); fs.mkdirSync(d, { recursive: true });
   logFile = path.join(d, `session-${new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19)}.csv`);
   send('log-state', { on: true, file: logFile }); return { on: true, file: logFile };
 }
@@ -155,11 +135,6 @@ app.whenReady().then(() => {
   const gload = () => { try { const a = JSON.parse(fs.readFileSync(gfile(), 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
   const gsave = (a) => fs.writeFileSync(gfile(), JSON.stringify(a, null, 1));
   const okExe = (p) => typeof p === 'string' && path.isAbsolute(p) && path.extname(p).toLowerCase() === '.exe' && fs.existsSync(p);
-  ipcMain.handle('win-min', () => { if (win && !win.isDestroyed()) win.minimize(); });
-  ipcMain.handle('win-max', () => { if (!win || win.isDestroyed()) return; if (win.isMaximized()) win.unmaximize(); else win.maximize(); });
-  ipcMain.handle('win-close', () => { if (win && !win.isDestroyed()) win.close(); });
-  ipcMain.handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
-  ipcMain.handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
   ipcMain.handle('games', () => gload());
   ipcMain.handle('game-add', async () => {
     const r = await dialog.showOpenDialog(win, { title: 'Add a game', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] });
@@ -193,7 +168,7 @@ app.whenReady().then(() => {
   ipcMain.handle('move', (_e, on) => setMoveMode(on));
   ipcMain.handle('log-start', () => startLog());
   ipcMain.handle('log-stop', () => stopLog());
-  ipcMain.handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'REDLINE')));
+  ipcMain.handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'OVERDRIVE')));
   ipcMain.handle('assign', (_e, game, pid) => { const s = settings(); const m = Object.assign({}, s.autoProfiles); if (pid) m[game] = pid; else delete m[game]; return saveSettings({ autoProfiles: m }); });
   createWindow();
   if (process.env.OVERDRIVE_DEMO === '1') startDemo();
@@ -206,4 +181,3 @@ app.whenReady().then(() => {
 });
 app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); globalShortcut.unregisterAll(); app.quit(); });
 app.on('will-quit', () => globalShortcut.unregisterAll());
-

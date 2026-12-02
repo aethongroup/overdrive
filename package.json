@@ -1,8 +1,8 @@
 {
   "name": "overdrive",
-  "productName": "REDLINE",
-  "version": "0.7.0",
-  "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
+  "productName": "OVERDRIVE",
+  "version": "0.6.0",
+  "description": "OVERDRIVE by AETHON. Real-time PC hardware monitor, FPS overlay, benchmark and profiles by AETHON Technology Group",
   "main": "src/main.js",
   "author": {
     "name": "AETHON Technology Group",
@@ -25,7 +25,7 @@
   },
   "build": {
     "appId": "group.aethon.overdrive",
-    "productName": "REDLINE",
+    "productName": "OVERDRIVE",
     "files": [
       "src/**/*",
       "build/icon.png",
@@ -48,7 +48,7 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "REDLINE-Setup-${version}.exe"
+      "artifactName": "OVERDRIVE-Setup-${version}.exe"
     },
     "mac": {
       "target": [

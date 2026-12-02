@@ -5,7 +5,7 @@
 const P = (name, bg, fg, ac, bd, font, r, glow) => ({ name, bg, fg, ac, bd, font, r, glow: glow || 'none' });
 const SEG = 'Segoe UI, system-ui, sans-serif', MONO = 'Consolas, Courier New, monospace', TECH = 'Bahnschrift, Segoe UI, sans-serif', ROUND = 'Trebuchet MS, Segoe UI, sans-serif';
 const PAL = {
-  overdrive: P('REDLINE', 'rgba(14,14,16,.9)', '#F2EDE8', '#FF8A1F', '#FF3B3099', TECH, '12px', '0 0 12px #FF3B3055'),
+  overdrive: P('OVERDRIVE', 'rgba(14,14,16,.9)', '#F2EDE8', '#FF8A1F', '#FF3B3099', TECH, '12px', '0 0 12px #FF3B3055'),
   cyan: P('Neon Cyan', 'rgba(0,12,20,.72)', '#c9f6ff', '#00e5ff', '#00e5ff', MONO, '4px', '0 0 10px #00e5ff99'),
   pink: P('Neon Pink', 'rgba(20,0,14,.72)', '#ffd6ee', '#ff3da6', '#ff3da6', MONO, '4px', '0 0 10px #ff3da699'),
   matrix: P('Matrix', 'rgba(0,10,0,.88)', '#33ff66', '#33ff66', '#33ff6688', MONO, '0', '0 0 8px #33ff6688'),
@@ -61,7 +61,7 @@ const THEMES = [
   mk('frametime-graph', 'Frame-time Graph', 'graph', 'graph', 'cyan'),
   mk('battery-saver', 'Laptop Battery', 'stack', 'battery', 'forest'),
   mk('streamer', 'Streamer', 'stack', 'stream', 'royal'),
-  mk('overdrive', 'REDLINE', 'hud', 'hud', 'overdrive')
+  mk('overdrive', 'OVERDRIVE', 'hud', 'hud', 'overdrive')
 ];
 Object.keys(PAL).forEach((k, i) => {
   [LAYOUTS[i % LAYOUTS.length], LAYOUTS[(i + 3) % LAYOUTS.length]].forEach(([ln, layout, fk]) => {

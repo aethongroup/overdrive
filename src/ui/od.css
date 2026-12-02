@@ -1,18 +1,12 @@
-/* REDLINE desktop: industrial gauges, monospace, hard edges, hot red + orange on charcoal */
+/* OVERDRIVE desktop: industrial gauges, monospace, hard edges, hot red + orange on charcoal */
 :root{--bg:#0E0E10;--card:#141417;--line:#2A2A30;--tx:#F2EDE8;--mute:#8E8A86;--a:#FF8A1F;--b:#FF3B30;--ok:#FF8A1F;--warn:#FF8A1F;--bad:#FF3B30}
 body{font:13px/1.45 ui-monospace,Consolas,"Cascadia Mono","DejaVu Sans Mono",monospace}
-.tb{border-bottom:2px solid var(--b);background:#0A0A0C;padding:10px 8px 10px 16px;-webkit-app-region:drag;user-select:none;flex-wrap:nowrap}
-.tb nav,.tb .wctrl{-webkit-app-region:no-drag}
-.tb nav{flex-shrink:1;min-width:0}
-.tb .brand{flex-shrink:0}
-.wctrl{display:flex;align-self:stretch;margin-left:8px;flex-shrink:0}
-.wctrl button{width:44px;border:0;background:none;color:var(--mute);font:14px "Segoe UI Symbol",ui-monospace,monospace;cursor:pointer;border-radius:0}
-.wctrl button:hover{background:#222226;color:var(--tx)}
-#wcClose:hover{background:var(--b);color:#140604}
+.dot{display:none}
+.tb{border-bottom:2px solid var(--b);background:#0A0A0C;padding:10px 18px}
 .brand{margin-left:0;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
 .brand b{background:none;-webkit-background-clip:initial;color:var(--b)}
-
-nav button{border-radius:0;text-transform:uppercase;letter-spacing:.08em;font-size:12px;border-bottom:3px solid transparent;padding:8px 9px;white-space:nowrap}
+.brand small{color:var(--mute);font-size:8px;letter-spacing:.5em}.brand small::before{content:"BY "}
+nav button{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:12px;border-bottom:3px solid transparent}
 nav button.on{background:none;color:var(--a);border-bottom-color:var(--b)}
 .card{border-radius:0;border:1px solid var(--line);border-left:4px solid var(--b);background:var(--card)}
 .card h3{color:var(--a);letter-spacing:.2em}.card h3::before{content:"// "}
@@ -31,5 +25,3 @@ input,select{border-radius:0;background:#0A0A0C;border:1px solid var(--line);fon
 ::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:#0A0A0C}::-webkit-scrollbar-thumb{background:var(--line);border:2px solid #0A0A0C}::-webkit-scrollbar-thumb:hover{background:var(--b)}
 :root{--fg:#F2EDE8}
 .row{align-items:center}.glist .it>span:first-child{min-width:0}.glist .sub{overflow:hidden;text-overflow:ellipsis}
-
-input[type=range],input[type=checkbox]{accent-color:#FF3B30}input[type=range]{height:18px}

@@ -1,16 +1,4 @@
 const $ = (id) => document.getElementById(id);
-if (window.odLangs) {
-  const sel = $('lselapp');
-  sel.innerHTML = window.odLangs().map((c) => `<option value="${c}">${window.odLangName(c)}</option>`).join('');
-  sel.value = window.odLang();
-  sel.onchange = () => window.odSetLang(sel.value);
-}
-if (od.winMin) {
-  $('wcMin').onclick = () => od.winMin();
-  $('wcMax').onclick = () => od.winMax();
-  $('wcClose').onclick = () => od.winClose();
-  if (od.onWinState) od.onWinState((m) => { $('wcMax').textContent = m ? '❐' : '□'; });
-}
 const fmt = (v, u, d = 0) => (v === null || v === undefined ? 'n/a' : `${v.toFixed(d)} ${u}`);
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));
@@ -25,7 +13,7 @@ function spark(id, arr) {
 function push(k, v) { hist[k].push(v ?? 0); if (hist[k].length > 60) hist[k].shift(); }
 od.onSample((s) => {
   $('cpuL').textContent = s.cpu.load.toFixed(0) + '%'; $('cpuB').style.width = s.cpu.load + '%';
-  $('cpuN').textContent = s.cpu.perCore.length + (s.cpu.perCore.length === 1 ? ' thread' : ' threads'); $('cpuT').textContent = fmt(s.cpu.tempC, '°C'); $('cpuK').textContent = fmt(s.cpu.clockGHz, 'GHz', 2);
+  $('cpuN').textContent = s.cpu.perCore.length + ' threads'; $('cpuT').textContent = fmt(s.cpu.tempC, '°C'); $('cpuK').textContent = fmt(s.cpu.clockGHz, 'GHz', 2);
   const g = s.gpus[0];
   if (g) {
     $('gpuL').textContent = g.load === null ? 'n/a' : g.load + '%'; $('gpuB').style.width = (g.load || 0) + '%'; $('gpuN').textContent = g.model;
@@ -140,23 +128,4 @@ async function loadGames() {
 $('libAdd').onclick = async () => { const m = await od.gameAdd(); if (m && m.error) $('libMsg').textContent = m.error; loadGames(); };
 loadGames();
 
-(function () {
-  const L = { allowed: 'ALLOWED', denied: 'DENIED', unknown: 'NOT REPORTED', 'not-needed': 'NOT NEEDED ON THIS SYSTEM' };
-  async function perms() {
-    const l = document.getElementById('permList'); if (!l) return; l.textContent = '';
-    const rows = await od.perms();
-    for (const r of rows) {
-      const d = document.createElement('div'); d.className = 'row';
-      const sp = document.createElement('span');
-      const lab = document.createElement('span'); lab.textContent = r.label;
-      const st = document.createElement('span'); st.textContent = L[r.state];
-      sp.appendChild(lab); sp.appendChild(document.createTextNode(': ')); sp.appendChild(st); d.appendChild(sp);
-      if (r.canOpen) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Open settings'; b.onclick = async () => { await od.permOpen(r.key); document.getElementById('permMsg').textContent = 'Settings opened. Change it, come back and press Refresh.'; }; d.appendChild(b); }
-      l.appendChild(d);
-    }
-  }
-  document.getElementById('permRefresh').onclick = perms;
-  document.querySelector('nav button[data-t="perms"]').addEventListener('click', perms);
-  perms();
-})();
-
+;(function(){const g=(i)=>document.getElementById(i);if(g('wMin')&&window.od&&od.win){g('wMin').onclick=()=>od.win('min');g('wMax').onclick=()=>od.win('max');g('wClose').onclick=()=>od.win('close');document.querySelector('.tb').addEventListener('dblclick',(e)=>{if(!e.target.closest('nav,.wc'))od.win('max')});}})();

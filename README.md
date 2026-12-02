@@ -1,5 +1,5 @@
-# REDLINE
-(formerly OVERDRIVE)
+# OVERDRIVE
+by AETHON Technology Group
 
 Real-time PC monitor for Windows: CPU, GPU, RAM, disk and network readings, an FPS overlay with 15 themes, a benchmark, and one-click profiles.
 
