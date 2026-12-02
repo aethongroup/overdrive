@@ -328,7 +328,7 @@ jobs:
             ok('tabs-all-scroll','pass');
             winsize(1180,760); await sleep(1000);
             // permissions tab shows REAL states
-            await C.ev('[...document.querySelectorAll("nav button[data-t]")].find(b=>b.dataset.t==="perm").click()'); await sleep(1200);
+            await C.ev('[...document.querySelectorAll("nav button[data-t]")].find(b=>b.dataset.t==="perms").click()'); await sleep(1200);
             const perms=await C.ev('od.perms().then(p=>JSON.stringify(p.map(x=>x.key+":"+x.state)))');
             ok('permissions-real',JSON.parse(perms)); if(!/camera:(allowed|denied|unknown)/.test(perms))fail('permission states not reported');
             await C.shot('permissions');
