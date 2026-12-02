@@ -375,11 +375,14 @@ jobs:
           export OD_EXE="$EXE"; export OD_PROC=$(basename "$EXE")
           cp $(command -v xclock) /tmp/game.exe 2>/dev/null || true
           export AETHON_NOGPU=1
-          Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 &
+          Xvfb :99 -screen 0 1280x800x24 > /tmp/xvfb.log 2>&1 &
           export DISPLAY=:99
-          (openbox > /dev/null 2>&1 &)
-          sleep 2
-          sleep 2
+          for i in $(seq 1 20); do xdpyinfo > /dev/null 2>&1 && break; sleep 1; done
+          xdpyinfo > /dev/null 2>&1 || { echo "Xvfb never came up"; cat /tmp/xvfb.log; exit 1; }
+          openbox > /tmp/openbox.log 2>&1 &
+          for i in $(seq 1 20); do wmctrl -l > /dev/null 2>&1 && break; sleep 1; done
+          wmctrl -l > /dev/null 2>&1 || { echo "openbox never came up"; cat /tmp/openbox.log; exit 1; }
+          echo "X + openbox ready"; wmctrl -l
           ("$OD_EXE" --remote-debugging-port=9333 --no-sandbox > evidence-linux/app.out 2>&1 &)
           node uitest.js
           code=$?
