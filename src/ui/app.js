@@ -1,4 +1,10 @@
 const $ = (id) => document.getElementById(id);
+if (window.odLangs) {
+  const sel = $('lselapp');
+  sel.innerHTML = window.odLangs().map((c) => `<option value="${c}">${window.odLangName(c)}</option>`).join('');
+  sel.value = window.odLang();
+  sel.onchange = () => window.odSetLang(sel.value);
+}
 if (od.winMin) {
   $('wcMin').onclick = () => od.winMin();
   $('wcMax').onclick = () => od.winMax();
