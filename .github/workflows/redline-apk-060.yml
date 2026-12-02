@@ -1,5 +1,7 @@
 name: REDLINE Android 0.6.0 build + publish gate
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   gate:
     runs-on: ubuntu-24.04
