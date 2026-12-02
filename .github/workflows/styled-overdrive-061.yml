@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - p: REDLINE
-            src: f2d5cb55
+            src: 393e8b7
             ver: 0.7.0
     runs-on: windows-2022
     timeout-minutes: 40
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -e
           mkdir -p work
-          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/f2d5cb55af31d55288a1588d7d9a1ca39e6d84e7' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/393e8b7af31d55288a1588d7d9a1ca39e6d84e7' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
           printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
@@ -210,7 +210,7 @@ jobs:
       matrix:
         include:
           - p: REDLINE
-            src: f2d5cb55
+            src: 393e8b7
             ver: 0.7.0
     runs-on: ubuntu-latest
     steps:
@@ -221,7 +221,7 @@ jobs:
         run: |
           set -e
           mkdir -p work out
-          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/f2d5cb55af31d55288a1588d7d9a1ca39e6d84e7' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/393e8b7af31d55288a1588d7d9a1ca39e6d84e7' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
           printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
@@ -252,7 +252,7 @@ jobs:
       - name: Install the deb and X tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xdotool x11-apps x11-utils imagemagick wmctrl
+          sudo apt-get install -y -qq xvfb xdotool x11-apps x11-utils imagemagick wmctrl openbox
           sudo apt-get install -y -qq ./lin/*.deb || (sudo dpkg -i lin/*.deb; sudo apt-get -f -y install)
           ls /opt; ls /usr/bin | grep -iE "redline|overdrive" || true
       - name: Drive real UI flows over CDP under Xvfb
@@ -289,18 +289,18 @@ jobs:
             const C=await conn(main.id);
             await C.send('Page.enable'); await sleep(5000);
             await C.shot('01-start');
-            const tb=JSON.parse(await C.ev('JSON.stringify({tb:!!document.querySelector(".tb"),dots:document.querySelectorAll(".tb .dot").length,navBtns:[...document.querySelectorAll(".tb nav button[data-t]")].length,brand:document.querySelector(".brand").innerText.replace(/\\n/g," ")})'));
-            ok('title-bar',tb); if(!tb.tb||tb.dots!==3||tb.navBtns!==7||!/^REDLINE/.test(tb.brand))fail('title bar wrong');
-            // maximize / restore / minimize through the native window manager (this app uses an in-page title bar with a native frame), verified from the renderer
+            const tb=JSON.parse(await C.ev('JSON.stringify({tb:!!document.querySelector(".tb"),drag:getComputedStyle(document.querySelector(".tb")).webkitAppRegion,btns:[...document.querySelectorAll(".wctrl button")].map(b=>b.title),navBtns:document.querySelectorAll(".tb nav button[data-t]").length,brand:document.querySelector(".brand").innerText.replace(/\\n/g," ")})'));
+            ok('title-bar',tb); if(!tb.tb||tb.drag!=='drag'||tb.btns.join()!=='Minimize,Maximize,Close'||tb.navBtns!==7||!/^REDLINE/.test(tb.brand))fail('custom title bar wrong');
+            // maximize / restore / minimize via the custom title bar buttons, verified from the renderer
             const ow=()=>C.ev('window.outerWidth');
             const w0=await ow();
-            sh('wmctrl -i -r '+winId()+' -b add,maximized_vert,maximized_horz'); await sleep(1500);
-            const w1=await ow(); ok('maximize',w0+' -> '+w1); if(!(w1>w0))fail('wm maximize did not widen window');
+            await C.ev('document.getElementById("wcMax").click()'); await sleep(1500);
+            const w1=await ow(); ok('maximize',w0+' -> '+w1); if(!(w1>w0))fail('max button did not widen window');
             await C.shot('02-maximized');
-            sh('wmctrl -i -r '+winId()+' -b remove,maximized_vert,maximized_horz'); await sleep(1500);
-            const w2=await ow(); ok('restore',w1+' -> '+w2); if(w2!==w0)fail('wm restore did not restore');
-            sh('xdotool windowminimize '+winId()); await sleep(1500);
-            const st=wstate(); ok('minimized-wm-state',st); if(!/Iconic/i.test(st))fail('window did not minimize');
+            await C.ev('document.getElementById("wcMax").click()'); await sleep(1500);
+            const w2=await ow(); ok('restore',w1+' -> '+w2); if(w2!==w0)fail('restore button did not restore');
+            await C.ev('document.getElementById("wcMin").click()'); await sleep(1500);
+            const st=wstate(); ok('minimized-wm-state',st); if(!/Iconic/i.test(st))fail('min button did not minimize');
             sh('xdotool windowactivate '+winId()); await sleep(1000);
             // live monitor data
             await sleep(3000);
@@ -354,11 +354,11 @@ jobs:
             sh('pkill -f /tmp/game.exe || true');
             await C.ev('[...document.querySelectorAll("#libList .it button")].find(b=>b.textContent==="Remove").click()'); await sleep(1000);
             ok('games-removed',await C.ev('document.getElementById("libList").innerText'));
-            // native window close really closes the app
+            // close button really closes the app
             await C.shot('99-before-close');
-            sh('wmctrl -ic '+winId());
+            await C.ev('document.getElementById("wcClose").click()');
             let gone=false;for(let i=0;i<25;i++){await sleep(1000);if((sh('pgrep -xc '+(process.env.OD_PROC||'REDLINE')+' || true')||'0')==='0'){gone=true;break;}}
-            ok('window-close-closes-app',gone); if(!gone)fail('window close did not close the app');
+            ok('close-button-closes-app',gone); if(!gone)fail('close button did not close the app');
             fs.writeFileSync('evidence-linux/report.json',JSON.stringify(R,null,1));
             console.log('APPTEST PASS (linux-ui)');process.exit(0);
           })().catch(e=>fail(String(e)));
@@ -372,6 +372,8 @@ jobs:
           export AETHON_NOGPU=1
           Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 &
           export DISPLAY=:99
+          (openbox > /dev/null 2>&1 &)
+          sleep 2
           sleep 2
           ("$OD_EXE" --remote-debugging-port=9333 --no-sandbox > evidence-linux/app.out 2>&1 &)
           node uitest.js
