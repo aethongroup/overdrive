@@ -93,9 +93,9 @@ echo '== 7. overlay actually draws over the launcher'
 to_perms; tap_text "Show overlay over other apps"; sleep 3
 adb shell input keyevent KEYCODE_HOME; sleep 4; shot 06-overlay-on-home
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count.txt
-adb shell dumpsys window windows | grep -iE "overdrive.*(Overlay|Application)|TYPE_APPLICATION_OVERLAY" | head -5 > $OUT/overlay-window.txt; cat $OUT/overlay-window.txt
+adb shell dumpsys window | tr -d '\r' | grep -E "Window\{[0-9a-f]+ u0 $PKG\}" | head -5 > $OUT/overlay-window.txt; cat $OUT/overlay-window.txt
 [ -s $OUT/overlay-window.txt ] && echo 'overlay: window present OK' || echo 'overlay:no-window' >> $PROB
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2; tap_text "Hide overlay"; sleep 3
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2; to_perms; tap_text "Hide overlay"; sleep 3
 
 echo '== 8. battery + usage access screens open for real'
 to_perms; tap_text "Keep alive"; sleep 3; shot 07-battery-dialog
