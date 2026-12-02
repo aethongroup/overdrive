@@ -77,14 +77,14 @@ class MainActivity : Activity() {
     }
 
     private fun title(c: LinearLayout, text: String) {
-        val t = TextView(this); t.text = "// " + text.uppercase(); mono(t, 11f, ORANGE, true); t.letterSpacing = 0.12f; t.setPadding(0, 0, 0, dp(4)); c.addView(t)
+        val t = TextView(this); t.text = "// " + tr(text).uppercase(); mono(t, 11f, ORANGE, true); t.letterSpacing = 0.12f; t.setPadding(0, 0, 0, dp(4)); c.addView(t)
     }
 
     private fun card(title: String, vararg rows: String): LinearLayout {
         val c = panel(); title(c, title)
         for (r in rows) {
             val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.setPadding(0, dp(4), 0, dp(4))
-            val l = TextView(this); l.text = r.uppercase(); mono(l, 12f, MUTE)
+            val l = TextView(this); l.text = tr(r).uppercase(); mono(l, 12f, MUTE)
             val v = TextView(this); v.text = "..."; mono(v, 13f, HOT, true); v.gravity = Gravity.END
             row.addView(l, LinearLayout.LayoutParams(0, -2, 1f)); row.addView(v, LinearLayout.LayoutParams(0, -2, 1.2f))
             c.addView(row); vals[r] = v
@@ -93,12 +93,12 @@ class MainActivity : Activity() {
     }
 
     private fun gauge(c: LinearLayout, key: String, label: String) {
-        val t = TextView(this); t.text = label; mono(t, 10f, MUTE); t.setPadding(0, dp(6), 0, dp(3)); c.addView(t)
+        val t = TextView(this); t.text = tr(label); mono(t, 10f, MUTE); t.setPadding(0, dp(6), 0, dp(3)); c.addView(t)
         val g = GaugeView(this); c.addView(g, LinearLayout.LayoutParams(-1, dp(14))); gauges[key] = g
     }
 
     private fun btn(text: String, f: () -> Unit): Button {
-        val b = Button(this); b.text = text.uppercase(); b.setTextColor(Color.parseColor("#140604")); b.isAllCaps = false
+        val b = Button(this); b.text = tr(text).uppercase(); b.setTextColor(Color.parseColor("#140604")); b.isAllCaps = false
         b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 12f; b.letterSpacing = 0.06f
         val bg = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(RED, ORANGE)); bg.cornerRadius = 0f; b.background = bg
         b.setOnClickListener { f() }
@@ -120,10 +120,10 @@ class MainActivity : Activity() {
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
 
     private fun askNotifications() {
-        if (notifGranted()) { toast("Notifications are already allowed"); return }
+        if (notifGranted()) { toast(tr("Notifications are already allowed")); return }
         val asked = prefs().getBoolean("askedNotif", false)
         if (asked && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
-            toast("Android will not ask again. Open Settings, then Notifications, and turn them on."); openAppSettings(); return
+            toast(tr("Android will not ask again. Open Settings, then Notifications, and turn them on.")); openAppSettings(); return
         }
         prefs().edit().putBoolean("askedNotif", true).apply()
         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -131,22 +131,22 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
         super.onRequestPermissionsResult(code, perms, res)
-        if (code >= 100) { refreshPerms(); toast(if (res.isNotEmpty() && res.all { it == PackageManager.PERMISSION_GRANTED }) "Allowed" else "Not allowed. Tap the button again to retry, or open Settings."); return }
+        if (code >= 100) { refreshPerms(); toast(if (res.isNotEmpty() && res.all { it == PackageManager.PERMISSION_GRANTED }) tr("Allowed") else tr("Not allowed. Tap the button again to retry, or open Settings.")); return }
         if (code == 1) {
-            if (res.isNotEmpty() && res[0] == PackageManager.PERMISSION_GRANTED) toast("Notifications allowed")
-            else toast("Notifications are off. The overlay still runs, but its Turn off button is hidden. Tap the button again to retry.")
+            if (res.isNotEmpty() && res[0] == PackageManager.PERMISSION_GRANTED) toast(tr("Notifications allowed"))
+            else toast(tr("Notifications are off. The overlay still runs, but its Turn off button is hidden. Tap the button again to retry."))
             refreshPerms()
         }
     }
 
     private fun askOverlay() {
-        if (overlayGranted()) { toast("Display over other apps is already allowed"); return }
-        toast("Turn on 'Allow display over other apps' for REDLINE, then come back")
+        if (overlayGranted()) { toast(tr("Display over other apps is already allowed")); return }
+        toast(tr("Turn on 'Allow display over other apps' for REDLINE, then come back"))
         startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
     }
 
     private fun askBattery() {
-        if (batteryGranted()) { toast("Battery optimisation is already off for REDLINE"); return }
+        if (batteryGranted()) { toast(tr("Battery optimisation is already off for REDLINE")); return }
         try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) }
         catch (e: Exception) {
             try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (e2: Exception) { openAppSettings() }
@@ -154,8 +154,8 @@ class MainActivity : Activity() {
     }
 
     private fun askUsage() {
-        if (usageGranted()) { toast("Usage access is already allowed"); return }
-        toast("Find REDLINE in the list and turn on 'Permit usage access'")
+        if (usageGranted()) { toast(tr("Usage access is already allowed")); return }
+        toast(tr("Find REDLINE in the list and turn on 'Permit usage access'"))
         try { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))) }
         catch (e: Exception) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
     }
@@ -177,10 +177,10 @@ class MainActivity : Activity() {
         val idx = 100 + rows.size
         rtCodes[idx] = on
         rows.add(Row(key, on, off, { perms.all { granted(it) } }) {
-            if (perms.all { granted(it) }) { toast("$on already"); return@Row }
+            if (perms.all { granted(it) }) { toast(tr("This is already on.")); return@Row }
             val asked = prefs().getBoolean("asked_$key", false)
             if (asked && perms.none { shouldShowRequestPermissionRationale(it) }) {
-                toast("Android will not ask again. Open Settings, then Permissions, and turn it on."); openAppSettings(); return@Row
+                toast(tr("Android will not ask again. Open Settings, then Permissions, and turn it on.")); openAppSettings(); return@Row
             }
             prefs().edit().putBoolean("asked_$key", true).apply()
             requestPermissions(perms.filter { !granted(it) }.toTypedArray(), idx)
@@ -188,9 +188,9 @@ class MainActivity : Activity() {
     }
     private fun specialRow(key: String, on: String, off: String, check: () -> Boolean, intent: () -> Intent) {
         rows.add(Row(key, on, off, check) {
-            if (check()) { toast("$on already"); return@Row }
-            toast("Find REDLINE in the list and turn it on, then come back")
-            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast("Open Settings and look for REDLINE") } }
+            if (check()) { toast(tr("This is already on.")); return@Row }
+            toast(tr("Find REDLINE in the list and turn it on, then come back"))
+            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast(tr("Open Settings and look for REDLINE")) } }
         })
     }
     private fun homeGranted(): Boolean {
@@ -198,7 +198,7 @@ class MainActivity : Activity() {
         return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
     }
     private fun askHome() {
-        if (homeGranted()) { toast("REDLINE is already the home app"); return }
+        if (homeGranted()) { toast(tr("REDLINE is already the home app")); return }
         try {
             if (Build.VERSION.SDK_INT >= 29) startActivityForResult((getSystemService(RoleManager::class.java)).createRequestRoleIntent(RoleManager.ROLE_HOME), 200)
             else startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
@@ -243,7 +243,7 @@ class MainActivity : Activity() {
     private fun refreshPerms() {
         for (r in rows) permButtons[r.key]?.let { b ->
             val ok = r.check()
-            b.text = (if (ok) "[ON]  ${r.on}" else "[OFF] ${r.off}").uppercase()
+            b.text = (if (ok) "[ON]  ${tr(r.on)}" else "[OFF] ${tr(r.off)}").uppercase()
             val bg = GradientDrawable(); bg.setColor(CARD); bg.setStroke(dp(2), if (ok) Color.parseColor("#34C759") else RED)
             b.background = bg; b.setTextColor(if (ok) Color.parseColor("#C8F5D4") else HOT); b.textSize = 12f
         }
@@ -267,7 +267,7 @@ class MainActivity : Activity() {
         root.addView(card("Foreground app", "Front app"))
 
         val note = TextView(this); mono(note, 11f, MUTE)
-        note.text = "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android."
+        note.text = tr("Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.")
         root.addView(note)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
 
@@ -277,12 +277,12 @@ class MainActivity : Activity() {
         val styleBtn = btn("Overlay style: " + STYLES[prefs().getInt("style", 0).coerceIn(0, STYLES.size - 1)].name) {}
         styleBtn.setOnClickListener {
             val p = prefs(); val n = (p.getInt("style", 0) + 1) % STYLES.size
-            p.edit().putInt("style", n).apply(); styleBtn.text = ("Overlay style: " + STYLES[n].name).uppercase()
+            p.edit().putInt("style", n).apply(); styleBtn.text = (tr("Overlay style: ") + STYLES[n].name).uppercase()
             if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
         }
         root.addView(styleBtn)
         val ivs = longArrayOf(1000, 2000, 5000)
-        fun ivText() = ("Overlay refresh: " + (prefs().getLong("interval", 2000L) / 1000) + " s (longer saves battery)").uppercase()
+        fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
         val ivBtn = btn(ivText()) {}
         ivBtn.setOnClickListener {
             val p = prefs(); val cur = p.getLong("interval", 2000L)
@@ -311,19 +311,19 @@ class MainActivity : Activity() {
         override fun run() {
             val r = sampler.read()
             fun set(k: String, v: String) { vals[k]?.text = v }
-            val na = "Not reported"
-            set("Level", fmt(r.batteryPct, "%")); set("Health", r.health ?: na); set("Temperature", fmt(r.batteryTempC, "°C", 1))
+            val na = tr("Not reported")
+            set("Level", fmt(r.batteryPct, "%")); set("Health", r.health?.let { tr(it) } ?: na); set("Temperature", fmt(r.batteryTempC, "°C", 1))
             set("Power", if (r.powerW != null) fmt(r.powerW, "W", 2) else na); set("Current", fmt(r.currentMa, "mA").let { if (it == "n/a") na else it })
-            set("Voltage", fmt(r.voltageV, "V", 2)); set("Charging", if (r.charging) "Yes" else "No")
-            set("Time to full", if (!r.charging) "Not charging" else if (r.chargeMin != null) "${r.chargeMin} min" else "Calculating")
+            set("Voltage", fmt(r.voltageV, "V", 2)); set("Charging", if (r.charging) tr("Yes") else tr("No"))
+            set("Time to full", if (!r.charging) tr("Not charging") else if (r.chargeMin != null) "${r.chargeMin} " + tr("min") else tr("Calculating"))
             set("Chip", r.soc.ifEmpty { na }); set("CPU cores", r.cores.toString())
-            set("CPU load", if (r.cpuPct != null) "${r.cpuPct}%" else "Hidden by Android"); set("CPU clock", if (r.cpuMhz != null) "${r.cpuMhz} MHz" else "Hidden by Android")
-            set("Thermal state", r.thermal ?: na); set("Thermal load", if (r.headroomPct != null) "${r.headroomPct}% of throttle limit" else na)
+            set("CPU load", if (r.cpuPct != null) "${r.cpuPct}%" else tr("Hidden by Android")); set("CPU clock", if (r.cpuMhz != null) "${r.cpuMhz} MHz" else tr("Hidden by Android"))
+            set("Thermal state", r.thermal?.let { tr(it) } ?: na); set("Thermal load", if (r.headroomPct != null) "${r.headroomPct}% " + tr("of throttle limit") else na)
             set("RAM used", "${r.ramUsedMb} / ${r.ramTotalMb} MB"); set("Storage used", String.format(java.util.Locale.US, "%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb))
-            set("Connection", r.netType); set("Link speed", if (r.linkMbps != null) "${r.linkMbps} Mbps" else na)
+            set("Connection", tr(r.netType)); set("Link speed", if (r.linkMbps != null) "${r.linkMbps} Mbps" else na)
             set("Download", fmt(r.rxKBs, "KB/s", 1)); set("Upload", fmt(r.txKBs, "KB/s", 1))
             set("Refresh rate", fmt(r.refreshHz, "Hz")); set("Resolution", r.resolution)
-            set("Front app", r.fgApp ?: if (usageGranted()) "None seen in the last minute" else "Needs usage access")
+            set("Front app", r.fgApp ?: if (usageGranted()) tr("None seen in the last minute") else tr("Needs usage access"))
             gauges["bat"]?.frac = (r.batteryPct ?: 0) / 100f
             gauges["therm"]?.frac = (r.headroomPct ?: 0) / 100f
             gauges["ram"]?.frac = if (r.ramTotalMb > 0) r.ramUsedMb.toFloat() / r.ramTotalMb else 0f
