@@ -1,4 +1,10 @@
 const $ = (id) => document.getElementById(id);
+if (od.winMin) {
+  $('wcMin').onclick = () => od.winMin();
+  $('wcMax').onclick = () => od.winMax();
+  $('wcClose').onclick = () => od.winClose();
+  if (od.onWinState) od.onWinState((m) => { $('wcMax').textContent = m ? '❐' : '□'; });
+}
 const fmt = (v, u, d = 0) => (v === null || v === undefined ? 'n/a' : `${v.toFixed(d)} ${u}`);
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));

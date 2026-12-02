@@ -7,5 +7,6 @@ contextBridge.exposeInMainWorld('od', {
   preset: inv('preset'), move: inv('move'), logStart: inv('log-start'), logStop: inv('log-stop'), logOpen: inv('log-open'), assign: inv('assign'),
   perms: inv('perms'), permOpen: inv('perm-open'),  games: inv('games'), gameAdd: inv('game-add'), gameRemove: inv('game-remove'), gameLaunch: inv('game-launch'),
   onSample: on('sample'), onBenchStep: on('bench-step'), onTheme: on('theme'), onSettings: on('settings'), onMove: on('movemode'), onLog: on('log-state'),
-  onGame: on('game'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state')
+  onGame: on('game'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state'),
+  winMin: inv('win-min'), winMax: inv('win-max'), winClose: inv('win-close'), onWinState: on('win-state')
 });

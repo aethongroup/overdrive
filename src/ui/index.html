@@ -20,9 +20,9 @@ button.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line)
 input,select{background:#080c18;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 10px;font:inherit}
 .msg{margin-top:8px;font-size:12px;color:var(--mute)}.na{color:var(--mute)}
 </style><link rel="stylesheet" href="od.css"></head><body>
-<div class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>
-<span class="brand"><b>REDLINE</b></span>
-<nav><button data-t="mon" class="on">Monitor</button><button data-t="ctl">Control</button><button data-t="fps">FPS Overlay</button><button data-t="bench">Benchmark</button><button data-t="prof">Profiles</button><button data-t="games">Games</button><button data-t="perms">Permissions</button></nav></div>
+<div class="tb"><span class="brand"><b>REDLINE</b></span>
+<nav><button data-t="mon" class="on">Monitor</button><button data-t="ctl">Control</button><button data-t="fps">FPS Overlay</button><button data-t="bench">Benchmark</button><button data-t="prof">Profiles</button><button data-t="games">Games</button><button data-t="perms">Permissions</button></nav>
+<div class="wctrl"><button id="wcMin" title="Minimize">–</button><button id="wcMax" title="Maximize">□</button><button id="wcClose" title="Close">✕</button></div></div>
 <main>
 <section class="tab on" id="mon"><div class="grid">
 <div class="card"><h3>CPU</h3><div class="big" id="cpuL">--</div><div class="bar"><i id="cpuB"></i></div><div class="sub" id="cpuN"></div><canvas id="cpuC"></canvas><div class="row"><span>Temperature</span><span id="cpuT">n/a</span></div><div class="row"><span>Clock</span><span id="cpuK">n/a</span></div></div>

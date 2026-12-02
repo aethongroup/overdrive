@@ -16,5 +16,6 @@ contextBridge.exposeInMainWorld('od', {
   
   games: async () => games, gameAdd: async () => ({ ok: true }), gameRemove: async (p) => { games = games.filter((g) => g.path !== p); return true; }, gameLaunch: async () => ({ ok: true }),
   onSample: (f) => { const mk = () => ({ cpu: { load: 42, perCore: new Array(16).fill(1), tempC: 61, clockGHz: 4.2 }, gpus: [{ model: 'Demo GPU', load: 77, tempC: 70, coreMHz: 1800, memMHz: 7000, vramUsedMB: 4000, vramTotalMB: 12000, powerW: 180, powerLimitW: 250, fanPct: 55 }], ram: { pct: 55, usedGB: 17.6, totalGB: 32 }, disk: { readMBs: 12, writeMBs: 3 }, net: { rxKBs: 100, txKBs: 20 } }); try { f(mk()); } catch (e) { console.error('sample handler failed: ' + e.message); } setInterval(() => f(mk()), 400); }, onBenchStep: () => {}, onTheme: () => {}, onSettings: () => {}, onMove: () => {}, onLog: () => {}, onGame: () => {}, onAutoProfile: () => {}, onOverlayState: () => {},
+  winMin: async () => true, winMax: async () => true, winClose: async () => true, onWinState: () => {},
   _x: 1
 });

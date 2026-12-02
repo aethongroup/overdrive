@@ -42,11 +42,13 @@ function saveSettings(p) {
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
 function createWindow() {
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true,
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false } });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
+  win.on('maximize', () => send('win-state', true));
+  win.on('unmaximize', () => send('win-state', false));
 }
 function applyOverlayLook() {
   if (!overlay || overlay.isDestroyed()) return;
@@ -153,6 +155,9 @@ app.whenReady().then(() => {
   const gload = () => { try { const a = JSON.parse(fs.readFileSync(gfile(), 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
   const gsave = (a) => fs.writeFileSync(gfile(), JSON.stringify(a, null, 1));
   const okExe = (p) => typeof p === 'string' && path.isAbsolute(p) && path.extname(p).toLowerCase() === '.exe' && fs.existsSync(p);
+  ipcMain.handle('win-min', () => { if (win && !win.isDestroyed()) win.minimize(); });
+  ipcMain.handle('win-max', () => { if (!win || win.isDestroyed()) return; if (win.isMaximized()) win.unmaximize(); else win.maximize(); });
+  ipcMain.handle('win-close', () => { if (win && !win.isDestroyed()) win.close(); });
   ipcMain.handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
   ipcMain.handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
   ipcMain.handle('games', () => gload());
