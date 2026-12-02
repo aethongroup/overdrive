@@ -51,6 +51,7 @@ jobs:
         with: { name: redline-apk-060-evidence, path: out }
       - name: Draft release on gate pass
         if: success()
-        env: { GH_TOKEN: ${{ github.token }} }
+        env:
+          GH_TOKEN: "${{ github.token }}"
         run: |
           gh release create redline-android-v0.6.0 redline060.apk#REDLINE-Android-0.6.0.apk redline060.sha256#REDLINE-Android-0.6.0.apk.sha256 --repo ${{ github.repository }} --draft --title "REDLINE 0.6.0 for Android" --notes "REDLINE 0.6.0 for Android. Installs as an update over your current OVERDRIVE/REDLINE app; your overlay style and settings are kept. Free. Tested on an Android emulator (API 34): update-over-old with install identity and overlay style kept, fully offline use, real OS permission prompts (notifications granted through the real dialog; display-over-apps, battery and usage access open their real Settings screens), overlay draws over the launcher. Emulator-tested, not on a physical phone."
