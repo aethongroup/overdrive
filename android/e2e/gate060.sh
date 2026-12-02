@@ -47,7 +47,7 @@ grep -q 'versionName=0.5.7' $OUT/before.txt || { echo 'old:wrong-version' >> $PR
 echo '== 2. update install of signed REDLINE 0.6.0 over 0.5.7'
 adb install -r redline060.apk > $OUT/update.txt 2>&1 || exit 1
 cat $OUT/update.txt; grep -q Success $OUT/update.txt || { echo 'update:install-failed' >> $PROB; }
-adb shell dumpsys package $PKG | grep -E 'versionName|firstInstallTime' > $OUT/after.txt; cat $after 2>/dev/null; cat $OUT/after.txt
+adb shell dumpsys package $PKG | grep -E 'versionName|firstInstallTime' > $OUT/after.txt; cat $OUT/after.txt
 grep -q 'versionName=0.6.0' $OUT/after.txt || { echo 'update:wrong-version' >> $PROB; }
 B=$(grep firstInstallTime $OUT/before.txt | head -1 | tr -d ' \r'); A=$(grep firstInstallTime $OUT/after.txt | head -1 | tr -d ' \r')
 echo "firstInstallTime before=$B after=$A" | tee $OUT/install-identity.txt
