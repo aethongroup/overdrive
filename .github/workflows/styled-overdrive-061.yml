@@ -294,8 +294,13 @@ jobs:
             // maximize / restore / minimize via the custom title bar buttons, verified from the renderer
             const ow=()=>C.ev('window.outerWidth');
             const w0=await ow();
+            await C.ev('window.__ws=[]; od.onWinState(m=>window.__ws.push(m)); void 0');
             await C.ev('document.getElementById("wcMax").click()'); await sleep(1500);
-            const w1=await ow(); ok('maximize',w0+' -> '+w1); if(!(w1>w0))fail('max button did not widen window');
+            const w1=await ow(); ok('maximize',w0+' -> '+w1);
+            ok('openbox-procs',sh('pgrep -c openbox || true'));
+            ok('wm-list',sh('wmctrl -lG 2>&1 | head -3').replace(/\n/g,' | '));
+            ok('win-state-events',await C.ev('JSON.stringify(window.__ws)'));
+            if(!(w1>w0))fail('max button did not widen window');
             await C.shot('02-maximized');
             await C.ev('document.getElementById("wcMax").click()'); await sleep(1500);
             const w2=await ow(); ok('restore',w1+' -> '+w2); if(w2!==w0)fail('restore button did not restore');
