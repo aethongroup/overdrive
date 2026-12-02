@@ -147,7 +147,10 @@ loadGames();
     const rows = await od.perms();
     for (const r of rows) {
       const d = document.createElement('div'); d.className = 'row';
-      const sp = document.createElement('span'); sp.textContent = r.label + ': ' + L[r.state]; d.appendChild(sp);
+      const sp = document.createElement('span');
+      const lab = document.createElement('span'); lab.textContent = r.label;
+      const st = document.createElement('span'); st.textContent = L[r.state];
+      sp.appendChild(lab); sp.appendChild(document.createTextNode(': ')); sp.appendChild(st); d.appendChild(sp);
       if (r.canOpen) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Open settings'; b.onclick = async () => { await od.permOpen(r.key); document.getElementById('permMsg').textContent = 'Settings opened. Change it, come back and press Refresh.'; }; d.appendChild(b); }
       l.appendChild(d);
     }
