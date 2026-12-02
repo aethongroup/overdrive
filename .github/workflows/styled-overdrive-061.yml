@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - p: REDLINE
-            src: 393e8b7
+            src: 6ae3aa2
             ver: 0.7.0
     runs-on: windows-2022
     timeout-minutes: 40
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -e
           mkdir -p work
-          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/393e8b741fe5646039fd2168d69c709e460a520d' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/6ae3aa23df1bee8f76850a297ce728b12a495ec8' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
           printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
@@ -210,7 +210,7 @@ jobs:
       matrix:
         include:
           - p: REDLINE
-            src: 393e8b7
+            src: 6ae3aa2
             ver: 0.7.0
     runs-on: ubuntu-latest
     steps:
@@ -221,7 +221,7 @@ jobs:
         run: |
           set -e
           mkdir -p work out
-          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/393e8b741fe5646039fd2168d69c709e460a520d' -o src.tgz
+          curl -sL 'https://codeload.github.com/aethongroup/overdrive/tar.gz/6ae3aa23df1bee8f76850a297ce728b12a495ec8' -o src.tgz
           tar -xzf src.tgz -C work --strip-components=1
           printf '%s\n' "// CI only: runners have no GPU. Ignored unless AETHON_NOGPU=1 is set." "if (process.env.AETHON_NOGPU === '1') { const _a=require('electron').app; _a.commandLine.appendSwitch('disable-gpu'); _a.commandLine.appendSwitch('disable-gpu-compositing'); _a.commandLine.appendSwitch('disable-gpu-sandbox'); _a.commandLine.appendSwitch('in-process-gpu'); _a.disableHardwareAcceleration(); }" > ci-guard.js
           cat work/src/main.js >> ci-guard.js
