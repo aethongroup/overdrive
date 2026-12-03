@@ -3,12 +3,14 @@
 body{font:13px/1.45 ui-monospace,Consolas,"Cascadia Mono","DejaVu Sans Mono",monospace}
 .tb{border-bottom:2px solid var(--b);background:#0A0A0C;padding:10px 8px 10px 16px;-webkit-app-region:drag;user-select:none;flex-wrap:nowrap}
 .tb nav,.tb .wctrl{-webkit-app-region:no-drag}
+.tb{direction:ltr}
 .tb nav{flex-shrink:1;min-width:0}
 .tb .brand{flex-shrink:0}
 .wctrl{display:flex;align-self:stretch;margin-left:8px;flex-shrink:0}
-.wctrl button{width:44px;border:0;background:none;color:var(--mute);font:14px "Segoe UI Symbol",ui-monospace,monospace;cursor:pointer;border-radius:0}
-.wctrl button:hover{background:#222226;color:var(--tx)}
-#wcClose:hover{background:var(--a);color:#140604}
+.wcdots{display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;-webkit-app-region:no-drag;flex-shrink:0}
+.wcdots button{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.18);padding:0;cursor:default;transition:filter .14s ease}
+#wcClose{background:#ff5f57}#wcMin{background:#febc2e}#wcMax{background:#28c840}
+.wcdots button:active{filter:brightness(.85)}
 .brand{margin-left:0;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
 .brand b{background:none;-webkit-background-clip:initial;color:var(--b)}
 
