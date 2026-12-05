@@ -42,9 +42,12 @@ class LaunchActivity : Activity() {
 
         val root = FrameLayout(this)
         root.setBackgroundColor(0xFF000000.toInt())
+        // square from the first layout, not after it: a full-screen video surface would sit over the wordmark
+        val dm = resources.displayMetrics
+        val side = minOf(dm.widthPixels, dm.heightPixels)
         val vv = VideoView(this)
         vv.setBackgroundColor(0xFF000000.toInt()) // black, like the film's own background once decoded: no visible box edge
-        root.addView(vv, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
+        root.addView(vv, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
         val wm = TextView(this).apply {
             text = "REDLINE"
             setTextColor(0xFFFF3B30.toInt())
@@ -59,11 +62,6 @@ class LaunchActivity : Activity() {
         root.addView(wm, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = (dp * 48).toInt() })
         wm.bringToFront() // above the video surface, whatever the device does with SurfaceView layers
         setContentView(root)
-        // keep the video box square, matching the square film, whatever the screen shape
-        root.post {
-            val side = minOf(root.width, root.height)
-            vv.layoutParams = FrameLayout.LayoutParams(side, side, Gravity.CENTER)
-        }
 
         vv.setVideoURI(android.net.Uri.parse("android.resource://$packageName/$resId"))
         vv.setOnPreparedListener { mp -> mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT); mp.isLooping = false }
