@@ -16,8 +16,8 @@ import android.widget.TextView
  * Launch film, first open on this device only. The flag lives in the app's preferences (not in the version), so an
  * update never shows it again. Closes on a tap, at the end of the clip, or at a hard ceiling.
  *
- * TextureView, not VideoView: a VideoView draws on its own surface layer, which sat over the wordmark and hid it.
- * A TextureView draws in the normal view hierarchy, so the mark and the wordmark composite together.
+ * The film keeps its square and the wordmark sits under it in normal layout flow, never on top of the video: a
+ * VideoView draws on its own surface layer, which covered the wordmark when the video filled the screen.
  */
 class LaunchActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
