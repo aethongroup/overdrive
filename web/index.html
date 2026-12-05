@@ -71,6 +71,7 @@ footer a{color:var(--o)}
 </div>
 <script src="i18n.js"></script>
 <script>
+window.ANDROID_APP='0.7.1'; // the version inside the Android APK; keep equal to versionName in android/app/build.gradle.kts
 const verEl=document.getElementById('ver'),noList=()=>{verEl.textContent='See the releases page for downloads.'};
 fetch('https://api.github.com/repos/aethongroup/overdrive/releases').then(r=>r.json()).then(rs=>{
   if(!Array.isArray(rs))return noList(); // GitHub answers with an object when the API rate limit is hit
@@ -78,7 +79,7 @@ fetch('https://api.github.com/repos/aethongroup/overdrive/releases').then(r=>r.j
   if(rs[0]){const nm=String(rs[0].name||rs[0].tag_name).replace(/overdrive/ig,'REDLINE');const a=document.createElement('span');a.textContent='Latest version:';const b=document.createElement('span');b.setAttribute('translate','no');b.textContent=nm;verEl.textContent='';verEl.append(a,' ',b);} else noList(); // text nodes, never innerHTML, for data that comes from GitHub
   document.querySelectorAll('#dl a').forEach(a=>{const k=a.dataset.k;const suf=k==='exe'?'.exe':k==='apk'?'.apk':k;
     let hit=null,tag='';for(const r of rs){const s=(r.assets||[]).find(x=>x.name.endsWith(suf));if(s){hit=s;tag=r.tag_name;break;}}
-    if(hit){a.href=hit.browser_download_url;const m=hit.name.match(/\d+\.\d+\.\d+/);const vt=m?m[0]:String(tag||'').replace(/^v/i,'');const vv=document.createElement('i');vv.setAttribute('translate','no');vv.style.fontStyle='normal';vv.textContent=' · v'+vt;a.querySelector('span').appendChild(vv);}else{a.style.opacity=.5;const cs=document.createElement('i');cs.style.fontStyle='normal';cs.textContent=' (coming soon)';a.querySelector('span').appendChild(cs);}});
+    if(hit){a.href=hit.browser_download_url;const m=hit.name.match(/\d+\.\d+\.\d+/);const av=window.ANDROID_APP||'';const vt=k==='apk'?(av||(m?m[0]:String(tag||'').replace(/^v/i,''))):(m?m[0]:String(tag||'').replace(/^v/i,''));const vv=document.createElement('i');vv.setAttribute('translate','no');vv.style.fontStyle='normal';vv.textContent=' · v'+vt;a.querySelector('span').appendChild(vv);}else{a.style.opacity=.5;const cs=document.createElement('i');cs.style.fontStyle='normal';cs.textContent=' (coming soon)';a.querySelector('span').appendChild(cs);}});
 }).catch(noList);
 </script>
 <div id="launch" hidden aria-label="REDLINE launch film" role="img">
