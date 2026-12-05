@@ -2,7 +2,6 @@ package group.aethon.overdrive
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
@@ -10,8 +9,6 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
-import android.view.Surface
-import android.view.TextureView
 import android.widget.FrameLayout
 import android.widget.TextView
 
@@ -61,7 +58,8 @@ class LaunchActivity : Activity() {
         root.gravity = Gravity.CENTER
         root.setBackgroundColor(0xFF000000.toInt())
 
-        val tv = TextureView(this)
+        val tv = android.widget.VideoView(this)
+        tv.setBackgroundColor(0xFF000000.toInt())
         root.addView(tv, android.widget.LinearLayout.LayoutParams(side, side))
 
         // Solid colour, no shader: gradient text drew nothing on the emulator, and a wordmark nobody can see is worse
@@ -82,35 +80,16 @@ class LaunchActivity : Activity() {
             android.util.Log.i("REDLINE", "wordmark ${wm.left},${wm.top} ${wm.width}x${wm.height} shown=${wm.isShown} alpha=${wm.alpha}")
         }
 
-        tv.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
-            override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) = start(tv, resId, reduce)
-            override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, w: Int, h: Int) {}
-            override fun onSurfaceTextureDestroyed(st: SurfaceTexture) = true
-            override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
+        tv.setVideoURI(Uri.parse("android.resource://$packageName/$resId"))
+        tv.setOnPreparedListener { p ->
+            p.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT)
+            p.isLooping = false
+            if (reduce) { p.seekTo(2200); handler.postDelayed(closeRun, 2200) } else p.start()
         }
+        tv.setOnCompletionListener { go() }
+        tv.setOnErrorListener { _, _, _ -> go(); true }
         root.setOnClickListener { go() }
         handler.postDelayed(closeRun, 6000) // hard ceiling
-    }
-
-    private fun start(tv: TextureView, resId: Int, reduce: Boolean) {
-        try {
-            val mp = MediaPlayer()
-            player = mp
-            mp.setDataSource(this, Uri.parse("android.resource://$packageName/$resId"))
-            mp.setSurface(Surface(tv.surfaceTexture))
-            mp.isLooping = false
-            mp.setOnPreparedListener { p ->
-                p.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT)
-                // reduced motion: the drawn mark as a still frame, then straight in
-                if (reduce) { p.seekTo(2200); handler.postDelayed(closeRun, 2200) } else p.start()
-            }
-            // a paused player does not necessarily draw the frame it seeked to; one start/pause forces the surface to
-            // show it, which is what the reduced-motion still needs
-            mp.setOnSeekCompleteListener { p -> if (reduce) { try { p.start(); p.pause() } catch (e: Exception) { /* gone */ } } }
-            mp.setOnCompletionListener { go() }
-            mp.setOnErrorListener { _, _, _ -> go(); true }
-            mp.prepareAsync()
-        } catch (e: Exception) { go() } // never hold anyone up because of the film
     }
 
     override fun onPause() { super.onPause(); if (!done) go() }
