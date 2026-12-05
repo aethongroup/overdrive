@@ -77,7 +77,7 @@ class LaunchActivity : Activity() {
 
         setContentView(root)
         wm.post {
-            android.util.Log.i("REDLINE", "wordmark ${wm.left},${wm.top} ${wm.width}x${wm.height} shown=${wm.isShown} alpha=${wm.alpha}")
+            android.util.Log.i("REDLINE", "launch layout: root=${root.width}x${root.height} video=${tv.width}x${tv.height}@${tv.left},${tv.top} wordmark=${wm.width}x${wm.height}@${wm.left},${wm.top} shown=${wm.isShown} screen=${dm.widthPixels}x${dm.heightPixels}")
         }
 
         tv.setVideoURI(Uri.parse("android.resource://$packageName/$resId"))
