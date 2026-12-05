@@ -92,14 +92,21 @@ function showLaunch(onDone) {
     if (launchWin && !launchWin.isDestroyed()) { try { launchWin.destroy(); } catch { /* already gone */ } }
     launchWin = null; markLaunchSeen(); onDone();
   };
+  // cover the whole screen: fullscreen where the platform honours it, the display's own bounds everywhere else
+  let bounds = { x: 0, y: 0, width: 1280, height: 800 };
+  try { const d = screen.getPrimaryDisplay(); bounds = Object.assign(bounds, d.bounds || { width: d.size.width, height: d.size.height }); } catch { /* headless */ }
   launchWin = new BrowserWindow({ fullscreen: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false,
-    show: false, skipTaskbar: true, backgroundColor: '#0E0E10',
+    show: false, skipTaskbar: true, backgroundColor: '#0E0E10', ...bounds,
     webPreferences: { preload: path.join(__dirname, 'launch-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(launchWin);
   const mediaName = path.basename(media);
   const stillName = mediaName.replace(/^launch-(\d+)\.mp4$/, 'launch-still-$1.png');
   launchWin.loadFile(path.join(__dirname, 'ui', 'launch.html'), { query: { src: '../media/' + mediaName, still: '../media/' + stillName } });
-  launchWin.once('ready-to-show', () => { if (launchWin && !launchWin.isDestroyed()) launchWin.show(); });
+  launchWin.once('ready-to-show', () => {
+    if (!launchWin || launchWin.isDestroyed()) return;
+    launchWin.setBounds(bounds); // some Linux setups ignore fullscreen; the bounds still cover the screen
+    launchWin.show();
+  });
   launchWin.on('closed', () => { launchWin = null; if (!finished) { finished = true; clearTimeout(hardStop); markLaunchSeen(); onDone(); } });
   ipcMain.on('launch-done', finishLaunch);
   const hardStop = setTimeout(finishLaunch, 7000); // second ceiling, in case the page itself never loads
