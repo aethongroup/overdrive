@@ -68,8 +68,44 @@ function harden(w) {
   w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   w.webContents.on('will-navigate', (e) => e.preventDefault());
 }
+
+// ---- Launch film: first open on this device only. The flag lives in the profile (launch.json), not in the build,
+// so an app update never shows it again. No film file = no launch screen, the app opens straight away. ----
+const lfile = () => path.join(dir(), 'launch.json');
+function launchSeen() { try { return JSON.parse(fs.readFileSync(lfile(), 'utf8')).seen === true; } catch { return false; } }
+function markLaunchSeen() { try { fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(lfile(), JSON.stringify({ seen: true, at: new Date().toISOString() })); } catch { /* read-only profile: it shows again next time, never blocks */ } }
+function launchMedia() {
+  let wide = 1280;
+  try { const d = screen.getPrimaryDisplay(); wide = ((d && (d.size || d.workArea)) || { width: 1280 }).width; } catch { /* headless */ }
+  const name = wide < 512 ? 'launch-360.mp4' : 'launch-512.mp4'; // phone width gets 360, anything wider the 512 file
+  const f = path.join(__dirname, 'media', name);
+  try { return fs.statSync(f).isFile() ? f : null; } catch { return null; }
+}
+let launchWin = null;
+function showLaunch(onDone) {
+  const media = launchMedia();
+  if (!media || launchSeen()) { onDone(); return; }
+  let finished = false;
+  const finishLaunch = () => {
+    if (finished) return; finished = true;
+    clearTimeout(hardStop); ipcMain.removeListener('launch-done', finishLaunch);
+    if (launchWin && !launchWin.isDestroyed()) { try { launchWin.destroy(); } catch { /* already gone */ } }
+    launchWin = null; markLaunchSeen(); onDone();
+  };
+  launchWin = new BrowserWindow({ fullscreen: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false,
+    show: false, skipTaskbar: true, backgroundColor: '#0E0E10',
+    webPreferences: { preload: path.join(__dirname, 'launch-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  harden(launchWin);
+  const mediaName = path.basename(media);
+  const stillName = mediaName.replace(/^launch-(\d+)\.mp4$/, 'launch-still-$1.png');
+  launchWin.loadFile(path.join(__dirname, 'ui', 'launch.html'), { query: { src: '../media/' + mediaName, still: '../media/' + stillName } });
+  launchWin.once('ready-to-show', () => { if (launchWin && !launchWin.isDestroyed()) launchWin.show(); });
+  launchWin.on('closed', () => { launchWin = null; if (!finished) { finished = true; clearTimeout(hardStop); markLaunchSeen(); onDone(); } });
+  ipcMain.on('launch-done', finishLaunch);
+  const hardStop = setTimeout(finishLaunch, 7000); // second ceiling, in case the page itself never loads
+}
 function createWindow() {
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
@@ -267,6 +303,7 @@ if (gotLock) app.whenReady().then(() => {
   });
   handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
   createWindow();
+  showLaunch(() => { if (win && !win.isDestroyed()) win.show(); });
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
   const reg = (k, f) => { try { globalShortcut.register(k, f); } catch (e) { /* key taken by another app */ } };

@@ -10,20 +10,22 @@ const realCp = require('child_process');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-main-'));
 const paths = { appData: path.join(tmp, 'appData'), documents: path.join(tmp, 'docs'), userData: path.join(tmp, 'userData') };
-const handlers = {}, appEvents = {}, notes = [], nv = [], wins = [];
+const handlers = {}, ipcOn = {}, appEvents = {}, notes = [], nv = [], wins = [];
 let cpuTemp = 50;
 
 class WC { constructor() { this.sent = []; } send(ch, d) { this.sent.push([ch, d]); } setWindowOpenHandler() {} on() {} once(ev, f) { if (ev === 'did-finish-load') setImmediate(f); } executeJavaScript() { return Promise.resolve(); } }
 class BW {
-  constructor(o) { this.o = o; this.webContents = new WC(); this.vis = true; wins.push(this); }
-  loadFile() {} on() {} close() { this.closed = true; } isDestroyed() { return !!this.closed; } isMinimized() { return false; } isMaximized() { return false; }
-  setBounds(b) { this.bounds = b; } setOpacity() {} setAlwaysOnTop() {} setIgnoreMouseEvents() {} setFocusable() {} isVisible() { return this.vis; } hide() { this.vis = false; } showInactive() { this.vis = true; }
+  constructor(o) { this.o = o; this.webContents = new WC(); this.vis = !(o && o.show === false); this.ev = {}; wins.push(this); }
+  loadFile(f, opts) { this.loaded = f; this.opts = opts; } on(e, f) { (this.ev[e] = this.ev[e] || []).push(f); } once(e, f) { (this.ev[e] = this.ev[e] || []).push(f); if (e === 'ready-to-show') setImmediate(f); }
+  close() { this.closed = true; (this.ev.closed || []).forEach((f) => f()); } destroy() { this.close(); }
+  isDestroyed() { return !!this.closed; } isMinimized() { return false; } isMaximized() { return false; } show() { this.vis = true; }
+  setBounds(b) { this.bounds = b; } setOpacity() {} setAlwaysOnTop() {} setIgnoreMouseEvents() {} setFocusable() {} setFullScreen() {} isVisible() { return this.vis; } hide() { this.vis = false; } showInactive() { this.vis = true; }
 }
 class Notification { static isSupported() { return true; } constructor(o) { this.o = o; } show() { notes.push(this.o); } }
 const fakeElectron = {
   app: { getPath: (n) => paths[n] || tmp, setPath: (n, p) => { paths[n] = p; }, commandLine: { appendSwitch() {} }, setAppUserModelId() {}, requestSingleInstanceLock: () => true,
     on: (e, f) => { appEvents[e] = f; }, whenReady: () => Promise.resolve(), quit() {} },
-  BrowserWindow: BW, ipcMain: { handle: (ch, f) => { handlers[ch] = f; } }, Menu: { setApplicationMenu() {} }, globalShortcut: { register() { return true; }, unregisterAll() {} },
+  BrowserWindow: BW, ipcMain: { handle: (ch, f) => { handlers[ch] = f; }, on: (ch, f) => { ipcOn[ch] = f; }, removeListener: (ch) => { delete ipcOn[ch]; } }, Menu: { setApplicationMenu() {} }, globalShortcut: { register() { return true; }, unregisterAll() {} },
   screen: { getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 1920, height: 1080 } }) }, shell: { openExternal() {}, openPath() {} }, dialog: {},
   systemPreferences: { getMediaAccessStatus: () => 'granted' }, Notification, session: { defaultSession: { setPermissionRequestHandler() {}, setPermissionCheckHandler() {} } }
 };
@@ -43,8 +45,24 @@ Module._load = function (req, ...rest) { return req === 'electron' ? fakeElectro
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   require('../src/main');
-  await sleep(100);
+  await sleep(150);
+  // Launch film first: fullscreen, frameless, sandboxed, and the main window is still hidden behind it.
   const main = wins[0]; assert(main, 'main window was created');
+  const launch = wins[1]; assert(launch && launch.o.fullscreen, 'launch window was created');
+  assert.strictEqual(launch.o.fullscreen, true, 'launch window is fullscreen'); assert.strictEqual(launch.o.frame, false, 'launch window is frameless');
+  assert.strictEqual(launch.o.webPreferences.sandbox, true, 'launch window is sandboxed');
+  assert.strictEqual(launch.o.webPreferences.contextIsolation, true);
+  assert(/launch\.html$/.test(launch.loaded || ''), 'launch window loads launch.html: ' + launch.loaded);
+  assert.strictEqual(launch.opts.query.src, '../media/launch-512.mp4', 'desktop width gets the 512 film: ' + JSON.stringify(launch.opts.query));
+  assert.strictEqual(launch.opts.query.still, '../media/launch-still-512.png', 'matching still frame is passed too');
+  assert.strictEqual(main.o.show, false, 'main window starts hidden'); assert.strictEqual(main.vis, false, 'main window is not visible while the film plays');
+  // One tap on the film (or the end of the clip) closes it: the window goes, the app window comes up, the flag is written.
+  assert(ipcOn['launch-done'], 'launch-done is listened for');
+  ipcOn['launch-done']({ sender: launch.webContents });
+  await sleep(50);
+  assert.strictEqual(launch.isDestroyed(), true, 'launch window is gone after the tap');
+  assert.strictEqual(main.vis, true, 'main window is visible after the launch screen');
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(paths.userData, 'launch.json'), 'utf8')).seen, true, 'launch flag written to the profile, not the build');
   assert.strictEqual(main.o.webPreferences.sandbox, true, 'main window is sandboxed');
   assert.strictEqual(main.o.webPreferences.contextIsolation, true);
   const call = (ch, ...a) => handlers[ch]({ sender: main.webContents }, ...a);
@@ -88,8 +106,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Overlay: its content scale follows the setting (main sends the real scale, not a constant 1).
   await call('overlay-set', { scale: 1.4 }); await call('overlay', true); await sleep(100);
-  const ov = wins[1]; assert(ov && ov.o.webPreferences.sandbox === true); await call('overlay-set', { scale: 1.4 });
+  const ov = wins[2]; assert(ov && ov.o.webPreferences.sandbox === true); await call('overlay-set', { scale: 1.4 });
   assert.strictEqual(ov.webContents.sent.filter(([ch]) => ch === 'theme').pop()[1].scale, 1.4);
+
+  // Second start with the flag already in the profile: the film must not come back, so an app update never resurrects it.
+  let before = wins.length;
+  delete require.cache[require.resolve('../src/main')];
+  require('../src/main');
+  await sleep(200);
+  let fresh = wins.slice(before);
+  assert.strictEqual(fresh.filter((w) => w.o && w.o.fullscreen).length, 0, 'no launch window on the second start');
+  assert(fresh[0] && fresh[0].vis === true, 'app window opens straight away on the second start');
+
+  // A fresh profile but no film file shipped: no launch screen at all, the app opens straight away.
+  paths.userData = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-nofilm-'));
+  process.env.REDLINE_MEDIA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-media-'));
+  before = wins.length;
+  delete require.cache[require.resolve('../src/main')];
+  require('../src/main');
+  await sleep(200);
+  fresh = wins.slice(before);
+  assert.strictEqual(fresh.filter((w) => w.o && w.o.fullscreen).length, 0, 'no film file means no launch screen');
+  assert(fresh[0] && fresh[0].vis === true, 'app window opens straight away when the film is missing');
 
   appEvents['window-all-closed'] && appEvents['window-all-closed']();
   console.log('MAIN SMOKE PASS'); process.exit(0);
