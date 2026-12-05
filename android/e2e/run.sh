@@ -5,6 +5,12 @@ OUT=$PWD/out; mkdir -p $OUT
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb logcat -c
+# Launch screen, first open on a fresh install: the launcher intent is the path a person takes. The emulator runs with
+# animations off, so the reduced-motion still frame path is what shows here; either way it has to close into the app.
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1; shot 00-launch-first-open
+sleep 4; dump
+if grep -qiE 'monitor|fps overlay|benchmark' $OUT/ui.xml; then echo "launch screen closed into the app: yes"; else echo "launch screen did not close into the app" >> $OUT/problems.txt; fi
+adb shell am force-stop $PKG; sleep 1
 shot(){ adb exec-out screencap -p > $OUT/$1.png; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
