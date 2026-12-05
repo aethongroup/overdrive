@@ -1,4 +1,4 @@
-name: OVERDRIVE macOS dmg
+name: REDLINE macOS dmg
 on:
   workflow_dispatch:
 permissions:
@@ -15,6 +15,6 @@ jobs:
       - run: npm run dist:mac
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
       - run: ls -l dist/*.dmg
-      - name: Attach to v0.5.0
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release upload v0.5.0 dist/*.dmg --repo ${{ github.repository }} --clobber
+      # Uploads an artifact only. It used to push the dmgs onto the v0.5.0 release, which put 0.7.0 files on an old release.
+      - uses: actions/upload-artifact@v4
+        with: { name: mac-dmg, path: "dist/*.dmg" }
