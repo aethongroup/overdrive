@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased (next build)
+## 0.8.0 - DATUM
+
+### Changed
+- **The parent company is DATUM.** Every string a person reads now says DATUM where it used to say AETHON: the publisher name in the Windows installer and in the macOS and Linux packages, the Linux synopsis, and the installer metadata the styled workflow writes. The product is still REDLINE. Nothing else moved: the app id, the Android namespace and application id, the Windows AppUserModelId, the Kotlin package names, the GitHub organisation and the account email are untouched, so this is not a reinstall and the installer's upgrade path is unchanged.
+- A guard now fails the build if a visible string says AETHON again, and it allows exactly those identifiers. Proven by injecting the old name into the publisher field: the guard failed and named the field.
 
 ### Fixed
 - **No blank flash when the app or the FPS overlay first appears.** The main window is shown only after its first frame is painted, and the overlay stays hidden and fully transparent until it has the saved theme and a reading to draw, so neither can show the platform's blank window background first. Measured frame by frame on Linux; Windows and macOS not verified.
+- **Translations no longer change things that are code.** Serbian had transliterated the product name into Cyrillic (REDLINE became ЗКС0КЗ) and PresentMon with it; Yiddish wrote the hotkeys in Hebrew letters, so the keys shown could not be pressed; Somali's hotkey line lost two of the four shortcuts; German turned the .exe extension into the word "EXE-Datei", Persian moved the dot and Yiddish transliterated it; the macOS brand was transliterated in 19 download labels. All fixed across the app's 97 language tables and the site's 98. A second guard now fails the build when a translation changes a product or tool name, a version string, a file name, a file extension, an address or a keyboard chord; it scans 19,206 translated values.
 
 ## 0.7.2 - fixes
 

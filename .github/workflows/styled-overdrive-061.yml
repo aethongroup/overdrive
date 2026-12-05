@@ -1,4 +1,4 @@
-name: AETHON Setup Styled release REDLINE desktop 0.7.0
+name: REDLINE Setup Styled release (desktop)
 on:
   workflow_dispatch:
 permissions:
@@ -40,7 +40,7 @@ jobs:
           [ "$(head -c2 work/vendor/PresentMon.exe)" = "MZ" ] || { echo "::error::PresentMon.exe is not a Windows executable"; exit 1; }
           sha256sum work/vendor/PresentMon.exe
           ls -l work/vendor
-          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'DATUM',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='DATUM <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --win nsis --x64 --publish never -c.nsis.artifactName=${{ matrix.p }}-Payload.exe) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
           ls -l work/dist
           du -sb work/dist/win-unpacked | cut -f1 > unpacked.size
@@ -71,7 +71,7 @@ jobs:
           cp "$L" res/WebView2Loader.dll
           cp ../work/dist/${{ matrix.p }}-Payload.exe res/payload.exe
           SIZE=$(cat ../unpacked.size)
-          printf '{"product":"REDLINE","tagline":"by AETHON","publisher":"AETHON Technology Group","descriptor":"","exe":"REDLINE.exe","dir":"OVERDRIVE","oldExe":"OVERDRIVE.exe","size":%s}' "$SIZE" > res/meta.json
+          printf '{"product":"REDLINE","tagline":"by DATUM","publisher":"DATUM","descriptor":"","exe":"REDLINE.exe","dir":"OVERDRIVE","oldExe":"OVERDRIVE.exe","size":%s}' "$SIZE" > res/meta.json
           python -c "
           import zipfile,os
           z=zipfile.ZipFile('res/ui.zip','w',zipfile.ZIP_DEFLATED)
@@ -230,7 +230,7 @@ jobs:
           mv ci-guard.js work/src/main.js
           head -3 work/src/main.js
           (cd work && npm install)
-          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'DATUM',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='DATUM <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --linux AppImage deb --publish never) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
           cp work/dist/*.AppImage work/dist/*.deb out/
           ls -l out

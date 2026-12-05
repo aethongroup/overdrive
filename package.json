@@ -1,11 +1,11 @@
 {
   "name": "overdrive",
   "productName": "REDLINE",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
   "main": "src/main.js",
   "author": {
-    "name": "AETHON Technology Group",
+    "name": "DATUM",
     "email": "aethontechgroup@gmail.com"
   },
   "license": "MIT",
@@ -15,7 +15,7 @@
     "dist": "electron-builder --win nsis --x64 --publish never",
     "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never",
     "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
-    "test:offline": "node test/engine-offline.test.js && node test/main-smoke.test.js && node test/i18n-guard.js",
+    "test:offline": "node test/engine-offline.test.js && node test/main-smoke.test.js && node test/i18n-guard.js && node test/brand-guard.js",
     "test:ui": "python3 test/ui-smoke.py"
   },
   "dependencies": {
@@ -76,8 +76,8 @@
       ],
       "category": "Utility",
       "icon": "build/icon.png",
-      "maintainer": "AETHON Technology Group <aethontechgroup@gmail.com>",
-      "synopsis": "REDLINE by AETHON"
+      "maintainer": "DATUM <aethontechgroup@gmail.com>",
+      "synopsis": "REDLINE by DATUM"
     },
     "appImage": {
       "artifactName": "REDLINE-${version}-linux.AppImage"
