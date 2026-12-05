@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Build the real installer (payload)
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           mkdir -p work
@@ -35,8 +37,11 @@ jobs:
           head -3 work/src/main.js
           (cd work && npm install && npm test)
           mkdir -p work/vendor
-          url=$(curl -s https://api.github.com/repos/GameTechDev/PresentMon/releases/latest | grep browser_download_url | grep -i 'PresentMon-.*x64.exe' | head -1 | cut -d '"' -f4)
-          if [ -n "$url" ]; then curl -L "$url" -o work/vendor/PresentMon.exe; fi
+          url=$(gh api repos/GameTechDev/PresentMon/releases/latest --jq '.assets[].browser_download_url' | grep -iE 'PresentMon-.*x64\.exe$' | head -1 || true)
+          if [ -z "$url" ]; then echo "::error::PresentMon x64 asset not found (API limit or renamed asset)"; exit 1; fi
+          curl -fsSL "$url" -o work/vendor/PresentMon.exe
+          [ "$(head -c2 work/vendor/PresentMon.exe)" = "MZ" ] || { echo "::error::PresentMon.exe is not a Windows executable"; exit 1; }
+          sha256sum work/vendor/PresentMon.exe
           ls -l work/vendor
           node -e "const f='work/package.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.version='${{ matrix.ver }}';j.homepage='https://github.com/aethongroup/overdrive';j.author={name:'AETHON Technology Group',email:'aethontechgroup@gmail.com'};j.build.linux.maintainer='AETHON Technology Group <aethontechgroup@gmail.com>';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --win nsis --x64 --publish never -c.nsis.artifactName=${{ matrix.p }}-Payload.exe) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"

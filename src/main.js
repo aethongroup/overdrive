@@ -6,7 +6,7 @@ const engine = require('./engine');
 const profiles = require('./profiles');
 const themes = require('./themes');
 const { PRESETS } = require('./presets');
-const { systemPreferences, Notification } = require('electron');
+const { systemPreferences, Notification, session } = require('electron');
 const PERMS = [
   ['camera', 'Camera', 'ms-settings:privacy-webcam', 'media'], ['microphone', 'Microphone', 'ms-settings:privacy-microphone', 'media'],
   ['location', 'Location', 'ms-settings:privacy-location', null], ['notifications', 'Notifications', 'ms-settings:notifications', 'notif'],
@@ -27,23 +27,51 @@ function permState(kind, key) {
   app.setPath('userData', fs.existsSync(old) ? old : path.join(app.getPath('appData'), 'REDLINE'));
 }
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
+if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'); // same id as the installer, so toast notifications work
+// One running copy only: two copies would fight over the PresentMon session and the global shortcuts.
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) app.quit();
+else app.on('second-instance', () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
 const dir = () => app.getPath('userData');
-const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {} };
+const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
 const sfile = () => path.join(dir(), 'settings.json');
-function settings() { try { return Object.assign({}, DEF, JSON.parse(fs.readFileSync(sfile(), 'utf8'))); } catch { return Object.assign({}, DEF); } }
-function saveSettings(p) {
-  const s = Object.assign(settings(), p);
+// Settings are read from disk once and cached (the main loop asks for them every second).
+let settingsCache = null;
+function cleanSettings(s) {
   s.theme = themes.get(s.theme).id; if (s.position !== 'custom' && !themes.POSITIONS.includes(s.position)) s.position = DEF.position;
   s.scale = Math.min(2, Math.max(0.6, Number(s.scale) || 1)); s.opacity = Math.min(1, Math.max(0.3, Number(s.opacity) || 1));
-  fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(sfile(), JSON.stringify(s, null, 2)); return s;
+  s.alerts = engine.sanitizeAlerts(s.alerts);
+  const ap = {}; // only own, string-to-string entries: a game called "__proto__" or "constructor" can never hit the prototype chain
+  if (s.autoProfiles && typeof s.autoProfiles === 'object') for (const k of Object.keys(s.autoProfiles)) if (typeof s.autoProfiles[k] === 'string') Object.defineProperty(ap, k, { value: s.autoProfiles[k], enumerable: true, writable: true, configurable: true });
+  s.autoProfiles = ap;
+  return s;
 }
+function settings() {
+  if (!settingsCache) {
+    let raw = {};
+    try { const j = JSON.parse(fs.readFileSync(sfile(), 'utf8')); if (j && typeof j === 'object' && !Array.isArray(j)) raw = j; } catch { /* first run or unreadable file: use defaults */ }
+    settingsCache = cleanSettings(Object.assign({}, DEF, raw));
+  }
+  return Object.assign({}, settingsCache);
+}
+function saveSettings(p) {
+  const s = cleanSettings(Object.assign(settings(), p));
+  fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(sfile(), JSON.stringify(s, null, 2)); settingsCache = s; return Object.assign({}, s);
+}
+const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
+// The UI is local files only: no new windows, no navigation away, no browser permission prompts.
+function harden(w) {
+  w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  w.webContents.on('will-navigate', (e) => e.preventDefault());
+}
 function createWindow() {
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
-    webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false } });
+    webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  harden(win);
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
@@ -55,13 +83,14 @@ function applyOverlayLook() {
   const s = settings(), t = themes.get(s.theme);
   overlay.setBounds(themes.place(screen.getPrimaryDisplay(), t.size, s.position, s.scale, s.custom));
   overlay.setOpacity(s.opacity);
-  overlay.webContents.send('theme', { theme: t, scale: 1 });
+  overlay.webContents.send('theme', { theme: t, scale: s.scale });
 }
 function toggleOverlay(on) {
   if (!on) { if (overlay) { overlay.close(); overlay = null; } moveMode = false; return false; }
   if (overlay) return true;
   overlay = new BrowserWindow({ width: 270, height: 190, frame: false, transparent: true, alwaysOnTop: true, focusable: false, skipTaskbar: true, resizable: false, hasShadow: false,
-    webPreferences: { preload: pre, contextIsolation: true } });
+    webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  harden(overlay);
   overlay.setAlwaysOnTop(true, 'screen-saver'); overlay.setIgnoreMouseEvents(true);
   overlay.loadFile(path.join(__dirname, 'ui', 'overlay.html'));
   overlay.webContents.once('did-finish-load', applyOverlayLook);
@@ -75,25 +104,35 @@ function setMoveMode(on) {
   overlay.webContents.executeJavaScript(`document.body.classList.toggle('drag', ${on})`).catch(() => {});
   send('movemode', on); return on;
 }
+let pmError = null;
 function setOverlay(on) {
   const r = toggleOverlay(on);
-  if (r && !pm && !demo) { const h = engine.startPresentMon((f) => { if (f) { lastFps = f; lastFpsAt = Date.now(); } else if (Date.now() - lastFpsAt > 3000) lastFps = null; }); if (h.ok) pm = h; }
+  if (r && !pm && !demo) {
+    const h = engine.startPresentMon(
+      (f) => { if (f) { lastFps = f; lastFpsAt = Date.now(); } else if (Date.now() - lastFpsAt > 3000) lastFps = null; },
+      (why) => { pm = null; lastFps = null; pmError = why; send('overlay-state', { on: !!overlay, perGameFps: false, error: why }); }); // PresentMon died: stop claiming per-game FPS
+    if (h.ok) { pm = h; pmError = null; } else pmError = h.error;
+  }
   if (!r && pm) { pm.stop(); pm = null; lastFps = null; }
-  send('overlay-state', { on: r, perGameFps: !!pm || !!demo });
-  return { on: r, perGameFps: !!pm || !!demo };
+  const st = { on: r, perGameFps: !!pm || !!demo, error: r && !pm && !demo ? pmError : null };
+  send('overlay-state', st);
+  return st;
 }
 // ---- session logging ----
+// Rows are appended to the CSV every second, so a crash or power loss keeps everything logged so far and memory stays flat.
 function startLog() {
-  if (log) return { on: true };
-  log = engine.createSessionLog();
-  const d = path.join(app.getPath('documents'), 'REDLINE'); fs.mkdirSync(d, { recursive: true });
-  logFile = path.join(d, `session-${new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19)}.csv`);
-  send('log-state', { on: true, file: logFile }); return { on: true, file: logFile };
+  if (log) return { on: true, file: logFile };
+  const d = path.join(app.getPath('documents'), 'REDLINE');
+  const f = path.join(d, `session-${new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19)}.csv`);
+  try { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(f, engine.SESSION_LOG_HEADER + '\n'); }
+  catch (e) { return { on: false, error: `Cannot write the log: ${e.message}` }; }
+  log = engine.createSessionLog({ keep: false }); logFile = f;
+  send('log-state', { on: true, file: f }); return { on: true, file: f };
 }
 function stopLog() {
   if (!log) return { on: false };
   const n = log.count(), f = logFile;
-  if (n > 0) fs.writeFileSync(f, log.toCsv());
+  if (n === 0) { try { fs.unlinkSync(f); } catch { /* nothing to remove */ } }
   log = null; logFile = null; send('log-state', { on: false, file: n > 0 ? f : null, rows: n }); return { on: false, file: n > 0 ? f : null, rows: n };
 }
 // ---- profiles ----
@@ -101,7 +140,9 @@ async function applyProfile(id) {
   const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
   const out = { plan: await engine.setPowerPlan(p.powerPlan) };
   const caps = await engine.capabilities();
-  out.gpu = caps.powerLimit ? await engine.setGpuPowerLimit(caps.powerLimit.defaultW * p.gpuPowerPct / 100) : { ok: false, error: 'No NVIDIA power control on this PC.' };
+  out.gpu = caps.powerLimit && caps.powerLimit.defaultW != null
+    ? await engine.setGpuPowerLimit(caps.powerLimit.defaultW * p.gpuPowerPct / 100, { clamp: true }) // clamp: a 60% profile on a card whose minimum is 65% still applies the minimum
+    : { ok: false, error: 'No NVIDIA power control on this PC.' };
   if (p.overlay) out.overlay = setOverlay(true);
   return { ok: true, results: out };
 }
@@ -119,24 +160,36 @@ function cycleTheme() {
   const s = settings(), i = themes.THEMES.findIndex((t) => t.id === s.theme);
   const n = saveSettings({ theme: themes.THEMES[(i + 1) % themes.THEMES.length].id }); applyOverlayLook(); send('settings', n);
 }
+const alertTracker = engine.createAlertTracker();
+const ALERT_NAME = { cpu: 'CPU', gpu: 'GPU' };
+function notify(title, body) {
+  if (!Notification.isSupported()) return false;
+  try { new Notification({ title, body }).show(); return true; } catch { return false; } // notification service unavailable
+}
+function fireAlert(a) {
+  send('alert', a);
+  notify(`REDLINE: ${ALERT_NAME[a.key]} is hot`, `${ALERT_NAME[a.key]} reached ${Math.round(a.tempC)}°C (limit ${a.limit}°C).`);
+}
 function startLoop() {
   const tick = async () => {
     try {
       const s = await engine.sample(); s.fps = lastFps;
+      const st = settings();
+      for (const a of alertTracker.check(st.alerts, s)) fireAlert(a);
+      s.hot = alertTracker.hot();
       send('sample', s);
       if (overlay && !overlay.isDestroyed()) {
         overlay.webContents.send('sample', s);
-        const st = settings();
         if (st.autoHide && (pm || demo) && !moveMode) {
           const idle = !lastFps;
           if (idle && overlay.isVisible()) overlay.hide(); else if (!idle && !overlay.isVisible()) overlay.showInactive();
         } else if (!overlay.isVisible()) overlay.showInactive();
       }
-      if (log) log.push(s);
+      if (log) { const line = log.push(s); fs.appendFile(logFile, line + '\n', () => {}); }
       const game = lastFps ? lastFps.app : null;
       if (game !== curGame) {
         curGame = game; send('game', game);
-        const pid = game && settings().autoProfiles[game];
+        const pid = game && hasOwn(st.autoProfiles, game) ? st.autoProfiles[game] : null;
         if (pid) { const r = await applyProfile(pid); send('auto-profile', { game, profile: pid, ok: r.ok }); }
       }
     } catch (e) { /* skip tick */ }
@@ -149,54 +202,72 @@ function startDemo() {
   const tr = engine.createFpsTracker(); demo = true;
   setInterval(() => { const now = Date.now(); for (let i = 0; i < 70; i++) { const spike = Math.random() < 0.03; tr.push('DemoGame.exe', spike ? 18 + Math.random() * 14 : 6.5 + Math.random() * 2.5, now - (70 - i) * 7); } lastFps = tr.read(now); lastFpsAt = now; }, 500);
 }
-app.whenReady().then(() => {
+if (gotLock) app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+  // Only the main window may call the backend (the overlay window never needs to).
+  const handle = (ch, fn) => ipcMain.handle(ch, (e, ...a) => {
+    if (!win || win.isDestroyed() || e.sender !== win.webContents) throw new Error('Blocked: untrusted sender');
+    return fn(e, ...a);
+  });
   // Games library: saved list of .exe paths, launched detached. Absolute .exe paths only.
   const gfile = () => path.join(dir(), 'games.json');
   const gload = () => { try { const a = JSON.parse(fs.readFileSync(gfile(), 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
   const gsave = (a) => fs.writeFileSync(gfile(), JSON.stringify(a, null, 1));
   const okExe = (p) => typeof p === 'string' && path.isAbsolute(p) && path.extname(p).toLowerCase() === '.exe' && fs.existsSync(p);
-  ipcMain.handle('win-min', () => { if (win && !win.isDestroyed()) win.minimize(); });
-  ipcMain.handle('win-max', () => { if (!win || win.isDestroyed()) return; if (win.isMaximized()) win.unmaximize(); else win.maximize(); });
-  ipcMain.handle('win-close', () => { if (win && !win.isDestroyed()) win.close(); });
-  ipcMain.handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
-  ipcMain.handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
-  ipcMain.handle('games', () => gload());
-  ipcMain.handle('game-add', async () => {
+  handle('win-min', () => { if (win && !win.isDestroyed()) win.minimize(); });
+  handle('win-max', () => { if (!win || win.isDestroyed()) return; if (win.isMaximized()) win.unmaximize(); else win.maximize(); });
+  handle('win-close', () => { if (win && !win.isDestroyed()) win.close(); });
+  handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
+  handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
+  handle('games', () => gload());
+  handle('game-add', async () => {
     const r = await dialog.showOpenDialog(win, { title: 'Add a game', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] });
     if (r.canceled || !r.filePaths[0]) return { ok: false };
     const p = r.filePaths[0]; if (!okExe(p)) return { ok: false, error: 'Pick an .exe file' };
     const a = gload(); if (!a.some((x) => x.path === p)) { a.push({ name: path.basename(p, path.extname(p)), path: p }); gsave(a); } return { ok: true };
   });
-  ipcMain.handle('game-remove', (_e, p) => { gsave(gload().filter((x) => x.path !== p)); return true; });
-  ipcMain.handle('game-launch', (_e, p) => {
+  handle('game-remove', (_e, p) => { gsave(gload().filter((x) => x.path !== p)); return true; });
+  handle('game-launch', (_e, p) => {
     if (!gload().some((x) => x.path === p) || !okExe(p)) return { ok: false, error: 'Not in your library or file is missing' };
     try { const c = require('child_process').spawn(p, [], { detached: true, stdio: 'ignore', cwd: path.dirname(p) }); c.on('error', () => {}); c.unref(); return { ok: true }; }
     catch (e) { return { ok: false, error: String(e.message || e) }; }
   });
-  ipcMain.handle('info', () => engine.staticInfo());
-  ipcMain.handle('caps', () => engine.capabilities());
-  ipcMain.handle('bench', async () => {
-    const r = await engine.benchmark((step) => send('bench-step', step));
-    fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), 'last-benchmark.json'), JSON.stringify(r, null, 2));
-    return r;
+  handle('info', () => engine.staticInfo());
+  handle('caps', () => engine.capabilities());
+  let benching = false;
+  handle('bench', async () => {
+    if (benching) return { error: 'A benchmark is already running.' };
+    benching = true;
+    try {
+      const r = await engine.benchmark((step) => send('bench-step', step));
+      fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), 'last-benchmark.json'), JSON.stringify(r, null, 2));
+      return r;
+    } catch (e) { return { error: String((e && e.message) || e) }; } finally { benching = false; }
   });
-  ipcMain.handle('profiles', () => profiles.load(dir()));
-  ipcMain.handle('profile-save', (_e, p) => profiles.upsert(dir(), p));
-  ipcMain.handle('profile-apply', (_e, id) => applyProfile(id));
-  ipcMain.handle('gpu-power', (_e, w) => engine.setGpuPowerLimit(w));
-  ipcMain.handle('gpu-reset', () => engine.resetGpu());
-  ipcMain.handle('gpu-lock', (_e, a, b) => engine.lockGpuClocks(a, b));
-  ipcMain.handle('overlay', (_e, on) => setOverlay(on));
-  ipcMain.handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings(), presets: PRESETS }));
-  ipcMain.handle('overlay-set', (_e, p) => { const s = saveSettings(p); applyOverlayLook(); return s; });
-  ipcMain.handle('preset', (_e, id) => applyPreset(id));
-  ipcMain.handle('move', (_e, on) => setMoveMode(on));
-  ipcMain.handle('log-start', () => startLog());
-  ipcMain.handle('log-stop', () => stopLog());
-  ipcMain.handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'REDLINE')));
-  ipcMain.handle('assign', (_e, game, pid) => { const s = settings(); const m = Object.assign({}, s.autoProfiles); if (pid) m[game] = pid; else delete m[game]; return saveSettings({ autoProfiles: m }); });
+  handle('profiles', () => profiles.load(dir()));
+  handle('profile-save', (_e, p) => profiles.upsert(dir(), p));
+  handle('profile-apply', (_e, id) => applyProfile(id));
+  handle('gpu-power', (_e, w) => engine.setGpuPowerLimit(w));
+  handle('gpu-reset', () => engine.resetGpu());
+  handle('gpu-lock', (_e, a, b) => engine.lockGpuClocks(a, b));
+  handle('overlay', (_e, on) => setOverlay(on));
+  handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings(), presets: PRESETS }));
+  handle('overlay-set', (_e, p) => { const s = saveSettings(p); applyOverlayLook(); return s; });
+  handle('preset', (_e, id) => applyPreset(id));
+  handle('move', (_e, on) => setMoveMode(on));
+  handle('log-start', () => startLog());
+  handle('log-stop', () => stopLog());
+  handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'REDLINE')));
+  handle('assign', (_e, game, pid) => {
+    if (typeof game !== 'string' || !game || game.length > 260) return settings();
+    const m = Object.assign({}, settings().autoProfiles);
+    if (pid && profiles.load(dir()).some((p) => p.id === pid)) Object.defineProperty(m, game, { value: pid, enumerable: true, writable: true, configurable: true }); else delete m[game];
+    return saveSettings({ autoProfiles: m });
+  });
+  handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
   createWindow();
-  if (process.env.OVERDRIVE_DEMO === '1') startDemo();
+  if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
   const reg = (k, f) => { try { globalShortcut.register(k, f); } catch (e) { /* key taken by another app */ } };
   reg('CommandOrControl+Shift+F', () => setOverlay(!overlay));
@@ -204,6 +275,6 @@ app.whenReady().then(() => {
   reg('CommandOrControl+Shift+T', cycleTheme);
   reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
 });
-app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); globalShortcut.unregisterAll(); app.quit(); });
+app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll(); app.quit(); });
 app.on('will-quit', () => globalShortcut.unregisterAll());
 

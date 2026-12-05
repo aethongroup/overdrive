@@ -33,6 +33,9 @@ class Sampler(private val ctx: Context) {
     private var lastTotal = -1L
     private var headroom: Int? = null
     private var headroomAt = 0L
+    private var fgPkg: String? = null
+    private var fgLabel: String? = null
+    private var fgAt = 0L
 
     private fun headroomNow(pm: PowerManager): Int? {
         if (Build.VERSION.SDK_INT < 30) return null
@@ -53,9 +56,19 @@ class Sampler(private val ctx: Context) {
             if (ao.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), ctx.packageName) != android.app.AppOpsManager.MODE_ALLOWED) return null
             val um = ctx.getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
             val now = System.currentTimeMillis()
-            val ev = um.queryEvents(now - 60_000, now); val e = android.app.usage.UsageEvents.Event(); var last: String? = null
-            while (ev.hasNextEvent()) { ev.getNextEvent(e); if (e.eventType == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND) last = e.packageName }
-            last?.let { try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(it, 0)).toString() } catch (x: Exception) { it.substringAfterLast('.') } }
+            // Read only events newer than the last one seen (first call: the last hour). The app stays "current" until a newer
+            // foreground event arrives, instead of disappearing after 60 s without an app switch, and its name is looked up once.
+            val ev = um.queryEvents(if (fgPkg == null) now - 3_600_000L else fgAt, now); val e = android.app.usage.UsageEvents.Event()
+            while (ev.hasNextEvent()) {
+                ev.getNextEvent(e)
+                if (e.eventType == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND) {
+                    if (e.packageName != fgPkg) { fgPkg = e.packageName; fgLabel = null }
+                    fgAt = e.timeStamp + 1
+                }
+            }
+            val pkg = fgPkg
+            if (pkg != null && fgLabel == null) fgLabel = try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString() } catch (x: Exception) { pkg.substringAfterLast('.') }
+            fgLabel
         } catch (e: Exception) { null }
     }
 

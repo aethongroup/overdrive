@@ -35,3 +35,10 @@ input,select{border-radius:0;background:#0A0A0C;border:1px solid var(--line);fon
 .row{align-items:center}.glist .it>span:first-child{min-width:0}.glist .sub{overflow:hidden;text-overflow:ellipsis}
 
 input[type=range],input[type=checkbox]{accent-color:#FF3B30}input[type=range]{height:18px}
+
+/* v0.8: alerts, focus rings, reduced motion */
+.hot{color:var(--bad)!important;font-weight:700}
+.hotmsg{background:#2a0f17;border:1px solid var(--bad);color:#ffd0d8;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.hotmsg[hidden]{display:none}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

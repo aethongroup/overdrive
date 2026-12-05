@@ -1,7 +1,11 @@
 const $ = (id) => document.getElementById(id);
+// Escape anything that came from a user or a file before it goes into innerHTML (profile names, game names).
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.querySelectorAll('.msg:not(#mach)').forEach((m) => { m.setAttribute('role', m.getAttribute('role') || 'status'); m.setAttribute('aria-live', 'polite'); });
+[['cpuC', 'CPU load history'], ['gpuC', 'GPU load history'], ['ramC', 'RAM usage history'], ['dC', 'Disk activity history']].forEach(([id, t]) => { const c = $(id); if (c) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', t); } });
 if (window.odLangs) {
   const sel = $('lselapp');
-  sel.innerHTML = window.odLangs().map((c) => `<option value="${c}">${window.odLangName(c)}</option>`).join('');
+  sel.innerHTML = window.odLangs().map((c) => `<option value="${esc(c)}">${esc(window.odLangName(c))}</option>`).join('');
   sel.value = window.odLang();
   sel.onchange = () => window.odSetLang(sel.value);
 }
@@ -11,16 +15,16 @@ if (od.winMin) {
   $('wcClose').onclick = () => od.winClose();
   if (od.onWinState) od.onWinState((m) => { $('wcMax').textContent = m ? '❐' : '□'; });
 }
-const fmt = (v, u, d = 0) => (v === null || v === undefined ? 'n/a' : `${v.toFixed(d)} ${u}`);
+const fmt = (v, u, d = 0) => (typeof v !== 'number' || !Number.isFinite(v) ? 'n/a' : `${v.toFixed(d)} ${u}`);
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));
   b.classList.add('on'); $(b.dataset.t).classList.add('on');
 });
-const hist = { cpu: [], gpu: [], ram: [] };
-function spark(id, arr) {
+const hist = { cpu: [], gpu: [], ram: [], disk: [] };
+function spark(id, arr, max = 100) {
   const c = $(id), w = c.width = c.clientWidth * 2, h = c.height = 120, x = c.getContext('2d');
   x.clearRect(0, 0, w, h); x.strokeStyle = '#FF8A1F'; x.lineWidth = 3; x.beginPath();
-  arr.forEach((v, i) => { const px = (i / 59) * w, py = h - (v / 100) * (h - 6) - 3; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  arr.forEach((v, i) => { const px = (i / 59) * w, py = h - (Math.min(v, max) / max) * (h - 6) - 3; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
 }
 function push(k, v) { hist[k].push(v ?? 0); if (hist[k].length > 60) hist[k].shift(); }
 od.onSample((s) => {
@@ -38,6 +42,13 @@ od.onSample((s) => {
   $('dR').textContent = s.disk ? fmt(s.disk.readMBs, 'MB/s', 1) : 'n/a'; $('dW').textContent = s.disk ? fmt(s.disk.writeMBs, 'MB/s', 1) : 'n/a';
   $('nR').textContent = fmt(s.net.rxKBs, 'KB/s', 1); $('nT').textContent = fmt(s.net.txKBs, 'KB/s', 1);
   push('cpu', s.cpu.load); push('ram', s.ram.pct); spark('cpuC', hist.cpu); spark('gpuC', hist.gpu); spark('ramC', hist.ram);
+  // Disk activity chart only when the OS really reports it (never a flat fake line).
+  $('dC').style.display = s.disk ? '' : 'none';
+  if (s.disk) { push('disk', s.disk.readMBs + s.disk.writeMBs); spark('dC', hist.disk, Math.max(10, ...hist.disk)); }
+  const hot = s.hot || {};
+  $('cpuT').classList.toggle('hot', !!hot.cpu); $('gpuT').classList.toggle('hot', !!hot.gpu);
+  const hm = $('hotMsg'), ht = hot.cpu && hot.gpu ? 'CPU and GPU reached their temperature limits.' : hot.cpu ? 'CPU reached its temperature limit.' : hot.gpu ? 'GPU reached its temperature limit.' : '';
+  if (hm.dataset.k !== ht) { hm.dataset.k = ht; hm.textContent = ht; hm.hidden = !ht; }
 });
 od.info().then((i) => { $('mach').textContent = `${i.machine} · ${i.cpu.brand} · ${i.ram.totalGB} GB RAM · ${i.os}`; });
 od.caps().then((c) => {
@@ -50,28 +61,33 @@ const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : 'Failed: ' + (r.err
 $('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
 $('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');
-$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
+$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : r.error ? 'Overlay on. Per-game FPS is off: ' + r.error : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
+if (od.onOverlayState) od.onOverlayState((st) => { if (st && st.error && !st.perGameFps) $('ovMsg').textContent = 'Per-game FPS stopped: ' + st.error; });
 $('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = 'Overlay off.'; };
 od.onBenchStep((s) => { $('bMsg').textContent = 'Testing ' + s + '...'; });
 $('bRun').onclick = async () => {
-  $('bRun').disabled = true; $('bOut').innerHTML = '';
-  const r = await od.bench(); $('bRun').disabled = false; $('bMsg').textContent = 'Done.';
-  $('bOut').innerHTML = `<div class="big">${r.score} <span class="sub">points</span></div>
+  $('bRun').disabled = true; $('bOut').innerHTML = ''; $('bMsg').textContent = '';
+  try {
+    const r = await od.bench(); if (r.error) throw new Error(r.error);
+    $('bMsg').textContent = 'Done.';
+    $('bOut').innerHTML = `<div class="big">${r.score} <span class="sub">points</span></div>
   <div class="row"><span>CPU single thread</span><span>${r.cpu.singleMBs} MB/s hashing</span></div><div class="row"><span>CPU multi thread (${r.cpu.threads})</span><span>${r.cpu.multiMBs} MB/s hashing</span></div>
-  <div class="row"><span>RAM copy</span><span>${r.ram.copyGBs} GB/s</span></div><div class="row"><span>Disk write / read</span><span>${r.disk.writeMBs} / ${r.disk.readMBs} MB/s</span></div><div class="sub">${r.disk.note}</div>`;
+  <div class="row"><span>RAM copy</span><span>${r.ram.copyGBs} GB/s</span></div><div class="row"><span>Disk write / read</span><span>${r.disk.writeMBs} / ${r.disk.readMBs} MB/s</span></div><div class="sub">${esc(r.disk.note)}</div>`;
+  } catch (e) { $('bMsg').textContent = 'Benchmark failed: ' + ((e && e.message) || e); } finally { $('bRun').disabled = false; } // the button never stays disabled
 };
 async function drawProfiles() {
   const l = await od.profiles();
-  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${p.name}</b> · ${p.powerPlan} · GPU ${p.gpuPowerPct}%${p.overlay ? ' · overlay' : ''}</span><button class="ghost" data-id="${p.id}">Apply</button></div>`).join('');
+  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · overlay' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
   $('pList').querySelectorAll('button').forEach((b) => b.onclick = async () => {
     const r = await od.applyProfile(b.dataset.id); const x = r.results || {};
     $('pMsg').textContent = r.ok ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${x.gpu.ok ? 'applied' : x.gpu.error}.` : r.error;
   });
 }
 $('pSave').onclick = async () => {
-  const name = $('pName').value.trim(); if (!name) return;
-  await od.saveProfile({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked });
-  $('pName').value = ''; drawProfiles();
+  const name = $('pName').value.trim(); if (!name) { $('pMsg').textContent = 'Enter a profile name.'; return; }
+  // No id from the page: the backend builds one that works for every script (Arabic, Cyrillic, CJK...) and never collides on "-".
+  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked });
+  $('pName').value = ''; $('pMsg').textContent = 'Profile saved.'; drawProfiles(); drawAssign();
 };
 drawProfiles();
 
@@ -91,7 +107,15 @@ function drawGrid() {
     $('tGrid').appendChild(d);
   });
 }
-function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; }
+function syncAlerts() { const a = (cfg && cfg.alerts) || { enabled: false, cpuTemp: 90, gpuTemp: 85 }; $('alOn').checked = !!a.enabled; $('alCpu').value = a.cpuTemp; $('alGpu').value = a.gpuTemp; }
+function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; syncAlerts(); }
+// ---- Temperature alerts ----
+$('alSave').onclick = async () => {
+  cfg = await od.setOverlay({ alerts: { enabled: $('alOn').checked, cpuTemp: +$('alCpu').value, gpuTemp: +$('alGpu').value } });
+  syncAlerts(); $('alMsg').textContent = cfg.alerts.enabled ? 'Alerts are on.' : 'Alerts are off.';
+};
+$('alTest').onclick = async () => { $('alMsg').textContent = (await od.alertTest()) ? 'Test alert sent.' : 'Notifications are not supported on this system.'; };
+od.onAlert((a) => { $('alMsg').textContent = `${a.key.toUpperCase()} reached ${Math.round(a.tempC)} °C (limit ${a.limit} °C).`; });
 od.themes().then((m) => {
   cfg = m.settings; allThemes = m.themes;
   $('ovPos').innerHTML = m.positions.map((p) => `<option value="${p}">${p.replace('-', ' ')}</option>`).join('') + '<option value="custom">custom (dragged)</option>';
@@ -117,8 +141,8 @@ $('logOpen').onclick = () => od.logOpen();
 // per-game auto profiles
 async function drawAssign() {
   const [pl, m] = await Promise.all([od.profiles(), od.themes()]); const map = m.settings.autoProfiles || {};
-  $('gProf').innerHTML = pl.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
-  $('gList').innerHTML = Object.keys(map).map((g) => `<div class="row"><span>${g} → ${(pl.find((p) => p.id === map[g]) || { name: map[g] }).name}</span><button class="ghost" data-g="${g}">Remove</button></div>`).join('') || '<div class="sub">No games assigned yet.</div>';
+  $('gProf').innerHTML = pl.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('gList').innerHTML = Object.keys(map).map((g) => `<div class="row"><span>${esc(g)} → ${esc((pl.find((p) => p.id === map[g]) || { name: map[g] }).name)}</span><button class="ghost" data-g="${esc(g)}">Remove</button></div>`).join('') || '<div class="sub">No games assigned yet.</div>';
   $('gList').querySelectorAll('button').forEach((b) => b.onclick = async () => { await od.assign(b.dataset.g, null); drawAssign(); });
 }
 $('gAssign').onclick = async () => { if (!lastGame) { $('gMsg').textContent = 'No game detected yet. Start a game with the overlay on (PresentMon needed).'; return; } await od.assign(lastGame, $('gProf').value); $('gMsg').textContent = `${lastGame} will use this profile.`; drawAssign(); };
