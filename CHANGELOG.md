@@ -6,7 +6,10 @@
 - **Launch film on first open.** The app opens on the REDLINE mark drawing itself and taking one slow breath, with the wordmark under it. One tap anywhere, a key press or the end of the clip closes it. Shown once per device: the flag lives in the profile (`launch.json` on desktop, app preferences on Android, `localStorage` on the web), so installing an update does not bring it back. Reduced motion gets the last frame as a still and closes itself. No film file shipped means no launch screen at all. It is the launch screen only, never the app's own window chrome.
 - The film is the delivered file (`src/media/launch-512.mp4` / `launch-360.mp4`): phone width gets the 360 one, anything wider the 512 one.
 
-## Unreleased (on top of 0.7.1; Android version synced to 0.7.1)
+## 0.7.2 - fixes
+
+Desktop, web and site. **The Android APK stays at 0.7.1**: the phone launch screen still shows the REDLINE mark on its own, because the wordmark under it could not be made to appear on a real Android video surface in the emulator. Nothing else on Android changed.
+
 
 ### Fixed
 - **Profiles with non-Latin names (Arabic, Cyrillic, CJK...)** all got the id `-` and overwrote each other. Ids now keep letters of every script; a name made only of symbols gets a unique id. A profile saved without a name is rejected instead of being stored as "undefined". Profile and game names are HTML-escaped in the UI.
