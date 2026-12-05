@@ -54,12 +54,15 @@ class LaunchActivity : Activity() {
         } catch (e: Exception) { false }
 
         val dm = resources.displayMetrics
-        val side = minOf(dm.widthPixels, dm.heightPixels)
-        val root = FrameLayout(this)
+        // the film keeps its square, the wordmark sits under it in normal layout flow: nothing overlaps, nothing can cover it
+        val side = minOf(dm.widthPixels, (dm.heightPixels * 0.72f).toInt())
+        val root = android.widget.LinearLayout(this)
+        root.orientation = android.widget.LinearLayout.VERTICAL
+        root.gravity = Gravity.CENTER
         root.setBackgroundColor(0xFF000000.toInt())
 
         val tv = TextureView(this)
-        root.addView(tv, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
+        root.addView(tv, android.widget.LinearLayout.LayoutParams(side, side))
 
         // Solid colour, no shader: gradient text drew nothing on the emulator, and a wordmark nobody can see is worse
         // than a plain one. Same red as the lower chevron.
@@ -70,12 +73,14 @@ class LaunchActivity : Activity() {
             letterSpacing = 0.42f
             gravity = Gravity.CENTER
         }
-        val wlp = FrameLayout.LayoutParams(-1, -2)
-        wlp.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-        wlp.bottomMargin = (48 * dm.density).toInt()
+        val wlp = android.widget.LinearLayout.LayoutParams(-1, -2)
+        wlp.topMargin = (28 * dm.density).toInt()
         root.addView(wm, wlp)
 
         setContentView(root)
+        wm.post {
+            android.util.Log.i("REDLINE", "wordmark ${wm.left},${wm.top} ${wm.width}x${wm.height} shown=${wm.isShown} alpha=${wm.alpha}")
+        }
 
         tv.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
             override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) = start(tv, resId, reduce)
