@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 üst-üstə düşmə üslubu",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Sistemin hesabat verə bilmədiyi dəyər \"n/a\"nı göstərir, heç vaxt təxmin edilmir. GPU fan nəzarəti dəstəklənmir. Quraşdırıcılar kodla imzalanmayıb: Windows SmartScreen xəbərdarlıq edə bilər (\"Ətraflı məlumat\", sonra \"Hər halda işə salın\"). MacOS-da proqramı sağ klikləyin və İlk dəfə aç seçin. Oyun başına FPS hər GPU-da sınaqdan keçirilməyib.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Sistemin hesabat verə bilmədiyi dəyər \"n/a\"nı göstərir, heç vaxt təxmin edilmir. GPU fan nəzarəti dəstəklənmir. Quraşdırıcılar kodla imzalanmayıb: Windows SmartScreen xəbərdarlıq edə bilər (\"Ətraflı məlumat\", sonra \"Hər halda işə salın\"). macOS-da proqramı sağ klikləyin və İlk dəfə aç seçin. Oyun başına FPS hər GPU-da sınaqdan keçirilməyib.",
  "All releases": "Bütün buraxılışlar",
  "Android": "Android",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Emulyatorda işləyən Android proqramı (əsl telefon öz çipini və sensorlarını göstərir).",

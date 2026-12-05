@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 peitotyyliä",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Arvo, jota järjestelmä ei voi raportoida, näyttää \"n/a\", ei koskaan arvausta. GPU-tuulettimen ohjausta ei tueta. Asentajat eivät ole koodiallekirjoitettuja: Windows SmartScreen saattaa varoittaa (\"Lisätietoja\", sitten \"Suorita silti\"). MacOS:ssa napsauta sovellusta hiiren kakkospainikkeella ja valitse Avaa ensimmäisen kerran. Pelikohtaista FPS:ää ei ole testattu jokaisella grafiikkasuorittimella.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Arvo, jota järjestelmä ei voi raportoida, näyttää \"n/a\", ei koskaan arvausta. GPU-tuulettimen ohjausta ei tueta. Asentajat eivät ole koodiallekirjoitettuja: Windows SmartScreen saattaa varoittaa (\"Lisätietoja\", sitten \"Suorita silti\"). macOS:ssa napsauta sovellusta hiiren kakkospainikkeella ja valitse Avaa ensimmäisen kerran. Pelikohtaista FPS:ää ei ole testattu jokaisella grafiikkasuorittimella.",
  "All releases": "Kaikki julkaisut",
  "Android": "Android",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Android-sovellus, joka toimii emulaattorilla (oikea puhelin näyttää oman sirunsa ja anturinsa).",

@@ -65,7 +65,7 @@
  "Yes on X11, limited on Wayland": "አዎ በX11፣ በ Wayland የተወሰነ",
  "Yes, over other apps with permission": "አዎ፣ ፈቃድ ካላቸው ሌሎች መተግበሪያዎች በላይ",
  "Yes, with PresentMon (bundled)": "አዎ፣ በPresentMon (ጥቅል)",
- "macOS": "ማክሮስ",
- "macOS (Apple silicon)": "ማክሮ (አፕል ሲሊከን)",
- "macOS (Intel)": "ማክሮስ (ኢንቴል)"
+ "macOS": "macOS",
+ "macOS (Apple silicon)": "macOS (አፕል ሲሊከን)",
+ "macOS (Intel)": "macOS (ኢንቴል)"
 }

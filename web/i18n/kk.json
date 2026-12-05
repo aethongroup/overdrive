@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 қабаттасу стилі",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Жүйе есеп бере алмайтын мән \"н/а\" көрсетеді, ешқашан болжалмайды. GPU желдеткіш басқаруына қолдау көрсетілмейді. Орнатушылар кодпен қол қойылмаған: Windows SmartScreen ескертуі мүмкін («Қосымша ақпарат», содан кейін «Бәрібір іске қосу»). MacOS жүйесінде қолданбаны тінтуірдің оң жақ түймешігімен басып, Бірінші рет ашу пәрменін таңдаңыз. Ойындық FPS әрбір GPU-да тексерілмеген.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Жүйе есеп бере алмайтын мән \"н/а\" көрсетеді, ешқашан болжалмайды. GPU желдеткіш басқаруына қолдау көрсетілмейді. Орнатушылар кодпен қол қойылмаған: Windows SmartScreen ескертуі мүмкін («Қосымша ақпарат», содан кейін «Бәрібір іске қосу»). macOS жүйесінде қолданбаны тінтуірдің оң жақ түймешігімен басып, Бірінші рет ашу пәрменін таңдаңыз. Ойындық FPS әрбір GPU-да тексерілмеген.",
  "All releases": "Барлық шығарылымдар",
  "Android": "Android",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Эмуляторда жұмыс істейтін Android қолданбасы (нақты телефон өзінің чипі мен сенсорларын көрсетеді).",

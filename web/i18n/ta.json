@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 மேலடுக்கு பாணிகள்",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ஒரு கணினியால் புகாரளிக்க முடியாத மதிப்பு \"n/a\" ஐக் காட்டுகிறது, ஒருபோதும் யூகமாக இருக்காது. GPU விசிறி கட்டுப்பாடு ஆதரிக்கப்படவில்லை. நிறுவிகள் குறியீடு-கையொப்பமிடப்படவில்லை: Windows SmartScreen எச்சரிக்கலாம் (\"மேலும் தகவல்\", பின்னர் \"எப்படியும் இயக்கவும்\"). MacOS இல், பயன்பாட்டை வலது கிளிக் செய்து முதல் முறை திற என்பதைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு GPUவிலும் ஒவ்வொரு விளையாட்டுக்கும் FPS சோதனை செய்யப்படவில்லை.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ஒரு கணினியால் புகாரளிக்க முடியாத மதிப்பு \"n/a\" ஐக் காட்டுகிறது, ஒருபோதும் யூகமாக இருக்காது. GPU விசிறி கட்டுப்பாடு ஆதரிக்கப்படவில்லை. நிறுவிகள் குறியீடு-கையொப்பமிடப்படவில்லை: Windows SmartScreen எச்சரிக்கலாம் (\"மேலும் தகவல்\", பின்னர் \"எப்படியும் இயக்கவும்\"). macOS இல், பயன்பாட்டை வலது கிளிக் செய்து முதல் முறை திற என்பதைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு GPUவிலும் ஒவ்வொரு விளையாட்டுக்கும் FPS சோதனை செய்யப்படவில்லை.",
  "All releases": "அனைத்து வெளியீடுகளும்",
  "Android": "ஆண்ட்ராய்டு",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "ஆண்ட்ராய்டு பயன்பாடு, எமுலேட்டரில் இயங்குகிறது (உண்மையான ஃபோன் அதன் சொந்த சிப் மற்றும் சென்சார்களைக் காட்டுகிறது).",
@@ -66,6 +66,6 @@
  "Yes, over other apps with permission": "ஆம், அனுமதியுடன் பிற பயன்பாடுகள் மூலம்",
  "Yes, with PresentMon (bundled)": "ஆம், PresentMon உடன் (தொகுக்கப்பட்ட)",
  "macOS": "macOS",
- "macOS (Apple silicon)": "மேகோஸ் (ஆப்பிள் சிலிக்கான்)",
- "macOS (Intel)": "மேகோஸ் (இன்டெல்)"
+ "macOS (Apple silicon)": "macOS (ஆப்பிள் சிலிக்கான்)",
+ "macOS (Intel)": "macOS (இன்டெல்)"
 }

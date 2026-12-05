@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 ಒವರ್ಲೆ ಶೈಲಿಗಳು",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ಸಿಸ್ಟಮ್ ವರದಿ ಮಾಡಲಾಗದ ಮೌಲ್ಯವು \"n/a\" ಅನ್ನು ತೋರಿಸುತ್ತದೆ, ಎಂದಿಗೂ ಊಹೆಯಲ್ಲ. GPU ಫ್ಯಾನ್ ನಿಯಂತ್ರಣವು ಬೆಂಬಲಿತವಾಗಿಲ್ಲ. ಸ್ಥಾಪಕರು ಕೋಡ್-ಸಹಿ ಮಾಡಿಲ್ಲ: Windows SmartScreen ಎಚ್ಚರಿಸಬಹುದು (\"ಹೆಚ್ಚಿನ ಮಾಹಿತಿ\", ನಂತರ \"ಹೇಗಾದರೂ ರನ್ ಮಾಡಿ\"). MacOS ನಲ್ಲಿ, ಅಪ್ಲಿಕೇಶನ್ ಮೇಲೆ ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಮೊದಲ ಬಾರಿಗೆ ತೆರೆಯಿರಿ ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿ GPU ನಲ್ಲಿ ಪ್ರತಿ-ಗೇಮ್ FPS ಅನ್ನು ಪರೀಕ್ಷಿಸಲಾಗಿಲ್ಲ.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ಸಿಸ್ಟಮ್ ವರದಿ ಮಾಡಲಾಗದ ಮೌಲ್ಯವು \"n/a\" ಅನ್ನು ತೋರಿಸುತ್ತದೆ, ಎಂದಿಗೂ ಊಹೆಯಲ್ಲ. GPU ಫ್ಯಾನ್ ನಿಯಂತ್ರಣವು ಬೆಂಬಲಿತವಾಗಿಲ್ಲ. ಸ್ಥಾಪಕರು ಕೋಡ್-ಸಹಿ ಮಾಡಿಲ್ಲ: Windows SmartScreen ಎಚ್ಚರಿಸಬಹುದು (\"ಹೆಚ್ಚಿನ ಮಾಹಿತಿ\", ನಂತರ \"ಹೇಗಾದರೂ ರನ್ ಮಾಡಿ\"). macOS ನಲ್ಲಿ, ಅಪ್ಲಿಕೇಶನ್ ಮೇಲೆ ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಮೊದಲ ಬಾರಿಗೆ ತೆರೆಯಿರಿ ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿ GPU ನಲ್ಲಿ ಪ್ರತಿ-ಗೇಮ್ FPS ಅನ್ನು ಪರೀಕ್ಷಿಸಲಾಗಿಲ್ಲ.",
  "All releases": "ಎಲ್ಲಾ ಬಿಡುಗಡೆಗಳು",
  "Android": "ಆಂಡ್ರಾಯ್ಡ್",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Android ಅಪ್ಲಿಕೇಶನ್, ಎಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆ (ನೈಜ ಫೋನ್ ತನ್ನದೇ ಆದ ಚಿಪ್ ಮತ್ತು ಸಂವೇದಕಗಳನ್ನು ತೋರಿಸುತ್ತದೆ).",
@@ -66,6 +66,6 @@
  "Yes, over other apps with permission": "ಹೌದು, ಅನುಮತಿಯೊಂದಿಗೆ ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೂಲಕ",
  "Yes, with PresentMon (bundled)": "ಹೌದು, PresentMon ಜೊತೆಗೆ (ಬಂಡಲ್)",
  "macOS": "macOS",
- "macOS (Apple silicon)": "ಮ್ಯಾಕೋಸ್ (ಆಪಲ್ ಸಿಲಿಕಾನ್)",
- "macOS (Intel)": "ಮ್ಯಾಕೋಸ್ (ಇಂಟೆಲ್)"
+ "macOS (Apple silicon)": "macOS (ಆಪಲ್ ಸಿಲಿಕಾನ್)",
+ "macOS (Intel)": "macOS (ಇಂಟೆಲ್)"
 }

@@ -4,7 +4,7 @@
  ".deb package": ".deb package",
  ".dmg": ".dmg",
  "58 overlay styles": "58 ഓവർലേ ശൈലികൾ",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ഒരു സിസ്റ്റത്തിന് റിപ്പോർട്ട് ചെയ്യാൻ കഴിയാത്ത ഒരു മൂല്യം \"n/a\" കാണിക്കുന്നു, ഒരിക്കലും ഊഹമല്ല. GPU ഫാൻ നിയന്ത്രണം പിന്തുണയ്ക്കുന്നില്ല. ഇൻസ്റ്റാളറുകൾ കോഡ്-സൈൻ ചെയ്തിട്ടില്ല: Windows SmartScreen മുന്നറിയിപ്പ് നൽകിയേക്കാം (\"കൂടുതൽ വിവരങ്ങൾ\", തുടർന്ന് \"എന്തായാലും പ്രവർത്തിപ്പിക്കുക\"). MacOS-ൽ, ആപ്പിൽ വലത്-ക്ലിക്കുചെയ്ത് ആദ്യമായി തുറക്കുക തിരഞ്ഞെടുക്കുക. ഓരോ GPU-യിലും ഓരോ ഗെയിമിനും FPS പരീക്ഷിച്ചിട്ടില്ല.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ഒരു സിസ്റ്റത്തിന് റിപ്പോർട്ട് ചെയ്യാൻ കഴിയാത്ത ഒരു മൂല്യം \"n/a\" കാണിക്കുന്നു, ഒരിക്കലും ഊഹമല്ല. GPU ഫാൻ നിയന്ത്രണം പിന്തുണയ്ക്കുന്നില്ല. ഇൻസ്റ്റാളറുകൾ കോഡ്-സൈൻ ചെയ്തിട്ടില്ല: Windows SmartScreen മുന്നറിയിപ്പ് നൽകിയേക്കാം (\"കൂടുതൽ വിവരങ്ങൾ\", തുടർന്ന് \"എന്തായാലും പ്രവർത്തിപ്പിക്കുക\"). macOS-ൽ, ആപ്പിൽ വലത്-ക്ലിക്കുചെയ്ത് ആദ്യമായി തുറക്കുക തിരഞ്ഞെടുക്കുക. ഓരോ GPU-യിലും ഓരോ ഗെയിമിനും FPS പരീക്ഷിച്ചിട്ടില്ല.",
  "All releases": "എല്ലാ റിലീസുകളും",
  "Android": "ആൻഡ്രോയിഡ്",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "ഒരു എമുലേറ്ററിൽ പ്രവർത്തിക്കുന്ന ആൻഡ്രോയിഡ് ആപ്പ് (യഥാർത്ഥ ഫോൺ സ്വന്തം ചിപ്പും സെൻസറുകളും കാണിക്കുന്നു).",
@@ -66,6 +66,6 @@
  "Yes, over other apps with permission": "അതെ, അനുമതിയുള്ള മറ്റ് ആപ്പുകൾ വഴി",
  "Yes, with PresentMon (bundled)": "അതെ, PresentMon (ബണ്ടിൽ) ഉപയോഗിച്ച്",
  "macOS": "macOS",
- "macOS (Apple silicon)": "മാകോസ് (ആപ്പിൾ സിലിക്കൺ)",
+ "macOS (Apple silicon)": "macOS (ആപ്പിൾ സിലിക്കൺ)",
  "macOS (Intel)": "macOS (Intel)"
 }
