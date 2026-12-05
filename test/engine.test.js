@@ -11,4 +11,7 @@ const e = require('../src/engine');
   const lg = e.createSessionLog(); lg.push({ t: 0, cpu: { load: 1, tempC: null }, ram: { pct: 2 }, gpus: [], fps: f }); assert(lg.toCsv().split('\n').length === 3);
   const cols = 'Application,ProcessID,msBetweenPresents'.split(','); const p = e.parsePresentMonLine('game.exe,123,8.33', cols); assert(p.ms === 8.33); assert(e.parsePresentMonLine('g.exe,1,9.5', 'Application,ProcessID,MsBetweenPresents'.split(',')).ms === 9.5);
   const th=require('../src/themes'); assert(th.THEMES.length>=50 && new Set(th.THEMES.map(x=>x.id)).size===th.THEMES.length); console.log('themes', th.THEMES.length); console.log('PASS', JSON.stringify({ cpu: info.cpu.brand, load: s.cpu.load, bench: r, ram: e.benchRam(), disk: d, nvidia: caps.nvidia }));
+  // The Windows disk helper keeps a PowerShell child; stop it so the process ends (CI would otherwise hang).
+  if (typeof e.stopMonitors === 'function') e.stopMonitors();
+  process.exit(0);
 })().catch((x) => { console.error('FAIL', x); process.exit(1); });

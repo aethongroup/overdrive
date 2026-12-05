@@ -118,4 +118,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   fakeSi.cpuTemperature = async () => { throw new Error('WMI failed'); };
   s = await e.sample(); assert.strictEqual(s.cpu.tempC, null);
   console.log('OFFLINE PASS');
+  // On Windows the engine keeps a helper PowerShell alive for disk readings; stop it so the test process can exit.
+  if (typeof e.stopMonitors === 'function') e.stopMonitors();
+  process.exit(0);
 })().catch((x) => { console.error('OFFLINE FAIL', x); process.exit(1); });
