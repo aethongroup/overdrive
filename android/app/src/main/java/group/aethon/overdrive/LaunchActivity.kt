@@ -2,8 +2,6 @@ package group.aethon.overdrive
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.LinearGradient
-import android.graphics.Shader
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
@@ -48,20 +46,22 @@ class LaunchActivity : Activity() {
         val vv = VideoView(this)
         vv.setBackgroundColor(0xFF000000.toInt()) // black, like the film's own background once decoded: no visible box edge
         root.addView(vv, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
+        // Solid colour, no shader: gradient text drew nothing on the emulator, and a wordmark nobody can see is worse
+        // than a plain one. Same red as the lower chevron.
         val wm = TextView(this).apply {
             text = "REDLINE"
             setTextColor(0xFFFF3B30.toInt())
             textSize = 18f
             letterSpacing = 0.42f
             gravity = Gravity.CENTER
-            // gradient text needs the software layer on some devices, otherwise it can draw nothing at all
-            setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
         }
-        wm.post { wm.paint.shader = LinearGradient(0f, 0f, wm.width.toFloat().coerceAtLeast(1f), 0f, 0xFFFF8A1F.toInt(), 0xFFFF3B30.toInt(), Shader.TileMode.CLAMP) }
         val dp = resources.displayMetrics.density
-        root.addView(wm, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = (dp * 48).toInt() })
+        val wlp = FrameLayout.LayoutParams(-1, -2)
+        wlp.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+        wlp.bottomMargin = (dp * 48).toInt()
+        root.addView(wm, wlp)
         wm.bringToFront() // above the video surface, whatever the device does with SurfaceView layers
-        setContentView(root)
+        setContentView(root, android.view.ViewGroup.LayoutParams(-1, -1)) // fill the screen, not wrap the children
 
         vv.setVideoURI(android.net.Uri.parse("android.resource://$packageName/$resId"))
         vv.setOnPreparedListener { mp -> mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT); mp.isLooping = false }
