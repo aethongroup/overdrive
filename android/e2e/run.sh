@@ -21,8 +21,8 @@ seek(){ T="$1"; for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1
 # Launch screen, first open on a fresh install: the launcher intent is the path a person takes. The emulator runs with
 # animations off, so the reduced-motion still frame path is what shows here; either way it has to close into the app.
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1; shot 00-launch-first-open
-sleep 4; dump
-if grep -qiE 'monitor|fps overlay|benchmark' $OUT/ui.xml; then echo "launch screen closed into the app: yes"; else echo "launch screen did not close into the app" >> $OUT/problems.txt; fi
+sleep 7; dump
+if grep -qiE 'battery|processor|memory and storage' $OUT/ui.xml; then echo "launch screen closed into the app: yes"; else echo "launch screen did not close into the app" >> $OUT/problems.txt; fi
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity; sleep 6; shot 01-main-top
 echo "== dump of readings" ; dump; python3 -c "

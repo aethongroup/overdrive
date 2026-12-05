@@ -51,10 +51,13 @@ class LaunchActivity : Activity() {
             textSize = 18f
             letterSpacing = 0.42f
             gravity = Gravity.CENTER
+            // gradient text needs the software layer on some devices, otherwise it can draw nothing at all
+            setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
         }
         wm.post { wm.paint.shader = LinearGradient(0f, 0f, wm.width.toFloat().coerceAtLeast(1f), 0f, 0xFFFF8A1F.toInt(), 0xFFFF3B30.toInt(), Shader.TileMode.CLAMP) }
         val dp = resources.displayMetrics.density
         root.addView(wm, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = (dp * 48).toInt() })
+        wm.bringToFront() // above the video surface, whatever the device does with SurfaceView layers
         setContentView(root)
         // keep the video box square, matching the square film, whatever the screen shape
         root.post {
