@@ -26,6 +26,10 @@ for (const f of fs.readdirSync(webDir)) {
 const NAMES = /\b(?:REDLINE|DATUM|PresentMon)\b/g;
 const VERSION = /\bv\d+\.\d+\.\d+\b/g;
 const FILE = /\b[\w-]+\.(?:exe|dmg|apk|deb|AppImage|json|log|mp4|png|txt|msi|zip)\b/g;
+// A bare extension is its own class: "Installer .exe" has no file name in front of it, so the file
+// pattern above misses it, and a Cyrillic .ЕКЕ is exactly the kind of thing that slips through.
+const URLRX = /[a-z][a-z0-9+.-]*:\/\/[^\s]+/gi;   // a scheme and address must never be translated
+const EXT = /\.(?:exe|dmg|apk|deb|appimage|msi|zip|json|log|mp4|png|txt|webm|woff2?)\b/gi;
 const CHORD = /\b(?:Ctrl|Control|Shift|Alt|AltGr|Cmd|Command|Super|Win|Meta|Option)\b(?:\s*\+\s*(?:[A-Za-z0-9]+|F\d{1,2}))+/g;
 
 const uniq = (re, s) => [...new Set(s.match(re) || [])];
@@ -37,6 +41,8 @@ function check(lang, en, tr) {
   for (const n of uniq(NAMES, en)) if (!tr.includes(n)) out.push(`name ${n}`);
   for (const v of uniq(VERSION, en)) if (!tr.includes(v)) out.push(`version ${v}`);
   for (const f of uniq(FILE, en)) if (!tr.toLowerCase().includes(f.toLowerCase())) out.push(`file ${f}`);
+  for (const u of uniq(URLRX, en)) if (!tr.includes(u)) out.push(`url ${u}`);
+  for (const e of uniq(EXT, en)) if (!tr.toLowerCase().includes(e.toLowerCase())) out.push(`extension ${e}`);
   for (const c of uniq(CHORD, en)) {
     const parts = norm(c).split('+');
     const last = parts[parts.length - 1];
