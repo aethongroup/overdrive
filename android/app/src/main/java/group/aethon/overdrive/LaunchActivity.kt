@@ -41,8 +41,9 @@ class LaunchActivity : Activity() {
         if (resId == 0) { go(); return } // no film bundled: open straight away instead of holding anyone up
 
         val root = FrameLayout(this)
-        root.setBackgroundColor(0xFF0E0E10.toInt())
+        root.setBackgroundColor(0xFF000000.toInt())
         val vv = VideoView(this)
+        vv.setBackgroundColor(0xFF000000.toInt()) // black, like the film's own background once decoded: no visible box edge
         root.addView(vv, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
         val wm = TextView(this).apply {
             text = "REDLINE"
@@ -55,6 +56,11 @@ class LaunchActivity : Activity() {
         val dp = resources.displayMetrics.density
         root.addView(wm, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = (dp * 48).toInt() })
         setContentView(root)
+        // keep the video box square, matching the square film, whatever the screen shape
+        root.post {
+            val side = minOf(root.width, root.height)
+            vv.layoutParams = FrameLayout.LayoutParams(side, side, Gravity.CENTER)
+        }
 
         vv.setVideoURI(android.net.Uri.parse("android.resource://$packageName/$resId"))
         vv.setOnPreparedListener { mp -> mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT); mp.isLooping = false }
@@ -66,7 +72,8 @@ class LaunchActivity : Activity() {
         val reduce = try {
             Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         } catch (e: Exception) { false }
-        if (reduce) handler.postDelayed(closeRun, 1500) else vv.start()
+        // reduced motion: the drawn mark as a still frame, then straight in
+        if (reduce) { vv.seekTo(2200); handler.postDelayed(closeRun, 1800) } else vv.start()
     }
 
     override fun onPause() { super.onPause(); if (!done) go() }

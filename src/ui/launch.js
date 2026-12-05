@@ -17,5 +17,11 @@ v.addEventListener('error', finish);
 const src = bridge.src || q.get('src') || '';
 const stillSrc = bridge.still || q.get('still') || '';
 if (src) v.src = src;
-if (reduce) { v.style.display = 'none'; if (stillSrc) { still.src = stillSrc; still.hidden = false; } setTimeout(finish, STILL_MS); }
+if (reduce) {
+  // the still is a plain image, so the page background matches it exactly (no visible box)
+  document.documentElement.style.background = '#0E0E10'; document.body.style.background = '#0E0E10';
+  v.style.display = 'none';
+  if (stillSrc) { still.src = stillSrc; still.hidden = false; }
+  setTimeout(finish, STILL_MS);
+}
 else { const p = v.play(); if (p && p.catch) p.catch(finish); }
