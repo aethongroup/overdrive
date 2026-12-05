@@ -71,12 +71,16 @@ class LaunchActivity : Activity() {
             letterSpacing = 0.42f
             gravity = Gravity.CENTER
         }
-        val wlp = android.widget.LinearLayout.LayoutParams(-1, -2)
-        wlp.topMargin = (28 * dm.density).toInt()
-        root.addView(wm, wlp)
+        // Its own window, on top of the activity window: a video surface lives in its own layer and would otherwise
+        // cover anything drawn in the same window. Nothing in the film file is touched.
+        val pop = android.widget.PopupWindow(wm, android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+        pop.isFocusable = false
+        pop.isTouchable = false
+        pop.setBackgroundDrawable(null)
 
         setContentView(root)
         wm.post {
+            try { pop.showAtLocation(root, Gravity.BOTTOM, 0, (dm.heightPixels * 0.07f).toInt()) } catch (e: Exception) { /* window gone */ }
             android.util.Log.i("REDLINE", "launch layout: root=${root.width}x${root.height} video=${tv.width}x${tv.height}@${tv.left},${tv.top} wordmark=${wm.width}x${wm.height}@${wm.left},${wm.top} shown=${wm.isShown} screen=${dm.widthPixels}x${dm.heightPixels}")
         }
 
