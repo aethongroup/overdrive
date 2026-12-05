@@ -1,0 +1,186 @@
+const $ = (id) => document.getElementById(id);
+// Escape anything that came from a user or a file before it goes into innerHTML (profile names, game names).
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.querySelectorAll('.msg:not(#mach)').forEach((m) => { m.setAttribute('role', m.getAttribute('role') || 'status'); m.setAttribute('aria-live', 'polite'); });
+[['cpuC', 'CPU load history'], ['gpuC', 'GPU load history'], ['ramC', 'RAM usage history'], ['dC', 'Disk activity history']].forEach(([id, t]) => { const c = $(id); if (c) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', t); } });
+if (window.odLangs) {
+  const sel = $('lselapp');
+  sel.innerHTML = window.odLangs().map((c) => `<option value="${esc(c)}">${esc(window.odLangName(c))}</option>`).join('');
+  sel.value = window.odLang();
+  sel.onchange = () => window.odSetLang(sel.value);
+}
+if (od.winMin) {
+  $('wcMin').onclick = () => od.winMin();
+  $('wcMax').onclick = () => od.winMax();
+  $('wcClose').onclick = () => od.winClose();
+  if (od.onWinState) od.onWinState((m) => { $('wcMax').textContent = m ? '❐' : '□'; });
+}
+const fmt = (v, u, d = 0) => (typeof v !== 'number' || !Number.isFinite(v) ? 'n/a' : `${v.toFixed(d)} ${u}`);
+document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.t).classList.add('on');
+});
+const hist = { cpu: [], gpu: [], ram: [], disk: [] };
+function spark(id, arr, max = 100) {
+  const c = $(id), w = c.width = c.clientWidth * 2, h = c.height = 120, x = c.getContext('2d');
+  x.clearRect(0, 0, w, h); x.strokeStyle = '#FF8A1F'; x.lineWidth = 3; x.beginPath();
+  arr.forEach((v, i) => { const px = (i / 59) * w, py = h - (Math.min(v, max) / max) * (h - 6) - 3; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+}
+function push(k, v) { hist[k].push(v ?? 0); if (hist[k].length > 60) hist[k].shift(); }
+od.onSample((s) => {
+  $('cpuL').textContent = s.cpu.load.toFixed(0) + '%'; $('cpuB').style.width = s.cpu.load + '%';
+  $('cpuN').textContent = s.cpu.perCore.length + (s.cpu.perCore.length === 1 ? ' thread' : ' threads'); $('cpuT').textContent = fmt(s.cpu.tempC, '°C'); $('cpuK').textContent = fmt(s.cpu.clockGHz, 'GHz', 2);
+  const g = s.gpus[0];
+  if (g) {
+    $('gpuL').textContent = g.load === null ? 'n/a' : g.load + '%'; $('gpuB').style.width = (g.load || 0) + '%'; $('gpuN').textContent = g.model;
+    $('gpuT').textContent = fmt(g.tempC, '°C'); $('gpuK').textContent = `${fmt(g.coreMHz, 'MHz')} / ${fmt(g.memMHz, 'MHz')}`;
+    $('gpuV').textContent = g.vramUsedMB === null ? 'n/a' : `${g.vramUsedMB} / ${g.vramTotalMB} MB`;
+    $('gpuP').textContent = g.powerW === null ? 'n/a' : `${g.powerW} W` + (g.powerLimitW ? ` of ${g.powerLimitW} W` : ''); $('gpuF').textContent = fmt(g.fanPct, '%');
+    push('gpu', g.load);
+  } else { $('gpuL').textContent = 'n/a'; $('gpuN').textContent = 'No GPU detected'; }
+  $('ramL').textContent = s.ram.pct.toFixed(0) + '%'; $('ramB').style.width = s.ram.pct + '%'; $('ramN').textContent = `${s.ram.usedGB} / ${s.ram.totalGB} GB`;
+  $('dR').textContent = s.disk ? fmt(s.disk.readMBs, 'MB/s', 1) : 'n/a'; $('dW').textContent = s.disk ? fmt(s.disk.writeMBs, 'MB/s', 1) : 'n/a';
+  $('nR').textContent = fmt(s.net.rxKBs, 'KB/s', 1); $('nT').textContent = fmt(s.net.txKBs, 'KB/s', 1);
+  push('cpu', s.cpu.load); push('ram', s.ram.pct); spark('cpuC', hist.cpu); spark('gpuC', hist.gpu); spark('ramC', hist.ram);
+  // Disk activity chart only when the OS really reports it (never a flat fake line).
+  $('dC').style.display = s.disk ? '' : 'none';
+  if (s.disk) { push('disk', s.disk.readMBs + s.disk.writeMBs); spark('dC', hist.disk, Math.max(10, ...hist.disk)); }
+  const hot = s.hot || {};
+  $('cpuT').classList.toggle('hot', !!hot.cpu); $('gpuT').classList.toggle('hot', !!hot.gpu);
+  const hm = $('hotMsg'), ht = hot.cpu && hot.gpu ? 'CPU and GPU reached their temperature limits.' : hot.cpu ? 'CPU reached its temperature limit.' : hot.gpu ? 'GPU reached its temperature limit.' : '';
+  if (hm.dataset.k !== ht) { hm.dataset.k = ht; hm.textContent = ht; hm.hidden = !ht; }
+});
+od.info().then((i) => { $('mach').textContent = `${i.machine} · ${i.cpu.brand} · ${i.ram.totalGB} GB RAM · ${i.os}`; });
+od.caps().then((c) => {
+  $('capList').innerHTML = [['NVIDIA GPU control', c.nvidia], ['GPU power limit', !!c.powerLimit], ['Clock lock', c.lockClocks], ['Power plans', c.powerPlans], ['Per-game FPS (PresentMon)', c.perGameFps], ['GPU fan control', c.fanControl]]
+    .map(([n, v]) => `<div class="row"><span>${n}</span><span style="color:${v ? 'var(--ok)' : 'var(--warn)'}">${v ? 'Supported' : 'Not available'}</span></div>`).join('') + '<p class="sub">' + c.notes.join(' ') + '</p>';
+  if (c.powerLimit) { $('plInfo').textContent = `${c.powerLimit.gpu}: ${c.powerLimit.minW}-${c.powerLimit.maxW} W (default ${c.powerLimit.defaultW} W)`; $('plW').value = c.powerLimit.defaultW; }
+  else $('plInfo').textContent = 'No NVIDIA GPU with power control found on this PC.';
+});
+const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : 'Failed: ' + (r.error || 'unknown'); };
+$('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
+$('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
+$('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');
+$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : r.error ? 'Overlay on. Per-game FPS is off: ' + r.error : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
+if (od.onOverlayState) od.onOverlayState((st) => { if (st && st.error && !st.perGameFps) $('ovMsg').textContent = 'Per-game FPS stopped: ' + st.error; });
+$('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = 'Overlay off.'; };
+od.onBenchStep((s) => { $('bMsg').textContent = 'Testing ' + s + '...'; });
+$('bRun').onclick = async () => {
+  $('bRun').disabled = true; $('bOut').innerHTML = ''; $('bMsg').textContent = '';
+  try {
+    const r = await od.bench(); if (r.error) throw new Error(r.error);
+    $('bMsg').textContent = 'Done.';
+    $('bOut').innerHTML = `<div class="big">${r.score} <span class="sub">points</span></div>
+  <div class="row"><span>CPU single thread</span><span>${r.cpu.singleMBs} MB/s hashing</span></div><div class="row"><span>CPU multi thread (${r.cpu.threads})</span><span>${r.cpu.multiMBs} MB/s hashing</span></div>
+  <div class="row"><span>RAM copy</span><span>${r.ram.copyGBs} GB/s</span></div><div class="row"><span>Disk write / read</span><span>${r.disk.writeMBs} / ${r.disk.readMBs} MB/s</span></div><div class="sub">${esc(r.disk.note)}</div>`;
+  } catch (e) { $('bMsg').textContent = 'Benchmark failed: ' + ((e && e.message) || e); } finally { $('bRun').disabled = false; } // the button never stays disabled
+};
+async function drawProfiles() {
+  const l = await od.profiles();
+  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · overlay' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
+  $('pList').querySelectorAll('button').forEach((b) => b.onclick = async () => {
+    const r = await od.applyProfile(b.dataset.id); const x = r.results || {};
+    $('pMsg').textContent = r.ok ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${x.gpu.ok ? 'applied' : x.gpu.error}.` : r.error;
+  });
+}
+$('pSave').onclick = async () => {
+  const name = $('pName').value.trim(); if (!name) { $('pMsg').textContent = 'Enter a profile name.'; return; }
+  // No id from the page: the backend builds one that works for every script (Arabic, Cyrillic, CJK...) and never collides on "-".
+  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked });
+  $('pName').value = ''; $('pMsg').textContent = 'Profile saved.'; drawProfiles(); drawAssign();
+};
+drawProfiles();
+
+// ---- Overlay styles, presets, logging, auto profiles ----
+let cfg = null, lastS = null, lastGame = null, allThemes = [], moving = false;
+const SAMPLE = { cpu: { load: 42, tempC: 61, perCore: [30, 55, 20, 80, 45, 60, 25, 70] }, ram: { pct: 55 }, battery: { pct: 76, charging: false }, gpus: [{ load: 78, tempC: 68, vramUsedMB: 4200, vramTotalMB: 8192, powerW: 180, coreMHz: 1900 }],
+  fps: { fps: 144, frameMs: 6.9, avg: 141, min: 98, max: 160, low1: 112, low01: 90, graph: Array.from({ length: 90 }, (_, i) => 6.5 + Math.abs(Math.sin(i / 5)) * 2 + (i % 31 === 0 ? 14 : 0)) } };
+od.onSample((s) => { lastS = s; if (s.fps) lastGame = s.fps.app; $('gName').textContent = lastGame || 'none'; if ($('fps').classList.contains('on')) document.querySelectorAll('.tc .ov').forEach((el) => OVR.draw(el, el._t, s.fps ? s : Object.assign({}, s, { fps: null }), el._z)); });
+function drawGrid() {
+  const q = $('tFind').value.trim().toLowerCase(); $('tGrid').innerHTML = '';
+  const list = allThemes.filter((t) => !q || (t.name + ' ' + t.layout).toLowerCase().includes(q)); $('tCount').textContent = allThemes.length + (q ? `, ${list.length} shown` : '');
+  list.forEach((t) => {
+    const d = document.createElement('div'); d.className = 'tc' + (t.id === cfg.theme ? ' on' : ''); d.dataset.id = t.id;
+    d.innerHTML = `<h4>${t.name}</h4><div class="pv"><div class="ov"></div></div>`;
+    const o = d.querySelector('.ov'); o._t = t; o._z = Math.min(1, 290 / t.size[0]); OVR.draw(o, t, SAMPLE, o._z);
+    d.onclick = async () => { cfg = await od.setOverlay({ theme: t.id }); document.querySelectorAll('.tc').forEach((x) => x.classList.toggle('on', x.dataset.id === t.id)); };
+    $('tGrid').appendChild(d);
+  });
+}
+function syncAlerts() { const a = (cfg && cfg.alerts) || { enabled: false, cpuTemp: 90, gpuTemp: 85 }; $('alOn').checked = !!a.enabled; $('alCpu').value = a.cpuTemp; $('alGpu').value = a.gpuTemp; }
+function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; syncAlerts(); }
+// ---- Temperature alerts ----
+$('alSave').onclick = async () => {
+  cfg = await od.setOverlay({ alerts: { enabled: $('alOn').checked, cpuTemp: +$('alCpu').value, gpuTemp: +$('alGpu').value } });
+  syncAlerts(); $('alMsg').textContent = cfg.alerts.enabled ? 'Alerts are on.' : 'Alerts are off.';
+};
+$('alTest').onclick = async () => { $('alMsg').textContent = (await od.alertTest()) ? 'Test alert sent.' : 'Notifications are not supported on this system.'; };
+od.onAlert((a) => { $('alMsg').textContent = `${a.key.toUpperCase()} reached ${Math.round(a.tempC)} °C (limit ${a.limit} °C).`; });
+od.themes().then((m) => {
+  cfg = m.settings; allThemes = m.themes;
+  $('ovPos').innerHTML = m.positions.map((p) => `<option value="${p}">${p.replace('-', ' ')}</option>`).join('') + '<option value="custom">custom (dragged)</option>';
+  syncCfg(); drawGrid(); drawAssign();
+  $('pGrid').innerHTML = m.presets.map((p) => `<div class="pc" data-id="${p.id}"><b>${p.name}</b><span>${p.desc}</span></div>`).join('');
+  $('pGrid').querySelectorAll('.pc').forEach((c) => c.onclick = async () => {
+    $('presetMsg').textContent = 'Applying...'; const r = await od.preset(c.dataset.id); cfg = (await od.themes()).settings; syncCfg(); drawGrid();
+    const x = r.profile || {}; $('presetMsg').textContent = r.ok ? `Preset applied. Power plan: ${x.plan && x.plan.ok ? 'set' : (x.plan && x.plan.error) || 'n/a'}. GPU limit: ${x.gpu && x.gpu.ok ? 'set' : (x.gpu && x.gpu.error) || 'n/a'}.${r.logging ? ' Session log is recording.' : ''}` : r.error;
+  });
+});
+od.onSettings((s) => { cfg = s; syncCfg(); drawGrid(); });
+$('tFind').oninput = () => drawGrid();
+$('ovPos').onchange = async () => { cfg = await od.setOverlay({ position: $('ovPos').value }); };
+$('ovScale').onchange = async () => { cfg = await od.setOverlay({ scale: +$('ovScale').value }); };
+$('ovOp').onchange = async () => { cfg = await od.setOverlay({ opacity: +$('ovOp').value }); };
+$('ahide').onchange = async () => { cfg = await od.setOverlay({ autoHide: $('ahide').checked }); };
+$('mvBtn').onclick = async () => { await od.overlay(true); moving = await od.move(!moving); $('mvBtn').textContent = moving ? 'Done moving' : 'Move overlay (drag)'; };
+od.onMove((on) => { moving = on; $('mvBtn').textContent = on ? 'Done moving' : 'Move overlay (drag)'; });
+let logging = false;
+$('logBtn').onclick = async () => { const r = logging ? await od.logStop() : await od.logStart(); logging = r.on; };
+od.onLog((s) => { logging = s.on; $('logBtn').textContent = s.on ? 'Stop session log' : 'Start session log'; $('logMsg').textContent = s.on ? 'Recording one row per second...' : s.file ? `Saved ${s.rows} rows: ${s.file}` : 'No rows recorded.'; });
+$('logOpen').onclick = () => od.logOpen();
+// per-game auto profiles
+async function drawAssign() {
+  const [pl, m] = await Promise.all([od.profiles(), od.themes()]); const map = m.settings.autoProfiles || {};
+  $('gProf').innerHTML = pl.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('gList').innerHTML = Object.keys(map).map((g) => `<div class="row"><span>${esc(g)} → ${esc((pl.find((p) => p.id === map[g]) || { name: map[g] }).name)}</span><button class="ghost" data-g="${esc(g)}">Remove</button></div>`).join('') || '<div class="sub">No games assigned yet.</div>';
+  $('gList').querySelectorAll('button').forEach((b) => b.onclick = async () => { await od.assign(b.dataset.g, null); drawAssign(); });
+}
+$('gAssign').onclick = async () => { if (!lastGame) { $('gMsg').textContent = 'No game detected yet. Start a game with the overlay on (PresentMon needed).'; return; } await od.assign(lastGame, $('gProf').value); $('gMsg').textContent = `${lastGame} will use this profile.`; drawAssign(); };
+od.onAutoProfile((r) => { $('gMsg').textContent = r.ok ? `Applied profile for ${r.game}.` : `Could not apply profile for ${r.game}.`; });
+
+// ---- Games library ----
+async function loadGames() {
+  const g = await od.games(); const l = $('libList'); l.textContent = '';
+  if (!g.length) { l.textContent = 'No games yet.'; l.className = 'glist sub'; return; } l.className = 'glist';
+  g.forEach((x) => {
+    const r = document.createElement('div'); r.className = 'it';
+    const n = document.createElement('span'); const nb = document.createElement('b'); nb.textContent = x.name; const np = document.createElement('div'); np.className = 'sub'; np.textContent = x.path; n.append(nb, np); n.title = x.path;
+    const b = document.createElement('span');
+    const run = document.createElement('button'); run.className = 'act'; run.textContent = 'Launch'; run.onclick = async () => { const m = await od.gameLaunch(x.path); $('libMsg').textContent = m.ok ? 'Launched ' + x.name : (m.error || 'Could not launch'); };
+    const del = document.createElement('button'); del.className = 'ghost'; del.textContent = 'Remove'; del.onclick = async () => { await od.gameRemove(x.path); loadGames(); };
+    b.append(run, ' ', del); r.append(n, b); l.append(r);
+  });
+}
+$('libAdd').onclick = async () => { const m = await od.gameAdd(); if (m && m.error) $('libMsg').textContent = m.error; loadGames(); };
+loadGames();
+
+(function () {
+  const L = { allowed: 'ALLOWED', denied: 'DENIED', unknown: 'NOT REPORTED', 'not-needed': 'NOT NEEDED ON THIS SYSTEM' };
+  async function perms() {
+    const l = document.getElementById('permList'); if (!l) return; l.textContent = '';
+    const rows = await od.perms();
+    for (const r of rows) {
+      const d = document.createElement('div'); d.className = 'row';
+      const sp = document.createElement('span');
+      const lab = document.createElement('span'); lab.textContent = r.label;
+      const st = document.createElement('span'); st.textContent = L[r.state];
+      sp.appendChild(lab); sp.appendChild(document.createTextNode(': ')); sp.appendChild(st); d.appendChild(sp);
+      if (r.canOpen) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Open settings'; b.onclick = async () => { await od.permOpen(r.key); document.getElementById('permMsg').textContent = 'Settings opened. Change it, come back and press Refresh.'; }; d.appendChild(b); }
+      l.appendChild(d);
+    }
+  }
+  document.getElementById('permRefresh').onclick = perms;
+  document.querySelector('nav button[data-t="perms"]').addEventListener('click', perms);
+  perms();
+})();
+

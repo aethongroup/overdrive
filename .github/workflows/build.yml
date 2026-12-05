@@ -1,0 +1,106 @@
+name: REDLINE builds
+on:
+  push: { branches: [main], tags: ['v*'] }
+  workflow_dispatch:
+permissions: { contents: read }   # least privilege; only the release job may write
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Fetch PresentMon (MIT) for per-game FPS
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}   # authenticated API call: anonymous calls from shared runner IPs hit the rate limit
+          ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}   # set the repo variable to 1 to build without it on purpose
+        run: |
+          set -euo pipefail
+          mkdir -p vendor
+          url=$(gh api repos/GameTechDev/PresentMon/releases/latest --jq '.assets[].browser_download_url' | grep -iE 'PresentMon-.*x64\.exe$' | head -1 || true)
+          if [ -z "$url" ]; then
+            if [ "${ALLOW_NO_PRESENTMON:-}" = "1" ]; then echo "::warning::PresentMon not found; building WITHOUT per-game FPS"; exit 0; fi
+            echo "::error::PresentMon x64 asset not found (API limit or renamed asset). Per-game FPS would silently be missing."; exit 1
+          fi
+          curl -fsSL "$url" -o vendor/PresentMon.exe
+          [ "$(head -c2 vendor/PresentMon.exe)" = "MZ" ] || { echo "::error::downloaded PresentMon.exe is not a Windows executable"; exit 1; }
+          echo "PresentMon source: $url"; sha256sum vendor/PresentMon.exe   # the hash is in the log so a release can be audited later
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist/*.exe }
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: dist/*.dmg }
+  web:
+    runs-on: ubuntu-latest   # UI + website smoke tests in a real browser (no hardware needed)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: npm run test:offline
+      - run: python test/ui-smoke.py
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"; yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.9 }
+      - name: Signing key
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > $RUNNER_TEMP/overdrive.jks; echo "KEYSTORE_PATH=$RUNNER_TEMP/overdrive.jks" >> $GITHUB_ENV
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then echo "::error::Release tag without ANDROID_KEYSTORE_B64: the APK would be signed with the debug key and could never update a real install."; exit 1
+          else echo "::warning::No keystore: this APK is debug-signed (fine for testing, not for release)"; fi
+        env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - run: cp android/app/build/outputs/apk/release/*.apk REDLINE-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: REDLINE-android.apk }
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [win, linux, mac, web, android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: ls -la out && (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/*, name: "REDLINE ${{ github.ref_name }}" }

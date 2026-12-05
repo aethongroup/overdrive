@@ -1,0 +1,44 @@
+name: OVERDRIVE payload diag
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/payload-diag.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build payload
+        shell: bash
+        run: |
+          set -e
+          npm install
+          mkdir -p vendor
+          npm version 0.5.1 --no-git-tag-version
+          for a in 1 2 3; do ( npx electron-builder --win nsis --x64 --publish never -c.nsis.artifactName=OVERDRIVE-Payload.exe ) && break; sleep 15; done
+          ls -l dist
+      - name: Try silent install variants
+        shell: pwsh
+        run: |
+          $pl = "$PWD\dist\OVERDRIVE-Payload.exe"
+          function Try-Run($label, $argstr) {
+            $p = Start-Process -FilePath $pl -ArgumentList $argstr -PassThru -WindowStyle Hidden
+            if (-not $p.WaitForExit(120000)) { $p.Kill(); Write-Host "$label : TIMEOUT"; return }
+            Write-Host "$label : exit $($p.ExitCode)"
+          }
+          Try-Run "A /S /D=temp" "/S /D=$env:RUNNER_TEMP\xa"
+          Write-Host ("A exe: " + (Test-Path "$env:RUNNER_TEMP\xa\OVERDRIVE.exe"))
+          Try-Run "B /S" "/S"
+          Write-Host ("B exe local: " + (Test-Path "$env:LOCALAPPDATA\Programs\OVERDRIVE\OVERDRIVE.exe") + " pf: " + (Test-Path "$env:ProgramFiles\OVERDRIVE\OVERDRIVE.exe"))
+          Try-Run "C /S /currentuser /D=temp" "/S /currentuser /D=$env:RUNNER_TEMP\xc"
+          Write-Host ("C exe: " + (Test-Path "$env:RUNNER_TEMP\xc\OVERDRIVE.exe"))
+          Try-Run "D /S /allusers /D=temp" "/S /allusers /D=$env:RUNNER_TEMP\xd"
+          Write-Host ("D exe: " + (Test-Path "$env:RUNNER_TEMP\xd\OVERDRIVE.exe"))
+          Write-Host "Done"
