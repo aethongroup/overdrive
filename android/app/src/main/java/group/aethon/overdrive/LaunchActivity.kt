@@ -2,29 +2,40 @@ package group.aethon.overdrive
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
+import android.view.Surface
+import android.view.TextureView
 import android.widget.FrameLayout
 import android.widget.TextView
-import android.widget.VideoView
 
 /**
- * Launch film, first open on this device only. The flag lives in the app's preferences (not in the version),
- * so an update never shows it again. Closes on a tap, at the end of the clip, or at a hard ceiling.
+ * Launch film, first open on this device only. The flag lives in the app's preferences (not in the version), so an
+ * update never shows it again. Closes on a tap, at the end of the clip, or at a hard ceiling.
+ *
+ * TextureView, not VideoView: a VideoView draws on its own surface layer, which sat over the wordmark and hid it.
+ * A TextureView draws in the normal view hierarchy, so the mark and the wordmark composite together.
  */
 class LaunchActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
     private var done = false
+    private var player: MediaPlayer? = null
     private val closeRun = Runnable { go() }
+
+    private fun seen() = getSharedPreferences("od", MODE_PRIVATE).getBoolean("launch_seen", false)
 
     private fun go() {
         if (done) return
         done = true
         handler.removeCallbacksAndMessages(null)
+        try { player?.release() } catch (e: Exception) { /* already gone */ }
+        player = null
         getSharedPreferences("od", MODE_PRIVATE).edit().putBoolean("launch_seen", true).apply()
         startActivity(Intent(this, MainActivity::class.java))
         finish()
@@ -32,20 +43,24 @@ class LaunchActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        if (getSharedPreferences("od", MODE_PRIVATE).getBoolean("launch_seen", false)) { go(); return }
+        if (seen()) { go(); return }
         // phone width gets the 360 film, anything wider the 512 one
         val wide = resources.configuration.smallestScreenWidthDp >= 512
         val resId = resources.getIdentifier(if (wide) "launch_512" else "launch_360", "raw", packageName)
         if (resId == 0) { go(); return } // no film bundled: open straight away instead of holding anyone up
 
-        val root = FrameLayout(this)
-        root.setBackgroundColor(0xFF000000.toInt())
-        // square from the first layout, not after it: a full-screen video surface would sit over the wordmark
+        val reduce = try {
+            Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        } catch (e: Exception) { false }
+
         val dm = resources.displayMetrics
         val side = minOf(dm.widthPixels, dm.heightPixels)
-        val vv = VideoView(this)
-        vv.setBackgroundColor(0xFF000000.toInt()) // black, like the film's own background once decoded: no visible box edge
-        root.addView(vv, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
+        val root = FrameLayout(this)
+        root.setBackgroundColor(0xFF000000.toInt())
+
+        val tv = TextureView(this)
+        root.addView(tv, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
+
         // Solid colour, no shader: gradient text drew nothing on the emulator, and a wordmark nobody can see is worse
         // than a plain one. Same red as the lower chevron.
         val wm = TextView(this).apply {
@@ -55,28 +70,46 @@ class LaunchActivity : Activity() {
             letterSpacing = 0.42f
             gravity = Gravity.CENTER
         }
-        val dp = resources.displayMetrics.density
         val wlp = FrameLayout.LayoutParams(-1, -2)
         wlp.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-        wlp.bottomMargin = (dp * 48).toInt()
+        wlp.bottomMargin = (48 * dm.density).toInt()
         root.addView(wm, wlp)
-        wm.bringToFront() // above the video surface, whatever the device does with SurfaceView layers
-        setContentView(root, android.view.ViewGroup.LayoutParams(-1, -1)) // fill the screen, not wrap the children
 
-        vv.setVideoURI(android.net.Uri.parse("android.resource://$packageName/$resId"))
-        vv.setOnPreparedListener { mp -> mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT); mp.isLooping = false }
-        vv.setOnCompletionListener { go() }
-        vv.setOnErrorListener { _, _, _ -> go(); true }
+        setContentView(root)
+
+        tv.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+            override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) = start(tv, resId, reduce)
+            override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, w: Int, h: Int) {}
+            override fun onSurfaceTextureDestroyed(st: SurfaceTexture) = true
+            override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
+        }
         root.setOnClickListener { go() }
         handler.postDelayed(closeRun, 6000) // hard ceiling
+    }
 
-        val reduce = try {
-            Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        } catch (e: Exception) { false }
-        // reduced motion: the drawn mark as a still frame, then straight in
-        if (reduce) { vv.seekTo(2200); handler.postDelayed(closeRun, 1800) } else vv.start()
+    private fun start(tv: TextureView, resId: Int, reduce: Boolean) {
+        try {
+            val mp = MediaPlayer()
+            player = mp
+            mp.setDataSource(this, Uri.parse("android.resource://$packageName/$resId"))
+            mp.setSurface(Surface(tv.surfaceTexture))
+            mp.isLooping = false
+            mp.setOnPreparedListener { p ->
+                p.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT)
+                // reduced motion: the drawn mark as a still frame, then straight in
+                if (reduce) { p.seekTo(2200); handler.postDelayed(closeRun, 1800) } else p.start()
+            }
+            mp.setOnCompletionListener { go() }
+            mp.setOnErrorListener { _, _, _ -> go(); true }
+            mp.prepareAsync()
+        } catch (e: Exception) { go() } // never hold anyone up because of the film
     }
 
     override fun onPause() { super.onPause(); if (!done) go() }
-    override fun onDestroy() { handler.removeCallbacksAndMessages(null); super.onDestroy() }
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        try { player?.release() } catch (e: Exception) { /* already gone */ }
+        player = null
+        super.onDestroy()
+    }
 }
