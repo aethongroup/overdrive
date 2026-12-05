@@ -102,8 +102,11 @@ class LaunchActivity : Activity() {
             mp.setOnPreparedListener { p ->
                 p.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT)
                 // reduced motion: the drawn mark as a still frame, then straight in
-                if (reduce) { p.seekTo(2200); handler.postDelayed(closeRun, 1800) } else p.start()
+                if (reduce) { p.seekTo(2200); handler.postDelayed(closeRun, 2200) } else p.start()
             }
+            // a paused player does not necessarily draw the frame it seeked to; one start/pause forces the surface to
+            // show it, which is what the reduced-motion still needs
+            mp.setOnSeekCompleteListener { p -> if (reduce) { try { p.start(); p.pause() } catch (e: Exception) { /* gone */ } } }
             mp.setOnCompletionListener { go() }
             mp.setOnErrorListener { _, _, _ -> go(); true }
             mp.prepareAsync()
