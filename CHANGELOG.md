@@ -1,10 +1,9 @@
 # Changelog
 
-## 0.7.1 - launch film
+## Unreleased (next build)
 
-### Added
-- **Launch film on first open.** The app opens on the REDLINE mark drawing itself and taking one slow breath, with the wordmark under it. One tap anywhere, a key press or the end of the clip closes it. Shown once per device: the flag lives in the profile (`launch.json` on desktop, app preferences on Android, `localStorage` on the web), so installing an update does not bring it back. Reduced motion gets the last frame as a still and closes itself. No film file shipped means no launch screen at all. It is the launch screen only, never the app's own window chrome.
-- The film is the delivered file (`src/media/launch-512.mp4` / `launch-360.mp4`): phone width gets the 360 one, anything wider the 512 one.
+### Fixed
+- **No blank flash when the app or the FPS overlay first appears.** The main window is shown only after its first frame is painted, and the overlay stays hidden and fully transparent until it has the saved theme and a reading to draw, so neither can show the platform's blank window background first. Measured frame by frame on Linux; Windows and macOS not verified.
 
 ## 0.7.2 - fixes
 
@@ -48,3 +47,9 @@ Desktop, web and site. **The Android APK stays at 0.7.1**: the phone launch scre
 ### CI cleanup
 - One-off workflows moved to `.github/workflows-archive/` (see its README). `macos-13` is retired.
 - Artifact names OVERDRIVE -> REDLINE (the website matches by file extension, so downloads keep working).
+
+## 0.7.1 - launch film
+
+### Added
+- **Launch film on first open.** The app opens on the REDLINE mark drawing itself and taking one slow breath, with the wordmark under it. One tap anywhere, a key press or the end of the clip closes it. Shown once per device: the flag lives in the profile (`launch.json` on desktop, app preferences on Android, `localStorage` on the web), so installing an update does not bring it back. Reduced motion gets the last frame as a still and closes itself. No film file shipped means no launch screen at all. It is the launch screen only, never the app's own window chrome.
+- The film is the delivered file (`src/media/launch-512.mp4` / `launch-360.mp4`): phone width gets the 360 one, anything wider the 512 one.

@@ -111,11 +111,16 @@ function showLaunch(onDone) {
   ipcMain.on('launch-done', finishLaunch);
   const hardStop = setTimeout(finishLaunch, 7000); // second ceiling, in case the page itself never loads
 }
+// The window is shown only once the page has painted its first frame (ready-to-show), never before.
+// A window mapped earlier shows the platform's blank window background first, which reads as a white flash on open.
+let winPainted = false, winWanted = false;
+function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); }
 function createWindow() {
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
+  win.once('ready-to-show', () => { winPainted = true; if (winWanted) showWin(); });
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
   win.on('maximize', () => send('win-state', true));
@@ -131,7 +136,9 @@ function applyOverlayLook() {
 function toggleOverlay(on) {
   if (!on) { if (overlay) { overlay.close(); overlay = null; } moveMode = false; return false; }
   if (overlay) return true;
-  overlay = new BrowserWindow({ width: 270, height: 190, frame: false, transparent: true, alwaysOnTop: true, focusable: false, skipTaskbar: true, resizable: false, hasShadow: false,
+  // Hidden and fully transparent until it has the theme and a sample to draw: a transparent window shown too early
+  // paints the platform's blank window background, which is a white box flashing over the game.
+  overlay = new BrowserWindow({ width: 270, height: 190, frame: false, transparent: true, backgroundColor: '#00000000', show: false, alwaysOnTop: true, focusable: false, skipTaskbar: true, resizable: false, hasShadow: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(overlay);
   overlay.setAlwaysOnTop(true, 'screen-saver'); overlay.setIgnoreMouseEvents(true);
@@ -310,7 +317,11 @@ if (gotLock) app.whenReady().then(() => {
   });
   handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
   createWindow();
-  showLaunch(() => { if (win && !win.isDestroyed()) win.show(); });
+  showLaunch(() => {
+    winWanted = true;
+    if (winPainted) showWin();
+    else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
+  });
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
   const reg = (k, f) => { try { globalShortcut.register(k, f); } catch (e) { /* key taken by another app */ } };
