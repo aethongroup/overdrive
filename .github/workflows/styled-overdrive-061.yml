@@ -1,8 +1,5 @@
 name: AETHON Setup Styled release REDLINE desktop 0.7.0
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/styled-overdrive-061.yml']
   workflow_dispatch:
 permissions:
   contents: write

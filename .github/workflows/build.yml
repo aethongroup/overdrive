@@ -1,6 +1,7 @@
 name: REDLINE builds
 on:
-  push: { branches: [main], tags: ['v*'] }
+  # Dispatch only. A stray push or tag can never publish by accident: to publish, create the tag and then dispatch
+  # this workflow on that tag ref (the release job still requires refs/tags/).
   workflow_dispatch:
 permissions: { contents: read }   # least privilege; only the release job may write
 jobs:
