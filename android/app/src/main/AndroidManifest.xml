@@ -35,7 +35,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".MainActivity" android:exported="true"/>
         <activity-alias android:name=".HomeAlias" android:targetActivity=".MainActivity" android:exported="true" android:enabled="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
