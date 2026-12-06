@@ -1,0 +1,101 @@
+// REDLINE's privileged helper. It exists so the app never has to run elevated: the UI, the renderer and the GPU
+// process all run as the user, and only this program runs with administrator rights. It accepts exactly two
+// operations over a named pipe and can do nothing else - no shell, no arbitrary command, no file access.
+//
+// Every request is refused unless the caller is the installed app, identified from the pipe connection itself
+// rather than from anything the client says. If that check cannot run, nothing is served.
+const net = require('net');
+const fs = require('fs');
+const path = require('path');
+const { execFile } = require('child_process');
+const { callerFor, available, loadError } = require('./caller');
+
+const PIPE = '\\\\.\\pipe\\redline-helper';
+const DATA = process.env.PROGRAMDATA || 'C:\\ProgramData';
+const DIR = path.join(DATA, 'REDLINE');
+const CONFIG = path.join(DIR, 'helper.json');
+const LOG = path.join(DIR, 'helper.log');
+
+function log(fields) {
+  const line = JSON.stringify(Object.assign({ at: new Date().toISOString() }, fields));
+  try { fs.mkdirSync(DIR, { recursive: true }); fs.appendFileSync(LOG, line + '\n'); } catch { /* never fail a request on logging */ }
+}
+function config() { try { return JSON.parse(fs.readFileSync(CONFIG, 'utf8')); } catch { return null; } }
+
+// The hardware limits are read at request time and the request is refused rather than clamped: a slider that
+// says 250 W on a card that reports 220 W is a bug the user should see, not something to quietly correct.
+function readLimits(cb) {
+  execFile('nvidia-smi', ['--query-gpu=power.min_limit,power.max_limit,clocks.max.graphics', '--format=csv,noheader,nounits'], { timeout: 8000, windowsHide: true }, (err, stdout) => {
+    if (err) return cb(err);
+    const parts = String(stdout).trim().split(',').map((x) => Number(x.trim()));
+    if (parts.length < 3 || parts.some((n) => !isFinite(n))) return cb(new Error('unreadable limits: ' + stdout));
+    cb(null, { minPower: parts[0], maxPower: parts[1], maxClock: parts[2] });
+  });
+}
+
+const OPS = {
+  setPowerLimit(req, cb) {
+    const want = Number(req.watts);
+    readLimits((err, lim) => {
+      if (err) return cb({ ok: false, reason: 'limits-unavailable: ' + err.message }, null);
+      if (!isFinite(want) || want < lim.minPower || want > lim.maxPower) {
+        return cb({ ok: false, reason: `refused: ${req.watts} W is outside the card's ${lim.minPower}-${lim.maxPower} W range`, requested: req.watts, limits: lim }, null);
+      }
+      execFile('nvidia-smi', ['-pl', String(want)], { timeout: 8000, windowsHide: true }, (e2, out) => {
+        if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
+        cb({ ok: true, applied: want, limits: lim }, want);
+      });
+    });
+  },
+  setClockLock(req, cb) {
+    const off = req.mhz === 'off' || req.mhz === null || req.mhz === undefined;
+    const want = off ? null : Number(req.mhz);
+    readLimits((err, lim) => {
+      if (err) return cb({ ok: false, reason: 'limits-unavailable: ' + err.message }, null);
+      if (!off && (!isFinite(want) || want <= 0 || want > lim.maxClock)) {
+        return cb({ ok: false, reason: `refused: ${req.mhz} MHz is outside the card's range up to ${lim.maxClock} MHz`, requested: req.mhz, limits: lim }, null);
+      }
+      const args = off ? ['-rgc'] : ['-lgc', String(want)];
+      execFile('nvidia-smi', args, { timeout: 8000, windowsHide: true }, (e2, out) => {
+        if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
+        cb({ ok: true, applied: off ? 'off' : want, limits: lim }, off ? 'off' : want);
+      });
+    });
+  }
+};
+
+function handle(socket) {
+  const who = callerFor(socket);
+  const cfg = config();
+  if (!who.ok) { log({ event: 'refused', reason: who.reason }); socket.end(JSON.stringify({ ok: false, reason: who.reason }) + '\n'); return; }
+  if (!cfg || !cfg.appPath) { log({ event: 'refused', reason: 'no-config', caller: who.image }); socket.end(JSON.stringify({ ok: false, reason: 'helper not configured' }) + '\n'); return; }
+  if (path.normalize(who.image).toLowerCase() !== path.normalize(cfg.appPath).toLowerCase()) {
+    log({ event: 'refused', reason: 'caller-is-not-the-app', caller: who.image, expected: cfg.appPath, pid: who.pid });
+    socket.end(JSON.stringify({ ok: false, reason: 'caller is not the installed app' }) + '\n');
+    return;
+  }
+  let buf = '';
+  socket.on('data', (chunk) => {
+    buf += chunk;
+    const nl = buf.indexOf('\n');
+    if (nl < 0) { if (buf.length > 4096) socket.destroy(); return; }
+    const raw = buf.slice(0, nl); buf = buf.slice(nl + 1);
+    let req = null;
+    try { req = JSON.parse(raw); } catch { req = null; }
+    const op = req && typeof req.op === 'string' ? req.op : '';
+    if (!op || !Object.prototype.hasOwnProperty.call(OPS, op)) {
+      log({ event: 'refused', reason: 'unknown-operation', op, caller: who.image, pid: who.pid });
+      socket.end(JSON.stringify({ ok: false, reason: 'unknown operation' }) + '\n');
+      return;
+    }
+    OPS[op](req, (res, validated) => {
+      log({ event: 'call', op, requested: req.watts !== undefined ? req.watts : req.mhz, validated, result: res.ok ? 'ok' : 'refused', detail: res.reason || '', caller: who.image, pid: who.pid });
+      socket.end(JSON.stringify(res) + '\n');
+    });
+  });
+}
+
+if (process.platform !== 'win32') { console.error('the helper is Windows only'); process.exit(2); }
+if (!available()) { console.error('refusing to start: the caller check did not load (' + loadError + ')'); process.exit(3); }
+const server = net.createServer(handle);
+server.listen(PIPE, () => console.log('redline-helper listening on ' + PIPE));

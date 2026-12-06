@@ -1,0 +1,78 @@
+name: Windows helper - build the caller check and plant a failure
+# Builds the native caller check for the app's Electron, then runs the helper and proves four things by
+# connecting to it: the app's own image is allowed, a different image is refused and logged, an unknown
+# operation is refused, and the helper refuses to start at all when the caller check cannot load.
+on: workflow_dispatch
+jobs:
+  helper:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the caller check against the app's Electron
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm i --no-save @electron/rebuild 2>&1 | Select-Object -Last 2
+          npx electron-rebuild -f -w callerid --module-dir native/callerid 2>&1 | Select-Object -Last 15
+          $node = Get-ChildItem native/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
+          if (-not $node) { throw 'the native caller check did not build; a release must fail here, not ship without it' }
+          "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Run the helper and plant a failure
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/helper.txt -Encoding utf8 }
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $dir = Join-Path $env:PROGRAMDATA 'REDLINE'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          # the allowed caller is the app's own binary; the refused one is a different image entirely
+          @{ appPath = $electron } | ConvertTo-Json | Set-Content (Join-Path $dir 'helper.json') -Encoding utf8
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $helper = Start-Process -FilePath $electron -ArgumentList 'src/helper/helper.js' -PassThru -RedirectStandardOutput out/helper-out.txt -RedirectStandardError out/helper-err.txt
+          Start-Sleep -Seconds 3
+          W "helper running: $(-not $helper.HasExited) pid=$($helper.Id)"
+          function Ask($exe, $payload) {
+            $code = "const net=require('net');const s=net.connect('\\\\.\\pipe\\redline-helper');s.on('connect',()=>s.write(JSON.stringify($payload)+'\n'));s.on('data',d=>{process.stdout.write(String(d));process.exit(0)});s.on('error',e=>{process.stdout.write('ERR '+e.message);process.exit(1)});setTimeout(()=>{process.stdout.write('TIMEOUT');process.exit(2)},8000);"
+            $out = & $exe -e $code 2>&1 | Out-String
+            return $out.Trim()
+          }
+          # 1. the app's own image: allowed past the caller check (and then refused for lack of a GPU, which is fine)
+          $a = Ask $electron '{"op":"setPowerLimit","watts":100}'
+          W "allowed image, setPowerLimit: $a"
+          # 2. a different image: must be refused by the caller check
+          $nodeExe = (Get-Command node).Source
+          $b = Ask $nodeExe '{"op":"setPowerLimit","watts":100}'
+          W "different image, setPowerLimit: $b"
+          # 3. an operation that is not one of the two: must be refused
+          $c = Ask $electron '{"op":"setClockLock","mhz":1500}'
+          W "allowed image, setClockLock (one of the two): $c"
+          $d = Ask $electron '{"op":"runArbitraryCommand","cmd":"whoami"}'
+          W "allowed image, third operation: $d"
+          $helperLog = if (Test-Path (Join-Path $dir 'helper.log')) { Get-Content (Join-Path $dir 'helper.log') } else { @() }
+          W '--- helper log ---'
+          W $helperLog
+          $helper | ForEach-Object { try { $_.Kill() } catch {} }
+          # 4. fail closed: with the caller check removed the helper must refuse to start
+          Move-Item 'native/callerid/build' 'native/callerid/build-moved' -ErrorAction SilentlyContinue
+          $h2 = Start-Process -FilePath $electron -ArgumentList 'src/helper/helper.js' -PassThru -Wait -RedirectStandardError out/failclosed.txt
+          W "helper without its caller check: exit code $($h2.ExitCode) (3 = refused to start)"
+          W "reason: $((Get-Content out/failclosed.txt -ErrorAction SilentlyContinue) -join ' ')"
+          $pass = $true
+          if ($a -match 'caller is not the installed app') { W 'FAIL: the app image was refused'; $pass = $false }
+          if ($b -notmatch 'caller is not the installed app') { W 'FAIL: a different image was not refused'; $pass = $false }
+          if ($d -notmatch 'unknown operation') { W 'FAIL: a third operation was not refused'; $pass = $false }
+          if (($helperLog | Select-String -SimpleMatch 'caller-is-not-the-app' | Measure-Object).Count -lt 1) { W 'FAIL: the refusal was not logged'; $pass = $false }
+          if ($h2.ExitCode -ne 3) { W 'FAIL: the helper started without its caller check'; $pass = $false }
+          if (-not $pass) { exit 1 }
+          W 'PASS: the caller check allows the app image, refuses and logs everything else, and the helper fails closed'
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-helper, path: out }
