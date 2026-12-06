@@ -18,6 +18,13 @@ const DIR = path.join(DATA, 'REDLINE');
 const CONFIG = path.join(DIR, 'helper.json');
 const LOG = path.join(DIR, 'helper.log');
 
+// A boot line before anything can fail: when the helper refuses to start, the only evidence of why it was asked to
+// start at all is this record.
+try {
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.appendFileSync(LOG, JSON.stringify({ at: new Date().toISOString(), event: 'boot', argv: process.argv, execPath: process.execPath, pid: process.pid, platform: process.platform }) + '\n');
+} catch { /* nothing to be done before there is anywhere to write */ }
+
 function log(fields) {
   const line = JSON.stringify(Object.assign({ at: new Date().toISOString() }, fields));
   try { fs.mkdirSync(DIR, { recursive: true }); fs.appendFileSync(LOG, line + '\n'); } catch { /* never fail a request on logging */ }

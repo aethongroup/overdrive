@@ -54,6 +54,10 @@ jobs:
           & schtasks /run /tn 'REDLINE Helper' | Out-Null
           Start-Sleep -Seconds 6
           $info = Get-ScheduledTaskInfo -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          W '--- processes the task started ---'
+          W (((Get-CimInstance Win32_Process -Filter "Name='electron.exe'" | Select-Object -ExpandProperty CommandLine) -join "`n"))
+          W '--- helper.log ---'
+          W ((Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -Raw -ErrorAction SilentlyContinue))
           W "task last result: $($info.LastTaskResult) last run: $($info.LastRunTime) state: $((Get-ScheduledTask -TaskName 'REDLINE Helper').State)"
           $answer = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
           W "answer through the task-started helper: $answer"
