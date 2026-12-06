@@ -26,6 +26,11 @@
   fails to launch and the whole app exits. Power limit and clock lock are the only features that need
   administrator rights and they will move to a small separate helper in the next version; until then they
   report that they are unavailable rather than running the whole app elevated.
+  **Correction, 6 December 2026:** that last clause was wrong about this build. On a machine with an NVIDIA card,
+  Apply runs `nvidia-smi -pl` in the app's own unelevated process and the card shows the driver's permission error;
+  on a machine without an NVIDIA card it says "No NVIDIA GPU with power control found on this PC." The clean
+  unavailable state and working power limit and clock lock without running the app as administrator are in 0.8.8.
+  The original sentence is left in place rather than deleted.
 - **Nothing here guesses from an adapter name.** A machine that can paint is never pushed into software
   rendering: measured on the same runner, the elevated build died in the GPU process while the same source
   built `asInvoker` painted in hardware mode on an adapter called "Microsoft Hyper-V Video". The fallback stays
