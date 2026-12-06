@@ -30,7 +30,18 @@ jobs:
           W "normal: $($n.Name) $($n.Length) bytes sha256=$((Get-FileHash $n.FullName -Algorithm SHA256).Hash.ToLower())"
           # The variant: same source, same toolchain, payload compression off. If an access violation lives in the
           # self-extractor, this is the build where it stops happening.
-          npx electron-builder --win nsis --x64 --publish never -c.compression=store *>&1 | Tee-Object -FilePath out/dist-store.log | Out-Null
+          # -c.compression=store is parsed as "config path = .compression=store" by this builder version (it tried to
+          # open a file with that name), so the setting goes where it is unambiguous: into package.json's build block,
+          # restored right after. Same recipe, one variable changed.
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $saved = $pkg.build.compression
+          $pkg.build | Add-Member -NotePropertyName compression -NotePropertyValue 'store' -Force
+          $pkg | ConvertTo-Json -Depth 20 | Out-File package.json -Encoding utf8
+          npm run dist:win *>&1 | Tee-Object -FilePath out/dist-store.log | Out-Null
+          if ($LASTEXITCODE -ne 0) { W 'FAIL: store build failed'; Get-Content out/dist-store.log | Select-Object -Last 20; exit 1 }
+          $pkg2 = Get-Content package.json -Raw | ConvertFrom-Json
+          if ($saved) { $pkg2.build | Add-Member -NotePropertyName compression -NotePropertyValue $saved -Force } else { $pkg2.build.PSObject.Properties.Remove('compression') }
+          $pkg2 | ConvertTo-Json -Depth 20 | Out-File package.json -Encoding utf8
           $s = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           New-Item -ItemType Directory -Force -Path out/store | Out-Null
           Copy-Item $s.FullName out/store/
