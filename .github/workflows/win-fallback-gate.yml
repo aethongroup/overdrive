@@ -76,7 +76,18 @@ jobs:
           W "software mode screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack uiSamples=$ui (the window background #0E0E10 alone is not a painted UI)"
           W "ASSERTION: software mode paints content = $($ui -gt 20)"
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W ("software mode paint markers: " + ((Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'painted') -join ' | ')) }
-          if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
+          # Two shapes are both a pass, because 0.8.5 stopped the crash at its cause. Either the app died before
+          # its first paint and the watchdog brought it back as a running window, or the app never died at all,
+          # in which case the fallback must NOT have been used and the window must still have painted.
+          if ($died) {
+            W "path taken: died before first paint, relaunch booted=$booted"
+            if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
+          } else {
+            $paintedLine = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count } else { 0 }
+            $fallbackUsed = Test-Path "$env:APPDATA\REDLINE\render-mode.json"
+            W "path taken: no death; window-painted lines=$paintedLine fallbackUsed=$fallbackUsed"
+            if ($paintedLine -lt 1 -or $fallbackUsed) { W 'GATE FAIL: the app survived but did not paint, or used the fallback without needing it'; exit 1 }
+          }
           $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
           $log
       - name: Second launch on the same profile, and the renderer sandbox
