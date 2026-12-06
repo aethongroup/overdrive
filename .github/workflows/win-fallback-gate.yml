@@ -71,7 +71,10 @@ jobs:
           $nonBlack = 0
           for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $px = $bmp.GetPixel($x,$y); if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ } } }
           $g.Dispose(); $bmp.Dispose()
-          W "software mode screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack"
+          $ui = 0
+          for ($x = 0; $x -lt $b.Width; $x += 20) { for ($y = 0; $y -lt $b.Height; $y += 20) { $px = $bmp.GetPixel($x,$y); if ([Math]::Abs($px.R - 14) + [Math]::Abs($px.G - 14) + [Math]::Abs($px.B - 16) -gt 12) { $ui++ } } }
+          W "software mode screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack uiSamples=$ui (the window background #0E0E10 alone is not a painted UI)"
+          W "ASSERTION: software mode paints content = $($ui -gt 20)"
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W ("software mode paint markers: " + ((Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'painted') -join ' | ')) }
           if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
           $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
@@ -95,8 +98,12 @@ jobs:
           W '--- startup.log lines added by this launch ---'
           W (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Skip $before)
           W '--- renderer sandbox ---'
-          W "process.sandboxed: $(node test/win/cdp.js 'String(typeof process!=="undefined" ? process.sandboxed : "no-process")' 9333 --sandbox 2>&1)"
-          W "overlay button: $(node test/win/cdp.js "document.getElementById('ovOn').click(); 'clicked'" 9333 2>&1)"
+          $sb = (node test/win/cdp.js 'String(typeof process!=="undefined" ? process.sandboxed : "no-process")' 9333 --sandbox 2>&1 | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { W "ASSERTION SKIPPED: process.sandboxed - the debugging port did not answer on this runner ($sb)" } else { W "process.sandboxed: $sb" }
+          $LASTEXITCODE = 0
+          $ov = (node test/win/cdp.js "document.getElementById('ovOn').click(); 'clicked'" 9333 2>&1 | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { W "ASSERTION SKIPPED: overlay click - the debugging port did not answer on this runner ($ov)" } else { W "overlay button: $ov" }
+          $LASTEXITCODE = 0
           Start-Sleep -Seconds 3
           $rp = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
           $ovl = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.4 - the app stops running as administrator, and the film stops holding the window shut
+
+### Changed
+- **REDLINE no longer runs elevated.** The executable is built as `asInvoker`, so the browser process, the
+  renderer and the GPU process all run as the signed-in user. Measured cause of the launch crash on Windows
+  Server and VM images: a fully elevated token cannot host Chromium's sandboxed GPU child, so the GPU process
+  fails to launch and the whole app exits. Power limit and clock lock are the only features that need
+  administrator rights and they will move to a small separate helper in the next version; until then they
+  report that they are unavailable rather than running the whole app elevated.
+- **A machine with no real display adapter starts in software rendering from the first launch** instead of
+  crashing once and being rescued. No adapters, "Microsoft Basic Display Adapter" and "Microsoft Hyper-V Video"
+  all count as no real adapter, and the reason is recorded in `render-mode.json` as `no-real-adapter`.
+
+### Fixed
+- **The launch film can no longer keep the app closed.** The film had a seven second ceiling and the main window
+  waited for it, so on a machine where the film cannot render the app sat on a dark screen. The film now gets
+  1.5 seconds to put a frame on screen and is skipped if it does not, with a three second absolute limit.
+- **Uninstalling actually removes the install folder.** The previous attempt waited a guessed two seconds; it
+  now retries for up to a minute and reports the leftover contents if it cannot finish.
+
 ## 0.8.3 - the fallback actually restarts the app
 
 ### Fixed

@@ -47,6 +47,12 @@ jobs:
           }
           $log += '--- after uninstall ---'
           $log += "install folder still there: $(Test-Path $inst)"
+          if (Test-Path $inst) {
+            $log += '--- what is left in the install folder ---'
+            $log += (Get-ChildItem $inst -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $(if (-not $_.PSIsContainer) { $_.Length })" })
+            $log += '--- cleanup report the uninstaller wrote, if any ---'
+            if (Test-Path "$env:TEMP\REDLINE-uninstall-leftover.txt") { $log += (Get-Content "$env:TEMP\REDLINE-uninstall-leftover.txt") } else { $log += 'none' }
+          }
           foreach ($d in @("$env:APPDATA\REDLINE", "$env:APPDATA\OVERDRIVE", "$env:USERPROFILE\Documents\REDLINE")) {
             if (Test-Path $d) { $log += "folder $d SURVIVES"; $log += (Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName.Substring($d.Length)) $($_.Length)" }) }
             else { $log += "folder $d : gone" }

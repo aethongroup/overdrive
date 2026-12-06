@@ -1,7 +1,7 @@
 {
   "name": "overdrive",
   "productName": "REDLINE",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
   "main": "src/main.js",
   "author": {
@@ -45,7 +45,7 @@
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico",
-      "requestedExecutionLevel": "requireAdministrator"
+      "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
       "oneClick": false,

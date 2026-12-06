@@ -1,16 +1,32 @@
 ; Custom NSIS hooks for REDLINE.
 ;
-; The uninstaller runs from inside $INSTDIR, so Windows refuses to remove the folder
-; while that process is alive: the stock uninstaller empties
-; %LOCALAPPDATA%\Programs\REDLINE and then leaves the empty directory behind, which is
-; a folder carrying the product name sitting in Programs after an uninstall.
+; Two things the stock uninstaller cannot do for itself.
 ;
-; Hand the last step to a detached shell that waits for this process to exit and then
-; removes the folder. It is deliberately non-recursive: if anything is still in there
-; (or someone reinstalled within the two seconds) the rmdir fails harmlessly instead of
-; deleting a fresh install. An update runs the old uninstaller in place, so skip that case.
+; 1. The uninstaller runs from inside $INSTDIR, so Windows refuses to remove the folder while that process is
+;    alive. 0.8.3 tried a fixed two-second wait and the folder survived, because the wait was a guess. This
+;    writes a small script to %TEMP% that retries the removal once a second for a minute, and only reports
+;    success when the folder is actually gone. If it never goes, it records the contents and the error next to
+;    it instead of pretending.
+; 2. It is skipped when the uninstaller runs as part of an update, where the folder is about to be reused.
+
 !macro customUnInstall
   ${ifNot} ${isUpdated}
-    ExecShell "open" '"$SYSDIR\cmd.exe"' '/c ping 127.0.0.1 -n 4 > nul & rmdir "$INSTDIR"' SW_HIDE
+    FileOpen $0 "$TEMP\REDLINE-cleanup.cmd" w
+    FileWrite $0 '@echo off$\r$\n'
+    FileWrite $0 'setlocal$\r$\n'
+    FileWrite $0 'set "T=$INSTDIR"$\r$\n'
+    FileWrite $0 'for /l %%i in (1,1,60) do ($\r$\n'
+    FileWrite $0 '  if not exist "%T%" exit /b 0$\r$\n'
+    FileWrite $0 '  rmdir "%T%" 2>nul && exit /b 0$\r$\n'
+    FileWrite $0 '  timeout /t 1 /nobreak >nul$\r$\n'
+    FileWrite $0 ')$\r$\n'
+    FileWrite $0 'if exist "%T%" ($\r$\n'
+    FileWrite $0 '  > "%TEMP%\REDLINE-uninstall-leftover.txt" echo rmdir failed; contents follow$\r$\n'
+    FileWrite $0 '  >> "%TEMP%\REDLINE-uninstall-leftover.txt" dir /b /s "%T%" 2>&1$\r$\n'
+    FileWrite $0 '  >> "%TEMP%\REDLINE-uninstall-leftover.txt" rmdir /s /q "%T%" 2>&1$\r$\n'
+    FileWrite $0 ')$\r$\n'
+    FileWrite $0 '(goto) 2>nul & del "%~f0"$\r$\n'
+    FileClose $0
+    ExecShell "open" '"$SYSDIR\cmd.exe"' '/c "$TEMP\REDLINE-cleanup.cmd"' SW_HIDE
   ${endif}
 !macroend
