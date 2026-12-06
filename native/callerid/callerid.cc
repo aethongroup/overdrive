@@ -47,6 +47,7 @@ void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
 struct AcceptRequest {
   uv_work_t work;
   HANDLE handle = nullptr;
+  v8::Isolate* isolate = nullptr;
   v8::Persistent<v8::Promise::Resolver> resolver;
   std::string error;
   bool ok = false;
@@ -66,14 +67,15 @@ void AcceptOnPool(uv_work_t* work) {
 
 void AcceptAfterPool(uv_work_t* work, int status) {
   AcceptRequest* r = static_cast<AcceptRequest*>(work->data);
-  v8::Isolate* isolate = r->resolver->GetIsolate();
+  v8::Isolate* isolate = r->isolate;
   v8::HandleScope scope(isolate);
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  v8::Local<v8::Promise::Resolver> resolver = r->resolver.Get(isolate);
   if (r->ok && status == 0) {
-    r->resolver->Resolve(ctx, v8::Number::New(isolate, HandleToNumber(r->handle))).Check();
+    resolver->Resolve(ctx, v8::Number::New(isolate, HandleToNumber(r->handle))).Check();
   } else {
     const char* msg = r->error.empty() ? "accept cancelled" : r->error.c_str();
-    r->resolver->Reject(ctx, v8::String::NewFromUtf8(isolate, msg).ToLocalChecked()).Check();
+    resolver->Reject(ctx, v8::String::NewFromUtf8(isolate, msg).ToLocalChecked()).Check();
   }
   r->resolver.Reset();
   delete r;
@@ -95,6 +97,7 @@ void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
   AcceptRequest* r = new AcceptRequest();
   r->handle = h;
+  r->isolate = isolate;
   r->resolver.Reset(isolate, resolver);
   r->work.data = r;
   int rc = uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, AcceptOnPool, AcceptAfterPool);
