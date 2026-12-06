@@ -1,0 +1,103 @@
+name: Installer crash - fresh install path against a pre-seeded install location
+# The A/B run showed the crash predates 0.8.8 (0.8.7 crashed 3 of 20, 0.8.8 6 of 20, same System.dll fault at
+# offset 0x1581). The installer's .onInit calls System::Call 'SHELL32::SHGetKnownFolderPath(...)' and then
+# System::Call '*$2(&w1024 .s)' to read the returned path, but that copies 2048 bytes out of a ~96-byte allocation.
+# That read only happens on a fresh install, when HKCU\Software\{APP_GUID}\InstallLocation is absent, and whether it
+# faults depends on where the heap put that string - which fits a crash that is intermittent but always at the same
+# offset, and identical in every build.
+#
+# This test changes nothing in the installer. It installs the published 0.8.7 twice over: twenty times as a fresh
+# install, then twenty times with that registry value already present, which is the only difference between taking the
+# buggy path and skipping it. If the second block stops crashing, the fault is in that read.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  knownfolder:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the published 0.8.7 installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          function W($s) { $s | Out-File -FilePath out/knownfolder.txt -Append -Encoding utf8; Write-Output $s }
+          $name = 'REDLINE-Setup-0.8.7.exe'
+          $want = '5ea5ccd632df6e3c7c4879a54398c7505a4b006eb25134699a9df3fcbc07881c'
+          $f = Join-Path 'out' $name
+          Invoke-WebRequest -Uri "https://github.com/aethongroup/overdrive/releases/download/v0.8.7/$name" -OutFile $f
+          $sha = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+          W "v0.8.7: $((Get-Item $f).Length) bytes sha256=$sha expected=$want match=$($sha -eq $want)"
+          if ($sha -ne $want) { W 'FAIL: not the published bytes'; exit 1 }
+      - name: Twenty fresh installs, then twenty with the install location already set
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function W($s) { $s | Out-File -FilePath out/knownfolder.txt -Append -Encoding utf8; Write-Output $s }
+          function Clean {
+            Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            $u = Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($u) { Start-Process -FilePath $u.FullName -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue; Start-Sleep -Seconds 4 }
+            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+            Remove-Item "$env:ProgramData\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+          }
+          function FindGuid {
+            $k = Get-ChildItem 'HKCU:\Software' -ErrorAction SilentlyContinue |
+              Where-Object { $_.PSChildName -match '^\{[0-9A-Fa-f-]{36}\}$' } |
+              Where-Object { (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).InstallLocation } |
+              Select-Object -First 1
+            if ($k) { return $k.PSChildName } else { return '' }
+          }
+          function FaultLine {
+            Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
+              Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
+                W ("  FAULT: " + (($_.Message -split [Environment]::NewLine | Where-Object { $_ -match 'Faulting module name|Exception code|Fault offset' }) -join ' | '))
+              }
+          }
+          $exe = (Resolve-Path 'out/REDLINE-Setup-0.8.7.exe').Path
+          $guid = ''
+
+          function Runs($label, $count, $preseed) {
+            W "=== ${label}: $count installs, preseed=$preseed ==="
+            $crashes = 0
+            for ($i = 1; $i -le $count; $i++) {
+              Clean
+              $keyPresent = $false
+              if ($preseed -and $script:guid -ne '') {
+                $k = "HKCU:\Software\$($script:guid)"
+                if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
+                Set-ItemProperty -Path $k -Name InstallLocation -Value "$env:LOCALAPPDATA\Programs\REDLINE"
+                $keyPresent = $true
+              }
+              $sw = [Diagnostics.Stopwatch]::StartNew()
+              $p = Start-Process -FilePath $exe -ArgumentList '/S' -PassThru
+              $null = $p | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+              $sw.Stop(); $p.Refresh()
+              $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
+              if ($code -eq -1073741819) { $crashes++ }
+              $appDir = "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe"
+              $installed = Test-Path $appDir
+              W ("$label {0,2}: exit={1,-12} {2,4}s seeded={3,-5} installed={4}" -f $i, $code, [int]$sw.Elapsed.TotalSeconds, $keyPresent, $installed)
+              if ($code -ne 0) { FaultLine }
+              if ($script:guid -eq '') {
+                $script:guid = FindGuid
+                if ($script:guid -ne '') { W "  APP_GUID found: $($script:guid)" }
+              }
+            }
+            W "$label RESULT: $crashes of $count crashed with 0xC0000005"
+          }
+
+          Runs 'fresh' 20 $false
+          if ($script:guid -eq '') {
+            W 'Could not find the app GUID in the registry, so the second block cannot run. Stopping.'
+            exit 1
+          }
+          Runs 'seeded' 20 $true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-knownfolder, path: out/knownfolder.txt }
