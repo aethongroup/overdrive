@@ -3,101 +3,80 @@ on: workflow_dispatch
 jobs:
   first-frame:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Download and install 0.8.1
+      - name: Environment
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $url = 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe'
-          Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\REDLINE-Setup-0.8.1.exe"
-          Start-Process -FilePath "$env:TEMP\REDLINE-Setup-0.8.1.exe" -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'REDLINE.exe not found after install' }
-          "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
-          Write-Host "installed: $($exe.FullName)"
-      - name: First run on a fresh profile, sampled
+          "explorer running: $([bool](Get-Process explorer -ErrorAction SilentlyContinue))" | Tee-Object -FilePath env.txt
+          "session: $((Get-Process -Id $PID).SessionId)" | Tee-Object -FilePath env.txt -Append
+          "user: $env:USERNAME" | Tee-Object -FilePath env.txt -Append
+          "screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)" 2>$null | Out-Null
+      - name: Install 0.8.0
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          Add-Type @"
-          using System; using System.Runtime.InteropServices;
-          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
-                           public struct RECT { public int L, T, R, B; } }
-          "@ -ErrorAction SilentlyContinue
-          # a fresh profile is the first-run path: no launch.json, no settings
-          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
-          $log = @()
-          $t0 = Get-Date
-          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru
-          $log += "start $($t0.ToString('HH:mm:ss.fff')) pid=$($p.Id)"
-          $shotAt = @(0.5, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14)
-          $taken = @{}
-          $handleAt = $null; $titleAt = $null; $rectAt = $null
-          for ($i = 0; $i -lt 220; $i++) {
-            $el = ((Get-Date) - $t0).TotalSeconds
-            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
-            $withWin = $procs | Where-Object { $_.MainWindowHandle -ne 0 }
-            if ($withWin -and -not $handleAt) {
-              $handleAt = [math]::Round($el, 2); $titleAt = $withWin[0].MainWindowTitle
-              $r = New-Object W+RECT
-              [void][W]::GetWindowRect($withWin[0].MainWindowHandle, [ref]$r)
-              $rectAt = "$($r.L) $($r.T) $($r.R) $($r.B)"
-              $log += "first window handle at $handleAt s title='$titleAt' rect='$rectAt'"
-            }
-            foreach ($t in $shotAt) {
-              if (-not $taken.ContainsKey($t) -and $el -ge $t) {
-                $taken[$t] = $true
-                $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-                $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-                $g = [System.Drawing.Graphics]::FromImage($bmp)
-                $g.CopyFromScreen($b.X, $b.Y, 0, 0, $bmp.Size)
-                $bmp.Save("out/shot-$t.png", [System.Drawing.Imaging.ImageFormat]::Png)
-                $g.Dispose(); $bmp.Dispose()
-                # mean brightness of the centre third, so "painted" is a number and not an opinion
-                $bmp2 = [System.Drawing.Bitmap]::FromFile((Resolve-Path "out/shot-$t.png"))
-                $sum = 0; $n = 0
-                for ($x = [int]($bmp2.Width/3); $x -lt [int](2*$bmp2.Width/3); $x += 20) {
-                  for ($y = [int]($bmp2.Height/3); $y -lt [int](2*$bmp2.Height/3); $y += 20) {
-                    $c = $bmp2.GetPixel($x, $y); $sum += ($c.R + $c.G + $c.B) / 3; $n++
-                  }
-                }
-                $bmp2.Dispose()
-                $log += ("t={0,5} centre-mean={1}" -f $t, [math]::Round($sum / [math]::Max($n,1), 1))
-              }
-            }
-            Start-Sleep -Milliseconds 100
-          }
-          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
-          $log += "alive after 22s: $([bool]$procs) count=$(@($procs).Count) handles=$((@($procs) | ForEach-Object { $_.MainWindowHandle }) -join ',')"
-          if (Test-Path "$env:APPDATA\REDLINE\startup.log") {
-            $log += '--- startup.log ---'
-            $log += Get-Content "$env:APPDATA\REDLINE\startup.log"
-          } else { $log += 'startup.log MISSING' }
-          $log | Out-File -FilePath out/first-run.txt -Encoding utf8
-          Get-Content out/first-run.txt
-          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force
-      - name: Login start with --hidden
+          Invoke-WebRequest -Uri 'https://github.com/aethongroup/overdrive/releases/download/v0.8.0/REDLINE-Setup-0.8.0.exe' -OutFile "$env:TEMP\s080.exe"
+          Start-Process -FilePath "$env:TEMP\s080.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'not installed' }
+          "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "installed 0.8.0: $($exe.FullName) version=$((Get-Item $exe.FullName).VersionInfo.ProductVersion)" | Tee-Object -FilePath out/install.txt
+      - name: Run 0.8.0 fresh profile, capture output and exit
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $log = @()
           Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
-          $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList '--hidden' -PassThru
-          for ($i = 0; $i -lt 100; $i++) {
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/080-out.txt -RedirectStandardError out/080-err.txt
+          $exited = $p.WaitForExit(25000)
+          "080 exited within 25s: $exited exitcode=$(if($exited){$p.ExitCode}else{'running'})" | Tee-Object -FilePath out/080-result.txt
+          if (-not $exited) { Stop-Process -Id $p.Id -Force }
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { '--- startup.log ---' | Out-File -Append out/080-result.txt; Get-Content "$env:APPDATA\REDLINE\startup.log" | Out-File -Append out/080-result.txt }
+          '--- stderr ---' | Out-File -Append out/080-result.txt
+          if (Test-Path out/080-err.txt) { Get-Content out/080-err.txt -Tail 40 | Out-File -Append out/080-result.txt }
+          Get-Content out/080-result.txt
+      - name: Install 0.8.1 over it
+        shell: pwsh
+        run: |
+          Start-Process -FilePath "$env:TEMP\REDLINE-Setup-0.8.1.exe" -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue
+          if (-not (Test-Path "$env:TEMP\REDLINE-Setup-0.8.1.exe")) {
+            Invoke-WebRequest -Uri 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe' -OutFile "$env:TEMP\REDLINE-Setup-0.8.1.exe"
+            Start-Process -FilePath "$env:TEMP\REDLINE-Setup-0.8.1.exe" -ArgumentList '/S' -Wait
+          }
+          "installed 0.8.1 version=$((Get-Item $env:REDLINE_EXE).VersionInfo.ProductVersion)" | Tee-Object -FilePath out/install.txt -Append
+      - name: Run 0.8.1 fresh profile, sample windows and screen
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $t0 = Get-Date
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/081-out.txt -RedirectStandardError out/081-err.txt
+          $log = @()
+          $handleAt = $null
+          for ($i = 0; $i -lt 250; $i++) {
+            $el = ((Get-Date) - $t0).TotalSeconds
+            if ($p.HasExited) { $log += "process exited at $([math]::Round($el,2)) s code=$($p.ExitCode)"; break }
             $w = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
-            if ($w) { $log += "UNEXPECTED visible window at $([math]::Round($i/10,1)) s" }
+            if ($w -and -not $handleAt) { $handleAt = [math]::Round($el,2); $log += "first window handle at $handleAt s title='$($w[0].MainWindowTitle)'" }
             Start-Sleep -Milliseconds 100
           }
-          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
-          $log += "hidden launch: alive=$([bool]$procs) visibleHandles=$((@($procs) | Where-Object { $_.MainWindowHandle -ne 0 }).Count)"
+          if (-not $p.HasExited) { $log += 'still running at 25 s'; Stop-Process -Id $p.Id -Force }
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += '--- startup.log ---'; $log += Get-Content "$env:APPDATA\REDLINE\startup.log" }
-          $log | Out-File -FilePath out/hidden-run.txt -Encoding utf8
-          Get-Content out/hidden-run.txt
-          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force
+          $log += '--- stderr ---'
+          if (Test-Path out/081-err.txt) { $log += Get-Content out/081-err.txt -Tail 40 }
+          $log | Tee-Object -FilePath out/081-result.txt
+      - name: Crash reports and event log
+        if: always()
+        shell: pwsh
+        run: |
+          $o = @()
+          $crash = "$env:APPDATA\REDLINE\Crashpad"
+          if (Test-Path $crash) { $o += 'crashpad:'; $o += Get-ChildItem $crash -Recurse -File | Select-Object -First 10 -ExpandProperty FullName } else { $o += 'no crashpad folder' }
+          $o += '--- application errors (last 20) ---'
+          $o += Get-WinEvent -FilterHashtable @{ LogName='Application'; StartTime=(Get-Date).AddMinutes(-20) } -MaxEvents 20 -ErrorAction SilentlyContinue |
+            Where-Object { $_.Message -match 'REDLINE|electron' } | ForEach-Object { "$($_.TimeCreated) $($_.ProviderName) $($_.LevelDisplayName): $($_.Message.Substring(0,[Math]::Min(300,$_.Message.Length)))" }
+          $o | Tee-Object -FilePath out/crash.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-first-frame, path: out }
