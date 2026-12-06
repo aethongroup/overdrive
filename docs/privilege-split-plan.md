@@ -71,6 +71,20 @@ Rules:
 - The two privileged controls show as unavailable, with the reason, rather than failing silently or crashing.
 - That state is a supported product state, not a degraded one.
 
+Every way the helper can be absent has to land in that state with its own name, because all of them happen in the
+field. Each is a bounded wait followed by a named failure, never an indefinite wait on a pipe:
+
+| state | what the app shows |
+| --- | --- |
+| helper never installed, or the scheduled task missing | "power and clock control need the helper, which is not installed" |
+| the user disabled or deleted the scheduled task | "the helper task is disabled or missing - reinstall or re-enable it in Task Scheduler" |
+| the task exists but the helper fails to start (process dies, pipe never answers) | "the helper did not start - see the helper log" plus the log path |
+| the helper is up but refuses this caller (image mismatch, missing addon) | the refusal reason the helper logged, verbatim |
+| the helper answers but the driver refuses (no NVIDIA adapter, out of range) | the driver's own message |
+
+Bounds: connect to the pipe 1.5 s, wait for an answer 3 s, wait for the task to bring the helper up 5 s. A
+timeout is reported as the state above, not as "working" and not as a spinner.
+
 ## Three install outcomes, all of which must work
 
 1. Elevated install with the helper: full product, both privileged controls live.
