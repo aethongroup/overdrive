@@ -23,7 +23,7 @@
     "callerid": "file:native/callerid"
   },
   "devDependencies": {
-    "@electron/rebuild": "^3.7.0",
+    "@electron/rebuild": "^4.2.1",
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
   },
