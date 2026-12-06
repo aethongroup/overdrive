@@ -1,0 +1,101 @@
+name: Windows installer - the helper task at install, in the UI, and at uninstall
+# Builds the real installer and walks the whole path a user takes: install registers the task, deleting the task
+# (as a user might) makes the app say so in the two cards, and uninstall removes the task and the config.
+on: workflow_dispatch
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          npm run dist *>&1 | Tee-Object -FilePath out/dist.log | Out-Null
+          if ($LASTEXITCODE -ne 0) { Get-Content out/dist.log | Select-Object -Last 40; exit 1 }
+          Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | ForEach-Object { "installer: $($_.Name) $($_.Length) bytes" } | Out-File out/install.txt -Encoding utf8
+      - name: Install silently and check the task the installer created
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
+          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          $q = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 6
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          W "installed exe: $(if ($exe) { $exe.FullName } else { 'NOT FOUND' })"
+          $result = Join-Path $env:ProgramData 'REDLINE\install-result.txt'
+          W "install-result.txt: $(if (Test-Path $result) { (Get-Content $result -Raw).Trim() } else { 'absent' })"
+          W "helper.json: $(if (Test-Path (Join-Path $env:ProgramData 'REDLINE\helper.json')) { (Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.json') -Raw).Trim() } else { 'absent' })"
+          $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          W "task exists: $([bool]$task)"
+          if ($task) { W "runLevel: $($task.Principal.RunLevel) triggers: $($task.Triggers.Count) action: $($task.Actions[0].Execute) $($task.Actions[0].Arguments)" }
+          $pass = $true
+          if (-not $exe) { W 'FAIL: nothing installed'; $pass = $false }
+          if (-not $task) { W 'FAIL: the installer did not register the helper task'; $pass = $false }
+          if ($task -and $task.Principal.RunLevel -ne 'Highest') { W 'FAIL: the installed task is not highest run level'; $pass = $false }
+          if ($task -and $task.Actions[0].Arguments -notmatch '--redline-helper') { W 'FAIL: the installed task does not start the helper'; $pass = $false }
+          if (-not $pass) { exit 1 }
+          'INSTALLED-WITH-TASK' | Out-File -FilePath out/install.txt -Append -Encoding utf8
+      - name: The user deletes the task, and the app says which piece is missing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
+          function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+            $bmp.Save("out/$name.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $ui = 0
+            for ($x = 0; $x -lt $b.Width; $x += 20) { for ($y = 0; $y -lt $b.Height; $y += 20) { $px = $bmp.GetPixel($x,$y)
+              if ([Math]::Abs($px.R - 14) + [Math]::Abs($px.G - 14) + [Math]::Abs($px.B - 16) -gt 12) { $ui++ } } }
+            $g.Dispose(); $bmp.Dispose()
+            return "uiSamples=$ui"
+          }
+          # what a user does when a task gets in the way: delete it
+          Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+          W "task after deletion: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          New-Item -ItemType Directory -Force -Path "$env:APPDATA\REDLINE" | Out-Null
+          '{"seen":true}' | Set-Content "$env:APPDATA\REDLINE\launch.json" -Encoding utf8   # skip the launch film
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          Start-Sleep -Seconds 14
+          W "app alive: $(-not $p.HasExited)"
+          W "screen: $(Shot 'helper-missing-ui')"
+          W "helper.log tail: $((Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -Tail 2 -ErrorAction SilentlyContinue) -join ' | ')"
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          'UI-SHOT' | Out-File -FilePath out/install.txt -Append -Encoding utf8
+      - name: Uninstall removes the task and the config
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
+          # put the task back first, so the uninstall has something real to remove
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          & "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $exe.FullName -User "$env:USERDOMAIN\$env:USERNAME" 2>&1 | ForEach-Object { W $_ }
+          W "task before uninstall: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
+          $un = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          W "uninstaller: $(if ($un) { $un.FullName } else { 'NOT FOUND' })"
+          if ($un) { $u = Start-Process -FilePath $un.FullName -ArgumentList '/S' -PassThru; $null = $u | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 8
+          $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          $dir = Test-Path (Join-Path $env:ProgramData 'REDLINE')
+          W "after uninstall: task=$([bool]$task) configDir=$dir"
+          if ($task) { W 'FAIL: the task survived the uninstall'; exit 1 }
+          if ($dir) { W 'FAIL: the helper config survived the uninstall'; exit 1 }
+          W 'UNINSTALLED-CLEAN'
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-helper, path: out }

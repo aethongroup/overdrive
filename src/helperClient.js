@@ -91,6 +91,33 @@ async function request(op, payload = {}) {
   }
 }
 
+// Is the helper there at all? A bare connect and close: no operation is sent, so nothing is logged as a refusal.
+// "Installed but not running" is a normal state - the task starts on demand - and is reported as its own thing.
+function connectOnly(ms) {
+  return new Promise((resolve) => {
+    let done = false;
+    const socket = net.connect(PIPE);
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { socket.destroy(); } catch { /* already gone */ }
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(false), ms);
+    socket.on('connect', () => finish(true));
+    socket.on('error', () => finish(false));
+  });
+}
+
+async function status() {
+  if (await connectOnly(CONNECT_MS)) return { ok: true, state: 'up' };
+  if (!await taskPresent()) {
+    return { ok: false, state: 'helper-missing', error: 'Power and clock control need the REDLINE helper, which is not installed. Reinstalling REDLINE adds it back.' };
+  }
+  return { ok: false, state: 'helper-stopped', error: 'The REDLINE helper is installed and starts with the first privileged action.' };
+}
+
 const setPowerLimit = (watts) => request('setPowerLimit', { watts });
 const setClockLock = (mhz) => request('setClockLock', mhz === 'off' ? { mhz: 'off' } : Array.isArray(mhz) ? { range: mhz } : { mhz });
 async function resetGpu(defaultW) {
@@ -100,4 +127,4 @@ async function resetGpu(defaultW) {
   return setPowerLimit(Math.round(defaultW));
 }
 
-module.exports = { request, setPowerLimit, setClockLock, resetGpu, taskPresent, startTask, TASK, PIPE, LOG_PATH };
+module.exports = { request, status, setPowerLimit, setClockLock, resetGpu, taskPresent, startTask, TASK, PIPE, LOG_PATH };

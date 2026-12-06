@@ -57,7 +57,25 @@ od.caps().then((c) => {
   if (c.powerLimit) { $('plInfo').textContent = `${c.powerLimit.gpu}: ${c.powerLimit.minW}-${c.powerLimit.maxW} W (default ${c.powerLimit.defaultW} W)`; $('plW').value = c.powerLimit.defaultW; }
   else $('plInfo').textContent = 'No NVIDIA GPU with power control found on this PC.';
 });
-const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : 'Failed: ' + (r.error || 'unknown'); };
+// Every way the privileged helper can be absent has its own sentence, and the card says which one it is. A
+// generic "Failed: unknown" tells the user nothing they can act on.
+const HELPER_STATE_MSG = {
+  'helper-missing': 'Needs the REDLINE helper, which is not installed. Reinstalling REDLINE adds it back.',
+  'helper-task-failed': 'The REDLINE helper task could not be started. Re-enable "REDLINE Helper" in Task Scheduler.',
+  'helper-did-not-start': 'The REDLINE helper did not start. Its log is in %ProgramData%\\REDLINE\\helper.log.',
+  'helper-refused': 'The REDLINE helper refused this app. Reinstalling REDLINE fixes that.',
+  'helper-bad-answer': 'The REDLINE helper answered with something unreadable.',
+  'no-driver': 'No NVIDIA driver answered, so nothing was applied.',
+  'driver-refused': 'The driver refused the value.'
+};
+const helperText = (r) => (r && r.state && HELPER_STATE_MSG[r.state]) || (r && r.error) || 'unknown';
+const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : helperText(r); };
+// At load, say up front whether the privileged controls can work at all, instead of waiting for a click to fail.
+if (od.helperState) od.helperState().then((s) => {
+  if (!s || s.ok || s.state === 'helper-stopped') return;
+  const t = helperText(s);
+  if (t && t !== 'unknown') { $('plMsg').textContent = t; $('lkMsg').textContent = t; }
+}).catch(() => {});
 $('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
 $('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');

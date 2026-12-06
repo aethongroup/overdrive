@@ -471,6 +471,7 @@ if (gotLock) app.whenReady().then(() => {
   handle('profile-apply', (_e, id) => applyProfile(id));
   // Privileged controls go through the helper, never through this process: the app is asInvoker and stays that way.
   // The helper answers with a named state when it cannot, so the UI can say which piece is missing.
+  handle('helper-state', () => helper.status());
   handle('gpu-power', (_e, w) => {
     if (!Number.isFinite(Number(w))) return { ok: false, error: 'Power limit must be a number.' };
     return helper.setPowerLimit(Number(w));
