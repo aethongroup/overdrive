@@ -1,0 +1,57 @@
+name: Bisect the installer crash
+# The published 0.8.7 installer installs on this runner today. Builds from main crash with 0xC0000005. This builds each
+# commit around the change and installs it, so the first commit whose installer crashes is named rather than guessed.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  bisect:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Build and install one commit at a time
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          function W($s) { $s | Out-File -FilePath out/bisect.txt -Append -Encoding utf8; Write-Output $s }
+          $commits = @('ff8f11d', '0c954fe', 'c6a3676')
+          foreach ($c in $commits) {
+            W "=== $c ==="
+            git checkout -q $c
+            $ver = (Get-Content package.json -Raw | ConvertFrom-Json).version
+            npm ci *>&1 | Out-Null
+            npm run dist *>&1 | Tee-Object -FilePath "out/dist-$c.log" | Out-Null
+            if ($LASTEXITCODE -ne 0) { W "$c build FAILED"; continue }
+            $exe = Get-ChildItem dist -Filter "REDLINE-Setup-*.exe" | Select-Object -First 1
+            $sha = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLower()
+            W "$c version=$ver installer=$($exe.Name) $($exe.Length) bytes sha256=$sha"
+            # does the payload have the same shape as the installer that works?
+            $u = Get-ChildItem dist -Filter '__uninstaller-nsis-*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            W "$c uninstaller stub: $(if ($u) { "$($u.Name) $($u.Length) bytes" } else { 'none' })"
+            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath $exe.FullName -ArgumentList '/S' -PassThru
+            $null = $p | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
+            $sw.Stop(); $p.Refresh()
+            $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
+            $installed = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            W "$c /S: exit=$code after $([int]$sw.Elapsed.TotalSeconds)s installed=$(if ($installed) { 'yes' } else { 'no' })"
+            if ($code -ne 0) {
+              Get-WinEvent -LogName Application -MaxEvents 30 -ErrorAction SilentlyContinue |
+                Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
+                  W "$c FAULT: $($_.TimeCreated)"
+                  ($_.Message -split "`n" | Select-Object -First 14) | ForEach-Object { W "   $_" }
+                }
+            }
+            Remove-Item dist -Recurse -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 3
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-bisect, path: out }
