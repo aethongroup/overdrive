@@ -1,9 +1,10 @@
 // Who is on the other end of this pipe. Fail closed: if the native module is missing or errors, every request is
 // refused. A helper that silently trusts the caller when its check cannot load is worse than no helper.
 //
-// The pipe itself is created and accepted by the addon, so the handle the process id is read from is the very
-// handle the client is connected to. Node's own descriptor for a pipe is not the Win32 handle, and asking about
-// the wrong one answers "nobody".
+// The pipe itself is created and read here, in the addon, so the handle the process id is read from is the very
+// handle the client is connected to. Two measurements ruled out the socket route: a raw handle is not a Node
+// descriptor ("Unsupported fd type: UNKNOWN"), and converting it with _open_osfhandle did not change that answer.
+// So the addon owns the pipe and this module moves bytes.
 const path = require('path');
 let native = null, loadError = null;
 try { native = require('callerid'); }
@@ -12,20 +13,38 @@ catch (e1) {
   catch (e2) { loadError = (e1 && e1.message) || String(e1); }
 }
 
+const missing = () => new Error('caller-check-unavailable: ' + (loadError || 'not loaded'));
+
 function createPipe(name) {
   if (!native) return 0;
   try { return native.createPipe(name); } catch { return 0; }
 }
 
-// Node's fd is a C runtime descriptor on Windows, so the handle has to be converted before net.Socket sees it.
-function toFd(handle) {
-  if (!native || typeof native.toFd !== 'function') return -1;
-  try { return native.toFd(handle); } catch { return -1; }
+function accept(handle) {
+  if (!native) return Promise.reject(missing());
+  return Promise.resolve(native.accept(handle));
 }
 
-function accept(handle) {
-  if (!native) return Promise.reject(new Error('caller-check-unavailable: ' + (loadError || 'not loaded')));
-  return Promise.resolve(native.accept(handle));
+// Resolves with a Buffer of bytes read, or null at end of input.
+function read(handle) {
+  if (!native) return Promise.reject(missing());
+  return Promise.resolve(native.read(handle));
+}
+
+// Resolves with the number of bytes written.
+function write(handle, text) {
+  if (!native) return Promise.reject(missing());
+  return Promise.resolve(native.write(handle, Buffer.from(String(text), 'utf8')));
+}
+
+function close(handle) {
+  if (!native) return false;
+  try { return native.close(handle); } catch { return false; }
+}
+
+function diagnose(handle) {
+  if (!native || typeof native.diagnose !== 'function') return 'no-diagnose';
+  try { return native.diagnose(handle); } catch (e) { return 'diagnose-failed: ' + ((e && e.message) || e); }
 }
 
 // The argument is the connected pipe handle, not a socket and not a file descriptor.
@@ -43,4 +62,4 @@ function callerFor(handle) {
   return { ok: true, pid, image };
 }
 
-module.exports = { callerFor, createPipe, accept, toFd, available: () => !!native, loadError };
+module.exports = { callerFor, createPipe, accept, read, write, close, diagnose, available: () => !!native, loadError };

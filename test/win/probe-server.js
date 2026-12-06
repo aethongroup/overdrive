@@ -1,17 +1,17 @@
-// Probe: does a pipe created by the native addon carry asynchronous I/O once wrapped with net.Socket({fd})?
-// Prints one line and exits; the workflow asserts on the pair of lines.
-const net = require('net');
+// Probe: with the addon owning the pipe, does a client's bytes reach it and can it answer? The client is ordinary
+// Node (net.connect), because that is what the app is.
 const c = require('callerid');
 const PIPE = '\\\\.\\pipe\\redline-probe';
 const h = c.createPipe(PIPE);
 if (!h) { console.log('CREATE-FAIL'); process.exit(3); }
-c.accept(h).then((handle) => {
-  // A raw handle is not a Node fd on Windows; the conversion is what the probe is testing.
-  const fd = c.toFd ? c.toFd(handle) : -1;
-  console.log('handle ' + handle + ' -> fd ' + fd);
-  if (fd < 0) { console.log('TOFD-FAIL'); process.exit(3); }
-  const s = new net.Socket({ fd });
-  s.on('data', (d) => { console.log('SERVER-GOT ' + String(d).trim()); s.write('pong\n'); });
-  s.on('error', (e) => console.log('SERVER-ERR ' + e.message));
-  setTimeout(() => process.exit(0), 9000);
-}).catch((e) => { console.log('ACCEPT-FAIL ' + e.message); process.exit(3); });
+(async () => {
+  const handle = await c.accept(h);
+  console.log('accepted handle ' + handle + ' (' + c.diagnose(handle) + ')');
+  const first = await c.read(handle);
+  console.log('SERVER-GOT ' + (first === null ? '<eof>' : Buffer.from(first).toString('utf8').trim()));
+  await c.write(handle, Buffer.from('pong\n', 'utf8'));
+  const second = await c.read(handle);
+  console.log('SERVER-END ' + (second === null ? '<eof>' : Buffer.from(second).toString('utf8').trim()));
+  c.close(handle);
+  process.exit(0);
+})().catch((e) => { console.log('ACCEPT-FAIL ' + ((e && e.message) || e)); process.exit(3); });

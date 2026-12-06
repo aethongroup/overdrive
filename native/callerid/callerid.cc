@@ -1,17 +1,15 @@
 // Windows-only helpers for REDLINE's privileged helper.
 //
-// Two jobs Node cannot do for itself:
-//  1. own the named pipe, so the peer can be identified from the handle (GetNamedPipeClientProcessId). A client
-//     supplied process id is worth nothing; this is the difference between a check and a formality.
-//  2. answer which image a process is running.
+// The job Node cannot do for itself: own the named pipe, so the peer can be identified from the handle itself
+// (GetNamedPipeClientProcessId). A client supplied process id is worth nothing; this is the difference between a
+// check and a formality.
 //
-// The pipe is created here with FILE_FLAG_OVERLAPPED and the connected handle is handed to JS, which wraps it
-// with net.Socket({ fd: handle }) so the protocol stays in JavaScript. If that wrapping does not do asynchronous
-// I/O, the fallback is for this addon to own the whole pipe and hand JS a plain duplex; the probe step in
-// .github/workflows/win-helper.yml answers that before anything is built on top of it.
-//
-// Waiting for a client is done on libuv's thread pool (uv_queue_work) rather than node::AsyncWorker so the addon
-// depends only on stable, documented C APIs.
+// The addon owns the whole pipe and hands JavaScript bytes, not a socket. Two measurements led here:
+//   1. net.Socket({ fd: rawHandle }) fails at once - "Unsupported fd type: UNKNOWN" (run 47608854380), because a
+//      Node fd on Windows is a C runtime descriptor and uv_guess_handle cannot classify a raw handle.
+//   2. Converting with _open_osfhandle returns a descriptor, and Node still answers UNKNOWN (run 47609041560).
+// So the pipe stays here: blocking ConnectNamedPipe/ReadFile/WriteFile run on libuv's thread pool and JavaScript
+// gets promises. The protocol itself stays in JavaScript.
 #include <node.h>
 #include <uv.h>
 #include <windows.h>
@@ -21,10 +19,6 @@
 
 namespace {
 
-v8::Isolate* g_isolate = nullptr;
-
-// Handles are passed as JS numbers. Windows handle values are small and 4-aligned, so they survive the round
-// trip through a double exactly.
 inline double HandleToNumber(HANDLE h) { return static_cast<double>(reinterpret_cast<intptr_t>(h)); }
 inline HANDLE NumberToHandle(double n) { return reinterpret_cast<HANDLE>(static_cast<intptr_t>(n)); }
 
@@ -39,96 +33,156 @@ void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
   int len = MultiByteToWideChar(CP_UTF8, 0, s, -1, nullptr, 0);
   std::wstring wname(len > 1 ? len - 1 : 0, L'\0');
   if (len > 1) MultiByteToWideChar(CP_UTF8, 0, s, -1, &wname[0], len);
+  // Deliberately not FILE_FLAG_OVERLAPPED: every call blocks on a pool thread, so overlapped I/O would only add
+  // state to get wrong. One client at a time, one request at a time.
   HANDLE h = CreateNamedPipeW(wname.c_str(),
-                              PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
+                              PIPE_ACCESS_DUPLEX,
                               PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
                               1, 65536, 65536, 0, nullptr);
   args.GetReturnValue().Set(h == INVALID_HANDLE_VALUE ? 0 : HandleToNumber(h));
 }
 
-struct AcceptRequest {
+struct Work {
   uv_work_t work;
   HANDLE handle = nullptr;
   v8::Isolate* isolate = nullptr;
   v8::Persistent<v8::Promise::Resolver> resolver;
+  std::string in;
+  std::string out;
   std::string error;
   bool ok = false;
+  bool eof = false;
+  double value = 0;
 };
 
-void AcceptOnPool(uv_work_t* work) {
-  AcceptRequest* r = static_cast<AcceptRequest*>(work->data);
-  if (ConnectNamedPipe(r->handle, nullptr)) {
-    r->ok = true;
-  } else {
-    DWORD err = GetLastError();
-    // A client that connected between CreateNamedPipe and here is already on the pipe; that is success.
-    r->ok = (err == ERROR_PIPE_CONNECTED);
-    if (!r->ok) r->error = "ConnectNamedPipe failed: " + std::to_string(static_cast<unsigned long>(err));
-  }
-}
-
-void AcceptAfterPool(uv_work_t* work, int status) {
-  AcceptRequest* r = static_cast<AcceptRequest*>(work->data);
+void Settle(Work* r, bool resolved, double number, const std::string& bytes) {
   v8::Isolate* isolate = r->isolate;
   v8::HandleScope scope(isolate);
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
   v8::Local<v8::Promise::Resolver> resolver = r->resolver.Get(isolate);
-  if (r->ok && status == 0) {
-    resolver->Resolve(ctx, v8::Number::New(isolate, HandleToNumber(r->handle))).Check();
+  if (resolved) {
+    if (r->eof) resolver->Resolve(ctx, v8::Null(isolate)).Check();
+    else if (bytes.empty() && number >= 0) resolver->Resolve(ctx, v8::Number::New(isolate, number)).Check();
+    else resolver->Resolve(ctx, node::Buffer::Copy(isolate, bytes.data(), bytes.size()).ToLocalChecked()).Check();
   } else {
-    const char* msg = r->error.empty() ? "accept cancelled" : r->error.c_str();
-    resolver->Reject(ctx, v8::String::NewFromUtf8(isolate, msg).ToLocalChecked()).Check();
+    resolver->Reject(ctx, v8::String::NewFromUtf8(isolate, r->error.empty() ? "pipe operation failed" : r->error.c_str()).ToLocalChecked()).Check();
   }
   r->resolver.Reset();
   delete r;
 }
 
-void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) {
+void QueueWork(const v8::FunctionCallbackInfo<v8::Value>& args, uv_work_cb onPool, uv_after_work_cb after) {
   v8::Isolate* isolate = args.GetIsolate();
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
-  if (args.Length() < 1 || !args[0]->IsNumber()) {
-    isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle required")));
-    return;
-  }
-  HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
+  Work* r = new Work();
+  r->handle = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
+  r->isolate = isolate;
   v8::Local<v8::Promise::Resolver> resolver = v8::Promise::Resolver::New(ctx).ToLocalChecked();
-  if (h == nullptr || h == INVALID_HANDLE_VALUE) {
-    resolver->Reject(ctx, v8::String::NewFromUtf8Literal(isolate, "invalid handle")).Check();
+  if (r->handle == nullptr || r->handle == INVALID_HANDLE_VALUE) {
+    r->error = "invalid handle";
+    Settle(r, false, 0, "");
     args.GetReturnValue().Set(resolver->GetPromise());
     return;
   }
-  AcceptRequest* r = new AcceptRequest();
-  r->handle = h;
-  r->isolate = isolate;
   r->resolver.Reset(isolate, resolver);
   r->work.data = r;
-  int rc = uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, AcceptOnPool, AcceptAfterPool);
-  if (rc != 0) {
-    r->resolver.Reset();
-    delete r;
-    resolver->Reject(ctx, v8::String::NewFromUtf8Literal(isolate, "could not queue accept")).Check();
+  if (uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, onPool, after) != 0) {
+    r->error = "could not queue work";
+    Settle(r, false, 0, "");
   }
   args.GetReturnValue().Set(resolver->GetPromise());
 }
 
-// Node's `fd` on Windows is a C runtime descriptor, not a Win32 handle: passing a raw handle to net.Socket makes
-// uv_guess_handle answer UNKNOWN ("Unsupported fd type"). This converts, and the runtime descriptor then owns the
-// handle - closing it closes the pipe.
-// -1 means "could not tell"; a caller must refuse on that rather than fall back to the raw handle.
-void ToFd(const v8::FunctionCallbackInfo<v8::Value>& args) {
+void AcceptOnPool(uv_work_t* work) {
+  Work* r = static_cast<Work*>(work->data);
+  if (ConnectNamedPipe(r->handle, nullptr)) { r->ok = true; return; }
+  DWORD err = GetLastError();
+  // A client that connected between CreateNamedPipe and here is already on the pipe; that is success.
+  r->ok = (err == ERROR_PIPE_CONNECTED);
+  if (!r->ok) r->error = "ConnectNamedPipe failed: " + std::to_string(static_cast<unsigned long>(err));
+}
+
+void AcceptAfter(uv_work_t* work, int status) {
+  Work* r = static_cast<Work*>(work->data);
+  if (r->ok && status == 0) Settle(r, true, HandleToNumber(r->handle), "");
+  else { if (r->error.empty()) r->error = "accept cancelled"; Settle(r, false, 0, ""); }
+}
+
+void ReadOnPool(uv_work_t* work) {
+  Work* r = static_cast<Work*>(work->data);
+  char buf[16384];
+  DWORD got = 0;
+  if (ReadFile(r->handle, buf, sizeof(buf), &got, nullptr)) {
+    r->out.assign(buf, got);
+    r->ok = true;
+    r->eof = (got == 0);
+    return;
+  }
+  DWORD err = GetLastError();
+  // A closed peer is an ordinary end of input, not a failure.
+  if (err == ERROR_BROKEN_PIPE || err == ERROR_PIPE_NOT_CONNECTED) { r->ok = true; r->eof = true; return; }
+  r->error = "ReadFile failed: " + std::to_string(static_cast<unsigned long>(err));
+}
+
+void ReadAfter(uv_work_t* work, int status) {
+  Work* r = static_cast<Work*>(work->data);
+  if (r->ok && status == 0) Settle(r, true, -1, r->out);
+  else { if (r->error.empty()) r->error = "read cancelled"; Settle(r, false, 0, ""); }
+}
+
+void WriteOnPool(uv_work_t* work) {
+  Work* r = static_cast<Work*>(work->data);
+  DWORD written = 0;
+  if (WriteFile(r->handle, r->in.data(), static_cast<DWORD>(r->in.size()), &written, nullptr)) {
+    r->ok = true;
+    r->value = static_cast<double>(written);
+    return;
+  }
+  r->error = "WriteFile failed: " + std::to_string(static_cast<unsigned long>(GetLastError()));
+}
+
+void WriteAfter(uv_work_t* work, int status) {
+  Work* r = static_cast<Work*>(work->data);
+  if (r->ok && status == 0) Settle(r, true, r->value, "");
+  else { if (r->error.empty()) r->error = "write cancelled"; Settle(r, false, 0, ""); }
+}
+
+void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) { QueueWork(args, AcceptOnPool, AcceptAfter); }
+void Read(const v8::FunctionCallbackInfo<v8::Value>& args) { QueueWork(args, ReadOnPool, ReadAfter); }
+
+void Write(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
-  if (args.Length() < 1 || !args[0]->IsNumber()) {
-    isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle required")));
+  if (args.Length() < 2 || !node::Buffer::HasInstance(args[1])) {
+    isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle and buffer required")));
     return;
   }
+  Work* r = new Work();
+  r->handle = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
+  r->isolate = isolate;
+  r->in.assign(node::Buffer::Data(args[1]), node::Buffer::Length(args[1]));
+  v8::Local<v8::Promise::Resolver> resolver = v8::Promise::Resolver::New(ctx).ToLocalChecked();
+  if (r->handle == nullptr || r->handle == INVALID_HANDLE_VALUE) {
+    r->error = "invalid handle";
+    Settle(r, false, 0, "");
+    args.GetReturnValue().Set(resolver->GetPromise());
+    return;
+  }
+  r->resolver.Reset(isolate, resolver);
+  r->work.data = r;
+  if (uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, WriteOnPool, WriteAfter) != 0) {
+    r->error = "could not queue work";
+    Settle(r, false, 0, "");
+  }
+  args.GetReturnValue().Set(resolver->GetPromise());
+}
+
+void Close(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
   HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
-  if (h == nullptr || h == INVALID_HANDLE_VALUE) {
-    args.GetReturnValue().Set(-1);
-    return;
-  }
-  int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_RDWR | _O_BINARY);
-  args.GetReturnValue().Set(fd);
+  bool closed = (h != nullptr && h != INVALID_HANDLE_VALUE && CloseHandle(h));
+  args.GetReturnValue().Set(closed);
 }
 
 // 0 means "could not tell"; every caller must refuse on that.
@@ -177,12 +231,32 @@ void ImagePath(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.GetReturnValue().Set(v8::String::NewFromUtf8(isolate, utf8.c_str()).ToLocalChecked());
 }
 
+// One line for the record: what Windows itself says this handle is.
+void Diagnose(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
+  DWORD type = GetFileType(h);
+  DWORD err = GetLastError();
+  int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_RDWR | _O_BINARY);
+  intptr_t back = fd >= 0 ? _get_osfhandle(fd) : -1;
+  std::string s = "handle=" + std::to_string(static_cast<long long>(reinterpret_cast<intptr_t>(h))) +
+                  " fileType=" + std::to_string(static_cast<unsigned long>(type)) +
+                  " lastError=" + std::to_string(static_cast<unsigned long>(err)) +
+                  " crtFd=" + std::to_string(fd) +
+                  " osfhandleBack=" + std::to_string(static_cast<long long>(back));
+  args.GetReturnValue().Set(v8::String::NewFromUtf8(isolate, s.c_str()).ToLocalChecked());
+}
+
 void Init(v8::Local<v8::Object> exports) {
   NODE_SET_METHOD(exports, "createPipe", CreatePipe);
   NODE_SET_METHOD(exports, "accept", Accept);
-  NODE_SET_METHOD(exports, "toFd", ToFd);
+  NODE_SET_METHOD(exports, "read", Read);
+  NODE_SET_METHOD(exports, "write", Write);
+  NODE_SET_METHOD(exports, "close", Close);
   NODE_SET_METHOD(exports, "clientPid", ClientPid);
   NODE_SET_METHOD(exports, "imagePath", ImagePath);
+  NODE_SET_METHOD(exports, "diagnose", Diagnose);
 }
 
 }  // namespace

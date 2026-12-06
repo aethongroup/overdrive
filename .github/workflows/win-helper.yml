@@ -26,12 +26,13 @@ jobs:
             throw 'the native caller check did not build; a release must fail here, not ship without it'
           }
           "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-      - name: Prove a HANDLE from the addon does asynchronous I/O in Node
+      - name: Prove the addon-owned pipe carries a client's bytes both ways
         shell: pwsh
         timeout-minutes: 8
         run: |
-          # The whole design rests on this: a pipe created natively, wrapped with net.Socket({ fd: handle }), has to
-          # carry bytes asynchronously. If it does not, the fallback is an addon that owns the pipe outright.
+          # Two measurements already ruled out handing Node the handle (raw, and converted with _open_osfhandle):
+          # both answered "Unsupported fd type: UNKNOWN". So the addon owns the pipe. This proves that it moves bytes
+          # from an ordinary Node client and answers it.
           $ErrorActionPreference = 'Continue'
           New-Item -ItemType Directory -Force -Path out | Out-Null
           $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
@@ -46,10 +47,10 @@ jobs:
           "server: $serverOut" | Out-File -FilePath out/probe.txt -Append -Encoding utf8
           Get-Content out/probe.txt
           if ($clientOut -match 'CLIENT-GOT pong' -and $serverOut -match 'SERVER-GOT ping') {
-            'PROBE PASSED: the addon-owned pipe moves bytes both ways through net.Socket' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+            'PROBE PASSED: the addon-owned pipe carried a client ping and answered with pong' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
             exit 0
           }
-          'PROBE FAILED: net.Socket over the native handle carried nothing; use the addon-owns-the-pipe fallback' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+          'PROBE FAILED: the addon-owned pipe carried nothing; the design does not work yet' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
           exit 1
       - name: Run the helper and plant a failure
         shell: pwsh
