@@ -37,6 +37,32 @@ jobs:
             [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(System.Drawing.Point p);
             [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
             [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr e);
+            [DllImport("kernel32.dll")] public static extern IntPtr OpenProcess(uint a, bool i, uint pid);
+            [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr h);
+            [DllImport("advapi32.dll")] public static extern bool OpenProcessToken(IntPtr p, uint a, out IntPtr t);
+            [DllImport("advapi32.dll")] public static extern bool GetTokenInformation(IntPtr t, int c, IntPtr b, int l, out int n);
+            [DllImport("advapi32.dll")] public static extern IntPtr GetSidSubAuthorityCount(IntPtr sid);
+            [DllImport("advapi32.dll")] public static extern IntPtr GetSidSubAuthority(IntPtr sid, uint i);
+            public static string Integrity(uint pid) {
+              IntPtr h = OpenProcess(0x1000, false, pid);
+              if (h == IntPtr.Zero) return "no-access";
+              IntPtr tok;
+              if (!OpenProcessToken(h, 0x0008, out tok)) { CloseHandle(h); return "no-token"; }
+              int len; GetTokenInformation(tok, 25, IntPtr.Zero, 0, out len);
+              IntPtr buf = Marshal.AllocHGlobal(len);
+              string res = "unknown";
+              if (GetTokenInformation(tok, 25, buf, len, out len)) {
+                IntPtr sid = Marshal.ReadIntPtr(buf);
+                int cnt = (int)Marshal.ReadByte(GetSidSubAuthorityCount(sid));
+                int sub = Marshal.ReadInt32(GetSidSubAuthority(sid, (uint)(cnt - 1)));
+                if (sub == 0x1000) res = "Low(sandboxed)";
+                else if (sub == 0x2000) res = "Medium(unsandboxed)";
+                else if (sub == 0x3000) res = "High";
+                else res = "0x" + sub.ToString("X");
+              }
+              Marshal.FreeHGlobal(buf); CloseHandle(h);
+              return res;
+            }
             public static List<string> All() {
               var list = new List<string>();
               EnumWindows((h, p) => {
@@ -56,7 +82,7 @@ jobs:
           $log += "screen=$($b.Width)x$($b.Height)"
           $bg = Start-Process pwsh -ArgumentList '-NoProfile','-Command','Add-Type -AssemblyName System.Windows.Forms; $f=New-Object System.Windows.Forms.Form; $f.Text="BACKDROP"; $f.BackColor=[System.Drawing.Color]::FromArgb(0,255,0); $f.FormBorderStyle="None"; $f.WindowState="Maximized"; [System.Windows.Forms.Application]::Run($f)' -PassThru
           Start-Sleep -Seconds 6
-          $backHwnd = (W::All() | Where-Object { $_ -match '\|BACKDROP\|' } | Select-Object -First 1)
+          $backHwnd = ([W]::All() | Where-Object { $_ -match '\|BACKDROP\|' } | Select-Object -First 1)
           $log += "backdrop=$backHwnd"
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 3
@@ -75,6 +101,15 @@ jobs:
           $log += "flag check --disable-gpu-sandbox: alive=$alive windowHandleAt=$handleAt"
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += '--- startup.log ---'; $log += (Get-Content "$env:APPDATA\REDLINE\startup.log") }
           if (Test-Path out/fix-err.txt) { $log += '--- stderr tail ---'; $log += (Get-Content out/fix-err.txt -Tail 5) }
+          Start-Sleep -Seconds 2
+          $procs = Get-CimInstance Win32_Process -Filter "Name='REDLINE.exe'" -ErrorAction SilentlyContinue
+          foreach ($pr in $procs) {
+            $cl = "$($pr.CommandLine)"
+            $type = 'browser'
+            if ($cl -match '--type=([a-z-]+)') { $type = $Matches[1] }
+            $ns = if ($cl -match '--no-sandbox') { 'no-sandbox-flag' } else { 'sandbox-flag-absent' }
+            $log += "proc pid=$($pr.ProcessId) type=$type $ns integrity=$([W]::Integrity([uint32]$pr.ProcessId))"
+          }
           if ($alive) {
             Start-Sleep -Seconds 4
             [System.Windows.Forms.SendKeys]::SendWait('^+f')
@@ -82,7 +117,7 @@ jobs:
             $rpid = (Get-Process -Name REDLINE | Select-Object -First 1).Id
             $ovl = $null
             for ($i = 0; $i -lt 30 -and -not $ovl; $i++) {
-              $ovl = W::All() | Where-Object { $f = $_.Split('|'); $f[1] -eq "$rpid" -and [int]$f[5] -gt 200 -and [int]$f[5] -lt 400 -and [int]$f[6] -gt 140 -and [int]$f[6] -lt 300 } | Select-Object -First 1
+              $ovl = [W]::All() | Where-Object { $f = $_.Split('|'); $f[1] -eq "$rpid" -and [int]$f[5] -gt 200 -and [int]$f[5] -lt 400 -and [int]$f[6] -gt 140 -and [int]$f[6] -lt 300 } | Select-Object -First 1
               if (-not $ovl) { Start-Sleep -Milliseconds 500 }
             }
             $log += "overlay window=$ovl"
@@ -113,7 +148,7 @@ jobs:
               for ($s = 1; $s -le 10; $s++) { $null = [W]::SetCursorPos($cx + ($s * 8), $cy + ($s * 5)); Start-Sleep -Milliseconds 60 }
               [W]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
               Start-Sleep -Seconds 2
-              $after = W::All() | Where-Object { $_.Split('|')[1] -eq "$rpid" -and [int]$_.Split('|')[5] -gt 200 -and [int]$_.Split('|')[5] -lt 400 } | Select-Object -First 1
+              $after = [W]::All() | Where-Object { $_.Split('|')[1] -eq "$rpid" -and [int]$_.Split('|')[5] -gt 200 -and [int]$_.Split('|')[5] -lt 400 } | Select-Object -First 1
               $log += "after drag overlay=$after (was $ox,$oy)"
               $bmp2 = New-Object System.Drawing.Bitmap $b.Width, $b.Height
               $g2 = [System.Drawing.Graphics]::FromImage($bmp2); $g2.CopyFromScreen(0, 0, 0, 0, $bmp2.Size)
