@@ -8,6 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install 0.8.2 and the debugging driver
         shell: pwsh
+        timeout-minutes: 10
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path out | Out-Null
@@ -23,31 +24,35 @@ jobs:
           npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 1
       - name: First launch on a machine where the GPU process cannot start
         shell: pwsh
+        timeout-minutes: 8
         run: |
           $ErrorActionPreference = 'Continue'
           $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/first-launch.txt -Encoding utf8 }
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 3
           Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
           $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/l1-out.txt -RedirectStandardError out/l1-err.txt
           $first = $p.Id
           $died = $p.WaitForExit(15000)
-          $log += "first launch pid=$first died=$died $(if($died){"code=$($p.ExitCode)"}else{''})"
+          W "first launch pid=$first died=$died $(if($died){"code=$($p.ExitCode)"}else{''})"
           Start-Sleep -Seconds 20
           $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
           $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-          $log += "after 20 s: processes=$(($procs | Measure-Object).Count) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) newPids=$(($procs | Where-Object { $_.Id -ne $first } | ForEach-Object { $_.Id }) -join ',')"
-          if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { $log += "render-mode.json: $(Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw)" } else { $log += 'render-mode.json: missing' }
-          $log += '--- startup.log ---'
-          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += (Get-Content "$env:APPDATA\REDLINE\startup.log") }
-          if (Test-Path out/l1-err.txt) { $log += '--- stderr tail ---'; $log += (Get-Content out/l1-err.txt -Tail 6) }
+          W "after 20 s: processes=$(($procs | Measure-Object).Count) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) newPids=$(($procs | Where-Object { $_.Id -ne $first } | ForEach-Object { $_.Id }) -join ',')"
+          if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { W "render-mode.json: $(Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw)" } else { W 'render-mode.json: missing' }
+          W '--- startup.log ---'
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") }
+          if (Test-Path out/l1-err.txt) { W '--- stderr tail ---'; W (Get-Content out/l1-err.txt -Tail 6) }
           $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
           $log
       - name: Second launch on the same profile, and the renderer sandbox
         shell: pwsh
+        timeout-minutes: 8
         run: |
           $ErrorActionPreference = 'Continue'
           $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/second-launch.txt -Encoding utf8 }
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 3
           $before = (Get-Content "$env:APPDATA\REDLINE\startup.log" | Measure-Object).Count
@@ -56,27 +61,29 @@ jobs:
           Start-Sleep -Seconds 12
           $alive = -not $p.HasExited
           $win = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-          $log += "second launch pid=$($p.Id) diedWithin15s=$died aliveAfter=$alive windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
-          $log += '--- startup.log lines added by this launch ---'
-          $log += (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Skip $before)
-          $log += '--- renderer sandbox ---'
-          $log += "process.sandboxed: $(node test/win/cdp.js 'String(typeof process!=="undefined" ? process.sandboxed : "no-process")' 9333 --sandbox 2>&1)"
-          $log += "overlay button: $(node test/win/cdp.js "document.getElementById('ovOn').click(); 'clicked'" 9333 2>&1)"
+          W "second launch pid=$($p.Id) diedWithin15s=$died aliveAfter=$alive windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
+          W '--- startup.log lines added by this launch ---'
+          W (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Skip $before)
+          W '--- renderer sandbox ---'
+          W "process.sandboxed: $(node test/win/cdp.js 'String(typeof process!=="undefined" ? process.sandboxed : "no-process")' 9333 --sandbox 2>&1)"
+          W "overlay button: $(node test/win/cdp.js "document.getElementById('ovOn').click(); 'clicked'" 9333 2>&1)"
           Start-Sleep -Seconds 3
           $rp = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
           $ovl = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
-          $log += "windows now: $(($ovl | ForEach-Object { "$($_.Id):$($_.MainWindowHandle):$($_.MainWindowTitle)" }) -join ' ; ')"
+          W "windows now: $(($ovl | ForEach-Object { "$($_.Id):$($_.MainWindowHandle):$($_.MainWindowTitle)" }) -join ' ; ')"
           Start-Sleep -Seconds 20
           $wd = Get-CimInstance Win32_Process -Filter "Name='REDLINE.exe'" -ErrorAction SilentlyContinue | Where-Object { "$($_.CommandLine)" -match 'render-watchdog' }
-          $log += "watchdog processes left 40 s after launch: $(($wd | Measure-Object).Count) (a healthy machine exits it at first paint)"
+          W "watchdog processes left 40 s after launch: $(($wd | Measure-Object).Count) (a healthy machine exits it at first paint)"
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           $log | Out-File -FilePath out/second-launch.txt -Encoding utf8
           $log
       - name: A death after the first paint is logged and never falls back
         shell: pwsh
+        timeout-minutes: 8
         run: |
           $ErrorActionPreference = 'Continue'
           $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/post-paint.txt -Encoding utf8 }
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 3
           $d = "$env:APPDATA\REDLINE"
@@ -86,13 +93,13 @@ jobs:
           $before = (Get-Content "$d\startup.log" | Measure-Object).Count
           $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/l3-out.txt -RedirectStandardError out/l3-err.txt
           Start-Sleep -Seconds 12
-          $log += '--- startup.log lines added by this launch ---'
-          $log += (Get-Content "$d\startup.log" | Select-Object -Skip $before)
-          $log += "render-mode.json after a post-paint death: $(if (Test-Path "$d\render-mode.json") { Get-Content "$d\render-mode.json" -Raw } else { 'still missing, so no fallback was triggered' })"
+          W '--- startup.log lines added by this launch ---'
+          W (Get-Content "$d\startup.log" | Select-Object -Skip $before)
+          W "render-mode.json after a post-paint death: $(if (Test-Path "$d\render-mode.json") { Get-Content "$d\render-mode.json" -Raw } else { 'still missing, so no fallback was triggered' })"
           # and a clean quit must write render-exit, so a normal close is not reported as a crash next time
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 2
-          $log += "render-exit present after a forced kill (expected false): $(Test-Path "$d\render-exit")"
+          W "render-exit present after a forced kill (expected false): $(Test-Path "$d\render-exit")"
           $log | Out-File -FilePath out/post-paint.txt -Encoding utf8
           $log
       - uses: actions/upload-artifact@v4

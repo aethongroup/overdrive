@@ -50,7 +50,8 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "REDLINE-Setup-${version}.exe"
+      "artifactName": "REDLINE-Setup-${version}.exe",
+      "include": "build/installer.nsh"
     },
     "mac": {
       "target": [

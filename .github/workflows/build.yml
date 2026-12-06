@@ -102,6 +102,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
-      - run: ls -la out && (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          cd out
+          # one .sha256 per artifact (same shape the other DATUM products ship), plus a combined list
+          for f in *; do
+            case "$f" in *.sha256|SHA256SUMS.txt) continue;; esac
+            [ -f "$f" ] || continue
+            sha256sum "$f" > "$f.sha256"
+          done
+          sha256sum $(ls -1 | grep -vE '\.sha256$' | grep -v '^SHA256SUMS.txt$') > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -la
       - uses: softprops/action-gh-release@v2
         with: { files: out/*, name: "REDLINE ${{ github.ref_name }}" }
