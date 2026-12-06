@@ -1,0 +1,36 @@
+# Creates the REDLINE privileged helper task. Run by the installer, once, while it already holds elevation.
+#
+# The task is on demand only: no triggers, so it exists and never fires by itself. Highest run level for the
+# installing user, interactive token, so the app can start it with schtasks /run and get no UAC prompt - the
+# elevation was granted here, at install, not per use.
+#
+# It also writes the app path the helper trusts. That path has to come from here and not from the running process:
+# the install folder is writable by the user (so the app can update itself), which means a path taken from a process
+# in that folder could be a replaced executable.
+param(
+  [Parameter(Mandatory = $true)][string]$Exe,
+  [Parameter(Mandatory = $true)][string]$User
+)
+$ErrorActionPreference = 'Stop'
+$dir = Join-Path $env:ProgramData 'REDLINE'
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$result = Join-Path $dir 'install-result.txt'
+try {
+  $json = '{"appPath":"' + $Exe.Replace('\', '\\') + '"}'
+  Set-Content -Path (Join-Path $dir 'helper.json') -Value $json -Encoding UTF8
+
+  $action = New-ScheduledTaskAction -Execute $Exe -Argument '--redline-helper'
+  $principal = New-ScheduledTaskPrincipal -UserId $User -RunLevel Highest -LogonType Interactive
+  $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+    -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)
+  Register-ScheduledTask -TaskName 'REDLINE Helper' -Action $action -Principal $principal -Settings $settings -Force | Out-Null
+
+  $task = Get-ScheduledTask -TaskName 'REDLINE Helper'
+  $line = "registered runLevel=$($task.Principal.RunLevel) triggers=$($task.Triggers.Count) user=$($task.Principal.UserId) exe=$Exe"
+  Set-Content -Path $result -Value $line -Encoding UTF8
+  Write-Output $line
+} catch {
+  Set-Content -Path $result -Value ('failed: ' + $_.Exception.Message) -Encoding UTF8 -ErrorAction SilentlyContinue
+  Write-Error ('could not register the REDLINE helper task: ' + $_.Exception.Message)
+  exit 1
+}

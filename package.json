@@ -41,6 +41,14 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "build/helper-task.ps1",
+        "to": "helper-task.ps1"
+      },
+      {
+        "from": "build/helper-task-remove.ps1",
+        "to": "helper-task-remove.ps1"
       }
     ],
     "win": {
@@ -88,7 +96,8 @@
       "artifactName": "REDLINE-${version}-linux.deb"
     },
     "asarUnpack": [
-      "src/media/**"
+      "src/media/**",
+      "native/callerid/build/Release/*.node"
     ]
   },
   "homepage": "https://github.com/aethongroup/overdrive"

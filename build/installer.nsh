@@ -39,3 +39,20 @@
     Exec '"$SYSDIR\cmd.exe" /c "$TEMP\REDLINE-cleanup.cmd"'
   ${endif}
 !macroend
+
+; The helper task is created here, while the installer already holds elevation, and never by the app at first run:
+; a task that exists permissively even for a moment is a window. The scripts live in resources\ so the same file the
+; installer runs is the file the tests run - one source of truth for how the task is registered.
+;
+; A failure to register is recorded in %ProgramData%\REDLINE\install-result.txt and does not fail the install: the
+; app still works, the two privileged controls report the named state, and the user is not left with a broken
+; installer over a feature they may not use.
+!macro customInstall
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task.ps1" -Exe "$INSTDIR\REDLINE.exe" -User "$%USERDOMAIN%\$USERNAME"' $1
+  DetailPrint "REDLINE helper task: exit $1"
+!macroend
+
+!macro customUnInstall
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task-remove.ps1"' $2
+  DetailPrint "REDLINE helper task removal: exit $2"
+!macroend
