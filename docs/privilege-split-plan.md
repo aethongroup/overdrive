@@ -199,3 +199,36 @@ Two build-time failures on the way, both NSIS-level and both real:
 A third lesson, from the UI step: the app opens on **Monitor**, so a screenshot taken right after launch shows the monitor charts and proves nothing about the two privileged cards. `build/ui-probe.ps1` clicks through to Control before shooting. The click offset (362,26) is a fixed position that holds while the window is maximised at 0,0 on the 1024x768 runner; the screenshot, not the click, is the evidence.
 
 What this does not show: the runner has no NVIDIA GPU, so no power limit or clock lock has been applied on real hardware; the installer is unsigned; and the two broken-task states (task disabled, task present but nothing answering) were not yet in the UI at this run.
+
+## The named unavailable states, and the evidence for each (run 47632108702, commit ff8f11d)
+
+Piece 3's job is that the app says which piece is missing instead of waiting on a pipe that will never answer. Three
+states, each reached the way a user reaches it, each proven by a screenshot of the Control tab rather than by a log line:
+
+| State | How it was reached | What the user sees | Screenshot |
+| --- | --- | --- | --- |
+| helper-missing | the task was deleted (run 47623251153) | both cards: "Needs the REDLINE helper, which is not installed. Reinstalling REDLINE adds it back." | `helper-missing-ui.png` |
+| helper-task-failed | the task was disabled in Task Scheduler, app launched fresh | both cards, at load, no click: "The REDLINE helper task could not be started. Re-enable "REDLINE Helper" in Task Scheduler." | `helper-task-disabled.png` |
+| helper-did-not-start | the task enabled, its action rewritten to `cmd /c exit`, then the power-limit Apply button pressed | the clicked card: "The REDLINE helper did not start. Its log is in %ProgramData%\REDLINE\helper.log." The app stays alive. | `helper-did-not-start.png` |
+
+Two things this cost, both worth keeping:
+
+1. `status()` originally asked only whether the task *exists*, so a disabled task answered "installed, starts on demand"
+   and the UI (which skips that state at load) said nothing at all. A present-but-disabled task is knowable without
+   waiting on anything: `schtasks /query /fo list /v` reports `Scheduled Task State: Disabled`, and that is now mapped
+   to `helper-task-failed`. The lesson is the same as the rest of this project: "the task is there" is not "the helper
+   can run".
+2. The did-not-start case was first tested by rewriting the task's action *after* disabling it for the previous case, so
+   it re-tested the disabled case and passed. The step now enables the task, prints its resulting state, and fails if
+   the state is not `Ready`.
+
+The UI shows the load-time state on both cards; a state reached by clicking a button is reported on the card that was
+clicked, which is why only the power-limit card carries the sentence in the did-not-start shot.
+
+## An unexplained one-off, recorded rather than explained away
+
+Run 47629740156's silent install produced nothing and exited in about 9 seconds, with no installer error anywhere. The
+next run, with the same workflow, installed on the first attempt (exit=0 after 29s). The install step now records the
+exit code and elapsed time per attempt and prints the registry entries and event-log lines when nothing appears, so a
+repeat is diagnosable; a retry exists so one flake does not fail the whole run, and the log keeps both attempts so the
+retry cannot hide it.
