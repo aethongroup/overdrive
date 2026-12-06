@@ -108,3 +108,16 @@ Rules:
 
 Nothing in this plan is in 0.8.3. The honest status line until someone runs it on a machine with a real GPU:
 cause identified, workaround shipped, real fix next version, unverified on real hardware.
+
+## Measured: a raw Win32 handle is not a Node descriptor
+
+The design assumed the addon could hand its connected pipe handle to `net.Socket({ fd: handle })`. Run 47608854380
+put that to the test and it failed in one line:
+
+    client: CLIENT-TIMEOUT
+    server: ACCEPT-FAIL Unsupported fd type: UNKNOWN
+
+Node's `fd` on Windows is a C runtime descriptor; `uv_guess_handle` calls `_get_osfhandle` on it, which answers
+INVALID_HANDLE_VALUE for a raw handle, so the type is unknown and the socket cannot be built. The conversion is
+`_open_osfhandle`, added to the addon as `toFd`. The next probe run either passes with the converted descriptor or
+the fallback stands: the addon owns the whole pipe and hands JavaScript a plain duplex.

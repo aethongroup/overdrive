@@ -17,6 +17,12 @@ function createPipe(name) {
   try { return native.createPipe(name); } catch { return 0; }
 }
 
+// Node's fd is a C runtime descriptor on Windows, so the handle has to be converted before net.Socket sees it.
+function toFd(handle) {
+  if (!native || typeof native.toFd !== 'function') return -1;
+  try { return native.toFd(handle); } catch { return -1; }
+}
+
 function accept(handle) {
   if (!native) return Promise.reject(new Error('caller-check-unavailable: ' + (loadError || 'not loaded')));
   return Promise.resolve(native.accept(handle));
@@ -37,4 +43,4 @@ function callerFor(handle) {
   return { ok: true, pid, image };
 }
 
-module.exports = { callerFor, createPipe, accept, available: () => !!native, loadError };
+module.exports = { callerFor, createPipe, accept, toFd, available: () => !!native, loadError };

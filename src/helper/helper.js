@@ -8,7 +8,7 @@ const net = require('net');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { callerFor, createPipe, accept, available, loadError } = require('./caller');
+const { callerFor, createPipe, accept, toFd, available, loadError } = require('./caller');
 
 const PIPE = '\\\\.\\pipe\\redline-helper';
 const DATA = process.env.PROGRAMDATA || 'C:\\ProgramData';
@@ -108,7 +108,9 @@ async function serve() {
     let handleNumber;
     try { handleNumber = await accept(pipe); }
     catch (e) { console.error('accept failed: ' + ((e && e.message) || e)); continue; }
-    const socket = new net.Socket({ fd: handleNumber });
+    const fd = toFd(handleNumber);
+    if (fd < 0) { log({ event: 'refused', reason: 'handle-not-a-descriptor' }); process.exit(3); }
+    const socket = new net.Socket({ fd });
     socket.on('error', (e) => { log({ event: 'socket-error', error: (e && e.message) || String(e) }); });
     await new Promise((resolve) => {
       socket.on('close', resolve);

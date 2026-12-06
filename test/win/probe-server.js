@@ -6,7 +6,11 @@ const PIPE = '\\\\.\\pipe\\redline-probe';
 const h = c.createPipe(PIPE);
 if (!h) { console.log('CREATE-FAIL'); process.exit(3); }
 c.accept(h).then((handle) => {
-  const s = new net.Socket({ fd: handle });
+  // A raw handle is not a Node fd on Windows; the conversion is what the probe is testing.
+  const fd = c.toFd ? c.toFd(handle) : -1;
+  console.log('handle ' + handle + ' -> fd ' + fd);
+  if (fd < 0) { console.log('TOFD-FAIL'); process.exit(3); }
+  const s = new net.Socket({ fd });
   s.on('data', (d) => { console.log('SERVER-GOT ' + String(d).trim()); s.write('pong\n'); });
   s.on('error', (e) => console.log('SERVER-ERR ' + e.message));
   setTimeout(() => process.exit(0), 9000);

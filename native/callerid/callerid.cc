@@ -15,6 +15,8 @@
 #include <node.h>
 #include <uv.h>
 #include <windows.h>
+#include <io.h>
+#include <fcntl.h>
 #include <string>
 
 namespace {
@@ -109,6 +111,26 @@ void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.GetReturnValue().Set(resolver->GetPromise());
 }
 
+// Node's `fd` on Windows is a C runtime descriptor, not a Win32 handle: passing a raw handle to net.Socket makes
+// uv_guess_handle answer UNKNOWN ("Unsupported fd type"). This converts, and the runtime descriptor then owns the
+// handle - closing it closes the pipe.
+// -1 means "could not tell"; a caller must refuse on that rather than fall back to the raw handle.
+void ToFd(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  if (args.Length() < 1 || !args[0]->IsNumber()) {
+    isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle required")));
+    return;
+  }
+  HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
+  if (h == nullptr || h == INVALID_HANDLE_VALUE) {
+    args.GetReturnValue().Set(-1);
+    return;
+  }
+  int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_RDWR | _O_BINARY);
+  args.GetReturnValue().Set(fd);
+}
+
 // 0 means "could not tell"; every caller must refuse on that.
 void ClientPid(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
@@ -158,6 +180,7 @@ void ImagePath(const v8::FunctionCallbackInfo<v8::Value>& args) {
 void Init(v8::Local<v8::Object> exports) {
   NODE_SET_METHOD(exports, "createPipe", CreatePipe);
   NODE_SET_METHOD(exports, "accept", Accept);
+  NODE_SET_METHOD(exports, "toFd", ToFd);
   NODE_SET_METHOD(exports, "clientPid", ClientPid);
   NODE_SET_METHOD(exports, "imagePath", ImagePath);
 }
