@@ -103,6 +103,9 @@ jobs:
           if ($d -notmatch 'unknown operation') { W 'FAIL: a third operation was not refused'; $pass = $false }
           if (($helperLog | Select-String -SimpleMatch 'caller-is-not-the-app' | Measure-Object).Count -lt 1) { W 'FAIL: the refusal was not logged'; $pass = $false }
           if ($h2.ExitCode -ne 3) { W 'FAIL: the helper started without its caller check'; $pass = $false }
+          # Put the module back: this step is not allowed to leave the tree broken for the steps after it.
+          Move-Item 'node_modules/callerid/build-moved' 'node_modules/callerid/build' -ErrorAction SilentlyContinue
+          W "caller check restored: $(Test-Path 'node_modules/callerid/build/Release/callerid.node')" 
           if (-not $pass) { exit 1 }
           W 'PASS: the caller check allows the app image, refuses and logs everything else, and the helper fails closed'
           exit 0
