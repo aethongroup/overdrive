@@ -1,0 +1,67 @@
+name: Windows GPU flag matrix
+on: workflow_dispatch
+jobs:
+  matrix:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 0.8.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe' -OutFile "$env:TEMP\s081.exe"
+          Start-Process -FilePath "$env:TEMP\s081.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'not installed' }
+          "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "version $((Get-Item $exe.FullName).VersionInfo.ProductVersion) at $($exe.FullName)" | Tee-Object -FilePath out/install.txt
+      - name: Flag matrix
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $cases = @(
+            @{ n = 'control'; a = '' },
+            @{ n = 'disable-gpu-compositing'; a = '--disable-gpu --disable-gpu-compositing' },
+            @{ n = 'in-process-gpu'; a = '--in-process-gpu' },
+            @{ n = 'disable-gpu-sandbox'; a = '--disable-gpu-sandbox' },
+            @{ n = 'no-sandbox'; a = '--no-sandbox' },
+            @{ n = 'combined'; a = '--disable-gpu --no-sandbox --in-process-gpu' },
+            @{ n = 'verbose'; a = '--disable-gpu --enable-logging=stderr --v=1' }
+          )
+          $all = @()
+          foreach ($c in $cases) {
+            Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+            $errf = "out/err-$($c.n).txt"
+            $args = $c.a
+            $t0 = Get-Date
+            if ($args -eq '') { $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput "out/o-$($c.n).txt" -RedirectStandardError $errf }
+            else { $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList $args -PassThru -RedirectStandardOutput "out/o-$($c.n).txt" -RedirectStandardError $errf }
+            $handleAt = $null; $exitAt = $null; $code = $null
+            for ($i = 0; $i -lt 90; $i++) {
+              $el = ((Get-Date) - $t0).TotalSeconds
+              if ($p.HasExited) { $exitAt = [math]::Round($el,2); $code = $p.ExitCode; break }
+              $w = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+              if ($w -and -not $handleAt) { $handleAt = [math]::Round($el,2) }
+              if ($i -eq 45) {
+                try {
+                  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+                  $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+                  $bmp.Save("out/shot-$($c.n).png", [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()
+                } catch { }
+              }
+              Start-Sleep -Milliseconds 100
+            }
+            $alive = -not $p.HasExited
+            if ($alive) { Stop-Process -Id $p.Id -Force }
+            $all += "=== $($c.n) | flags='$($c.a)' | aliveAt9s=$alive | exitAt=$exitAt | code=$code | windowHandleAt=$handleAt"
+            if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $all += (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Last 3) }
+            if (Test-Path $errf) { $all += (Get-Content $errf -Tail 4) }
+            $all | Out-File -FilePath out/matrix.txt -Encoding utf8
+          }
+          $all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-matrix, path: out }
