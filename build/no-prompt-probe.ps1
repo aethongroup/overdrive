@@ -1,34 +1,41 @@
 # Does a privileged action need a second elevation prompt?
 #
-# The claim to test: the installer elevates once, registers the helper task, and from then on the app can start the
-# helper and talk to it without the user ever seeing another UAC prompt. A UAC prompt at install is expected; one at
-# first use is not.
+# The claim: the installer elevates once, registers the helper task, and from then on the app starts the helper and uses
+# it without the user seeing another UAC dialog. A prompt at install is expected; one at first use is not.
 #
-# The probe measures the only thing that decides it: whether a process WITHOUT an elevated token can start the task and
-# get an answer on the pipe. If it can, nothing needed elevation, so nothing could have prompted. If a prompt were
-# required, a restricted-token process could not answer it, and the bounded wait here would fail instead of passing.
+# The fact that decides it: a process with NO elevated token can start the task and get an answer on the pipe. If it
+# can, nothing needed elevation, so nothing could have prompted. A prompt could not be answered by a non-interactive
+# process, so a prompt in the path would show up here as a failure rather than passing quietly.
+#
+# The non-elevated process is produced the way Windows produces one for a normal app: a scheduled task at run level
+# Limited, run by this user. That is a medium-integrity token without any prompt, and unlike runas /trustlevel it
+# reports what happened. Integrity is read from the token's SID (S-1-16-8192 medium, 12288 high), which does not
+# depend on the machine's display language.
 param([switch]$Child, [string]$Out = 'out/no-prompt.txt')
 
 function Level {
-  # The mandatory label is what integrity level the token actually carries, which is the fact that matters.
-  $m = (whoami /groups 2>&1 | Select-String -Pattern 'Mandatory Label' | Select-Object -First 1)
-  if ($m) { ($m.ToString() -split '\s{2,}')[-1].Trim() } else { 'unknown' }
+  $g = (whoami /groups 2>&1) -join "`n"
+  if ($g -match 'S-1-16-16384') { return 'System (16384)' }
+  if ($g -match 'S-1-16-12288') { return 'High (12288)' }
+  if ($g -match 'S-1-16-8192') { return 'Medium (8192)' }
+  if ($g -match 'S-1-16-4096') { return 'Low (4096)' }
+  return 'unknown'
 }
 
 function W($s) {
-  $line = "$s"
-  Write-Output $line
-  $line | Out-File -FilePath $Out -Append -Encoding utf8
+  "$s" | Tee-Object -FilePath $Out -Append
 }
 
 if ($Child) {
-  # Running at a restricted token: the equivalent of the app's own asInvoker process on a normal desktop.
   W "child integrity: $(Level)"
+  W "child is elevated administrator: $(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))"
   $sw = [Diagnostics.Stopwatch]::StartNew()
-  & schtasks /run /tn 'REDLINE Helper' 2>&1 | ForEach-Object { W "schtasks: $_" }
+  $r = & schtasks /run /tn 'REDLINE Helper' 2>&1
+  W "schtasks: $($r -join ' | ')"
   W "schtasks exit: $LASTEXITCODE after $([int]$sw.Elapsed.TotalSeconds)s"
   $probe = Join-Path (Get-Location) 'out/pipe-probe.js'
-  node $probe 2>&1 | ForEach-Object { W "pipe: $_" }
+  $pr = & node $probe 2>&1
+  W "pipe: $($pr -join ' | ')"
   W "node exit: $LASTEXITCODE"
   exit 0
 }
@@ -38,9 +45,10 @@ W "user: $env:USERDOMAIN\$env:USERNAME  shell integrity: $(Level)"
 $adm = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 W "shell is elevated administrator: $adm"
 
-W "=== UAC policy, because 'no prompt appeared' means nothing if UAC is off ==="
+W "=== UAC policy, because 'no prompt appeared' means nothing if prompts are switched off ==="
 $p = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue
 W "EnableLUA: $($p.EnableLUA)  ConsentPromptBehaviorAdmin: $($p.ConsentPromptBehaviorAdmin)  PromptOnSecureDesktop: $($p.PromptOnSecureDesktop)"
+W "note: ConsentPromptBehaviorAdmin 0 means administrators are elevated WITHOUT a prompt, so on this machine a prompt could never appear even if one were required"
 
 W "=== the task the installer registered ==="
 $t = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
@@ -58,17 +66,33 @@ s.on('data', (d) => { clearTimeout(timer); console.log('RESULT ' + String(d).tri
 s.on('error', (e) => { clearTimeout(timer); console.log('RESULT error: ' + e.code + ' ' + e.message); process.exit(3); });
 '@ | Out-File -FilePath 'out/pipe-probe.js' -Encoding utf8
 
-W "=== a restricted-token process tries the whole path ==="
-# /trustlevel:0x20000 drops to a restricted token with no prompt, which is the non-elevated case. runas cannot show a
-# UAC dialog for this, so if the helper needed one the child could not get it and the probe would fail loudly.
-& runas /trustlevel:0x20000 "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$((Get-Location).Path)\build\no-prompt-probe.ps1`" -Child -Out `"$((Get-Location).Path)\$Out`"" 2>&1 | ForEach-Object { W "runas: $_" }
-Start-Sleep -Seconds 20
+W "=== a medium-integrity process tries the whole path ==="
+$here = (Get-Location).Path
+$childOut = Join-Path $here $Out
+$probeName = 'REDLINE No-Prompt Probe'
+Unregister-ScheduledTask -TaskName $probeName -Confirm:$false -ErrorAction SilentlyContinue
+$act = New-ScheduledTaskAction -Execute "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" `
+  -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$here\build\no-prompt-probe.ps1`" -Child -Out `"$childOut`"" -WorkingDirectory $here
+# Limited run level: no elevation, so the token is medium integrity, which is what the app's own asInvoker process has.
+$prn = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName $probeName -Action $act -Principal $prn | Out-Null
+$reg = Get-ScheduledTask -TaskName $probeName
+W "probe task runLevel: $($reg.Principal.RunLevel) (Limited means no elevation)"
+$null = & schtasks /run /tn $probeName 2>&1
+Start-Sleep -Seconds 25
+Unregister-ScheduledTask -TaskName $probeName -Confirm:$false -ErrorAction SilentlyContinue
 
 W "=== what the helper itself recorded ==="
 $log = Join-Path $env:ProgramData 'REDLINE\helper.log'
-if (Test-Path $log) { Get-Content $log -Tail 6 | ForEach-Object { W "helper.log: $_" } } else { W 'helper.log: absent' }
-$child = Get-Content $Out | Select-String -Pattern 'child integrity|schtasks exit|pipe:|RESULT'
-W "=== child said ==="
-$child | ForEach-Object { W $_ }
-$ok = ($child -match 'RESULT' -match 'no-driver|ok') -and ($child -match 'Medium Mandatory Level')
+if (Test-Path $log) { Get-Content $log -Tail 4 | ForEach-Object { W "helper.log: $_" } } else { W 'helper.log: absent' }
+
+$child = @(Get-Content $childOut | Select-String -Pattern 'child integrity|child is elevated|schtasks|pipe:|node exit')
+W "=== what the medium-integrity process reported ==="
+$child | ForEach-Object { W "$_" }
+$medium = [bool]($child -match 'Medium \(8192\)')
+$notAdmin = [bool]($child -match 'child is elevated administrator: False')
+$started = [bool]($child -match 'schtasks exit: 0')
+$answered = [bool]($child -match 'RESULT .*(no-driver|"ok":true|"ok" : true|limits)')
+W "checks: medium=$medium notAdmin=$notAdmin started=$started answered=$answered"
+$ok = $medium -and $notAdmin -and $started -and $answered
 W "VERDICT: $(if ($ok) { 'NO-PROMPT-PATH-WORKS' } else { 'NOT-PROVEN' })"
