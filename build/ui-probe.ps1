@@ -2,7 +2,7 @@
 # the card's own button, and screenshot the result. The app opens on Monitor, so a shot taken without this proves
 # nothing about what the cards say - and a shot of the desktop proves even less, which is why this fails loudly when
 # no window appears instead of saving a picture of nothing.
-param([string]$Shot = 'ui-state', [switch]$ClickApply)
+param([string]$Shot = 'ui-state', [switch]$ClickApply, [switch]$ViaExplorer, [string]$Out = '')
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $cs = @(
@@ -29,7 +29,20 @@ $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe
 if (-not $exe) { Write-Output 'FAIL: nothing installed'; exit 1 }
 New-Item -ItemType Directory -Force -Path "$env:APPDATA\REDLINE" | Out-Null
 '{"seen":true}' | Set-Content "$env:APPDATA\REDLINE\launch.json" -Encoding utf8   # skip the launch film
-$p = Start-Process -FilePath $exe.FullName -PassThru
+if ($ViaExplorer) {
+  # Launched by the shell, which is how a user starts it from the Start menu: the new process carries the shell's
+  # token, not this script's elevated one.
+  Start-Process -FilePath "$env:WINDIR\explorer.exe" -ArgumentList "`"$($exe.FullName)`"" | Out-Null
+  $p = $null
+  for ($i = 0; $i -lt 40; $i++) {
+    $p = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($p) { break }
+    Start-Sleep -Milliseconds 500
+  }
+  if (-not $p) { Write-Output 'FAIL: the shell did not start the app'; exit 1 }
+} else {
+  $p = Start-Process -FilePath $exe.FullName -PassThru
+}
 
 # Wait for a real window rather than for a fixed time: a launch that dies must not be photographed as if it worked.
 $h = [IntPtr]::Zero
@@ -43,6 +56,37 @@ if ($p.HasExited) { Write-Output "FAIL: the app exited before it showed a window
 if ($h -eq [IntPtr]::Zero) { Write-Output 'FAIL: the app never showed a window'; exit 1 }
 Start-Sleep -Seconds 6   # let the load-time helper check finish
 Write-Output "window: $h after $($i * 0.5)s, app alive: $(-not $p.HasExited)"
+$rid = [Tok]::Integrity($p.Id)
+Write-Output "app integrity: $(Name $rid) (pid $($p.Id))"
+if ($Out -ne '') { "app integrity: $(Name $rid) (pid $($p.Id))" | Out-File -FilePath $Out -Append -Encoding utf8 }
+
+# The app's own integrity, read from its token: the last sub-authority of the mandatory label SID is the level
+# (4096 low, 8192 medium, 12288 high, 16384 system). This is the fact that decides whether an elevation was needed.
+$tok = @(
+  'using System;',
+  'using System.Runtime.InteropServices;',
+  'public class Tok {',
+  '  [DllImport("kernel32.dll", SetLastError=true)] public static extern IntPtr OpenProcess(uint a, bool i, int p);',
+  '  [DllImport("advapi32.dll", SetLastError=true)] public static extern bool OpenProcessToken(IntPtr p, uint a, out IntPtr t);',
+  '  [DllImport("advapi32.dll", SetLastError=true)] public static extern bool GetTokenInformation(IntPtr t, int c, IntPtr i, int l, out int r);',
+  '  [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr h);',
+  '  public static int Integrity(int pid) {',
+  '    IntPtr ph = OpenProcess(0x0400, false, pid); if (ph == IntPtr.Zero) return -1;',
+  '    IntPtr t; if (!OpenProcessToken(ph, 0x0008, out t)) { CloseHandle(ph); return -1; }',
+  '    int len; GetTokenInformation(t, 25, IntPtr.Zero, 0, out len);',
+  '    IntPtr buf = Marshal.AllocHGlobal(len); int rid = -1;',
+  '    if (GetTokenInformation(t, 25, buf, len, out len)) {',
+  '      IntPtr sid = Marshal.ReadIntPtr(buf); int n = Marshal.ReadByte(sid, 1);',
+  '      rid = Marshal.ReadInt32(sid, 8 + 4 * (n - 1));',
+  '    }',
+  '    Marshal.FreeHGlobal(buf); CloseHandle(t); CloseHandle(ph); return rid;',
+  '  }',
+  '}'
+)
+Add-Type -TypeDefinition ($tok -join "`n")
+function Name($rid) {
+  switch ($rid) { 4096 { 'Low (4096)' } 8192 { 'Medium (8192)' } 12288 { 'High (12288)' } 16384 { 'System (16384)' } default { "unknown ($rid)" } }
+}
 
 function ClickAt($x, $y) {
   [Win32Click]::SetCursorPos($x, $y) | Out-Null

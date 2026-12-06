@@ -34,7 +34,7 @@ jobs:
           $ErrorActionPreference = 'Continue'
           & ./build/no-prompt-probe.ps1 -Out 'out/no-prompt.txt' 2>&1 | Tee-Object -FilePath out/probe-console.txt
           $v = Get-Content out/no-prompt.txt -Raw
-          if ($v -notmatch 'NO-PROMPT-PATH-WORKS') { Write-Output 'NOT PROVEN - see out/no-prompt.txt'; exit 1 }
+          if ($v -notmatch 'PRIVILEGED-PATH-NEEDS-NO-ELEVATION') { Write-Output 'NOT PROVEN - see out/no-prompt.txt'; exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-no-prompt, path: out }
