@@ -139,6 +139,14 @@ async function capabilities() {
   if (nv.ok && nv.out) {
     const [name, min, max, def] = nv.out.split('\n')[0].split(',').map((s) => s.trim());
     caps.powerLimit = { gpu: name, minW: num(min), maxW: num(max), defaultW: num(def) };
+  } else if (process.env.REDLINE_TEST_GPU_LIMITS) {
+    // Test seam, and nothing else: no machine in this project's pipeline has an NVIDIA card, so the states where the
+    // privileged helper is missing or broken could never be shown in the UI. A real driver always wins because this
+    // branch is only reached when nvidia-smi did not answer. It reports a card so those states can be exercised; it
+    // cannot make a limit actually apply, because the helper asks the real nvidia-smi.
+    const [name, min, max, def] = String(process.env.REDLINE_TEST_GPU_LIMITS).split(',').map((s) => s.trim());
+    caps.nvidia = true; caps.lockClocks = true;
+    caps.powerLimit = { gpu: name || 'test card', minW: num(min), maxW: num(max), defaultW: num(def), simulated: true };
   }
   caps.perGameFps = !!presentMonPath();
   // Honest: the NVIDIA driver tool cannot set fan speed; AMD/Intel need vendor SDKs. Reported as unsupported.

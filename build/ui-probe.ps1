@@ -2,7 +2,7 @@
 # the card's own button, and screenshot the result. The app opens on Monitor, so a shot taken without this proves
 # nothing about what the cards say - and a shot of the desktop proves even less, which is why this fails loudly when
 # no window appears instead of saving a picture of nothing.
-param([string]$Shot = 'ui-state', [switch]$ClickApply, [switch]$ViaExplorer, [string]$Out = '')
+param([string]$Shot = 'ui-state', [switch]$ClickApply, [switch]$ViaExplorer, [switch]$TestGpu, [string]$Out = '')
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $cs = @(
@@ -27,6 +27,11 @@ Write-Output "leftover instances cleared after $($i * 0.5)s"
 
 $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
 if (-not $exe) { Write-Output 'FAIL: nothing installed'; exit 1 }
+# No machine here has an NVIDIA card, so the states where the helper is missing or broken would otherwise never be
+# shown. -TestGpu reports a plausible card so those states can be exercised; a real driver always wins, and this is
+# recorded in the log so no screenshot taken this way is mistaken for real hardware.
+if ($TestGpu) { $env:REDLINE_TEST_GPU_LIMITS = 'NVIDIA GeForce RTX 4070,125,200,160'; Write-Output 'SIMULATED-GPU: on (no real card on this machine)' }
+else { Remove-Item Env:REDLINE_TEST_GPU_LIMITS -ErrorAction SilentlyContinue; Write-Output 'SIMULATED-GPU: off' }
 New-Item -ItemType Directory -Force -Path "$env:APPDATA\REDLINE" | Out-Null
 '{"seen":true}' | Set-Content "$env:APPDATA\REDLINE\launch.json" -Encoding utf8   # skip the launch film
 if ($ViaExplorer) {

@@ -1,7 +1,9 @@
-name: Windows installer - the helper task at install, in the UI, and at uninstall
+name: Windows release gate - build once, publish the bytes, install what was published
 # Builds the real installer and walks the whole path a user takes: install registers the task, deleting the task
 # (as a user might) makes the app say so in the two cards, and uninstall removes the task and the config.
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   installer:
     runs-on: windows-latest
@@ -17,15 +19,51 @@ jobs:
           New-Item -ItemType Directory -Force -Path out | Out-Null
           npm run dist *>&1 | Tee-Object -FilePath out/dist.log | Out-Null
           if ($LASTEXITCODE -ne 0) { Get-Content out/dist.log | Select-Object -Last 40; exit 1 }
-          Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | ForEach-Object { "installer: $($_.Name) $($_.Length) bytes" } | Out-File out/install.txt -Encoding utf8
+          $ver = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $exe = Get-ChildItem dist -Filter "REDLINE-Setup-$ver.exe" | Select-Object -First 1
+          if (-not $exe) { Get-ChildItem dist | ForEach-Object { $_.Name }; throw "no installer for $ver" }
+          $sha = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLower()
+          "$sha  $($exe.Name)" | Out-File "$($exe.FullName).sha256" -Encoding ascii -NoNewline
+          "installer: $($exe.Name) $($exe.Length) bytes sha256=$sha" | Out-File out/install.txt -Encoding utf8
+
+          # One installer, built once. It goes onto a DRAFT release first, and the gate installs the bytes downloaded
+          # back from that release - not a CI-local file that nobody will ever download. A draft keeps unproven bytes
+          # off the public page; the last step publishes it only if everything here passed.
+          $H = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json' }
+          $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY"
+          $tag = "v$ver"
+          $existing = $null
+          try { $existing = Invoke-RestMethod -Headers $H "$api/releases/tags/$tag" } catch { $existing = $null }
+          if ($existing) { throw "release $tag already exists (id $($existing.id)); a version number is used once" }
+          $body = @{ tag_name = $tag; name = "REDLINE $tag"; draft = $true; target_commitish = $env:GITHUB_SHA;
+                     body = "Windows: the privileged helper (power limit and clock lock without running the app as administrator). Built from $env:GITHUB_SHA. Unsigned." } | ConvertTo-Json
+          $rel = Invoke-RestMethod -Method Post -Uri "$api/releases" -Headers $H -Body $body -ContentType 'application/json'
+          "release: draft id=$($rel.id) tag=$tag" | Out-File out/install.txt -Append -Encoding utf8
+          foreach ($f in @($exe.FullName, "$($exe.FullName).sha256")) {
+            $name = Split-Path $f -Leaf
+            $up = "https://uploads.github.com/repos/$env:GITHUB_REPOSITORY/releases/$($rel.id)/assets?name=$name"
+            $null = Invoke-RestMethod -Method Post -Uri $up -Headers $H -InFile $f -ContentType 'application/octet-stream'
+          }
+          $assets = Invoke-RestMethod -Headers $H "$api/releases/$($rel.id)/assets"
+          $asset = $assets | Where-Object { $_.name -eq $exe.Name } | Select-Object -First 1
+          if (-not $asset) { throw 'the installer is not on the release it was uploaded to' }
+          New-Item -ItemType Directory -Force out/from-release | Out-Null
+          $dl = "out/from-release/$($exe.Name)"
+          $dh = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/octet-stream' }
+          Invoke-WebRequest -Uri $asset.url -Headers $dh -OutFile $dl
+          $sha2 = (Get-FileHash $dl -Algorithm SHA256).Hash.ToLower()
+          "from-release: $((Get-Item $dl).Length) bytes sha256=$sha2" | Out-File out/install.txt -Append -Encoding utf8
+          if ($sha2 -ne $sha) { throw "the published bytes differ from the built bytes: $sha vs $sha2" }
+          @{ tag = $tag; id = $rel.id; sha256 = $sha; name = $exe.Name; size = $exe.Length } | ConvertTo-Json | Out-File out/release.json -Encoding utf8
       - name: Install silently and check the task the installer created
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
           $log = @()
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
-          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
-          W "installer: $($setup.Name) $($setup.Length) bytes"
+          $setup = Get-ChildItem out/from-release -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          if (-not $setup) { W 'FAIL: the installer downloaded from the release is missing'; exit 1 }
+          W "installing the bytes downloaded from the release: $($setup.Name) $($setup.Length) bytes sha256=$((Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower())"
           W "context: user=$env:USERNAME localappdata=$env:LOCALAPPDATA programdata=$env:ProgramData"
           # A silent install that dies early leaves nothing behind and says nothing, so the exit code and the elapsed
           # time are recorded here: "9 seconds and exit 1" is a different bug from "300 seconds and still running".
@@ -66,6 +104,26 @@ jobs:
           if ($task -and $task.Actions[0].Arguments -notmatch '--redline-helper') { W 'FAIL: the installed task does not start the helper'; $pass = $false }
           if (-not $pass) { exit 1 }
           'INSTALLED-WITH-TASK' | Out-File -FilePath out/install.txt -Append -Encoding utf8
+      - name: The first privileged click after install, with the helper starting from cold
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function W($s) { $s | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
+          # The bug this proves fixed: the app started the task, then connected once and gave up in the milliseconds
+          # before the pipe existed, so the first click said "the helper did not start" about a helper that had
+          # started. Here the task is healthy and cold, the button is pressed once, and the helper's own log has to
+          # show the call arriving.
+          $log = Join-Path $env:ProgramData 'REDLINE\helper.log'
+          if (Test-Path $log) { Move-Item $log "$log.before-first-click" -Force }
+          & ./build/ui-probe.ps1 -Shot 'first-click-cold' -ClickApply -TestGpu | ForEach-Object { W $_ }
+          $lines = @(if (Test-Path $log) { Get-Content $log })
+          $lines | ForEach-Object { W "helper.log: $_" }
+          $started = [bool]($lines -match '"event":"start"')
+          $called = [bool]($lines -match '"event":"call".*REDLINE\.exe')
+          W "first click: helperStarted=$started callArrived=$called"
+          if (-not $started) { W 'FAIL: the helper never started on the first click'; exit 1 }
+          if (-not $called) { W 'FAIL: the first click never reached the helper'; exit 1 }
+          'FIRST-CLICK-REACHED-HELPER' | Out-File -FilePath out/install.txt -Append -Encoding utf8
       - name: The user deletes the task, and the app says which piece is missing
         shell: pwsh
         run: |
@@ -87,39 +145,13 @@ jobs:
           # what a user does when a task gets in the way: delete it
           Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
           W "task after deletion: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
-          New-Item -ItemType Directory -Force -Path "$env:APPDATA\REDLINE" | Out-Null
-          '{"seen":true}' | Set-Content "$env:APPDATA\REDLINE\launch.json" -Encoding utf8   # skip the launch film
-          $p = Start-Process -FilePath $exe.FullName -PassThru
-          Start-Sleep -Seconds 14
-          W "app alive: $(-not $p.HasExited)"
-          # The app opens on Monitor; the two privileged cards live on Control. Click that tab, because a
-          # screenshot of the wrong tab proves nothing about what the cards say.
-          $cs = @(
-            'using System;',
-            'using System.Runtime.InteropServices;',
-            'public class Win32Click {',
-            '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);',
-            '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);',
-            '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);',
-            '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }',
-            '}'
-          )
-          Add-Type -TypeDefinition ($cs -join "`n")
-          $h = (Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle
-          if ($h -ne 0) {
-            $r = New-Object Win32Click+RECT
-            $null = [Win32Click]::GetWindowRect($h, [ref]$r)
-            $x = $r.Left + 362; $y = $r.Top + 26
-            W "window rect: $($r.Left),$($r.Top) click: $x,$y"
-            [Win32Click]::SetCursorPos($x, $y) | Out-Null
-            [Win32Click]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
-            [Win32Click]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
-            Start-Sleep -Seconds 3
-          } else { W 'NOT-VERIFIED: no window to click' }
-          W "screen: $(Shot 'helper-missing-ui')"
+          # First the machine as it really is: no NVIDIA card, so both cards must read as one clean unavailable state
+          # with no controls at all, not as a slider that looks broken.
+          & ./build/ui-probe.ps1 -Shot 'gpu-unavailable' | ForEach-Object { W $_ }
+          # Then the same machine reporting a card, so the helper's own states can be shown and photographed. Every
+          # screenshot taken this way is marked SIMULATED-GPU in this log.
+          & ./build/ui-probe.ps1 -Shot 'helper-missing-ui' -TestGpu | ForEach-Object { W $_ }
           W "helper.log tail: $((Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -Tail 2 -ErrorAction SilentlyContinue) -join ' | ')"
-          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           'UI-SHOT' | Out-File -FilePath out/install.txt -Append -Encoding utf8
       - name: The task exists but cannot start the helper, and the app says which
         shell: pwsh
@@ -131,7 +163,7 @@ jobs:
           # (a) the task is there but disabled - what Task Scheduler shows after a user turns it off
           Disable-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue | Out-Null
           W "disabled task present: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
-          & ./build/ui-probe.ps1 -Shot 'helper-task-disabled' | ForEach-Object { W $_ }
+          & ./build/ui-probe.ps1 -Shot 'helper-task-disabled' -TestGpu | ForEach-Object { W $_ }
           # (b) the task is there and ENABLED, but its action starts nothing that answers. The enable matters: the
           # previous case left it disabled, and a disabled task cannot be started at all, which is a different
           # sentence (and the one the first attempt at this step accidentally proved twice).
@@ -145,7 +177,7 @@ jobs:
             W "task state now: $($t.State) action: $($t.Actions[0].Execute) $($t.Actions[0].Arguments)"
             if ($t.State -ne 'Ready') { W 'FAIL: the task is not enabled, so this case would test the disabled one again'; exit 1 }
           } else { W 'FAIL: no task to rewrite'; exit 1 }
-          & ./build/ui-probe.ps1 -Shot 'helper-did-not-start' -ClickApply | ForEach-Object { W $_ }
+          & ./build/ui-probe.ps1 -Shot 'helper-did-not-start' -ClickApply -TestGpu | ForEach-Object { W $_ }
           'TASK-BROKEN-STATES' | Out-File -FilePath out/install.txt -Append -Encoding utf8
       - name: Uninstall removes the task and the config
         shell: pwsh
@@ -171,6 +203,22 @@ jobs:
           if ($dir) { W 'FAIL: the helper config survived the uninstall'; exit 1 }
           if ($app) { W 'FAIL: the install folder survived the uninstall'; exit 1 }
           W 'UNINSTALLED-CLEAN'
+          # Everything above ran against the bytes that were uploaded. Only now does the release stop being a draft.
+          $r = Get-Content out/release.json -Raw | ConvertFrom-Json
+          $H = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json' }
+          $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY"
+          $null = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($r.id)" -Headers $H -Body (@{ draft = $false } | ConvertTo-Json) -ContentType 'application/json'
+          Start-Sleep -Seconds 5
+          $pub = Invoke-RestMethod -Headers $H "$api/releases/tags/$($r.tag)"
+          $pa = $pub.assets | Where-Object { $_.name -eq $r.name } | Select-Object -First 1
+          New-Item -ItemType Directory -Force out/from-public | Out-Null
+          $pd = "out/from-public/$($r.name)"
+          Invoke-WebRequest -Uri $pa.browser_download_url -OutFile $pd
+          $psha = (Get-FileHash $pd -Algorithm SHA256).Hash.ToLower()
+          W "public: $($pa.browser_download_url)"
+          W "public: $((Get-Item $pd).Length) bytes sha256=$psha"
+          if ($psha -ne $r.sha256) { W 'FAIL: the public download is not the bytes that were gated'; exit 1 }
+          W "PUBLISHED-AND-VERIFIED $($r.tag) $psha"
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()

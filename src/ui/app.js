@@ -56,6 +56,16 @@ od.caps().then((c) => {
     .map(([n, v]) => `<div class="row"><span>${n}</span><span style="color:${v ? 'var(--ok)' : 'var(--warn)'}">${v ? 'Supported' : 'Not available'}</span></div>`).join('') + '<p class="sub">' + c.notes.join(' ') + '</p>';
   if (c.powerLimit) { $('plInfo').textContent = `${c.powerLimit.gpu}: ${c.powerLimit.minW}-${c.powerLimit.maxW} W (default ${c.powerLimit.defaultW} W)`; $('plW').value = c.powerLimit.defaultW; }
   else $('plInfo').textContent = 'No NVIDIA GPU with power control found on this PC.';
+  // A control that cannot do anything is not shown at all. An empty number field and a live Apply button on a machine
+  // with no NVIDIA card reads as a broken app, which is worse than reading as an unsupported feature: the card says
+  // why, once, and there is nothing to press.
+  const unavailable = (ctlId, msgId, available, text) => {
+    const ctl = $(ctlId);
+    if (ctl) ctl.hidden = !available;
+    if (!available) { const m = $(msgId); if (m) { m.textContent = text; m.dataset.unavailable = '1'; } }
+  };
+  unavailable('plCtl', 'plMsg', !!c.powerLimit, '');
+  unavailable('lkCtl', 'lkMsg', !!c.lockClocks, '');
 });
 // Every way the privileged helper can be absent has its own sentence, and the card says which one it is. A
 // generic "Failed: unknown" tells the user nothing they can act on.
@@ -74,7 +84,12 @@ const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : helperText(r); };
 if (od.helperState) od.helperState().then((s) => {
   if (!s || s.ok || s.state === 'helper-stopped') return;
   const t = helperText(s);
-  if (t && t !== 'unknown') { $('plMsg').textContent = t; $('lkMsg').textContent = t; }
+  // Only on a card whose hardware could actually do the job: on a machine with no NVIDIA card the reason is the card,
+  // and telling the user to reinstall for a helper they would not need is noise.
+  if (t && t !== 'unknown') {
+    if (!$('plMsg').dataset.unavailable) $('plMsg').textContent = t;
+    if (!$('lkMsg').dataset.unavailable) $('lkMsg').textContent = t;
+  }
 }).catch(() => {});
 $('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');

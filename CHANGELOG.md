@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.8 - power limit and clock lock come back, without the app running as administrator
+
+### Changed
+- **The privileged helper.** The installer now registers a scheduled task that runs REDLINE's own executable with
+  `--redline-helper` at the highest run level. It is not triggered by anything: the app starts it on demand with
+  `schtasks /run`, which needs no elevation and shows no prompt. The app itself stays `asInvoker` at the user's own
+  integrity level, so the Chromium GPU process keeps working.
+- **Two operations and nothing else.** The helper accepts a power limit and a clock lock over a named pipe whose ACL is
+  set by the same call that creates it, for the installing user's SID only, and it serves a caller only when the pipe
+  handle identifies the installed executable as the one connecting. Anything else is refused and logged.
+- **Every failure has a name.** No scheduled task, a task that cannot start, a helper that never answers, a helper that
+  refuses the caller, a missing driver and a driver refusal each say what happened in the two cards, and each wait is
+  bounded, so the app never sits on a pipe that will never answer.
+- **A control that cannot work is not shown.** On a machine with no NVIDIA card the power-limit and clock-lock cards
+  show one sentence and no controls, instead of an empty field and a live button.
+- **Uninstall removes the task, the helper config and the install folder.**
+
 ## 0.8.7 - the app stops running as administrator, and the film stops holding the window shut
 
 ### Changed
