@@ -163,9 +163,13 @@ jobs:
           Start-Sleep -Seconds 8
           $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
           $dir = Test-Path (Join-Path $env:ProgramData 'REDLINE')
-          W "after uninstall: task=$([bool]$task) configDir=$dir"
+          # The install folder too, not just the two things the helper owns: an uninstall that leaves the program
+          # behind is not an uninstall, and until now nothing here asserted it.
+          $app = Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\REDLINE')
+          W "after uninstall: task=$([bool]$task) configDir=$dir installDir=$app"
           if ($task) { W 'FAIL: the task survived the uninstall'; exit 1 }
           if ($dir) { W 'FAIL: the helper config survived the uninstall'; exit 1 }
+          if ($app) { W 'FAIL: the install folder survived the uninstall'; exit 1 }
           W 'UNINSTALLED-CLEAN'
           exit 0
       - uses: actions/upload-artifact@v4

@@ -72,6 +72,23 @@ function shape(answer) {
   return { ok: false, state, error: reason };
 }
 
+// A single connect after starting the task is not enough: the task takes a moment to spawn the helper, and a connect
+// that arrives before the pipe exists fails instantly rather than waiting. Measured on the runner: the helper logged
+// boot and start within 30 ms of the click, and the client had already given up, so the card said "did not start" about
+// a helper that had started. Retry inside the window the caller was promised instead of trusting one attempt.
+async function onceRetry(op, payload, deadlineMs) {
+  const until = Date.now() + deadlineMs;
+  let last = null;
+  for (;;) {
+    try { return await once(op, payload, ANSWER_MS); }
+    catch (e) {
+      last = e;
+      if (Date.now() >= until) throw last;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+}
+
 // Ask once. If nothing answers, find out why before saying anything: missing task, disabled task and a helper that
 // dies on start look identical from a socket, and they need different sentences in the UI.
 async function request(op, payload = {}) {
@@ -84,7 +101,7 @@ async function request(op, payload = {}) {
     if (!await startTask()) {
       return { ok: false, state: 'helper-task-failed', error: 'The REDLINE helper task exists but could not be started. Re-enable "REDLINE Helper" in Task Scheduler, or reinstall REDLINE.' };
     }
-    try { return shape(await once(op, payload, ANSWER_MS)); }
+    try { return shape(await onceRetry(op, payload, START_MS)); }
     catch (second) {
       return { ok: false, state: 'helper-did-not-start', error: 'The REDLINE helper did not answer after being started. The log is in ' + LOG_PATH + '.' };
     }

@@ -83,7 +83,8 @@ $tok = @(
   '  }',
   '}'
 )
-Add-Type -TypeDefinition ($tok -join "`n")
+try { Add-Type -TypeDefinition ($tok -join "`n") -ErrorAction Stop }
+catch { Write-Output "ADDTYPE-ERROR: $($_.Exception.Message)" }
 function Name($rid) {
   switch ($rid) { 4096 { 'Low (4096)' } 8192 { 'Medium (8192)' } 12288 { 'High (12288)' } 16384 { 'System (16384)' } default { "unknown ($rid)" } }
 }
