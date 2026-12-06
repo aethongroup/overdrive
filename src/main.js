@@ -28,6 +28,39 @@ function permState(kind, key) {
 }
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
 if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'); // same id as the installer, so toast notifications work
+
+// --- render mode -----------------------------------------------------------------------------------
+// Chromium 33's GPU process cannot start under its sandbox on some Windows images (Windows Server, VMs): the
+// app dies at launch with "GPU process isn't usable" and exit code 0x80000003 before anything paints. Nothing
+// inside a dying process can react to that, so a watchdog outside it notices the death and starts the app once
+// more in software rendering. The choice is remembered in the profile, so later starts go straight to software
+// instead of paying the crash again, and a machine whose GPU process does start never enters this path.
+const RENDER_MODE_FILE = path.join(app.getPath('userData'), 'render-mode.json');
+const RENDER_OK_FILE = path.join(app.getPath('userData'), 'render-ok');
+function rememberedSoftware() {
+  try { const m = JSON.parse(fs.readFileSync(RENDER_MODE_FILE, 'utf8')); return m && m.mode === 'software' ? m : null; } catch { return null; }
+}
+const SOFTWARE = rememberedSoftware();
+const RENDER_MODE = SOFTWARE ? 'software' : 'hardware';
+// Software rendering still launches a GPU process in current Chromium, so it needs its sandbox off as well;
+// only that process's sandbox is dropped, the renderer keeps its own.
+if (SOFTWARE) { app.commandLine.appendSwitch('disable-gpu'); app.commandLine.appendSwitch('disable-gpu-sandbox'); }
+function markPainted() { try { fs.writeFileSync(RENDER_OK_FILE, new Date().toISOString()); } catch { /* read-only profile */ } }
+function startRenderWatchdog() {
+  if (process.platform !== 'win32') return; // the crash class is Windows-only, and nothing else pays for a helper
+  try {
+    const d = app.getPath('userData');
+    fs.mkdirSync(d, { recursive: true });
+    const script = path.join(d, 'render-watchdog.js');
+    fs.copyFileSync(path.join(__dirname, 'render-watchdog.js'), script);
+    try { fs.unlinkSync(RENDER_OK_FILE); } catch { /* nothing painted yet */ }
+    const wd = require('child_process').spawn(process.execPath,
+      [script, String(process.pid), RENDER_OK_FILE, RENDER_MODE_FILE, RENDER_MODE, process.execPath, ...process.argv.slice(1)],
+      { env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }), detached: true, stdio: 'ignore' });
+    wd.unref();
+    trace('render-mode ' + RENDER_MODE + (SOFTWARE ? ' (remembered: ' + (SOFTWARE.reason || 'unknown') + ')' : '') + ' watchdog=' + wd.pid);
+  } catch (e) { trace('render-mode ' + RENDER_MODE + ' watchdog-failed ' + ((e && e.message) || e)); }
+}
 // One running copy only: two copies would fight over the PresentMon session and the global shortcuts.
 // A login start passes --hidden (Windows/Linux) or reports wasOpenedAtLogin (macOS): the app then stays in the tray
 // and shows no window, so signing in does not put a monitor in the middle of the screen. A manual launch shows it.
@@ -36,6 +69,7 @@ const START_HIDDEN = process.argv.includes('--hidden') ||
   (process.platform === 'darwin' && (() => { try { return !!app.getLoginItemSettings().wasOpenedAtLogin; } catch { return false; } })());
 const gotLock = app.requestSingleInstanceLock();
 trace('boot lock=' + gotLock + ' hidden=' + START_HIDDEN);
+if (gotLock) startRenderWatchdog();
 if (!gotLock) app.quit();
 else app.on('second-instance', () => { trace('second-instance'); openWindow(); });
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
@@ -122,6 +156,7 @@ function showLaunch(onDone) {
   launchWin.loadFile(path.join(__dirname, 'ui', 'launch.html'), { query: { src: '../media/' + mediaName, still: '../media/' + stillName } });
   launchWin.once('ready-to-show', () => {
     if (!launchWin || launchWin.isDestroyed()) return;
+    markPainted();
     launchWin.setBounds(bounds); // some Linux setups ignore fullscreen; the bounds still cover the screen
     launchWin.show();
   });
@@ -139,7 +174,7 @@ function createWindow() {
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
-  win.once('ready-to-show', () => { winPainted = true; trace('window-painted wanted=' + winWanted); if (winWanted) showWin(); });
+  win.once('ready-to-show', () => { winPainted = true; markPainted(); trace('window-painted wanted=' + winWanted); if (winWanted) showWin(); });
   trace('window-created');
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });

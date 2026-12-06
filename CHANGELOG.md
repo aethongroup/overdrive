@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.2 - starting on a machine where the GPU process cannot start
+
+### Fixed
+- **REDLINE no longer dies a second into launch on machines where Chromium's GPU process cannot start.** On some Windows images (Windows Server, virtual machines) that process fails to launch and the whole app exits with no window and no message: stderr says "GPU process isn't usable. Goodbye." and the exit code is 0x80000003. REDLINE now watches its own start from outside the process, and if it dies before anything paints it starts once more in software rendering and remembers that choice, so the next start goes straight to software instead of crashing again. A machine whose GPU process starts normally never enters that path, and `startup.log` records which path ran.
+- The renderer keeps its sandbox in both paths. Only the GPU process's own sandbox is dropped in software mode, because current Chromium still launches a GPU process for software rendering.
+
+### Note
+- On a machine that needs the fallback, REDLINE runs in software rendering: heavier on the CPU, and the overlay can look less smooth. Every other machine behaves exactly as before.
+
 ## 0.8.1 - tray
 
 ### Added
