@@ -52,6 +52,6 @@
 ; app still works, the two privileged controls report the named state, and the user is not left with a broken
 ; installer over a feature they may not use.
 !macro customInstall
-  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task.ps1" -Exe "$INSTDIR\REDLINE.exe" -User "$%USERDOMAIN%\$USERNAME"' $1
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task.ps1" -Exe "$INSTDIR\REDLINE.exe" -User "$%USERDOMAIN%\$%USERNAME%"' $1
   DetailPrint "REDLINE helper task: exit $1"
 !macroend

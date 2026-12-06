@@ -9,12 +9,14 @@
 # in that folder could be a replaced executable.
 param(
   [Parameter(Mandatory = $true)][string]$Exe,
-  [Parameter(Mandatory = $true)][string]$User,
+  # Defaults to whoever is running this, which for the installer is the installing user.
+  [string]$User = '',
   # Only for testing the script outside a packaged app: an installed REDLINE.exe knows its own app, a bare
   # electron.exe needs the folder. Empty in the installer, where the action is just the exe and the flag.
   [string]$AppPath = ''
 )
 $ErrorActionPreference = 'Stop'
+if (-not $User) { $User = "$env:USERDOMAIN\$env:USERNAME" }
 $dir = Join-Path $env:ProgramData 'REDLINE'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $result = Join-Path $dir 'install-result.txt'
