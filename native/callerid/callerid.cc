@@ -14,14 +14,54 @@
 #include <node_buffer.h>
 #include <uv.h>
 #include <windows.h>
+#include <aclapi.h>
 #include <io.h>
 #include <fcntl.h>
 #include <string>
+#include <vector>
 
 namespace {
 
 inline double HandleToNumber(HANDLE h) { return static_cast<double>(reinterpret_cast<intptr_t>(h)); }
 inline HANDLE NumberToHandle(double n) { return reinterpret_cast<HANDLE>(static_cast<intptr_t>(n)); }
+
+// The pipe is for the installing user only. The caller check on top of this is the real gate; this is the wall
+// behind it, so another local account cannot even open the pipe to try.
+struct PipeSecurity {
+  SECURITY_ATTRIBUTES sa = {};
+  PSECURITY_DESCRIPTOR sd = nullptr;
+  PACL acl = nullptr;
+  std::vector<BYTE> tokenUser;
+
+  bool Build() {
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) return false;
+    DWORD len = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &len);
+    tokenUser.resize(len);
+    bool ok = GetTokenInformation(token, TokenUser, tokenUser.data(), len, &len) != 0;
+    CloseHandle(token);
+    if (!ok) return false;
+
+    EXPLICIT_ACCESSW ea = {};
+    ea.grfAccessPermissions = GENERIC_ALL;
+    ea.grfAccessMode = SET_ACCESS;
+    ea.grfInheritance = NO_INHERITANCE;
+    ea.Trustee.TrusteeForm = TRUSTEE_IS_SID;
+    ea.Trustee.TrusteeType = TRUSTEE_IS_USER;
+    ea.Trustee.ptstrName = reinterpret_cast<LPWSTR>(reinterpret_cast<TOKEN_USER*>(tokenUser.data())->User.Sid);
+    if (SetEntriesInAclW(1, &ea, nullptr, &acl) != ERROR_SUCCESS) return false;
+
+    sd = static_cast<PSECURITY_DESCRIPTOR>(LocalAlloc(LPTR, SECURITY_DESCRIPTOR_MIN_LENGTH));
+    if (!sd) return false;
+    if (!InitializeSecurityDescriptor(sd, SECURITY_DESCRIPTOR_REVISION)) return false;
+    if (!SetSecurityDescriptorDacl(sd, TRUE, acl, FALSE)) return false;
+    sa.nLength = sizeof(sa);
+    sa.lpSecurityDescriptor = sd;
+    sa.bInheritHandle = FALSE;
+    return true;
+  }
+};
 
 void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
@@ -36,10 +76,15 @@ void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (len > 1) MultiByteToWideChar(CP_UTF8, 0, s, -1, &wname[0], len);
   // Deliberately not FILE_FLAG_OVERLAPPED: every call blocks on a pool thread, so overlapped I/O would only add
   // state to get wrong. One client at a time, one request at a time.
+  PipeSecurity security;
+  if (!security.Build()) {
+    isolate->ThrowException(v8::Exception::Error(v8::String::NewFromUtf8Literal(isolate, "could not build the pipe ACL")));
+    return;
+  }
   HANDLE h = CreateNamedPipeW(wname.c_str(),
                               PIPE_ACCESS_DUPLEX,
                               PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
-                              1, 65536, 65536, 0, nullptr);
+                              1, 65536, 65536, 0, &security.sa);
   args.GetReturnValue().Set(h == INVALID_HANDLE_VALUE ? 0 : HandleToNumber(h));
 }
 
