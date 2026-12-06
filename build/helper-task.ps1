@@ -22,6 +22,9 @@ try {
   $json = '{"appPath":"' + $Exe.Replace('\', '\\') + '"}'
   Set-Content -Path (Join-Path $dir 'helper.json') -Value $json -Encoding UTF8
 
+  # A task starts in the system folder, not in the folder it was registered from, so a relative app path would
+  # point at nothing. Resolve it here rather than trusting the caller.
+  if ($AppPath) { $AppPath = (Resolve-Path -Path $AppPath -ErrorAction Stop).Path }
   $arguments = if ($AppPath) { '"' + $AppPath + '" --redline-helper' } else { '--redline-helper' }
   $action = New-ScheduledTaskAction -Execute $Exe -Argument $arguments
   $principal = New-ScheduledTaskPrincipal -UserId $User -RunLevel Highest -LogonType Interactive

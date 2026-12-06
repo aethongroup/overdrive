@@ -29,7 +29,7 @@ jobs:
           $log = @()
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Encoding utf8 }
           Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
-          $reg = (& "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $electron -User $user -AppPath '.' 2>&1 | Out-String).Trim()
+          $reg = (& "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $electron -User $user -AppPath (Get-Location).Path 2>&1 | Out-String).Trim()
           W "register script: exit=$LASTEXITCODE $reg"
           $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
           W "task exists: $([bool]$task)"
