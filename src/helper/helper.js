@@ -144,5 +144,10 @@ async function serve() {
   }
 }
 
+// Recorded once at startup, because "the task ran the helper elevated" is otherwise an assumption: net session
+// succeeds only with administrator rights.
+let elevated = false;
+try { require('child_process').execFileSync('net', ['session'], { stdio: 'ignore', timeout: 4000 }); elevated = true; } catch { elevated = false; }
+log({ event: 'start', elevated, pipe: PIPE, exe: process.execPath, pid: process.pid });
 console.log('redline-helper listening on ' + PIPE);
 serve().catch((e) => { console.error('helper stopped: ' + ((e && e.message) || e)); process.exit(4); });

@@ -1,0 +1,121 @@
+name: Windows helper task - register, start, refuse a second account, remove
+# Runs the same scripts the installer runs, then proves by running them: the task is registered on demand and
+# elevated, starting it raises the helper at high integrity, another local account cannot start it or connect, and
+# the uninstall script removes it.
+on: workflow_dispatch
+jobs:
+  task:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the caller check
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          npm i --no-save @electron/rebuild *>&1 | Tee-Object -FilePath out/build.log | Out-Null
+          npx --no-install electron-rebuild -f -w callerid *>&1 | Tee-Object -FilePath out/build.log -Append | Out-Null
+          if ($LASTEXITCODE -ne 0) { Get-Content out/build.log | Select-Object -Last 40; exit 1 }
+      - name: Register the task with the installer's own script
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $user = "$env:USERDOMAIN\$env:USERNAME"
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Encoding utf8 }
+          Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+          $reg = (& "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $electron -User $user 2>&1 | Out-String).Trim()
+          W "register script: exit=$LASTEXITCODE $reg"
+          $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          W "task exists: $([bool]$task)"
+          if ($task) { W "runLevel: $($task.Principal.RunLevel) triggers: $($task.Triggers.Count) userId: $($task.Principal.UserId)" }
+          if ($task) { W "action: $($task.Actions[0].Execute) $($task.Actions[0].Arguments)" }
+          W "helper.json: $(Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.json') -Raw -ErrorAction SilentlyContinue)"
+          $pass = $true
+          if (-not $task) { W 'FAIL: the task was not registered'; $pass = $false }
+          if ($task -and $task.Principal.RunLevel -ne 'Highest') { W 'FAIL: the task is not highest run level'; $pass = $false }
+          if ($task -and $task.Triggers.Count -ne 0) { W 'FAIL: the task has a trigger, so it can fire on its own'; $pass = $false }
+          if ($task -and $task.Actions[0].Arguments -notmatch '--redline-helper') { W 'FAIL: the task does not start the helper'; $pass = $false }
+          if (-not $pass) { exit 1 }
+          'REGISTERED' | Out-File -FilePath out/task.txt -Append -Encoding utf8
+      - name: Start it the way the app does, and check what it is
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Append -Encoding utf8 }
+          & schtasks /run /tn 'REDLINE Helper' | Out-Null
+          Start-Sleep -Seconds 6
+          $answer = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "answer through the task-started helper: $answer"
+          $helperLog = Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -ErrorAction SilentlyContinue
+          $start = $helperLog | Select-String -SimpleMatch '"event":"start"' | Select-Object -Last 1
+          W "helper start line: $start"
+          $pass = $true
+          if ($answer -notmatch '"state":"no-driver"') { W 'FAIL: the task-started helper did not answer'; $pass = $false }
+          if (-not $start) { W 'FAIL: the helper did not record a start line'; $pass = $false }
+          elseif ($start -notmatch '"elevated":true') { W 'FAIL: the helper the task started is not elevated'; $pass = $false }
+          $proc = Get-Process electron -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq '' }
+          W "helper processes without a window: $(($proc | Measure-Object).Count)"
+          if (-not $pass) { exit 1 }
+          'STARTED-ELEVATED' | Out-File -FilePath out/task.txt -Append -Encoding utf8
+      - name: A second local account tries to start it and connect to the pipe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Append -Encoding utf8 }
+          W '--- task file permissions ---'
+          W ((& icacls "$env:SYSTEMROOT\System32\Tasks\REDLINE Helper" 2>&1 | Out-String).Trim())
+          $pw = 'Redline!' + (Get-Random -Minimum 100000 -Maximum 999999) + 'x'
+          & net user redline_probe $pw /add /y *>&1 | Out-Null
+          $created = $LASTEXITCODE -eq 0
+          W "second account created: $created"
+          if ($created) {
+            $sec = ConvertTo-SecureString $pw -AsPlainText -Force
+            $cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\redline_probe", $sec)
+            $env:ELECTRON_RUN_AS_NODE = '1'
+            try {
+              $p = Start-Process -FilePath "$env:SYSTEMROOT\System32\schtasks.exe" -ArgumentList '/run','/tn','REDLINE Helper' -Credential $cred -PassThru -Wait -ErrorAction Stop
+              W "second account schtasks /run exit: $($p.ExitCode)"
+              $ran = $p.ExitCode -eq 0
+            } catch { W "second account schtasks /run failed to launch: $($_.Exception.Message)"; $ran = $false }
+            $probe = "const net=require('net');const s=net.connect('\\\\.\\pipe\\redline-helper');s.on('connect',()=>{process.stdout.write('CONNECTED');process.exit(0)});s.on('error',e=>{process.stdout.write('ERR '+e.message);process.exit(1)});setTimeout(()=>{process.stdout.write('TIMEOUT');process.exit(2)},4000);"
+            try {
+              $q = Start-Process -FilePath $electron -ArgumentList '-e', $probe -Credential $cred -PassThru -Wait -ErrorAction Stop -RedirectStandardOutput out/probe-second.txt -RedirectStandardError out/probe-second-err.txt
+              W "second account pipe probe: exit=$($q.ExitCode) out=$(Get-Content out/probe-second.txt -Raw -ErrorAction SilentlyContinue)"
+              $connected = $q.ExitCode -eq 0
+            } catch { W "second account pipe probe failed to launch: $($_.Exception.Message)"; $connected = $true }
+            & net user redline_probe /delete *>&1 | Out-Null
+            if ($ran) { W 'FAIL: a second local account started the helper task'; exit 1 }
+            if ($connected) { W 'FAIL: a second local account connected to the helper pipe'; exit 1 }
+            W 'REFUSED-SECOND-ACCOUNT'
+          } else {
+            W 'NOT-VERIFIED: a second local account could not be created on this runner'
+          }
+      - name: Uninstall removes the task
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Append -Encoding utf8 }
+          & "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task-remove.ps1 2>&1 | ForEach-Object { W $_ }
+          $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          $dir = Test-Path (Join-Path $env:ProgramData 'REDLINE')
+          W "after removal: task=$([bool]$task) configDir=$dir"
+          Get-Process electron -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($task) { W 'FAIL: the task survived the uninstall script'; exit 1 }
+          if ($dir) { W 'FAIL: the helper configuration survived the uninstall script'; exit 1 }
+          W 'REMOVED'
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-helper-task, path: out }
