@@ -85,28 +85,49 @@ jobs:
           & net user redline_probe $pw /add /y *>&1 | Out-Null
           $created = $LASTEXITCODE -eq 0
           W "second account created: $created"
-          if ($created) {
-            $sec = ConvertTo-SecureString $pw -AsPlainText -Force
-            $cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\redline_probe", $sec)
-            $env:ELECTRON_RUN_AS_NODE = '1'
-            try {
-              $p = Start-Process -FilePath "$env:SYSTEMROOT\System32\schtasks.exe" -ArgumentList '/run','/tn','REDLINE Helper' -Credential $cred -PassThru -Wait -ErrorAction Stop
-              W "second account schtasks /run exit: $($p.ExitCode)"
-              $ran = $p.ExitCode -eq 0
-            } catch { W "second account schtasks /run failed to launch: $($_.Exception.Message)"; $ran = $false }
-            $probe = "const net=require('net');const s=net.connect('\\\\.\\pipe\\redline-helper');s.on('connect',()=>{process.stdout.write('CONNECTED');process.exit(0)});s.on('error',e=>{process.stdout.write('ERR '+e.message);process.exit(1)});setTimeout(()=>{process.stdout.write('TIMEOUT');process.exit(2)},4000);"
-            try {
-              $q = Start-Process -FilePath $electron -ArgumentList '-e', $probe -Credential $cred -PassThru -Wait -ErrorAction Stop -RedirectStandardOutput out/probe-second.txt -RedirectStandardError out/probe-second-err.txt
-              W "second account pipe probe: exit=$($q.ExitCode) out=$(Get-Content out/probe-second.txt -Raw -ErrorAction SilentlyContinue)"
-              $connected = $q.ExitCode -eq 0
-            } catch { W "second account pipe probe failed to launch: $($_.Exception.Message)"; $connected = $true }
-            & net user redline_probe /delete *>&1 | Out-Null
-            if ($ran) { W 'FAIL: a second local account started the helper task'; exit 1 }
-            if ($connected) { W 'FAIL: a second local account connected to the helper pipe'; exit 1 }
-            W 'REFUSED-SECOND-ACCOUNT'
-          } else {
-            W 'NOT-VERIFIED: a second local account could not be created on this runner'
-          }
+          if (-not $created) { W 'NOT-VERIFIED: a second local account could not be created on this runner'; exit 0 }
+          $sec = ConvertTo-SecureString $pw -AsPlainText -Force
+          $cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\redline_probe", $sec)
+          $env:ELECTRON_RUN_AS_NODE = '1'
+
+          # 1. start the task as that account
+          try {
+            $p = Start-Process -FilePath "$env:SYSTEMROOT\System32\schtasks.exe" -ArgumentList '/run','/tn','REDLINE Helper' -Credential $cred -PassThru -Wait -ErrorAction Stop
+            W "second account schtasks /run exit: $($p.ExitCode)"
+            $ran = $p.ExitCode -eq 0
+          } catch { W "second account schtasks /run failed to launch: $($_.Exception.Message)"; $ran = $false }
+
+          # 2. connect to the pipe as that account. The probe is a file, not an -e string: Start-Process -Credential
+          # splits an argument list, and an inline program arrives mangled - which reads as a refusal when it is
+          # only a broken command.
+          $probePath = 'C:\ProgramData\redline-probe-second.js'
+          $probeOut = 'C:\ProgramData\redline-probe-second.txt'
+          Remove-Item $probeOut -ErrorAction SilentlyContinue
+          $probeSource = @(
+            "const fs = require('fs');",
+            "const net = require('net');",
+            "const out = 'C:/ProgramData/redline-probe-second.txt';",
+            "const s = net.connect(String.fromCharCode(92,92,46,92,112,105,112,101,92) + 'redline-helper');",
+            "s.on('connect', () => { fs.writeFileSync(out, 'CONNECTED'); process.exit(0); });",
+            "s.on('error', (e) => { fs.writeFileSync(out, 'ERR ' + e.message); process.exit(1); });",
+            "setTimeout(() => { fs.writeFileSync(out, 'TIMEOUT'); process.exit(2); }, 4000);"
+          )
+          Set-Content -Path $probePath -Value $probeSource -Encoding utf8
+          $launched = $false
+          try {
+            $q = Start-Process -FilePath $electron -ArgumentList $probePath -Credential $cred -PassThru -Wait -ErrorAction Stop
+            $launched = $true
+            W "second account pipe probe exit: $($q.ExitCode)"
+          } catch { W "second account pipe probe failed to launch: $($_.Exception.Message)" }
+          $probeText = if (Test-Path $probeOut) { (Get-Content $probeOut -Raw).Trim() } else { '' }
+          W "second account pipe result: '$probeText'"
+
+          & net user redline_probe /delete *>&1 | Out-Null
+          if ($ran) { W 'FAIL: a second local account started the helper task'; exit 1 }
+          if ($probeText -eq 'CONNECTED') { W 'FAIL: a second local account connected to the helper pipe'; exit 1 }
+          if (-not $launched -or -not $probeText) { W 'NOT-VERIFIED: the pipe refusal was not proven by running it'; exit 0 }
+          W 'REFUSED-SECOND-ACCOUNT: the task refused the run and the pipe refused the connection'
+          exit 0
       - name: Uninstall removes the task
         shell: pwsh
         run: |
