@@ -35,7 +35,7 @@ jobs:
           $existing = $null
           try { $existing = Invoke-RestMethod -Headers $H "$api/releases/tags/$tag" } catch { $existing = $null }
           if ($existing) { throw "release $tag already exists (id $($existing.id)); a version number is used once" }
-          $body = @{ tag_name = $tag; name = "REDLINE $tag"; draft = $true; target_commitish = $env:GITHUB_SHA;
+          $body = @{ tag_name = $tag; name = "REDLINE $tag"; draft = $true; prerelease = $true; target_commitish = $env:GITHUB_SHA;
                      body = "Windows: the privileged helper (power limit and clock lock without running the app as administrator). Built from $env:GITHUB_SHA. Unsigned." } | ConvertTo-Json
           $rel = Invoke-RestMethod -Method Post -Uri "$api/releases" -Headers $H -Body $body -ContentType 'application/json'
           "release: draft id=$($rel.id) tag=$tag" | Out-File out/install.txt -Append -Encoding utf8
@@ -207,7 +207,10 @@ jobs:
           $r = Get-Content out/release.json -Raw | ConvertFrom-Json
           $H = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json' }
           $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY"
-          $null = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($r.id)" -Headers $H -Body (@{ draft = $false } | ConvertTo-Json) -ContentType 'application/json'
+          # Published as a prerelease on purpose: this gate proves the Windows installer, and 0.8.7 stays the release
+          # the download page shows until the other platforms are built from this tag. The bytes are public and
+          # installable either way, which is what "gate what you publish" needs.
+          $null = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($r.id)" -Headers $H -Body (@{ draft = $false; prerelease = $true } | ConvertTo-Json) -ContentType 'application/json'
           Start-Sleep -Seconds 5
           $pub = Invoke-RestMethod -Headers $H "$api/releases/tags/$($r.tag)"
           $pa = $pub.assets | Where-Object { $_.name -eq $r.name } | Select-Object -First 1
