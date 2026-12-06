@@ -155,9 +155,26 @@ One lesson from that run: the first version of the refusal was correct and invis
 with the answer still buffered and the client's own write failed with EPIPE before it read the reply. The answer is
 now flushed before the close. A refusal nobody can read is a support ticket, not a security control.
 
+## Piece 2, measured on the runner
+
+Run 47616832281, commit ea72d1a, all green:
+
+- registration from `build/helper-task.ps1` (the installer's own script): `runLevel=Highest triggers=0
+  user=runneradmin`, action `electron.exe <app> --redline-helper`, config written with the app path.
+- started with `schtasks /run`: the helper booted, its start line says `elevated:true` (measured with
+  `net session`), and it answered `state:no-driver` - it reached the driver path.
+- a second local account: `schtasks /run` exit 1, and the pipe answered
+  `ERR connect EPERM \.\pipeedline-helper`. The task file's ACL is `runneradmin:(R)`, Administrators and
+  SYSTEM full, nothing else.
+- the uninstall script: `task=False configDir=False`.
+
+Three failures the run found, each a check that failed for the wrong reason and looked like a real result:
+a scheduled task starts in the system folder, so a relative app path pointed at nothing; Windows PowerShell 5.1
+writes a BOM with `-Encoding UTF8`, which made a correct config unreadable; and a probe passed as an `-e` string
+through `Start-Process -Credential` arrived mangled into a syntax error, which is indistinguishable from a refusal
+until you read the error text.
+
 ## Piece 2, what is left
 
-Proven above: the pipe, the caller check, the two operations, the third-operation refusal, fail-closed startup.
-Not built yet: the scheduled task with highest privileges (created by the installer, started on demand, not
-startable by another local account, removed on uninstall), the pipe ACL restricted to the installing user, and
-wiring the app's two controls to the helper with the unavailable state from Piece 3.
+The app showing the named state in the UI, and a built installer proving the NSIS hook registers the task at
+install and removes it at uninstall. The scripts are proven; the hook that calls them is not.
