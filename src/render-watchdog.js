@@ -24,6 +24,11 @@ try { fs.writeFileSync(modePath, JSON.stringify({ mode: 'software', reason: 'die
 catch (e) { log('render-watchdog: cannot record the render mode: ' + e.message); process.exit(0); }
 log('render-watchdog: the app died before its first paint, starting it again in software rendering');
 sleep(1500);
-try { spawn(exe, appArgs, { detached: true, stdio: 'ignore' }).unref(); }
+// This helper runs as plain Node because ELECTRON_RUN_AS_NODE=1 is in its environment, and spawn inherits
+// that environment: without stripping the variable the "relaunched" app is plain Node with no script, which
+// starts and exits silently. The measured symptom was a relaunch that logged nothing and left no process.
+const env = Object.assign({}, process.env);
+delete env.ELECTRON_RUN_AS_NODE;
+try { spawn(exe, appArgs, { detached: true, stdio: 'ignore', env }).unref(); }
 catch (e) { log('render-watchdog: relaunch failed: ' + e.message); }
 process.exit(0);
