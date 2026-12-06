@@ -8,7 +8,7 @@ const net = require('net');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { callerFor, available, loadError } = require('./caller');
+const { callerFor, createPipe, accept, available, loadError } = require('./caller');
 
 const PIPE = '\\\\.\\pipe\\redline-helper';
 const DATA = process.env.PROGRAMDATA || 'C:\\ProgramData';
@@ -64,8 +64,8 @@ const OPS = {
   }
 };
 
-function handle(socket) {
-  const who = callerFor(socket);
+function handle(socket, handleNumber) {
+  const who = callerFor(handleNumber);
   const cfg = config();
   if (!who.ok) { log({ event: 'refused', reason: who.reason }); socket.end(JSON.stringify({ ok: false, reason: who.reason }) + '\n'); return; }
   if (!cfg || !cfg.appPath) { log({ event: 'refused', reason: 'no-config', caller: who.image }); socket.end(JSON.stringify({ ok: false, reason: 'helper not configured' }) + '\n'); return; }
@@ -97,5 +97,24 @@ function handle(socket) {
 
 if (process.platform !== 'win32') { console.error('the helper is Windows only'); process.exit(2); }
 if (!available()) { console.error('refusing to start: the caller check did not load (' + loadError + ')'); process.exit(3); }
-const server = net.createServer(handle);
-server.listen(PIPE, () => console.log('redline-helper listening on ' + PIPE));
+
+// One connection at a time, and a fresh pipe instance for each: the handle that comes back is the one the client
+// is connected to, which is what makes the caller check mean anything. There is no listening socket to fall back
+// on - if the pipe cannot be created, the helper stops rather than serving unverified callers.
+async function serve() {
+  for (;;) {
+    const pipe = createPipe(PIPE);
+    if (!pipe) { console.error('refusing to serve: the helper pipe could not be created'); process.exit(3); }
+    let handleNumber;
+    try { handleNumber = await accept(pipe); }
+    catch (e) { console.error('accept failed: ' + ((e && e.message) || e)); continue; }
+    const socket = new net.Socket({ fd: handleNumber });
+    socket.on('error', (e) => { log({ event: 'socket-error', error: (e && e.message) || String(e) }); });
+    await new Promise((resolve) => {
+      socket.on('close', resolve);
+      handle(socket, handleNumber);
+    });
+  }
+}
+console.log('redline-helper listening on ' + PIPE);
+serve().catch((e) => { console.error('helper stopped: ' + ((e && e.message) || e)); process.exit(4); });

@@ -1,5 +1,9 @@
 // Who is on the other end of this pipe. Fail closed: if the native module is missing or errors, every request is
 // refused. A helper that silently trusts the caller when its check cannot load is worse than no helper.
+//
+// The pipe itself is created and accepted by the addon, so the handle the process id is read from is the very
+// handle the client is connected to. Node's own descriptor for a pipe is not the Win32 handle, and asking about
+// the wrong one answers "nobody".
 const path = require('path');
 let native = null, loadError = null;
 try { native = require('callerid'); }
@@ -8,11 +12,22 @@ catch (e1) {
   catch (e2) { loadError = (e1 && e1.message) || String(e1); }
 }
 
-function callerFor(socket) {
+function createPipe(name) {
+  if (!native) return 0;
+  try { return native.createPipe(name); } catch { return 0; }
+}
+
+function accept(handle) {
+  if (!native) return Promise.reject(new Error('caller-check-unavailable: ' + (loadError || 'not loaded')));
+  return Promise.resolve(native.accept(handle));
+}
+
+// The argument is the connected pipe handle, not a socket and not a file descriptor.
+function callerFor(handle) {
   if (!native) return { ok: false, reason: 'caller-check-unavailable: ' + (loadError || 'not loaded') };
   let pid = 0, image = '';
   try {
-    pid = native.clientPid(socket._handle ? socket._handle.fd : -1);
+    pid = native.clientPid(handle);
     if (!pid) return { ok: false, reason: 'caller-pid-unknown' };
     image = native.imagePath(pid);
   } catch (e) {
@@ -22,4 +37,4 @@ function callerFor(socket) {
   return { ok: true, pid, image };
 }
 
-module.exports = { callerFor, available: () => !!native, loadError };
+module.exports = { callerFor, createPipe, accept, available: () => !!native, loadError };
