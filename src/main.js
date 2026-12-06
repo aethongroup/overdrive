@@ -30,11 +30,23 @@ if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); //
 if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'); // same id as the installer, so toast notifications work
 // One running copy only: two copies would fight over the PresentMon session and the global shortcuts.
 const gotLock = app.requestSingleInstanceLock();
+trace('boot lock=' + gotLock);
 if (!gotLock) app.quit();
-else app.on('second-instance', () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
+else app.on('second-instance', () => { trace('second-instance'); if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
 const dir = () => app.getPath('userData');
+// Startup trace: one line per stage in userData/startup.log, so a machine where the window never appears can be
+// diagnosed from the file instead of guessed at. Append-only, capped, and never allowed to stop the app starting.
+function trace(stage) {
+  try {
+    const d = app.getPath('userData');
+    const f = path.join(d, 'startup.log');
+    try { if (fs.statSync(f).size > 65536) fs.writeFileSync(f, ''); } catch { /* no file yet */ }
+    fs.mkdirSync(d, { recursive: true });
+    fs.appendFileSync(f, `${new Date().toISOString()} ${stage} ${app.isPackaged ? 'packaged' : 'dev'}\n`);
+  } catch { /* a read-only profile must never stop the app from starting */ }
+}
 const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
 const sfile = () => path.join(dir(), 'settings.json');
 // Settings are read from disk once and cached (the main loop asks for them every second).
@@ -84,6 +96,7 @@ function launchMedia() {
 let launchWin = null;
 function showLaunch(onDone) {
   const media = launchMedia();
+  trace('launch-film ' + (!media ? 'no-media' : launchSeen() ? 'already-seen' : 'playing'));
   if (!media || launchSeen()) { onDone(); return; }
   let finished = false;
   const finishLaunch = () => {
@@ -114,13 +127,14 @@ function showLaunch(onDone) {
 // The window is shown only once the page has painted its first frame (ready-to-show), never before.
 // A window mapped earlier shows the platform's blank window background first, which reads as a white flash on open.
 let winPainted = false, winWanted = false;
-function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); }
+function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); trace('window-shown'); } }
 function createWindow() {
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
-  win.once('ready-to-show', () => { winPainted = true; if (winWanted) showWin(); });
+  win.once('ready-to-show', () => { winPainted = true; trace('window-painted wanted=' + winWanted); if (winWanted) showWin(); });
+  trace('window-created');
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
   win.on('maximize', () => send('win-state', true));
@@ -253,6 +267,7 @@ function startDemo() {
   setInterval(() => { const now = Date.now(); for (let i = 0; i < 70; i++) { const spike = Math.random() < 0.03; tr.push('DemoGame.exe', spike ? 18 + Math.random() * 14 : 6.5 + Math.random() * 2.5, now - (70 - i) * 7); } lastFps = tr.read(now); lastFpsAt = now; }, 500);
 }
 if (gotLock) app.whenReady().then(() => {
+  trace('ready');
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   // Only the main window may call the backend (the overlay window never needs to).
@@ -318,7 +333,7 @@ if (gotLock) app.whenReady().then(() => {
   handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
   createWindow();
   showLaunch(() => {
-    winWanted = true;
+    winWanted = true; trace('launch-done painted=' + winPainted);
     if (winPainted) showWin();
     else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
   });
