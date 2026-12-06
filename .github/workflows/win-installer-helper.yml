@@ -218,6 +218,45 @@ jobs:
           if ($dir) { W 'FAIL: the helper config survived the uninstall'; exit 1 }
           if ($app) { W 'FAIL: the install folder survived the uninstall'; exit 1 }
           W 'UNINSTALLED-CLEAN'
+
+          # Twenty fresh installs of the bytes that were uploaded, using the same harness that produced the crash rate
+          # on 0.8.7 and 0.8.8 (3 of 20 and 6 of 20). A fresh install is the path that used to die, so the install
+          # location registry value is deleted before every run: this must not accidentally test the upgrade path.
+          function CleanFresh {
+            Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            $u = Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($u) { Start-Process -FilePath $u.FullName -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue; Start-Sleep -Seconds 4 }
+            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+            Remove-Item "$env:ProgramData\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Get-ChildItem 'HKCU:\Software' -ErrorAction SilentlyContinue |
+              Where-Object { $_.PSChildName -match '^\{[0-9A-Fa-f-]{36}\}$' -and (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).InstallLocation -like '*REDLINE*' } |
+              Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+          }
+          $crashExe = (Get-ChildItem out/from-release -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1).FullName
+          if (-not $crashExe) { W 'FAIL: no downloaded installer to crash-test'; exit 1 }
+          $crashes = 0
+          for ($i = 1; $i -le 20; $i++) {
+            CleanFresh
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath $crashExe -ArgumentList '/S' -PassThru
+            $null = $p | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+            $sw.Stop(); $p.Refresh()
+            $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
+            if ($code -eq -1073741819) { $crashes++ }
+            $installed = Test-Path "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe"
+            W ("crash-run {0,2}: exit={1,-12} {2,4}s installed={3}" -f $i, $code, [int]$sw.Elapsed.TotalSeconds, $installed)
+            if ($code -ne 0) {
+              Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
+                Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
+                  W ("  FAULT: " + (($_.Message -split [Environment]::NewLine | Where-Object { $_ -match 'Faulting module name|Exception code|Fault offset' }) -join ' | '))
+                }
+            }
+          }
+          W "TWENTY-FRESH-INSTALLS: $crashes of 20 crashed with 0xC0000005"
+          if ($crashes -gt 0) { W 'FAIL: the installer still crashes on a fresh install'; exit 1 }
           # Everything above ran against the bytes that were uploaded. Only now does the release stop being a draft.
           $r = Get-Content out/release.json -Raw | ConvertFrom-Json
           $H = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json' }

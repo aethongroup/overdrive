@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.9 - the installer stops crashing on a fresh install
+
+### Fixed
+- **A fresh install could die with an access violation.** In roughly one run in six the installer exited with
+  `0xC0000005` inside `System.dll`, the NSIS plugin, always at the same fault offset. It was the step that asks Windows
+  for the per-user Program Files folder: the answer was read with a fixed 2048-byte copy out of a buffer the size of
+  the path it holds, about 96 bytes, so whether it faulted depended on where the heap put that string. The installer now
+  writes the same default path before that step runs, and the call is never made. Measured on the published bytes:
+  0.8.7 crashed 3 of 20 installs and 0.8.8 crashed 6 of 20; this build is gated on twenty fresh installs with none.
+- **Upgrades were never affected.** The crash needed a machine with no previous REDLINE install: the upgrade path reads
+  the old location from the registry first and never reaches the call.
+
+### Changed
+- On a machine that has redirected the per-user Program Files folder, REDLINE now installs to the standard
+  `%LOCALAPPDATA%\Programs\REDLINE` instead of the redirected folder. That is the only behaviour this changes.
+
 ## 0.8.8 - power limit and clock lock come back, without the app running as administrator
 
 ### Changed
