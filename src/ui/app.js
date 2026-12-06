@@ -64,8 +64,10 @@ od.caps().then((c) => {
     if (ctl) ctl.hidden = !available;
     if (!available) { const m = $(msgId); if (m) { m.textContent = text; m.dataset.unavailable = '1'; } }
   };
+  // The power-limit card explains itself in plInfo, above. The clock-lock card has no such line, so without one it
+  // would be a heading over empty space - a card that says nothing is not a clean unavailable state either.
   unavailable('plCtl', 'plMsg', !!c.powerLimit, '');
-  unavailable('lkCtl', 'lkMsg', !!c.lockClocks, '');
+  unavailable('lkCtl', 'lkMsg', !!c.lockClocks, 'Needs an NVIDIA GPU. This PC does not have one.');
 });
 // Every way the privileged helper can be absent has its own sentence, and the card says which one it is. A
 // generic "Failed: unknown" tells the user nothing they can act on.
