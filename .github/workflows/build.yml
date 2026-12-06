@@ -13,23 +13,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
-      - name: Fetch PresentMon (MIT) for per-game FPS
-        shell: bash
+      # The vendor binaries and the packaging are one recipe (npm run dist:win), shared with the release gate, so a
+      # second copy of this logic cannot drift from it. It fails when a required runtime file is missing.
+      - name: Build the Windows installer
         env:
-          GH_TOKEN: ${{ github.token }}   # authenticated API call: anonymous calls from shared runner IPs hit the rate limit
-          ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}   # set the repo variable to 1 to build without it on purpose
-        run: |
-          set -euo pipefail
-          mkdir -p vendor
-          url=$(gh api repos/GameTechDev/PresentMon/releases/latest --jq '.assets[].browser_download_url' | grep -iE 'PresentMon-.*x64\.exe$' | head -1 || true)
-          if [ -z "$url" ]; then
-            if [ "${ALLOW_NO_PRESENTMON:-}" = "1" ]; then echo "::warning::PresentMon not found; building WITHOUT per-game FPS"; exit 0; fi
-            echo "::error::PresentMon x64 asset not found (API limit or renamed asset). Per-game FPS would silently be missing."; exit 1
-          fi
-          curl -fsSL "$url" -o vendor/PresentMon.exe
-          [ "$(head -c2 vendor/PresentMon.exe)" = "MZ" ] || { echo "::error::downloaded PresentMon.exe is not a Windows executable"; exit 1; }
-          echo "PresentMon source: $url"; sha256sum vendor/PresentMon.exe   # the hash is in the log so a release can be audited later
-      - run: npm run dist
+          GH_TOKEN: ${{ github.token }}
+          ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}
+        run: npm run dist:win
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: dist/*.exe }
   linux:

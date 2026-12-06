@@ -1,0 +1,6 @@
+{
+  "why": "Files the packaged app needs at runtime but does not ship from source. The build fails when one is missing, because a build that quietly loses one still passes every test and only the user notices.",
+  "required": [
+    { "path": "vendor/PresentMon.exe", "minBytes": 200000, "mustBeExe": true, "why": "per-game FPS overlay; without it the app reports FPS as unavailable" }
+  ]
+}
