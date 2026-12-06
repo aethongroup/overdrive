@@ -1,0 +1,130 @@
+name: Windows fix check - gpu sandbox flag and the overlay itself
+on: workflow_dispatch
+jobs:
+  fix:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 0.8.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe'
+          $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          $red = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $red) { throw 'REDLINE not installed' }
+          "REDLINE_EXE=$($red.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Flag check and overlay test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -TypeDefinition @"
+          using System; using System.Text; using System.Runtime.InteropServices; using System.Collections.Generic;
+          public class W {
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr p);
+            public delegate bool EnumProc(IntPtr h, IntPtr p);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(System.Drawing.Point p);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr e);
+            public static List<string> All() {
+              var list = new List<string>();
+              EnumWindows((h, p) => {
+                if (!IsWindowVisible(h)) return true;
+                RECT r; GetWindowRect(h, out r);
+                var sb = new StringBuilder(256); GetWindowText(h, sb, 256);
+                uint pid; GetWindowThreadProcessId(h, out pid);
+                list.Add(string.Format("{0}|{1}|{2}|{3}|{4}|{5}|{6}", h, pid, sb.ToString().Replace("|"," "), r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top));
+                return true;
+              }, IntPtr.Zero);
+              return list;
+            }
+          }
+          "@
+          $log = @()
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $log += "screen=$($b.Width)x$($b.Height)"
+          $bg = Start-Process pwsh -ArgumentList '-NoProfile','-Command','Add-Type -AssemblyName System.Windows.Forms; $f=New-Object System.Windows.Forms.Form; $f.Text="BACKDROP"; $f.BackColor=[System.Drawing.Color]::FromArgb(0,255,0); $f.FormBorderStyle="None"; $f.WindowState="Maximized"; [System.Windows.Forms.Application]::Run($f)' -PassThru
+          Start-Sleep -Seconds 6
+          $backHwnd = (W::All() | Where-Object { $_ -match '\|BACKDROP\|' } | Select-Object -First 1)
+          $log += "backdrop=$backHwnd"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $t0 = Get-Date
+          $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList '--disable-gpu-sandbox' -PassThru -RedirectStandardOutput out/fix-out.txt -RedirectStandardError out/fix-err.txt
+          $alive = $false; $handleAt = $null
+          for ($i = 0; $i -lt 200; $i++) {
+            $el = ((Get-Date) - $t0).TotalSeconds
+            if ($p.HasExited) { $log += "flag check: exited at $([math]::Round($el,2)) s code=$($p.ExitCode)"; break }
+            if (-not $handleAt) { $w = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }; if ($w) { $handleAt = [math]::Round($el,2) } }
+            if ($el -gt 14) { $alive = $true; break }
+            Start-Sleep -Milliseconds 100
+          }
+          if (-not $alive -and -not $p.HasExited) { $alive = $true }
+          $log += "flag check --disable-gpu-sandbox: alive=$alive windowHandleAt=$handleAt"
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += '--- startup.log ---'; $log += (Get-Content "$env:APPDATA\REDLINE\startup.log") }
+          if (Test-Path out/fix-err.txt) { $log += '--- stderr tail ---'; $log += (Get-Content out/fix-err.txt -Tail 5) }
+          if ($alive) {
+            Start-Sleep -Seconds 4
+            [System.Windows.Forms.SendKeys]::SendWait('^+f')
+            Start-Sleep -Seconds 4
+            $rpid = (Get-Process -Name REDLINE | Select-Object -First 1).Id
+            $ovl = $null
+            for ($i = 0; $i -lt 30 -and -not $ovl; $i++) {
+              $ovl = W::All() | Where-Object { $f = $_.Split('|'); $f[1] -eq "$rpid" -and [int]$f[5] -gt 200 -and [int]$f[5] -lt 400 -and [int]$f[6] -gt 140 -and [int]$f[6] -lt 300 } | Select-Object -First 1
+              if (-not $ovl) { Start-Sleep -Milliseconds 500 }
+            }
+            $log += "overlay window=$ovl"
+            if ($ovl) {
+              $f = $ovl.Split('|'); $ox = [int]$f[3]; $oy = [int]$f[4]; $ow = [int]$f[5]; $oh = [int]$f[6]
+              Start-Sleep -Milliseconds 800
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+              $bmp.Save('out/overlay-full.png', [System.Drawing.Imaging.ImageFormat]::Png)
+              $corners = @(@($ox + 4, $oy + 4), @($ox + $ow - 5, $oy + 4), @($ox + 4, $oy + $oh - 5), @($ox + $ow - 5, $oy + $oh - 5))
+              $cg = @(); $greenAt = 0
+              foreach ($c in $corners) { $px = $bmp.GetPixel($c[0], $c[1]); $cg += "($($c[0]),$($c[1]))=RGB($($px.R),$($px.G),$($px.B))"; if ($px.G -gt 200 -and $px.R -lt 60 -and $px.B -lt 60) { $greenAt++ } }
+              $mid = $bmp.GetPixel($ox + [int]($ow/2), $oy + [int]($oh/2))
+              $log += "overlay corners: $($cg -join ' ')"
+              $log += "overlay centre=RGB($($mid.R),$($mid.G),$($mid.B))"
+              $log += "transparentCorners=$greenAt of 4 (green means the window behind shows through)"
+              $rect = New-Object System.Drawing.Rectangle $ox, $oy, $ow, $oh
+              $crop = $bmp.Clone($rect, $bmp.PixelFormat); $crop.Save('out/overlay-crop.png', [System.Drawing.Imaging.ImageFormat]::Png); $crop.Dispose()
+              $g.Dispose(); $bmp.Dispose()
+              $hit = [W]::WindowFromPoint((New-Object System.Drawing.Point (($ox + [int]($ow/2)), ($oy + [int]($oh/2)))))
+              $hpid = 0; $null = [W]::GetWindowThreadProcessId($hit, [ref]$hpid)
+              $log += "WindowFromPoint(overlay centre) hwnd=$hit pid=$hpid redlinePid=$rpid clickThrough=$($hpid -ne $rpid)"
+              [System.Windows.Forms.SendKeys]::SendWait('^+m')
+              Start-Sleep -Seconds 2
+              $cx = $ox + [int]($ow/2); $cy = $oy + [int]($oh/2)
+              $null = [W]::SetCursorPos($cx, $cy); Start-Sleep -Milliseconds 300
+              [W]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+              for ($s = 1; $s -le 10; $s++) { $null = [W]::SetCursorPos($cx + ($s * 8), $cy + ($s * 5)); Start-Sleep -Milliseconds 60 }
+              [W]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+              Start-Sleep -Seconds 2
+              $after = W::All() | Where-Object { $_.Split('|')[1] -eq "$rpid" -and [int]$_.Split('|')[5] -gt 200 -and [int]$_.Split('|')[5] -lt 400 } | Select-Object -First 1
+              $log += "after drag overlay=$after (was $ox,$oy)"
+              $bmp2 = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              $g2 = [System.Drawing.Graphics]::FromImage($bmp2); $g2.CopyFromScreen(0, 0, 0, 0, $bmp2.Size)
+              $bmp2.Save('out/overlay-after-drag.png', [System.Drawing.Imaging.ImageFormat]::Png); $g2.Dispose(); $bmp2.Dispose()
+            }
+            [System.Windows.Forms.SendKeys]::SendWait('^+f'); Start-Sleep -Seconds 1
+          }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          try { Stop-Process -Id $bg.Id -Force } catch {}
+          $log | Out-File -FilePath out/overlay.txt -Encoding utf8
+          $log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-fix, path: out }
