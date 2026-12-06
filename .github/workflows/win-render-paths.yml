@@ -1,9 +1,7 @@
 name: Windows render paths
 # Three launches of the same built installer, each answering one question with pixels rather than log lines.
 # 1. hardware mode forced on: does the asInvoker build paint real content on this image?
-# 2. no override: does GPU-less detection start it in software mode with reason no-real-adapter, instead of
-#    crashing first and being rescued?
-# 3. launch film forced to fail: does the app still reach painted=true, or does decoration hold the window shut?
+# 2. launch film forced to fail: does the app still reach painted=true, or does decoration hold the window shut?
 on: workflow_dispatch
 jobs:
   paths:
@@ -47,9 +45,8 @@ jobs:
           $txt = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe.FullName))
           W "manifest: $(if ($txt -match 'requestedExecutionLevel level=\"asInvoker\"') { 'asInvoker' } elseif ($txt -match 'requestedExecutionLevel level=\"requireAdministrator\"') { 'requireAdministrator' } else { 'not found' })"
           $cases = @(
-            @{ n='1-hardware-forced'; env=@{ REDLINE_FORCE_HARDWARE='1' } },
-            @{ n='2-detected'; env=@{} },
-            @{ n='3-film-fails'; env=@{ REDLINE_FORCE_HARDWARE='1'; REDLINE_FILM_FAIL='1' } }
+            @{ n='1-plain'; env=@{} },
+            @{ n='2-film-fails'; env=@{ REDLINE_FILM_FAIL='1' } }
           )
           foreach ($c in $cases) {
             Kill-Redline

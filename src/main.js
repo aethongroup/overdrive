@@ -41,33 +41,13 @@ const RENDER_EXIT_FILE = path.join(app.getPath('userData'), 'render-exit');
 function rememberedSoftware() {
   try { const m = JSON.parse(fs.readFileSync(RENDER_MODE_FILE, 'utf8')); return m && m.mode === 'software' ? m : null; } catch { return null; }
 }
-// A machine with no real display adapter (a VM, a headless box, a server image) cannot host a GPU process at
-// all, and there is no reason to discover that by crashing first: ask before the first window exists. Anything
-// that is not recognised here is treated as a real adapter and gets the normal path, so an odd driver name can
-// never downgrade a working machine.
-const VIRTUAL_ADAPTER = /microsoft basic display|microsoft hyper-v video|remote display|virtual display|parsec|citrix|vmware svga|virtualbox/i;
-function adapterNames() {
-  if (process.platform !== 'win32') return null;
-  try {
-    const out = require('child_process').execFileSync('powershell.exe',
-      ['-NoProfile', '-NonInteractive', '-Command', '(Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name) -join "|"'],
-      { timeout: 6000, windowsHide: true, encoding: 'utf8' });
-    return String(out).split('|').map((x) => x.trim()).filter(Boolean);
-  } catch { return null; } // unknown: assume a real adapter and let the watchdog handle a failure
-}
-function gpuLess() {
-  const names = adapterNames();
-  if (!names) return null;
-  if (names.length === 0) return 'no display adapters reported';
-  const real = names.filter((n) => !VIRTUAL_ADAPTER.test(n));
-  return real.length === 0 ? names.join(', ') : null;
-}
-const GPU_LESS = process.env.REDLINE_FORCE_HARDWARE === '1' ? null : (process.platform === 'win32' ? gpuLess() : null);
-const REMEMBERED = process.platform === 'win32' ? rememberedSoftware() : null;
-const SOFTWARE = GPU_LESS ? { mode: 'software', reason: 'no-real-adapter', detail: GPU_LESS, at: new Date().toISOString() }
-  : REMEMBERED; // the crash class is Windows-only
+// The crash this guards against is caused by packaging the app elevated, not by the absence of a GPU: measured
+// on the same runner, the elevated build dies in the GPU process and the same source built asInvoker paints in
+// hardware mode. So there is deliberately no adapter-name heuristic here. A machine that cannot start its GPU
+// process still gets the watchdog's evidence-based path below, and a machine that can paint is never downgraded
+// to software rendering because of a driver string.
+const SOFTWARE = process.platform === 'win32' ? rememberedSoftware() : null; // the crash class is Windows-only
 const RENDER_MODE = SOFTWARE ? 'software' : 'hardware';
-if (GPU_LESS) { try { fs.mkdirSync(path.dirname(RENDER_MODE_FILE), { recursive: true }); fs.writeFileSync(RENDER_MODE_FILE, JSON.stringify(SOFTWARE)); } catch { /* read-only profile */ } }
 // Software rendering still launches a GPU process in current Chromium, so it needs its sandbox off as well;
 // only that process's sandbox is dropped, the renderer keeps its own.
 if (SOFTWARE) { app.commandLine.appendSwitch('disable-gpu'); app.commandLine.appendSwitch('disable-gpu-sandbox'); }
@@ -97,7 +77,7 @@ function startRenderWatchdog() {
       [script, String(process.pid), RENDER_OK_FILE, RENDER_MODE_FILE, RENDER_MODE, process.execPath, ...process.argv.slice(1)],
       { env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }), detached: true, stdio: 'ignore' });
     wd.unref();
-    trace('render-mode ' + RENDER_MODE + (SOFTWARE ? ' (' + (GPU_LESS ? 'detected: ' : 'remembered: ') + (SOFTWARE.reason || 'unknown') + (SOFTWARE.detail ? ' - ' + SOFTWARE.detail : '') + ')' : '') + ' watchdog=' + wd.pid);
+    trace('render-mode ' + RENDER_MODE + (SOFTWARE ? ' (remembered: ' + (SOFTWARE.reason || 'unknown') + ')' : '') + ' watchdog=' + wd.pid);
   } catch (e) { trace('render-mode ' + RENDER_MODE + ' watchdog-failed ' + ((e && e.message) || e)); }
 }
 // One running copy only: two copies would fight over the PresentMon session and the global shortcuts.

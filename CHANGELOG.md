@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.4 - the app stops running as administrator, and the film stops holding the window shut
+## 0.8.5 - the app stops running as administrator, and the film stops holding the window shut
 
 ### Changed
 - **REDLINE no longer runs elevated.** The executable is built as `asInvoker`, so the browser process, the
@@ -9,9 +9,10 @@
   fails to launch and the whole app exits. Power limit and clock lock are the only features that need
   administrator rights and they will move to a small separate helper in the next version; until then they
   report that they are unavailable rather than running the whole app elevated.
-- **A machine with no real display adapter starts in software rendering from the first launch** instead of
-  crashing once and being rescued. No adapters, "Microsoft Basic Display Adapter" and "Microsoft Hyper-V Video"
-  all count as no real adapter, and the reason is recorded in `render-mode.json` as `no-real-adapter`.
+- **Nothing here guesses from an adapter name.** A machine that can paint is never pushed into software
+  rendering: measured on the same runner, the elevated build died in the GPU process while the same source
+  built `asInvoker` painted in hardware mode on an adapter called "Microsoft Hyper-V Video". The fallback stays
+  evidence-based - the GPU process died before the first paint - and nothing else.
 
 ### Fixed
 - **The launch film can no longer keep the app closed.** The film had a seven second ceiling and the main window
