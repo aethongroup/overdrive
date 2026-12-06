@@ -60,6 +60,19 @@ jobs:
           W '--- startup.log ---'
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") }
           if (Test-Path out/l1-err.txt) { W '--- stderr tail ---'; W (Get-Content out/l1-err.txt -Tail 6) }
+          # The rescue only matters if it ends in a usable window: sample what is actually on the screen and
+          # read the paint markers, so "software mode runs" is never confused with "software mode paints".
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+          $bmp.Save('out/software-screen.png', [System.Drawing.Imaging.ImageFormat]::Png)
+          $mid = $bmp.GetPixel([int]($b.Width/2), [int]($b.Height/2))
+          $nonBlack = 0
+          for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $px = $bmp.GetPixel($x,$y); if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ } } }
+          $g.Dispose(); $bmp.Dispose()
+          W "software mode screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack"
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W ("software mode paint markers: " + ((Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'painted') -join ' | ')) }
           if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
           $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
           $log
