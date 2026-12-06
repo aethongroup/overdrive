@@ -178,3 +178,24 @@ until you read the error text.
 
 The app showing the named state in the UI, and a built installer proving the NSIS hook registers the task at
 install and removes it at uninstall. The scripts are proven; the hook that calls them is not.
+
+## Piece 2, measured end to end (run 47623251153, commit 36ba3f5)
+
+The real installer, built by `npm run dist` on windows-latest, walked the whole path a user takes:
+
+| Step | Result |
+| --- | --- |
+| Build | REDLINE-Setup-0.8.7.exe, 82,635,710 bytes |
+| Install (silent) | task registered: runLevel Highest, 0 triggers, action `REDLINE.exe --redline-helper` |
+| Config | `%ProgramData%\REDLINE\helper.json` = `{"appPath":"...\Programs\REDLINE\REDLINE.exe"}`, no BOM |
+| Task deleted by the user | app still alive, uiSamples=1283, Control cards say the helper is not installed |
+| Uninstall | task=False, configDir=False |
+
+Two build-time failures on the way, both NSIS-level and both real:
+
+1. `installer.nsh` had two `!macro customUnInstall` blocks. NSIS rejects the second definition outright.
+2. NSIS 3.0.4.1 has no `$COMMONAPPDATA` constant. It warns (`unknown variable/constant`), and electron-builder runs makensis with warnings as errors, so the build died before installing anything. The config folder now comes from `ReadEnvStr $3 "ProgramData"`, the same environment variable the helper script writes under.
+
+A third lesson, from the UI step: the app opens on **Monitor**, so a screenshot taken right after launch shows the monitor charts and proves nothing about the two privileged cards. `build/ui-probe.ps1` clicks through to Control before shooting. The click offset (362,26) is a fixed position that holds while the window is maximised at 0,0 on the 1024x768 runner; the screenshot, not the click, is the evidence.
+
+What this does not show: the runner has no NVIDIA GPU, so no power limit or clock lock has been applied on real hardware; the installer is unsigned; and the two broken-task states (task disabled, task present but nothing answering) were not yet in the UI at this run.
