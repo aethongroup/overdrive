@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { callerFor, createPipe, accept, read, write, close, diagnose, available, loadError } = require('./caller');
+const { callerFor, createPipe, accept, read, write, flush, close, diagnose, available, loadError } = require('./caller');
 
 const PIPE = '\\\\.\\pipe\\redline-helper';
 const DATA = process.env.PROGRAMDATA || 'C:\\ProgramData';
@@ -72,7 +72,10 @@ function runOp(op, req) {
 
 // One connection: identify the caller from the handle, then serve at most one request.
 async function session(handle) {
-  const reply = (obj) => write(handle, JSON.stringify(obj) + '\n');
+  const reply = async (obj) => {
+    await write(handle, JSON.stringify(obj) + '\n');
+    try { await flush(handle); } catch { /* the caller may have gone; the answer is written either way */ }
+  };
   const who = callerFor(handle);
   const cfg = config();
   if (!who.ok) {

@@ -70,7 +70,9 @@ jobs:
           Start-Sleep -Seconds 3
           W "helper running: $(-not $helper.HasExited) pid=$($helper.Id)"
           function Ask($exe, $payload) {
-            $code = "const net=require('net');const s=net.connect('\\\\.\\pipe\\redline-helper');s.on('connect',()=>s.write(JSON.stringify($payload)+'\n'));s.on('data',d=>{process.stdout.write(String(d));process.exit(0)});s.on('error',e=>{process.stdout.write('ERR '+e.message);process.exit(1)});setTimeout(()=>{process.stdout.write('TIMEOUT');process.exit(2)},8000);"
+            # Print whatever came back even if this client's own write is the thing that failed: a refusal the
+            # helper wrote can arrive in the same breath as a broken pipe on our side.
+            $code = "const net=require('net');let got='',done=false;const s=net.connect('\\\\.\\pipe\\redline-helper');const fin=(t)=>{if(done)return;done=true;process.stdout.write(got?got.trim():t);process.exit(0)};s.on('connect',()=>s.write(JSON.stringify($payload)+'\n'));s.on('data',d=>{got+=String(d)});s.on('error',e=>{setTimeout(()=>fin('NO-RESPONSE after '+e.message),250)});s.on('close',()=>setTimeout(()=>fin('NO-RESPONSE'),50));setTimeout(()=>fin('TIMEOUT'),8000);"
             $out = & $exe -e $code 2>&1 | Out-String
             return $out.Trim()
           }

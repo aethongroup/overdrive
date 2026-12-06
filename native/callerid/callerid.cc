@@ -148,7 +148,21 @@ void WriteAfter(uv_work_t* work, int status) {
   else { if (r->error.empty()) r->error = "write cancelled"; Settle(r, false, 0, ""); }
 }
 
+// A refusal is only useful if the caller can read it: closing a pipe with the answer still buffered loses it.
+void FlushOnPool(uv_work_t* work) {
+  Work* r = static_cast<Work*>(work->data);
+  if (FlushFileBuffers(r->handle)) { r->ok = true; r->value = 1; return; }
+  r->error = "FlushFileBuffers failed: " + std::to_string(static_cast<unsigned long>(GetLastError()));
+}
+
+void FlushAfter(uv_work_t* work, int status) {
+  Work* r = static_cast<Work*>(work->data);
+  if (r->ok && status == 0) Settle(r, true, 1, "");
+  else { if (r->error.empty()) r->error = "flush cancelled"; Settle(r, false, 0, ""); }
+}
+
 void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) { QueueWork(args, AcceptOnPool, AcceptAfter); }
+void Flush(const v8::FunctionCallbackInfo<v8::Value>& args) { QueueWork(args, FlushOnPool, FlushAfter); }
 void Read(const v8::FunctionCallbackInfo<v8::Value>& args) { QueueWork(args, ReadOnPool, ReadAfter); }
 
 void Write(const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -254,6 +268,7 @@ void Init(v8::Local<v8::Object> exports) {
   NODE_SET_METHOD(exports, "accept", Accept);
   NODE_SET_METHOD(exports, "read", Read);
   NODE_SET_METHOD(exports, "write", Write);
+  NODE_SET_METHOD(exports, "flush", Flush);
   NODE_SET_METHOD(exports, "close", Close);
   NODE_SET_METHOD(exports, "clientPid", ClientPid);
   NODE_SET_METHOD(exports, "imagePath", ImagePath);

@@ -37,6 +37,12 @@ function write(handle, text) {
   return Promise.resolve(native.write(handle, Buffer.from(String(text), 'utf8')));
 }
 
+// Resolves once the answer has left this process, so a refusal reaches the caller instead of dying in the buffer.
+function flush(handle) {
+  if (!native || typeof native.flush !== 'function') return Promise.resolve(0);
+  return Promise.resolve(native.flush(handle));
+}
+
 function close(handle) {
   if (!native) return false;
   try { return native.close(handle); } catch { return false; }
@@ -62,4 +68,4 @@ function callerFor(handle) {
   return { ok: true, pid, image };
 }
 
-module.exports = { callerFor, createPipe, accept, read, write, close, diagnose, available: () => !!native, loadError };
+module.exports = { callerFor, createPipe, accept, read, write, flush, close, diagnose, available: () => !!native, loadError };
