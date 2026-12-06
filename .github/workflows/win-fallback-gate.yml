@@ -1,18 +1,23 @@
 name: Windows fallback gate - detect, relaunch, remember, sandbox
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to install from the release
+        default: '0.8.3'
 jobs:
   gate:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Install 0.8.2 and the debugging driver
+      - name: Install the release and the debugging driver
         shell: pwsh
         timeout-minutes: 10
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" 'https://github.com/aethongroup/overdrive/releases/download/v0.8.2/REDLINE-Setup-0.8.2.exe'
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" "https://github.com/aethongroup/overdrive/releases/download/v${{ inputs.version }}/REDLINE-Setup-${{ inputs.version }}.exe"
           $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
           $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 8
@@ -39,11 +44,23 @@ jobs:
           Start-Sleep -Seconds 20
           $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
           $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-          W "after 20 s: processes=$(($procs | Measure-Object).Count) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) newPids=$(($procs | Where-Object { $_.Id -ne $first } | ForEach-Object { $_.Id }) -join ',')"
+          # The pass condition is a running app, not a log line: the watchdog saying it relaunched proved
+          # nothing in 0.8.2. Wait up to 45 s for a second boot line AND a window handle on a live process.
+          $boots = 0; $booted = $false; $newPid = ''
+          for ($i = 0; $i -lt 45; $i++) {
+            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+            $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            $boots = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'boot lock=' | Measure-Object).Count } else { 0 }
+            $newPid = ($procs | Where-Object { $_.Id -ne $first } | ForEach-Object { $_.Id }) -join ','
+            if ($win -and $boots -ge 2) { $booted = $true; break }
+            Start-Sleep -Seconds 1
+          }
+          W "after the relaunch: boots=$boots newPids=$newPid windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) booted=$booted (waited $i s)"
           if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { W "render-mode.json: $(Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw)" } else { W 'render-mode.json: missing' }
           W '--- startup.log ---'
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") }
           if (Test-Path out/l1-err.txt) { W '--- stderr tail ---'; W (Get-Content out/l1-err.txt -Tail 6) }
+          if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
           $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
           $log
       - name: Second launch on the same profile, and the renderer sandbox

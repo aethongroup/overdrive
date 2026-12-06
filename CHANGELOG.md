@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 - the fallback actually restarts the app
+
+### Fixed
+- **The software-rendering fallback now really restarts the app.** 0.8.2 detected the crash and recorded the decision, but the relaunch ran REDLINE as plain Node: the helper inherited `ELECTRON_RUN_AS_NODE` from its own environment, so the "relaunched" app started and exited without a window. The helper now strips that variable from the child environment. Measured on Windows: the first launch dies before its first paint, a second REDLINE process starts, writes its boot line, and holds a window past 40 seconds.
+- **Uninstalling no longer leaves an empty folder behind in Programs.** The uninstaller deletes from inside its own install directory, so Windows emptied the folder and then refused to remove it. A detached shell now removes it once the uninstaller has exited.
+- Release assets ship a `.sha256` next to every file, plus the combined `SHA256SUMS.txt`.
+
 ## 0.8.2 - starting on a machine where the GPU process cannot start
 
 ### Fixed

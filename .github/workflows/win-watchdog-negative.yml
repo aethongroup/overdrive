@@ -1,0 +1,62 @@
+name: Windows fallback negative control
+# Proves the gate can fail. Builds the same app with the watchdog's relaunch pointed at a path that does not
+# exist, then runs the gate's own pass condition. The run passes only if the condition reports no running app,
+# which is what it said about 0.8.2 before the fix.
+on: workflow_dispatch
+jobs:
+  negative:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Point the relaunch at a path that does not exist
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $f = 'src/render-watchdog.js'
+          $s = Get-Content $f -Raw
+          $patched = $s -replace "spawn\(exe, appArgs", "spawn(exe + '.does-not-exist', appArgs"
+          if ($patched -eq $s) { throw 'the patch did not apply: the spawn call moved' }
+          Set-Content -Path $f -Value $patched -NoNewline
+          Select-String -Path $f -Pattern "does-not-exist" | ForEach-Object { $_.Line.Trim() }
+      - run: npm run dist
+      - name: Install, launch, and run the gate's pass condition
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/negative.txt -Encoding utf8 }
+          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          $q = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe.FullName -PassThru -RedirectStandardOutput out/n-out.txt -RedirectStandardError out/n-err.txt
+          $first = $p.Id
+          $died = $p.WaitForExit(15000)
+          W "first launch pid=$first died=$died $(if($died){"code=$($p.ExitCode)"}else{''})"
+          $boots = 0; $booted = $false
+          for ($i = 0; $i -lt 45; $i++) {
+            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+            $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            $boots = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'boot lock=' | Measure-Object).Count } else { 0 }
+            if ($win -and $boots -ge 2) { $booted = $true; break }
+            Start-Sleep -Seconds 1
+          }
+          W "gate condition says: boots=$boots booted=$booted (waited $i s)"
+          W '--- startup.log ---'
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          if ($booted) { W 'NEGATIVE CONTROL FAILED: the gate said the app booted even though the relaunch path was bogus'; exit 1 }
+          W 'NEGATIVE CONTROL PASSED: the gate reported no running app, so it can tell a real relaunch from a log line'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-negative, path: out }
