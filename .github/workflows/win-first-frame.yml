@@ -1,0 +1,103 @@
+name: Windows first frame
+on: workflow_dispatch
+jobs:
+  first-frame:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and install 0.8.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe'
+          Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\REDLINE-Setup-0.8.1.exe"
+          Start-Process -FilePath "$env:TEMP\REDLINE-Setup-0.8.1.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'REDLINE.exe not found after install' }
+          "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          Write-Host "installed: $($exe.FullName)"
+      - name: First run on a fresh profile, sampled
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type @"
+          using System; using System.Runtime.InteropServices;
+          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+                           public struct RECT { public int L, T, R, B; } }
+          "@ -ErrorAction SilentlyContinue
+          # a fresh profile is the first-run path: no launch.json, no settings
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $log = @()
+          $t0 = Get-Date
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru
+          $log += "start $($t0.ToString('HH:mm:ss.fff')) pid=$($p.Id)"
+          $shotAt = @(0.5, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14)
+          $taken = @{}
+          $handleAt = $null; $titleAt = $null; $rectAt = $null
+          for ($i = 0; $i -lt 220; $i++) {
+            $el = ((Get-Date) - $t0).TotalSeconds
+            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+            $withWin = $procs | Where-Object { $_.MainWindowHandle -ne 0 }
+            if ($withWin -and -not $handleAt) {
+              $handleAt = [math]::Round($el, 2); $titleAt = $withWin[0].MainWindowTitle
+              $r = New-Object W+RECT
+              [void][W]::GetWindowRect($withWin[0].MainWindowHandle, [ref]$r)
+              $rectAt = "$($r.L) $($r.T) $($r.R) $($r.B)"
+              $log += "first window handle at $handleAt s title='$titleAt' rect='$rectAt'"
+            }
+            foreach ($t in $shotAt) {
+              if (-not $taken.ContainsKey($t) -and $el -ge $t) {
+                $taken[$t] = $true
+                $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+                $g = [System.Drawing.Graphics]::FromImage($bmp)
+                $g.CopyFromScreen($b.X, $b.Y, 0, 0, $bmp.Size)
+                $bmp.Save("out/shot-$t.png", [System.Drawing.Imaging.ImageFormat]::Png)
+                $g.Dispose(); $bmp.Dispose()
+                # mean brightness of the centre third, so "painted" is a number and not an opinion
+                $bmp2 = [System.Drawing.Bitmap]::FromFile((Resolve-Path "out/shot-$t.png"))
+                $sum = 0; $n = 0
+                for ($x = [int]($bmp2.Width/3); $x -lt [int](2*$bmp2.Width/3); $x += 20) {
+                  for ($y = [int]($bmp2.Height/3); $y -lt [int](2*$bmp2.Height/3); $y += 20) {
+                    $c = $bmp2.GetPixel($x, $y); $sum += ($c.R + $c.G + $c.B) / 3; $n++
+                  }
+                }
+                $bmp2.Dispose()
+                $log += ("t={0,5} centre-mean={1}" -f $t, [math]::Round($sum / [math]::Max($n,1), 1))
+              }
+            }
+            Start-Sleep -Milliseconds 100
+          }
+          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+          $log += "alive after 22s: $([bool]$procs) count=$(@($procs).Count) handles=$((@($procs) | ForEach-Object { $_.MainWindowHandle }) -join ',')"
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") {
+            $log += '--- startup.log ---'
+            $log += Get-Content "$env:APPDATA\REDLINE\startup.log"
+          } else { $log += 'startup.log MISSING' }
+          $log | Out-File -FilePath out/first-run.txt -Encoding utf8
+          Get-Content out/first-run.txt
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Login start with --hidden
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $log = @()
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList '--hidden' -PassThru
+          for ($i = 0; $i -lt 100; $i++) {
+            $w = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+            if ($w) { $log += "UNEXPECTED visible window at $([math]::Round($i/10,1)) s" }
+            Start-Sleep -Milliseconds 100
+          }
+          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+          $log += "hidden launch: alive=$([bool]$procs) visibleHandles=$((@($procs) | Where-Object { $_.MainWindowHandle -ne 0 }).Count)"
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += '--- startup.log ---'; $log += Get-Content "$env:APPDATA\REDLINE\startup.log" }
+          $log | Out-File -FilePath out/hidden-run.txt -Encoding utf8
+          Get-Content out/hidden-run.txt
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-first-frame, path: out }
