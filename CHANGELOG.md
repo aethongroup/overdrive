@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.1 - tray
+
+### Added
+- **The window can live in the tray.** Closing the window now hides it instead of quitting, so a monitor someone starts at login keeps running with nothing on screen; Quit in the tray menu ends it, and Show brings the window back. The first time a window is closed, a notification says the app is still running so it does not read as a crash.
+- **Start at login is a tray menu item, off by default.** Nothing is written to anyone's startup list until they tick it. When it is on, the app starts hidden in the tray: signing in does not put a monitor in the middle of the screen. A manual launch always shows the window. Windows and macOS use the system login item with a `--hidden` argument; Linux writes `~/.config/autostart/redline.desktop`.
+- The tray menu speaks the language the window is set to; its three labels are translated into all 97 languages with the product name protected.
+- **A startup trace.** Each launch appends a line per stage to `startup.log` in the app's profile folder (boot, window created, launch film, painted, shown, tray). Capped at 64 KB, and it can never stop the app from starting. It exists so "no window appeared" on a machine can be read from the file instead of guessed at.
+
+### Changed
+- A second launch while REDLINE is already running brings the existing window up, and recreates it if it had been closed to the tray.
+
 ## 0.8.0 - DATUM
 
 ### Changed

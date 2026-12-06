@@ -7,6 +7,8 @@
   window.odLang = () => L;
   window.odSetLang = (c) => { try { localStorage.setItem("redline-tl", c); } catch (e) {} location.reload(); };
   window.odLangs = () => ["en"].concat(Object.keys(window.I18N_DATA || {}));
+  // Look up a string that never appears in the DOM (tray menu labels live in the main process).
+  window.odT = (t) => { const DD = (window.I18N_DATA || {})[L]; return L === "en" || !DD ? t : (DD[t] || t); };
   function lname(c) { try { const n = new Intl.DisplayNames([c], { type: "language" }).of(c); return n.charAt(0).toUpperCase() + n.slice(1); } catch (e) { return c; } }
   window.odLangName = lname;
   const D = (window.I18N_DATA || {})[L];

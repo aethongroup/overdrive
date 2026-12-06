@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, Menu, globalShortcut, screen, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, globalShortcut, screen, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
@@ -29,10 +29,15 @@ function permState(kind, key) {
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
 if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'); // same id as the installer, so toast notifications work
 // One running copy only: two copies would fight over the PresentMon session and the global shortcuts.
+// A login start passes --hidden (Windows/Linux) or reports wasOpenedAtLogin (macOS): the app then stays in the tray
+// and shows no window, so signing in does not put a monitor in the middle of the screen. A manual launch shows it.
+let quitting = false, tray = null, trayLabels = { show: 'Show REDLINE', start: 'Start REDLINE at login', quit: 'Quit REDLINE' };
+const START_HIDDEN = process.argv.includes('--hidden') ||
+  (process.platform === 'darwin' && (() => { try { return !!app.getLoginItemSettings().wasOpenedAtLogin; } catch { return false; } })());
 const gotLock = app.requestSingleInstanceLock();
-trace('boot lock=' + gotLock);
+trace('boot lock=' + gotLock + ' hidden=' + START_HIDDEN);
 if (!gotLock) app.quit();
-else app.on('second-instance', () => { trace('second-instance'); if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
+else app.on('second-instance', () => { trace('second-instance'); openWindow(); });
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
 const pre = path.join(__dirname, 'preload.js');
 const dir = () => app.getPath('userData');
@@ -129,6 +134,7 @@ function showLaunch(onDone) {
 let winPainted = false, winWanted = false;
 function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); trace('window-shown'); } }
 function createWindow() {
+  winPainted = false;
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
@@ -139,6 +145,73 @@ function createWindow() {
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
   win.on('maximize', () => send('win-state', true));
   win.on('unmaximize', () => send('win-state', false));
+  // Closing the window sends it to the tray instead of ending the monitor; Quit in the tray menu ends it.
+  win.on('close', (e) => {
+    if (tray && !quitting) { e.preventDefault(); win.hide(); trace('window-hidden-to-tray'); trayHint(); }
+  });
+}
+
+// ---- Tray: the window can be closed without stopping the monitor, and Quit is always one click away. ----
+// Bring the window up, creating it again if it was destroyed while the app lived on in the tray.
+function openWindow() {
+  if (!win || win.isDestroyed()) {
+    createWindow(); winWanted = true;
+    if (winPainted) showWin(); else setTimeout(showWin, 2500);
+    return;
+  }
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+}
+function showFromTray() { openWindow(); trace('window-shown-from-tray'); }
+function trayHint() {
+  // Say it once: a window that vanishes into the tray otherwise reads as a crash.
+  if (settings().trayHint) return;
+  try { saveSettings({ trayHint: true }); notify('REDLINE is still running', 'The window is in the tray. Quit from there to stop it.'); } catch { /* notifications unavailable */ }
+}
+function loginEnabled() {
+  try {
+    if (process.platform === 'linux') return fs.existsSync(path.join(app.getPath('appData'), 'autostart', 'redline.desktop'));
+    return !!app.getLoginItemSettings().openAtLogin;
+  } catch { return false; }
+}
+function setLogin(on) {
+  try {
+    if (process.platform === 'linux') {
+      const d = path.join(app.getPath('appData'), 'autostart'), f = path.join(d, 'redline.desktop');
+      if (on) {
+        fs.mkdirSync(d, { recursive: true });
+        fs.writeFileSync(f, '[Desktop Entry]\nType=Application\nName=REDLINE\nComment=REDLINE by DATUM\nExec="' +
+          process.execPath + '" --hidden\nTerminal=false\nX-GNOME-Autostart-enabled=true\n');
+      } else { try { fs.unlinkSync(f); } catch { /* already gone */ } }
+    } else {
+      app.setLoginItemSettings({ openAtLogin: !!on, openAsHidden: true, args: ['--hidden'] });
+    }
+    trace('login ' + (on ? 'on' : 'off'));
+  } catch (e) { trace('login-failed ' + ((e && e.message) || e)); }
+  buildTray();
+}
+function buildTray() {
+  if (tray) { try { tray.destroy(); } catch { /* already gone */ } tray = null; }
+  try {
+    const f = path.join(__dirname, '..', 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
+    let img = nativeImage.createFromPath(f);
+    if (!img.isEmpty() && process.platform !== 'darwin') img = img.resize({ width: 16, height: 16 });
+    tray = new Tray(img);
+  } catch (e) { trace('tray-failed ' + ((e && e.message) || e)); tray = null; return; }
+  try {
+    tray.setToolTip('REDLINE');
+    const tmpl = [
+      { label: trayLabels.show, click: showFromTray },
+      { type: 'separator' },
+      { label: trayLabels.start, type: 'checkbox', checked: loginEnabled(), click: (mi) => setLogin(mi.checked) },
+      { type: 'separator' },
+      { label: trayLabels.quit, click: () => { quitting = true; app.quit(); } }
+    ];
+    tray.setContextMenu(Menu.buildFromTemplate(tmpl));
+    tray.on('click', showFromTray);
+    tray.on('double-click', showFromTray);
+    trace('tray-ready menu: ' + tmpl.map((i) => (i.type === 'separator' ? '---' : i.label + (i.type === 'checkbox' ? '[' + i.checked + ']' : ''))).join(' / '));
+  } catch (e) { trace('tray-menu-failed ' + ((e && e.message) || e)); }
 }
 function applyOverlayLook() {
   if (!overlay || overlay.isDestroyed()) return;
@@ -331,8 +404,28 @@ if (gotLock) app.whenReady().then(() => {
     return saveSettings({ autoProfiles: m });
   });
   handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
+  // The window translates its own UI; the tray menu takes its labels from there so it speaks the same language.
+  handle('tray-labels', (_e, l) => {
+    if (l && typeof l === 'object') {
+      const pick = (v, d) => (typeof v === 'string' && v.trim() ? v : d);
+      trayLabels = { show: pick(l.show, trayLabels.show), start: pick(l.start, trayLabels.start), quit: pick(l.quit, trayLabels.quit) };
+      buildTray();
+    }
+    return true;
+  });
   createWindow();
-  showLaunch(() => {
+  buildTray();
+  if (process.env.REDLINE_TRAY_TEST === '1') setTimeout(() => {   // test harness only, never set in a normal run
+    try {
+      const f = path.join(app.getPath('appData'), 'autostart', 'redline.desktop');
+      setLogin(true); trace('tray-test autostart-file: ' + fs.existsSync(f));
+      setLogin(false); trace('tray-test autostart-file-after-off: ' + fs.existsSync(f));
+      if (win) win.hide();
+      showFromTray(); trace('tray-test window-back: ' + !!(win && win.isVisible()));
+    } catch (e) { trace('tray-test failed ' + ((e && e.message) || e)); }
+  }, 6000);
+  if (START_HIDDEN) trace('login-start: staying in the tray');
+  else showLaunch(() => {
     winWanted = true; trace('launch-done painted=' + winPainted);
     if (winPainted) showWin();
     else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
@@ -345,6 +438,10 @@ if (gotLock) app.whenReady().then(() => {
   reg('CommandOrControl+Shift+T', cycleTheme);
   reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
 });
-app.on('window-all-closed', () => { clearTimeout(timer); if (pm) pm.stop(); stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll(); app.quit(); });
+app.on('before-quit', () => { quitting = true; });
+app.on('window-all-closed', () => {
+  if (tray && !quitting) { trace('window-all-closed: tray keeps the app alive'); return; }
+  clearTimeout(timer); if (pm) pm.stop(); stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll(); app.quit();
+});
 app.on('will-quit', () => globalShortcut.unregisterAll());
 

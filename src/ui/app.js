@@ -184,3 +184,11 @@ loadGames();
   perms();
 })();
 
+
+// The tray menu is built in the main process; give it the same words the window is using.
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const t = (x) => (window.odT ? window.odT(x) : x);
+    if (window.od && window.od.trayLabels) window.od.trayLabels({ show: t('Show REDLINE'), start: t('Start REDLINE at login'), quit: t('Quit REDLINE') });
+  } catch (e) { /* the tray keeps its English labels */ }
+});

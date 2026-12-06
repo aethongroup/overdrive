@@ -1,136 +1,139 @@
 // REDLINE desktop i18n data. English is the source (no table needed).
 // Arabic is hand-written; other languages are machine-translated and added in batches.
 window.I18N_DATA = {
-ar: {
-"Temperature alerts": "تنبيهات الحرارة",
-"A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "يظهر إشعار عندما يصل أي حسّاس إلى حدّه. ينبّه مرة واحدة، ثم لا ينبّه مجددًا إلا بعد أن تنخفض حرارته 5 °م.",
-"Enable alerts": "تفعيل التنبيهات",
-"Send test alert": "إرسال تنبيه تجريبي",
-"CPU temperature limit": "حد حرارة المعالج",
-"GPU temperature limit": "حد حرارة كرت الشاشة",
-"CPU load history": "سجل حمل المعالج",
-"GPU load history": "سجل حمل كرت الشاشة",
-"RAM usage history": "سجل استخدام الذاكرة",
-"Disk activity history": "سجل نشاط القرص",
-"CPU and GPU reached their temperature limits.": "وصل المعالج وكرت الشاشة إلى حدّي الحرارة.",
-"CPU reached its temperature limit.": "وصل المعالج إلى حد الحرارة.",
-"GPU reached its temperature limit.": "وصل كرت الشاشة إلى حد الحرارة.",
-"Enter a profile name.": "اكتب اسمًا للملف الشخصي.",
-"Profile saved.": "تم حفظ الملف الشخصي.",
-"Alerts are on.": "التنبيهات مفعّلة.",
-"Alerts are off.": "التنبيهات متوقفة.",
-"Test alert sent.": "تم إرسال التنبيه التجريبي.",
-"Notifications are not supported on this system.": "الإشعارات غير مدعومة على هذا النظام.",
-"Add a game's .exe. REDLINE saves the list and launches it for you. Only absolute paths to .exe files are accepted.": "أضف ملف ‎.exe الخاص باللعبة. يحفظ REDLINE القائمة ويشغّلها لك. تُقبل فقط المسارات الكاملة لملفات ‎.exe.",
-"Add game (.exe)": "إضافة لعبة (.exe)",
-"Apply": "تطبيق",
-"Applying...": "جارٍ التطبيق...",
-"Assign": "تعيين",
-"Auto-hide when no game is running": "إخفاء تلقائي عندما لا تعمل أي لعبة",
-"Balanced": "متوازن",
-"Benchmark": "اختبار الأداء",
-"CPU": "المعالج",
-"CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.": "اختبار المعالج بخيط واحد وبعدة خيوط، ونسخ الذاكرة وسرعة القرص. يستغرق حوالي 25 ثانية.",
-"Checking...": "جارٍ الفحص...",
-"Clock": "التردد",
-"Close": "إغلاق",
-"Control": "التحكم",
-"Core / Memory clock": "تردد النواة / الذاكرة",
-"Detected game:": "اللعبة المكتشفة:",
-"Disk and network": "القرص والشبكة",
-"Disk read": "قراءة القرص",
-"Disk write": "كتابة القرص",
-"Done.": "تم.",
-"FPS Overlay": "تراكب FPS",
-"Fan": "المروحة",
-"Filter: neon, glass, graph, bar...": "تصفية: نيون، زجاجي، رسم، أعمدة...",
-"GPU": "كرت الشاشة",
-"GPU clock lock": "قفل تردد كرت الشاشة",
-"GPU power": "طاقة كرت الشاشة",
-"GPU power limit": "حد طاقة كرت الشاشة",
-"Games": "الألعاب",
-"Games library": "مكتبة الألعاب",
-"Hide overlay": "إخفاء التراكب",
-"High performance": "أداء عالٍ",
-"Hotkeys: Ctrl+Shift+F show/hide overlay · Ctrl+Shift+T next style · Ctrl+Shift+M move mode · Ctrl+Shift+L start/stop log. FPS, lows and the frame-time graph need PresentMon and a running game; without it they show n/a.": "الاختصارات: Ctrl+Shift+F إظهار/إخفاء التراكب · Ctrl+Shift+T النمط التالي · Ctrl+Shift+M وضع النقل · Ctrl+Shift+L بدء/إيقاف السجل. يحتاج FPS والقيم الدنيا ورسم زمن الإطار إلى PresentMon ولعبة تعمل؛ بدونه تظهر n/a.",
-"Launch": "تشغيل",
-"Lock": "قفل",
-"Logs are CSV files in Documents/REDLINE.": "السجلات ملفات CSV في Documents/REDLINE.",
-"MHz": "ميغاهرتز",
-"Maximize": "تكبير",
-"Minimize": "تصغير",
-"Monitor": "المراقبة",
-"Move overlay (drag)": "نقل التراكب (سحب)",
-"NVIDIA only. Reset returns to automatic.": "NVIDIA فقط. إعادة الضبط ترجع للوضع التلقائي.",
-"Name": "الاسم",
-"Network down": "تنزيل الشبكة",
-"Network up": "رفع الشبكة",
-"New profile:": "ملف جديد:",
-"No GPU detected": "لم يُعثر على كرت شاشة",
-"No NVIDIA GPU with power control found on this PC.": "لم يُعثر على كرت NVIDIA بتحكم في الطاقة على هذا الجهاز.",
-"No game detected yet. Start a game with the overlay on (PresentMon needed).": "لم تُكتشف لعبة بعد. ابدأ لعبة والتراكب مفعّل (يلزم PresentMon).",
-"No games yet.": "لا ألعاب بعد.",
-"One-click presets": "إعدادات جاهزة بنقرة واحدة",
-"Opacity": "الشفافية",
-"Open logs folder": "فتح مجلد السجلات",
-"Open settings": "فتح الإعدادات",
-"Overlay": "التراكب",
-"Overlay off.": "التراكب متوقف.",
-"Per-game auto profiles": "ملفات تلقائية لكل لعبة",
-"Permissions": "الأذونات",
-"Position": "الموضع",
-"Power": "الطاقة",
-"Power saver": "توفير الطاقة",
-"Profiles": "الملفات",
-"RAM": "الذاكرة",
-"REDLINE": "REDLINE",
-"Refresh": "تحديث",
-"Remove": "إزالة",
-"Reset to default": "إعادة للوضع الافتراضي",
-"Run benchmark": "تشغيل اختبار الأداء",
-"Save": "حفظ",
-"Settings opened. Change it, come back and press Refresh.": "فُتحت الإعدادات. غيّرها ثم عد واضغط تحديث.",
-"Show overlay": "إظهار التراكب",
-"Size": "الحجم",
-"Start session log": "بدء سجل الجلسة",
-"Styles (": "الأنماط (",
-"Temperature": "الحرارة",
-"Testing ": "جارٍ الاختبار ",
-"VRAM": "ذاكرة الفيديو",
-"What this PC supports": "ما يدعمه هذا الجهاز",
-"When a game starts, REDLINE applies its profile. Needs PresentMon to detect games.": "عند بدء لعبة، يطبّق REDLINE ملفها. يحتاج PresentMon لاكتشاف الألعاب.",
-"Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "يتحكم ويندوز في هذه من إعداداته الخاصة. لا يستطيع REDLINE تبديلها بنفسه. افتح الإعداد وغيّره ثم اضغط تحديث. تظهر «مسموح» أو «مرفوض» فقط حيث يبلّغ ويندوز عنها؛ وإلا يظهر «غير مُبلَّغ».",
-"max MHz": "أقصى ميغاهرتز",
-"n/a": "n/a",
-"none": "لا شيء",
-"overlay": "التراكب",
-"to": "إلى",
-"Camera": "الكاميرا",
-"Microphone": "الميكروفون",
-"Location": "الموقع",
-"Notifications": "الإشعارات",
-"Contacts": "جهات الاتصال",
-"Calendar": "التقويم",
-"All files": "كل الملفات",
-"Administrator rights (GPU power limit, clock lock)": "صلاحيات المسؤول (حد طاقة كرت الشاشة، قفل التردد)",
-"ALLOWED": "مسموح",
-"DENIED": "مرفوض",
-"NOT REPORTED": "غير مُبلَّغ",
-"NOT NEEDED ON THIS SYSTEM": "غير مطلوب على هذا النظام",
-"Avg": "المتوسط",
-"Battery": "البطارية",
-"CPU temp": "حرارة المعالج",
-"FPS": "FPS",
-"Frame": "الإطار",
-"GPU clock": "تردد كرت الشاشة",
-"GPU temp": "حرارة كرت الشاشة",
-"Min / Avg / Max": "أدنى / متوسط / أقصى",
-"Time": "الوقت",
-"No NVIDIA GPU with power control found.": "لم يُعثر على كرت NVIDIA بتحكم في الطاقة.",
-"Power limit and clock lock need an NVIDIA GPU and administrator rights.": "حد الطاقة وقفل التردد يحتاجان كرت NVIDIA وصلاحيات المسؤول.",
-"Power plans are Windows only.": "خطط الطاقة لويندوز فقط.",
-"Read speed can be inflated by the OS cache.": "قد تكون سرعة القراءة مضخمة بسبب ذاكرة النظام المؤقتة.",
-"Unknown plan.": "خطة غير معروفة."
+"ar": {
+ "Temperature alerts": "تنبيهات الحرارة",
+ "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "يظهر إشعار عندما يصل أي حسّاس إلى حدّه. ينبّه مرة واحدة، ثم لا ينبّه مجددًا إلا بعد أن تنخفض حرارته 5 °م.",
+ "Enable alerts": "تفعيل التنبيهات",
+ "Send test alert": "إرسال تنبيه تجريبي",
+ "CPU temperature limit": "حد حرارة المعالج",
+ "GPU temperature limit": "حد حرارة كرت الشاشة",
+ "CPU load history": "سجل حمل المعالج",
+ "GPU load history": "سجل حمل كرت الشاشة",
+ "RAM usage history": "سجل استخدام الذاكرة",
+ "Disk activity history": "سجل نشاط القرص",
+ "CPU and GPU reached their temperature limits.": "وصل المعالج وكرت الشاشة إلى حدّي الحرارة.",
+ "CPU reached its temperature limit.": "وصل المعالج إلى حد الحرارة.",
+ "GPU reached its temperature limit.": "وصل كرت الشاشة إلى حد الحرارة.",
+ "Enter a profile name.": "اكتب اسمًا للملف الشخصي.",
+ "Profile saved.": "تم حفظ الملف الشخصي.",
+ "Alerts are on.": "التنبيهات مفعّلة.",
+ "Alerts are off.": "التنبيهات متوقفة.",
+ "Test alert sent.": "تم إرسال التنبيه التجريبي.",
+ "Notifications are not supported on this system.": "الإشعارات غير مدعومة على هذا النظام.",
+ "Add a game's .exe. REDLINE saves the list and launches it for you. Only absolute paths to .exe files are accepted.": "أضف ملف ‎.exe الخاص باللعبة. يحفظ REDLINE القائمة ويشغّلها لك. تُقبل فقط المسارات الكاملة لملفات ‎.exe.",
+ "Add game (.exe)": "إضافة لعبة (.exe)",
+ "Apply": "تطبيق",
+ "Applying...": "جارٍ التطبيق...",
+ "Assign": "تعيين",
+ "Auto-hide when no game is running": "إخفاء تلقائي عندما لا تعمل أي لعبة",
+ "Balanced": "متوازن",
+ "Benchmark": "اختبار الأداء",
+ "CPU": "المعالج",
+ "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.": "اختبار المعالج بخيط واحد وبعدة خيوط، ونسخ الذاكرة وسرعة القرص. يستغرق حوالي 25 ثانية.",
+ "Checking...": "جارٍ الفحص...",
+ "Clock": "التردد",
+ "Close": "إغلاق",
+ "Control": "التحكم",
+ "Core / Memory clock": "تردد النواة / الذاكرة",
+ "Detected game:": "اللعبة المكتشفة:",
+ "Disk and network": "القرص والشبكة",
+ "Disk read": "قراءة القرص",
+ "Disk write": "كتابة القرص",
+ "Done.": "تم.",
+ "FPS Overlay": "تراكب FPS",
+ "Fan": "المروحة",
+ "Filter: neon, glass, graph, bar...": "تصفية: نيون، زجاجي، رسم، أعمدة...",
+ "GPU": "كرت الشاشة",
+ "GPU clock lock": "قفل تردد كرت الشاشة",
+ "GPU power": "طاقة كرت الشاشة",
+ "GPU power limit": "حد طاقة كرت الشاشة",
+ "Games": "الألعاب",
+ "Games library": "مكتبة الألعاب",
+ "Hide overlay": "إخفاء التراكب",
+ "High performance": "أداء عالٍ",
+ "Hotkeys: Ctrl+Shift+F show/hide overlay · Ctrl+Shift+T next style · Ctrl+Shift+M move mode · Ctrl+Shift+L start/stop log. FPS, lows and the frame-time graph need PresentMon and a running game; without it they show n/a.": "الاختصارات: Ctrl+Shift+F إظهار/إخفاء التراكب · Ctrl+Shift+T النمط التالي · Ctrl+Shift+M وضع النقل · Ctrl+Shift+L بدء/إيقاف السجل. يحتاج FPS والقيم الدنيا ورسم زمن الإطار إلى PresentMon ولعبة تعمل؛ بدونه تظهر n/a.",
+ "Launch": "تشغيل",
+ "Lock": "قفل",
+ "Logs are CSV files in Documents/REDLINE.": "السجلات ملفات CSV في Documents/REDLINE.",
+ "MHz": "ميغاهرتز",
+ "Maximize": "تكبير",
+ "Minimize": "تصغير",
+ "Monitor": "المراقبة",
+ "Move overlay (drag)": "نقل التراكب (سحب)",
+ "NVIDIA only. Reset returns to automatic.": "NVIDIA فقط. إعادة الضبط ترجع للوضع التلقائي.",
+ "Name": "الاسم",
+ "Network down": "تنزيل الشبكة",
+ "Network up": "رفع الشبكة",
+ "New profile:": "ملف جديد:",
+ "No GPU detected": "لم يُعثر على كرت شاشة",
+ "No NVIDIA GPU with power control found on this PC.": "لم يُعثر على كرت NVIDIA بتحكم في الطاقة على هذا الجهاز.",
+ "No game detected yet. Start a game with the overlay on (PresentMon needed).": "لم تُكتشف لعبة بعد. ابدأ لعبة والتراكب مفعّل (يلزم PresentMon).",
+ "No games yet.": "لا ألعاب بعد.",
+ "One-click presets": "إعدادات جاهزة بنقرة واحدة",
+ "Opacity": "الشفافية",
+ "Open logs folder": "فتح مجلد السجلات",
+ "Open settings": "فتح الإعدادات",
+ "Overlay": "التراكب",
+ "Overlay off.": "التراكب متوقف.",
+ "Per-game auto profiles": "ملفات تلقائية لكل لعبة",
+ "Permissions": "الأذونات",
+ "Position": "الموضع",
+ "Power": "الطاقة",
+ "Power saver": "توفير الطاقة",
+ "Profiles": "الملفات",
+ "RAM": "الذاكرة",
+ "REDLINE": "REDLINE",
+ "Refresh": "تحديث",
+ "Remove": "إزالة",
+ "Reset to default": "إعادة للوضع الافتراضي",
+ "Run benchmark": "تشغيل اختبار الأداء",
+ "Save": "حفظ",
+ "Settings opened. Change it, come back and press Refresh.": "فُتحت الإعدادات. غيّرها ثم عد واضغط تحديث.",
+ "Show overlay": "إظهار التراكب",
+ "Size": "الحجم",
+ "Start session log": "بدء سجل الجلسة",
+ "Styles (": "الأنماط (",
+ "Temperature": "الحرارة",
+ "Testing ": "جارٍ الاختبار ",
+ "VRAM": "ذاكرة الفيديو",
+ "What this PC supports": "ما يدعمه هذا الجهاز",
+ "When a game starts, REDLINE applies its profile. Needs PresentMon to detect games.": "عند بدء لعبة، يطبّق REDLINE ملفها. يحتاج PresentMon لاكتشاف الألعاب.",
+ "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "يتحكم ويندوز في هذه من إعداداته الخاصة. لا يستطيع REDLINE تبديلها بنفسه. افتح الإعداد وغيّره ثم اضغط تحديث. تظهر «مسموح» أو «مرفوض» فقط حيث يبلّغ ويندوز عنها؛ وإلا يظهر «غير مُبلَّغ».",
+ "max MHz": "أقصى ميغاهرتز",
+ "n/a": "n/a",
+ "none": "لا شيء",
+ "overlay": "التراكب",
+ "to": "إلى",
+ "Camera": "الكاميرا",
+ "Microphone": "الميكروفون",
+ "Location": "الموقع",
+ "Notifications": "الإشعارات",
+ "Contacts": "جهات الاتصال",
+ "Calendar": "التقويم",
+ "All files": "كل الملفات",
+ "Administrator rights (GPU power limit, clock lock)": "صلاحيات المسؤول (حد طاقة كرت الشاشة، قفل التردد)",
+ "ALLOWED": "مسموح",
+ "DENIED": "مرفوض",
+ "NOT REPORTED": "غير مُبلَّغ",
+ "NOT NEEDED ON THIS SYSTEM": "غير مطلوب على هذا النظام",
+ "Avg": "المتوسط",
+ "Battery": "البطارية",
+ "CPU temp": "حرارة المعالج",
+ "FPS": "FPS",
+ "Frame": "الإطار",
+ "GPU clock": "تردد كرت الشاشة",
+ "GPU temp": "حرارة كرت الشاشة",
+ "Min / Avg / Max": "أدنى / متوسط / أقصى",
+ "Time": "الوقت",
+ "No NVIDIA GPU with power control found.": "لم يُعثر على كرت NVIDIA بتحكم في الطاقة.",
+ "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "حد الطاقة وقفل التردد يحتاجان كرت NVIDIA وصلاحيات المسؤول.",
+ "Power plans are Windows only.": "خطط الطاقة لويندوز فقط.",
+ "Read speed can be inflated by the OS cache.": "قد تكون سرعة القراءة مضخمة بسبب ذاكرة النظام المؤقتة.",
+ "Unknown plan.": "خطة غير معروفة.",
+ "Show REDLINE": "إظهار REDLINE",
+ "Start REDLINE at login": "تشغيل REDLINE عند تسجيل الدخول",
+ "Quit REDLINE": "إنهاء REDLINE"
 },
 "es": {
  "Temperature alerts": "Alertas de temperatura",
@@ -261,7 +264,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "El límite de energía y el bloqueo del reloj necesitan una GPU NVIDIA y derechos de administrador.",
  "Power plans are Windows only.": "Los planes de energía son solo para Windows.",
  "Read speed can be inflated by the OS cache.": "La velocidad de lectura puede verse incrementada por la caché del sistema operativo.",
- "Unknown plan.": "Plan desconocido."
+ "Unknown plan.": "Plan desconocido.",
+ "Show REDLINE": "Mostrar REDLINE",
+ "Start REDLINE at login": "Inicie REDLINE al iniciar sesión",
+ "Quit REDLINE": "Salir de REDLINE"
 },
 "fr": {
  "Temperature alerts": "Alertes de température",
@@ -392,7 +398,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "La limite de puissance et le verrouillage de l'horloge nécessitent un GPU NVIDIA et des droits d'administrateur.",
  "Power plans are Windows only.": "Les plans d'alimentation sont uniquement Windows.",
  "Read speed can be inflated by the OS cache.": "La vitesse de lecture peut être gonflée par le cache du système d'exploitation.",
- "Unknown plan.": "Plan inconnu."
+ "Unknown plan.": "Plan inconnu.",
+ "Show REDLINE": "Afficher REDLINE",
+ "Start REDLINE at login": "Démarrez REDLINE lors de la connexion",
+ "Quit REDLINE": "Quitter REDLINE"
 },
 "de": {
  "Temperature alerts": "Temperaturwarnungen",
@@ -523,7 +532,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Leistungsbegrenzung und Taktsperre erfordern eine NVIDIA-GPU und Administratorrechte.",
  "Power plans are Windows only.": "Energiepläne gelten nur für Windows.",
  "Read speed can be inflated by the OS cache.": "Die Lesegeschwindigkeit kann durch den Betriebssystem-Cache erhöht werden.",
- "Unknown plan.": "Unbekannter Plan."
+ "Unknown plan.": "Unbekannter Plan.",
+ "Show REDLINE": "REDLINE anzeigen",
+ "Start REDLINE at login": "Starten Sie REDLINE beim Anmelden",
+ "Quit REDLINE": "Beenden Sie REDLINE"
 },
 "pt": {
  "Temperature alerts": "Alertas de temperatura",
@@ -654,7 +666,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "O limite de energia e o bloqueio do relógio precisam de uma GPU NVIDIA e direitos de administrador.",
  "Power plans are Windows only.": "Os planos de energia são apenas para Windows.",
  "Read speed can be inflated by the OS cache.": "A velocidade de leitura pode ser aumentada pelo cache do sistema operacional.",
- "Unknown plan.": "Plano desconhecido."
+ "Unknown plan.": "Plano desconhecido.",
+ "Show REDLINE": "Mostrar REDLINE",
+ "Start REDLINE at login": "Inicie o REDLINE no login",
+ "Quit REDLINE": "Sair do REDLINE"
 },
 "it": {
  "Temperature alerts": "Avvisi di temperatura",
@@ -785,7 +800,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Il limite di potenza e il blocco dell'orologio richiedono una GPU NVIDIA e diritti di amministratore.",
  "Power plans are Windows only.": "I piani di alimentazione sono solo Windows.",
  "Read speed can be inflated by the OS cache.": "La velocità di lettura può essere aumentata dalla cache del sistema operativo.",
- "Unknown plan.": "Piano sconosciuto."
+ "Unknown plan.": "Piano sconosciuto.",
+ "Show REDLINE": "Mostra REDLINE",
+ "Start REDLINE at login": "Avvia REDLINE all'accesso",
+ "Quit REDLINE": "Esci da REDLINE"
 },
 "nl": {
  "Temperature alerts": "Temperatuurwaarschuwingen",
@@ -916,7 +934,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Stroomlimiet en klokvergrendeling vereisen een NVIDIA GPU en beheerdersrechten.",
  "Power plans are Windows only.": "Energieschema's zijn alleen voor Windows.",
  "Read speed can be inflated by the OS cache.": "De leessnelheid kan worden verhoogd door de OS-cache.",
- "Unknown plan.": "Onbekend plan."
+ "Unknown plan.": "Onbekend plan.",
+ "Show REDLINE": "REDLINE weergeven",
+ "Start REDLINE at login": "Start REDLINE bij inloggen",
+ "Quit REDLINE": "Sluit REDLINE af"
 },
 "sv": {
  "Temperature alerts": "Temperaturvarningar",
@@ -1047,7 +1068,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Strömbegränsning och klocklås kräver en NVIDIA GPU och administratörsrättigheter.",
  "Power plans are Windows only.": "Energischeman är endast Windows.",
  "Read speed can be inflated by the OS cache.": "Läshastigheten kan ökas av OS-cachen.",
- "Unknown plan.": "Okänd plan."
+ "Unknown plan.": "Okänd plan.",
+ "Show REDLINE": "Visa REDLINE",
+ "Start REDLINE at login": "Starta REDLINE vid inloggning",
+ "Quit REDLINE": "Avsluta REDLINE"
 },
 "da": {
  "Temperature alerts": "Temperaturalarmer",
@@ -1178,7 +1202,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Strømbegrænsning og urlås kræver en NVIDIA GPU og administratorrettigheder.",
  "Power plans are Windows only.": "Strømplaner er kun Windows.",
  "Read speed can be inflated by the OS cache.": "Læsehastigheden kan øges af OS-cachen.",
- "Unknown plan.": "Ukendt plan."
+ "Unknown plan.": "Ukendt plan.",
+ "Show REDLINE": "Vis REDLINE",
+ "Start REDLINE at login": "Start REDLINE ved login",
+ "Quit REDLINE": "Afslut REDLINE"
 },
 "no": {
  "Temperature alerts": "Temperaturvarsler",
@@ -1309,7 +1336,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Strømgrense og klokkelås trenger en NVIDIA GPU og administratorrettigheter.",
  "Power plans are Windows only.": "Strømplaner er kun for Windows.",
  "Read speed can be inflated by the OS cache.": "Lesehastigheten kan økes av OS-cachen.",
- "Unknown plan.": "Ukjent plan."
+ "Unknown plan.": "Ukjent plan.",
+ "Show REDLINE": "Vis REDLINE",
+ "Start REDLINE at login": "Start REDLINE ved pålogging",
+ "Quit REDLINE": "Avslutt REDLINE"
 },
 "fi": {
  "Temperature alerts": "Lämpötilahälytykset",
@@ -1440,7 +1470,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Tehorajoitus ja kellon lukitus tarvitsevat NVIDIA GPU:n ja järjestelmänvalvojan oikeudet.",
  "Power plans are Windows only.": "Virtasuunnitelmat ovat vain Windowsia.",
  "Read speed can be inflated by the OS cache.": "Käyttöjärjestelmän välimuisti voi lisätä lukunopeutta.",
- "Unknown plan.": "Tuntematon suunnitelma."
+ "Unknown plan.": "Tuntematon suunnitelma.",
+ "Show REDLINE": "Näytä REDLINE",
+ "Start REDLINE at login": "Käynnistä REDLINE sisäänkirjautumisen yhteydessä",
+ "Quit REDLINE": "Lopeta REDLINE"
 },
 "pl": {
  "Temperature alerts": "Alerty temperaturowe",
@@ -1571,7 +1604,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ograniczenie mocy i blokada zegara wymagają procesora graficznego NVIDIA i uprawnień administratora.",
  "Power plans are Windows only.": "Plany zasilania dotyczą tylko systemu Windows.",
  "Read speed can be inflated by the OS cache.": "Szybkość odczytu może zostać zawyżona przez pamięć podręczną systemu operacyjnego.",
- "Unknown plan.": "Nieznany plan."
+ "Unknown plan.": "Nieznany plan.",
+ "Show REDLINE": "Pokaż REDLINE",
+ "Start REDLINE at login": "Uruchom REDLINE przy logowaniu",
+ "Quit REDLINE": "Opuść REDLINE"
 },
 "cs": {
  "Temperature alerts": "Upozornění na teplotu",
@@ -1702,7 +1738,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Omezení napájení a hodinový zámek vyžadují GPU NVIDIA a práva správce.",
  "Power plans are Windows only.": "Plány napájení jsou pouze pro Windows.",
  "Read speed can be inflated by the OS cache.": "Rychlost čtení může být nafouknuta mezipamětí operačního systému.",
- "Unknown plan.": "Neznámý plán."
+ "Unknown plan.": "Neznámý plán.",
+ "Show REDLINE": "Zobrazit REDLINE",
+ "Start REDLINE at login": "Spusťte REDLINE při přihlášení",
+ "Quit REDLINE": "Ukončete REDLINE"
 },
 "sk": {
  "Temperature alerts": "Teplotné upozornenia",
@@ -1833,7 +1872,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Limit napájania a blokovanie hodín vyžadujú GPU NVIDIA a práva správcu.",
  "Power plans are Windows only.": "Plány napájania sú iba pre systém Windows.",
  "Read speed can be inflated by the OS cache.": "Rýchlosť čítania môže byť zvýšená vyrovnávacou pamäťou OS.",
- "Unknown plan.": "Neznámy plán."
+ "Unknown plan.": "Neznámy plán.",
+ "Show REDLINE": "Zobraziť REDLINE",
+ "Start REDLINE at login": "Spustite REDLINE pri prihlásení",
+ "Quit REDLINE": "Ukončite REDLINE"
 },
 "hu": {
  "Temperature alerts": "Hőmérséklet riasztások",
@@ -1964,7 +2006,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "A teljesítménykorlátozáshoz és az órazárhoz NVIDIA GPU-ra és rendszergazdai jogokra van szükség.",
  "Power plans are Windows only.": "Az energiagazdálkodási tervek csak Windows rendszerre vonatkoznak.",
  "Read speed can be inflated by the OS cache.": "Az olvasási sebességet az operációs rendszer gyorsítótára növelheti.",
- "Unknown plan.": "Ismeretlen terv."
+ "Unknown plan.": "Ismeretlen terv.",
+ "Show REDLINE": "REDLINE megjelenítése",
+ "Start REDLINE at login": "Indítsa el a REDLINE-t bejelentkezéskor",
+ "Quit REDLINE": "Lépjen ki a REDLINE-ből"
 },
 "ro": {
  "Temperature alerts": "Alerte de temperatură",
@@ -2095,7 +2140,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Limita de putere și blocarea ceasului necesită un GPU NVIDIA și drepturi de administrator.",
  "Power plans are Windows only.": "Planurile de alimentare sunt numai pentru Windows.",
  "Read speed can be inflated by the OS cache.": "Viteza de citire poate fi umflată de memoria cache a sistemului de operare.",
- "Unknown plan.": "Plan necunoscut."
+ "Unknown plan.": "Plan necunoscut.",
+ "Show REDLINE": "Arată REDLINE",
+ "Start REDLINE at login": "Porniți REDLINE la conectare",
+ "Quit REDLINE": "Părăsiți REDLINE"
 },
 "bg": {
  "Temperature alerts": "Сигнали за температура",
@@ -2226,7 +2274,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ограничението на мощността и заключването на часовника изискват NVIDIA GPU и администраторски права.",
  "Power plans are Windows only.": "Плановете за захранване са само за Windows.",
  "Read speed can be inflated by the OS cache.": "Скоростта на четене може да се увеличи от кеша на ОС.",
- "Unknown plan.": "Неизвестен план."
+ "Unknown plan.": "Неизвестен план.",
+ "Show REDLINE": "Покажи REDLINE",
+ "Start REDLINE at login": "Стартирайте REDLINE при влизане",
+ "Quit REDLINE": "Излезте от REDLINE"
 },
 "el": {
  "Temperature alerts": "Ειδοποιήσεις θερμοκρασίας",
@@ -2357,7 +2408,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Το όριο ισχύος και το κλείδωμα ρολογιού απαιτούν GPU NVIDIA και δικαιώματα διαχειριστή.",
  "Power plans are Windows only.": "Τα σχέδια παροχής ενέργειας είναι μόνο Windows.",
  "Read speed can be inflated by the OS cache.": "Η ταχύτητα ανάγνωσης μπορεί να διογκωθεί από τη μνήμη cache του λειτουργικού συστήματος.",
- "Unknown plan.": "Άγνωστο σχέδιο."
+ "Unknown plan.": "Άγνωστο σχέδιο.",
+ "Show REDLINE": "Εμφάνιση REDLINE",
+ "Start REDLINE at login": "Ξεκινήστε το REDLINE κατά τη σύνδεση",
+ "Quit REDLINE": "Κλείστε το REDLINE"
 },
 "hr": {
  "Temperature alerts": "Upozorenja o temperaturi",
@@ -2488,7 +2542,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ograničenje snage i zaključavanje sata trebaju NVIDIA GPU i administratorska prava.",
  "Power plans are Windows only.": "Planovi napajanja vrijede samo za Windows.",
  "Read speed can be inflated by the OS cache.": "Brzina čitanja može se povećati predmemorijom OS-a.",
- "Unknown plan.": "Nepoznati plan."
+ "Unknown plan.": "Nepoznati plan.",
+ "Show REDLINE": "Prikaži REDLINE",
+ "Start REDLINE at login": "Pokrenite REDLINE pri prijavi",
+ "Quit REDLINE": "Napusti REDLINE"
 },
 "sr": {
  "Temperature alerts": "Упозорења о температури",
@@ -2619,7 +2676,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ограничење снаге и закључавање сата захтевају ЗКС1КЗ ГПУ и администраторска права.",
  "Power plans are Windows only.": "Планови напајања су само за Виндовс.",
  "Read speed can be inflated by the OS cache.": "Брзина читања може бити повећана кешом ОС-а.",
- "Unknown plan.": "Непознати план."
+ "Unknown plan.": "Непознати план.",
+ "Show REDLINE": "Схов REDLINE",
+ "Start REDLINE at login": "Покрените REDLINE при пријављивању",
+ "Quit REDLINE": "Напусти REDLINE"
 },
 "sl": {
  "Temperature alerts": "Temperaturna opozorila",
@@ -2750,7 +2810,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Omejitev moči in zaklepanje ure potrebujeta GPE NVIDIA in skrbniške pravice.",
  "Power plans are Windows only.": "Načrti porabe energije so samo za Windows.",
  "Read speed can be inflated by the OS cache.": "Hitrost branja lahko poveča predpomnilnik OS.",
- "Unknown plan.": "Neznan načrt."
+ "Unknown plan.": "Neznan načrt.",
+ "Show REDLINE": "Prikaži REDLINE",
+ "Start REDLINE at login": "Zaženite REDLINE ob prijavi",
+ "Quit REDLINE": "Zapusti REDLINE"
 },
 "uk": {
  "Temperature alerts": "Сповіщення про температуру",
@@ -2881,7 +2944,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Обмеження потужності та блокування годинника потребують графічного процесора NVIDIA і прав адміністратора.",
  "Power plans are Windows only.": "Плани живлення лише для Windows.",
  "Read speed can be inflated by the OS cache.": "Швидкість читання може бути збільшена через кеш ОС.",
- "Unknown plan.": "Невідомий план."
+ "Unknown plan.": "Невідомий план.",
+ "Show REDLINE": "Показати REDLINE",
+ "Start REDLINE at login": "Запустіть REDLINE під час входу",
+ "Quit REDLINE": "Вийти з REDLINE"
 },
 "ru": {
  "Temperature alerts": "Оповещения о температуре",
@@ -3012,7 +3078,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Для ограничения мощности и блокировки часов требуется графический процессор NVIDIA и права администратора.",
  "Power plans are Windows only.": "Схемы электропитания доступны только для Windows.",
  "Read speed can be inflated by the OS cache.": "Скорость чтения может быть увеличена за счет кэша ОС.",
- "Unknown plan.": "Неизвестный план."
+ "Unknown plan.": "Неизвестный план.",
+ "Show REDLINE": "Показать REDLINE",
+ "Start REDLINE at login": "Запустить REDLINE при входе в систему",
+ "Quit REDLINE": "Выйти из REDLINE"
 },
 "be": {
  "Temperature alerts": "Абвесткі аб тэмпературы",
@@ -3143,7 +3212,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Для абмежавання магутнасці і блакіроўкі гадзінніка патрэбны графічны працэсар NVIDIA і правы адміністратара.",
  "Power plans are Windows only.": "Схемы харчавання прызначаны толькі для Windows.",
  "Read speed can be inflated by the OS cache.": "Хуткасць чытання можа быць завышана кэшам АС.",
- "Unknown plan.": "Невядомы план."
+ "Unknown plan.": "Невядомы план.",
+ "Show REDLINE": "Паказаць REDLINE",
+ "Start REDLINE at login": "Запусціце REDLINE пры ўваходзе",
+ "Quit REDLINE": "Выйсці з REDLINE"
 },
 "lt": {
  "Temperature alerts": "Temperatūros įspėjimai",
@@ -3274,7 +3346,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Galios apribojimui ir laikrodžio užraktui reikalingas NVIDIA GPU ir administratoriaus teisės.",
  "Power plans are Windows only.": "Energijos vartojimo planai yra tik „Windows“.",
  "Read speed can be inflated by the OS cache.": "Skaitymo greitį gali padidinti OS talpykla.",
- "Unknown plan.": "Nežinomas planas."
+ "Unknown plan.": "Nežinomas planas.",
+ "Show REDLINE": "Rodyti REDLINE",
+ "Start REDLINE at login": "Paleiskite REDLINE prisijungdami",
+ "Quit REDLINE": "Išeikite iš REDLINE"
 },
 "lv": {
  "Temperature alerts": "Temperatūras brīdinājumi",
@@ -3405,7 +3480,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Jaudas ierobežojumam un pulksteņa bloķēšanai ir nepieciešams NVIDIA GPU un administratora tiesības.",
  "Power plans are Windows only.": "Enerģijas plāni ir paredzēti tikai Windows.",
  "Read speed can be inflated by the OS cache.": "Lasīšanas ātrumu var palielināt OS kešatmiņa.",
- "Unknown plan.": "Nezināms plāns."
+ "Unknown plan.": "Nezināms plāns.",
+ "Show REDLINE": "Rādīt REDLINE",
+ "Start REDLINE at login": "Sāciet REDLINE, piesakoties",
+ "Quit REDLINE": "Iziet no REDLINE"
 },
 "et": {
  "Temperature alerts": "Temperatuuri hoiatused",
@@ -3536,7 +3614,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Toitepiirang ja kella lukustus vajavad NVIDIA GPU-d ja administraatori õigusi.",
  "Power plans are Windows only.": "Toiteplaanid on ainult Windowsi jaoks.",
  "Read speed can be inflated by the OS cache.": "Lugemiskiirust võib OS-i vahemälu suurendada.",
- "Unknown plan.": "Tundmatu plaan."
+ "Unknown plan.": "Tundmatu plaan.",
+ "Show REDLINE": "Näita REDLINE",
+ "Start REDLINE at login": "Käivitage REDLINE sisselogimisel",
+ "Quit REDLINE": "Lõpetage REDLINE"
 },
 "tr": {
  "Temperature alerts": "Sıcaklık uyarıları",
@@ -3667,7 +3748,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Güç sınırı ve saat kilidi, NVIDIA GPU'ya ve yönetici haklarına ihtiyaç duyar.",
  "Power plans are Windows only.": "Güç planları yalnızca Windows içindir.",
  "Read speed can be inflated by the OS cache.": "Okuma hızı işletim sistemi önbelleği tarafından artırılabilir.",
- "Unknown plan.": "Bilinmeyen plan."
+ "Unknown plan.": "Bilinmeyen plan.",
+ "Show REDLINE": "REDLINE'yi göster",
+ "Start REDLINE at login": "Giriş sırasında REDLINE'yi başlatın",
+ "Quit REDLINE": "REDLINE'den çık"
 },
 "az": {
  "Temperature alerts": "Temperatur siqnalları",
@@ -3798,7 +3882,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Güc limiti və saat kilidi üçün NVIDIA GPU və administrator hüquqları lazımdır.",
  "Power plans are Windows only.": "Güc planları yalnız Windows-dur.",
  "Read speed can be inflated by the OS cache.": "Oxuma sürəti OS önbelleği ilə artırıla bilər.",
- "Unknown plan.": "Naməlum plan."
+ "Unknown plan.": "Naməlum plan.",
+ "Show REDLINE": "REDLINE göstərin",
+ "Start REDLINE at login": "Giriş zamanı REDLINE-ə başlayın",
+ "Quit REDLINE": "REDLINE-dən çıxın"
 },
 "ka": {
  "Temperature alerts": "ტემპერატურის სიგნალიზაცია",
@@ -3929,7 +4016,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "დენის ლიმიტს და საათის დაბლოკვას სჭირდება NVIDIA GPU და ადმინისტრატორის უფლებები.",
  "Power plans are Windows only.": "დენის გეგმები მხოლოდ Windows-ია.",
  "Read speed can be inflated by the OS cache.": "წაკითხვის სიჩქარე შეიძლება გაიზარდოს OS-ის ქეშით.",
- "Unknown plan.": "უცნობი გეგმა."
+ "Unknown plan.": "უცნობი გეგმა.",
+ "Show REDLINE": "აჩვენე REDLINE",
+ "Start REDLINE at login": "დაიწყეთ REDLINE შესვლისას",
+ "Quit REDLINE": "დატოვე REDLINE"
 },
 "hy": {
  "Temperature alerts": "Ջերմաստիճանի ազդանշաններ",
@@ -4060,7 +4150,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Էլեկտրաէներգիայի սահմանաչափը և ժամացույցի կողպումը պահանջում են NVIDIA GPU և ադմինիստրատորի իրավունքներ:",
  "Power plans are Windows only.": "Էլեկտրաէներգիայի պլանները միայն Windows են:",
  "Read speed can be inflated by the OS cache.": "Ընթերցման արագությունը կարող է ուռճացվել ՕՀ-ի քեշի միջոցով:",
- "Unknown plan.": "Անհայտ պլան."
+ "Unknown plan.": "Անհայտ պլան.",
+ "Show REDLINE": "Ցույց տալ REDLINE",
+ "Start REDLINE at login": "Մուտք գործեք REDLINE-ը",
+ "Quit REDLINE": "Դուրս գալ REDLINE-ից"
 },
 "he": {
  "Temperature alerts": "התראות על טמפרטורה",
@@ -4191,7 +4284,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "מגבלת הספק ונעילת השעון זקוקים ל-NVIDIA GPU וזכויות מנהל.",
  "Power plans are Windows only.": "תוכניות צריכת חשמל הן Windows בלבד.",
  "Read speed can be inflated by the OS cache.": "ניתן לנפח את מהירות הקריאה על ידי מטמון מערכת ההפעלה.",
- "Unknown plan.": "תוכנית לא ידועה."
+ "Unknown plan.": "תוכנית לא ידועה.",
+ "Show REDLINE": "הצג REDLINE",
+ "Start REDLINE at login": "הפעל את REDLINE בכניסה",
+ "Quit REDLINE": "צא מ-REDLINE"
 },
 "fa": {
  "Temperature alerts": "هشدارهای دما",
@@ -4322,7 +4418,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "محدودیت قدرت و قفل ساعت به GPU NVIDIA و حقوق سرپرست نیاز دارند.",
  "Power plans are Windows only.": "برنامه های برق فقط ویندوز هستند.",
  "Read speed can be inflated by the OS cache.": "سرعت خواندن را می توان با کش سیستم عامل افزایش داد.",
- "Unknown plan.": "طرح ناشناخته"
+ "Unknown plan.": "طرح ناشناخته",
+ "Show REDLINE": "REDLINE را نشان دهید",
+ "Start REDLINE at login": "با ورود به سیستم، REDLINE را شروع کنید",
+ "Quit REDLINE": "REDLINE را ترک کنید"
 },
 "ur": {
  "Temperature alerts": "درجہ حرارت کے انتباہات",
@@ -4453,7 +4552,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "پاور لمٹ اور کلاک لاک کو NVIDIA GPU اور ایڈمنسٹریٹر کے حقوق کی ضرورت ہے۔",
  "Power plans are Windows only.": "پاور پلان صرف ونڈوز ہیں۔",
  "Read speed can be inflated by the OS cache.": "پڑھنے کی رفتار کو OS کیشے سے فلایا جا سکتا ہے۔",
- "Unknown plan.": "نامعلوم منصوبہ۔"
+ "Unknown plan.": "نامعلوم منصوبہ۔",
+ "Show REDLINE": "REDLINE دکھائیں۔",
+ "Start REDLINE at login": "لاگ ان پر REDLINE شروع کریں۔",
+ "Quit REDLINE": "REDLINE چھوڑیں۔"
 },
 "ps": {
  "Temperature alerts": "د تودوخې خبرتیاوې",
@@ -4584,7 +4686,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "د بریښنا محدودیت او د ساعت قلف د NVIDIA GPU او د مدیر حقونو ته اړتیا لري.",
  "Power plans are Windows only.": "د بریښنا پلانونه یوازې وینډوز دي.",
  "Read speed can be inflated by the OS cache.": "د لوستلو سرعت د OS کیچ لخوا لوړ کیدی شي.",
- "Unknown plan.": "نامعلوم پلان."
+ "Unknown plan.": "نامعلوم پلان.",
+ "Show REDLINE": "REDLINE ښکاره کړئ",
+ "Start REDLINE at login": "په ننوتلو کې REDLINE پیل کړئ",
+ "Quit REDLINE": "REDLINE پریږدئ"
 },
 "ku": {
  "Temperature alerts": "Alerts Germiya",
@@ -4715,7 +4820,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Sînorê hêzê û kilîtkirina demjimêrê hewceyê GPU NVIDIA û mafên rêvebirin.",
  "Power plans are Windows only.": "Planên hêzê tenê Windows in.",
  "Read speed can be inflated by the OS cache.": "Leza xwendinê dikare ji hêla cache OS-ê ve were zêdekirin.",
- "Unknown plan.": "Plana nenas."
+ "Unknown plan.": "Plana nenas.",
+ "Show REDLINE": "REDLINE nîşan bide",
+ "Start REDLINE at login": "Di têketinê de REDLINE dest pê bikin",
+ "Quit REDLINE": "Ji REDLINE derkeve"
 },
 "hi": {
  "Temperature alerts": "तापमान अलर्ट",
@@ -4846,7 +4954,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "पावर सीमा और क्लॉक लॉक के लिए NVIDIA GPU और व्यवस्थापक अधिकारों की आवश्यकता होती है।",
  "Power plans are Windows only.": "पावर प्लान केवल विंडोज़ हैं।",
  "Read speed can be inflated by the OS cache.": "पढ़ने की गति को ओएस कैश द्वारा बढ़ाया जा सकता है।",
- "Unknown plan.": "अज्ञात योजना."
+ "Unknown plan.": "अज्ञात योजना.",
+ "Show REDLINE": "REDLINE दिखाएँ",
+ "Start REDLINE at login": "लॉगिन पर REDLINE प्रारंभ करें",
+ "Quit REDLINE": "REDLINE से बाहर निकलें"
 },
 "bn": {
  "Temperature alerts": "তাপমাত্রা সতর্কতা",
@@ -4977,7 +5088,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "পাওয়ার লিমিট এবং ক্লক লকের জন্য একটি NVIDIA GPU এবং প্রশাসকের অধিকার প্রয়োজন৷",
  "Power plans are Windows only.": "পাওয়ার প্ল্যান শুধুমাত্র উইন্ডোজ।",
  "Read speed can be inflated by the OS cache.": "পড়ার গতি OS ক্যাশে দ্বারা স্ফীত হতে পারে।",
- "Unknown plan.": "অজানা পরিকল্পনা।"
+ "Unknown plan.": "অজানা পরিকল্পনা।",
+ "Show REDLINE": "REDLINE দেখান",
+ "Start REDLINE at login": "লগইন এ REDLINE শুরু করুন",
+ "Quit REDLINE": "REDLINE প্রস্থান করুন"
 },
 "pa": {
  "Temperature alerts": "ਤਾਪਮਾਨ ਚੇਤਾਵਨੀਆਂ",
@@ -5108,7 +5222,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "ਪਾਵਰ ਸੀਮਾ ਅਤੇ ਘੜੀ ਲਾਕ ਲਈ ਇੱਕ NVIDIA GPU ਅਤੇ ਪ੍ਰਬੰਧਕ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।",
  "Power plans are Windows only.": "ਪਾਵਰ ਪਲਾਨ ਸਿਰਫ਼ ਵਿੰਡੋਜ਼ ਹਨ।",
  "Read speed can be inflated by the OS cache.": "ਰੀਡ ਸਪੀਡ ਨੂੰ OS ਕੈਸ਼ ਦੁਆਰਾ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।",
- "Unknown plan.": "ਅਗਿਆਤ ਯੋਜਨਾ।"
+ "Unknown plan.": "ਅਗਿਆਤ ਯੋਜਨਾ।",
+ "Show REDLINE": "REDLINE ਦਿਖਾਓ",
+ "Start REDLINE at login": "ਲੌਗਇਨ 'ਤੇ REDLINE ਸ਼ੁਰੂ ਕਰੋ",
+ "Quit REDLINE": "REDLINE ਛੱਡੋ"
 },
 "gu": {
  "Temperature alerts": "તાપમાન ચેતવણીઓ",
@@ -5239,7 +5356,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "પાવર લિમિટ અને ક્લોક લોક માટે NVIDIA GPU અને એડમિનિસ્ટ્રેટર અધિકારોની જરૂર છે.",
  "Power plans are Windows only.": "પાવર પ્લાન ફક્ત વિન્ડોઝ છે.",
  "Read speed can be inflated by the OS cache.": "વાંચવાની ઝડપ OS કેશ દ્વારા વધારી શકાય છે.",
- "Unknown plan.": "અજાણી યોજના."
+ "Unknown plan.": "અજાણી યોજના.",
+ "Show REDLINE": "REDLINE બતાવો",
+ "Start REDLINE at login": "લૉગિન પર REDLINE શરૂ કરો",
+ "Quit REDLINE": "REDLINE છોડો"
 },
 "mr": {
  "Temperature alerts": "तापमान सूचना",
@@ -5370,7 +5490,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "पॉवर मर्यादा आणि घड्याळ लॉकसाठी NVIDIA GPU आणि प्रशासक अधिकार आवश्यक आहेत.",
  "Power plans are Windows only.": "पॉवर योजना फक्त विंडोज आहेत.",
  "Read speed can be inflated by the OS cache.": "OS कॅशेद्वारे वाचन गती वाढविली जाऊ शकते.",
- "Unknown plan.": "अज्ञात योजना."
+ "Unknown plan.": "अज्ञात योजना.",
+ "Show REDLINE": "REDLINE दाखवा",
+ "Start REDLINE at login": "लॉगिनवर REDLINE सुरू करा",
+ "Quit REDLINE": "REDLINE सोडा"
 },
 "ta": {
  "Temperature alerts": "வெப்பநிலை எச்சரிக்கைகள்",
@@ -5501,7 +5624,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "சக்தி வரம்பு மற்றும் கடிகார பூட்டுக்கு NVIDIA GPU மற்றும் நிர்வாகி உரிமைகள் தேவை.",
  "Power plans are Windows only.": "பவர் திட்டங்கள் விண்டோஸ் மட்டுமே.",
  "Read speed can be inflated by the OS cache.": "ஓஎஸ் கேச் மூலம் வாசிப்பு வேகத்தை உயர்த்தலாம்.",
- "Unknown plan.": "தெரியாத திட்டம்."
+ "Unknown plan.": "தெரியாத திட்டம்.",
+ "Show REDLINE": "REDLINE ஐக் காட்டு",
+ "Start REDLINE at login": "உள்நுழைவில் REDLINE ஐத் தொடங்கவும்",
+ "Quit REDLINE": "REDLINE ஐ விட்டு வெளியேறு"
 },
 "te": {
  "Temperature alerts": "ఉష్ణోగ్రత హెచ్చరికలు",
@@ -5632,7 +5758,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "పవర్ లిమిట్ మరియు క్లాక్ లాక్‌కి NVIDIA GPU మరియు అడ్మినిస్ట్రేటర్ హక్కులు అవసరం.",
  "Power plans are Windows only.": "పవర్ ప్లాన్‌లు విండోస్ మాత్రమే.",
  "Read speed can be inflated by the OS cache.": "OS కాష్ ద్వారా రీడ్ స్పీడ్ పెంచవచ్చు.",
- "Unknown plan.": "తెలియని ప్రణాళిక."
+ "Unknown plan.": "తెలియని ప్రణాళిక.",
+ "Show REDLINE": "REDLINE చూపించు",
+ "Start REDLINE at login": "లాగిన్ వద్ద REDLINE ప్రారంభించండి",
+ "Quit REDLINE": "REDLINE నుండి నిష్క్రమించండి"
 },
 "kn": {
  "Temperature alerts": "ತಾಪಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
@@ -5763,7 +5892,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "ಪವರ್ ಮಿತಿ ಮತ್ತು ಗಡಿಯಾರ ಲಾಕ್‌ಗೆ NVIDIA GPU ಮತ್ತು ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳ ಅಗತ್ಯವಿದೆ.",
  "Power plans are Windows only.": "ಪವರ್ ಯೋಜನೆಗಳು ವಿಂಡೋಸ್ ಮಾತ್ರ.",
  "Read speed can be inflated by the OS cache.": "OS ಸಂಗ್ರಹದಿಂದ ಓದುವ ವೇಗವನ್ನು ಹೆಚ್ಚಿಸಬಹುದು.",
- "Unknown plan.": "ಅಜ್ಞಾತ ಯೋಜನೆ."
+ "Unknown plan.": "ಅಜ್ಞಾತ ಯೋಜನೆ.",
+ "Show REDLINE": "REDLINE ತೋರಿಸಿ",
+ "Start REDLINE at login": "ಲಾಗಿನ್‌ನಲ್ಲಿ REDLINE ಪ್ರಾರಂಭಿಸಿ",
+ "Quit REDLINE": "REDLINE ತ್ಯಜಿಸಿ"
 },
 "ml": {
  "Temperature alerts": "താപനില അലേർട്ടുകൾ",
@@ -5894,7 +6026,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "പവർ ലിമിറ്റിനും ക്ലോക്ക് ലോക്കിനും NVIDIA ജിപിയുവും അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങളും ആവശ്യമാണ്.",
  "Power plans are Windows only.": "പവർ പ്ലാനുകൾ വിൻഡോസ് മാത്രമാണ്.",
  "Read speed can be inflated by the OS cache.": "OS കാഷെ ഉപയോഗിച്ച് വായന വേഗത വർദ്ധിപ്പിക്കാൻ കഴിയും.",
- "Unknown plan.": "അജ്ഞാത പ്ലാൻ."
+ "Unknown plan.": "അജ്ഞാത പ്ലാൻ.",
+ "Show REDLINE": "REDLINE കാണിക്കുക",
+ "Start REDLINE at login": "ലോഗിൻ ചെയ്യുമ്പോൾ REDLINE ആരംഭിക്കുക",
+ "Quit REDLINE": "REDLINE ഉപേക്ഷിക്കുക"
 },
 "si": {
  "Temperature alerts": "උෂ්ණත්ව අනතුරු ඇඟවීම්",
@@ -6025,7 +6160,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "බල සීමාව සහ ඔරලෝසු අගුල සඳහා NVIDIA GPU සහ පරිපාලක අයිතිවාසිකම් අවශ්‍ය වේ.",
  "Power plans are Windows only.": "බලශක්ති සැලසුම් වින්ඩෝස් පමණි.",
  "Read speed can be inflated by the OS cache.": "OS හැඹිලිය මඟින් කියවීමේ වේගය වැඩි කළ හැක.",
- "Unknown plan.": "නොදන්නා සැලැස්ම."
+ "Unknown plan.": "නොදන්නා සැලැස්ම.",
+ "Show REDLINE": "REDLINE පෙන්වන්න",
+ "Start REDLINE at login": "පුරනය වීමේදී REDLINE ආරම්භ කරන්න",
+ "Quit REDLINE": "REDLINE අත්හරින්න"
 },
 "ne": {
  "Temperature alerts": "तापमान अलर्ट",
@@ -6156,7 +6294,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "पावर सीमा र घडी लकलाई NVIDIA GPU र प्रशासक अधिकार चाहिन्छ।",
  "Power plans are Windows only.": "पावर योजनाहरू विन्डोज मात्र हुन्।",
  "Read speed can be inflated by the OS cache.": "पढ्ने गति ओएस क्यास द्वारा फुलाउन सकिन्छ।",
- "Unknown plan.": "अज्ञात योजना।"
+ "Unknown plan.": "अज्ञात योजना।",
+ "Show REDLINE": "REDLINE देखाउनुहोस्",
+ "Start REDLINE at login": "लगइनमा REDLINE सुरु गर्नुहोस्",
+ "Quit REDLINE": "REDLINE छोड्नुहोस्"
 },
 "zh-CN": {
  "Temperature alerts": "温度警报",
@@ -6287,7 +6428,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "功率限制和时钟锁定需要 NVIDIA GPU 和管理员权限。",
  "Power plans are Windows only.": "电源计划仅适用于 Windows。",
  "Read speed can be inflated by the OS cache.": "操作系统缓存可能会提高读取速度。",
- "Unknown plan.": "未知的计划。"
+ "Unknown plan.": "未知的计划。",
+ "Show REDLINE": "显示REDLINE",
+ "Start REDLINE at login": "登录时启动REDLINE",
+ "Quit REDLINE": "退出REDLINE"
 },
 "zh-TW": {
  "Temperature alerts": "溫度警報",
@@ -6418,7 +6562,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "功率限制和時脈鎖定需要 NVIDIA GPU 和管理員權限。",
  "Power plans are Windows only.": "電源計劃僅適用於 Windows。",
  "Read speed can be inflated by the OS cache.": "作業系統快取可能會提高讀取速度。",
- "Unknown plan.": "未知的計劃。"
+ "Unknown plan.": "未知的計劃。",
+ "Show REDLINE": "顯示REDLINE",
+ "Start REDLINE at login": "登入時啟動REDLINE",
+ "Quit REDLINE": "退出REDLINE"
 },
 "ja": {
  "Temperature alerts": "温度アラート",
@@ -6549,7 +6696,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "電力制限とクロック ロックには、NVIDIA GPU と管理者権限が必要です。",
  "Power plans are Windows only.": "電源プランは Windows のみです。",
  "Read speed can be inflated by the OS cache.": "読み取り速度は、OS キャッシュによって増加する可能性があります。",
- "Unknown plan.": "未知の計画。"
+ "Unknown plan.": "未知の計画。",
+ "Show REDLINE": "REDLINEを表示する",
+ "Start REDLINE at login": "ログイン時にREDLINEを起動する",
+ "Quit REDLINE": "REDLINEをやめる"
 },
 "ko": {
  "Temperature alerts": "온도 경고",
@@ -6680,7 +6830,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "전력 제한 및 시계 잠금에는 NVIDIA GPU 및 관리자 권한이 필요합니다.",
  "Power plans are Windows only.": "전원 계획은 Windows에만 해당됩니다.",
  "Read speed can be inflated by the OS cache.": "읽기 속도는 OS 캐시에 의해 증가될 수 있습니다.",
- "Unknown plan.": "알 수 없는 계획입니다."
+ "Unknown plan.": "알 수 없는 계획입니다.",
+ "Show REDLINE": "REDLINE 표시",
+ "Start REDLINE at login": "로그인 시 REDLINE 시작",
+ "Quit REDLINE": "REDLINE 종료"
 },
 "th": {
  "Temperature alerts": "การแจ้งเตือนอุณหภูมิ",
@@ -6811,7 +6964,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "การจำกัดพลังงานและการล็อคนาฬิกาจำเป็นต้องมี GPU NVIDIA และสิทธิ์ของผู้ดูแลระบบ",
  "Power plans are Windows only.": "แผนการใช้พลังงานมีเฉพาะ Windows เท่านั้น",
  "Read speed can be inflated by the OS cache.": "ความเร็วในการอ่านสามารถเพิ่มได้ด้วยแคชของระบบปฏิบัติการ",
- "Unknown plan.": "แผนการที่ไม่รู้จัก"
+ "Unknown plan.": "แผนการที่ไม่รู้จัก",
+ "Show REDLINE": "แสดง REDLINE",
+ "Start REDLINE at login": "เริ่ม REDLINE เมื่อเข้าสู่ระบบ",
+ "Quit REDLINE": "ออกจาก REDLINE"
 },
 "vi": {
  "Temperature alerts": "Cảnh báo nhiệt độ",
@@ -6942,7 +7098,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Giới hạn nguồn và khóa xung nhịp cần có GPU NVIDIA và quyền quản trị viên.",
  "Power plans are Windows only.": "Các gói nguồn chỉ dành cho Windows.",
  "Read speed can be inflated by the OS cache.": "Tốc độ đọc có thể tăng cao do bộ đệm của hệ điều hành.",
- "Unknown plan.": "Kế hoạch không rõ."
+ "Unknown plan.": "Kế hoạch không rõ.",
+ "Show REDLINE": "Hiển thị REDLINE",
+ "Start REDLINE at login": "Bắt đầu REDLINE khi đăng nhập",
+ "Quit REDLINE": "Thoát khỏi REDLINE"
 },
 "id": {
  "Temperature alerts": "Peringatan suhu",
@@ -7073,7 +7232,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Batas daya dan kunci jam memerlukan GPU NVIDIA dan hak administrator.",
  "Power plans are Windows only.": "Paket daya hanya untuk Windows.",
  "Read speed can be inflated by the OS cache.": "Kecepatan membaca dapat ditingkatkan oleh cache OS.",
- "Unknown plan.": "Rencana tidak diketahui."
+ "Unknown plan.": "Rencana tidak diketahui.",
+ "Show REDLINE": "Tunjukkan REDLINE",
+ "Start REDLINE at login": "Mulai REDLINE saat login",
+ "Quit REDLINE": "Keluar dari REDLINE"
 },
 "ms": {
  "Temperature alerts": "Makluman suhu",
@@ -7204,7 +7366,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Had kuasa dan kunci jam memerlukan GPU NVIDIA dan hak pentadbir.",
  "Power plans are Windows only.": "Pelan kuasa adalah Windows sahaja.",
  "Read speed can be inflated by the OS cache.": "Kelajuan membaca boleh dinaikkan oleh cache OS.",
- "Unknown plan.": "Rancangan tidak diketahui."
+ "Unknown plan.": "Rancangan tidak diketahui.",
+ "Show REDLINE": "Tunjukkan REDLINE",
+ "Start REDLINE at login": "Mulakan REDLINE semasa log masuk",
+ "Quit REDLINE": "Berhenti REDLINE"
 },
 "tl": {
  "Temperature alerts": "Mga alerto sa temperatura",
@@ -7335,7 +7500,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ang power limit at clock lock ay nangangailangan ng NVIDIA GPU at mga karapatan ng administrator.",
  "Power plans are Windows only.": "Ang mga power plan ay Windows lamang.",
  "Read speed can be inflated by the OS cache.": "Ang bilis ng pagbasa ay maaaring mapalaki ng OS cache.",
- "Unknown plan.": "Hindi kilalang plano."
+ "Unknown plan.": "Hindi kilalang plano.",
+ "Show REDLINE": "Ipakita ang REDLINE",
+ "Start REDLINE at login": "Simulan ang REDLINE sa pag-login",
+ "Quit REDLINE": "Tumigil sa REDLINE"
 },
 "my": {
  "Temperature alerts": "အပူချိန်သတိပေးချက်များ",
@@ -7466,7 +7634,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "ပါဝါကန့်သတ်ချက်နှင့် နာရီလော့ခ်ချခြင်းသည် NVIDIA GPU နှင့် စီမံခန့်ခွဲပိုင်ခွင့်များ လိုအပ်သည်။",
  "Power plans are Windows only.": "ပါဝါအစီအစဉ်များသည် Windows သီးသန့်ဖြစ်သည်။",
  "Read speed can be inflated by the OS cache.": "OS ကက်ရှ်ဖြင့် စာဖတ်ခြင်းအမြန်နှုန်းကို မြှင့်တင်နိုင်သည်။",
- "Unknown plan.": "အမည်မသိအစီအစဉ်။"
+ "Unknown plan.": "အမည်မသိအစီအစဉ်။",
+ "Show REDLINE": "REDLINE ကိုပြပါ။",
+ "Start REDLINE at login": "အကောင့်ဝင်သောအခါ REDLINE စတင်ပါ။",
+ "Quit REDLINE": "REDLINE ကိုထွက်လိုက်ပါ။"
 },
 "km": {
  "Temperature alerts": "ការជូនដំណឹងអំពីសីតុណ្ហភាព",
@@ -7597,7 +7768,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "ដែនកំណត់ថាមពល និងការចាក់សោរនាឡិកាត្រូវការ GPU NVIDIA និងសិទ្ធិអ្នកគ្រប់គ្រង។",
  "Power plans are Windows only.": "ផែនការថាមពលគឺសម្រាប់តែ Windows ប៉ុណ្ណោះ។",
  "Read speed can be inflated by the OS cache.": "ល្បឿនអានអាចត្រូវបានបំប៉ោងដោយឃ្លាំងសម្ងាត់ OS ។",
- "Unknown plan.": "ផែនការមិនស្គាល់។"
+ "Unknown plan.": "ផែនការមិនស្គាល់។",
+ "Show REDLINE": "បង្ហាញ REDLINE",
+ "Start REDLINE at login": "ចាប់ផ្តើម REDLINE នៅពេលចូល",
+ "Quit REDLINE": "ចាកចេញពី REDLINE"
 },
 "lo": {
  "Temperature alerts": "ແຈ້ງເຕືອນອຸນຫະພູມ",
@@ -7728,7 +7902,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "ຂີດຈຳກັດພະລັງງານ ແລະ ການລັອກໂມງຕ້ອງການ NVIDIA GPU ແລະສິດຂອງຜູ້ເບິ່ງແຍງລະບົບ.",
  "Power plans are Windows only.": "ແຜນພະລັງງານແມ່ນ Windows ເທົ່ານັ້ນ.",
  "Read speed can be inflated by the OS cache.": "ຄວາມໄວໃນການອ່ານສາມາດເພີ່ມຂຶ້ນໂດຍ OS cache.",
- "Unknown plan.": "ແຜນການທີ່ບໍ່ຮູ້ຈັກ."
+ "Unknown plan.": "ແຜນການທີ່ບໍ່ຮູ້ຈັກ.",
+ "Show REDLINE": "ສະແດງ REDLINE",
+ "Start REDLINE at login": "ເລີ່ມ REDLINE ໃນເວລາເຂົ້າສູ່ລະບົບ",
+ "Quit REDLINE": "ອອກຈາກ REDLINE"
 },
 "mn": {
  "Temperature alerts": "Температурын дохиолол",
@@ -7859,7 +8036,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Эрчим хүчний хязгаарлалт болон цагны түгжээ нь NVIDIA GPU болон администраторын эрх шаарддаг.",
  "Power plans are Windows only.": "Эрчим хүчний төлөвлөгөө нь зөвхөн Windows юм.",
  "Read speed can be inflated by the OS cache.": "Унших хурдыг үйлдлийн системийн кэшээр нэмэгдүүлэх боломжтой.",
- "Unknown plan.": "Үл мэдэгдэх төлөвлөгөө."
+ "Unknown plan.": "Үл мэдэгдэх төлөвлөгөө.",
+ "Show REDLINE": "REDLINE харуулах",
+ "Start REDLINE at login": "Нэвтрэх үед REDLINE-г эхлүүлнэ үү",
+ "Quit REDLINE": "REDLINE-г орхи"
 },
 "kk": {
  "Temperature alerts": "Температура ескертулері",
@@ -7990,7 +8170,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Қуат шегі мен сағат құлпы NVIDIA GPU және әкімші құқықтарын қажет етеді.",
  "Power plans are Windows only.": "Қуат жоспарлары тек Windows жүйесіне арналған.",
  "Read speed can be inflated by the OS cache.": "Оқу жылдамдығын ОЖ кэшімен арттыруға болады.",
- "Unknown plan.": "Белгісіз жоспар."
+ "Unknown plan.": "Белгісіз жоспар.",
+ "Show REDLINE": "REDLINE көрсету",
+ "Start REDLINE at login": "Жүйеге кіру кезінде REDLINE бастаңыз",
+ "Quit REDLINE": "REDLINE-дан шығыңыз"
 },
 "uz": {
  "Temperature alerts": "Harorat haqida ogohlantirishlar",
@@ -8121,7 +8304,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Quvvat chegarasi va soat blokirovkasi uchun NVIDIA GPU va administrator huquqlari kerak.",
  "Power plans are Windows only.": "Quvvat rejalari faqat Windows uchun.",
  "Read speed can be inflated by the OS cache.": "O'qish tezligini OS keshi orqali oshirish mumkin.",
- "Unknown plan.": "Noma'lum reja."
+ "Unknown plan.": "Noma'lum reja.",
+ "Show REDLINE": "REDLINE-ni ko'rsatish",
+ "Start REDLINE at login": "Kirish paytida REDLINE ni ishga tushiring",
+ "Quit REDLINE": "REDLINE-dan chiqing"
 },
 "ky": {
  "Temperature alerts": "Температура эскертүүлөрү",
@@ -8252,7 +8438,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Кубат чеги жана саат кулпусу үчүн NVIDIA GPU жана администратор укуктары керек.",
  "Power plans are Windows only.": "Күч пландары Windows гана.",
  "Read speed can be inflated by the OS cache.": "Окуу ылдамдыгы OS кэши тарабынан көбөйтүлүшү мүмкүн.",
- "Unknown plan.": "Белгисиз план."
+ "Unknown plan.": "Белгисиз план.",
+ "Show REDLINE": "REDLINE көрсөтүү",
+ "Start REDLINE at login": "Кирүүдө REDLINE баштаңыз",
+ "Quit REDLINE": "REDLINEден чык"
 },
 "tg": {
  "Temperature alerts": "Огоҳӣ дар бораи ҳарорат",
@@ -8383,7 +8572,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Маҳдудияти барқ ​​​​ва қулфи соат ба GPU NVIDIA ва ҳуқуқҳои администратор ниёз дорад.",
  "Power plans are Windows only.": "Нақшаҳои барқ ​​танҳо Windows мебошанд.",
  "Read speed can be inflated by the OS cache.": "Суръати хониш метавонад аз ҷониби кэши OS пур карда шавад.",
- "Unknown plan.": "Нақшаи номаълум."
+ "Unknown plan.": "Нақшаи номаълум.",
+ "Show REDLINE": "Нишон додани REDLINE",
+ "Start REDLINE at login": "Ҳангоми воридшавӣ REDLINE-ро оғоз кунед",
+ "Quit REDLINE": "REDLINE-ро тарк кунед"
 },
 "sw": {
  "Temperature alerts": "Tahadhari kuhusu halijoto",
@@ -8514,7 +8706,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Kikomo cha nguvu na kifunga saa kinahitaji NVIDIA GPU na haki za msimamizi.",
  "Power plans are Windows only.": "Mipango ya nguvu ni Windows pekee.",
  "Read speed can be inflated by the OS cache.": "Kasi ya kusoma inaweza kuongezwa na kashe ya OS.",
- "Unknown plan.": "Mpango usiojulikana."
+ "Unknown plan.": "Mpango usiojulikana.",
+ "Show REDLINE": "Onyesha REDLINE",
+ "Start REDLINE at login": "Anzisha REDLINE wakati wa kuingia",
+ "Quit REDLINE": "Acha REDLINE"
 },
 "am": {
  "Temperature alerts": "የሙቀት ማንቂያዎች",
@@ -8645,7 +8840,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "የኃይል ገደብ እና የሰዓት መቆለፊያ NVIDIA ጂፒዩ እና የአስተዳዳሪ መብቶች ያስፈልጋቸዋል።",
  "Power plans are Windows only.": "የኃይል እቅዶች ዊንዶውስ ብቻ ናቸው.",
  "Read speed can be inflated by the OS cache.": "የንባብ ፍጥነት በስርዓተ ክወናው መሸጎጫ ሊነፋ ይችላል።",
- "Unknown plan.": "ያልታወቀ እቅድ።"
+ "Unknown plan.": "ያልታወቀ እቅድ።",
+ "Show REDLINE": "REDLINE አሳይ",
+ "Start REDLINE at login": "በመግቢያው ላይ REDLINE ን ያስጀምሩ",
+ "Quit REDLINE": "REDLINE አቋርጥ"
 },
 "ha": {
  "Temperature alerts": "Faɗakarwar yanayin zafi",
@@ -8776,7 +8974,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Iyakar wuta da kulle agogo suna buƙatar NVIDIA GPU da haƙƙin gudanarwa.",
  "Power plans are Windows only.": "Tsare-tsaren wutar lantarki Windows ne kawai.",
  "Read speed can be inflated by the OS cache.": "Ana iya ƙara saurin karantawa ta hanyar cache na OS.",
- "Unknown plan.": "Shirin da ba a sani ba."
+ "Unknown plan.": "Shirin da ba a sani ba.",
+ "Show REDLINE": "Nuna REDLINE",
+ "Start REDLINE at login": "Fara REDLINE a login",
+ "Quit REDLINE": "Bar REDLINE"
 },
 "yo": {
  "Temperature alerts": "Awọn itaniji iwọn otutu",
@@ -8907,7 +9108,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Iwọn agbara ati titiipa aago nilo GPU NVIDIA ati awọn ẹtọ alakoso.",
  "Power plans are Windows only.": "Awọn ero agbara jẹ Windows nikan.",
  "Read speed can be inflated by the OS cache.": "Iyara kika le jẹ inflated nipasẹ kaṣe OS.",
- "Unknown plan.": "Eto ti a ko mọ."
+ "Unknown plan.": "Eto ti a ko mọ.",
+ "Show REDLINE": "Ṣe afihan REDLINE",
+ "Start REDLINE at login": "Bẹrẹ REDLINE ni wiwọle",
+ "Quit REDLINE": "Pade REDLINE"
 },
 "ig": {
  "Temperature alerts": "Ngosipụta okpomọkụ",
@@ -9038,7 +9242,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Oke ike na mkpọchi elekere chọrọ ikike NVIDIA GPU na ikike onye nchịkwa.",
  "Power plans are Windows only.": "Atụmatụ ike bụ naanị Windows.",
  "Read speed can be inflated by the OS cache.": "Os cache nwere ike ịgbanye ọsọ agụ.",
- "Unknown plan.": "Atụmatụ amaghị."
+ "Unknown plan.": "Atụmatụ amaghị.",
+ "Show REDLINE": "Gosi REDLINE",
+ "Start REDLINE at login": "Malite REDLINE na nbanye",
+ "Quit REDLINE": "Kwụsị REDLINE"
 },
 "zu": {
  "Temperature alerts": "Izexwayiso ngezinga lokushisa",
@@ -9169,7 +9376,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Umkhawulo wamandla kanye newashi idinga i-NVIDIA GPU namalungelo omlawuli.",
  "Power plans are Windows only.": "Izinhlelo zamandla ziyi-Windows kuphela.",
  "Read speed can be inflated by the OS cache.": "Isivinini sokufunda singagcwaliswa yinqolobane ye-OS.",
- "Unknown plan.": "Uhlelo olungaziwa."
+ "Unknown plan.": "Uhlelo olungaziwa.",
+ "Show REDLINE": "Bonisa i-REDLINE",
+ "Start REDLINE at login": "Qala i-REDLINE ekungeneni ngemvume",
+ "Quit REDLINE": "Yekela REDLINE"
 },
 "xh": {
  "Temperature alerts": "Izilumkiso zobushushu",
@@ -9300,7 +9510,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Umda wamandla kunye newotshi yokutshixa idinga i-NVIDIA GPU kunye namalungelo omlawuli.",
  "Power plans are Windows only.": "Izicwangciso zamandla ziiWindows kuphela.",
  "Read speed can be inflated by the OS cache.": "Isantya sokufunda sinokunyuswa yi-cache ye-OS.",
- "Unknown plan.": "Isicwangciso esingaziwayo."
+ "Unknown plan.": "Isicwangciso esingaziwayo.",
+ "Show REDLINE": "Bonisa iREDLINE",
+ "Start REDLINE at login": "Qala i-REDLINE ekungeneni",
+ "Quit REDLINE": "Yeka iREDLINE"
 },
 "af": {
  "Temperature alerts": "Temperatuur waarskuwings",
@@ -9431,7 +9644,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Kraglimiet en klokslot benodig 'n NVIDIA GPU en administrateurregte.",
  "Power plans are Windows only.": "Kragplanne is slegs Windows.",
  "Read speed can be inflated by the OS cache.": "Leesspoed kan deur die OS-kas opgeblaas word.",
- "Unknown plan.": "Onbekende plan."
+ "Unknown plan.": "Onbekende plan.",
+ "Show REDLINE": "Wys REDLINE",
+ "Start REDLINE at login": "Begin REDLINE by aanmelding",
+ "Quit REDLINE": "Verlaat REDLINE"
 },
 "so": {
  "Temperature alerts": "Ogeysiisyada heerkulka",
@@ -9562,7 +9778,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Xadka korantada iyo qufulka saacaddu waxay u baahan yihiin NVIDIA GPU iyo xuquuqda maamulka.",
  "Power plans are Windows only.": "Qorshayaasha korontadu waa Windows kaliya.",
  "Read speed can be inflated by the OS cache.": "Xawaaraha wax-akhriska waxa lagu kordhin karaa kaydka OS.",
- "Unknown plan.": "Qorshe aan la garanayn."
+ "Unknown plan.": "Qorshe aan la garanayn.",
+ "Show REDLINE": "Muuji REDLINE",
+ "Start REDLINE at login": "Ka bilow REDLINE markaad soo gasho",
+ "Quit REDLINE": "Jooji REDLINE"
 },
 "sn": {
  "Temperature alerts": "Zviziviso zvetembiricha",
@@ -9693,7 +9912,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Simba muganho uye wachi yekiyi inoda NVIDIA GPU uye kodzero dzemaneja.",
  "Power plans are Windows only.": "Zvirongwa zvemagetsi ndezveWindows chete.",
  "Read speed can be inflated by the OS cache.": "Kuverenga kumhanya kunogona kukwidziridzwa neiyo OS cache.",
- "Unknown plan.": "Chirongwa chisingazivikanwi."
+ "Unknown plan.": "Chirongwa chisingazivikanwi.",
+ "Show REDLINE": "Ratidza REDLINE",
+ "Start REDLINE at login": "Tanga REDLINE paunopinda",
+ "Quit REDLINE": "Kusiya REDLINE"
 },
 "mg": {
  "Temperature alerts": "Fampandrenesana maripana",
@@ -9824,7 +10046,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Mila NVIDIA GPU sy zon'ny mpitantana ny fetran'ny herinaratra sy ny hidin'ny famantaranandro.",
  "Power plans are Windows only.": "Windows ihany ny drafitra herinaratra.",
  "Read speed can be inflated by the OS cache.": "Ny hafainganam-pandehan'ny famakiana dia azo ampitomboina amin'ny cache OS.",
- "Unknown plan.": "Plan tsy fantatra."
+ "Unknown plan.": "Plan tsy fantatra.",
+ "Show REDLINE": "Asehoy ny REDLINE",
+ "Start REDLINE at login": "Manomboka REDLINE amin'ny fidirana",
+ "Quit REDLINE": "Atsaharo ny REDLINE"
 },
 "ny": {
  "Temperature alerts": "Zidziwitso za kutentha",
@@ -9955,7 +10180,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Malire a mphamvu ndi loko imafunikira NVIDIA GPU ndi ufulu wowongolera.",
  "Power plans are Windows only.": "Mapulani amagetsi ndi Windows okha.",
  "Read speed can be inflated by the OS cache.": "Kuthamanga kwa kuwerenga kumatha kukwezedwa ndi posungira Os.",
- "Unknown plan.": "Dongosolo losadziwika."
+ "Unknown plan.": "Dongosolo losadziwika.",
+ "Show REDLINE": "Onetsani REDLINE",
+ "Start REDLINE at login": "Yambitsani REDLINE pakulowa",
+ "Quit REDLINE": "Pitani ku REDLINE"
 },
 "rw": {
  "Temperature alerts": "Ubushyuhe",
@@ -10086,7 +10314,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Imipaka ntarengwa hamwe nisaha ikenera NVIDIA GPU nuburenganzira bwabayobozi.",
  "Power plans are Windows only.": "Gahunda zingufu ni Windows gusa.",
  "Read speed can be inflated by the OS cache.": "Soma umuvuduko urashobora gushyirwaho na cache ya OS.",
- "Unknown plan.": "Gahunda itazwi."
+ "Unknown plan.": "Gahunda itazwi.",
+ "Show REDLINE": "Erekana REDLINE",
+ "Start REDLINE at login": "Tangira REDLINE kwinjira",
+ "Quit REDLINE": "Kureka REDLINE"
 },
 "ht": {
  "Temperature alerts": "Alèt tanperati",
@@ -10217,7 +10448,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Limit pouvwa ak revèy revèy bezwen yon GPU NVIDIA ak dwa administratè.",
  "Power plans are Windows only.": "Plan pouvwa yo se Windows sèlman.",
  "Read speed can be inflated by the OS cache.": "Lekti vitès ka gonfle pa kachèt OS la.",
- "Unknown plan.": "Enkoni plan."
+ "Unknown plan.": "Enkoni plan.",
+ "Show REDLINE": "Montre REDLINE",
+ "Start REDLINE at login": "Kòmanse REDLINE nan konekte",
+ "Quit REDLINE": "Kite REDLINE"
 },
 "ceb": {
  "Temperature alerts": "Mga alerto sa temperatura",
@@ -10348,7 +10582,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ang limitasyon sa kuryente ug lock sa orasan nanginahanglan usa ka NVIDIA GPU ug mga katungod sa tagdumala.",
  "Power plans are Windows only.": "Ang mga plano sa kuryente kay Windows lamang.",
  "Read speed can be inflated by the OS cache.": "Ang katulin sa pagbasa mahimong mapataas sa OS cache.",
- "Unknown plan.": "Wala mailhi nga plano."
+ "Unknown plan.": "Wala mailhi nga plano.",
+ "Show REDLINE": "Ipakita ang REDLINE",
+ "Start REDLINE at login": "Sugdi ang REDLINE sa pag-login",
+ "Quit REDLINE": "Hunong REDLINE"
 },
 "haw": {
  "Temperature alerts": "Makaala wela",
@@ -10479,7 +10716,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Pono ka palena mana a me ka laka uaki i kahi NVIDIA GPU a me nā kuleana luna.",
  "Power plans are Windows only.": "ʻO Windows wale nō nā hoʻolālā mana.",
  "Read speed can be inflated by the OS cache.": "Hiki ke hoʻonui ʻia ka wikiwiki heluhelu e ka cache OS.",
- "Unknown plan.": "Hoʻolālā ʻike ʻole ʻia."
+ "Unknown plan.": "Hoʻolālā ʻike ʻole ʻia.",
+ "Show REDLINE": "Hōʻike REDLINE",
+ "Start REDLINE at login": "E hoʻomaka i ka REDLINE ma ke komo ʻana",
+ "Quit REDLINE": "Haʻalele iā REDLINE"
 },
 "sm": {
  "Temperature alerts": "Fa'aaliga o le vevela",
@@ -10610,7 +10850,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "E mana'omia e le pule fa'atapula'a ma le loka uati se NVIDIA GPU ma aia tatau fa'afoe.",
  "Power plans are Windows only.": "Fuafuaga malosi e na'o Windows.",
  "Read speed can be inflated by the OS cache.": "Faitau saosaoa e mafai ona inflated e le OS cache.",
- "Unknown plan.": "Fuafuaga le iloa."
+ "Unknown plan.": "Fuafuaga le iloa.",
+ "Show REDLINE": "Faaali le REDLINE",
+ "Start REDLINE at login": "Amata REDLINE ile saini",
+ "Quit REDLINE": "Tuu le REDLINE"
 },
 "la": {
  "Temperature alerts": "Temperatus summis",
@@ -10741,7 +10984,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Potestas limitatio et horologium lock opus est NVIDIA GPU et iura administratorum.",
  "Power plans are Windows only.": "Potentia consilia tantum Fenestra sunt.",
  "Read speed can be inflated by the OS cache.": "Celeritas legere potest ab OS cache inflata.",
- "Unknown plan.": "Ignotum consilium."
+ "Unknown plan.": "Ignotum consilium.",
+ "Show REDLINE": "Monstrare REDLINE",
+ "Start REDLINE at login": "Satus REDLINE ad login",
+ "Quit REDLINE": "quit REDLINE"
 },
 "eo": {
  "Temperature alerts": "Atentigoj pri temperaturo",
@@ -10872,7 +11118,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Potenca limo kaj horloĝa seruro bezonas NVIDIA GPU kaj administrantajn rajtojn.",
  "Power plans are Windows only.": "Potencaj planoj estas nur Vindozo.",
  "Read speed can be inflated by the OS cache.": "Legrapideco povas esti ŝveligita de la OS-kaŝmemoro.",
- "Unknown plan.": "Nekonata plano."
+ "Unknown plan.": "Nekonata plano.",
+ "Show REDLINE": "Montri REDLINE",
+ "Start REDLINE at login": "Komencu REDLINE ĉe ensaluto",
+ "Quit REDLINE": "Forlasu REDLINE"
 },
 "is": {
  "Temperature alerts": "Hitaviðvaranir",
@@ -11003,7 +11252,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Afltakmörk og klukkulás þurfa NVIDIA GPU og stjórnandaréttindi.",
  "Power plans are Windows only.": "Rafmagnsáætlanir eru eingöngu fyrir Windows.",
  "Read speed can be inflated by the OS cache.": "Leshraða er hægt að blása upp með OS skyndiminni.",
- "Unknown plan.": "Óþekkt áætlun."
+ "Unknown plan.": "Óþekkt áætlun.",
+ "Show REDLINE": "Sýna REDLINE",
+ "Start REDLINE at login": "Byrjaðu REDLINE við innskráningu",
+ "Quit REDLINE": "Hætta REDLINE"
 },
 "ga": {
  "Temperature alerts": "Foláirimh teochta",
@@ -11134,7 +11386,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Teastaíonn GPU NVIDIA agus cearta riarthóra le teorainn chumhachta agus glas clog.",
  "Power plans are Windows only.": "Tá pleananna cumhachta Windows amháin.",
  "Read speed can be inflated by the OS cache.": "Is féidir luas léite a mhéadú le taisce OS.",
- "Unknown plan.": "Plean anaithnid."
+ "Unknown plan.": "Plean anaithnid.",
+ "Show REDLINE": "Taispeáin REDLINE",
+ "Start REDLINE at login": "Tosaigh REDLINE ag logáil isteach",
+ "Quit REDLINE": "Scoir REDLINE"
 },
 "cy": {
  "Temperature alerts": "Rhybuddion tymheredd",
@@ -11265,7 +11520,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Mae angen GPU NVIDIA a hawliau gweinyddwr ar derfyn pŵer a chlo cloc.",
  "Power plans are Windows only.": "Mae cynlluniau pŵer yn Windows yn unig.",
  "Read speed can be inflated by the OS cache.": "Gellir chwyddo cyflymder darllen gan storfa'r AO.",
- "Unknown plan.": "Cynllun anhysbys."
+ "Unknown plan.": "Cynllun anhysbys.",
+ "Show REDLINE": "Dangos REDLINE",
+ "Start REDLINE at login": "Dechreuwch REDLINE wrth fewngofnodi",
+ "Quit REDLINE": "Rhoi'r gorau i REDLINE"
 },
 "mt": {
  "Temperature alerts": "Twissijiet tat-temperatura",
@@ -11396,7 +11654,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Il-limitu tal-qawwa u l-lock tal-arloġġ jeħtieġu GPU NVIDIA u drittijiet tal-amministratur.",
  "Power plans are Windows only.": "Il-pjanijiet tal-enerġija huma Windows biss.",
  "Read speed can be inflated by the OS cache.": "Il-veloċità tal-qari tista 'tintefaħ mill-cache tal-OS.",
- "Unknown plan.": "Pjan mhux magħruf."
+ "Unknown plan.": "Pjan mhux magħruf.",
+ "Show REDLINE": "Uri REDLINE",
+ "Start REDLINE at login": "Ibda REDLINE mal-login",
+ "Quit REDLINE": "Nieqaf REDLINE"
 },
 "sq": {
  "Temperature alerts": "Alarmet për temperaturën",
@@ -11527,7 +11788,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Kufiri i fuqisë dhe kyçja e orës kanë nevojë për një GPU NVIDIA dhe të drejta administratori.",
  "Power plans are Windows only.": "Planet e energjisë janë vetëm Windows.",
  "Read speed can be inflated by the OS cache.": "Shpejtësia e leximit mund të rritet nga cache e OS.",
- "Unknown plan.": "Plan i panjohur."
+ "Unknown plan.": "Plan i panjohur.",
+ "Show REDLINE": "Trego REDLINE",
+ "Start REDLINE at login": "Filloni REDLINE në hyrje",
+ "Quit REDLINE": "Hiq dorë nga REDLINE"
 },
 "mk": {
  "Temperature alerts": "Температурни предупредувања",
@@ -11658,7 +11922,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ограничувањето на моќноста и заклучувањето на часовникот бараат графички процесор NVIDIA и администраторски права.",
  "Power plans are Windows only.": "Плановите за напојување се само Windows.",
  "Read speed can be inflated by the OS cache.": "Брзината на читање може да се надува со кешот на ОС.",
- "Unknown plan.": "Непознат план."
+ "Unknown plan.": "Непознат план.",
+ "Show REDLINE": "Прикажи REDLINE",
+ "Start REDLINE at login": "Стартувајте го REDLINE при најавување",
+ "Quit REDLINE": "Откажете го REDLINE"
 },
 "bs": {
  "Temperature alerts": "Upozorenja o temperaturi",
@@ -11789,7 +12056,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Ograničenje snage i zaključavanje sata trebaju NVIDIA GPU i administratorska prava.",
  "Power plans are Windows only.": "Planovi napajanja su samo za Windows.",
  "Read speed can be inflated by the OS cache.": "Brzina čitanja može se povećati kešom OS-a.",
- "Unknown plan.": "Nepoznati plan."
+ "Unknown plan.": "Nepoznati plan.",
+ "Show REDLINE": "Prikaži REDLINE",
+ "Start REDLINE at login": "Pokrenite REDLINE prilikom prijave",
+ "Quit REDLINE": "Napusti REDLINE"
 },
 "ca": {
  "Temperature alerts": "Alertes de temperatura",
@@ -11920,7 +12190,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "El límit de potència i el bloqueig del rellotge necessiten una GPU NVIDIA i drets d'administrador.",
  "Power plans are Windows only.": "Els plans d'alimentació només són per a Windows.",
  "Read speed can be inflated by the OS cache.": "La memòria cau del sistema operatiu pot augmentar la velocitat de lectura.",
- "Unknown plan.": "Pla desconegut."
+ "Unknown plan.": "Pla desconegut.",
+ "Show REDLINE": "Mostra REDLINE",
+ "Start REDLINE at login": "Inicieu REDLINE en iniciar sessió",
+ "Quit REDLINE": "Surt de REDLINE"
 },
 "eu": {
  "Temperature alerts": "Tenperatura alertak",
@@ -12051,7 +12324,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Potentzia-mugak eta erlojuaren blokeoak NVIDIA GPU bat eta administratzaile-eskubideak behar ditu.",
  "Power plans are Windows only.": "Energia-planak Windows soilik dira.",
  "Read speed can be inflated by the OS cache.": "Irakurketa abiadura sistema eragilearen cacheak puztu dezake.",
- "Unknown plan.": "Plan ezezaguna."
+ "Unknown plan.": "Plan ezezaguna.",
+ "Show REDLINE": "Erakutsi REDLINE",
+ "Start REDLINE at login": "Hasi REDLINE saioa hastean",
+ "Quit REDLINE": "Irten REDLINE"
 },
 "gl": {
  "Temperature alerts": "Alertas de temperatura",
@@ -12182,7 +12458,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "O límite de enerxía e o bloqueo do reloxo precisan dunha GPU NVIDIA e dereitos de administrador.",
  "Power plans are Windows only.": "Os plans de enerxía son só para Windows.",
  "Read speed can be inflated by the OS cache.": "A velocidade de lectura pode ser inflada pola caché do SO.",
- "Unknown plan.": "Plan descoñecido."
+ "Unknown plan.": "Plan descoñecido.",
+ "Show REDLINE": "Mostrar REDLINE",
+ "Start REDLINE at login": "Inicia REDLINE ao iniciar sesión",
+ "Quit REDLINE": "Saír de REDLINE"
 },
 "lb": {
  "Temperature alerts": "Temperaturalarm",
@@ -12313,7 +12592,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Power Limite an Auer Spär brauchen eng NVIDIA GPU an Administrateur Rechter.",
  "Power plans are Windows only.": "Power Pläng sinn nëmme Windows.",
  "Read speed can be inflated by the OS cache.": "Liesgeschwindegkeet kann duerch den OS Cache opgeblosen ginn.",
- "Unknown plan.": "Onbekannt Plang."
+ "Unknown plan.": "Onbekannt Plang.",
+ "Show REDLINE": "REDLINE weisen",
+ "Start REDLINE at login": "Start REDLINE beim Login",
+ "Quit REDLINE": "REDLINE ophalen"
 },
 "fy": {
  "Temperature alerts": "Temperatuer warskôgings",
@@ -12444,7 +12726,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Power limyt en klok slot nedich in NVIDIA GPU en administrator rjochten.",
  "Power plans are Windows only.": "Powerplannen binne allinich Windows.",
  "Read speed can be inflated by the OS cache.": "Lêssnelheid kin wurde opblaasd troch de OS-cache.",
- "Unknown plan.": "Unbekend plan."
+ "Unknown plan.": "Unbekend plan.",
+ "Show REDLINE": "Lit REDLINE sjen",
+ "Start REDLINE at login": "Start REDLINE by oanmelding",
+ "Quit REDLINE": "REDLINE ôfslute"
 },
 "yi": {
  "Temperature alerts": "טעמפּעראַטור אַלערץ",
@@ -12575,7 +12860,10 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "מאַכט לימיט און זייגער שלאָס דאַרפֿן אַ NVIDIA גפּו און אַדמיניסטראַטאָר רעכט.",
  "Power plans are Windows only.": "מאַכט פּלאַנז זענען בלויז Windows.",
  "Read speed can be inflated by the OS cache.": "לייענען גיכקייַט קענען זיין ינפלייטיד דורך די אַס קאַש.",
- "Unknown plan.": "אומבאַקאַנט פּלאַן."
+ "Unknown plan.": "אומבאַקאַנט פּלאַן.",
+ "Show REDLINE": "ווייַזן REDLINE",
+ "Start REDLINE at login": "אָנהייב REDLINE ביי לאָגין",
+ "Quit REDLINE": "פאַרלאָזן REDLINE"
 },
 "sd": {
  "Temperature alerts": "درجه حرارت جي خبرداري",
@@ -12706,6 +12994,9 @@ ar: {
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "طاقت جي حد ۽ گھڙي جي تالا کي NVIDIA GPU ۽ منتظم جي حقن جي ضرورت آھي.",
  "Power plans are Windows only.": "پاور منصوبا صرف ونڊوز آهن.",
  "Read speed can be inflated by the OS cache.": "پڙهڻ جي رفتار کي او ايس ڪيش ذريعي وڌائي سگھجي ٿو.",
- "Unknown plan.": "اڻڄاتل منصوبو."
+ "Unknown plan.": "اڻڄاتل منصوبو.",
+ "Show REDLINE": "ڏيکاريو REDLINE",
+ "Start REDLINE at login": "لاگ ان تي REDLINE شروع ڪريو",
+ "Quit REDLINE": "REDLINE ڇڏي ڏيو"
 }
 };
