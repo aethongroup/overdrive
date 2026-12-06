@@ -57,7 +57,7 @@ Write-Output "clicked control at $($r.Left + 362),$($r.Top + 26)"
 if ($ClickApply) {
   ClickAt ($r.Left + 170) ($r.Top + 178)  # the power-limit Apply button
   Write-Output "clicked apply at $($r.Left + 170),$($r.Top + 178)"
-  Start-Sleep -Seconds 12
+  Start-Sleep -Seconds 15
   Write-Output "app alive after apply: $(-not $p.HasExited)"
 }
 
