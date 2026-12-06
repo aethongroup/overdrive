@@ -27,12 +27,12 @@ is a rescue, and a rescue is not a fix.
 - `win.requestedExecutionLevel` becomes `asInvoker`. Nothing in the Electron tree runs elevated: browser
   process, renderer, GPU.
 - Power plan switching stays in the app: `powercfg /setactive` works for a normal user.
-- GPU-less detection, so the first launch does not have to crash to find out: at startup, before the window is
-  created, read the display adapters. No real adapter means an empty list, "Microsoft Basic Display Adapter" or
-  "Microsoft Hyper-V Video" - the last two are what both our failing machines actually report, so matching only
-  an empty list would miss every case we can test. In that case start in software mode from the first launch and
-  record the reason in `render-mode.json` as `no-real-adapter` rather than `died-before-first-paint`. The watchdog stays as a rescue for the case where a
-  real adapter exists but the GPU process still cannot start.
+- **No adapter-name heuristic, on purpose.** An earlier draft started software rendering on machines that report
+  no real adapter. It was measured out: on the same runner, the elevated build died in the GPU process while the
+  same source built `asInvoker` painted in hardware mode on an adapter called "Microsoft Hyper-V Video" (2,028
+  non-black UI samples, window-painted at 2.7 s). A driver-string guess would move a working machine into
+  software rendering, which is a regression dressed as a safeguard. The only fallback is the evidence-based one:
+  the GPU process died before the first paint, so start in software rendering and remember it.
 - Installer and app are different things and must be written down separately: **the installer may elevate, the
   app never does.** Creating the scheduled task for the helper needs an elevated installer, so the installer
   keeps its UAC prompt; the app executable inside it is `asInvoker`. Without this distinction the task creation
@@ -83,8 +83,8 @@ Rules:
 ## Verification before anything is called fixed
 
 1. The app paints in hardware mode as `asInvoker`, on the build that ships.
-2. GPU-less detection: on a runner with no real adapter, the first launch starts in software mode with reason
-   `no-real-adapter` and never crashes first.
+2. The app starts in hardware mode on the runner that used to kill it, with no fallback recorded, and a
+   composited frame on screen (window-painted plus real UI pixels, not just the window background).
 3. With the helper: a power-limit request reaches the driver path and returns a structured error on a machine
    with no NVIDIA GPU.
 4. Without the helper: the two controls report unavailable, and monitor, FPS and benchmark paths still work end
