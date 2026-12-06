@@ -45,6 +45,7 @@ jobs:
           if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
           $txt = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe.FullName))
           W "manifest: $(if ($txt -match 'requestedExecutionLevel level=\"asInvoker\"') { 'asInvoker' } elseif ($txt -match 'requestedExecutionLevel level=\"requireAdministrator\"') { 'requireAdministrator' } else { 'not found' })"
+          $failed = @()
           $cases = @(
             @{ n='1-plain'; env=@{} },
             @{ n='2-film-fails'; env=@{ REDLINE_FILM_FAIL='1' } }
@@ -63,10 +64,18 @@ jobs:
             W "   render-mode.json: $(if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { (Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw).Trim() } else { 'absent (hardware, no fallback)' })"
             if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log" | ForEach-Object { "   $_" }) }
             W "   stderr: $(if (Test-Path "out/$($c.n)-err.txt") { ((Get-Content "out/$($c.n)-err.txt" -Tail 4) -join ' | ') } else { '' })"
+            $logLines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
+            $painted = ($logLines | Select-String -SimpleMatch 'painted=true' | Measure-Object).Count
+            $alive = -not $p.HasExited
+            $hasWindow = [bool]$win
+            W "   ASSERTION $($c.n): alive=$alive window=$hasWindow painted=true x$painted"
+            if (-not ($alive -and $hasWindow -and $painted -gt 0)) { $script:failed += $c.n }
             foreach ($k in $c.env.Keys) { Remove-Item -Path "Env:$k" -ErrorAction SilentlyContinue }
           }
           Kill-Redline
-          exit 0   # the step reports through its log; a leftover $LASTEXITCODE must not fail it
+          if ($failed.Count -gt 0) { W "STEP FAILED: these paths did not paint a usable window: $($failed -join ', ')"; exit 1 }
+          W 'STEP PASSED: every path ended in a live window that reported painted=true'
+          exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-render-paths, path: out }
