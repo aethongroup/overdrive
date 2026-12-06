@@ -1,0 +1,55 @@
+name: Windows uninstall - what stays behind
+on: workflow_dispatch
+jobs:
+  uninstall:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, run, then uninstall and list what survives
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" 'https://github.com/aethongroup/overdrive/releases/download/v0.8.2/REDLINE-Setup-0.8.2.exe'
+          $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          $red = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $red) { $log += 'not installed'; $log | Out-File out/uninstall.txt; $log; exit 0 }
+          $inst = $red.DirectoryName
+          $log += "installed at $inst"
+          # run it once so the profile, the trace and the session folder exist
+          $p = Start-Process -FilePath $red.FullName -PassThru
+          Start-Sleep -Seconds 12
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 2
+          $log += '--- before uninstall ---'
+          foreach ($d in @("$env:APPDATA\REDLINE", "$env:APPDATA\OVERDRIVE", "$env:USERPROFILE\Documents\REDLINE")) {
+            if (Test-Path $d) { $log += "folder $d"; $log += (Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName.Substring($d.Length)) $($_.Length)" }) }
+            else { $log += "folder $d : absent" }
+          }
+          $un = Get-ChildItem $inst -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $log += "uninstaller: $(if ($un) { $un.FullName } else { 'missing' })"
+          if ($un) {
+            $u = Start-Process -FilePath $un.FullName -ArgumentList '/S' -PassThru
+            $null = $u | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 10
+          }
+          $log += '--- after uninstall ---'
+          $log += "install folder still there: $(Test-Path $inst)"
+          foreach ($d in @("$env:APPDATA\REDLINE", "$env:APPDATA\OVERDRIVE", "$env:USERPROFILE\Documents\REDLINE")) {
+            if (Test-Path $d) { $log += "folder $d SURVIVES"; $log += (Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName.Substring($d.Length)) $($_.Length)" }) }
+            else { $log += "folder $d : gone" }
+          }
+          $run = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue
+          $log += "HKCU Run REDLINE value: $(if ($run -and $run.PSObject.Properties.Name -contains 'REDLINE') { $run.REDLINE } else { 'none' })"
+          $log += "uninstall registry key: $(if (Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { (Get-ItemProperty $_.PSPath).DisplayName -like '*REDLINE*' }) { 'STILL THERE' } else { 'gone' })"
+          $sm = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter '*REDLINE*' -ErrorAction SilentlyContinue
+          $log += "start menu shortcuts: $(if ($sm) { ($sm | ForEach-Object { $_.FullName }) -join ', ' } else { 'none' })"
+          $log | Out-File -FilePath out/uninstall.txt -Encoding utf8
+          $log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-uninstall, path: out }
