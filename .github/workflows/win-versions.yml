@@ -25,12 +25,16 @@ jobs:
             $f = "$env:TEMP\$($a.asset)"
             curl.exe -fsSL --retry 2 -o $f $url
             if (-not (Test-Path $f)) { $rows += "$($a.n): download failed"; continue }
-            $p = Start-Process -FilePath $f -ArgumentList '/S' -PassThru
-            $null = $p | Wait-Process -Timeout 200 -ErrorAction SilentlyContinue
-            Start-Sleep -Seconds 6
+            $p = Start-Process -FilePath $f -ArgumentList '/S','/currentuser' -PassThru
+            $null = $p | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 12
             Get-Process | Where-Object { $_.ProcessName -eq $a.exe.Replace('.exe','') } | ForEach-Object { try { $_.Kill() } catch {} }
-            $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter $a.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-            if (-not $exe) { $rows += "$($a.n): not installed"; continue }
+            $exe = $null
+            for ($try = 0; $try -lt 10 -and -not $exe; $try++) {
+              $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles","${env:ProgramFiles(x86)}" -Recurse -Filter $a.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+              if (-not $exe) { Start-Sleep -Seconds 5 }
+            }
+            if (-not $exe) { $rows += "$($a.n): not installed after 50 s"; continue }
             $lic = Join-Path $exe.DirectoryName 'LICENSES.chromium.html'
             $ver = 'unknown'
             if (Test-Path $lic) {

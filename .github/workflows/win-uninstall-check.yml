@@ -34,8 +34,11 @@ jobs:
           $log += "uninstaller: $(if ($un) { $un.FullName } else { 'missing' })"
           if ($un) {
             $u = Start-Process -FilePath $un.FullName -ArgumentList '/S' -PassThru
-            $null = $u | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
-            Start-Sleep -Seconds 10
+            $null = $u | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 60
+            $log += "uninstaller exit code: $(if ($u.HasExited) { $u.ExitCode } else { 'still running' })"
+            $log += "install folder 60 s after uninstall: $(Test-Path $inst)"
+            if (Test-Path $inst) { $log += (Get-ChildItem $inst -Recurse -ErrorAction SilentlyContinue | Select-Object -First 12 | ForEach-Object { '  ' + $_.FullName }) }
           }
           $log += '--- after uninstall ---'
           $log += "install folder still there: $(Test-Path $inst)"
