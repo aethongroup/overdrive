@@ -1,0 +1,85 @@
+name: Installer crash rate
+# The 0.8.8 installer died with 0xC0000005 in one job and installed in another from the same source. A bisect cannot
+# find an intermittent cause, so this counts instead: the same installer, twenty installs, with the free memory
+# recorded at each start, then the same again for a build with the payload compression turned off.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  rate:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the normal installer and an uncompressed one
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          function W($s) { $s | Out-File -FilePath out/rate.txt -Append -Encoding utf8; Write-Output $s }
+          npm run dist:win *>&1 | Tee-Object -FilePath out/dist-normal.log | Out-Null
+          if ($LASTEXITCODE -ne 0) { W 'FAIL: normal build failed'; exit 1 }
+          $n = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path out/normal | Out-Null
+          Copy-Item $n.FullName out/normal/
+          W "normal: $($n.Name) $($n.Length) bytes sha256=$((Get-FileHash $n.FullName -Algorithm SHA256).Hash.ToLower())"
+          # The variant: same source, same toolchain, payload compression off. If an access violation lives in the
+          # self-extractor, this is the build where it stops happening.
+          npx electron-builder --win nsis --x64 --publish never -c.compression=store *>&1 | Tee-Object -FilePath out/dist-store.log | Out-Null
+          $s = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path out/store | Out-Null
+          Copy-Item $s.FullName out/store/
+          W "store: $($s.Name) $($s.Length) bytes sha256=$((Get-FileHash $s.FullName -Algorithm SHA256).Hash.ToLower())"
+      - name: Twenty installs of each, with the memory recorded at every start
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function W($s) { $s | Out-File -FilePath out/rate.txt -Append -Encoding utf8; Write-Output $s }
+          function Clean {
+            Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            $u = Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($u) { Start-Process -FilePath $u.FullName -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue; Start-Sleep -Seconds 4 }
+            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+            Remove-Item "$env:ProgramData\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+          }
+          function Runs($label, $path, $count) {
+            W "=== $label: $count installs of $([IO.Path]::GetFileName($path)) ==="
+            for ($i = 1; $i -le $count; $i++) {
+              Clean
+              $os = Get-CimInstance Win32_OperatingSystem
+              $freeGB = [math]::Round($os.FreePhysicalMemory / 1MB, 2)
+              $procs = (Get-Process).Count
+              $load = (Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
+              $sw = [Diagnostics.Stopwatch]::StartNew()
+              $p = Start-Process -FilePath $path -ArgumentList '/S' -PassThru
+              $null = $p | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+              $sw.Stop(); $p.Refresh()
+              $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
+              $installed = [bool](Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+              W ("$label {0,2}: exit={1,-12} {2,4}s freeGB={3,-6} procs={4,-4} cpu={5}% installed={6}" -f $i, $code, [int]$sw.Elapsed.TotalSeconds, $freeGB, $procs, $load, $installed)
+              if ($code -ne 0) {
+                Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
+                  Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
+                    W "  FAULT: $($_.TimeCreated)"
+                    ($_.Message -split "`n" | Select-Object -First 10) | ForEach-Object { W "    $_" }
+                  }
+              }
+            }
+          }
+          $normal = (Get-ChildItem out/normal -Filter '*.exe' | Select-Object -First 1).FullName
+          $store = (Get-ChildItem out/store -Filter '*.exe' | Select-Object -First 1).FullName
+          Runs 'normal' $normal 20
+          Runs 'store' $store 20
+          $crashes = (Select-String -Path out/rate.txt -Pattern 'exit=-1073741819' -ErrorAction SilentlyContinue).Count
+          W "TOTAL crashes (0xC0000005): $crashes"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-rate, path: out }
