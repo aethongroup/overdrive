@@ -109,15 +109,41 @@ Rules:
 Nothing in this plan is in 0.8.3. The honest status line until someone runs it on a machine with a real GPU:
 cause identified, workaround shipped, real fix next version, unverified on real hardware.
 
-## Measured: a raw Win32 handle is not a Node descriptor
+## Measured: what the caller check can and cannot be built on
 
-The design assumed the addon could hand its connected pipe handle to `net.Socket({ fd: handle })`. Run 47608854380
-put that to the test and it failed in one line:
+The original design assumed the addon could hand its connected pipe handle to `net.Socket({ fd: handle })`. Two
+runs settled that, and both are quoted because the negative is the load-bearing part:
 
-    client: CLIENT-TIMEOUT
-    server: ACCEPT-FAIL Unsupported fd type: UNKNOWN
+- run 47608854380, raw handle: `server: ACCEPT-FAIL Unsupported fd type: UNKNOWN`, `client: CLIENT-TIMEOUT`.
+- run 47609041560, converted first with `_open_osfhandle`: `server: handle 748 -> fd 3` then the same
+  `ACCEPT-FAIL Unsupported fd type: UNKNOWN`.
 
-Node's `fd` on Windows is a C runtime descriptor; `uv_guess_handle` calls `_get_osfhandle` on it, which answers
-INVALID_HANDLE_VALUE for a raw handle, so the type is unknown and the socket cannot be built. The conversion is
-`_open_osfhandle`, added to the addon as `toFd`. The next probe run either passes with the converted descriptor or
-the fallback stands: the addon owns the whole pipe and hands JavaScript a plain duplex.
+Windows itself is certain about the handle - the addon's `diagnose` prints
+`handle=748 fileType=3 lastError=258 crtFd=3 osfhandleBack=748`, and `fileType=3` is `FILE_TYPE_PIPE`. The
+runtime round trip returns the same handle; Node's classifier still refuses it. There is no version of "hand
+JavaScript the handle" to build on.
+
+So the addon owns the whole pipe: `createPipe`, blocking `accept`/`read`/`write`/`flush`/`close` on libuv's
+thread pool, promises to JavaScript, protocol in JavaScript. The caller identity still comes from the connected
+handle (`GetNamedPipeClientProcessId` then `QueryFullProcessImageName`), never from anything the client says.
+
+Green on run 47609621454, commit e617390:
+
+- probe: `CLIENT-GOT pong`, `SERVER-GOT ping`, `SERVER-END <eof>` - bytes both ways through an ordinary Node client.
+- app image allowed: caller `electron.exe` pid 7496, answered `limits-unavailable: spawn nvidia-smi ENOENT`
+  (no NVIDIA adapter on the runner, which is the expected answer there).
+- a different unelevated process refused, by running it: `caller-is-not-the-app`, caller `node.exe` pid 5912,
+  expected the app's `electron.exe`.
+- third operation refused: `unknown-operation`, `runArbitraryCommand`.
+- fails closed without the module: exit 3, `refusing to start: the caller check did not load`.
+
+One lesson from that run: the first version of the refusal was correct and invisible - the helper closed the pipe
+with the answer still buffered and the client's own write failed with EPIPE before it read the reply. The answer is
+now flushed before the close. A refusal nobody can read is a support ticket, not a security control.
+
+## Piece 2, what is left
+
+Proven above: the pipe, the caller check, the two operations, the third-operation refusal, fail-closed startup.
+Not built yet: the scheduled task with highest privileges (created by the installer, started on demand, not
+startable by another local account, removed on uninstall), the pipe ACL restricted to the installing user, and
+wiring the app's two controls to the helper with the unavailable state from Piece 3.
