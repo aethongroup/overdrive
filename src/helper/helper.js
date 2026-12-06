@@ -29,7 +29,11 @@ function log(fields) {
   const line = JSON.stringify(Object.assign({ at: new Date().toISOString() }, fields));
   try { fs.mkdirSync(DIR, { recursive: true }); fs.appendFileSync(LOG, line + '\n'); } catch { /* never fail a request on logging */ }
 }
-function config() { try { return JSON.parse(fs.readFileSync(CONFIG, 'utf8')); } catch { return null; } }
+// The config is written by the installer's PowerShell, which may or may not add a byte order mark: strip it rather
+// than refuse to read a file that is otherwise correct.
+function config() {
+  try { return JSON.parse(fs.readFileSync(CONFIG, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; }
+}
 
 // The hardware limits are read at request time and the request is refused rather than clamped: a slider that
 // says 250 W on a card that reports 220 W is a bug the user should see, not something to quietly correct.

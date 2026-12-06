@@ -20,7 +20,8 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $result = Join-Path $dir 'install-result.txt'
 try {
   $json = '{"appPath":"' + $Exe.Replace('\', '\\') + '"}'
-  Set-Content -Path (Join-Path $dir 'helper.json') -Value $json -Encoding UTF8
+  # No BOM: a JSON reader that does not expect one fails on it, and Windows PowerShell 5.1 adds one to -Encoding UTF8.
+  [System.IO.File]::WriteAllText((Join-Path $dir 'helper.json'), $json, (New-Object System.Text.UTF8Encoding($false)))
 
   # A task starts in the system folder, not in the folder it was registered from, so a relative app path would
   # point at nothing. Resolve it here rather than trusting the caller.

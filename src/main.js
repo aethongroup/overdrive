@@ -12,6 +12,8 @@ const { systemPreferences, Notification, session } = require('electron');
 // --redline-helper, so there is one binary, one signature and no second program to trust. It opens no window and
 // serves two operations, and nothing else in the app runs when that flag is present.
 if (process.argv.includes('--redline-helper')) {
+  // No renderer, no GPU process, no window: this process only serves two operations on a pipe.
+  app.disableHardwareAcceleration();
   require('./helper/helper');
   return;
 }
