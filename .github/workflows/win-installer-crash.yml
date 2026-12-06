@@ -1,0 +1,70 @@
+name: Diagnose the installer crash (0xC0000005)
+# The 0.8.8 installer crashes with an access violation on this runner. The same code installed fine earlier today, so
+# before changing any code this checks whether a previously good, already published installer also crashes here now.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  crash:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try the published 0.8.7 installer on this runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          function W($s) { $s | Out-File -FilePath out/crash.txt -Append -Encoding utf8; Write-Output $s }
+          $url = 'https://github.com/aethongroup/overdrive/releases/download/v0.8.7/REDLINE-Setup-0.8.7.exe'
+          $f = 'out/REDLINE-Setup-0.8.7.exe'
+          Invoke-WebRequest -Uri $url -OutFile $f
+          W "published 0.8.7: $((Get-Item $f).Length) bytes sha256=$((Get-FileHash $f -Algorithm SHA256).Hash.ToLower())"
+          W "expected sha256 from the release asset: 5ea5ccd632df6e3c7c4879a54398c7505a4b006eb25134699a9df3fcbc07881c"
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p = Start-Process -FilePath (Resolve-Path $f).Path -ArgumentList '/S' -PassThru
+          $null = $p | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
+          $sw.Stop(); $p.Refresh()
+          W "0.8.7 /S: exit=$(if ($p.HasExited) { $p.ExitCode } else { 'still running' }) after $([int]$sw.Elapsed.TotalSeconds)s"
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          W "0.8.7 installed: $(if ($exe) { $exe.FullName } else { 'nothing' })"
+      - name: What Windows says about the crash
+        shell: pwsh
+        run: |
+          function W($s) { $s | Out-File -FilePath out/crash.txt -Append -Encoding utf8; Write-Output $s }
+          Get-WinEvent -LogName Application -MaxEvents 60 -ErrorAction SilentlyContinue |
+            Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 4 | ForEach-Object {
+              W "EVENT $($_.TimeCreated) id=$($_.Id)"
+              ($_.Message -split "`n" | Select-Object -First 12) | ForEach-Object { W "  $_" }
+            }
+          W "=== environment ==="
+          W "os: $((Get-CimInstance Win32_OperatingSystem).Caption) build $((Get-CimInstance Win32_OperatingSystem).BuildNumber)"
+          $mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
+          W "defender: realtime=$($mp.RealTimeProtectionEnabled) antivirus=$($mp.AntivirusEnabled) version=$($mp.AntivirusSignatureVersion)"
+          W "temp free: $([math]::Round((Get-PSDrive C).Free / 1GB, 1)) GB"
+      - name: Try the 0.8.8 draft installer again, with the check skipped
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          function W($s) { $s | Out-File -FilePath out/crash.txt -Append -Encoding utf8; Write-Output $s }
+          $H = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json' }
+          $rel = Invoke-RestMethod -Headers $H "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases" | Where-Object { $_.tag_name -eq 'v0.8.8' } | Select-Object -First 1
+          if (-not $rel) { W 'no v0.8.8 release to try'; exit 0 }
+          $a = $rel.assets | Where-Object { $_.name -like '*.exe' } | Select-Object -First 1
+          $f = 'out/REDLINE-Setup-0.8.8.exe'
+          Invoke-WebRequest -Uri $a.url -Headers @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/octet-stream' } -OutFile $f
+          W "0.8.8 draft: $((Get-Item $f).Length) bytes sha256=$((Get-FileHash $f -Algorithm SHA256).Hash.ToLower())"
+          foreach ($args in @('/S /NCRC', '/S')) {
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath (Resolve-Path $f).Path -ArgumentList $args -PassThru
+            $null = $p | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
+            $sw.Stop(); $p.Refresh()
+            W "0.8.8 '$args': exit=$(if ($p.HasExited) { $p.ExitCode } else { 'still running' }) after $([int]$sw.Elapsed.TotalSeconds)s"
+            Start-Sleep -Seconds 4
+          }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          W "0.8.8 installed: $(if ($exe) { $exe.FullName } else { 'nothing' })"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-crash, path: out }
