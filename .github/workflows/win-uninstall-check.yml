@@ -52,6 +52,8 @@ jobs:
             $log += (Get-ChildItem $inst -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $(if (-not $_.PSIsContainer) { $_.Length })" })
             $log += '--- cleanup report the uninstaller wrote, if any ---'
             if (Test-Path "$env:TEMP\REDLINE-uninstall-leftover.txt") { $log += (Get-Content "$env:TEMP\REDLINE-uninstall-leftover.txt") } else { $log += 'none' }
+            $log += "cleanup script written by the uninstaller hook: $(Test-Path "$env:TEMP\REDLINE-cleanup.cmd")"
+            if (Test-Path "$env:TEMP\REDLINE-cleanup.cmd") { $log += '--- cleanup script ---'; $log += (Get-Content "$env:TEMP\REDLINE-cleanup.cmd") }
           }
           foreach ($d in @("$env:APPDATA\REDLINE", "$env:APPDATA\OVERDRIVE", "$env:USERPROFILE\Documents\REDLINE")) {
             if (Test-Path $d) { $log += "folder $d SURVIVES"; $log += (Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName.Substring($d.Length)) $($_.Length)" }) }
