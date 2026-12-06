@@ -1,0 +1,40 @@
+name: Windows - a privileged action needs no second elevation prompt
+# The installer is allowed to prompt once. After that the app must be able to start the helper and use it without the
+# user ever seeing another UAC dialog. This measures the only fact that decides it: a process with no elevated token
+# starts the task and gets an answer on the pipe. It also reports the machine's UAC policy, because "no prompt
+# appeared" proves nothing on a machine where UAC is switched off.
+on: workflow_dispatch
+jobs:
+  no-prompt:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build and install the app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          npm run dist *>&1 | Tee-Object -FilePath out/dist.log | Out-Null
+          if ($LASTEXITCODE -ne 0) { Get-Content out/dist.log | Select-Object -Last 30; exit 1 }
+          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          "installer: $($setup.Name) $($setup.Length) bytes" | Out-File out/no-prompt.txt -Encoding utf8
+          $q = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          "installed exe: $(if ($exe) { $exe.FullName } else { 'NOT FOUND' })" | Out-File out/no-prompt.txt -Append -Encoding utf8
+          if (-not $exe) { exit 1 }
+      - name: Measure whether a non-elevated process can use the helper
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & ./build/no-prompt-probe.ps1 -Out 'out/no-prompt.txt' 2>&1 | Tee-Object -FilePath out/probe-console.txt
+          $v = Get-Content out/no-prompt.txt -Raw
+          if ($v -notmatch 'NO-PROMPT-PATH-WORKS') { Write-Output 'NOT PROVEN - see out/no-prompt.txt'; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-no-prompt, path: out }
