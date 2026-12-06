@@ -1,0 +1,75 @@
+name: Installer crash A/B - shipped 0.8.7 against gated 0.8.8
+# The crash rate test found 0xC0000005 in System.dll (the NSIS plugin) in 7 of 40 installs, at the same fault offset
+# every time, independent of compression and of free memory. The next question is not "why" but "since when": the
+# published 0.8.7 installer has no customInstall hook at all, and 0.8.8 does. Twenty installs of each, same harness,
+# answers whether this has been shipping since before tonight's work.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  ab:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch both published installers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out/old, out/new | Out-Null
+          function W($s) { $s | Out-File -FilePath out/ab.txt -Append -Encoding utf8; Write-Output $s }
+          $pairs = @(
+            @{ tag = 'v0.8.7'; name = 'REDLINE-Setup-0.8.7.exe'; want = '5ea5ccd632df6e3c7c4879a54398c7505a4b006eb25134699a9df3fcbc07881c'; dir = 'out/old' },
+            @{ tag = 'v0.8.8'; name = 'REDLINE-Setup-0.8.8.exe'; want = '73d1ac6e3eb1b159af9eedb5767921aad065b0289cf4f8fa8ce53cd6b3269296'; dir = 'out/new' }
+          )
+          foreach ($p in $pairs) {
+            $url = "https://github.com/aethongroup/overdrive/releases/download/$($p.tag)/$($p.name)"
+            $f = Join-Path $p.dir $p.name
+            Invoke-WebRequest -Uri $url -OutFile $f
+            $sha = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            W "$($p.tag): $((Get-Item $f).Length) bytes sha256=$sha expected=$($p.want) match=$($sha -eq $p.want)"
+            if ($sha -ne $p.want) { W "FAIL: $($p.tag) is not the published bytes"; exit 1 }
+          }
+      - name: Twenty installs of each
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function W($s) { $s | Out-File -FilePath out/ab.txt -Append -Encoding utf8; Write-Output $s }
+          function Clean {
+            Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            $u = Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($u) { Start-Process -FilePath $u.FullName -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue; Start-Sleep -Seconds 4 }
+            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
+            Remove-Item "$env:ProgramData\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+          }
+          function Runs($label, $path, $count) {
+            W "=== ${label}: $count installs of $([IO.Path]::GetFileName($path)) ==="
+            $crashes = 0
+            for ($i = 1; $i -le $count; $i++) {
+              Clean
+              $freeGB = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 2)
+              $sw = [Diagnostics.Stopwatch]::StartNew()
+              $p = Start-Process -FilePath $path -ArgumentList '/S' -PassThru
+              $null = $p | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue
+              $sw.Stop(); $p.Refresh()
+              $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
+              if ($code -eq -1073741819) { $crashes++ }
+              $installed = [bool](Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+              W ("$label {0,2}: exit={1,-12} {2,4}s freeGB={3,-6} installed={4}" -f $i, $code, [int]$sw.Elapsed.TotalSeconds, $freeGB, $installed)
+              if ($code -ne 0) {
+                Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
+                  Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
+                    W "  FAULT: $(($_.Message -split \"`n\" | Where-Object { $_ -match 'Faulting module name|Exception code|Fault offset' }) -join ' | ')"
+                  }
+              }
+            }
+            W "$label RESULT: $crashes of $count crashed with 0xC0000005"
+          }
+          Runs 'old-0.8.7' (Resolve-Path 'out/old/REDLINE-Setup-0.8.7.exe').Path 20
+          Runs 'new-0.8.8' (Resolve-Path 'out/new/REDLINE-Setup-0.8.8.exe').Path 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-installer-ab, path: out/ab.txt }
