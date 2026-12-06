@@ -319,3 +319,34 @@ app itself.
 One earlier A/B attempt, run 47657491518, produced no numbers: its fault-printing line had backslash-escaped quotes
 inside a YAML block scalar, so PowerShell failed to parse the whole script and the install loop never ran. Fixed in
 51f4bcb by splitting the event message on `[Environment]::NewLine`.
+
+### Resolved in 0.8.9: the crash was the known-folder read
+
+The installer's per-user path comes from electron-builder's `multiUser.nsh`, which asks Windows for the per-user
+Program Files folder and then reads the answer with `System::Call '*$2(&w${NSIS_MAX_STRLEN} .s)'` - a fixed 2048-byte
+copy out of a buffer the size of the path it holds, about 96 bytes. Whether that over-read reaches an unmapped page
+depends on where the heap put the string, which is why the fault was intermittent but always at offset `0x1581` inside
+`System.dll`, and identical across builds, compressors and free-memory levels. It also explains the shape of every
+earlier measurement: the call is in `.onInit`, so the installer dies in one to two seconds with nothing installed, and
+it only runs on a machine with **no previous install** - the upgrade path reads the old location from the registry
+first. Upgrades were never at risk; fresh installs were. The newest electron-builder (26.18.0) still contains the same
+two lines, so there was no upstream fix to take and no config flag that avoids it.
+
+The fix is a `preInit` macro in `build/installer.nsh`: it writes the default path into
+`HKCU\Software\{APP_GUID}\InstallLocation` before that template code runs, so the call is never made. One behaviour
+change, stated in `CHANGELOG.md`: a machine that has redirected its per-user Program Files folder now gets the standard
+`%LOCALAPPDATA%\Programs\REDLINE`.
+
+Evidence, all on published artifacts:
+
+- Control run 47663078207, published 0.8.7, fresh installs: **10 of 20 crashed** with the same `System.dll` fault. The
+  rate is machine-dependent: 3 of 20 on the A/B runner earlier the same day, 10 of 20 here, 7 of 40 in the rate run.
+  That variance is the heap layout, which is what the diagnosis predicts.
+- Gate run 47663170811, published 0.8.9, twenty fresh installs of the bytes downloaded back from the draft release
+  (the install-location value deleted before each one): **0 of 20 crashed**, all twenty installed. Two-sided Fisher
+  against the control: p = 0.000436.
+
+Published as a prerelease so `0.8.7` stays the release the download page shows:
+`REDLINE-Setup-0.8.9.exe`, 82,966,205 bytes, sha256 `4d2ca64d2b430d5b46597b01bf2ef7982116f7c4a7c11395254ee7a961341329`.
+The same gate proved the clock-lock card's no-NVIDIA sentence in a screenshot (`gpu-unavailable.png`), which was the
+other open item from 0.8.8.
