@@ -1,6 +1,6 @@
 # Launch the installed app, click through to the Control tab (where the two privileged cards live) and screenshot it.
 # The app opens on Monitor, so a screenshot taken without this proves nothing about what the cards say.
-param([string]$Shot = 'ui-state', [int]$WaitSeconds = 14)
+param([string]$Shot = 'ui-state', [int]$WaitSeconds = 14, [switch]$ClickApply)
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $cs = @(
@@ -31,6 +31,16 @@ if ($h -ne 0) {
   [Win32Click]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
   [Win32Click]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
   Start-Sleep -Seconds 3
+  # With -ClickApply, press the card's own button: some states are only reachable by asking for something, because
+  # "installed and starts on demand" is not a failure until the start is actually attempted.
+  if ($ClickApply) {
+    $ax = $r.Left + 170; $ay = $r.Top + 178
+    [Win32Click]::SetCursorPos($ax, $ay) | Out-Null
+    [Win32Click]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
+    [Win32Click]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
+    Write-Output "clicked apply at $ax,$ay"
+    Start-Sleep -Seconds 12
+  }
 } else { Write-Output 'NOT-VERIFIED: no window to click' }
 $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height

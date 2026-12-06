@@ -117,7 +117,7 @@ jobs:
             Set-ScheduledTask -TaskName 'REDLINE Helper' -Action $t.Actions -ErrorAction SilentlyContinue | Out-Null
             W "rewritten action: $((Get-ScheduledTask -TaskName 'REDLINE Helper').Actions[0].Execute) $((Get-ScheduledTask -TaskName 'REDLINE Helper').Actions[0].Arguments)"
           } else { W 'NOT-VERIFIED: no task to rewrite' }
-          & ./build/ui-probe.ps1 -Shot 'helper-did-not-start' | ForEach-Object { W $_ }
+          & ./build/ui-probe.ps1 -Shot 'helper-did-not-start' -ClickApply | ForEach-Object { W $_ }
           'TASK-BROKEN-STATES' | Out-File -FilePath out/install.txt -Append -Encoding utf8
       - name: Uninstall removes the task and the config
         shell: pwsh

@@ -110,10 +110,25 @@ function connectOnly(ms) {
   });
 }
 
+// A task can be present and still unable to start, which a user reaches by disabling it in Task Scheduler. That is
+// knowable without waiting on anything, so it is reported at load instead of surfacing as a silent "starts on demand".
+function taskDisabled() {
+  return new Promise((resolve) => {
+    execFile('schtasks', ['/query', '/tn', TASK, '/fo', 'list', '/v'], { timeout: QUERY_MS, windowsHide: true }, (err, stdout) => {
+      if (err) return resolve(false);
+      const text = String(stdout || '');
+      resolve(/Scheduled Task State:\s*Disabled/i.test(text) || /^\s*Status:\s*Disabled/im.test(text));
+    });
+  });
+}
+
 async function status() {
   if (await connectOnly(CONNECT_MS)) return { ok: true, state: 'up' };
   if (!await taskPresent()) {
     return { ok: false, state: 'helper-missing', error: 'Power and clock control need the REDLINE helper, which is not installed. Reinstalling REDLINE adds it back.' };
+  }
+  if (await taskDisabled()) {
+    return { ok: false, state: 'helper-task-failed', error: 'The REDLINE helper task exists but could not be started. Re-enable "REDLINE Helper" in Task Scheduler, or reinstall REDLINE.' };
   }
   return { ok: false, state: 'helper-stopped', error: 'The REDLINE helper is installed and starts with the first privileged action.' };
 }
@@ -127,4 +142,4 @@ async function resetGpu(defaultW) {
   return setPowerLimit(Math.round(defaultW));
 }
 
-module.exports = { request, status, setPowerLimit, setClockLock, resetGpu, taskPresent, startTask, TASK, PIPE, LOG_PATH };
+module.exports = { request, status, setPowerLimit, setClockLock, resetGpu, taskPresent, taskDisabled, startTask, TASK, PIPE, LOG_PATH };
