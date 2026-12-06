@@ -102,7 +102,12 @@ jobs:
             $reg = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall')
             $found = @(Get-ChildItem $reg -ErrorAction SilentlyContinue | Where-Object { (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).DisplayName -match 'REDLINE' })
             W "registry entries for REDLINE: $($found.Count)"
-            Get-WinEvent -LogName Application -MaxEvents 40 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'REDLINE|nsis|Setup' } | Select-Object -First 5 | ForEach-Object { W "EVENT: $($_.TimeCreated) $($_.LevelDisplayName) $(($_.Message -split "`n")[0])" }
+            # The module name is the answer more often than the commit is, so the whole message is kept, not its first
+            # line: "Faulting module name" is on the second line.
+            Get-WinEvent -LogName Application -MaxEvents 40 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'REDLINE|nsis|Setup' } | Select-Object -First 3 | ForEach-Object {
+              W "EVENT $($_.TimeCreated) $($_.LevelDisplayName)"
+              ($_.Message -split "`n" | Select-Object -First 12) | ForEach-Object { W "   $_" }
+            }
             W "temp installers: $((Get-ChildItem $env:TEMP -Filter '*.exe' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name) -join ', ')"
           }
           $pass = $true
