@@ -169,8 +169,10 @@ jobs:
           W '--- startup.log ---'
           $lines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
           W $lines
-          $painted = ($lines | Select-String -SimpleMatch 'painted=true' | Measure-Object).Count
-          W "ASSERTION: painted=true after a failed film = $($painted -gt 0)"
+          # The film failing open logs "launch-done painted=false" and then "window-painted": the composited frame
+          # is the real signal, so that is what the assertion counts.
+          $painted = ($lines | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count
+          W "ASSERTION: a composited frame after a failed film (window-painted lines=$painted) = $($painted -gt 0)"
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Remove-Item Env:REDLINE_FILM_FAIL -ErrorAction SilentlyContinue
           if ($painted -lt 1) { W 'GATE FAIL: the app never reported painted=true with the film failing'; exit 1 }
