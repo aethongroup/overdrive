@@ -66,9 +66,34 @@ jobs:
           $rp = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
           $ovl = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
           $log += "windows now: $(($ovl | ForEach-Object { "$($_.Id):$($_.MainWindowHandle):$($_.MainWindowTitle)" }) -join ' ; ')"
-          $log += "chromium: $((Get-Content out/../LICENSES.chromium.html -ErrorAction SilentlyContinue | Select-String 'Chromium [0-9]' | Select-Object -First 1))"
+          Start-Sleep -Seconds 20
+          $wd = Get-CimInstance Win32_Process -Filter "Name='REDLINE.exe'" -ErrorAction SilentlyContinue | Where-Object { "$($_.CommandLine)" -match 'render-watchdog' }
+          $log += "watchdog processes left 40 s after launch: $(($wd | Measure-Object).Count) (a healthy machine exits it at first paint)"
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           $log | Out-File -FilePath out/second-launch.txt -Encoding utf8
+          $log
+      - name: A death after the first paint is logged and never falls back
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          $d = "$env:APPDATA\REDLINE"
+          # pretend the previous run painted and then vanished without a clean exit
+          Set-Content -Path "$d\render-ok" -Value (Get-Date).ToUniversalTime().ToString('o')
+          Remove-Item "$d\render-exit" -ErrorAction SilentlyContinue
+          $before = (Get-Content "$d\startup.log" | Measure-Object).Count
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/l3-out.txt -RedirectStandardError out/l3-err.txt
+          Start-Sleep -Seconds 12
+          $log += '--- startup.log lines added by this launch ---'
+          $log += (Get-Content "$d\startup.log" | Select-Object -Skip $before)
+          $log += "render-mode.json after a post-paint death: $(if (Test-Path "$d\render-mode.json") { Get-Content "$d\render-mode.json" -Raw } else { 'still missing, so no fallback was triggered' })"
+          # and a clean quit must write render-exit, so a normal close is not reported as a crash next time
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 2
+          $log += "render-exit present after a forced kill (expected false): $(Test-Path "$d\render-exit")"
+          $log | Out-File -FilePath out/post-paint.txt -Encoding utf8
           $log
       - uses: actions/upload-artifact@v4
         if: always()

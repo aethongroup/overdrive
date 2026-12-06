@@ -1,0 +1,50 @@
+name: Windows Electron versions of all six builds
+on: workflow_dispatch
+jobs:
+  versions:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install each build and read its Electron version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $apps = @(
+            @{ n='REDLINE'; repo='aethongroup/overdrive'; tag='v0.8.2'; asset='REDLINE-Setup-0.8.2.exe'; exe='REDLINE.exe' },
+            @{ n='LUCID'; repo='aethongroup/aethon-desktop'; tag='lucid-desktop-v1.9.4'; asset='LUCID.Setup.1.9.4.exe'; exe='LUCID.exe' },
+            @{ n='EON'; repo='aethongroup/aethon-desktop'; tag='eon-desktop-v1.11.8'; asset='EON-1.11.8-x64.exe'; exe='EON.exe' },
+            @{ n='PRISM'; repo='aethongroup/aethon-desktop'; tag='prism-v1.0.53'; asset='PRISM-Setup.exe'; exe='PRISM.exe' },
+            @{ n='FORGE'; repo='aethongroup/aethon-desktop'; tag='forge-desktop-v1.0.11'; asset='FORGE-Setup.exe'; exe='FORGE.exe' },
+            @{ n='CORTEX'; repo='aethongroup/aethon-desktop'; tag='cortex-desktop-v5.79.0'; asset='CORTEX-Setup-5.79.0.exe'; exe='CORTEX.exe' }
+          )
+          $rows = @()
+          foreach ($a in $apps) {
+            $url = "https://github.com/$($a.repo)/releases/download/$($a.tag)/$($a.asset)"
+            $f = "$env:TEMP\$($a.asset)"
+            curl.exe -fsSL --retry 2 -o $f $url
+            if (-not (Test-Path $f)) { $rows += "$($a.n): download failed"; continue }
+            $p = Start-Process -FilePath $f -ArgumentList '/S' -PassThru
+            $null = $p | Wait-Process -Timeout 200 -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 6
+            Get-Process | Where-Object { $_.ProcessName -eq $a.exe.Replace('.exe','') } | ForEach-Object { try { $_.Kill() } catch {} }
+            $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter $a.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $exe) { $rows += "$($a.n): not installed"; continue }
+            $lic = Join-Path $exe.DirectoryName 'LICENSES.chromium.html'
+            $ver = 'unknown'
+            if (Test-Path $lic) {
+              $m = Select-String -Path $lic -Pattern 'Chromium ([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)' -AllMatches -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($m -and $m.Matches.Count) { $ver = $m.Matches[0].Groups[1].Value }
+            }
+            if ($ver -eq 'unknown') {
+              $hit = Select-String -Path "$($exe.FullName)" -Pattern 'Chrome/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' -Encoding Ascii -AllMatches -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($hit -and $hit.Matches.Count) { $ver = $hit.Matches[0].Value }
+            }
+            $rows += "$($a.n) $($a.tag): appVersion=$($exe.VersionInfo.ProductVersion) chromium=$ver files=$(Get-ChildItem $exe.DirectoryName -Filter '*.dll' | Measure-Object | Select-Object -ExpandProperty Count)"
+            Get-Process | Where-Object { $_.ProcessName -eq $a.exe.Replace('.exe','') } | ForEach-Object { try { $_.Kill() } catch {} }
+          }
+          $rows | Tee-Object -FilePath out/versions.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-versions, path: out }
