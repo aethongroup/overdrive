@@ -27,7 +27,13 @@
     ; app's files are certainly there.
     ExecWait '"$SYSDIR\schtasks.exe" /delete /tn "REDLINE Helper" /f' $2
     DetailPrint "REDLINE helper task removal: exit $2"
-    RMDir /r "$COMMONAPPDATA\REDLINE"
+    ; NSIS has no $COMMONAPPDATA constant (3.0.4.1 warns, and the builder treats the warning as an error), so the
+    ; folder comes from the environment variable the helper script itself used to write it.
+    ReadEnvStr $3 "ProgramData"
+    ${if} $3 == ""
+      StrCpy $3 "$WINDIR\..\ProgramData"
+    ${endif}
+    RMDir /r "$3\REDLINE"
     FileOpen $0 "$TEMP\REDLINE-cleanup.cmd" w
     FileWrite $0 '@echo off$\r$\n'
     FileWrite $0 'setlocal$\r$\n'
