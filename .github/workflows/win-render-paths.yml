@@ -18,6 +18,7 @@ jobs:
         timeout-minutes: 15
         run: |
           $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null   # every log and screenshot lands here
           $log = @()
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/paths.txt -Encoding utf8 }
           function Kill-Redline { Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }; Start-Sleep -Seconds 3 }
