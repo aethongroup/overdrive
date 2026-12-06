@@ -232,3 +232,67 @@ next run, with the same workflow, installed on the first attempt (exit=0 after 2
 exit code and elapsed time per attempt and prints the registry entries and event-log lines when nothing appears, so a
 repeat is diagnosable; a retry exists so one flake does not fail the whole run, and the log keeps both attempts so the
 retry cannot hide it.
+
+## 0.8.8: published, and the gate ran on the published bytes (run 47645724205, commit be51726)
+
+The release rule the project now follows: **publish what you gate, and gate what you publish.** One installer is built
+once, hashed, uploaded to a draft release, downloaded back, and the whole gate installs *that* file. Only if every step
+passes does the release stop being a draft, and then the public URL is downloaded once more and its hash compared.
+
+| Fact | Value |
+| --- | --- |
+| Public installer | `REDLINE-Setup-0.8.8.exe`, 82,966,308 bytes |
+| sha256 | `73d1ac6e3eb1b159af9eedb5767921aad065b0289cf4f8fa8ce53cd6b3269296` |
+| URL | https://github.com/aethongroup/overdrive/releases/download/v0.8.8/REDLINE-Setup-0.8.8.exe |
+| Release | `v0.8.8`, tag -> be51726, draft=false, **prerelease=true** |
+| Install | exit 0 after 19 s, first attempt |
+| Task | runLevel Highest, 0 triggers, `REDLINE.exe --redline-helper` |
+| First cold click | helper.log: boot, start `elevated:true`, then `event:call op=setPowerLimit requested=160` from `REDLINE.exe` |
+| Uninstall | task=False, configDir=False, installDir=False |
+
+Why a prerelease: `v0.8.8` carries a Windows installer only. Promoting it would take over as "latest" and leave a phone
+visitor with no APK. `v0.8.7` stays the release the releases page shows, and the gated bytes still get a public,
+installable URL, which is what "gate what you publish" needs.
+
+### One build recipe
+
+`npm run dist:win` is the only path that produces a Windows installer: it fetches the vendor binaries, asserts every
+file in `build/required-vendor.json` (PresentMon first: minimum size and an `MZ` header), then packages. `npm run dist`
+delegates to it, the release gate calls it, and `build.yml`'s Windows job no longer has a PresentMon step of its own.
+The defect this fixed was real and would have shipped: the gate had been building installers with **no PresentMon**, so
+per-game FPS was missing from every build the gate ever tested while the release build had it. A build that passes its
+own gates and is not the product is the worst class of bug in this repo.
+
+### A control that cannot work is not shown
+
+On a machine with no NVIDIA card the two cards show one sentence and **no controls at all** - no empty number field and
+no live Apply button, which had read as a broken app. Residual: the clock-lock card on such a machine is currently an
+empty card (heading only). It should carry one line; that is a next-build fix.
+
+### The test seam, and its hard rules
+
+No machine in this pipeline has an NVIDIA card, so hiding the controls whenever the hardware cannot do the job would
+mean the helper's own states could never be photographed again. `REDLINE_TEST_GPU_LIMITS` reports a plausible card
+**only when `nvidia-smi` did not answer**, so a real driver always wins. It is inert unless set, never on by default,
+and every screenshot taken through it is logged `SIMULATED-GPU: on` in `install.txt` and labelled that way in reports.
+A screenshot that looks like a working power limit when no card ever answered would make the rest of the evidence
+worthless.
+
+### The crash, unresolved and recorded as such
+
+`REDLINE-Setup-0.8.8.exe` died with exit `-1073741819` (0xC0000005) in run 47642123070 and again, earlier, at 11:10 and
+11:14 (the "9-second silent install" that had been mistaken for a flake). It did **not** reproduce:
+
+- run 47644446117: the published 0.8.7 installer installed on the same runner (exit 0, 7 s), so the runner is not it;
+- run 47644556494: three builds from three commits (ff8f11d, 0c954fe, c6a3676) all installed, exit 0;
+- run 47645724205: the gate itself installed 0.8.8 on the first attempt.
+
+The same source has produced 82,635,966, 82,635,848, 82,635,886 and 82,966,308 bytes across builds, so the byte size is
+not stable either, and a bisect cannot find an intermittent cause. The icon is ruled out for this repo: `build/icon.ico`
+is byte-identical between the shipped tag and current main (sha256 `110e07b1...`). Payload comparison ruled out a
+corrupt payload: both installers unpack cleanly, same 12 container entries, same stub size, same plugin set; the only
+payload differences were the three helper files added and PresentMon missing (the defect above).
+
+What is left is a count, not a theory: 20 installs of the normal build and 20 of an uncompressed variant, with free
+memory, process count and CPU recorded at each start (`win-installer-rate.yml`). An access violation inside a
+self-extractor is a likelier shape than one inside the app, and compression is what that code is doing.
