@@ -37,15 +37,29 @@ if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'
 // instead of paying the crash again, and a machine whose GPU process does start never enters this path.
 const RENDER_MODE_FILE = path.join(app.getPath('userData'), 'render-mode.json');
 const RENDER_OK_FILE = path.join(app.getPath('userData'), 'render-ok');
+const RENDER_EXIT_FILE = path.join(app.getPath('userData'), 'render-exit');
 function rememberedSoftware() {
   try { const m = JSON.parse(fs.readFileSync(RENDER_MODE_FILE, 'utf8')); return m && m.mode === 'software' ? m : null; } catch { return null; }
 }
-const SOFTWARE = rememberedSoftware();
+const SOFTWARE = process.platform === 'win32' ? rememberedSoftware() : null; // the crash class is Windows-only
 const RENDER_MODE = SOFTWARE ? 'software' : 'hardware';
 // Software rendering still launches a GPU process in current Chromium, so it needs its sandbox off as well;
 // only that process's sandbox is dropped, the renderer keeps its own.
 if (SOFTWARE) { app.commandLine.appendSwitch('disable-gpu'); app.commandLine.appendSwitch('disable-gpu-sandbox'); }
 function markPainted() { try { fs.writeFileSync(RENDER_OK_FILE, new Date().toISOString()); } catch { /* read-only profile */ } }
+// A death after the first paint is a different thing from the GPU-process crash and must never reach the
+// fallback: it is a real fault worth seeing. The process cannot log its own death, so the next launch reads
+// the two markers and says it out loud. A clean quit writes render-exit, so only a dirty end reports.
+function notePreviousRun() {
+  if (process.platform !== 'win32') return;
+  try {
+    const painted = fs.statSync(RENDER_OK_FILE).mtimeMs;
+    let clean = 0;
+    try { clean = fs.statSync(RENDER_EXIT_FILE).mtimeMs; } catch { /* no clean exit recorded */ }
+    if (clean < painted) trace('render-crash after-first-paint (the previous run painted and did not exit cleanly; the fallback is not used for this)');
+  } catch { /* no previous paint */ }
+}
+app.on('will-quit', () => { try { fs.writeFileSync(RENDER_EXIT_FILE, new Date().toISOString()); } catch { /* read-only profile */ } });
 function startRenderWatchdog() {
   if (process.platform !== 'win32') return; // the crash class is Windows-only, and nothing else pays for a helper
   try {
@@ -69,7 +83,7 @@ const START_HIDDEN = process.argv.includes('--hidden') ||
   (process.platform === 'darwin' && (() => { try { return !!app.getLoginItemSettings().wasOpenedAtLogin; } catch { return false; } })());
 const gotLock = app.requestSingleInstanceLock();
 trace('boot lock=' + gotLock + ' hidden=' + START_HIDDEN);
-if (gotLock) startRenderWatchdog();
+if (gotLock) { notePreviousRun(); startRenderWatchdog(); }
 if (!gotLock) app.quit();
 else app.on('second-instance', () => { trace('second-instance'); openWindow(); });
 let win, overlay, pm = null, timer = null, lastFps = null, lastFpsAt = 0, curGame = null, log = null, logFile = null, moveMode = false, demo = null;
