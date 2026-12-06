@@ -9,10 +9,12 @@ jobs:
       - name: Environment
         shell: pwsh
         run: |
-          "explorer running: $([bool](Get-Process explorer -ErrorAction SilentlyContinue))" | Tee-Object -FilePath env.txt
-          "session: $((Get-Process -Id $PID).SessionId)" | Tee-Object -FilePath env.txt -Append
-          "user: $env:USERNAME" | Tee-Object -FilePath env.txt -Append
-          "screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)" 2>$null | Out-Null
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms
+          "explorer running: $([bool](Get-Process explorer -ErrorAction SilentlyContinue))" | Tee-Object -FilePath out/env.txt
+          "session: $((Get-Process -Id $PID).SessionId)" | Tee-Object -FilePath out/env.txt -Append
+          "user: $env:USERNAME" | Tee-Object -FilePath out/env.txt -Append
+          "screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)" | Tee-Object -FilePath out/env.txt -Append
       - name: Install 0.8.0
         shell: pwsh
         run: |
