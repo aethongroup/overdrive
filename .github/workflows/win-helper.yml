@@ -106,6 +106,49 @@ jobs:
           if (-not $pass) { exit 1 }
           W 'PASS: the caller check allows the app image, refuses and logs everything else, and the helper fails closed'
           exit 0
+      - name: The app's own client asks the helper and names what it finds
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          # This runs the product's own entry point and the product's own client module, not a stand-in: the same
+          # flag the scheduled task will use, the same bounded waits, the same named states.
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $dir = Join-Path $env:PROGRAMDATA 'REDLINE'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          @{ appPath = $electron } | ConvertTo-Json | Set-Content (Join-Path $dir 'helper.json') -Encoding utf8
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/client.txt -Encoding utf8 }
+
+          # 1. nothing running and no task: the client must say which piece is missing, not wait.
+          $none = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "no helper, no task: $none"
+
+          # 2. the app entry point started with the flag the task will use: no window, and it serves.
+          $helper = Start-Process -FilePath $electron -ArgumentList '.', '--redline-helper' -PassThru -RedirectStandardOutput out/app-helper-out.txt -RedirectStandardError out/app-helper-err.txt
+          Start-Sleep -Seconds 4
+          $title = (Get-Process -Id $helper.Id -ErrorAction SilentlyContinue).MainWindowTitle
+          W "helper from the app entry: alive=$(-not $helper.HasExited) pid=$($helper.Id) windowTitle='$title'"
+          $power = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "power limit through the helper: $power"
+          $lock = (& $electron -e "require('./src/helperClient').setClockLock([1500,1800]).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "clock range through the helper: $lock"
+          $helper | ForEach-Object { try { $_.Kill() } catch {} }
+          $helperLog = if (Test-Path (Join-Path $dir 'helper.log')) { Get-Content (Join-Path $dir 'helper.log') } else { @() }
+          W '--- helper log ---'
+          W ($helperLog | Select-Object -Last 6)
+
+          $pass = $true
+          if ($none -notmatch '"state":"helper-missing"') { W 'FAIL: a missing helper was not named as missing'; $pass = $false }
+          if ($title) { W 'FAIL: the helper entry point opened a window'; $pass = $false }
+          if ($power -notmatch '"state":"no-driver"') { W 'FAIL: the power limit did not reach the helper driver path'; $pass = $false }
+          if ($lock -notmatch '"state":"no-driver"') { W 'FAIL: the clock range did not reach the helper driver path'; $pass = $false }
+          if (($helperLog | Select-String -SimpleMatch 'setClockLock' | Measure-Object).Count -lt 1) { W 'FAIL: the clock range never reached the helper log'; $pass = $false }
+          if (-not $pass) { exit 1 }
+          W 'PASS: the app names a missing helper, starts the real entry point without a window, and both controls reach the helper'
+          exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-helper, path: out }

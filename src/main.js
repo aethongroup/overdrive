@@ -3,10 +3,18 @@ const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, globalShortcut, sc
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
+const helper = require('./helperClient');
 const profiles = require('./profiles');
 const themes = require('./themes');
 const { PRESETS } = require('./presets');
 const { systemPreferences, Notification, session } = require('electron');
+// The installed app is also the privileged helper: the scheduled task starts this same executable with
+// --redline-helper, so there is one binary, one signature and no second program to trust. It opens no window and
+// serves two operations, and nothing else in the app runs when that flag is present.
+if (process.argv.includes('--redline-helper')) {
+  require('./helper/helper');
+  return;
+}
 const PERMS = [
   ['camera', 'Camera', 'ms-settings:privacy-webcam', 'media'], ['microphone', 'Microphone', 'ms-settings:privacy-microphone', 'media'],
   ['location', 'Location', 'ms-settings:privacy-location', null], ['notifications', 'Notifications', 'ms-settings:notifications', 'notif'],
@@ -343,9 +351,16 @@ async function applyProfile(id) {
   const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
   const out = { plan: await engine.setPowerPlan(p.powerPlan) };
   const caps = await engine.capabilities();
-  out.gpu = caps.powerLimit && caps.powerLimit.defaultW != null
-    ? await engine.setGpuPowerLimit(caps.powerLimit.defaultW * p.gpuPowerPct / 100, { clamp: true }) // clamp: a 60% profile on a card whose minimum is 65% still applies the minimum
-    : { ok: false, error: 'No NVIDIA power control on this PC.' };
+  // clamp: a 60% profile on a card whose minimum is 65% still applies the minimum
+  const wanted = caps.powerLimit && caps.powerLimit.defaultW != null
+    ? Math.round(caps.powerLimit.defaultW * p.gpuPowerPct / 100)
+    : null;
+  const clamped = wanted == null ? null
+    : Math.min(Math.max(wanted, caps.powerLimit.minW != null ? caps.powerLimit.minW : wanted),
+      caps.powerLimit.maxW != null ? caps.powerLimit.maxW : wanted);
+  out.gpu = clamped == null
+    ? { ok: false, error: 'No NVIDIA power control on this PC.' }
+    : await helper.setPowerLimit(clamped);
   if (p.overlay) out.overlay = setOverlay(true);
   return { ok: true, results: out };
 }
@@ -452,9 +467,17 @@ if (gotLock) app.whenReady().then(() => {
   handle('profiles', () => profiles.load(dir()));
   handle('profile-save', (_e, p) => profiles.upsert(dir(), p));
   handle('profile-apply', (_e, id) => applyProfile(id));
-  handle('gpu-power', (_e, w) => engine.setGpuPowerLimit(w));
-  handle('gpu-reset', () => engine.resetGpu());
-  handle('gpu-lock', (_e, a, b) => engine.lockGpuClocks(a, b));
+  // Privileged controls go through the helper, never through this process: the app is asInvoker and stays that way.
+  // The helper answers with a named state when it cannot, so the UI can say which piece is missing.
+  handle('gpu-power', (_e, w) => {
+    if (!Number.isFinite(Number(w))) return { ok: false, error: 'Power limit must be a number.' };
+    return helper.setPowerLimit(Number(w));
+  });
+  handle('gpu-reset', async () => {
+    const c = await engine.capabilities();
+    return helper.resetGpu(c.powerLimit ? c.powerLimit.defaultW : null);
+  });
+  handle('gpu-lock', (_e, a, b) => helper.setClockLock([Number(a), Number(b)]));
   handle('overlay', (_e, on) => setOverlay(on));
   handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings(), presets: PRESETS }));
   handle('overlay-set', (_e, p) => { const s = saveSettings(p); applyOverlayLook(); return s; });

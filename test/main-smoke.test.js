@@ -39,8 +39,17 @@ const fakeCp = Object.assign({}, realCp, { execFile(cmd, args, o, cb) {
   if (cmd !== 'nvidia-smi') return cb(new Error('nope'), '', 'nope');
   return cb(null, args[0].startsWith('--query-gpu') ? 'Fake RTX, 150, 320, 300\n' : 'ok', '');
 } });
+// The privileged controls go through the helper now, so the smoke test stands in for it and records what the app
+// asked for. What the helper itself does is proven on Windows, not here.
+const helperCalls = [];
+const fakeHelper = {
+  setPowerLimit: async (w) => { helperCalls.push(['setPowerLimit', w]); return { ok: true, applied: w }; },
+  setClockLock: async (v) => { helperCalls.push(['setClockLock', v]); return { ok: true, applied: Array.isArray(v) ? v.join(',') : v }; },
+  resetGpu: async (d) => { helperCalls.push(['resetGpu', d]); return { ok: true, applied: 'clocks off' }; },
+  request: async () => ({ ok: false, state: 'helper-missing' })
+};
 const realLoad = Module._load;
-Module._load = function (req, ...rest) { return req === 'electron' ? fakeElectron : req === 'systeminformation' ? fakeSi : req === 'child_process' ? fakeCp : realLoad.call(this, req, ...rest); };
+Module._load = function (req, ...rest) { return req === 'electron' ? fakeElectron : req === 'systeminformation' ? fakeSi : req === 'child_process' ? fakeCp : req === './helperClient' ? fakeHelper : realLoad.call(this, req, ...rest); };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
@@ -81,9 +90,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // Profiles: Arabic names get distinct ids; GPU power is clamped to the card's range (40% of 300 W = 120 W, minimum is 150 W).
   await call('profile-save', { name: 'ألعاب', powerPlan: 'balanced', gpuPowerPct: 40, overlay: false });
   const list = await call('profiles'); const ar = list.find((p) => p.name === 'ألعاب'); assert(ar && ar.id !== '-' && ar.id.length > 0);
-  nv.length = 0; const r = await call('profile-apply', ar.id);
+  helperCalls.length = 0; const r = await call('profile-apply', ar.id);
   assert.strictEqual(r.ok, true); assert.deepStrictEqual(r.results.gpu, { ok: true, applied: 150 }, JSON.stringify(r.results.gpu));
-  assert(nv.some((c) => c[1] === '-pl' && c[2] === '150'));
+  assert(helperCalls.some((c) => c[0] === 'setPowerLimit' && c[1] === 150), 'the clamped value is what the helper is asked for: ' + JSON.stringify(helperCalls));
 
   // Auto-profile assignment: unknown profile ids and prototype-pollution keys are ignored.
   await call('assign', '__proto__', ar.id); await call('assign', 'game.exe', 'does-not-exist'); cfg = await call('assign', 'real.exe', ar.id);

@@ -51,16 +51,25 @@ const OPS = {
   },
   setClockLock(req, cb) {
     const off = req.mhz === 'off' || req.mhz === null || req.mhz === undefined;
+    // A single clock or a range: both are the same operation, and neither is allowed to exceed the card's ceiling.
+    const range = Array.isArray(req.range) ? req.range.map(Number) : null;
     const want = off ? null : Number(req.mhz);
     readLimits((err, lim) => {
       if (err) return cb({ ok: false, reason: 'limits-unavailable: ' + err.message }, null);
-      if (!off && (!isFinite(want) || want <= 0 || want > lim.maxClock)) {
+      if (range) {
+        const [lo, hi] = range;
+        if (range.length !== 2 || !isFinite(lo) || !isFinite(hi) || lo <= 0 || hi <= 0 || lo > hi || hi > lim.maxClock) {
+          return cb({ ok: false, reason: `refused: ${JSON.stringify(req.range)} MHz is not a range within the card's up to ${lim.maxClock} MHz`, requested: req.range, limits: lim }, null);
+        }
+      }
+      if (!range && !off && (!isFinite(want) || want <= 0 || want > lim.maxClock)) {
         return cb({ ok: false, reason: `refused: ${req.mhz} MHz is outside the card's range up to ${lim.maxClock} MHz`, requested: req.mhz, limits: lim }, null);
       }
-      const args = off ? ['-rgc'] : ['-lgc', String(want)];
+      const args = off ? ['-rgc'] : range ? ['-lgc', `${range[0]},${range[1]}`] : ['-lgc', String(want)];
       execFile('nvidia-smi', args, { timeout: 8000, windowsHide: true }, (e2, out) => {
         if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
-        cb({ ok: true, applied: off ? 'off' : want, limits: lim }, off ? 'off' : want);
+        const applied = off ? 'off' : range ? `${range[0]},${range[1]}` : want;
+        cb({ ok: true, applied, limits: lim }, applied);
       });
     });
   }
@@ -110,7 +119,7 @@ async function session(handle) {
       return;
     }
     const res = await runOp(op, req);
-    log({ event: 'call', op, requested: req.watts !== undefined ? req.watts : req.mhz, result: res.ok ? 'ok' : 'refused', detail: res.reason || '', caller: who.image, pid: who.pid });
+    log({ event: 'call', op, requested: req.watts !== undefined ? req.watts : (req.range !== undefined ? req.range : req.mhz), result: res.ok ? 'ok' : 'refused', detail: res.reason || '', caller: who.image, pid: who.pid });
     await reply(res);
     return;
   }
