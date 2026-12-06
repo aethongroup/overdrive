@@ -1,0 +1,8 @@
+{
+  "name": "callerid",
+  "version": "1.0.0",
+  "description": "Who is on the other end of a Windows named pipe: process id and image path",
+  "main": "index.js",
+  "gypfile": true,
+  "license": "MIT"
+}

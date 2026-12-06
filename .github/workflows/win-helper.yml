@@ -17,8 +17,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           npm i --no-save @electron/rebuild 2>&1 | Select-Object -Last 2
-          npx electron-rebuild -f -w callerid --module-dir native/callerid 2>&1 | Select-Object -Last 15
-          $node = Get-ChildItem native/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
+          npx electron-rebuild -f -w callerid 2>&1 | Select-Object -Last 15
+          $node = Get-ChildItem node_modules/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
           if (-not $node) { throw 'the native caller check did not build; a release must fail here, not ship without it' }
           "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
       - name: Run the helper and plant a failure
@@ -60,7 +60,7 @@ jobs:
           W $helperLog
           $helper | ForEach-Object { try { $_.Kill() } catch {} }
           # 4. fail closed: with the caller check removed the helper must refuse to start
-          Move-Item 'native/callerid/build' 'native/callerid/build-moved' -ErrorAction SilentlyContinue
+          Move-Item 'node_modules/callerid/build' 'node_modules/callerid/build-moved' -ErrorAction SilentlyContinue
           $h2 = Start-Process -FilePath $electron -ArgumentList 'src/helper/helper.js' -PassThru -Wait -RedirectStandardError out/failclosed.txt
           W "helper without its caller check: exit code $($h2.ExitCode) (3 = refused to start)"
           W "reason: $((Get-Content out/failclosed.txt -ErrorAction SilentlyContinue) -join ' ')"

@@ -19,7 +19,8 @@
     "test:ui": "python3 test/ui-smoke.py"
   },
   "dependencies": {
-    "systeminformation": "^5.23.5"
+    "systeminformation": "^5.23.5",
+    "callerid": "file:native/callerid"
   },
   "devDependencies": {
     "electron": "^33.2.0",

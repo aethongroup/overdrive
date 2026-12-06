@@ -2,8 +2,11 @@
 // refused. A helper that silently trusts the caller when its check cannot load is worse than no helper.
 const path = require('path');
 let native = null, loadError = null;
-try { native = require(path.join(__dirname, '..', '..', 'native', 'callerid', 'build', 'Release', 'callerid.node')); }
-catch (e) { loadError = (e && e.message) || String(e); }
+try { native = require('callerid'); }
+catch (e1) {
+  try { native = require(path.join(__dirname, '..', '..', 'native', 'callerid', 'build', 'Release', 'callerid.node')); }
+  catch (e2) { loadError = (e1 && e1.message) || String(e1); }
+}
 
 function callerFor(socket) {
   if (!native) return { ok: false, reason: 'caller-check-unavailable: ' + (loadError || 'not loaded') };
