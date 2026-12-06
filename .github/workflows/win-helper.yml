@@ -21,6 +21,31 @@ jobs:
           $node = Get-ChildItem node_modules/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
           if (-not $node) { throw 'the native caller check did not build; a release must fail here, not ship without it' }
           "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Prove a HANDLE from the addon does asynchronous I/O in Node
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          # The whole design rests on this: a pipe created natively, wrapped with net.Socket({ fd: handle }), has to
+          # carry bytes asynchronously. If it does not, the fallback is an addon that owns the pipe outright.
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $server = Start-Process -FilePath $electron -ArgumentList 'test/win/probe-server.js' -PassThru -RedirectStandardOutput out/probe-server.txt -RedirectStandardError out/probe-server-err.txt
+          Start-Sleep -Seconds 2
+          $clientOut = (& $electron 'test/win/probe-client.js' 2>&1 | Out-String).Trim()
+          Start-Sleep -Seconds 2
+          $server | ForEach-Object { try { $_.Kill() } catch {} }
+          $serverOut = if (Test-Path out/probe-server.txt) { (Get-Content out/probe-server.txt -Raw).Trim() } else { '' }
+          "client: $clientOut" | Out-File -FilePath out/probe.txt -Encoding utf8
+          "server: $serverOut" | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+          Get-Content out/probe.txt
+          if ($clientOut -match 'CLIENT-GOT pong' -and $serverOut -match 'SERVER-GOT ping') {
+            'PROBE PASSED: the addon-owned pipe moves bytes both ways through net.Socket' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+            exit 0
+          }
+          'PROBE FAILED: net.Socket over the native handle carried nothing; use the addon-owns-the-pipe fallback' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+          exit 1
       - name: Run the helper and plant a failure
         shell: pwsh
         timeout-minutes: 12
