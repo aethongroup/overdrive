@@ -11,6 +11,7 @@
 // So the pipe stays here: blocking ConnectNamedPipe/ReadFile/WriteFile run on libuv's thread pool and JavaScript
 // gets promises. The protocol itself stays in JavaScript.
 #include <node.h>
+#include <node_buffer.h>
 #include <uv.h>
 #include <windows.h>
 #include <io.h>
