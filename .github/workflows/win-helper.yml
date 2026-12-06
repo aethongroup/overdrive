@@ -15,11 +15,16 @@ jobs:
       - name: Build the caller check against the app's Electron
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          npm i --no-save @electron/rebuild 2>&1 | Select-Object -Last 2
-          npx electron-rebuild -f -w callerid 2>&1 | Select-Object -Last 15
+          # Keep the whole build log: the compiler's own words are the only thing that says why a build failed.
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          npm i --no-save @electron/rebuild *>&1 | Tee-Object -FilePath out/build.log | Out-Null
+          npx --no-install electron-rebuild -f -w callerid *>&1 | Tee-Object -FilePath out/build.log -Append | Out-Null
+          $rc = $LASTEXITCODE
           $node = Get-ChildItem node_modules/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
-          if (-not $node) { throw 'the native caller check did not build; a release must fail here, not ship without it' }
+          if ($rc -ne 0 -or -not $node) {
+            Get-Content out/build.log | Select-Object -Last 80 | Write-Host
+            throw 'the native caller check did not build; a release must fail here, not ship without it'
+          }
           "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
       - name: Prove a HANDLE from the addon does asynchronous I/O in Node
         shell: pwsh

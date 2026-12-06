@@ -9,11 +9,22 @@
 // with net.Socket({ fd: handle }) so the protocol stays in JavaScript. If that wrapping does not do asynchronous
 // I/O, the fallback is for this addon to own the whole pipe and hand JS a plain duplex; the probe step in
 // .github/workflows/win-helper.yml answers that before anything is built on top of it.
+//
+// Waiting for a client is done on libuv's thread pool (uv_queue_work) rather than node::AsyncWorker so the addon
+// depends only on stable, documented C APIs.
 #include <node.h>
+#include <uv.h>
 #include <windows.h>
 #include <string>
 
 namespace {
+
+v8::Isolate* g_isolate = nullptr;
+
+// Handles are passed as JS numbers. Windows handle values are small and 4-aligned, so they survive the round
+// trip through a double exactly.
+inline double HandleToNumber(HANDLE h) { return static_cast<double>(reinterpret_cast<intptr_t>(h)); }
+inline HANDLE NumberToHandle(double n) { return reinterpret_cast<HANDLE>(static_cast<intptr_t>(n)); }
 
 void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
@@ -30,31 +41,43 @@ void CreatePipe(const v8::FunctionCallbackInfo<v8::Value>& args) {
                               PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
                               PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
                               1, 65536, 65536, 0, nullptr);
-  args.GetReturnValue().Set(h == INVALID_HANDLE_VALUE ? 0 : static_cast<double>(reinterpret_cast<intptr_t>(h)));
+  args.GetReturnValue().Set(h == INVALID_HANDLE_VALUE ? 0 : HandleToNumber(h));
 }
 
-class AcceptWorker : public node::AsyncWorker {
- public:
-  AcceptWorker(v8::Local<v8::Promise::Resolver> resolver, HANDLE h)
-      : node::AsyncWorker(nullptr), resolver_(resolver->GetIsolate(), resolver), handle_(h) {}
-  void Execute() override {
-    if (!ConnectNamedPipe(handle_, nullptr) && GetLastError() != ERROR_PIPE_CONNECTED) {
-      SetError("ConnectNamedPipe failed: " + std::to_string(GetLastError()));
-    }
-  }
-  void OnOK() override {
-    v8::Isolate* isolate = resolver_->GetIsolate();
-    resolver_->Resolve(isolate->GetCurrentContext(), v8::Number::New(isolate, static_cast<double>(reinterpret_cast<intptr_t>(handle_)))).Check();
-  }
-  void OnError(const std::string& e) override {
-    v8::Isolate* isolate = resolver_->GetIsolate();
-    resolver_->Reject(isolate->GetCurrentContext(), v8::String::NewFromUtf8(isolate, e.c_str()).ToLocalChecked()).Check();
-  }
-
- private:
-  v8::Persistent<v8::Promise::Resolver> resolver_;
-  HANDLE handle_;
+struct AcceptRequest {
+  uv_work_t work;
+  HANDLE handle = nullptr;
+  v8::Persistent<v8::Promise::Resolver> resolver;
+  std::string error;
+  bool ok = false;
 };
+
+void AcceptOnPool(uv_work_t* work) {
+  AcceptRequest* r = static_cast<AcceptRequest*>(work->data);
+  if (ConnectNamedPipe(r->handle, nullptr)) {
+    r->ok = true;
+  } else {
+    DWORD err = GetLastError();
+    // A client that connected between CreateNamedPipe and here is already on the pipe; that is success.
+    r->ok = (err == ERROR_PIPE_CONNECTED);
+    if (!r->ok) r->error = "ConnectNamedPipe failed: " + std::to_string(static_cast<unsigned long>(err));
+  }
+}
+
+void AcceptAfterPool(uv_work_t* work, int status) {
+  AcceptRequest* r = static_cast<AcceptRequest*>(work->data);
+  v8::Isolate* isolate = r->resolver->GetIsolate();
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  if (r->ok && status == 0) {
+    r->resolver->Resolve(ctx, v8::Number::New(isolate, HandleToNumber(r->handle))).Check();
+  } else {
+    const char* msg = r->error.empty() ? "accept cancelled" : r->error.c_str();
+    r->resolver->Reject(ctx, v8::String::NewFromUtf8(isolate, msg).ToLocalChecked()).Check();
+  }
+  r->resolver.Reset();
+  delete r;
+}
 
 void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
@@ -63,9 +86,23 @@ void Accept(const v8::FunctionCallbackInfo<v8::Value>& args) {
     isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle required")));
     return;
   }
-  HANDLE h = reinterpret_cast<HANDLE>(static_cast<intptr_t>(args[0].As<v8::Number>()->Int32Value(ctx).FromMaybe(0)));
+  HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
   v8::Local<v8::Promise::Resolver> resolver = v8::Promise::Resolver::New(ctx).ToLocalChecked();
-  (new AcceptWorker(resolver, h))->Queue();
+  if (h == nullptr || h == INVALID_HANDLE_VALUE) {
+    resolver->Reject(ctx, v8::String::NewFromUtf8Literal(isolate, "invalid handle")).Check();
+    args.GetReturnValue().Set(resolver->GetPromise());
+    return;
+  }
+  AcceptRequest* r = new AcceptRequest();
+  r->handle = h;
+  r->resolver.Reset(isolate, resolver);
+  r->work.data = r;
+  int rc = uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, AcceptOnPool, AcceptAfterPool);
+  if (rc != 0) {
+    r->resolver.Reset();
+    delete r;
+    resolver->Reject(ctx, v8::String::NewFromUtf8Literal(isolate, "could not queue accept")).Check();
+  }
   args.GetReturnValue().Set(resolver->GetPromise());
 }
 
@@ -77,7 +114,7 @@ void ClientPid(const v8::FunctionCallbackInfo<v8::Value>& args) {
     isolate->ThrowException(v8::Exception::TypeError(v8::String::NewFromUtf8Literal(isolate, "handle required")));
     return;
   }
-  HANDLE h = reinterpret_cast<HANDLE>(static_cast<intptr_t>(args[0].As<v8::Number>()->Int32Value(ctx).FromMaybe(0)));
+  HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
   ULONG pid = 0;
   if (h == INVALID_HANDLE_VALUE || h == nullptr || !GetNamedPipeClientProcessId(h, &pid)) {
     args.GetReturnValue().Set(0);
@@ -107,7 +144,10 @@ void ImagePath(const v8::FunctionCallbackInfo<v8::Value>& args) {
   std::string utf8;
   if (!out.empty()) {
     int len = WideCharToMultiByte(CP_UTF8, 0, out.c_str(), static_cast<int>(out.size()), nullptr, 0, nullptr, nullptr);
-    if (len > 0) { utf8.resize(len); WideCharToMultiByte(CP_UTF8, 0, out.c_str(), static_cast<int>(out.size()), &utf8[0], len, nullptr, nullptr); }
+    if (len > 0) {
+      utf8.resize(len);
+      WideCharToMultiByte(CP_UTF8, 0, out.c_str(), static_cast<int>(out.size()), &utf8[0], len, nullptr, nullptr);
+    }
   }
   args.GetReturnValue().Set(v8::String::NewFromUtf8(isolate, utf8.c_str()).ToLocalChecked());
 }
