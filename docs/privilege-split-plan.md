@@ -28,12 +28,19 @@ is a rescue, and a rescue is not a fix.
   process, renderer, GPU.
 - Power plan switching stays in the app: `powercfg /setactive` works for a normal user.
 - GPU-less detection, so the first launch does not have to crash to find out: at startup, before the window is
-  created, read the display adapters. If there is no real adapter (VM, headless, "Microsoft Basic Display
-  Adapter"), start in software mode from that first launch and record the reason in `render-mode.json` as
-  `no-real-adapter` rather than `died-before-first-paint`. The watchdog stays as a rescue for the case where a
+  created, read the display adapters. No real adapter means an empty list, "Microsoft Basic Display Adapter" or
+  "Microsoft Hyper-V Video" - the last two are what both our failing machines actually report, so matching only
+  an empty list would miss every case we can test. In that case start in software mode from the first launch and
+  record the reason in `render-mode.json` as `no-real-adapter` rather than `died-before-first-paint`. The watchdog stays as a rescue for the case where a
   real adapter exists but the GPU process still cannot start.
-- Installer no longer requests admin for the app. Upgrading from an elevated install replaces the executable,
-  so the new manifest takes effect on the next launch.
+- Installer and app are different things and must be written down separately: **the installer may elevate, the
+  app never does.** Creating the scheduled task for the helper needs an elevated installer, so the installer
+  keeps its UAC prompt; the app executable inside it is `asInvoker`. Without this distinction the task creation
+  fails silently on a per-user install and Piece 2 ships broken.
+- The install directory must be one a normal user can write (`%LOCALAPPDATA%\Programs\REDLINE`), so the app's
+  own updater can replace the executable without admin. Confirmed in the plan, checked in the verification.
+- Upgrading from an elevated 0.8.x install replaces the executable, so the new manifest takes effect on the next
+  launch, and any old scheduled-task state is cleaned up.
 
 ## Piece 2 - the helper, and only two operations
 
@@ -64,6 +71,15 @@ Rules:
 - The two privileged controls show as unavailable, with the reason, rather than failing silently or crashing.
 - That state is a supported product state, not a degraded one.
 
+## Three install outcomes, all of which must work
+
+1. Elevated install with the helper: full product, both privileged controls live.
+2. Install where the helper or its scheduled task fails: the app works fully, the two controls report
+   unavailable with the reason.
+3. An existing elevated 0.8.x install upgrading to `asInvoker`: executable replaced, manifest takes effect on
+   the next launch, old scheduled-task state cleaned up. This is the path most users take, and it is the one we
+   can test on the runner.
+
 ## Verification before anything is called fixed
 
 1. The app paints in hardware mode as `asInvoker`, on the build that ships.
@@ -77,10 +93,15 @@ Rules:
 6. The pipe refuses a client whose image path is not the installed app.
 7. A second local account cannot start the scheduled task.
 8. Uninstall removes the scheduled task and the helper.
+9. The upgrade case: install an elevated 0.8.x build, then install the new one over it, and confirm the app is
+   `asInvoker` after the upgrade and that nothing from the old install is left running or scheduled.
+10. The install directory is writable by a normal user, so the app's own updater can replace the executable
+    without admin.
 
 ## Sequencing
 
-1. Piece 1 first, because it alone removes the crash and needs no new component. It is also the only piece that
+1. Piece 1 first, because it alone removes the crash and needs no new component. The installer keeps its UAC
+   prompt for the helper task only; the app never elevates. It is also the only piece that
    can be verified on the runner we have.
 2. Piece 2 next, with the pipe, caller check, logging and the scheduled task.
 3. Piece 3 last, so the unavailable states are designed against the finished helper rather than guessed.
