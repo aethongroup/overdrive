@@ -58,6 +58,7 @@ jobs:
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           if ($booted) { W 'NEGATIVE CONTROL FAILED: the gate said the app booted even though the relaunch path was bogus'; exit 1 }
           W 'NEGATIVE CONTROL PASSED: the gate reported no running app, so it can tell a real relaunch from a log line'
+          exit 0   # the step reports through its log; a leftover $LASTEXITCODE must not fail it
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-negative, path: out }

@@ -66,6 +66,7 @@ jobs:
             foreach ($k in $c.env.Keys) { Remove-Item -Path "Env:$k" -ErrorAction SilentlyContinue }
           }
           Kill-Redline
+          exit 0   # the step reports through its log; a leftover $LASTEXITCODE must not fail it
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-render-paths, path: out }

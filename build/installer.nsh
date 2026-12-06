@@ -8,6 +8,10 @@
 ;    success when the folder is actually gone. If it never goes, it records the contents and the error next to
 ;    it instead of pretending.
 ; 2. It is skipped when the uninstaller runs as part of an update, where the folder is about to be reused.
+;
+; The launcher is NSIS Exec, not ExecShell: ExecShell goes through the shell and needs an interactive desktop,
+; so in a service session it does nothing at all and the folder is left behind with no error anywhere. Exec
+; starts the process directly, which works in a silent install and an uninstall alike.
 
 !macro customUnInstall
   ${ifNot} ${isUpdated}
@@ -27,6 +31,6 @@
     FileWrite $0 ')$\r$\n'
     FileWrite $0 '(goto) 2>nul & del "%~f0"$\r$\n'
     FileClose $0
-    ExecShell "open" '"$SYSDIR\cmd.exe"' '/c "$TEMP\REDLINE-cleanup.cmd"' SW_HIDE
+    Exec '"$SYSDIR\cmd.exe" /c "$TEMP\REDLINE-cleanup.cmd"'
   ${endif}
 !macroend
