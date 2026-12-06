@@ -9,7 +9,10 @@
 # in that folder could be a replaced executable.
 param(
   [Parameter(Mandatory = $true)][string]$Exe,
-  [Parameter(Mandatory = $true)][string]$User
+  [Parameter(Mandatory = $true)][string]$User,
+  # Only for testing the script outside a packaged app: an installed REDLINE.exe knows its own app, a bare
+  # electron.exe needs the folder. Empty in the installer, where the action is just the exe and the flag.
+  [string]$AppPath = ''
 )
 $ErrorActionPreference = 'Stop'
 $dir = Join-Path $env:ProgramData 'REDLINE'
@@ -19,7 +22,8 @@ try {
   $json = '{"appPath":"' + $Exe.Replace('\', '\\') + '"}'
   Set-Content -Path (Join-Path $dir 'helper.json') -Value $json -Encoding UTF8
 
-  $action = New-ScheduledTaskAction -Execute $Exe -Argument '--redline-helper'
+  $arguments = if ($AppPath) { '"' + $AppPath + '" --redline-helper' } else { '--redline-helper' }
+  $action = New-ScheduledTaskAction -Execute $Exe -Argument $arguments
   $principal = New-ScheduledTaskPrincipal -UserId $User -RunLevel Highest -LogonType Interactive
   $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)

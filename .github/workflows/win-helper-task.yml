@@ -29,7 +29,7 @@ jobs:
           $log = @()
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Encoding utf8 }
           Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
-          $reg = (& "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $electron -User $user 2>&1 | Out-String).Trim()
+          $reg = (& "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $electron -User $user -AppPath '.' 2>&1 | Out-String).Trim()
           W "register script: exit=$LASTEXITCODE $reg"
           $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
           W "task exists: $([bool]$task)"
@@ -53,6 +53,8 @@ jobs:
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/task.txt -Append -Encoding utf8 }
           & schtasks /run /tn 'REDLINE Helper' | Out-Null
           Start-Sleep -Seconds 6
+          $info = Get-ScheduledTaskInfo -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          W "task last result: $($info.LastTaskResult) last run: $($info.LastRunTime) state: $((Get-ScheduledTask -TaskName 'REDLINE Helper').State)"
           $answer = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
           W "answer through the task-started helper: $answer"
           $helperLog = Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -ErrorAction SilentlyContinue
