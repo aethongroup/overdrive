@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.6 - the app stops running as administrator, and the film stops holding the window shut
+## 0.8.7 - the app stops running as administrator, and the film stops holding the window shut
 
 ### Changed
 - **REDLINE no longer runs elevated.** The executable is built as `asInvoker`, so the browser process, the
@@ -21,7 +21,8 @@
 - **Uninstalling actually removes the install folder.** The previous attempt waited a guessed two seconds, and
   the one after that launched its cleanup through the shell, which does nothing in a silent uninstall with no
   interactive desktop - so the folder was emptied and then left standing. It now starts the cleanup process
-  directly, retries for up to a minute, and records the contents and the error if it still cannot finish.
+  directly, leaves the install folder as its working directory before it tries, and retries for half a minute.
+  A process cannot remove the directory it is standing in, which is why an empty folder survived two attempts.
 
 ## 0.8.3 - the fallback actually restarts the app
 

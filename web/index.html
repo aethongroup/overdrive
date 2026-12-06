@@ -71,7 +71,7 @@ footer a{color:var(--o)}
 </div>
 <script src="i18n.js"></script>
 <script>
-window.ANDROID_APP='0.8.6'; // the version inside the Android APK; keep equal to versionName in android/app/build.gradle.kts
+window.ANDROID_APP='0.8.7'; // the version inside the Android APK; keep equal to versionName in android/app/build.gradle.kts
 const verEl=document.getElementById('ver'),noList=()=>{verEl.textContent='See the releases page for downloads.'};
 fetch('https://api.github.com/repos/aethongroup/overdrive/releases').then(r=>r.json()).then(rs=>{
   if(!Array.isArray(rs))return noList(); // GitHub answers with an object when the API rate limit is hit

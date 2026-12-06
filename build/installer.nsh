@@ -9,6 +9,10 @@
 ;    it instead of pretending.
 ; 2. It is skipped when the uninstaller runs as part of an update, where the folder is about to be reused.
 ;
+; The script changes directory to %TEMP% before it tries: the uninstaller's working directory is $INSTDIR, and
+; a process cannot remove a directory that is its own current directory. That alone kept the folder standing
+; even when it was empty.
+;
 ; The launcher is NSIS Exec, not ExecShell: ExecShell goes through the shell and needs an interactive desktop,
 ; so in a service session it does nothing at all and the folder is left behind with no error anywhere. Exec
 ; starts the process directly, which works in a silent install and an uninstall alike.
@@ -19,7 +23,8 @@
     FileWrite $0 '@echo off$\r$\n'
     FileWrite $0 'setlocal$\r$\n'
     FileWrite $0 'set "T=$INSTDIR"$\r$\n'
-    FileWrite $0 'for /l %%i in (1,1,60) do ($\r$\n'
+    FileWrite $0 'cd /d "%TEMP%"$\r$\n'
+    FileWrite $0 'for /l %%i in (1,1,30) do ($\r$\n'
     FileWrite $0 '  if not exist "%T%" exit /b 0$\r$\n'
     FileWrite $0 '  rmdir "%T%" 2>nul && exit /b 0$\r$\n'
     FileWrite $0 '  timeout /t 1 /nobreak >nul$\r$\n'

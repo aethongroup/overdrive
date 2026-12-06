@@ -60,16 +60,20 @@ jobs:
             $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
             $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
             W "== $($c.n) == diedWithin20s=$died $(if($died){"code=$($p.ExitCode)"}else{''}) alive=$(-not $p.HasExited) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
-            W "   screen: $(Shot $c.n)"
+            $shot = Shot $c.n
+            W "   screen: $shot"
             W "   render-mode.json: $(if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { (Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw).Trim() } else { 'absent (hardware, no fallback)' })"
             if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log" | ForEach-Object { "   $_" }) }
             W "   stderr: $(if (Test-Path "out/$($c.n)-err.txt") { ((Get-Content "out/$($c.n)-err.txt" -Tail 4) -join ' | ') } else { '' })"
             $logLines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
-            $painted = ($logLines | Select-String -SimpleMatch 'painted=true' | Measure-Object).Count
+            # A composited frame is "window-painted". With the film failing open, "launch-done painted=false" is
+            # expected and correct, so the assertion is a composited frame plus real UI pixels on the screen.
+            $painted = ($logLines | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count
+            $uiSamples = [int]([regex]::Match($shot, 'uiSamples=(\d+)').Groups[1].Value)
             $alive = -not $p.HasExited
             $hasWindow = [bool]$win
-            W "   ASSERTION $($c.n): alive=$alive window=$hasWindow painted=true x$painted"
-            if (-not ($alive -and $hasWindow -and $painted -gt 0)) { $script:failed += $c.n }
+            W "   ASSERTION $($c.n): alive=$alive window=$hasWindow window-painted x$painted uiSamples=$uiSamples"
+            if (-not ($alive -and $hasWindow -and $painted -gt 0 -and $uiSamples -gt 20)) { $script:failed += $c.n }
             foreach ($k in $c.env.Keys) { Remove-Item -Path "Env:$k" -ErrorAction SilentlyContinue }
           }
           Kill-Redline
