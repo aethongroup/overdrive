@@ -21,8 +21,13 @@
   ${ifNot} ${isUpdated}
     ; The privileged helper goes with the app: its task and its configuration. Only on a real uninstall - an update
     ; reuses both, and removing them mid-update would leave the new build without a helper until the next install.
-    ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task-remove.ps1"' $2
+    ;
+    ; Removed with schtasks and RMDir rather than the app's own script: an uninstaller must not depend on the files
+    ; it is in the middle of deleting, and schtasks is part of Windows. The script stays for install, where the
+    ; app's files are certainly there.
+    ExecWait '"$SYSDIR\schtasks.exe" /delete /tn "REDLINE Helper" /f' $2
     DetailPrint "REDLINE helper task removal: exit $2"
+    RMDir /r "$COMMONAPPDATA\REDLINE"
     FileOpen $0 "$TEMP\REDLINE-cleanup.cmd" w
     FileWrite $0 '@echo off$\r$\n'
     FileWrite $0 'setlocal$\r$\n'
