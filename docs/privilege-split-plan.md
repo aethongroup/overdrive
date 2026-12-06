@@ -164,7 +164,8 @@ Run 47616832281, commit ea72d1a, all green:
 - started with `schtasks /run`: the helper booted, its start line says `elevated:true` (measured with
   `net session`), and it answered `state:no-driver` - it reached the driver path.
 - a second local account: `schtasks /run` exit 1, and the pipe answered
-  `ERR connect EPERM \.\pipeedline-helper`. The task file's ACL is `runneradmin:(R)`, Administrators and
+  `ERR connect EPERM \.\pipe
+edline-helper`. The task file's ACL is `runneradmin:(R)`, Administrators and
   SYSTEM full, nothing else.
 - the uninstall script: `task=False configDir=False`.
 
@@ -296,3 +297,25 @@ payload differences were the three helper files added and PresentMon missing (th
 What is left is a count, not a theory: 20 installs of the normal build and 20 of an uncompressed variant, with free
 memory, process count and CPU recorded at each start (`win-installer-rate.yml`). An access violation inside a
 self-extractor is a likelier shape than one inside the app, and compression is what that code is doing.
+
+### The count, and the A/B that answers whether 0.8.8 caused it
+
+Run 47652247223 (commit 141a98c), 20 installs of each build: the normal build crashed 3/20 (82,966,328 bytes, sha256
+`dba050b3...`) and the store/uncompressed build crashed 4/20 (83,950,710 bytes, sha256 `058cf3d7...`), 7/40 in total,
+about 17%. Every fault was identical: faulting module `System.dll`, version 0.0.0.0, time stamp `0x5c157efa`, exception
+`0xc0000005`, fault offset `0x00001581`, module path inside `%TEMP%\nsxXXXX.tmp`. Free memory was 13.0-13.2 GB in every
+run and CPU 0-26% with no pattern, so memory and CPU are ruled out, and compression is ruled out by the count itself.
+
+Run 47661642485 (commit 51f4bcb) installs the **published** installers, not fresh builds: 0.8.7 crashed 3/20 (15%) and
+0.8.8 crashed 6/20 (30%), both files hash-verified against their release assets before the loop started, and all nine
+crashes carried the same `System.dll` signature. A two-sided Fisher test on 3/20 against 6/20 gives p = 0.451, so the
+gap between the two versions is not distinguishable from noise at this sample size.
+
+Conclusion: the crash predates 0.8.8 and is present in the shipped 0.8.7. It is not caused by the privilege-split work
+and not caused by the PresentMon/vendor-recipe change. What is still unknown is the trigger inside the NSIS
+self-extractor, which is where the next investigation goes (the `System.dll` plugin path and the NSIS version), not the
+app itself.
+
+One earlier A/B attempt, run 47657491518, produced no numbers: its fault-printing line had backslash-escaped quotes
+inside a YAML block scalar, so PowerShell failed to parse the whole script and the install loop never ran. Fixed in
+51f4bcb by splitting the event message on `[Environment]::NewLine`.
