@@ -62,7 +62,7 @@ jobs:
               if ($code -ne 0) {
                 Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
                   Where-Object { $_.Message -match 'REDLINE-Setup' } | Select-Object -First 1 | ForEach-Object {
-                    W "  FAULT: $(($_.Message -split \"`n\" | Where-Object { $_ -match 'Faulting module name|Exception code|Fault offset' }) -join ' | ')"
+                    W ("  FAULT: " + (($_.Message -split [Environment]::NewLine | Where-Object { $_ -match 'Faulting module name|Exception code|Fault offset' }) -join ' | '))
                   }
               }
             }
