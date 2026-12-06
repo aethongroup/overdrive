@@ -1,0 +1,73 @@
+name: Windows render paths
+# Three launches of the same built installer, each answering one question with pixels rather than log lines.
+# 1. hardware mode forced on: does the asInvoker build paint real content on this image?
+# 2. no override: does GPU-less detection start it in software mode with reason no-real-adapter, instead of
+#    crashing first and being rescued?
+# 3. launch film forced to fail: does the app still reach painted=true, or does decoration hold the window shut?
+on: workflow_dispatch
+jobs:
+  paths:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run dist
+      - name: Run the three paths
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/paths.txt -Encoding utf8 }
+          function Kill-Redline { Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }; Start-Sleep -Seconds 3 }
+          function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+            $bmp.Save("out/$name.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $mid = $bmp.GetPixel([int]($b.Width/2), [int]($b.Height/2)); $nonBlack = 0; $ui = 0
+            for ($x = 0; $x -lt $b.Width; $x += 20) { for ($y = 0; $y -lt $b.Height; $y += 20) { $px = $bmp.GetPixel($x,$y)
+              if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ }
+              if ([Math]::Abs($px.R - 14) + [Math]::Abs($px.G - 14) + [Math]::Abs($px.B - 16) -gt 12) { $ui++ } } }
+            $g.Dispose(); $bmp.Dispose()
+            return "center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlack=$nonBlack uiSamples=$ui"
+          }
+          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          W "installer: $($setup.Name)"
+          $q = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Kill-Redline
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
+          $txt = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe.FullName))
+          W "manifest: $(if ($txt -match 'requestedExecutionLevel level=\"asInvoker\"') { 'asInvoker' } elseif ($txt -match 'requestedExecutionLevel level=\"requireAdministrator\"') { 'requireAdministrator' } else { 'not found' })"
+          $cases = @(
+            @{ n='1-hardware-forced'; env=@{ REDLINE_FORCE_HARDWARE='1' } },
+            @{ n='2-detected'; env=@{} },
+            @{ n='3-film-fails'; env=@{ REDLINE_FORCE_HARDWARE='1'; REDLINE_FILM_FAIL='1' } }
+          )
+          foreach ($c in $cases) {
+            Kill-Redline
+            Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+            foreach ($k in $c.env.Keys) { Set-Item -Path "Env:$k" -Value $c.env[$k] }
+            $p = Start-Process -FilePath $exe.FullName -PassThru -RedirectStandardOutput "out/$($c.n)-out.txt" -RedirectStandardError "out/$($c.n)-err.txt"
+            $died = $p.WaitForExit(20000)
+            Start-Sleep -Seconds 10
+            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+            $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            W "== $($c.n) == diedWithin20s=$died $(if($died){"code=$($p.ExitCode)"}else{''}) alive=$(-not $p.HasExited) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
+            W "   screen: $(Shot $c.n)"
+            W "   render-mode.json: $(if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { (Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw).Trim() } else { 'absent (hardware, no fallback)' })"
+            if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log" | ForEach-Object { "   $_" }) }
+            W "   stderr: $(if (Test-Path "out/$($c.n)-err.txt") { ((Get-Content "out/$($c.n)-err.txt" -Tail 4) -join ' | ') } else { '' })"
+            foreach ($k in $c.env.Keys) { Remove-Item -Path "Env:$k" -ErrorAction SilentlyContinue }
+          }
+          Kill-Redline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-render-paths, path: out }
