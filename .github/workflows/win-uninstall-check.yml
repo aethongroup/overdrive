@@ -1,5 +1,10 @@
 name: Windows uninstall - what stays behind
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to install from the release
+        default: '0.8.3'
 jobs:
   uninstall:
     runs-on: windows-latest
@@ -12,7 +17,7 @@ jobs:
           $ErrorActionPreference = 'Continue'
           New-Item -ItemType Directory -Force -Path out | Out-Null
           $log = @()
-          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" 'https://github.com/aethongroup/overdrive/releases/download/v0.8.2/REDLINE-Setup-0.8.2.exe'
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" "https://github.com/aethongroup/overdrive/releases/download/v${{ inputs.version }}/REDLINE-Setup-${{ inputs.version }}.exe"
           $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
           $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 8
