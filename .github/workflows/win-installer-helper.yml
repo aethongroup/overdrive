@@ -99,6 +99,26 @@ jobs:
           W "helper.log tail: $((Get-Content (Join-Path $env:ProgramData 'REDLINE\helper.log') -Tail 2 -ErrorAction SilentlyContinue) -join ' | ')"
           Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           'UI-SHOT' | Out-File -FilePath out/install.txt -Append -Encoding utf8
+      - name: The task exists but cannot start the helper, and the app says which
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function W($s) { $s | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          & "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $exe.FullName -User "$env:USERDOMAIN\$env:USERNAME" 2>&1 | ForEach-Object { W $_ }
+          # (a) the task is there but disabled - what Task Scheduler shows after a user turns it off
+          Disable-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue | Out-Null
+          W "disabled task present: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
+          & ./build/ui-probe.ps1 -Shot 'helper-task-disabled' | ForEach-Object { W $_ }
+          # (b) the task is there and enabled, but its action starts nothing that answers
+          $t = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          if ($t) {
+            $t.Actions[0].Execute = "$env:SYSTEMROOT\System32\cmd.exe"; $t.Actions[0].Arguments = '/c exit'
+            Set-ScheduledTask -TaskName 'REDLINE Helper' -Action $t.Actions -ErrorAction SilentlyContinue | Out-Null
+            W "rewritten action: $((Get-ScheduledTask -TaskName 'REDLINE Helper').Actions[0].Execute) $((Get-ScheduledTask -TaskName 'REDLINE Helper').Actions[0].Arguments)"
+          } else { W 'NOT-VERIFIED: no task to rewrite' }
+          & ./build/ui-probe.ps1 -Shot 'helper-did-not-start' | ForEach-Object { W $_ }
+          'TASK-BROKEN-STATES' | Out-File -FilePath out/install.txt -Append -Encoding utf8
       - name: Uninstall removes the task and the config
         shell: pwsh
         run: |
