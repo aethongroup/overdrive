@@ -46,6 +46,8 @@ adb shell dumpsys window windows | grep -iE "overdrive.*(Overlay|Application)|TY
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
 seek "Overlay style"; tap_text "Overlay style"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 08-overlay-restyled
 # ---- overlay drag: move it, confirm it moved, and that the spot survives a restart ----
+# Its own log file: the permission section truncates $PERMLOG later on.
+DL=$OUT/overlay-drag.txt; : > $DL
 ovx(){ adb shell run-as $PKG cat shared_prefs/od.xml 2>/dev/null | tr -d '\r' | python3 -c "
 import re,sys
 s=sys.stdin.read()
@@ -57,13 +59,13 @@ read b_ox b_oy <<< "$(ovx)"
 adb shell input swipe $((b_ox+120)) $((b_oy+70)) $((b_ox+576)) $((b_oy+780)) 600; sleep 1
 shot 10-overlay-dragged
 read a_ox a_oy <<< "$(ovx)"
-echo "overlay drag: before $b_ox,$b_oy after $a_ox,$a_oy" | tee -a $PERMLOG
-if [ "$a_ox" = "$b_ox" ] && [ "$a_oy" = "$b_oy" ]; then echo "FAIL overlay did not move or did not save its spot" >> $PERMLOG; echo "overlay:no-drag" >> $OUT/problems.txt; else echo "PASS overlay drags and saves its spot" >> $PERMLOG; fi
+echo "overlay drag: before $b_ox,$b_oy after $a_ox,$a_oy" | tee -a $DL
+if [ "$a_ox" = "$b_ox" ] && [ "$a_oy" = "$b_oy" ]; then echo "FAIL overlay did not move or did not save its spot" >> $DL; echo "overlay:no-drag" >> $OUT/problems.txt; else echo "PASS overlay drags and saves its spot" >> $DL; fi
 # a restart kills the overlay service; showing it again must put it back where the user left it
 adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
 seek "Show overlay"; tap_text "Show overlay"; sleep 4; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 11-overlay-after-restart
 read r_ox r_oy <<< "$(ovx)"
-if [ "$r_ox" = "$a_ox" ] && [ "$r_oy" = "$a_oy" ]; then echo "PASS overlay remembers its spot across a restart ($r_ox,$r_oy)" >> $PERMLOG; else echo "FAIL overlay spot lost on restart: was $a_ox,$a_oy now $r_ox,$r_oy" >> $PERMLOG; echo "overlay:spot-lost" >> $OUT/problems.txt; fi
+if [ "$r_ox" = "$a_ox" ] && [ "$r_oy" = "$a_oy" ]; then echo "PASS overlay remembers its spot across a restart ($r_ox,$r_oy)" >> $DL; else echo "FAIL overlay spot lost on restart: was $a_ox,$a_oy now $r_ox,$r_oy" >> $DL; echo "overlay:spot-lost" >> $OUT/problems.txt; fi
 adb shell dumpsys window windows > $OUT/windows-overlay.txt
 python3 -c "
 import re
@@ -72,7 +74,7 @@ for b in s.split('Window #'):
     if 'group.aethon.overdrive' in b:
         m=re.search(r'frame=\[(-?[0-9]+),(-?[0-9]+)\]', b)
         if m: print('overlay window frame after restart:', m.group(1), m.group(2)); break
-" | tee -a $PERMLOG
+" | tee -a $DL
 adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
 seek "Hide overlay"; tap_text "Hide overlay"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 09-overlay-hidden
@@ -166,7 +168,7 @@ adb shell settings put system user_rotation 0; adb shell wm size reset; adb shel
 cat $OUT/scroll-result.txt; grep -q "last button visible: True" $OUT/scroll-result.txt && ! grep -q "visible: False" $OUT/scroll-result.txt || echo "scroll:last button not reachable" >> $OUT/problems.txt
 adb logcat -d > $OUT/logcat.txt
 grep -E "FATAL EXCEPTION|ANR in group.aethon" $OUT/logcat.txt > $OUT/crashes.txt
-cat $OUT/overlay-window.txt $OUT/service-count.txt $OUT/service-count-after.txt $OUT/crashes.txt $OUT/problems.txt 2>/dev/null
+cat $OUT/overlay-drag.txt $OUT/overlay-window.txt $OUT/service-count.txt $OUT/service-count-after.txt $OUT/crashes.txt $OUT/problems.txt 2>/dev/null
 [ -s $OUT/crashes.txt ] && exit 2
 [ -s $OUT/problems.txt ] && exit 3
 exit 0
