@@ -346,7 +346,14 @@ Evidence, all on published artifacts:
   (the install-location value deleted before each one): **0 of 20 crashed**, all twenty installed. Two-sided Fisher
   against the control: p = 0.000436.
 
-Published as a prerelease so `0.8.7` stays the release the download page shows:
-`REDLINE-Setup-0.8.9.exe`, 82,966,205 bytes, sha256 `4d2ca64d2b430d5b46597b01bf2ef7982116f7c4a7c11395254ee7a961341329`.
+Published, then promoted to the release the download page serves: `REDLINE-Setup-0.8.9.exe`, 82,966,205 bytes,
+sha256 `4d2ca64d2b430d5b46597b01bf2ef7982116f7c4a7c11395254ee7a961341329`. It went out as a prerelease first, because
+only the Windows installer was built; the page was handing people the 0.8.7 installer, which dies on a fresh install, so
+0.8.9 was promoted to latest on the user's instruction. Promoting a prerelease is not enough on its own: GitHub keeps a
+separate latest pointer that has to be set (`make_latest`) or `/releases/latest` keeps answering the old tag.
+
+Per platform, and this is what the page shows because each button is labelled from the asset it resolves to: Windows
+0.8.9 (fixed), Linux AppImage and .deb 0.8.7, macOS arm64 and x64 0.8.7, Android .apk 0.8.7. Those platforms did not
+change, so they were not rebuilt. `0.8.7` stays published with all thirteen assets as the rollback path.
 The same gate proved the clock-lock card's no-NVIDIA sentence in a screenshot (`gpu-unavailable.png`), which was the
 other open item from 0.8.8.
