@@ -166,9 +166,6 @@ function probeWin(when) {
 function showWin() {
   if (win && !win.isDestroyed() && !win.isVisible()) {
     win.show(); trace('window-shown');
-    // The splash has done its job: the main window's first frame is up, with the same mark in the same place. The
-    // short delay lets the window reach the screen before the splash goes, so there is no gap between the two.
-    setTimeout(() => closeSplash('after-show'), 150);
     // The page cannot tell that it was built hidden, so the app says when the surface is really on screen and the
     // opening screen starts its clock from there. Otherwise the screen plays to an empty room and the person sees
     // only its tail.
@@ -177,62 +174,9 @@ function showWin() {
   }
 }
 
-// ---- The shell paints the mark itself, before the page exists ----
-// A slow machine can take over a second to reach the page's first frame, and until then the window is a flat
-// rectangle. So the shell puts the mark on screen in a window of its own, the same rectangle and the same background,
-// and closes it once the main window's first frame is up. The page draws its mark image at 0.296 of the shorter side
-// and that image is the mark's canvas with the ink inside it, so the same numbers here give the same picture in the
-// same place: nothing moves at the swap.
-const MARK_FILE = path.join(__dirname, 'ui', 'redline-mark.svg');
-let splash = null, splashTimer = null;
-function splashHtml(svg, w, h) {
-  const box = Math.round(Math.min(w, h) * 0.296);
-  const bh = Math.round(box * 396 / 510);
-  return '<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0E0E10;overflow:hidden}' +
-    '#m{position:fixed;left:50%;top:50%;width:' + box + 'px;height:' + bh + 'px;margin:' + (-bh / 2) + 'px 0 0 ' +
-    (-box / 2) + 'px}#m svg{display:block;width:100%;height:100%}</style><div id="m">' + svg + '</div>';
-}
-function showSplash(w, h) {
-  let svg = '';
-  try { svg = fs.readFileSync(MARK_FILE, 'utf8'); } catch { /* no mark file */ }
-  // No mark file means no splash: a flat window is a fault, a splash with a missing or wrong mark is a worse one.
-  if (!svg) { trace('splash-skipped no-mark-file'); return null; }
-  // Invisible until its own first frame exists, then shown, so the first pixel anyone sees of this window is the
-  // mark. A window that appears a moment later is better than a dark rectangle that appears on time. It is created
-  // shown and transparent rather than hidden, because a hidden window under this machine's software renderer does not
-  // paint at all: 0.8.19 created it hidden and the splash never appeared once.
-  const s = new BrowserWindow({ width: w, height: h, frame: false, show: true, opacity: 0, backgroundColor: '#0E0E10',
-    resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
-    skipTaskbar: true, hasShadow: false, title: 'REDLINE',
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
-  harden(s);
-  let shownSplash = false;
-  const reveal = (why) => {
-    if (shownSplash || s.isDestroyed()) return;
-    shownSplash = true;
-    try { s.setOpacity(1); } catch { /* window gone */ }
-    trace('splash-shown ' + w + 'x' + h + ' ' + why);
-  };
-  // Two frames in the renderer means the page has painted; ready-to-show is not dependable for a window this small.
-  s.webContents.once('did-finish-load', () => {
-    s.webContents.executeJavaScript('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
-      .then(() => reveal('painted')).catch(() => reveal('unreadable'));
-  });
-  setTimeout(() => reveal('fallback'), 500);
-  s.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(splashHtml(svg, w, h)));
-  s.on('closed', () => { if (splash === s) splash = null; });
-  return s;
-}
-function closeSplash(why) {
-  if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
-  if (!splash || splash.isDestroyed()) return;
-  splash.destroy(); splash = null;
-  trace('splash-closed ' + why);
-}
-
-function createWindow(at) {
+function createWindow() {
   winPainted = false;
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false, ...(at ? { x: at.x, y: at.y } : {}),
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
@@ -526,13 +470,7 @@ if (gotLock) app.whenReady().then(() => {
     }
     return true;
   });
-  // The mark goes up before the page exists, in a window the main window then takes over exactly.
-  splash = showSplash(1180, 760);
-  const sb = splash ? splash.getBounds() : null;
-  // A page that never paints must not leave the mark up forever: at 5 s the splash goes and the window is shown
-  // anyway, because an unpainted window is better than a screen that never becomes the app.
-  if (splash) splashTimer = setTimeout(() => { closeSplash('timeout'); showWin(); }, 5000);
-  createWindow(sb ? { x: sb.x, y: sb.y } : undefined);
+  createWindow();
   buildTray();
   if (process.env.REDLINE_TRAY_TEST === '1') setTimeout(() => {   // test harness only, never set in a normal run
     try {
@@ -550,10 +488,7 @@ if (gotLock) app.whenReady().then(() => {
     // appearance and not a sequence. The user asked for this at 02:33: exactly one screen before the app.
     winWanted = true;
     if (winPainted) showWin();
-    // With the shell's mark on screen there is nothing to rescue: showing an unpainted window over it would put a dark
-    // rectangle where the mark was, which is the fault the mark exists to prevent. The splash's own 5 s timeout shows
-    // the window if the page never paints.
-    else if (!splash) setTimeout(showWin, 2500);
+    else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
   }
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
