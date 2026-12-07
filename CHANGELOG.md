@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.8.37 - the monitor stops guessing: one GPU, one sample, one quit
+
+### Fixed
+- **A PC with two NVIDIA cards was refused as "unreadable limits".** `nvidia-smi` prints one line per card and the whole
+  output was split on commas, so the second card's numbers were glued onto the first. The first line is read now, and
+  every `-pl`/`-lgc`/`-rgc` call targets `-i 0`, so the card whose range was checked is the card that gets changed.
+- **A hung OS query froze the monitor with no message.** A sample that has not returned in 8 s is dropped and the next
+  one starts, instead of the loop waiting on it forever.
+- **Quitting from the tray left PresentMon running.** `app.quit()` closes the windows and goes straight to `will-quit`;
+  `window-all-closed` is never emitted, so the cleanup that only lived there never ran. Both paths share one `shutdown()`.
+- **The GPU reset stopped after the first failure.** A card that refuses to release its clocks still gets its power limit
+  back, and the first thing that failed is what the person is told.
+- **On a hybrid laptop the integrated GPU was always the one shown**, so the readings that matter came from the wrong
+  controller. The GPU that reports utilization, temperature or power goes first; ties keep the OS order.
+- **The helper leaked, and could crash on a refused call.** Each connection leaked the pipe's ACL and security
+  descriptor, each refused caller leaked a CRT descriptor, and the invalid-handle path read a promise resolver before it
+  was set. All three are fixed in the native addon.
+- **Smaller, same area:** alert thresholds no longer turn `null` or a boolean into the 50-degree floor; the CPU
+  benchmark worker settles once, is always terminated and cannot hang the benchmark; a CSV cell starting with `= + - @`
+  is neutralised so a process name cannot become a formula in the exported log; settings are written atomically, so a
+  crash mid-write cannot truncate them.
+
+### Changed
+- **On Linux the sandbox is kept when it can work.** The `--no-sandbox` switch was applied to every Linux run because an
+  AppImage has no setuid helper. An installed `.deb` does (its `chrome-sandbox` is root:4755), so the switch is now
+  applied only when that helper is missing or not setuid root. A broken install still starts, just unsandboxed.
+- The helper client says the helper exists on Windows only when asked on Linux or macOS, instead of telling the person
+  to reinstall a Windows-only component, and passes on the installer's own reason when the helper was refused rather
+  than repeating "reinstall".
+
 ## 0.8.36 - the app installs where only an administrator can change it
 
 ### Security

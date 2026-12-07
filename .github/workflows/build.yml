@@ -108,6 +108,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
       # The release publishes what the build produced, and nothing else. If a job built something and the file is not
@@ -140,8 +141,16 @@ jobs:
           sha256sum $(ls -1 | grep -vE '\.sha256$' | grep -v '^SHA256SUMS.txt$') > SHA256SUMS.txt
           cat SHA256SUMS.txt
           ls -la
+      # The release body is the newest changelog section, so what a person reads on the release page is the same text
+      # that is in the tree, and a property they should not have to discover (the Linux sandbox) is stated there.
+      - name: Release notes are the newest changelog section
+        run: |
+          set -euo pipefail
+          awk 'BEGIN{n=0} /^## /{n++} n==1' CHANGELOG.md > notes.md
+          head -5 notes.md
+          test -s notes.md
       - uses: softprops/action-gh-release@v2
-        with: { files: out/*, name: "REDLINE ${{ github.ref_name }}" }
+        with: { files: out/*, name: "REDLINE ${{ github.ref_name }}", body_path: notes.md }
       # And the other half: read the release back and compare it to what was produced. An upload that silently skips
       # a file leaves a release that looks complete.
       - name: The release carries every file the build produced
