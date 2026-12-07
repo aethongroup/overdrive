@@ -50,34 +50,44 @@ sleep 2
 # the bars, and it can only be judged here, where env(safe-area-inset-*) is real rather than zero.
 if adb shell pm list packages | grep -q 'com.android.chrome'; then
   note "chrome present: opening the live page"
-  # A fresh emulator image shows Chrome's own first-run card ("Welcome to Chrome"), which is what the first attempt
-  # photographed instead of the page. Dismiss it by finding the button in the accessibility dump, then open the page.
   adb shell am start -a android.intent.action.VIEW -d "https://redline-monitor.pages.dev/" >/dev/null 2>&1
   sleep 7
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-  python3 - > /tmp/tap.txt 2>/dev/null <<'PYTAP' || true
+  # A fresh emulator image puts Chrome's own cards in front of the page: the first-run welcome, then a notification
+  # prompt. Each attempt so far photographed a different one of them, so this dismisses whatever is in front, up to
+  # three times, and records what it tapped before it takes the pictures.
+  for attempt in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+    python3 - > /tmp/tap.txt 2>/dev/null <<'PYTAP' || true
 import re
 try:
     x = open('/tmp/ui.xml', encoding='utf-8', errors='replace').read()
 except OSError:
     raise SystemExit
-m = re.search(r'text="(?:Use without an account|Accept & continue|No thanks)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-if m:
-    x1, y1, x2, y2 = map(int, m.groups())
-    print((x1 + x2) // 2, (y1 + y2) // 2)
+want = ['No thanks', 'Use without an account', 'Accept & continue', 'Got it', 'OK', 'Continue', 'Allow']
+nodes = re.findall(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+for label in want:
+    for text, x1, y1, x2, y2 in nodes:
+        if text.strip() == label:
+            print((int(x1) + int(x2)) // 2, (int(y1) + int(y2)) // 2)
+            raise SystemExit
 PYTAP
-  read -r TAPX TAPY < /tmp/tap.txt || true
-  if [ -n "${TAPX:-}" ]; then
-    adb shell input tap "$TAPX" "$TAPY" >/dev/null 2>&1; note "chrome first-run dismissed at $TAPX,$TAPY"; sleep 4
-  else
-    note "no first-run button in the dump"
-  fi
-  adb shell am start -a android.intent.action.VIEW -d "https://redline-monitor.pages.dev/" >/dev/null 2>&1
-  sleep 8
+    read -r TAPX TAPY < /tmp/tap.txt || true
+    if [ -n "${TAPX:-}" ]; then
+      adb shell input tap "$TAPX" "$TAPY" >/dev/null 2>&1
+      note "dismissed a chrome card at $TAPX,$TAPY (attempt $attempt)"
+      sleep 3
+    else
+      note "no chrome card in the dump (attempt $attempt)"
+      break
+    fi
+  done
+  # Back to the top of the page, then the two pictures.
+  for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1900 200; sleep 0.3; done
+  sleep 1
   note "focused window: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -s ' ')"
   shot 05-web-top
-  for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 1800 540 400 250; sleep 0.5; done
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb shell input swipe 540 1900 540 400 200; sleep 0.3; done
   sleep 1; shot 06-web-bottom
 else
   note "no chrome on this image: the web page was not photographed here"
