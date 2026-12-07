@@ -2,21 +2,51 @@ name: Windows start sequence - exactly one screen before the app, frame by frame
 # The user's rule, 02:33 tonight: exactly ONE screen before the app, no white flash then a coloured screen then the app.
 # The launch film is deleted from the desktop app; this builds the real installer, installs it, starts it on a brand-new
 # profile (the case where the film used to play) and photographs the screen about eight times a second while it comes up.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      installer_url:
+        description: 'Release asset URL to gate. Leave empty to build one from this commit (that build is NOT the published bytes).'
+        required: false
+        default: ''
 jobs:
   startseq:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      # Read the note before touching this path. It records why a second window cannot carry the mark
+      # and why the window is only shown on its first paint. Three variants of that idea were tried and
+      # all three failed; this step exists so the next person has to see the note before changing it.
+      - name: Read docs/opening-screen.md
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'docs/opening-screen.md')) { throw 'docs/opening-screen.md is missing: this path is documented, do not change it blind' }
+          Get-Content 'docs/opening-screen.md' | Select-Object -First 40
       - uses: actions/setup-node@v4
+        if: inputs.installer_url == ''
         with: { node-version: 22, cache: npm }
       - run: npm ci
+        if: inputs.installer_url == ''
       - name: Build the installer
+        if: inputs.installer_url == ''
         env:
           GH_TOKEN: ${{ github.token }}
           ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}
         run: npm run dist:win
+      # Gate the bytes that are actually published, not a rebuild of the same commit: two builds of one
+      # commit differ in the PE timestamp, so the screenshots would be of a binary nobody can download.
+      - name: Take the published installer
+        if: inputs.installer_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path dist,out | Out-Null
+          $url = '${{ inputs.installer_url }}'
+          $name = Split-Path $url -Leaf
+          if ($name -notlike 'REDLINE-Setup-*.exe') { throw "not an installer asset name: $name" }
+          Invoke-WebRequest -Uri $url -OutFile "dist/$name" -MaximumRetryCount 3
+          "published asset: $url" | Out-File -FilePath out/startseq.txt -Append
       - name: Install it silently
         shell: pwsh
         run: |
