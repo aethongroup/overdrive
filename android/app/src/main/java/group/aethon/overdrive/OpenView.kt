@@ -20,19 +20,27 @@ import android.view.ViewGroup
 /**
  * The one screen before the app.
  *
- * Its first drawn frame is the whole of it: #0E0E10, REDLINE's mark at 29.6% of the short side, centred, and nothing
- * else. The mark then moves once - one of three motions, a different one on every open - and the screen hands over.
- * Tap anywhere to skip. It is gone by 1.95 s and always by 4 s.
+ * Its first drawn frame is the whole of it: #0E0E10, REDLINE's mark centred, and nothing else. The mark then moves
+ * once - one of three motions, a different one on every open - and the screen hands over. Tap anywhere to skip. It is
+ * gone by 1.95 s and always by 4 s.
  *
- * The system splash above this is flat #0E0E10 with no icon (see values-v31/styles.xml), so what a person sees is the
- * dark, then the mark, then the app: one screen, not a splash followed by a second splash.
+ * The system starting window above this paints the same mark (res/drawable/launch_background.xml, the layer-list that
+ * is the theme's windowBackground, with splash_icon on it), at the size the platform draws that icon. So this view
+ * draws its ink at that same size rather than at a fraction of the screen: see markW below. A fraction of the short
+ * side cannot match an icon the platform sizes in dp, and the mismatch was a 40% size step at hand-over.
  */
 class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     private val bg = Color.parseColor("#0E0E10")
     private val red = Color.parseColor("#FF3B30")
     private val px = resources.displayMetrics.density
-    // splash_mark is the same mark the starting window paints (SplashMarkDrawable), cropped to its ink, and read
-    // without density scaling so both surfaces draw the same pixels.
+    // The platform draws the starting window's icon at a 288 dp canvas (values-v31/styles.xml sets
+    // windowSplashScreenAnimatedIcon=@drawable/splash_icon), and splash_icon's ink is 332 px of that canvas's
+    // 1152 px, so the mark's ink is a fixed 83 dp on every phone whatever its width. Drawing the opening screen's ink
+    // at 288 dp x that same fraction is what makes the hand-over exact on a 360 dp phone, a 411 dp one and a tablet.
+    private val inkOfIcon = 332f / 1152f
+    private val markW = 288f * inkOfIcon * px
+    // splash_mark is the starting window's mark cropped to its ink (splash_icon is the same mark with the padding the
+    // platform's icon canvas needs), read without density scaling so both surfaces draw the same pixels.
     private val mark: Bitmap? = try {
         BitmapFactory.decodeResource(ctx.resources, R.drawable.splash_mark,
                 BitmapFactory.Options().apply { inScaled = false })
@@ -82,11 +90,8 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         start()
         val t = (SystemClock.uptimeMillis() - t0) / 1000f
         val w = width.toFloat(); val h = height.toFloat()
-        val short = Math.min(w, h)
-        val mw = short * 0.296f            // the mark is 29.6% of the short side, in landscape and upright alike
+        val mw = markW                     // the mark's ink, at the size the starting window's icon draws it
         val mh = mw * 396f / 510f          // the mark's own aspect
-        // The starting window (SplashMarkDrawable) draws this same bitmap at this same box, so the window before the
-        // app and the app's first frame are the same picture and there is no size step between them.
         val ih = if (mark != null) mw * mark.height / mark.width else mh
         val cx = w / 2f; val cy = h / 2f
         c.drawColor(bg)
