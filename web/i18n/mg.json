@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "avy amin'ny DATUM"
+ "by DATUM": "avy amin'ny DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Fanorenana tsy misy sonia: macOS manakana kitiho indroa. Tsindrio havanana REDLINE, mifidiana Sokafy, avy eo Sokafy indray."
 }

@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "mai DATUM"
+ "by DATUM": "mai DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Faiga e le'i sainia: macOS poloka le kiliki-lua. Kiliki taumatau REDLINE, filifili Tatala, ona toe Tatala."
 }

@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silikon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "oleh DATUM"
+ "by DATUM": "oleh DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Binaan tidak ditandatangani: macOS menyekat klik dua kali. Klik kanan REDLINE, pilih Buka, kemudian Buka semula."
 }

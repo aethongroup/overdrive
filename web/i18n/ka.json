@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ვაშლის სილიკონი)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "DATUM-ის მიერ"
+ "by DATUM": "DATUM-ის მიერ",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "ხელმოუწერელი აშენება: macOS ბლოკავს ორჯერ დაწკაპუნებას. დააწკაპუნეთ მარჯვენა ღილაკით REDLINE, აირჩიეთ გახსნა, შემდეგ ისევ გახსნა."
 }

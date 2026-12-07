@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple sileacain)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "le DATUM"
+ "by DATUM": "le DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Tógáil gan síniú: cuireann macOS bac ar chliceáil faoi dhó. Deaschliceáil REDLINE, roghnaigh Oscail, ansin Oscail arís."
 }

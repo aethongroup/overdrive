@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "daga DATUM"
+ "by DATUM": "daga DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Ginin da ba a sanya hannu ba: macOS yana toshe danna sau biyu. Danna dama REDLINE, zaɓi Buɗe, sannan Buɗe kuma."
 }

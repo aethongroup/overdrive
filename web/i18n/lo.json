@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "ໂດຍ DATUM"
+ "by DATUM": "ໂດຍ DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "ການກໍ່ສ້າງທີ່ບໍ່ໄດ້ເຊັນ: macOS ຂັດຂວາງການຄລິກສອງຄັ້ງ. ຄລິກຂວາ REDLINE, ເລືອກເປີດ, ຈາກນັ້ນເປີດອີກຄັ້ງ."
 }

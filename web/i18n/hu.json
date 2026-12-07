@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple szilícium)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "DATUM által"
+ "by DATUM": "DATUM által",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Aláíratlan build: macOS blokkolja a dupla kattintást. Kattintson a jobb gombbal a REDLINE elemre, válassza a Megnyitás, majd a Megnyitás újra lehetőséget."
 }

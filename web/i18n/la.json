@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple Pii)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "a DATUM"
+ "by DATUM": "a DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Aedificet unsigned: macOS intercludit duplicem-click. Dextra-click REDLINE, elige Aperi, deinde aperi iterum."
 }

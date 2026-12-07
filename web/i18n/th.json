@@ -68,5 +68,6 @@
  "macOS": "ระบบปฏิบัติการ macOS",
  "macOS (Apple silicon)": "macOS (แอปเปิลซิลิคอน)",
  "macOS (Intel)": "macOS (อินเทล)",
- "by DATUM": "โดย DATUM"
+ "by DATUM": "โดย DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "โครงสร้างที่ไม่ได้ลงนาม: macOS บล็อกการดับเบิลคลิก คลิกขวา REDLINE เลือกเปิด จากนั้นเปิดอีกครั้ง"
 }

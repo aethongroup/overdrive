@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "аз DATUM"
+ "by DATUM": "аз DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Сохтаи имзонашуда: macOS клики дукаратаро манъ мекунад. REDLINE-ро бо тугмаи рост клик кунед, Кушодан-ро интихоб кунед ва аз нав Кушоед."
 }

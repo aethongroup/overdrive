@@ -25,6 +25,7 @@ p.lead{color:var(--mute);font-size:16px;max-width:660px;margin-top:22px}
 .dl a.off:hover{border-left-color:var(--mute);background:var(--card)}
 #macnote{max-width:660px;margin-top:-8px}
 .dl b{display:block;font-size:14px;letter-spacing:.06em}.dl span{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.dl em.warn{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,110,80,.45);font-style:normal;font-size:11.5px;line-height:1.4;color:#ffb9a6;letter-spacing:.02em;text-transform:none}
 .dl a.pri{background:linear-gradient(90deg,var(--r),var(--o));color:#140604;border:0;border-left:6px solid #140604}.dl a.pri span{color:#140604cc}
 h2{margin:52px 0 14px;font-size:15px;text-transform:uppercase;letter-spacing:.2em;color:var(--o)}h2:before{content:"// "}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
@@ -112,8 +113,8 @@ header{background:rgba(13,13,16,.66);backdrop-filter:blur(22px) saturate(1.35);-
 <a href="https://github.com/aethongroup/overdrive/releases" data-k="AppImage"><b>Linux</b><span>AppImage</span></a>
 <a href="https://github.com/aethongroup/overdrive/releases" data-k="deb"><b>Linux (Debian/Ubuntu)</b><span>.deb package</span></a>
 <a href="https://github.com/aethongroup/overdrive/releases" data-k="apk"><b>Android (phone)</b><span>APK package</span></a>
-<a href="https://github.com/aethongroup/overdrive/releases" data-k="mac-arm64.dmg"><b>macOS (Apple silicon)</b><span>.dmg package</span></a>
-<a href="https://github.com/aethongroup/overdrive/releases" data-k="mac-x64.dmg"><b>macOS (Intel)</b><span>.dmg package</span></a>
+<a href="https://github.com/aethongroup/overdrive/releases" data-k="mac-arm64.dmg"><b>macOS (Apple silicon)</b><span>.dmg package</span><em class="warn">Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.</em></a>
+<a href="https://github.com/aethongroup/overdrive/releases" data-k="mac-x64.dmg"><b>macOS (Intel)</b><span>.dmg package</span><em class="warn">Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.</em></a>
 </div>
 <p class="note" id="macnote">macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.</p>
 <p class="note" id="ver">Loading latest version...</p>

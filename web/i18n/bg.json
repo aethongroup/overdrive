@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "от DATUM"
+ "by DATUM": "от DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Неподписана компилация: macOS блокира двойно щракване. Щракнете с десния бутон върху REDLINE, изберете Отваряне и след това Отваряне отново."
 }

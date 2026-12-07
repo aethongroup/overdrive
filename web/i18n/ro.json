@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (siliciu Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "de DATUM"
+ "by DATUM": "de DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Versiune nesemnată: macOS blochează un dublu clic. Faceți clic dreapta pe REDLINE, alegeți Deschideți, apoi Deschideți din nou."
 }

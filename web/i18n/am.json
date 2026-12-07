@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (አፕል ሲሊከን)",
  "macOS (Intel)": "macOS (ኢንቴል)",
- "by DATUM": "በDATUM"
+ "by DATUM": "በDATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "ያልተፈረመ ግንባታ፡ macOS ድርብ ጠቅታ ያግዳል። REDLINEን በቀኝ ጠቅ ያድርጉ፣ ክፈትን ይምረጡ፣ ከዚያ እንደገና ክፈት።"
 }

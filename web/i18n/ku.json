@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "ji DATUM"
+ "by DATUM": "ji DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "دروستکردنی واژۆ نەکراو: macOS دوو کلیککردن بلۆک دەکات. کلیکی ڕاست لەسەر REDLINE بکە، Open هەڵبژێرە، پاشان Open دووبارە."
 }

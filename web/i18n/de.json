@@ -70,5 +70,6 @@
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "bis DATUM",
  "Android (phone)": "Android (Telefon)",
- "APK package": "APK-Paket"
+ "APK package": "APK-Paket",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Unsignierter Build: macOS blockiert einen Doppelklick. Klicken Sie mit der rechten Maustaste auf REDLINE, wählen Sie „Öffnen“ und dann erneut „Öffnen“."
 }

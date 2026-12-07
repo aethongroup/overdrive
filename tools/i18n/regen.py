@@ -124,7 +124,13 @@ def main():
             return
 
     answers = json.load(open(args.answers, encoding="utf-8"))
-    missing = [k for k in wanted if not isinstance(answers.get(k), str) or not answers.get(k)]
+    missing_all = [k for k in wanted if not isinstance(answers.get(k), str) or not answers.get(k)]
+    # A string with no answer is only allowed to stay absent when the gap is already written down in
+    # exceptions.json for every surface that carries it. Anything else stops the write, as before.
+    missing = [k for k in missing_all
+               if not all(i18nlib.excepted(surface, lang, k)
+                          for surface in ("web", "desktop", "android") if k in keys[surface])]
+    excepted_missing = [k for k in missing_all if k not in missing]
     refused = {k: i18nlib.validate(lang, k, answers[k]) for k in wanted
                if isinstance(answers.get(k), str) and answers.get(k) and not args.no_validate}
     refused = {k: r for k, r in refused.items() if r}
@@ -135,6 +141,8 @@ def main():
         print(f"  {len(extra)} answer(s) for strings that are not in the app: {extra[:3]}")
     if missing:
         print(f"  MISSING {len(missing)}: {missing[:5]}")
+    if excepted_missing:
+        print(f"  {len(excepted_missing)} string(s) stay in English because the gap is recorded: {excepted_missing[:5]}")
     # An echo is normally the model failing. It is the right answer in one case: a short single word
     # whose German form is the same word (Name, Normal, Offline, Position). That is a gap the gate
     # counts, so it is only accepted when it is already written down in exceptions.json for every

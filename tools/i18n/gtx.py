@@ -36,6 +36,13 @@ ENDPOINT = "https://translate.googleapis.com/translate_a/single"
 # the two names that are words in their own right and would otherwise be translated as common nouns.
 PINNED = list(i18nlib.BRANDS) + ["IDENT"]
 
+# A marker has to survive a script change. Letters do not: gtx transliterates "{b0}" into "{बी0}" in Hindi
+# and "{б0}" in Serbian, and the pin is lost. Digits and @ survive in every script tested.
+MARKER = "@@%d@@"
+
+# Per-run counters, so a batch can report how hard it was pushing and how often it was asked to slow down.
+STATS = {"calls": 0, "retries": 0, "throttled": 0}
+
 PIN_RE = re.compile("|".join(r"(?<![A-Za-z0-9])" + re.escape(p) + r"(?![A-Za-z0-9])" for p in PINNED))
 
 
@@ -45,20 +52,31 @@ def protect(text):
 
     def swap(m):
         held.append(m.group(0))
-        return "{b" + str(len(held) - 1) + "}"
+        return MARKER % (len(held) - 1)
 
     text = re.sub(r"\{[^{}]*\}|<[^<>]*>", swap, text)
     text = PIN_RE.sub(swap, text)
     return text, held
 
 
-def restore(text, held):
-    """Put the held tokens back. Returns None when a marker did not survive."""
+def restore(text, held, source=None):
+    """Put the held tokens back. Returns None when a marker did not survive, or moved too far to trust.
+
+    A marker that comes back in a different place is worse than a missing one: the sentence would read
+    correctly with the product name in the wrong slot, and nobody would catch it on a sheet of 300 strings.
+    """
     for i, token in enumerate(held):
-        marker = "{b" + str(i) + "}"
-        if marker not in text:
+        if MARKER % i not in text:
             return None
-        text = text.replace(marker, token)
+    if source:
+        for i, token in enumerate(held):
+            here = source.find(token)
+            there = text.find(MARKER % i)
+            if here >= 0 and there >= 0 and len(source) > 8:
+                if abs(here / len(source) - there / len(text)) > 0.3:
+                    return None
+    for i, token in enumerate(held):
+        text = text.replace(MARKER % i, token)
     return text
 
 
@@ -68,6 +86,7 @@ def call(tl, text, tries=4):
         {"client": "gtx", "sl": "en", "tl": tl, "dt": "t", "q": text})
     wait = 1.0
     last = None
+    STATS["calls"] += 1
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=20) as r:
@@ -77,6 +96,9 @@ def call(tl, text, tries=4):
         except urllib.error.HTTPError as e:
             last = "http_%d" % e.code
             if e.code in (429, 500, 502, 503, 504):
+                STATS["retries"] += 1
+                if e.code == 429:
+                    STATS["throttled"] += 1
                 time.sleep(wait)
                 wait *= 3
                 continue

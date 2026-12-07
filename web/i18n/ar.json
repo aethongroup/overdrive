@@ -72,5 +72,6 @@
   "macOS (Intel)": "ماك أو إس (إنتل)",
   "macOS is built, but the .dmg is unsigned and Gatekeeper refuses an unsigned app on a double-click. It goes up the first time one has been opened on a real Mac. The last one published was 0.8.7 and it is not current.": "نسخة macOS مبنية، لكن ملف .dmg غير موقّع، وGatekeeper يرفض تطبيقًا غير موقّع عند النقر المزدوج. سيُنشر أول مرة يُفتح على جهاز Mac حقيقي. آخر نسخة نُشرت كانت 0.8.7 وهي ليست الحالية.",
   "Android (phone)": "أندرويد (هاتف)",
-  "APK package": "حزمة APK"
+  "APK package": "حزمة APK",
+  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "نسخة غير موقّعة: macOS يمنع النقر المزدوج. انقر بالزر الأيمن على REDLINE، اختر «فتح»، ثم «فتح» مرة أخرى."
 }

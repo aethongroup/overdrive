@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silicon của Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "bởi DATUM"
+ "by DATUM": "bởi DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Bản dựng chưa được ký: macOS chặn thao tác nhấp đúp. Nhấp chuột phải vào REDLINE, chọn Mở, sau đó Mở lại."
 }

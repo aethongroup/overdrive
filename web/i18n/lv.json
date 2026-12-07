@@ -68,5 +68,6 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silīcijs)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "DATUM"
+ "by DATUM": "DATUM",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Neparakstīts būvējums: macOS bloķē dubultklikšķi. Ar peles labo pogu noklikšķiniet uz REDLINE, izvēlieties Atvērt un pēc tam Atvērt vēlreiz."
 }
