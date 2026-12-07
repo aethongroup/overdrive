@@ -78,6 +78,13 @@ def main():
                         continue
                     failures.append(f"{surface}: {lang} is missing {key[:70]!r}")
                 elif have == key:
+                    # Identical to the English is a gap too, so a recorded exception covers it and it must
+                    # not also be counted as an untranslated string. Leaving this out made the gate call
+                    # four live exceptions stale.
+                    e = excepted(surface, lang, key)
+                    if e:
+                        used.add(id(e))
+                        continue
                     ident += 1
             identical[f"{surface}:{lang}"] = ident
 

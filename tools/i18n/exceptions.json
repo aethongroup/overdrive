@@ -693,6 +693,34 @@
    "key": "Settings",
    "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
    "added": "2026-12-07"
+  },
+  {
+   "surface": "desktop",
+   "lang": "de",
+   "key": "Name",
+   "reason": "the German word for it is the same word, so it is identical to the English on purpose",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "de",
+   "key": "Normal",
+   "reason": "the German word for it is the same word, so it is identical to the English on purpose",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "de",
+   "key": "Offline",
+   "reason": "the German word for it is the same word, so it is identical to the English on purpose",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "desktop",
+   "lang": "de",
+   "key": "Position",
+   "reason": "the German word for it is the same word, so it is identical to the English on purpose",
+   "added": "2026-12-07"
   }
  ]
 }

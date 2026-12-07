@@ -284,6 +284,10 @@ def validate(lang, source, target):
         bad.append("echo")
     elif len(source.strip()) >= 4 and source.strip() in target:
         bad.append("echo-prefix")
+    # The app builds some labels by concatenation ("Overlay refresh: " + seconds + " s"), so a space at
+    # either edge of the source is load bearing. A target that drops it glues the number to the word.
+    if source != source.strip() and target == target.strip():
+        bad.append("edge-space")
     if "\ufffd" in target:
         bad.append("replacement-char")
     if any(ord(c) < 32 and c not in "\n\t" for c in target):

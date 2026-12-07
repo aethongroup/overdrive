@@ -497,7 +497,7 @@ window.I18N_DATA = {
  "Start session log": "Starten Sie Sitzungsprotokoll",
  "Styles (": "Stile",
  "Temperature": "Temperatur",
- "Testing ": "Testen",
+ "Testing ": "Testen ",
  "VRAM": "VRAM",
  "What this PC supports": "Was dieser PC unterstützt",
  "When a game starts, REDLINE applies its profile. Needs PresentMon to detect games.": "Wenn ein Spiel startet, wendet REDLINE sein Profil an. Benötigt PresentMon zur Erkennung von Spielen.",
