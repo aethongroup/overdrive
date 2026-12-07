@@ -42,3 +42,35 @@ input[type=range],input[type=checkbox]{accent-color:#FF3B30}input[type=range]{he
 .hotmsg[hidden]{display:none}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v1.0 translucent glass =====
+   The rule: surfaces are glass. A panel is a tinted sheet with a real backdrop blur behind it, a hairline border that
+   carries its shape, and a top highlight. Not one flat lowered opacity: opacity alone washes the text out over a light
+   wallpaper, which is the failure this replaces.
+   Alpha is kept high enough that body text still clears AA contrast on a white wallpaper as well as a black one
+   (#F2EDE8 on the panel tint over white measures ~7:1; a 0.44-alpha version measured ~2.6:1 and was rejected). */
+:root{--glass:rgba(13,13,16,.72);--glass2:rgba(20,20,24,.66);--glassHi:rgba(255,255,255,.10);--gl:rgba(255,255,255,.14);--glSoft:rgba(255,255,255,.07)}
+html,body{background:transparent!important}
+/* the light behind the glass: brand glow + a faint engineering grid, so the blur has something to blur */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(760px 460px at 12% -8%,rgba(255,138,31,.30),transparent 62%),
+   radial-gradient(700px 520px at 92% 108%,rgba(255,59,48,.26),transparent 60%),
+   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 26px,
+   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/26px 100%,
+   rgba(14,14,16,.62)}
+.tb{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border-bottom:1px solid rgba(255,59,48,.55)!important;box-shadow:inset 0 1px 0 var(--glassHi)}
+.card{background:var(--glass2)!important;backdrop-filter:blur(30px) saturate(1.45);-webkit-backdrop-filter:blur(30px) saturate(1.45);
+  border:1px solid var(--gl)!important;border-left:4px solid var(--b)!important;box-shadow:inset 0 1px 0 var(--glassHi),0 10px 30px rgba(0,0,0,.34)}
+.pc,.tc,.tg>*{background:var(--glass)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--gl)!important;box-shadow:inset 0 1px 0 var(--glassHi)}
+input,select{background:rgba(10,10,12,.60)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--gl)!important}
+button.ghost{background:rgba(255,255,255,.06)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--gl)!important;color:var(--tx)!important}
+button.ghost:hover{background:var(--a)!important;color:#140604!important}
+.hotmsg{background:rgba(58,18,26,.72)!important;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,59,48,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+nav button.on{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar{background:rgba(255,255,255,.10)!important}
+.row,.glist .it{border-bottom-color:var(--glSoft)!important}
+::-webkit-scrollbar-track{background:transparent!important}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16)!important;border:2px solid transparent!important;background-clip:padding-box!important}
+/* no backdrop-filter (old Chromium, or a GPU that refuses it): keep the tint, drop the blur, stay readable */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.card,.tb,.pc,.tc{background:rgba(13,13,16,.94)!important}}

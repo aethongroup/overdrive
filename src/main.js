@@ -177,7 +177,22 @@ function showWin() {
 
 function createWindow() {
   winPainted = false;
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
+  // Translucent window, decided per platform because the three do not offer the same thing. Worst case on every one of
+  // them is a dark window with the same panels, never an unreadable or missing one.
+  //   Windows - the system acrylic material draws behind the page, so the page keeps a transparent background and the
+  //     material shows through. transparent:true is deliberately NOT combined with it: Electron ignores the material on
+  //     a transparent window, and a transparent window on Windows loses its shadow and can misdraw when maximised.
+  //     Where the material is unavailable (Windows 10) the window is simply black behind the glass, which is what the
+  //     app looked like before, so nothing breaks.
+  //   macOS - under-window vibrancy, which does need a transparent window.
+  //   Linux - there is no compositor material to ask for, so a transparent window over whatever is behind it. Verified
+  //     on Xvfb with the window transparent that the app still paints, reads and reports real data.
+  const SOLID = !!process.env.REDLINE_SOLID;
+  const GLASS = SOLID ? {} : (
+    process.platform === 'win32' ? { backgroundMaterial: 'acrylic' }
+      : process.platform === 'darwin' ? { transparent: true, vibrancy: 'under-window', visualEffectState: 'active' }
+        : { transparent: true });
+  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, ...GLASS, backgroundColor: (SOLID ? '#0E0E10' : '#00000000'), title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);

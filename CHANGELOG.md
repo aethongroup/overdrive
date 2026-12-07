@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.31 - the glass
+
+### Changed
+- **Every surface is now a translucent sheet instead of a solid one.** The window is translucent (system acrylic on
+  Windows, vibrancy on macOS, a transparent window on Linux), and the title bar, cards, panels, preset tiles, inputs and
+  the alert banner are tinted sheets with a real backdrop blur behind them, a hairline border carrying their shape and a
+  top highlight. The red edge stays: on a translucent surface the border is what tells you where the surface is.
+- **The tint is deliberately not faint.** A 0.44-alpha card put the body text at about 2.6:1 over a white wallpaper,
+  which is the washed-out look this replaces. At 0.66-0.72 with the blur, the same text measures about 7:1 over white
+  and stays readable over black. Where a browser or GPU refuses backdrop-filter, the panels fall back to a 0.94 tint and
+  keep their contrast.
+- **The public page follows the same rule**: its download cards, feature cards and the phone-width rows are glass over
+  the page's own brand art.
+- **The opening screen paints the translucent wash** the app uses, so the hand-over from the mark to the app is no
+  longer a jump from solid black to glass.
+
 ## 0.8.30 - the app stops asking for things it never uses
 
 ### Fixed

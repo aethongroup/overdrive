@@ -78,7 +78,31 @@ html .datum-account-btn{border-radius:0;border:1px solid #2c2c32;background:#171
 html .datum-account-btn .dot{background:#ff3b30}
 html .datum-account-btn:hover{background:#1d1d21;border-color:#ff8a1f}
 html .datum-account-btn.on{background:rgba(255,138,31,.14);border-color:rgba(255,138,31,.5)}
-</style><script src="https://datumhq.pages.dev/datum-account.js" defer></script><script src="redline-open.js" data-bg="#0e0e10"></script></head><body><div class="w">
+</style><script src="https://datumhq.pages.dev/datum-account.js" defer></script><script src="redline-open.js" data-bg="#0e0e10"></script><style>
+/* v1.0 translucent glass, phone first. Same rule as the app: a tinted sheet with a real backdrop blur, a hairline
+   border carrying the shape and a top highlight. The tint stays dark enough that text clears AA contrast even when the
+   blur is unavailable, so nothing washes out. */
+body{background:transparent}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(680px 420px at 10% -6%,rgba(255,138,31,.28),transparent 62%),
+   radial-gradient(620px 520px at 96% 104%,rgba(255,59,48,.24),transparent 60%),
+   linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/100% 26px,
+   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/26px 100%,
+   #0b0b0d}
+.c,.dl a,.tw tr,.shots img{border-radius:0}
+.c{background:rgba(20,20,24,.66);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+   border:1px solid rgba(255,255,255,.14);border-left:6px solid var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.34)}
+.dl a{background:rgba(20,20,24,.66);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+   border:1px solid rgba(255,255,255,.14);border-left:6px solid var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.34)}
+.dl a:hover{background:rgba(32,32,38,.72);border-left-color:var(--o)}
+.dl a.pri{background:linear-gradient(90deg,var(--r),var(--o));backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-left:6px solid #140604}
+.dl a.off{background:rgba(18,18,21,.55);border-left-color:var(--mute)}
+header{background:rgba(13,13,16,.66);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media (max-width:640px){.tw tr{background:rgba(20,20,24,.66);backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--o)}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.c,.dl a,header,.tw tr{background:rgba(13,13,16,.95)}}
+</style>
+</head><body><div class="w">
 <header><div class="logo">REDLINE</div><select id="lsel" aria-label="Language" title="Language / اللغة" style="margin-left:auto;width:44px;background:var(--card);color:var(--tx);border:1px solid var(--line);font:inherit;padding:4px"></select><a href="https://github.com/aethongroup/overdrive/releases" id="rel" style="margin-left:10px">All releases</a><span class="acct" data-datum-account></span></header>
 <h1>Know what your machine is really doing.</h1>
 <div class="gauge" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gl">Live telemetry / no fake numbers</div>
