@@ -21,6 +21,678 @@
    "key": "Language",
    "reason": "the desktop language selector's tooltip and aria-label have never been in any table; found by reading the page, waiting on the translation endpoint",
    "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "am",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ar",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "be",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "bg",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "bn",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ceb",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "cy",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "el",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "es",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "et",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "eu",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "fa",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "fi",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ga",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "gu",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "he",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "hi",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "hy",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "id",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ig",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "is",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ja",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ka",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "kk",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "km",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "kn",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ko",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ku",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ky",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "lo",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "lt",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "lv",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "mk",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ml",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "mn",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "mr",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ms",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "my",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ne",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "pa",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "pl",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ps",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "pt",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ru",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "rw",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sd",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "si",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "so",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sq",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sr",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ta",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "te",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "tg",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "th",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "tr",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "uk",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "ur",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "vi",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "yi",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "zh-CN",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "zh-TW",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "zu",
+   "key": "Settings",
+   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
+   "added": "2026-12-07"
   }
  ]
 }

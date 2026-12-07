@@ -19,7 +19,18 @@ WEB_DIR = os.path.join(ROOT, "web", "i18n")
 DESKTOP = os.path.join(ROOT, "src", "ui", "i18n-data.js")
 ANDROID = os.path.join(ROOT, "android", "app", "src", "main", "java", "group", "aethon", "overdrive", "Tr.kt")
 
-BRANDS = ["REDLINE", "NVIDIA", "AppImage", "PresentMon", "SmartScreen"]
+BRANDS = ["REDLINE", "NVIDIA", "AppImage", "PresentMon", "SmartScreen",
+          # the product names, which stay Latin in every language
+          "CORTEX", "PRISM", "EON", "ORION", "SENTRIX", "LUCID", "FORGE", "DATUM",
+          # platform and vendor names a German, Arabic or Japanese sentence keeps as they are
+          "Android", "Linux", "Windows", "macOS", "Debian", "Ubuntu", "Fedora", "Intel", "AMD",
+          "Apple silicon", "Apple Silicon", "Ethernet"]
+
+# Technical words that are the same word in every language we ship. Stripped whole-word only: a
+# substring strip would turn "ALARM" into a gap the gate can no longer see, and a hidden gap is
+# worse than a translated acronym.
+TECH = ["CPU", "GPU", "VRAM", "RAM", "SSD", "HDD", "APK", "FPS", "MHz", "GHz", "USB", "BIOS",
+        "UEFI", "ARM", "x86", "x64", "DirectX", "Vulkan", "OpenGL", "Benchmark", "Chip"]
 ANDROID_SRC_DIR = os.path.dirname(ANDROID)
 
 # ---------------------------------------------------------------- languages
@@ -166,8 +177,29 @@ def invariant(english):
     t = english
     for b in BRANDS:
         t = t.replace(b, "")
+    for w in TECH:
+        t = re.sub(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", "", t)
     t = re.sub(r"\.[a-z]{2,4}\b", "", t)
     return not re.search(r"[A-Za-z\u00c0-\u024f]", t)
+
+
+def exceptions():
+    """The recorded, dated gaps. A gap that is written down here is not a failure; a gap that is not, is."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exceptions.json")
+    return json.load(open(path, encoding="utf-8"))["exceptions"]
+
+
+def excepted(surface, lang, key):
+    """True when this exact gap is recorded, for this surface and this language (a "*" covers all)."""
+    for e in exceptions():
+        if e.get("key") != key:
+            continue
+        if e.get("surface") not in (surface, "*"):
+            continue
+        if e.get("lang") not in (lang, "*"):
+            continue
+        return True
+    return False
 
 
 def gaps(english_keys, table):

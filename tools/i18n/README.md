@@ -54,3 +54,41 @@ The worker runs its own script and language gate. It refuses rather than guessin
 strings came back with 280 translated and 34 refused: almost all single words or very short technical strings (`CPU`,
 `Android`, `Chip`, `Benchmark`) whose language cannot be detected from two or three letters. Those belong in the
 invariant list or an explicit exception, not in a retry loop.
+
+### The daily quota is the real limit on the 96 languages
+
+The worker calls Workers AI on the free plan, and that allocation is 10,000 neurons a day for the whole account. A
+language of about 300 strings spends all of it: the German run translated 314 strings, and the next request the same
+afternoon came back HTTP 207 with every string `failed` and the error `AiError: 4006: you have used up your daily free
+allocation of 10,000 neurons`. The worker has one model and no cache, so a retry the same day cannot help. Plan for one
+language a day on the free plan, and remember the same allocation is shared with the fleet's other Workers AI uses. The
+only ways around it are a paid plan (a card, which the user does not have) or a different translation route.
+
+### What the invariant list now holds
+
+Brand names, and the technical family that is the same word in every language we ship: `CPU`, `GPU`, `VRAM`, `RAM`,
+`SSD`, `HDD`, `APK`, `FPS`, `MHz`, `GHz`, `USB`, `BIOS`, `UEFI`, `ARM`, `x86`, `x64`, `DirectX`, `Vulkan`, `OpenGL`,
+`Benchmark`, `Chip`, plus the platform names `Android`, `Linux`, `Windows`, `macOS`, `Debian`, `Ubuntu`, `Fedora`,
+`Intel`, `AMD`, `Ethernet`, `Apple silicon`. These are stripped whole word only, never as substrings: a substring strip
+would make `ALARM` read as a gap that no longer exists, and a hidden gap is worse than a translated acronym. A string
+counts as invariant only when nothing but those words, a brand and a file extension is left in it, so `CPU temperature`
+still needs a real translation while `CPU` does not.
+
+### Each surface's writer writes only its own keys
+
+`write_desktop` and `write_android` used to write every answer in the set. The German answer set covers all three
+surfaces, so the German desktop block grew to 308 keys and the Android `DE` map to 303, against 132 and 129 for every
+other language. Both universes are unions over all tables, so one overfull block became the English source of truth and
+the gate reported 33,312 strings missing across the other 96 languages. They now take the surface's own key set and
+write nothing outside it.
+
+### German, 2026-12-07
+
+299 strings. 278 came from the endpoint, 14 are invariant, 4 are the same word in German and are recorded in
+`exceptions.json` (`Name`, `Normal`, `Offline`, `Position`), and 21 were written by hand because the endpoint ran out of
+its daily allocation before they could be sent: `.deb package`, `APK package`, `Android (phone)`, `CPU cores`,
+`CPU temp`, `CPU temperature`, `CPU temperature limit`, `Frame stats`, `NVIDIA + admin`, `Per-game profiles`,
+`Phone state allowed`, `Processor`, `Settings`, `Temperature`, `Temperature alerts`, `max MHz`, and the long paragraph
+about what a system cannot report (it is 412 characters, over the endpoint's own 400 limit, so it could never be sent).
+Hand-written strings are not machine-gated. They are short interface labels, they are on the comparison sheet, and they
+should be re-sent to the endpoint when the quota resets.

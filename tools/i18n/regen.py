@@ -51,10 +51,12 @@ def write_web(lang, answers):
     return table
 
 
-def write_desktop(lang, answers):
+def write_desktop(lang, answers, allowed):
+    # Only the keys this surface actually carries. Writing the whole answer set here is what turned one
+    # language's block into the desktop's English source of truth and made the other 96 look empty.
     src, tables, spans = i18nlib.load_desktop()
     old = tables[lang]
-    order = [k for k in old] + [k for k in answers if k not in old]
+    order = [k for k in old if k in allowed] + [k for k in answers if k in allowed and k not in old]
     lines = []
     for k in order:
         v = old.get(k, k) if i18nlib.invariant(k) else answers.get(k, old.get(k, k))
@@ -66,7 +68,7 @@ def write_desktop(lang, answers):
     return dict(zip(order, [old.get(k, k) if i18nlib.invariant(k) else answers.get(k, old.get(k, k)) for k in order]))
 
 
-def write_android(tag, answers):
+def write_android(tag, answers, allowed):
     src = open(i18nlib.ANDROID, encoding="utf-8").read()
     name = i18nlib.android_name_by_tag(src)[tag]
     m = None
@@ -74,7 +76,7 @@ def write_android(tag, answers):
         if cand.group(2) == name:
             m = cand
     old = i18nlib.parse_kotlin_pairs(i18nlib.strip_kotlin_comments(m.group(3)))
-    order = [k for k in old] + [k for k in answers if k not in old]
+    order = [k for k in old if k in allowed] + [k for k in answers if k in allowed and k not in old]
     pairs = []
     for k in order:
         v = old.get(k, k) if i18nlib.invariant(k) else answers.get(k, old.get(k, k))
@@ -133,6 +135,20 @@ def main():
         print(f"  {len(extra)} answer(s) for strings that are not in the app: {extra[:3]}")
     if missing:
         print(f"  MISSING {len(missing)}: {missing[:5]}")
+    # An echo is normally the model failing. It is the right answer in one case: a short single word
+    # whose German form is the same word (Name, Normal, Offline, Position). That is a gap the gate
+    # counts, so it is only accepted when it is already written down in exceptions.json for every
+    # surface that carries the key. Nothing is waved through silently.
+    excepted_echo = sorted(
+        k for k, r in refused.items()
+        if r == ["echo"] and " " not in k.strip() and len(k.strip()) <= 24
+        and all(i18nlib.excepted(surface, lang, k)
+                for surface in ("web", "desktop", "android") if k in keys[surface]))
+    for k in excepted_echo:
+        refused.pop(k)
+    if excepted_echo:
+        print(f"  {len(excepted_echo)} echo(s) accepted because the gap is recorded: {excepted_echo}")
+
     for k, r in list(refused.items())[:15]:
         print(f"  refused {r}: {k[:50]!r} -> {answers[k][:40]!r}")
     if refused:
@@ -166,8 +182,8 @@ def main():
         return 0
 
     write_web(lang, answers)
-    write_desktop(lang, answers)
-    write_android(lang, answers)
+    write_desktop(lang, answers, set(keys["desktop"]))
+    write_android(lang, answers, set(keys["android"]))
 
     # read back from disk, key by key
     _, web = i18nlib.load_web()
