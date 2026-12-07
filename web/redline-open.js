@@ -173,10 +173,17 @@
       try { document.addEventListener('visibilitychange', onVis); } catch (e) {}
       if (document.visibilityState === 'hidden') hiddenAt = pnow();
 
-      // A surface that never paints must never leave the opening screen in front of the app. If no frame has been
-      // painted a few seconds in, the overlay is taken away rather than kept. That is a failure path, not the opening
-      // screen's timing: when nothing has painted, nobody is looking at it.
-      var dead = setTimeout(function () { if (!painted) finish(); }, 3000);
+      // A surface that never paints must never leave the opening screen in front of the app - but a surface nobody is
+      // looking at has no deadline. While the document says it is hidden this check only waits; the three seconds start
+      // when the document says it is visible. That is a failure path, not the opening screen's timing: a tab opened in
+      // the background keeps its opening screen and plays it when it is looked at.
+      var dead = 0;
+      function watchDead() {
+        if (done || painted) return;
+        if (document.visibilityState === 'hidden') { dead = setTimeout(watchDead, 1000); return; }
+        dead = setTimeout(function () { if (!painted) finish(); }, 3000);
+      }
+      watchDead();
 
       var frame = function (now) {
         if (done) return;
