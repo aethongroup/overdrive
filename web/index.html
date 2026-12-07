@@ -50,6 +50,10 @@ footer a{color:var(--o)}
 /* DATUM account. One sign-in for every DATUM product, and REDLINE's own chrome is where it lives: the pill is the last
    thing in the header. The script below supplies the control and the modal; nothing on this page is gated by it. */
 .acct{display:inline-flex;align-items:center;margin-left:10px;flex:none}
+/* A phone has 350px of header to fit a 30px logo, the language picker, the releases link and the account pill, and the
+   four of them do not fit on one line. Below 560px the header wraps and the pill takes its own line, right-aligned,
+   instead of pushing the page 21px wider than the screen. */
+@media(max-width:560px){header{flex-wrap:wrap;gap:10px}.logo{font-size:24px}.acct{margin-left:auto}}
 /* The shared modal wears REDLINE's face instead of its own blue: charcoal panel, square corners, the mono face, and the
    red/orange pair on the one button that commits. These selectors are deliberately one level more specific than the
    modal's, whose stylesheet is injected after this one, so the theme holds whatever order they arrive in. */
@@ -65,6 +69,12 @@ html .aam .btn{border-radius:0;color:#140604;background:linear-gradient(110deg,#
 html .aam .btn.ghost{border-radius:0;background:#17171a;color:#ffe9dc;border:1px solid #2c2c32}
 html .aam .obtn{border-radius:0;border-color:#2c2c32}
 html .aam .lnk{color:#ff8a1f}
+/* The pill is REDLINE's chrome too: the shared control arrives blue and rounded, and this page is neither. */
+html .datum-account-btn{border-radius:0;border:1px solid #2c2c32;background:#17171a;color:#ffe9dc;
+  font:700 11px/1 ui-monospace,"JetBrains Mono",Consolas,Menlo,"Courier New",monospace;text-transform:uppercase;letter-spacing:.1em}
+html .datum-account-btn .dot{background:#ff3b30}
+html .datum-account-btn:hover{background:#1d1d21;border-color:#ff8a1f}
+html .datum-account-btn.on{background:rgba(255,138,31,.14);border-color:rgba(255,138,31,.5)}
 </style><script src="https://datumhq.pages.dev/datum-account.js" defer></script><script src="redline-open.js" data-bg="#0e0e10"></script></head><body><div class="w">
 <header><div class="logo">REDLINE</div><select id="lsel" aria-label="Language" title="Language / اللغة" style="margin-left:auto;width:44px;background:var(--card);color:var(--tx);border:1px solid var(--line);font:inherit;padding:4px"></select><a href="https://github.com/aethongroup/overdrive/releases" id="rel" style="margin-left:10px">All releases</a><span class="acct" data-datum-account></span></header>
 <h1>Know what your machine is really doing.</h1>
