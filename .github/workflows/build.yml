@@ -83,6 +83,8 @@ jobs:
           elif [[ "$GITHUB_REF" == refs/tags/* ]]; then echo "::error::Release tag without ANDROID_KEYSTORE_B64: the APK would be signed with the debug key and could never update a real install."; exit 1
           else echo "::warning::No keystore: this APK is debug-signed (fine for testing, not for release)"; fi
         env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+      - name: The phone's style list is the desktop's style list
+        run: node tools/gen-android-styles.js --check
       - name: Build APK
         working-directory: android
         run: gradle assembleRelease --no-daemon

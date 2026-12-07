@@ -73,7 +73,7 @@ class OverlayService : Service() {
 
     private fun show() {
         sampler = Sampler(this)
-        val st = STYLES[getSharedPreferences("od", MODE_PRIVATE).getInt("style", 0).coerceIn(0, STYLES.size - 1)]
+        val st = styleOf(getSharedPreferences("od", MODE_PRIVATE))
         val t = TextView(this)
         t.setTextColor(st.fg); t.textSize = 12f; t.typeface = Typeface.MONOSPACE; t.setPadding(24, 16, 24, 16)
         val bg = GradientDrawable(); bg.setColor(Color.argb(maxOf(Color.alpha(st.bg), 235), Color.red(st.bg), Color.green(st.bg), Color.blue(st.bg)));   // keep text readable over busy wallpapers
