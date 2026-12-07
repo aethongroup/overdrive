@@ -31,7 +31,12 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     private val bg = Color.parseColor("#0E0E10")
     private val red = Color.parseColor("#FF3B30")
     private val px = resources.displayMetrics.density
-    private val mark: Bitmap? = try { BitmapFactory.decodeResource(ctx.resources, R.drawable.redline_mark) } catch (e: Throwable) { null }
+    // splash_mark is the same mark the starting window paints (SplashMarkDrawable), cropped to its ink, and read
+    // without density scaling so both surfaces draw the same pixels.
+    private val mark: Bitmap? = try {
+        BitmapFactory.decodeResource(ctx.resources, R.drawable.splash_mark,
+                BitmapFactory.Options().apply { inScaled = false })
+    } catch (e: Throwable) { null }
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.6f * px; color = red }
@@ -68,6 +73,9 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         val short = Math.min(w, h)
         val mw = short * 0.296f            // the mark is 29.6% of the short side, in landscape and upright alike
         val mh = mw * 396f / 510f          // the mark's own aspect
+        // The starting window (SplashMarkDrawable) draws this same bitmap at this same box, so the window before the
+        // app and the app's first frame are the same picture and there is no size step between them.
+        val ih = if (mark != null) mw * mark.height / mark.width else mh
         val cx = w / 2f; val cy = h / 2f
         c.drawColor(bg)
 
@@ -131,7 +139,7 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         }
 
         if (mark != null) {
-            val dst = RectF(cx - mw * scale / 2f, cy - mh * scale / 2f, cx + mw * scale / 2f, cy + mh * scale / 2f)
+            val dst = RectF(cx - mw * scale / 2f, cy - ih * scale / 2f, cx + mw * scale / 2f, cy + ih * scale / 2f)
             paint.alpha = 255
             c.drawBitmap(mark, null, dst, paint)
         }

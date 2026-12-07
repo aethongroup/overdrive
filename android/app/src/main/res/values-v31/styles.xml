@@ -4,10 +4,15 @@
         <item name="android:statusBarColor">#0E0E10</item>
         <item name="android:navigationBarColor">#0E0E10</item>
         <item name="android:colorAccent">#FF3B30</item>
-        <item name="android:windowSplashScreenBackground">#0E0E10</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#0E0E10</item>
-        <!-- No icon in the system splash. The app draws the mark itself, at 29.6% of the short side, in its first
-             frame; a platform-sized icon above it would be a second, differently sized mark and read as two screens. -->
-        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+    <!-- Android 12+ draws the starting window itself. It is made the same picture as the app's first frame:
+         #0E0E10, and the mark at 29.6% of the short side, centred. The icon is our own drawable, so it is sized
+         from the screen rather than from a fixed dp value - a fixed size is exact on one screen shape only and
+         shows as a step on every other. No icon background colour: that would mask and shrink the mark. -->
+    <style name="SplashTheme" parent="@style/OdTheme">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_mark</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
     </style>
 </resources>

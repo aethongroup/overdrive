@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The starting window as a layer-list: the program's own colour, with the mark centred at the
+     size the opening screen draws it. Never stretched, whatever shape the phone is. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_bg" />
+    <item>
+        <bitmap android:src="@drawable/splash_mark" android:gravity="center" />
+    </item>
+</layer-list>

@@ -5,4 +5,10 @@
         <item name="android:navigationBarColor">#0E0E10</item>
         <item name="android:colorAccent">#FF3B30</item>
     </style>
+    <!-- What a person sees while the app is starting: #0E0E10 with the mark, drawn at the same size and place the
+         app paints it in its first frame, so the hand-over cannot be seen as a step or a second screen. The app
+         switches to OdTheme before it draws, so this mark never sits behind the live content. -->
+    <style name="SplashTheme" parent="@style/OdTheme">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
 </resources>

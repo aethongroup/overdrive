@@ -28,10 +28,12 @@ jobs:
         run: gradle assembleDebug --no-daemon
       - name: Build the release APK and record both APKs' bytes and hashes
         run: |
+          VER=$(grep -m1 'versionName' android/app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          echo "version $VER"
           cd android && gradle assembleRelease --no-daemon && cd ..
           mkdir -p out/apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/apk/REDLINE-android-0.8.10-debug.apk
-          cp android/app/build/outputs/apk/release/*.apk out/apk/REDLINE-android-0.8.10-release.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/apk/REDLINE-android-$VER-debug.apk
+          cp android/app/build/outputs/apk/release/*.apk out/apk/REDLINE-android-$VER-release.apk
           cd out/apk
           : > ../apk.txt
           for f in *.apk; do echo "$(sha256sum "$f" | cut -d' ' -f1)  $(wc -c < "$f") bytes  $f" >> ../apk.txt; done

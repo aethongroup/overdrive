@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Android 12+ starting window icon: #0E0E10 and the mark, sized from the screen's short side so it lands
+     exactly where the app's first frame draws it. See SplashMarkDrawable. -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    class="group.aethon.overdrive.SplashMarkDrawable" />

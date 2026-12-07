@@ -261,6 +261,9 @@ class MainActivity : Activity() {
     }
 
     override fun onCreate(s: Bundle?) {
+        // The manifest theme is the starting window: #0E0E10 with the mark. As soon as the app is real it switches to
+        // the live theme, so that mark never sits behind the content.
+        setTheme(R.style.OdTheme)
         super.onCreate(s)
         sampler = Sampler(this)
         window.statusBarColor = BG; window.navigationBarColor = BG
