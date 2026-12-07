@@ -163,7 +163,16 @@ function probeWin(when) {
       .then(s => trace('renderer ' + when + ' ' + s)).catch(() => trace('renderer ' + when + ' unreadable'));
   } catch { /* window gone */ }
 }
-function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); trace('window-shown'); probeWin('at-show'); setTimeout(() => probeWin('plus-2s'), 2000); setTimeout(() => probeWin('plus-6s'), 6000); } }
+function showWin() {
+  if (win && !win.isDestroyed() && !win.isVisible()) {
+    win.show(); trace('window-shown');
+    // The page cannot tell that it was built hidden, so the app says when the surface is really on screen and the
+    // opening screen starts its clock from there. Otherwise the screen plays to an empty room and the person sees
+    // only its tail.
+    try { win.webContents.executeJavaScript("try{window.dispatchEvent(new Event('redline-surface-shown'))}catch(e){}").catch(() => {}); } catch { /* window gone */ }
+    probeWin('at-show'); setTimeout(() => probeWin('plus-2s'), 2000); setTimeout(() => probeWin('plus-6s'), 6000);
+  }
+}
 function createWindow() {
   winPainted = false;
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,

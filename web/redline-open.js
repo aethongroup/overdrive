@@ -128,6 +128,7 @@
         clearTimeout(hard);
         clearTimeout(dead);
         try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
+        try { window.removeEventListener('redline-surface-shown', onShown); } catch (e) {}
         try {
           root.style.opacity = '0';
           setTimeout(function () {
@@ -172,6 +173,21 @@
       }
       try { document.addEventListener('visibilitychange', onVis); } catch (e) {}
       if (document.visibilityState === 'hidden') hiddenAt = pnow();
+
+      // The desktop app builds its window hidden and shows it a moment later, and the page reports itself visible the
+      // whole time, so by the document's own account nothing is wrong while the clock runs before anyone can see it.
+      // The app says when its surface is really on screen; the opening screen starts then, once. A page in a browser
+      // never receives this and behaves exactly as before.
+      var shownAt = 0;
+      function onShown() {
+        if (shownAt || done) return;
+        shownAt = pnow();
+        if (painted) {
+          t0 = 0; hiddenFor = 0; hiddenAt = 0;
+          if (hard) { clearTimeout(hard); hard = 0; }
+        }
+      }
+      try { window.addEventListener('redline-surface-shown', onShown); } catch (e) {}
 
       // A surface that never paints must never leave the opening screen in front of the app - but a surface nobody is
       // looking at has no deadline. While the document says it is hidden this check only waits; the three seconds start
