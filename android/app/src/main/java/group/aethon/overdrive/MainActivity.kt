@@ -343,7 +343,9 @@ class MainActivity : Activity() {
             insets
         }
         refreshPerms()
-        if (Build.VERSION.SDK_INT >= 33 && !prefs().getBoolean("askedNotif", false)) askNotifications()
+        // Ask only when the permission is actually missing. A fresh install can arrive with notifications already
+        // allowed, and asking then answers with a system toast over the opening screen on every single launch.
+        if (Build.VERSION.SDK_INT >= 33 && !notifGranted() && !prefs().getBoolean("askedNotif", false)) askNotifications()
     }
 
     private fun startOverlay() {
