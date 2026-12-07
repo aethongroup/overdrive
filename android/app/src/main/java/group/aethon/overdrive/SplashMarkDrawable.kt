@@ -1,14 +1,11 @@
 package group.aethon.overdrive
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.PixelFormat
-import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 
@@ -20,30 +17,32 @@ import android.util.AttributeSet
  * one: on a 411 dp phone the app's mark is 14% larger than the starting window's, which reads as a step at the
  * hand-over. Here the mark is computed from the screen's short side with the same 29.6% rule the page and OpenView
  * use, so the starting window and the app's first frame are the same picture on any screen shape.
+ *
+ * The mark itself is geometry, not a bitmap. At 288 dp on a 4x screen the starting-window icon slot wants about 460 px
+ * of ink and the shipped render tops out at 370, so a bitmap there would have been an upscale.
  */
 class SplashMarkDrawable(ctx: Context, attrs: AttributeSet?) : Drawable() {
     private val fill = Paint().apply { color = Color.parseColor("#0E0E10") }
-    private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val dm = ctx.resources.displayMetrics
-    private val mark: Bitmap? = try {
-        BitmapFactory.decodeResource(ctx.resources, R.drawable.splash_mark,
-                BitmapFactory.Options().apply { inScaled = false })
-    } catch (e: Throwable) { null }
+    private val mark: Drawable? = try { ctx.getDrawable(R.drawable.splash_mark_vector) } catch (e: Throwable) { null }
     private val shortSide = Math.min(dm.widthPixels, dm.heightPixels).toFloat()
 
     override fun draw(c: Canvas) {
         c.drawRect(bounds, fill)
         val m = mark ?: return
-        // The mark's box is 29.6% of the short side, exactly as OpenView measures it, and the same bitmap is used in
-        // both places, so the starting window and the app's first frame are the same picture.
+        // The mark's box is 29.6% of the short side, exactly as OpenView measures it, so the starting window and the
+        // app's first frame are the same picture. The box is the 510 x 396 canvas the mark was drawn on, so the ink
+        // lands where the render's ink lands: 0.214 of the short side across.
         val boxW = shortSide * 0.296f
-        val boxH = boxW * m.height / m.width
+        val boxH = boxW * 396f / 510f
         val cx = bounds.exactCenterX(); val cy = bounds.exactCenterY()
-        c.drawBitmap(m, null, RectF(cx - boxW / 2f, cy - boxH / 2f, cx + boxW / 2f, cy + boxH / 2f), paint)
+        m.setBounds(Math.round(cx - boxW / 2f), Math.round(cy - boxH / 2f),
+                Math.round(cx + boxW / 2f), Math.round(cy + boxH / 2f))
+        m.draw(c)
     }
 
-    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-    override fun setColorFilter(cf: ColorFilter?) { paint.colorFilter = cf }
+    override fun setAlpha(alpha: Int) { mark?.alpha = alpha }
+    override fun setColorFilter(cf: ColorFilter?) { mark?.colorFilter = cf }
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.OPAQUE
     // The platform lays a starting-window icon out in a 288 dp box; report that so nothing is resampled around it.

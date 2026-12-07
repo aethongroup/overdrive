@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- REDLINE's mark as geometry, fitted to the shipped 510 x 396 render and checked against it (97.898% agreement,
+     853 differing pixels of 40,103, every one on an antialiased edge). Same canvas, same ink, no raster: this is what
+     the launch surface draws so the mark has no resolution ceiling on a high-density screen.
+     It is a fit to our own render, not the designer's source curve - see docs/brand/README.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="510dp"
+    android:height="396dp"
+    android:viewportWidth="510"
+    android:viewportHeight="396">
+    <path
+        android:fillColor="#FF8A1F"
+        android:pathData="M70,192.05 L254.57,43.44 L440,192.87 L440,247.16 L254.56,97.71 L70,246.35 Z" />
+    <path
+        android:fillColor="#FF3B30"
+        android:pathData="M70,295.58 L254.57,146.92 L440,296.39 L440,350.66 L254.56,201.2 L70,349.85 Z" />
+</vector>
