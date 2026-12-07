@@ -82,5 +82,27 @@ Three numbers, and they are not the same number:
 A mark is never faded to nothing and then left holding an empty dark view while it waits for the app: that is the
 black rectangle the screen exists to prevent, drawn by the screen itself.
 
+## The hide may not depend on a frame
+
+Measured on 0.8.24, both launches, Windows, run 47751617188. The mark's leave was decided inside the frame loop. On
+the cold launch the app reported itself up at 3124 ms and the frame loop had already stopped: the overlay's own clock
+read 1031 ms at the at-show probe, 1062 ms two seconds later, and 1062 ms again four seconds after that, while the
+overlay was still in the document. The node came out late and the backstop was one long task away from taking it.
+
+`requestAnimationFrame` is starved during a launch hand-off - on Android because the choreographer stops while the
+WebView hands over, on Windows in the same window where the main thread is inside the i18n parse (a 768 ms long task
+at 2344 ms in that run). Timers keep running through it. So:
+
+- the leave is a timer, armed by the app's own up report, never a frame;
+- `window.REDLINEAppUp` is polled every 100 ms as a second path, so a missed event still hides the mark;
+- the frame loop draws the motion and counts itself into `PT.frames`; it decides nothing about hiding;
+- the native Android `OpenView` does the same with a `Handler`; its `onDraw` decides nothing either.
+
+`test/open-mark-hide.js` is the test that keeps this true: it runs the overlay with `requestAnimationFrame` returning
+0 and never calling back, delivers the app's report from a timer at 1500 ms, and requires the mark gone by 2500 ms -
+before the 3 s dead-page path could take the credit. It fails on 0.8.24 and passes on 0.8.25.
+
 Checks a start-sequence run has to show: the mark is gone before the app's chrome, the mark did not hide before
-the app painted, the app's paint came within the backstop, and on a fast launch the mark lasted at least the floor.
+the app painted, the app's paint came within the backstop, on a fast launch the mark lasted at least the floor, and
+`PT.frames` is non-zero on a launch that painted normally - a zero there means the run cannot see whether the loop
+was starved.
