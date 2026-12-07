@@ -5,7 +5,24 @@ import java.util.Locale
 /** UI translations. English is the source (fallback); Arabic is hand-written;
  *  the other 96 languages are machine-translated (same set as the site). Follows the system locale. */
 object Tr {
-    var lang: String = Locale.getDefault().language
+    // Which dictionary this device reads: the full tag first (zh-CN, zh-TW), then the base tag (ar-EG -> ar), then
+    // English. Locale.getDefault().language returns only the base tag, so a phone set to Chinese resolved to "zh",
+    // which is not a key in MAPS, and read English even though both Chinese dictionaries exist.
+    // Resolved on first use, not at construction: MAPS is declared further down this object and properties initialise
+    // in declaration order, so reading it here would see null.
+    private var resolved: String? = null
+    val lang: String
+        get() {
+            var r = resolved
+            if (r == null) {
+                val loc = Locale.getDefault()
+                val full = loc.toLanguageTag()
+                val base = loc.language
+                r = if (MAPS.containsKey(full)) full else if (MAPS.containsKey(base)) base else "en"
+                resolved = r
+            }
+            return r
+        }
 
     fun t(s: String): String = (MAPS[lang]?.get(s) ?: s)
 
