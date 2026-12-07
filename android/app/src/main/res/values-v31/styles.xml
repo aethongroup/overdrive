@@ -6,5 +6,8 @@
         <item name="android:colorAccent">#FF3B30</item>
         <item name="android:windowSplashScreenBackground">#0E0E10</item>
         <item name="android:windowSplashScreenIconBackgroundColor">#0E0E10</item>
+        <!-- No icon in the system splash. The app draws the mark itself, at 29.6% of the short side, in its first
+             frame; a platform-sized icon above it would be a second, differently sized mark and read as two screens. -->
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

@@ -26,6 +26,19 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: gradle assembleDebug --no-daemon
+      - name: Build the release APK and record both APKs' bytes and hashes
+        run: |
+          cd android && gradle assembleRelease --no-daemon && cd ..
+          mkdir -p out/apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/apk/REDLINE-android-0.8.10-debug.apk
+          cp android/app/build/outputs/apk/release/*.apk out/apk/REDLINE-android-0.8.10-release.apk
+          cd out/apk
+          : > ../apk.txt
+          for f in *.apk; do echo "$(sha256sum "$f" | cut -d' ' -f1)  $(wc -c < "$f") bytes  $f" >> ../apk.txt; done
+          # Which key signed it decides whether it can update a real install, so say it here rather than assume it.
+          if [ -n "${KEYSTORE_PATH:-}" ]; then echo "release signed with the project keystore" >> ../apk.txt
+          else echo "release signed with the debug key (no keystore in this run): fine for testing, not for a real install" >> ../apk.txt; fi
+          cat ../apk.txt
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33

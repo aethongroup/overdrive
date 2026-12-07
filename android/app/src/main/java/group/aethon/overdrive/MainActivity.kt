@@ -252,6 +252,14 @@ class MainActivity : Activity() {
     }
 
     // ------------------------------------------------------------------------------------------------------------
+    /** A different motion on every open, so opening the app is not the same three seconds twice. */
+    private fun nextOpenStyle(): Int {
+        val p = prefs(); val last = p.getInt("openStyle", -1)
+        val n = if (last < 0) (Math.random() * 3).toInt() else (last + 1) % 3
+        p.edit().putInt("openStyle", n).apply()
+        return n
+    }
+
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         sampler = Sampler(this)
@@ -295,7 +303,14 @@ class MainActivity : Activity() {
         val pc = panel(); title(pc, "Permissions"); root.addView(pc)
         buildRows()
         for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
-        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root); setContentView(sc)
+        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
+        // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
+        // 29.6% of the short side on #0E0E10, one motion, then it hands over. It removes itself by 1.95 s, always by 4 s.
+        val frame = android.widget.FrameLayout(this)
+        frame.addView(sc)
+        val open = OpenView(this, nextOpenStyle())
+        frame.addView(open, android.widget.FrameLayout.LayoutParams(-1, -1))
+        setContentView(frame)
         // Nothing under the status bar, nothing clipped by the navigation or gesture bar. The window is asked to draw
         // edge to edge on purpose, so the dark background fills the whole screen including the cutout area, and then the
         // real insets are applied to the scroll view so the content itself stays inside the safe area: top and bottom in
