@@ -67,6 +67,8 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     // When the screen started leaving, -1 until then. The mark holds at full until this is set.
     private var leaveAt = -1f
     private var done = false
+    private val handler = Handler(Looper.getMainLooper())
+    private var leaveRunnable: Runnable? = null
     // Set by the app once its own content has painted a frame. The screen must not leave before that: it can finish
     // its animation over a window that has not painted yet, and what a person sees then is a dark rectangle.
     @Volatile private var contentPainted = false
@@ -91,12 +93,33 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     /** Called when the app's own content has painted its first frame. */
     fun onContentPainted() {
         contentPainted = true
+        // The hide must not depend on a frame. During the launch hand-off the choreographer can stop producing frames
+        // while timers keep running - a WebView proved it: the app's report arrived on time, the frame watch ran three
+        // times and never again, and the mark sat until the backstop. So the leave is scheduled on the clock, and the
+        // invalidation is only there to draw.
+        val wait = ((dur - nowSeconds()) * 1000).toLong()
+        val r = Runnable { leaveNow() }
+        leaveRunnable = r
+        handler.postDelayed(r, if (wait > 0) wait else 0)
+        postInvalidateOnAnimation()
+    }
+
+    private fun nowSeconds(): Float =
+        if (!started) 0f else (SystemClock.uptimeMillis() - t0) / 1000f
+
+    /** Starts the leave on the clock. Called by a timer, never by a frame. */
+    private fun leaveNow() {
+        if (done || leaveAt >= 0f) return
+        leaveAt = nowSeconds()
+        handler.postDelayed({ finish() }, 350)
         postInvalidateOnAnimation()
     }
 
     fun finish() {
         if (done) return
         done = true
+        leaveRunnable?.let { handler.removeCallbacks(it) }
+        handler.removeCallbacksAndMessages(null)
         (parent as? ViewGroup)?.removeView(this)
     }
 
@@ -189,8 +212,9 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
             alpha = 1f - sg(t, leaveAt, leaveAt + 0.35f)
             if (t >= leaveAt + 0.35f) { finish(); return }
         } else {
+            // Nothing here decides when the mark leaves: the leave is a timer, so a starved frame loop cannot hold the
+            // mark. This only draws it at full while it waits.
             alpha = 1f
-            if (contentPainted && t >= dur && t >= floor) leaveAt = t
         }
         if (t >= backstop) { finish(); return }
         postInvalidateOnAnimation()

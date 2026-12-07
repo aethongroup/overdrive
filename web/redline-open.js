@@ -176,6 +176,8 @@
         cancelAnimationFrame(raf);
         clearTimeout(hard);
         clearTimeout(dead);
+        clearTimeout(hideTimer);
+        clearInterval(pollTimer);
         try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
         try { window.removeEventListener('redline-surface-shown', onShown); } catch (e) {}
         try {
@@ -208,7 +210,8 @@
         if (hard) { clearTimeout(hard); hard = 0; }
         if (!painted || document.visibilityState === 'hidden') return;
         var left = 8000 - elapsed(pnow());
-        hard = setTimeout(finish, left > 250 ? left : 250);
+        // The backstop firing is a failure, not a pass: the mark came down over a page that never reported up.
+        hard = setTimeout(function () { try { PT.backstop = true; } catch (e) {} finish(); }, left > 250 ? left : 250);
       }
       function onVis() {
         if (document.visibilityState === 'hidden') {
@@ -229,12 +232,35 @@
       // never receives this and behaves exactly as before.
       var shownAt = 0;
       // The app reports its own first painted chrome. The mark holds until then - not until a timer says so.
-      var appUp = false, leaveAt = -1;
+      var appUp = false, leaveAt = -1, hideTimer = 0, pollTimer = 0;
+      // The hide must not depend on a frame. During a launch hand-off the frame loop can stop producing callbacks
+      // while timers keep running - an Android WebView proved it: the app's report arrived on time, the frame watch
+      // had run three times and never again, and the mark sat until the backstop. So the leave is decided by a timer
+      // here, the app's own attribute is polled as a second path, and frames decide nothing about hiding. Frames still
+      // draw the motion and still count in the diagnostic line, because a starved frame loop is otherwise invisible.
+      function leaveNow() {
+        if (done || leaveAt >= 0) return;
+        leaveAt = elapsed(pnow()) / 1000;
+        armCss(0);
+        setTimeout(function () { finish(); }, 400);
+      }
+      function scheduleLeave() {
+        if (done || hideTimer || leaveAt >= 0) return;
+        var wait = FLOOR * 1000 - elapsed(pnow());
+        hideTimer = setTimeout(function () { hideTimer = 0; leaveNow(); }, wait > 0 ? wait : 0);
+      }
       try {
         window.addEventListener('redline-app-up', function () {
           appUp = true;
           try { PT.appUp = Math.round(performance.now()); } catch (e) {}
+          scheduleLeave();
         });
+      } catch (e) {}
+      // Second path: the app sets window.REDLINEAppUp as an attribute, so a missed event still hides the mark.
+      try {
+        pollTimer = setInterval(function () {
+          if (window.REDLINEAppUp && !appUp) { appUp = true; scheduleLeave(); }
+        }, 100);
       } catch (e) {}
       function onShown() {
         if (shownAt || done) return;
@@ -275,7 +301,6 @@
         // opening screen away and leaves the app's own mark underneath in the same place and at the same size.
         // The mark leaves when the app says it is up, never on a schedule: leaving before the app has painted shows a
         // dark rectangle, and leaving on time over a page still building is the same fault with better manners.
-        if (leaveAt < 0 && appUp && t >= FLOOR) { leaveAt = t; armCss(0); }
         var fade = leaveAt >= 0 ? 1 - sg(t, leaveAt, leaveAt + 0.40) : 1;
         var push = calm ? 0 : (1 - eio(sg(ta, 0, SETTLE)));
         var S = 1 + 0.10 * push;
@@ -321,10 +346,9 @@
         }
 
         root.style.opacity = fade;
-        if (leaveAt >= 0 && t >= leaveAt + 0.40) { finish(); return; }
-        // The backstop firing is a failure, not a pass: the mark came down over a page that never reported up. The
-        // probe carries it so the gate can say so instead of counting it as a clean run.
-        if (t >= APPWAIT) { try { PT.backstop = true; } catch (e) {} finish(); return; }
+        // Nothing here decides when the mark leaves: the leave is a timer and a poll, so a starved frame loop cannot
+        // hold the mark. The loop only draws, and records that it ran at all.
+        try { PT.frames = (PT.frames || 0) + 1; } catch (e) {}
         raf = requestAnimationFrame(frame);
       };
 

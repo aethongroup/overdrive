@@ -57,6 +57,20 @@ ok(/background:url\("' \+ MARK \+ '"\)/.test(src), 'the mark layer does not draw
 ok(/redline-app-up/.test(src), "the opening screen does not listen for the app's own up report");
 ok(/PT\.backstop = true/.test(src), "the backstop firing is not reported, so a stuck page would read as a clean run");
 ok(!/if \(t >= DUR\) \{ finish\(\)/.test(src), "the opening screen still leaves on a timer instead of on the app reporting up");
+// The hide must not depend on a frame. During a launch hand-off the frame loop can stop delivering callbacks while
+// timers keep running - an Android WebView delivered the app's own report on time into a loop that had already stopped,
+// and the mark sat until the backstop. So the leave is a timer, window.REDLINEAppUp is polled as a second path, and the
+// frame loop only draws and counts itself. test/open-mark-hide.js runs this with requestAnimationFrame killed outright.
+ok(/setInterval\(function \(\) \{[\s\S]{0,240}window\.REDLINEAppUp/.test(src),
+  'the opening screen does not poll window.REDLINEAppUp, so a missed event holds the mark until the backstop');
+ok(/PT\.frames = \(PT\.frames \|\| 0\) \+ 1/.test(src),
+  'the frame loop does not count its frames, so a starved loop cannot be seen in the run');
+const frameBody = (src.match(/var frame = function \(now\) \{[\s\S]*?\n      \};/) || [''])[0];
+ok(!!frameBody, 'the frame function is gone, so the drawing and the counting cannot be checked');
+ok(!/leaveNow\(|leaveAt =/.test(frameBody),
+  'the frame loop still decides the leave; with a starved frame loop the mark would hold until the backstop');
+ok(/if \(done \|\| hideTimer \|\| leaveAt >= 0\) return;/.test(src),
+  'scheduleLeave no longer guards itself, so the report and the poll could arm two leaves');
 const appjs = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'app.js'), 'utf8');
 ok(/dispatchEvent\(new Event\('redline-app-up'\)\)/.test(appjs), "app.js never reports itself up, so the mark would always wait for the backstop");
 
