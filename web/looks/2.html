@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark" data-look="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<title>REDLINE · 2</title>
+<link rel="stylesheet" href="looks.css">
+</head>
+<body>
+<div id="float" class="surface" hidden></div>
+
+<main>
+  <div class="top">
+    <div class="brand"><b>RED</b>LINE</div>
+    <div class="chips">
+      <button class="chip" data-lang data-lang-label>English</button>
+      <button class="chip" data-theme data-theme-label>فاتح</button>
+    </div>
+  </div>
+  <div class="dash">
+    <button class="chip on" data-go="monitor" data-t="monitor">المراقبة</button>
+    <button class="chip" data-go="control" data-t="control">التحكم</button>
+    <button class="chip" data-go="overlay" data-t="overlayS">الطبقة</button>
+    <button class="chip" data-go="profiles" data-t="profiles">الأنماط</button>
+    <button class="chip" data-go="settings" data-t="settings">الإعدادات</button>
+  </div>
+
+  <section class="sec" id="s-monitor">
+    <div class="hero">
+      <div class="card surface ringcard">
+        <div class="ring" data-ring="cpu"><span id="cpu">34%</span></div>
+        <div class="h" data-t="cpu">المعالج</div>
+      </div>
+      <div class="card surface ringcard">
+        <div class="ring" data-ring="ram"><span id="ram">62%</span></div>
+        <div class="h" data-t="ram">الذاكرة</div>
+      </div>
+    </div>
+
+    <div class="card surface" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="h" data-t="cpu">المعالج</span>
+        <span class="sub"><span class="dot o"></span><span data-t="live">مباشر</span></span>
+      </div>
+      <canvas class="spark tall" id="cpuS"></canvas>
+    </div>
+
+    <div class="grid g2">
+      <div class="card surface">
+        <div class="h" data-t="bat">البطارية</div>
+        <div class="mid" id="bat">78%</div>
+        <div class="bar" style="margin-top:8px"><i id="batB" style="width:78%"></i></div>
+      </div>
+      <div class="card surface">
+        <div class="h" data-t="temp">الحرارة</div>
+        <div class="mid" id="temp">36.4°</div>
+      </div>
+      <div class="card surface">
+        <div class="h" data-t="disk">التخزين</div>
+        <div class="mid" id="disk">61%</div>
+        <div class="bar" style="margin-top:8px"><i id="diskB" style="width:61%"></i></div>
+      </div>
+      <div class="card surface">
+        <div class="h" data-t="net">الشبكة</div>
+        <div class="sub">↓ <b class="num" id="down">1.2 MB/s</b></div>
+        <div class="sub">↑ <b class="num" id="up">0.3 MB/s</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-control">
+    <div class="sech" data-t="control">التحكم</div>
+    <div class="card surface">
+      <div class="row"><span data-t="saver">موفر الطاقة</span><span class="sw" data-sw="saver"><i></i></span></div>
+      <div class="row"><span data-t="keep">الإبقاء يعمل</span><span class="sw on" data-sw="keep"><i></i></span></div>
+      <div class="row"><span data-t="alerts">التنبيهات</span><span class="sw on" data-sw="alerts"><i></i></span></div>
+      <div class="row"><span data-t="limit">تنبيه الحرارة عند</span><span class="mid" id="limitv">42°</span></div>
+      <input type="range" min="35" max="60" value="42" data-range="limit">
+    </div>
+  </section>
+
+  <section class="sec" id="s-overlay">
+    <div class="sech" data-t="overlay">الطبقة العائمة</div>
+    <div class="card surface">
+      <div class="row"><span data-t="show">إظهار الطبقة</span><span class="sw" data-sw="overlay"><i></i></span></div>
+      <div class="h" style="margin:10px 0 8px" data-t="readings">القراءات المعروضة</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="chip on" data-chip="cpu">CPU</button>
+        <button class="chip on" data-chip="ram">RAM</button>
+        <button class="chip on" data-chip="bat">BAT</button>
+        <button class="chip" data-chip="temp">TEMP</button>
+        <button class="chip" data-chip="net">NET</button>
+      </div>
+      <div class="row" style="margin-top:12px"><span data-t="size">الحجم</span><span class="sub" id="sizev">1×</span></div>
+      <input type="range" min="0.7" max="1.6" step="0.1" value="1" data-range="size">
+      <div class="row"><span data-t="opacity">الشفافية</span><span class="sub" id="opacityv">85%</span></div>
+      <input type="range" min="0.3" max="1" step="0.05" value="0.85" data-range="opacity">
+      <div class="row"><span data-t="place">الموضع</span></div>
+      <div class="seg">
+        <button class="on" data-seg="place:0" data-t="corner">أعلى اليسار</button>
+        <button data-seg="place:1" data-t="corner2">أعلى اليمين</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-profiles">
+    <div class="sech" data-t="profiles">الأنماط</div>
+    <div class="grid">
+      <button class="card surface rowitem on" data-seg="profile:0" style="margin:0">
+        <span class="grow"><b data-t="balanced">متوازن</b><span class="sub">CPU 100% · RAM auto</span></span>
+      </button>
+      <button class="card surface rowitem" data-seg="profile:1" style="margin:0">
+        <span class="grow"><b data-t="saver">موفر الطاقة</b><span class="sub">CPU 60% · 60 Hz</span></span>
+      </button>
+      <button class="card surface rowitem" data-seg="profile:2" style="margin:0">
+        <span class="grow"><b data-t="perf">الأداء</b><span class="sub">CPU 100% · 120 Hz</span></span>
+      </button>
+    </div>
+    <div class="card surface" style="margin-top:10px">
+      <div class="row"><span data-t="auto">يُطبَّق عند بدء اللعبة</span><span class="sw on" data-sw="keep"><i></i></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-settings">
+    <div class="sech" data-t="settings">الإعدادات</div>
+    <div class="card surface">
+      <div class="row"><span data-t="language">اللغة</span><button class="chip" data-lang data-lang-label>English</button></div>
+      <div class="row"><span data-t="theme">المظهر</span><button class="chip" data-theme data-theme-label>فاتح</button></div>
+      <div class="row"><span data-t="about">حول</span><span class="sub">0.8.32</span></div>
+      <div class="legal" style="margin-top:10px"><a href="https://datum-legal.pages.dev/redline/privacy" target="_blank" rel="noopener noreferrer" data-t="legal">الخصوصية · الشروط</a></div>
+    </div>
+  </section>
+
+  <div class="preview" id="previewnote"></div>
+</main>
+
+<script src="looks.js"></script>
+<script>LOOK.boot(2);</script>
+</body>
+</html>
