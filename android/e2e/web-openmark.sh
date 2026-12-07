@@ -19,13 +19,34 @@ adb shell am set-debug-app --persistent $PKG >/dev/null 2>&1
 adb shell am force-stop $PKG >/dev/null 2>&1
 sleep 2
 
+# Chrome's Android notification rationale ("Chrome notifications make things easier") is shown once, over whatever is on
+# screen. In the first run of this script it sat on top of the page for the whole recording, so both videos measured a
+# dialog instead of the mark. It is answered here, on a blank page, before any recording starts, and the browser is then
+# stopped again: the cold run is still a browser that is not running and has never loaded the site.
+adb shell am start -a android.intent.action.VIEW -d "about:blank" >/dev/null 2>&1
+sleep 7
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb pull /sdcard/ui.xml "$OUT/ui-blank.xml" >/dev/null 2>&1
+COORDS=$(grep -o 'text="No thanks"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' "$OUT/ui-blank.xml" 2>/dev/null | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' | head -1)
+if [ -n "$COORDS" ]; then
+  set -- $COORDS
+  adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) >/dev/null 2>&1
+  note "answered Chrome's notification dialog at $(( ($1+$3)/2 )),$(( ($2+$4)/2 ))"
+else
+  note "Chrome showed no notification dialog on the blank page"
+fi
+sleep 2
+adb shell am force-stop $PKG >/dev/null 2>&1
+sleep 2
+
 record(){  # $1 name, $2 url
   adb shell rm -f /sdcard/$1.mp4 >/dev/null 2>&1
   adb shell screenrecord --time-limit 22 --bit-rate 4000000 /sdcard/$1.mp4 >/dev/null 2>&1 &
-  sleep 2
+  sleep 1
+  TREC=$(date +%s%3N)
   T0=$(date +%s%3N)
   adb shell am start -a android.intent.action.VIEW -d "$2" >/dev/null 2>&1
-  note "$1: opened $2 at epoch ms $T0; the recording began about 2000 ms before that"
+  note "$1: recording started at epoch ms $TREC (video t=0 is this moment); opened $2 at epoch ms $T0"
   wait
   adb pull /sdcard/$1.mp4 "$OUT/$1.mp4" >/dev/null 2>&1
   note "$1: video $(stat -c%s "$OUT/$1.mp4" 2>/dev/null || echo 0) bytes"

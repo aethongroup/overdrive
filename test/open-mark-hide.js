@@ -1,12 +1,19 @@
-// Test: the opening screen hides without a single animation frame.
+// Test: the opening screen leaves on the app's report, and leaves on its own backstop when the report never comes.
 //
 // A launch hand-off can starve requestAnimationFrame while timers keep running: an Android WebView delivered the app's
 // own "I am up" report on time into a frame loop that had already stopped, and the mark sat until the backstop. A local
 // browser always runs rAF, so the old shape passed every local test. This is the only local test that reproduces the
 // device condition: requestAnimationFrame returns 0 and never calls back, and the announcement arrives from a timer.
 //
-// It must hide anyway, and it must hide before the 3 s dead-page path can take the credit - otherwise the test would go
-// green on a mechanism that does not work on a device either.
+// Three runs, because three different things can keep a mark on screen:
+//   A starved frames, report by timer  - must hide on the report, before the 3 s dead-page path can take the credit,
+//                                        otherwise the test would go green on a mechanism that does not work on a
+//                                        device either.
+//   B frames running, no report ever   - the dead-page path is cleared by the first frame, so only the absolute
+//                                        backstop can take the mark down. This is the run that proves the backstop is
+//                                        reachable at all: it was armed from the first painted frame before, so a page
+//                                        that painted nothing armed nothing and the mark stayed forever.
+//   C starved frames, no report ever   - the worst case: no frame, no report. It must still end in a page, not a mark.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -73,39 +80,63 @@ function makeCtx(rafStarved) {
   return ctx;
 }
 
-function run(rafStarved) {
+// opts: { rafStarved, reportAt (ms or null), waitMs }
+function run(opts) {
   return new Promise((resolve) => {
-    const ctx = makeCtx(rafStarved);
+    const ctx = makeCtx(opts.rafStarved);
+    const started = Date.now();
     vm.runInNewContext(SRC, ctx, { filename: 'redline-open.js' });
     const overlay = ctx.__overlay();
     if (!overlay) return resolve({ ok: false, why: 'the overlay was never added to the document' });
-    // The app says its surface is on screen, then reports itself up from a timer, exactly as a device does.
     ctx.dispatchEvent({ type: 'redline-surface-shown' });
+    if (opts.reportAt != null) {
+      setTimeout(() => {
+        ctx.REDLINEAppUp = opts.reportAt;
+        ctx.dispatchEvent({ type: 'redline-app-up' });
+      }, opts.reportAt);
+    }
+    // When the overlay actually left, polled, so the number in the report is measured rather than assumed.
+    let goneAt = null;
+    const poll = setInterval(() => { if (!ctx.__overlay() && goneAt === null) goneAt = Date.now() - started; }, 25);
     setTimeout(() => {
-      ctx.REDLINEAppUp = 1500;
-      ctx.dispatchEvent({ type: 'redline-app-up' });
-    }, 1500);
-    // The 3 s dead-page path would also remove it; check before that can take the credit.
-    setTimeout(() => {
-      const gone = !ctx.__overlay();
-      const frames = (ctx.REDLINEPaint && ctx.REDLINEPaint.frames) || 0;
-      resolve({ ok: gone, frames, backstop: !!(ctx.REDLINEPaint && ctx.REDLINEPaint.backstop), appUp: ctx.REDLINEPaint && ctx.REDLINEPaint.appUp });
-    }, 2500);
+      clearInterval(poll);
+      const paint = ctx.REDLINEPaint || {};
+      resolve({
+        ok: !ctx.__overlay(),
+        goneAt: goneAt === null ? (ctx.__overlay() ? null : Date.now() - started) : goneAt,
+        frames: paint.frames || 0,
+        backstop: paint.backstop || false,
+        backstopMs: paint.backstopMs || 0,
+        appUp: paint.appUp || 0,
+      });
+    }, opts.waitMs);
   });
 }
 
 (async () => {
-  const starved = await run(true);
-  const normal = await run(false);
+  const starvedReport = await run({ rafStarved: true, reportAt: 1500, waitMs: 2500 });
+  const noReport = await run({ rafStarved: false, reportAt: null, waitMs: 8600 });
+  const starvedNoReport = await run({ rafStarved: true, reportAt: null, waitMs: 4500 });
+
   const fails = [];
-  if (!starved.ok) fails.push('with requestAnimationFrame starved the mark did not hide within 2.5 s (frames=' + starved.frames + ')');
-  if (starved.frames !== 0) fails.push('the starved run still counted ' + starved.frames + ' frames, so the starvation did not happen');
-  if (starved.backstop) fails.push('the starved run hid on the backstop, not on the app report');
-  if (!normal.ok) fails.push('with requestAnimationFrame running the mark did not hide within 2.5 s');
+  if (!starvedReport.ok) fails.push('A: with requestAnimationFrame starved the mark did not hide within 2.5 s (frames=' + starvedReport.frames + ')');
+  if (starvedReport.frames !== 0) fails.push('A: the starved run still counted ' + starvedReport.frames + ' frames, so the starvation did not happen');
+  if (starvedReport.backstop) fails.push('A: the starved run hid on the backstop, not on the app report');
+
+  if (!noReport.ok) fails.push('B: with frames running and no report ever arriving the mark was still there at 8.6 s');
+  if (!noReport.backstop) fails.push('B: the mark left without the backstop, so the backstop was never proved');
+  if (noReport.backstopMs && (noReport.backstopMs < 7800 || noReport.backstopMs > 8400)) fails.push('B: the backstop fired at ' + noReport.backstopMs + ' ms, not at 8000');
+  if (noReport.frames === 0) fails.push('B: no frames ran, so this run did not clear the dead-page path');
+
+  if (!starvedNoReport.ok) fails.push('C: with no frame and no report the mark was still there at 4.5 s');
+
   if (fails.length) {
     console.error('open-mark-hide: ' + fails.length + ' problem(s)');
     for (const f of fails) console.error('  - ' + f);
     process.exit(1);
   }
-  console.log('open-mark-hide: ok - the mark hides on the app report with frames=0 (starved) and normally (frames=' + normal.frames + ')');
+  console.log('open-mark-hide: ok');
+  console.log('  A frames=0, report at 1500 ms  -> mark gone at ' + starvedReport.goneAt + ' ms, backstop not used');
+  console.log('  B frames=' + noReport.frames + ', no report ever   -> mark gone at ' + noReport.goneAt + ' ms, backstop fired at ' + noReport.backstopMs + ' ms');
+  console.log('  C frames=0, no report ever    -> mark gone at ' + starvedNoReport.goneAt + ' ms');
 })();

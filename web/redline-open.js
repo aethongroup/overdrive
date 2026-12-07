@@ -204,19 +204,23 @@
         if (hiddenAt) e -= (now - hiddenAt);
         return e > 0 ? e : 0;
       }
-      // The backstop is armed by the first painted frame - never by the
-      // page load. A window the app builds hidden, or a tab opened in the background, cannot spend it unseen.
+      // The backstop is the last resort, so nothing may stand between it and the screen. It is armed here, once, from
+      // the moment the overlay is attached, and it runs on a timer that no frame, no report and no visibility change
+      // can disarm. Arming it from the first painted frame was the fault: a page that never paints a frame never armed
+      // it, and the mark then sat there for as long as the page lived - eight seconds of screen that no code would
+      // ever take down. The backstop firing is still a failure, not a pass: it means the mark came down over a page
+      // that never reported itself up.
       function armHard() {
-        if (hard) { clearTimeout(hard); hard = 0; }
-        if (!painted || document.visibilityState === 'hidden') return;
-        var left = 8000 - elapsed(pnow());
-        // The backstop firing is a failure, not a pass: the mark came down over a page that never reported up.
-        hard = setTimeout(function () { try { PT.backstop = true; } catch (e) {} finish(); }, left > 250 ? left : 250);
+        if (hard || done) return;
+        hard = setTimeout(function () {
+          try { PT.backstop = true; PT.backstopMs = Math.round(elapsed(pnow())); } catch (e) {}
+          finish();
+        }, APPWAIT * 1000);
       }
+      armHard();
       function onVis() {
         if (document.visibilityState === 'hidden') {
           if (!hiddenAt) hiddenAt = pnow();
-          if (hard) { clearTimeout(hard); hard = 0; }
         } else if (hiddenAt) {
           hiddenFor += pnow() - hiddenAt;
           hiddenAt = 0;
@@ -271,8 +275,6 @@
           // itself up while the window was still hidden would otherwise park the leave time seconds into the future
           // and hold the mark - and eat the first click - long after the app was up. Re-decide on the new clock.
           leaveAt = -1;
-          if (hard) { clearTimeout(hard); hard = 0; }
-          armCss(APPWAIT);
         }
       }
       try { window.addEventListener('redline-surface-shown', onShown); } catch (e) {}
@@ -291,7 +293,7 @@
 
       var frame = function (now) {
         if (done) return;
-        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); armCss(APPWAIT); }
+        if (!t0) { t0 = now; painted = true; clearTimeout(dead); }
         var t = elapsed(now) / 1000;
         // The animation clock stops at SETTLE_T while the wait clock keeps running.
         var ta = t > SETTLE_T ? SETTLE_T : t;
