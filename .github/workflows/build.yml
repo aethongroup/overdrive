@@ -132,7 +132,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release view "$GITHUB_REF_NAME" --json assets -q '.assets[].name' | sort > /tmp/published.txt
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | sort > /tmp/published.txt
           (cd out && ls -1) | sort > /tmp/produced.txt
           echo "--- produced"; cat /tmp/produced.txt
           echo "--- published"; cat /tmp/published.txt
