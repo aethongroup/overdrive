@@ -9,8 +9,24 @@
 // translated to, so a value is never translated twice and a node that is rewritten is translated again.
 (function () {
   const RTLS = ["ar", "he", "fa", "ur", "ps", "ku", "sd", "yi"];
+  // The device decides when nothing is stored: exact tag, then base tag, then English. A stored choice still wins.
+  // Starting at "en" and only ever replacing it with a stored value is what opened an Arabic phone in English.
+  const AVAILABLE = ["en"].concat(Object.keys(window.I18N_DATA || {}));
+  function pickLang() {
+    try { const s = localStorage.getItem("redline-tl"); if (s && AVAILABLE.indexOf(s) >= 0) return s; } catch (e) {}
+    let tags = [];
+    try { tags = (navigator.languages && navigator.languages.length) ? Array.prototype.slice.call(navigator.languages) : [navigator.language || "en"]; }
+    catch (e) { tags = ["en"]; }
+    for (let i = 0; i < tags.length; i++) {
+      const t = String(tags[i] || "");
+      if (AVAILABLE.indexOf(t) >= 0) return t;
+      const b = t.split("-")[0];
+      if (AVAILABLE.indexOf(b) >= 0) return b;
+    }
+    return "en";
+  }
   let L = "en";
-  try { L = localStorage.getItem("redline-tl") || "en"; } catch (e) {}
+  try { L = pickLang(); } catch (e) { L = "en"; }
   window.odLang = () => L;
   window.odSetLang = (c) => { try { localStorage.setItem("redline-tl", c); } catch (e) {} location.reload(); };
   window.odLangs = () => ["en"].concat(Object.keys(window.I18N_DATA || {}));
