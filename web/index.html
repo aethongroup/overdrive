@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://datumhq.pages.dev; connect-src 'self' https://api.github.com https://datumhq.pages.dev; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>REDLINE</title><meta name="description" content="REDLINE: live PC and phone monitor with an FPS overlay, 58 ready-made styles, benchmark and profiles. Free.">
 <link rel="icon" href="icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e10">
 <style>
@@ -46,8 +46,27 @@ footer a{color:var(--o)}
 /* A flex item shrinks by default even when its text cannot wrap, and the overflow then lands on the item beside it.
    The row is allowed to wrap; the items themselves keep their width. */
 .flinks>*{flex:0 0 auto}
-</style><script src="redline-open.js" data-bg="#0e0e10"></script></head><body><div class="w">
-<header><div class="logo">REDLINE</div><select id="lsel" aria-label="Language" title="Language / اللغة" style="margin-left:auto;width:44px;background:var(--card);color:var(--tx);border:1px solid var(--line);font:inherit;padding:4px"></select><a href="https://github.com/aethongroup/overdrive/releases" id="rel" style="margin-left:10px">All releases</a></header>
+
+/* DATUM account. One sign-in for every DATUM product, and REDLINE's own chrome is where it lives: the pill is the last
+   thing in the header. The script below supplies the control and the modal; nothing on this page is gated by it. */
+.acct{display:inline-flex;align-items:center;margin-left:10px;flex:none}
+/* The shared modal wears REDLINE's face instead of its own blue: charcoal panel, square corners, the mono face, and the
+   red/orange pair on the one button that commits. These selectors are deliberately one level more specific than the
+   modal's, whose stylesheet is injected after this one, so the theme holds whatever order they arrive in. */
+html .aam{--bg:#0e0e10;--fg:#ffe9dc;--mut:#a39a94;--card:#17171a;--bd:#2c2c32;--c1:#ff8a1f;--c2:#ff3b30;--c3:#ffb060;
+  --r:0px;--shadow:0 30px 80px -30px #000;font:15px/1.6 ui-monospace,"JetBrains Mono",Consolas,Menlo,"Courier New",monospace}
+html .aam .ambk{background:rgba(14,14,16,.84)}
+html .aam .amd{background:#17171a;border:1px solid #2c2c32;border-radius:0;box-shadow:var(--shadow)}
+html .aam h2{text-transform:uppercase;letter-spacing:.06em;font-size:19px}
+html .aam input{border-radius:0;background:#0e0e10;border:1px solid #2c2c32}
+html .aam input:focus{outline:2px solid #ff3b30;outline-offset:1px}
+html .aam .btn{border-radius:0;color:#140604;background:linear-gradient(110deg,#ff8a1f,#ff3b30);box-shadow:none;
+  text-transform:uppercase;letter-spacing:.06em}
+html .aam .btn.ghost{border-radius:0;background:#17171a;color:#ffe9dc;border:1px solid #2c2c32}
+html .aam .obtn{border-radius:0;border-color:#2c2c32}
+html .aam .lnk{color:#ff8a1f}
+</style><script src="https://datumhq.pages.dev/datum-account.js" defer></script><script src="redline-open.js" data-bg="#0e0e10"></script></head><body><div class="w">
+<header><div class="logo">REDLINE</div><select id="lsel" aria-label="Language" title="Language / اللغة" style="margin-left:auto;width:44px;background:var(--card);color:var(--tx);border:1px solid var(--line);font:inherit;padding:4px"></select><a href="https://github.com/aethongroup/overdrive/releases" id="rel" style="margin-left:10px">All releases</a><span class="acct" data-datum-account></span></header>
 <h1>Know what your machine is really doing.</h1>
 <div class="gauge" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gl">Live telemetry / no fake numbers</div>
 <p class="lead">Live CPU, GPU, RAM, disk and network readings, an FPS overlay with 58 ready-made styles, a benchmark and one-click profiles. Free.</p>
