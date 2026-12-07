@@ -1,51 +1,67 @@
 #!/usr/bin/env bash
-# One photograph, one fact: with the phone set to Arabic and nothing stored, the first screen is Arabic and right to left.
-# The locale is set on the device the way a person sets it, before the app is ever installed, so nothing but the device
-# can decide the language.
+# One photograph, one fact: with the phone set to Arabic and nothing stored, the app's own screen is Arabic and right
+# to left. The locale is set on the device before the app is ever installed, so nothing but the device decides.
+#
+# Two faults this script exists to avoid, both seen on a first attempt:
+#   - getprop sys.boot_completed still reads 1 from the previous boot the instant adbd comes back, so the app was
+#     installed and launched while the phone was still showing its boot screen;
+#   - "monkey -c LAUNCHER" pops the "choose a home app" dialog over the app, so the picture was a system dialog.
+# It starts the activity by name, waits for a real boot, and photographs the app three times.
 set -uo pipefail
 OUT=${OUT:-out}
 mkdir -p "$OUT"
 say() { echo ":: $*"; }
+PKG=group.aethon.overdrive
+ACT=$PKG/.MainActivity
 
 adb root >/dev/null 2>&1 || true
-sleep 2
+sleep 3
 adb shell "setprop persist.sys.locale ar-EG" >/dev/null 2>&1 || true
 adb shell "setprop persist.sys.language ar" >/dev/null 2>&1 || true
 adb shell "setprop persist.sys.country EG" >/dev/null 2>&1 || true
 adb shell "settings put system system_locales ar-EG" >/dev/null 2>&1 || true
 adb shell stop >/dev/null 2>&1 || true
-sleep 2
+sleep 3
 adb shell start >/dev/null 2>&1 || true
 adb wait-for-device
-for i in $(seq 1 60); do b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'); [ "$b" = "1" ] && break; sleep 2; done
-sleep 5
+# A real boot: the property must read 1 AFTER the restart, so wait out the stale value first.
+say "waiting out the stale boot flag"
+sleep 30
+for i in $(seq 1 90); do
+  b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+  [ "$b" = "1" ] && break
+  sleep 2
+done
+say "boot_completed=$(adb shell getprop sys.boot_completed | tr -d '\r') after $((30 + i * 2))s"
+sleep 15
+adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
 say "persist.sys.locale=$(adb shell getprop persist.sys.locale | tr -d '\r')"
 say "system_locales=$(adb shell settings get system system_locales | tr -d '\r')"
 say "ro.product.locale=$(adb shell getprop ro.product.locale | tr -d '\r')"
 
-# Nothing stored: a clean install, then a first launch.
-adb uninstall group.aethon.overdrive >/dev/null 2>&1 || true
+adb uninstall $PKG >/dev/null 2>&1 || true
 apk=$(ls "$OUT"/REDLINE-android-*-release.apk 2>/dev/null | head -1)
 say "installing $apk"
 adb install -r "$apk" || exit 1
-adb shell am force-stop group.aethon.overdrive >/dev/null 2>&1 || true
-adb shell monkey -p group.aethon.overdrive -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-sleep 6
-adb exec-out screencap -p > "$OUT/ar-first.png"
-sleep 6
-adb exec-out screencap -p > "$OUT/ar-second.png"
-adb shell uiautomator dump /sdcard/ui-ar.xml >/dev/null 2>&1 && adb pull /sdcard/ui-ar.xml "$OUT/ui-ar.xml" >/dev/null 2>&1
-say "screenshot bytes: $(wc -c < "$OUT/ar-first.png")"
-if [ -f "$OUT/ui-ar.xml" ]; then
-python3 - "$OUT/ui-ar.xml" <<'PY'
-import re, sys
-x = open(sys.argv[1], encoding='utf-8').read()
-texts = [t for t in re.findall(r'text="([^"]*)"', x) if t.strip()]
-ar = [t for t in texts if any('\u0600' <= c <= '\u06ff' for c in t)]
-print(':: ui texts: %d, arabic texts: %d' % (len(texts), len(ar)))
-for t in ar[:14]:
-    print('   ar:', t)
-print(':: language control reads the Arabic name:', any('\u0627\u0644\u0639\u0631\u0628\u064a\u0629' in t for t in texts))
-print(':: english left on screen:', [t for t in texts if re.search(r'[A-Za-z]{3,}', t)][:8])
+say "am start $ACT"
+adb shell am start -W -n "$ACT" 2>&1 | tr -d '\r' | sed 's/^/::   /'
+for t in 4 9 16; do
+  sleep $(( t - ${prev:-0} )); prev=$t
+  adb exec-out screencap -p > "$OUT/ar-$t.png"
+  adb shell uiautomator dump /sdcard/ui-$t.xml >/dev/null 2>&1 && adb pull /sdcard/ui-$t.xml "$OUT/ui-$t.xml" >/dev/null 2>&1
+  say "captured ar-$t.png ($(wc -c < "$OUT/ar-$t.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
+done
+python3 - "$OUT" <<'PY'
+import re, sys, glob, os
+out = sys.argv[1]
+for f in sorted(glob.glob(os.path.join(out, 'ui-*.xml'))):
+    x = open(f, encoding='utf-8').read()
+    texts = [t for t in re.findall(r'text="([^"]*)"', x) if t.strip()]
+    ar = [t for t in texts if any('\u0600' <= c <= '\u06ff' for c in t)]
+    print(':: %s: %d texts, %d arabic' % (os.path.basename(f), len(texts), len(ar)))
+    for t in ar[:12]:
+        print('   ar:', t)
+    print('   language control reads the Arabic name:', any('\u0627\u0644\u0639\u0631\u0628\u064a\u0629' in t for t in texts))
+    print('   latin left:', [t for t in texts if re.search(r'[A-Za-z]{3,}', t)][:6])
 PY
-fi
