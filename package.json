@@ -1,7 +1,7 @@
 {
   "name": "overdrive",
   "productName": "REDLINE",
-  "version": "0.8.19",
+  "version": "0.8.20",
   "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
   "main": "src/main.js",
   "author": {

@@ -197,14 +197,28 @@ function showSplash(w, h) {
   try { svg = fs.readFileSync(MARK_FILE, 'utf8'); } catch { /* no mark file */ }
   // No mark file means no splash: a flat window is a fault, a splash with a missing or wrong mark is a worse one.
   if (!svg) { trace('splash-skipped no-mark-file'); return null; }
-  // Hidden until its own first frame is ready, so the first pixel anyone sees of this window is the mark. A window
-  // that appears a moment later is better than a dark rectangle that appears on time.
-  const s = new BrowserWindow({ width: w, height: h, frame: false, show: false, backgroundColor: '#0E0E10',
+  // Invisible until its own first frame exists, then shown, so the first pixel anyone sees of this window is the
+  // mark. A window that appears a moment later is better than a dark rectangle that appears on time. It is created
+  // shown and transparent rather than hidden, because a hidden window under this machine's software renderer does not
+  // paint at all: 0.8.19 created it hidden and the splash never appeared once.
+  const s = new BrowserWindow({ width: w, height: h, frame: false, show: true, opacity: 0, backgroundColor: '#0E0E10',
     resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
     skipTaskbar: true, hasShadow: false, title: 'REDLINE',
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
   harden(s);
-  s.once('ready-to-show', () => { if (s.isDestroyed()) return; s.show(); trace('splash-shown ' + w + 'x' + h); });
+  let shownSplash = false;
+  const reveal = (why) => {
+    if (shownSplash || s.isDestroyed()) return;
+    shownSplash = true;
+    try { s.setOpacity(1); } catch { /* window gone */ }
+    trace('splash-shown ' + w + 'x' + h + ' ' + why);
+  };
+  // Two frames in the renderer means the page has painted; ready-to-show is not dependable for a window this small.
+  s.webContents.once('did-finish-load', () => {
+    s.webContents.executeJavaScript('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
+      .then(() => reveal('painted')).catch(() => reveal('unreadable'));
+  });
+  setTimeout(() => reveal('fallback'), 500);
   s.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(splashHtml(svg, w, h)));
   s.on('closed', () => { if (splash === s) splash = null; });
   return s;
@@ -515,7 +529,9 @@ if (gotLock) app.whenReady().then(() => {
   // The mark goes up before the page exists, in a window the main window then takes over exactly.
   splash = showSplash(1180, 760);
   const sb = splash ? splash.getBounds() : null;
-  if (splash) splashTimer = setTimeout(() => closeSplash('timeout'), 12000);  // never let a splash sit over the app
+  // A page that never paints must not leave the mark up forever: at 5 s the splash goes and the window is shown
+  // anyway, because an unpainted window is better than a screen that never becomes the app.
+  if (splash) splashTimer = setTimeout(() => { closeSplash('timeout'); showWin(); }, 5000);
   createWindow(sb ? { x: sb.x, y: sb.y } : undefined);
   buildTray();
   if (process.env.REDLINE_TRAY_TEST === '1') setTimeout(() => {   // test harness only, never set in a normal run
@@ -534,7 +550,10 @@ if (gotLock) app.whenReady().then(() => {
     // appearance and not a sequence. The user asked for this at 02:33: exactly one screen before the app.
     winWanted = true;
     if (winPainted) showWin();
-    else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
+    // With the shell's mark on screen there is nothing to rescue: showing an unpainted window over it would put a dark
+    // rectangle where the mark was, which is the fault the mark exists to prevent. The splash's own 5 s timeout shows
+    // the window if the page never paints.
+    else if (!splash) setTimeout(showWin, 2500);
   }
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
