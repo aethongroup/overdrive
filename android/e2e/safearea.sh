@@ -37,7 +37,23 @@ cat "$OUT/insets-portrait.txt" >> "$OUT/safearea.txt"
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 4
+# The app does not recreate itself on a rotation, so it logs its insets once, at start. Asking the same process again
+# would hand back the portrait lines and the run would look like it took a landscape reading when it never did - that
+# is exactly what happened on the 0.8.31 run, where this file came out byte-identical to the portrait one. So the app is
+# restarted while the device is already sideways, and the reading below is from a landscape start.
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
 appinsets landscape
+# A landscape reading that matches the portrait one line for line is not a reading. Fail the run rather than let it
+# pass: a gate that reports a number it never measured is worse than a red gate.
+if [ -s "$OUT/insets-app-landscape.txt" ] && cmp -s "$OUT/insets-app-landscape.txt" "$OUT/insets-app-portrait.txt"; then
+  note "LANDSCAPE READING NOT TAKEN: the landscape insets are byte-identical to the portrait ones"
+  exit 1
+fi
+if [ ! -s "$OUT/insets-app-landscape.txt" ]; then
+  note "LANDSCAPE READING NOT TAKEN: no insets line was logged after the landscape start"
+  exit 1
+fi
 # Sideways the list still scrolls top to bottom, so the swipe has to be vertical. It used to be horizontal here, which
 # scrolled nothing and made "landscape bottom" a second picture of the top.
 for i in 1 2 3 4 5 6; do adb shell input swipe 1200 700 1200 200 250; sleep 0.6; done
