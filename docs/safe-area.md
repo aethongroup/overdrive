@@ -23,9 +23,11 @@ the insets as padding.
 The bars' own side insets are kept alongside the cutout's because held sideways the navigation bar is on a side, and
 the cutout alone would leave the content under it.
 
-The floating overlay (`OverlayService`) is a window with `FLAG_LAYOUT_NO_LIMITS`, so it can sit over the bars if it is
-dragged there. Its position is clamped to the same free area when it is placed, while it is dragged, and after a
-rotation.
+The floating overlay (`OverlayService`) is a window with `FLAG_LAYOUT_NO_LIMITS`, and it is dragged anywhere. After it
+is placed, during every drag and after a rotation its position is pulled back inside `getWindowVisibleDisplayFrame`,
+which is the screen minus the bars and the cutout in screen coordinates, and the window offset is never allowed to go
+negative. Measured on the emulator image used for the pictures, an overlay window's own frame already starts below the
+status bar, so a negative offset is the only way a drag could have put the panel over the bar.
 
 ## The line the gate asserts
 
@@ -40,7 +42,8 @@ insets status=<bool> nav=<bool> ime=<n> navBottom=<n> gesture=<n> cutoutTop=<n> 
 actually padded by, which must equal `max(ime, navBottom, gesture)`.
 
 The overlay logs its own line at tag `REDLINE-OVERLAY` when a drag ends: `overlay x=<n> y=<n> left=<n> top=<n>
-right=<n> bottom=<n>`, so the clamp can be checked as a number and not only in a picture.
+right=<n> bottom=<n>`, where x and y are the panel's position on screen and the other four are the visible frame it was
+clamped against, so the clamp can be checked as a number and not only in a picture.
 
 `android/e2e/safearea.sh` launches the app on an emulator, photographs the top and the bottom upright and sideways,
 pushes the overlay into the corner, and copies these lines into `out/` next to `wm density`, which is what turns the

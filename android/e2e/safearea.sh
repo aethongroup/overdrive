@@ -84,8 +84,10 @@ if [ -n "$OV" ]; then
   adb shell input tap $OV >/dev/null 2>&1; sleep 5
   note "overlay service running: $(adb shell dumpsys activity services $PKG 2>/dev/null | grep -c OverlayService)"
   shot 07-overlay-placed
-  # Drag it into the corner. The swipe starts on the panel, which sits at its remembered place.
-  adb shell input swipe 220 200 2 2 500 >/dev/null 2>&1; sleep 2
+  # Drag it into the corner. The swipe has to start on the panel itself, and on this profile the panel is drawn at
+  # x 24..547, y 250..478 (07-overlay-placed shows it), so the swipe starts in the middle of it. A swipe that misses
+  # scrolls the app behind instead, which is why 08 has to be looked at and not just produced.
+  adb shell input swipe 285 364 2 2 500 >/dev/null 2>&1; sleep 2
   shot 08-overlay-corner
   adb logcat -d 2>/dev/null | grep -F 'overlay x=' | tail -3 > "$OUT/overlay.txt"
   note "overlay after dragging it into the corner:"; cat "$OUT/overlay.txt" >> "$OUT/safearea.txt"

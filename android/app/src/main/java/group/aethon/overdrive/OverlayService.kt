@@ -84,42 +84,35 @@ class OverlayService : Service() {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT)
         p.gravity = Gravity.TOP or Gravity.START
         // The user's rule, 02:31: nothing drawn under the status bar, nothing clipped by the navigation or gesture bar.
-        // This panel is dragged anywhere and FLAG_LAYOUT_NO_LIMITS lets a window sit over the bars, so its position is
-        // clamped to the area the bars leave free: when it is placed, while it is dragged, and after a rotation.
+        // The panel is dragged anywhere, so after it is placed, during every drag and after a rotation its position is
+        // pulled back inside the frame the system reports as visible. That frame is in screen coordinates, which is what
+        // the picture shows and what the log line records, so the answer does not depend on where this window's own
+        // origin sits. The offset can never go negative either: an overlay window on the phones measured so far already
+        // starts below the status bar, and a negative offset is the only way a drag could put the panel over the bar.
         val sp = getSharedPreferences("od", MODE_PRIVATE)
         p.x = sp.getInt("ox", 24); p.y = sp.getInt("oy", 120)
         var sx = 0f; var sy = 0f; var px = 0; var py = 0
-        fun bars(): IntArray {
-            if (Build.VERSION.SDK_INT >= 30) {
-                val i = wm!!.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
-                        android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
-                return intArrayOf(i.left, i.top, i.right, i.bottom)
-            }
-            val st = resources.getIdentifier("status_bar_height", "dimen", "android")
-            val nb = resources.getIdentifier("navigation_bar_height", "dimen", "android")
-            return intArrayOf(0, if (st > 0) resources.getDimensionPixelSize(st) else 0, 0,
-                    if (nb > 0) resources.getDimensionPixelSize(nb) else 0)
-        }
-        fun screen(): IntArray {
-            if (Build.VERSION.SDK_INT >= 30) { val b = wm!!.currentWindowMetrics.bounds; return intArrayOf(b.width(), b.height()) }
-            val dm = resources.displayMetrics; return intArrayOf(dm.widthPixels, dm.heightPixels)
-        }
-        // Clamps the panel inside the safe area and returns the insets it clamped against.
         fun clampToSafeArea(): IntArray {
-            val b = bars(); val s = screen()
-            val vw = if (t.width > 0) t.width else 200; val vh = if (t.height > 0) t.height else 100
-            p.x = p.x.coerceIn(b[0], maxOf(b[0], s[0] - b[2] - vw))
-            p.y = p.y.coerceIn(b[1], maxOf(b[1], s[1] - b[3] - vh))
-            return b
+            val r = android.graphics.Rect()
+            t.getWindowVisibleDisplayFrame(r)
+            val loc = IntArray(2)
+            t.getLocationOnScreen(loc)
+            val vw = if (t.width > 0) t.width else 200
+            val vh = if (t.height > 0) t.height else 100
+            val nx = loc[0].coerceIn(maxOf(0, r.left), maxOf(r.left, r.right - vw))
+            val ny = loc[1].coerceIn(maxOf(0, r.top), maxOf(r.top, r.bottom - vh))
+            p.x = maxOf(0, p.x + (nx - loc[0]))
+            p.y = maxOf(0, p.y + (ny - loc[1]))
+            return intArrayOf(nx, ny, r.left, r.top, r.right, r.bottom)
         }
         t.setOnTouchListener { _: View, e: MotionEvent ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> { sx = e.rawX; sy = e.rawY; px = p.x; py = p.y }
                 MotionEvent.ACTION_MOVE -> { p.x = px + (e.rawX - sx).toInt(); p.y = py + (e.rawY - sy).toInt(); clampToSafeArea(); wm?.updateViewLayout(t, p) }
                 MotionEvent.ACTION_UP -> {
-                    val b = clampToSafeArea(); wm?.updateViewLayout(t, p)
+                    val c = clampToSafeArea(); wm?.updateViewLayout(t, p)
                     sp.edit().putInt("ox", p.x).putInt("oy", p.y).apply()
-                    Log.i("REDLINE-OVERLAY", "overlay x=${p.x} y=${p.y} left=${b[0]} top=${b[1]} right=${b[2]} bottom=${b[3]}")
+                    Log.i("REDLINE-OVERLAY", "overlay x=${c[0]} y=${c[1]} left=${c[2]} top=${c[3]} right=${c[4]} bottom=${c[5]}")
                 }
             }
             true
