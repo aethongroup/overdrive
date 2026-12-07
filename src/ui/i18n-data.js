@@ -534,7 +534,7 @@ window.I18N_DATA = {
  "Read speed can be inflated by the OS cache.": "Lesegeschwindigkeit kann durch den OS-Cache erhöht werden.",
  "Unknown plan.": "Unbekannter Plan.",
  "Show REDLINE": "Anzeigen REDLINE",
- "Start REDLINE at login": "Beim Anmelden starten",
+ "Start REDLINE at login": "Beginnen Sie mit REDLINE beim Anmelden",
  "Quit REDLINE": "Beenden REDLINE",
  "Language": "Sprache"
 

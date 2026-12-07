@@ -319,6 +319,14 @@ def validate(lang, source, target):
     # either edge of the source is load bearing. A target that drops it glues the number to the word.
     if source != source.strip() and target == target.strip():
         bad.append("edge-space")
+    # A product name that vanishes is the bug the JavaScript guard caught and this one did not: four German
+    # strings shipped without REDLINE in them and the build went red. A name in the source must be in the
+    # target, in the same script it was written in.
+    for name in BRANDS:
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", source) and name not in target:
+            bad.append("name-dropped:" + name)
+            break
+
     # A number that vanishes is not a translation ("58 overlay styles" came back as "Überlagerungsstile").
     # Only a total drop is refused, so a language that writes its digits natively still passes.
     if re.search(r"\d", source) and not re.search(r"\d", target):
