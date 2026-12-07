@@ -13,14 +13,12 @@ object Tr {
     private var resolved: String? = null
     val lang: String
         get() {
-            var r = resolved
-            if (r == null) {
-                val loc = Locale.getDefault()
-                val full = loc.toLanguageTag()
-                val base = loc.language
-                r = if (MAPS.containsKey(full)) full else if (MAPS.containsKey(base)) base else "en"
-                resolved = r
-            }
+            resolved?.let { return it }
+            val loc = Locale.getDefault()
+            val full = loc.toLanguageTag()
+            val base = loc.language
+            val r = if (MAPS.containsKey(full)) full else if (MAPS.containsKey(base)) base else "en"
+            resolved = r
             return r
         }
 
