@@ -21,6 +21,9 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18nlib  # noqa: E402
+
 ENDPOINT = "https://aethon-translate.aethongroup.workers.dev/"
 CHUNK = 40
 
@@ -59,7 +62,7 @@ def main():
         for r in d.get("results", []):
             src, tgt = r.get("source"), r.get("target")
             if isinstance(tgt, str) and tgt.strip():
-                answers[src] = tgt
+                answers[src] = i18nlib.restore_edge_space(src, tgt)
             elif r.get("echoed"):
                 # single token: the source is the word in that language too, and it is a real answer
                 if " " not in src.strip() and len(src.strip()) <= 24:

@@ -113,7 +113,7 @@ object Tr {
         "Link speed" to "Verbindungsgeschwindigkeit", "Download" to "Herunterladen", "Upload" to "Hochladen", "Refresh rate" to "Aktualisierungsrate",
         "Resolution" to "Auflösung", "Front app" to "Vordergrund-App", "CHARGE" to "LADEN", "THERMAL LOAD / THROTTLE LIMIT" to "THERMISCHE LAST / DROSSELGRenze",
         "RAM" to "RAM", "STORAGE" to "Speicher", "Show overlay over other apps" to "Über andere Apps anzeigen", "Hide overlay" to "Verstecken",
-        "Overlay style: " to "Überlagerungsstil: ", "Overlay refresh: " to "Überlagerungsaktualisierung: ", " s (longer saves battery)" to " s (länger spart Akku)",
+        "Overlay style: " to "Overlay-Stil: ", "Overlay refresh: " to "Overlay-Aktualisierung: ", " s (longer saves battery)" to " s (länger spart Batterie)",
         "Not reported" to "Nicht gemeldet", "Hidden by Android" to "Versteckt durch Android", "Yes" to "Ja", "No" to "Nein", "Not charging" to "Nicht laden",
         "Calculating" to "Berechnen", "min" to "Min.", "of throttle limit" to "Drosselgrenze", "of limit" to "von Grenze",
         "None seen in the last minute" to "Keine in der letzten Minute gesehen", "Needs usage access" to "Benötigt Zugriff auf Nutzung",

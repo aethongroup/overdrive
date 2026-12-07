@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Translate a language's strings through gtx, the unmetered route, with the guards that make it usable.
+
+gtx is the older Google endpoint: one string per GET, no key, not metered against the Cloudflare account.
+It answers from a build machine and answers 429 from a Worker's egress, so it belongs here and not in the
+worker's request path.
+
+Two things have to be handled before a string is sent, because a machine source translates them:
+  - the product and brand names, which stay Latin in every language;
+  - anything in braces or angle brackets, which is a placeholder or a code token.
+Both are swapped for a numeric brace marker, which gtx passes through untouched, and restored afterwards.
+A marker that does not come back means the answer is unusable, so it is reported rather than guessed at.
+
+Every answer then goes through i18nlib.validate, so the refusals that matter are the same ones the rest of
+the pipeline uses: empty, echo, edge space lost, number dropped, wrong script, markers.
+
+  python3 tools/i18n/gtx.py --lang de --answers /tmp/de-gtx.json --report /tmp/de-gtx-report.json
+  python3 tools/i18n/gtx.py --lang de --answers /tmp/x.json --report /tmp/y.json --only-file /tmp/twenty.txt
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18nlib  # noqa: E402
+
+ENDPOINT = "https://translate.googleapis.com/translate_a/single"
+
+# Names that must survive a machine source untouched. The brand list is the product family; the rest are
+# the two names that are words in their own right and would otherwise be translated as common nouns.
+PINNED = list(i18nlib.BRANDS) + ["IDENT"]
+
+PIN_RE = re.compile("|".join(r"(?<![A-Za-z0-9])" + re.escape(p) + r"(?![A-Za-z0-9])" for p in PINNED))
+
+
+def protect(text):
+    """Hold every pinned name and every brace/angle token behind a numeric marker."""
+    held = []
+
+    def swap(m):
+        held.append(m.group(0))
+        return "{b" + str(len(held) - 1) + "}"
+
+    text = re.sub(r"\{[^{}]*\}|<[^<>]*>", swap, text)
+    text = PIN_RE.sub(swap, text)
+    return text, held
+
+
+def restore(text, held):
+    """Put the held tokens back. Returns None when a marker did not survive."""
+    for i, token in enumerate(held):
+        marker = "{b" + str(i) + "}"
+        if marker not in text:
+            return None
+        text = text.replace(marker, token)
+    return text
+
+
+def call(tl, text, tries=4):
+    """One string. Retries a 429 with a growing pause, because gtx throttles a fast caller."""
+    url = ENDPOINT + "?" + urllib.parse.urlencode(
+        {"client": "gtx", "sl": "en", "tl": tl, "dt": "t", "q": text})
+    wait = 1.0
+    last = None
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                data = json.load(r)
+            segs = data[0] if data else []
+            return "".join(s[0] for s in segs if s and s[0]), None
+        except urllib.error.HTTPError as e:
+            last = "http_%d" % e.code
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(wait)
+                wait *= 3
+                continue
+            return None, last
+        except Exception as e:                                    # network, json, timeout
+            last = type(e).__name__ + ": " + str(e)[:80]
+            time.sleep(wait)
+            wait *= 2
+    return None, last
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", required=True)
+    ap.add_argument("--answers", required=True)
+    ap.add_argument("--report", required=True)
+    ap.add_argument("--only-file", help="a file of strings, one per line, to translate instead of the whole set")
+    ap.add_argument("--pause", type=float, default=0.05, help="seconds between requests")
+    args = ap.parse_args()
+
+    keys, _ = surface_keys = None, None
+    import regen
+    keys, _ = regen.surface_keys()
+    wanted = sorted({k for surface in keys for k in keys[surface] if not i18nlib.invariant(k)})
+    if args.only_file:
+        picked = [l for l in open(args.only_file, encoding="utf-8").read().split("\n") if l.strip()]
+        wanted = [k for k in picked if k in wanted]
+
+    answers, refused, failed, edge_fixed = {}, [], [], []
+    pinned = 0
+    t0 = time.time()
+    for n, source in enumerate(wanted, 1):
+        body, held = protect(source)
+        if held:
+            pinned += 1
+        target, err = call(args.lang, body)
+        if target is None:
+            failed.append({"source": source, "error": err})
+        else:
+            target = target.strip()
+            back = restore(target, held)
+            if back is None:
+                refused.append({"source": source, "reason": "marker-lost", "target": target})
+            elif not back.strip():
+                refused.append({"source": source, "reason": "empty", "target": back})
+            else:
+                fixed = i18nlib.restore_edge_space(source, back)
+                if fixed != back:
+                    edge_fixed.append({"source": source, "was": back, "now": fixed})
+                    back = fixed
+                reasons = i18nlib.validate(args.lang, source, back)
+                if reasons:
+                    refused.append({"source": source, "reason": ",".join(reasons), "target": back})
+                else:
+                    answers[source] = back
+        if n % 25 == 0:
+            print("  %d/%d  answers %d refused %d failed %d  %.0fs"
+                  % (n, len(wanted), len(answers), len(refused), len(failed), time.time() - t0), flush=True)
+        time.sleep(args.pause)
+
+    json.dump(answers, open(args.answers, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"lang": args.lang, "strings": len(wanted), "answers": len(answers),
+               "refused": refused, "failed": failed, "pinned": pinned, "edge_space_restored": edge_fixed},
+              open(args.report, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("%s: %d strings, %d translated, %d refused, %d failed, %d carried a pinned name, %.0fs"
+          % (args.lang, len(wanted), len(answers), len(refused), len(failed), pinned, time.time() - t0))
+    for r in refused[:10]:
+        print("  refused %-18s %r -> %r" % (r["reason"], r["source"][:60], (r.get("target") or "")[:60]))
+    for f in failed[:5]:
+        print("  failed  %r %s" % (f["source"][:50], f["error"]))
+
+
+if __name__ == "__main__":
+    main()

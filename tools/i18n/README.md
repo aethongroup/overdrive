@@ -103,3 +103,18 @@ should be re-sent to the endpoint when the quota resets.
   digits natively still passes.
 
 Both rules were checked against a known bad pair before being trusted: the bad pair is refused, the fixed pair passes.
+
+### gtx, the second source, and where it has to run
+
+The worker now carries a gtx fallback for when Workers AI has spent its daily allocation, and it reports which source
+answered on every row (`via`) and at the top (`source`, `sources`). From a Worker's egress, though, gtx answers
+**429**: Google throttles those addresses. From a build machine the same requests succeed (40 of 40 in one burst, about
+4.5 a second). So the route that works is `tools/i18n/gtx.py`, run at build time: one string per GET, no key, not
+metered against the account. The worker branch stays because it is additive and it is what a caller sees when Workers AI
+fails, but the pipeline does not depend on it.
+
+`gtx.py` protects two things before a request and restores them after: the pinned names (`i18nlib.BRANDS` plus `IDENT`),
+and anything in braces or angle brackets. Both are swapped for `{b0}`, `{b1}` markers, which gtx passes through
+untouched; a marker that does not come back is reported as `marker-lost` rather than guessed at. Every answer then goes
+through `i18nlib.validate`, and `i18nlib.restore_edge_space` puts back a leading or trailing space the source has,
+because that space is part of a label's shape, not its words.

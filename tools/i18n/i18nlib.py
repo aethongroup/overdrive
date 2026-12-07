@@ -271,6 +271,22 @@ def known_languages():
     return set(web_languages()) | set(android_tag_map(open(ANDROID, encoding="utf-8").read()).keys()) | {"en"}
 
 
+def restore_edge_space(source, target):
+    """Put back a leading or trailing space the source has and the target lost.
+
+    This is not a translation decision: the app joins these strings with numbers, so the space is part of
+    the label's shape, not its words. A language that legitimately does not want the space gets it back and
+    a reviewer can still change it on the sheet.
+    """
+    if not isinstance(target, str):
+        return target
+    if source[:1] == " " and target[:1] != " ":
+        target = " " + target.lstrip(" ")
+    if source[-1:] == " " and target[-1:] != " ":
+        target = target.rstrip(" ") + " "
+    return target
+
+
 def validate(lang, source, target):
     """Return a list of refusal reasons; empty means the pair is acceptable."""
     bad = []
