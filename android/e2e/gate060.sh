@@ -6,8 +6,21 @@
 # offline use, real permission flows, overlay draw, no crashes.
 PKG=group.aethon.overdrive
 OUT=$PWD/out; mkdir -p $OUT
+# A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
+# rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
+# something else is worse than one that fails, because the picture gets quoted as evidence.
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in
+    *group.aethon.overdrive*) return 0 ;;
+  esac
+  echo "::error::refusing to photograph: the app is not in front ($f)"
+  exit 1
+}
+
 PROB=$OUT/problems.txt; : > $PROB
-shot(){ adb exec-out screencap -p > $OUT/$1.png; }
+shot(){ assert_app_focus; adb exec-out screencap -p > $OUT/$1.png; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 has_text(){ python3 - "$1" <<'PY'
 import sys,xml.etree.ElementTree as ET

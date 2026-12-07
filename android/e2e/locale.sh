@@ -9,6 +9,19 @@
 # It starts the activity by name, waits for a real boot, and photographs the app three times.
 set -uo pipefail
 OUT=${OUT:-out}
+# A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
+# rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
+# something else is worse than one that fails, because the picture gets quoted as evidence.
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in
+    *group.aethon.overdrive*) return 0 ;;
+  esac
+  echo "::error::refusing to photograph: the app is not in front ($f)"
+  exit 1
+}
+
 mkdir -p "$OUT"
 say() { echo ":: $*"; }
 PKG=group.aethon.overdrive
@@ -62,7 +75,7 @@ esac
 # frames are taken early enough to catch it. The app after the cover is the easier half; the cover is the point.
 for t in 1 2 3 4 9 16; do
   sleep $(( t - ${prev:-0} )); prev=$t
-  adb exec-out screencap -p > "$OUT/ar-$t.png"
+  assert_app_focus; adb exec-out screencap -p > "$OUT/ar-$t.png"
   adb shell uiautomator dump /sdcard/ui-$t.xml >/dev/null 2>&1 && adb pull /sdcard/ui-$t.xml "$OUT/ui-$t.xml" >/dev/null 2>&1
   say "captured ar-$t.png ($(wc -c < "$OUT/ar-$t.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
 done

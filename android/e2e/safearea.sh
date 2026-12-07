@@ -3,7 +3,20 @@
 # records the insets the system actually reports. Nothing here decides the result: the pictures do.
 PKG=group.aethon.overdrive
 OUT=$PWD/out; mkdir -p $OUT
-shot(){ adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(wc -c < "$OUT/$1.png") bytes"; }
+# A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
+# rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
+# something else is worse than one that fails, because the picture gets quoted as evidence.
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in
+    *group.aethon.overdrive*) return 0 ;;
+  esac
+  echo "::error::refusing to photograph: the app is not in front ($f)"
+  exit 1
+}
+
+shot(){ assert_app_focus; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(wc -c < "$OUT/$1.png") bytes"; }
 note(){ echo "$1" | tee -a "$OUT/safearea.txt"; }
 # The insets the app applied, in the app's own words. The shared gate asserts this exact line, and the pictures are
 # read against it: the numbers here are raw pixels, and `wm density` is in the same file to turn them into dp.

@@ -5,6 +5,19 @@
 PKG=com.android.chrome
 URL='https://redline-monitor.pages.dev/'
 OUT=$PWD/out; mkdir -p $OUT
+# A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
+# rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
+# something else is worse than one that fails, because the picture gets quoted as evidence.
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in
+    *group.aethon.overdrive*) return 0 ;;
+  esac
+  echo "::error::refusing to photograph: the app is not in front ($f)"
+  exit 1
+}
+
 note(){ echo "$1" | tee -a "$OUT/openmark.txt"; }
 
 adb root >/dev/null 2>&1; adb wait-for-device >/dev/null 2>&1
