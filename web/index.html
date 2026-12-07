@@ -122,4 +122,25 @@ fetch('https://api.github.com/repos/aethongroup/overdrive/releases').then(r=>r.j
     if(hit){a.href=hit.browser_download_url;const m=hit.name.match(/\d+\.\d+\.\d+/);const vt=m?m[0]:String(tag||'').replace(/^v/i,'');const vv=document.createElement('i');vv.setAttribute('translate','no');vv.style.fontStyle='normal';vv.textContent=' · v'+vt;a.querySelector('span').appendChild(vv);}else{a.style.opacity=.5;const cs=document.createElement('i');cs.style.fontStyle='normal';cs.textContent=' (coming soon)';a.querySelector('span').appendChild(cs);}});
 }).catch(noList);
 </script>
+<script>
+/* The page is the app on the web, so the page reports itself up. The opening screen holds until the app reports, and
+   without this report the mark could only leave on the 8 s backstop or on a tap - which is what every visit did: eight
+   seconds of mark in front of a page that was ready in one. Two paths, the same two the desktop app uses: the first
+   painted frame after the document is parsed (double frame, because the first callback runs before the frame is
+   composited and the second after the paint the content is in), and a timer in case this browser is not delivering
+   frames at all. Whichever comes first reports; the overlay takes the first report and ignores the rest. */
+(function(){
+  var done=false;
+  function up(){
+    if(done) return; done=true;
+    try{ window.REDLINEAppUp = Math.round(performance.now()); }catch(e){ window.REDLINEAppUp = 1; }
+    try{ window.dispatchEvent(new Event('redline-app-up')); }catch(e){}
+  }
+  function arm(){
+    if(window.requestAnimationFrame){ requestAnimationFrame(function(){ requestAnimationFrame(up); }); }
+    setTimeout(up, 1500);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', arm); else arm();
+})();
+</script>
 </body></html>

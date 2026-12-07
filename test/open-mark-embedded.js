@@ -75,6 +75,12 @@ ok(!/leaveNow\(|leaveAt =/.test(frameBody),
   'the frame loop still decides the leave; with a starved frame loop the mark would hold until the backstop');
 ok(/if \(done \|\| hideTimer \|\| leaveAt >= 0\) return;/.test(src),
   'scheduleLeave no longer guards itself, so the report and the poll could arm two leaves');
+// The site is its own app: its page must report itself up too, or every visit waits for the 8 s backstop or a tap.
+const webhtml = fs.readFileSync(path.join(ROOT, 'web', 'index.html'), 'utf8');
+ok(/redline-app-up/.test(webhtml),
+  'web/index.html never dispatches redline-app-up, so the site\'s opening screen can only leave on the backstop or a tap');
+ok(/REDLINEAppUp/.test(webhtml),
+  'web/index.html never sets window.REDLINEAppUp, so the second path the overlay polls is missing on the site');
 const appjs = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'app.js'), 'utf8');
 ok(/dispatchEvent\(new Event\('redline-app-up'\)\)/.test(appjs), "app.js never reports itself up, so the mark would always wait for the backstop");
 
