@@ -46,7 +46,9 @@ say "installing $apk"
 adb install -r "$apk" || exit 1
 say "am start $ACT"
 adb shell am start -W -n "$ACT" 2>&1 | tr -d '\r' | sed 's/^/::   /'
-for t in 4 9 16; do
+# The cover leaves inside the first three seconds (its own zero-frame run: up at 2.5 s, gone by 3.5 s), so the first
+# frames are taken early enough to catch it. The app after the cover is the easier half; the cover is the point.
+for t in 1 2 3 4 9 16; do
   sleep $(( t - ${prev:-0} )); prev=$t
   adb exec-out screencap -p > "$OUT/ar-$t.png"
   adb shell uiautomator dump /sdcard/ui-$t.xml >/dev/null 2>&1 && adb pull /sdcard/ui-$t.xml "$OUT/ui-$t.xml" >/dev/null 2>&1
