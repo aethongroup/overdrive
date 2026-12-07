@@ -33,6 +33,16 @@ struct PipeSecurity {
   PACL acl = nullptr;
   std::vector<BYTE> tokenUser;
 
+  PipeSecurity() = default;
+  PipeSecurity(const PipeSecurity&) = delete;
+  PipeSecurity& operator=(const PipeSecurity&) = delete;
+  // CreateNamedPipeW copies the descriptor, so both allocations are ours to release as soon as the pipe exists. They were
+  // never freed: every connection the helper served leaked the ACL and the descriptor for as long as the helper ran.
+  ~PipeSecurity() {
+    if (sd) LocalFree(sd);
+    if (acl) LocalFree(acl);
+  }
+
   bool Build() {
     HANDLE token = nullptr;
     if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) return false;
@@ -124,13 +134,15 @@ void QueueWork(const v8::FunctionCallbackInfo<v8::Value>& args, uv_work_cb onPoo
   r->handle = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
   r->isolate = isolate;
   v8::Local<v8::Promise::Resolver> resolver = v8::Promise::Resolver::New(ctx).ToLocalChecked();
+  // Store the resolver before anything can settle it: Settle() reads it back, and on the invalid-handle path it used to
+  // be read while still empty, which crashed the helper instead of rejecting the call.
+  r->resolver.Reset(isolate, resolver);
   if (r->handle == nullptr || r->handle == INVALID_HANDLE_VALUE) {
     r->error = "invalid handle";
     Settle(r, false, 0, "");
     args.GetReturnValue().Set(resolver->GetPromise());
     return;
   }
-  r->resolver.Reset(isolate, resolver);
   r->work.data = r;
   if (uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, onPool, after) != 0) {
     r->error = "could not queue work";
@@ -222,13 +234,13 @@ void Write(const v8::FunctionCallbackInfo<v8::Value>& args) {
   r->isolate = isolate;
   r->in.assign(node::Buffer::Data(args[1]), node::Buffer::Length(args[1]));
   v8::Local<v8::Promise::Resolver> resolver = v8::Promise::Resolver::New(ctx).ToLocalChecked();
+  r->resolver.Reset(isolate, resolver);  // before Settle(), which reads it back (see QueueWork)
   if (r->handle == nullptr || r->handle == INVALID_HANDLE_VALUE) {
     r->error = "invalid handle";
     Settle(r, false, 0, "");
     args.GetReturnValue().Set(resolver->GetPromise());
     return;
   }
-  r->resolver.Reset(isolate, resolver);
   r->work.data = r;
   if (uv_queue_work(node::GetCurrentEventLoop(isolate), &r->work, WriteOnPool, WriteAfter) != 0) {
     r->error = "could not queue work";
@@ -240,6 +252,7 @@ void Write(const v8::FunctionCallbackInfo<v8::Value>& args) {
 void Close(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  if (args.Length() < 1 || !args[0]->IsNumber()) { args.GetReturnValue().Set(false); return; }
   HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
   bool closed = (h != nullptr && h != INVALID_HANDLE_VALUE && CloseHandle(h));
   args.GetReturnValue().Set(closed);
@@ -295,16 +308,18 @@ void ImagePath(const v8::FunctionCallbackInfo<v8::Value>& args) {
 void Diagnose(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+  if (args.Length() < 1 || !args[0]->IsNumber()) {
+    args.GetReturnValue().Set(v8::String::NewFromUtf8Literal(isolate, "no-handle"));
+    return;
+  }
   HANDLE h = NumberToHandle(args[0].As<v8::Number>()->NumberValue(ctx).FromMaybe(0));
   DWORD type = GetFileType(h);
   DWORD err = GetLastError();
-  int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_RDWR | _O_BINARY);
-  intptr_t back = fd >= 0 ? _get_osfhandle(fd) : -1;
+  // The CRT-descriptor experiment (_open_osfhandle) that settled why a raw handle cannot become a Node socket is not repeated
+  // here: it took ownership of the handle into a descriptor nobody closed, one leaked descriptor per refused caller.
   std::string s = "handle=" + std::to_string(static_cast<long long>(reinterpret_cast<intptr_t>(h))) +
                   " fileType=" + std::to_string(static_cast<unsigned long>(type)) +
-                  " lastError=" + std::to_string(static_cast<unsigned long>(err)) +
-                  " crtFd=" + std::to_string(fd) +
-                  " osfhandleBack=" + std::to_string(static_cast<long long>(back));
+                  " lastError=" + std::to_string(static_cast<unsigned long>(err));
   args.GetReturnValue().Set(v8::String::NewFromUtf8(isolate, s.c_str()).ToLocalChecked());
 }
 

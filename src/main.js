@@ -36,7 +36,13 @@ function permState(kind, key) {
   const old = path.join(app.getPath('appData'), 'OVERDRIVE');
   app.setPath('userData', fs.existsSync(old) ? old : path.join(app.getPath('appData'), 'REDLINE'));
 }
-if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox'); // AppImage cannot use the setuid sandbox
+// The sandbox is only dropped where it cannot work. An AppImage has no setuid helper, but an installed .deb does (the package
+// sets chrome-sandbox root:4755), and switching the sandbox off for everyone also switched it off for the renderer
+// windows that ask for sandbox:true. The check is on the helper itself, so a broken install still starts, just unsandboxed.
+function linuxSandboxReady() {
+  try { const st = fs.statSync(path.join(path.dirname(process.execPath), 'chrome-sandbox')); return st.uid === 0 && (st.mode & 0o4000) !== 0; } catch { return false; }
+}
+if (process.platform === 'linux' && !linuxSandboxReady()) app.commandLine.appendSwitch('no-sandbox');
 if (process.platform === 'win32') app.setAppUserModelId('group.aethon.overdrive'); // same id as the installer, so toast notifications work
 
 // --- render mode -----------------------------------------------------------------------------------
@@ -138,9 +144,17 @@ function settings() {
 }
 function saveSettings(p) {
   const s = cleanSettings(Object.assign(settings(), p));
-  fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(sfile(), JSON.stringify(s, null, 2)); settingsCache = s; return Object.assign({}, s);
+  writeJsonAtomic(sfile(), s); settingsCache = s; return Object.assign({}, s);
 }
 const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// Write to a sibling file and rename it over the target: a crash or power cut mid-write leaves the old file whole
+// instead of a truncated settings.json that would silently reset everything.
+function writeJsonAtomic(file, obj) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmpFile = file + '.tmp';
+  fs.writeFileSync(tmpFile, JSON.stringify(obj, null, 2));
+  fs.renameSync(tmpFile, file);
+}
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
 
 // The UI is local files only: no new windows, no navigation away, no browser permission prompts.
@@ -398,6 +412,14 @@ function notify(title, body) {
   if (!Notification.isSupported()) return false;
   try { new Notification({ title, body }).show(); return true; } catch { return false; } // notification service unavailable
 }
+// systeminformation shells out to PowerShell/WMI on Windows; if one of those calls never returns, the loop used to wait on it
+// forever and the monitor froze with no message. A sample that takes longer than this is dropped and the next one starts.
+const SAMPLE_TIMEOUT_MS = 8000;
+function sampleWithTimeout() {
+  let t = null;
+  return Promise.race([engine.sample(), new Promise((_, reject) => { t = setTimeout(() => reject(new Error('sample timed out after ' + SAMPLE_TIMEOUT_MS + ' ms')), SAMPLE_TIMEOUT_MS); })])
+    .finally(() => clearTimeout(t));
+}
 function fireAlert(a) {
   send('alert', a);
   notify(`REDLINE: ${ALERT_NAME[a.key]} is hot`, `${ALERT_NAME[a.key]} reached ${Math.round(a.tempC)}°C (limit ${a.limit}°C).`);
@@ -405,7 +427,7 @@ function fireAlert(a) {
 function startLoop() {
   const tick = async () => {
     try {
-      const s = await engine.sample(); s.fps = lastFps;
+      const s = await sampleWithTimeout(); s.fps = lastFps;
       const st = settings();
       for (const a of alertTracker.check(st.alerts, s)) fireAlert(a);
       s.hot = alertTracker.hot();
@@ -551,9 +573,16 @@ if (gotLock) app.whenReady().then(() => {
   reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
 });
 app.on('before-quit', () => { quitting = true; });
+// app.quit() (the tray's Quit) closes the windows and goes straight to will-quit: window-all-closed is NOT emitted, so the
+// cleanup that only lived there never ran and PresentMon was left behind as an orphan process. Both paths share it now.
+function shutdown() {
+  clearTimeout(timer); timer = null;
+  if (pm) { try { pm.stop(); } catch { /* already gone */ } pm = null; }
+  stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll();
+}
 app.on('window-all-closed', () => {
   if (tray && !quitting) { trace('window-all-closed: tray keeps the app alive'); return; }
-  clearTimeout(timer); if (pm) pm.stop(); stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll(); app.quit();
+  shutdown(); app.quit();
 });
-app.on('will-quit', () => globalShortcut.unregisterAll());
+app.on('will-quit', shutdown);
 

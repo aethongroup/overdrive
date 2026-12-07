@@ -64,12 +64,26 @@ function winDiskNow() {
 function stopMonitors() { if (winDisk && winDisk.proc) { try { winDisk.proc.kill(); } catch { /* already gone */ } } winDisk = null; }
 process.on('exit', stopMonitors);
 
+// Hybrid laptops list the integrated GPU first, while the monitor, the overlay and the session log all read the first
+// entry. The controller that actually reports readings (and the discrete one) goes first; ties keep the OS order.
+function gpuScore(g) {
+  let s = 0;
+  if (num(g.utilizationGpu) !== null) s += 4;
+  if (num(g.temperatureGpu) !== null || num(g.powerDraw) !== null) s += 2;
+  if (/nvidia|\bamd\b|advanced micro|\bati\b|radeon|geforce/i.test(`${g.vendor || ''} ${g.model || ''}`)) s += 1;
+  if (num(g.vram) !== null && num(g.vram) > 1024) s += 1;
+  return s;
+}
+function orderGpus(list) {
+  return (Array.isArray(list) ? list : []).map((g, i) => ({ g, i, s: gpuScore(g || {}) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
+}
+
 async function staticInfo() {
   const [cpu, mem, gpu, osInfo, sys] = await Promise.all([si.cpu(), si.memLayout(), si.graphics(), si.osInfo(), si.system()]);
   return {
     cpu: { brand: `${cpu.manufacturer} ${cpu.brand}`, cores: cpu.physicalCores, threads: cpu.cores, baseGHz: num(cpu.speed) },
     ram: { totalGB: +(os.totalmem() / 2 ** 30).toFixed(1), modules: mem.map((m) => ({ sizeGB: Math.round(m.size / 2 ** 30), type: m.type, mhz: m.clockSpeed })) },
-    gpus: gpu.controllers.map((g) => ({ model: g.model, vendor: g.vendor, vramMB: num(g.vram) })),
+    gpus: orderGpus(gpu.controllers).map((g) => ({ model: g.model, vendor: g.vendor, vramMB: num(g.vram) })),
     os: `${osInfo.distro} ${osInfo.release}`,
     machine: `${sys.manufacturer || ''} ${sys.model || ''}`.trim()
   };
@@ -87,7 +101,7 @@ async function sample() {
     t: Date.now(),
     cpu: { load: +load.currentLoad.toFixed(1), perCore: load.cpus.map((c) => +c.load.toFixed(0)), tempC: num(temp && temp.main), clockGHz: num(speed && speed.avg) || null },
     ram: { usedGB: +((mem.total - mem.available) / 2 ** 30).toFixed(2), totalGB: +(mem.total / 2 ** 30).toFixed(1), pct: +(((mem.total - mem.available) / mem.total) * 100).toFixed(1) },
-    gpus: (gfx.controllers || []).map((g) => ({
+    gpus: orderGpus(gfx.controllers).map((g) => ({
       model: g.model, load: num(g.utilizationGpu), memLoad: num(g.utilizationMemory), tempC: num(g.temperatureGpu),
       vramUsedMB: num(g.memoryUsed), vramTotalMB: num(g.memoryTotal), fanPct: num(g.fanSpeed),
       powerW: num(g.powerDraw), powerLimitW: num(g.powerLimit), coreMHz: num(g.clockCore), memMHz: num(g.clockMemory)
@@ -103,7 +117,8 @@ async function sample() {
 const ALERT_DEFAULTS = { enabled: false, cpuTemp: 90, gpuTemp: 85 };
 function sanitizeAlerts(a) {
   const x = a && typeof a === 'object' ? a : {};
-  const t = (v, d) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? clamp(n, 50, 110) : d; };
+  // null, '' and booleans are "not a number" (Number(null) is 0, which would silently become the 50 degree floor).
+  const t = (v, d) => { if (v === null || v === undefined || v === '' || typeof v === 'boolean') return d; const n = Math.round(Number(v)); return Number.isFinite(n) ? clamp(n, 50, 110) : d; };
   return { enabled: !!x.enabled, cpuTemp: t(x.cpuTemp, ALERT_DEFAULTS.cpuTemp), gpuTemp: t(x.gpuTemp, ALERT_DEFAULTS.gpuTemp) };
 }
 // check() returns the alerts that just fired. A sensor alerts once when it reaches the limit and re-arms only after it
@@ -191,13 +206,20 @@ async function setPowerPlan(name) {
 }
 
 // ---- Benchmark (real work, measured) ----
+// A worker that dies without answering (out of memory, killed) used to leave the benchmark waiting forever, and a
+// finished worker was never terminated. Now every outcome settles once and the thread is always released.
 function cpuWorker(ms) {
   return new Promise((resolve, reject) => {
     const w = new Worker(`const {parentPort,workerData}=require('worker_threads');const c=require('crypto');
       const buf=Buffer.alloc(1<<16,7);let n=0;const end=Date.now()+workerData;
       while(Date.now()<end){c.createHash('sha256').update(buf).digest();n++}
       parentPort.postMessage(n*buf.length/1048576);`, { eval: true, workerData: ms });
-    w.once('message', resolve); w.once('error', reject);
+    let done = false, guard = null;
+    const settle = (fn, v) => { if (done) return; done = true; clearTimeout(guard); w.terminate().catch(() => {}); fn(v); };
+    guard = setTimeout(() => settle(reject, new Error('The CPU benchmark worker did not finish in time.')), ms + 15000);
+    w.once('message', (v) => settle(resolve, v));
+    w.once('error', (e) => settle(reject, e));
+    w.once('exit', (code) => settle(reject, new Error(`The CPU benchmark worker stopped (code ${code}) without a result.`)));
   });
 }
 async function benchCpu(ms = 3000) {
@@ -285,17 +307,46 @@ function createFpsTracker() {
 // Session log: one row per second, exported as CSV.
 const LOG_COLS = ['time', 'app', 'fps', 'avg_fps', 'low1_fps', 'low01_fps', 'frame_ms', 'cpu_pct', 'cpu_temp_c', 'gpu_pct', 'gpu_temp_c', 'gpu_power_w', 'gpu_clock_mhz', 'vram_mb', 'ram_pct'];
 // RFC 4180 quoting: an app name with a comma, quote or newline no longer shifts the columns.
-const csvCell = (v) => { if (v === null || v === undefined) return ''; const t = String(v); return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+// A text value that starts with = + - @ is run as a formula by Excel and LibreOffice; a window or process name is not
+// trusted text, so it gets a leading apostrophe. Numbers are never touched.
+const csvCell = (v) => {
+  if (v === null || v === undefined) return '';
+  let t = String(v);
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+  return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
 const SESSION_LOG_HEADER = LOG_COLS.join(',');
 // keep:false = do not hold rows in memory (the caller appends each returned line to a file as it goes).
 function createSessionLog({ keep = true } = {}) {
   const rows = []; let n = 0;
+  // Running totals for the summary shown when a session ends. Nothing is stored per row, so memory stays flat.
+  const acc = { fpsN: 0, fpsSum: 0, fpsMin: null, fpsMax: null, cpuSum: 0, gpuN: 0, gpuSum: 0, cpuTempMax: null, gpuTempMax: null, powerN: 0, powerSum: 0, apps: new Map(), first: null, last: null };
+  const up = (cur, v, pick) => (v === null || v === undefined || !Number.isFinite(Number(v)) ? cur : cur === null ? Number(v) : pick(cur, Number(v)));
   return {
     push(s) {
       const g = (s.gpus && s.gpus[0]) || {}, f = s.fps || {};
       const row = [new Date(s.t).toISOString(), f.app, f.fps, f.avg, f.low1, f.low01, f.frameMs, s.cpu.load, s.cpu.tempC, g.load, g.tempC, g.powerW, g.coreMHz, g.vramUsedMB, s.ram.pct];
       n++; if (keep) rows.push(row);
+      if (acc.first === null) acc.first = s.t; acc.last = s.t;
+      if (typeof f.fps === 'number' && f.fps > 0) { acc.fpsN++; acc.fpsSum += f.fps; acc.fpsMin = up(acc.fpsMin, f.fps, Math.min); acc.fpsMax = up(acc.fpsMax, f.fps, Math.max); }
+      if (f.app) acc.apps.set(f.app, (acc.apps.get(f.app) || 0) + 1);
+      acc.cpuSum += Number(s.cpu.load) || 0;
+      if (typeof g.load === 'number') { acc.gpuN++; acc.gpuSum += g.load; }
+      if (typeof g.powerW === 'number') { acc.powerN++; acc.powerSum += g.powerW; }
+      acc.cpuTempMax = up(acc.cpuTempMax, s.cpu.tempC, Math.max); acc.gpuTempMax = up(acc.gpuTempMax, g.tempC, Math.max);
       return row.map(csvCell).join(',');
+    },
+    // Only what was really measured: a field the machine never reported is null, never 0.
+    summary() {
+      const top = [...acc.apps.entries()].sort((a, b) => b[1] - a[1])[0];
+      const r1 = (v) => +v.toFixed(1);
+      return {
+        rows: n, seconds: acc.first === null ? 0 : Math.max(0, Math.round((acc.last - acc.first) / 1000)),
+        app: top ? top[0] : null,
+        fpsAvg: acc.fpsN ? Math.round(acc.fpsSum / acc.fpsN) : null, fpsMin: acc.fpsMin, fpsMax: acc.fpsMax,
+        cpuAvg: n ? r1(acc.cpuSum / n) : null, gpuAvg: acc.gpuN ? r1(acc.gpuSum / acc.gpuN) : null,
+        cpuTempMax: acc.cpuTempMax, gpuTempMax: acc.gpuTempMax, gpuPowerAvg: acc.powerN ? r1(acc.powerSum / acc.powerN) : null
+      };
     },
     count: () => n,
     toCsv() { return [SESSION_LOG_HEADER].concat(rows.map((r) => r.map(csvCell).join(','))).join('\n') + '\n'; }
@@ -313,6 +364,10 @@ function parsePresentMonLine(line, cols) {
 }
 // onFps(stats|null) every 500 ms. onExit(reason) fires once if PresentMon dies (no admin rights, killed, bad flags), so the app
 // stops claiming per-game FPS works when it does not.
+// Since 0.8.7 the app runs as the signed-in user, and PresentMon can only read frame events for a user who is an
+// administrator or a member of "Performance Log Users". The installer adds the installing user to that group (it takes
+// effect at the next sign-in), so this is what a person needs to hear when PresentMon is refused.
+const PRESENTMON_ACCESS_HINT = 'PresentMon needs administrator rights or membership of the "Performance Log Users" group. The installer adds you to that group: sign out and back in once, or start REDLINE as administrator.';
 function startPresentMon(onFps, onExit = () => {}) {
   const exe = presentMonPath();
   if (!exe) return { ok: false, error: 'PresentMon is not installed with this build.' };
@@ -333,8 +388,58 @@ function startPresentMon(onFps, onExit = () => {}) {
   const timer = setInterval(() => onFps(tracker.read()), 500);
   const finish = (reason) => { if (finished) return; finished = true; clearInterval(timer); onExit(reason); };
   p.on('error', (e) => finish(e.message));
-  p.on('exit', (code) => finish(`PresentMon stopped (code ${code}). ${stderrTail.trim() || 'Run REDLINE as administrator.'}`.trim()));
+  p.on('exit', (code) => finish(`PresentMon stopped (code ${code}). ${stderrTail.trim() ? stderrTail.trim() + ' ' : ''}${PRESENTMON_ACCESS_HINT}`.trim()));
   return { ok: true, stop() { finished = true; clearInterval(timer); try { p.kill(); } catch { /* already gone */ } } };
 }
 
-module.exports = { staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, createSessionLog, parsePresentMonLine, presentMonPath, parseDiskLine, SESSION_LOG_HEADER, stopMonitors, sanitizeAlerts, createAlertTracker, ALERT_DEFAULTS, adaptive };
+// ---- Top processes. Pure grouping so it is unit-tested; the OS call is cached because it is the slowest query here. ----
+// A browser or a game launcher runs as a dozen processes of one name: they are added up so the list answers
+// "what is using my PC" instead of showing twelve rows called the same thing.
+function summarizeProcesses(list, limit = 8, cores = 1) {
+  const by = new Map();
+  for (const p of Array.isArray(list) ? list : []) {
+    if (!p || !p.name) continue;
+    const name = String(p.name).replace(/\.exe$/i, '');
+    const cur = by.get(name) || { name, count: 0, cpu: 0, memMB: 0 };
+    cur.count++;
+    cur.cpu += num(p.cpu) || 0;
+    cur.memMB += (num(p.memRss) || 0) / 1024; // systeminformation reports resident memory in KB
+    by.set(name, cur);
+  }
+  const div = Math.max(1, Number(cores) || 1);
+  const all = [...by.values()].map((p) => ({ name: p.name, count: p.count, cpu: +clamp(p.cpu / div, 0, 100).toFixed(1), memMB: Math.round(p.memMB) }));
+  const n = Math.max(1, Math.min(20, Math.round(Number(limit)) || 8));
+  return {
+    byCpu: all.slice().sort((a, b) => b.cpu - a.cpu || b.memMB - a.memMB).filter((p) => p.cpu > 0).slice(0, n),
+    byMem: all.slice().sort((a, b) => b.memMB - a.memMB).filter((p) => p.memMB > 0).slice(0, n)
+  };
+}
+const processesNow = adaptive(() => si.processes(), { minMs: 2500, maxMs: 6000 });
+async function topProcesses(limit = 8) {
+  const p = await safe(processesNow(), null);
+  if (!p || !Array.isArray(p.list)) return { ok: false, error: 'The system did not report its process list.', byCpu: [], byMem: [] };
+  // si reports a process's CPU as a share of one core, so a busy 8-core PC can add up to 800%: divide to get a share of the whole CPU.
+  return Object.assign({ ok: true }, summarizeProcesses(p.list, limit, os.cpus().length));
+}
+
+// ---- Benchmark history. A score alone says little; the change from the last run says whether a driver update, a
+// new cooler or a background app moved it. Percent change per part, null where either run lacks the number. ----
+function benchDelta(prev, cur) {
+  const pc = (a, b) => (typeof a === 'number' && typeof b === 'number' && a > 0 ? +(((b - a) / a) * 100).toFixed(1) : null);
+  if (!prev || !cur) return null;
+  return {
+    score: pc(prev.score, cur.score),
+    cpuSingle: pc(prev.cpu && prev.cpu.singleMBs, cur.cpu && cur.cpu.singleMBs), cpuMulti: pc(prev.cpu && prev.cpu.multiMBs, cur.cpu && cur.cpu.multiMBs),
+    ram: pc(prev.ram && prev.ram.copyGBs, cur.ram && cur.ram.copyGBs),
+    diskWrite: pc(prev.disk && prev.disk.writeMBs, cur.disk && cur.disk.writeMBs), diskRead: pc(prev.disk && prev.disk.readMBs, cur.disk && cur.disk.readMBs),
+    since: prev.when || null
+  };
+}
+const BENCH_KEEP = 20;
+function pushBenchHistory(history, run) {
+  const list = (Array.isArray(history) ? history : []).filter((h) => h && typeof h.score === 'number');
+  list.push({ when: run.when, score: run.score, cpu: run.cpu, ram: run.ram, disk: { writeMBs: run.disk.writeMBs, readMBs: run.disk.readMBs } });
+  return list.slice(-BENCH_KEEP);
+}
+
+module.exports = { orderGpus, summarizeProcesses, topProcesses, benchDelta, pushBenchHistory, BENCH_KEEP, PRESENTMON_ACCESS_HINT, staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, createSessionLog, parsePresentMonLine, presentMonPath, parseDiskLine, SESSION_LOG_HEADER, stopMonitors, sanitizeAlerts, createAlertTracker, ALERT_DEFAULTS, adaptive };

@@ -40,7 +40,10 @@ function config() {
 function readLimits(cb) {
   execFile('nvidia-smi', ['--query-gpu=power.min_limit,power.max_limit,clocks.max.graphics', '--format=csv,noheader,nounits'], { timeout: 8000, windowsHide: true }, (err, stdout) => {
     if (err) return cb(err);
-    const parts = String(stdout).trim().split(',').map((x) => Number(x.trim()));
+    // One line per GPU: read the first one only. Splitting the whole output on commas glued the second card's numbers onto
+    // the first ("2100\n120" is NaN), so any PC with two NVIDIA cards was refused as "unreadable limits". The same
+    // first card is the one `-i 0` targets below, so the range that was checked is the range that gets applied to.
+    const parts = String(stdout).trim().split(/\r?\n/)[0].split(',').map((x) => Number(x.trim()));
     if (parts.length < 3 || parts.some((n) => !isFinite(n))) return cb(new Error('unreadable limits: ' + stdout));
     cb(null, { minPower: parts[0], maxPower: parts[1], maxClock: parts[2] });
   });
@@ -54,7 +57,7 @@ const OPS = {
       if (!isFinite(want) || want < lim.minPower || want > lim.maxPower) {
         return cb({ ok: false, reason: `refused: ${req.watts} W is outside the card's ${lim.minPower}-${lim.maxPower} W range`, requested: req.watts, limits: lim }, null);
       }
-      execFile('nvidia-smi', ['-pl', String(want)], { timeout: 8000, windowsHide: true }, (e2, out) => {
+      execFile('nvidia-smi', ['-i', '0', '-pl', String(want)], { timeout: 8000, windowsHide: true }, (e2, out) => {
         if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
         cb({ ok: true, applied: want, limits: lim }, want);
       });
@@ -76,7 +79,7 @@ const OPS = {
       if (!range && !off && (!isFinite(want) || want <= 0 || want > lim.maxClock)) {
         return cb({ ok: false, reason: `refused: ${req.mhz} MHz is outside the card's range up to ${lim.maxClock} MHz`, requested: req.mhz, limits: lim }, null);
       }
-      const args = off ? ['-rgc'] : range ? ['-lgc', `${range[0]},${range[1]}`] : ['-lgc', String(want)];
+      const args = ['-i', '0'].concat(off ? ['-rgc'] : range ? ['-lgc', `${range[0]},${range[1]}`] : ['-lgc', String(want)]);
       execFile('nvidia-smi', args, { timeout: 8000, windowsHide: true }, (e2, out) => {
         if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
         const applied = off ? 'off' : range ? `${range[0]},${range[1]}` : want;
