@@ -357,3 +357,33 @@ Per platform, and this is what the page shows because each button is labelled fr
 change, so they were not rebuilt. `0.8.7` stays published with all thirteen assets as the rollback path.
 The same gate proved the clock-lock card's no-NVIDIA sentence in a screenshot (`gpu-unavailable.png`), which was the
 other open item from 0.8.8.
+
+## The hole this plan left open, and how 0.8.36 closes it
+
+Recorded because the plan above argued for the thing that turned out to be the hole.
+
+Up to 0.8.35 REDLINE installed per user into `%LOCALAPPDATA%\Programs\REDLINE`, a folder any program running as that
+user can write, and the helper's scheduled task starts `REDLINE.exe --redline-helper` from there at the Highest run
+level. That combination is a standing UAC bypass: overwrite the exe, run `schtasks /run /tn "REDLINE Helper"`, and the
+replaced code runs elevated with no prompt. The caller check on the pipe cannot help, because the task launches whatever
+is at that path before any of our code runs. The plan kept the folder writable "so the app's own updater can replace the
+executable"; there is no updater in this code base, so nothing needed that.
+
+0.8.36 closes it from both ends:
+
+- the installer is per machine (`nsis.perMachine`), so the app lives in `C:\Program Files\REDLINE` behind the installer's
+  UAC prompt, and the per-user `preInit` workaround went with the per-user install;
+- `build/helper-task.ps1` refuses to register the task for any location a standard user could change. It checks the owner
+  and the ACL of the exe, its folder and `resources\` by well-known SID, ignores inherit-only entries, treats a Deny
+  entry as not a grant, and walks up every parent folder, because a writable folder above the install lets the whole
+  tree be renamed or replaced. A refusal is written to `%ProgramData%\REDLINE\install-result.txt` and the app shows that
+  reason instead of the generic "reinstall";
+- `%ProgramData%\REDLINE` is created with inheritance removed and an administrators-and-SYSTEM-only ACL, and a folder a
+  standard user created beforehand is deleted first.
+
+What proves it: `test/win/location-check.test.ps1` runs the production `Test-Location`/`Find-Weakness` code against fake
+ACL objects (the ACL APIs are stubbed; the owner test, the inherit-only rule and the parent walk are the real code) and
+runs in the Windows build job. It includes a folder whose own ACL looks safe and whose parent is writable, and the same
+case one level higher, which is how a folder gets replaced under you. `win-upgrade-check.yml` covers the path existing
+users take: per-user install upgraded to the per-machine build, task re-registered against Program Files, and a failure
+if the task still points at the user-writable folder.
