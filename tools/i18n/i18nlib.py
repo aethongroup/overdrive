@@ -288,6 +288,10 @@ def validate(lang, source, target):
     # either edge of the source is load bearing. A target that drops it glues the number to the word.
     if source != source.strip() and target == target.strip():
         bad.append("edge-space")
+    # A number that vanishes is not a translation ("58 overlay styles" came back as "Überlagerungsstile").
+    # Only a total drop is refused, so a language that writes its digits natively still passes.
+    if re.search(r"\d", source) and not re.search(r"\d", target):
+        bad.append("digit-dropped")
     if "\ufffd" in target:
         bad.append("replacement-char")
     if any(ord(c) < 32 and c not in "\n\t" for c in target):

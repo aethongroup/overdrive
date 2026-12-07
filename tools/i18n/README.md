@@ -92,3 +92,14 @@ its daily allocation before they could be sent: `.deb package`, `APK package`, `
 about what a system cannot report (it is 412 characters, over the endpoint's own 400 limit, so it could never be sent).
 Hand-written strings are not machine-gated. They are short interface labels, they are on the comparison sheet, and they
 should be re-sent to the endpoint when the quota resets.
+
+### Two rules the German run added
+
+- `edge-space`: the app builds some labels by joining strings (`tr("Overlay refresh: ") + seconds + tr(" s (longer
+  saves battery)")`), so a space at either edge of the source is load bearing. The endpoint dropped four of them, one
+  of which turned the label into `30l (länger spart Akku)`; a target that loses the edge space is now refused.
+- `digit-dropped`: a source with a number and a target with none is refused. `58 overlay styles` came back as
+  `Überlagerungsstile`, which silently deletes the count. Only a total drop is refused, so a language that writes its
+  digits natively still passes.
+
+Both rules were checked against a known bad pair before being trusted: the bad pair is refused, the fixed pair passes.
