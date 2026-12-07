@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (Apple цахиур)",
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "DATUM-с",
+ "Android (phone)": "Android (утас)",
+ "APK package": "APK багц",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Гарын үсэг зураагүй бүтэц: macOS давхар товшилтыг блоклодог. REDLINE хулганы баруун товчийг дараад Нээх гэснийг сонгоод дахин нээх."
 }

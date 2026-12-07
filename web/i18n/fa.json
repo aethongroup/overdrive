@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (سیلیکون اپل)",
  "macOS (Intel)": "macOS (اینتل)",
  "by DATUM": "از DATUM",
+ "Android (phone)": "Android (تلفن)",
+ "APK package": "بسته APK",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "ساخت بدون امضا: macOS یک دوبار کلیک را مسدود می کند. روی REDLINE راست کلیک کنید، Open را انتخاب کنید، سپس دوباره Open را انتخاب کنید."
 }

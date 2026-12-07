@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "gikan sa DATUM",
+ "Android (phone)": "Android (telepono)",
+ "APK package": "APK nga pakete",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Wala gipirmahan nga pagtukod: macOS nag-block sa doble nga pag-klik. I-right-click ang REDLINE, pilia ang Open, unya Open again."
 }

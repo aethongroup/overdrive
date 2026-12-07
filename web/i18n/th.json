@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (แอปเปิลซิลิคอน)",
  "macOS (Intel)": "macOS (อินเทล)",
  "by DATUM": "โดย DATUM",
+ "Android (phone)": "Android (โทรศัพท์)",
+ "APK package": "เอพีเคแพ็คเกจ",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "โครงสร้างที่ไม่ได้ลงนาม: macOS บล็อกการดับเบิลคลิก คลิกขวา REDLINE เลือกเปิด จากนั้นเปิดอีกครั้ง"
 }

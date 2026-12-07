@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (యాపిల్ సిలికాన్)",
  "macOS (Intel)": "macOS (ఇంటెల్)",
  "by DATUM": "DATUM నుండి",
+ "Android (phone)": "Android (ఫోన్)",
+ "APK package": "APK ప్యాకేజీ",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "సంతకం చేయని బిల్డ్: macOS డబుల్-క్లిక్‌ను బ్లాక్ చేస్తుంది. కుడి-క్లిక్ REDLINE, తెరువు ఎంచుకోండి, ఆపై మళ్లీ తెరవండి."
 }

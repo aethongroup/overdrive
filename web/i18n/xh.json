@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "ngu DATUM",
+ "Android (phone)": "Android (ifowuni)",
+ "APK package": "Iphakheji ye-APK",
  "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Ulwakhiwo olungasayinwanga: macOS ivimba ukucofa kabini. Cofa ekunene REDLINE, khetha Vula, uze uvule kwakhona."
 }

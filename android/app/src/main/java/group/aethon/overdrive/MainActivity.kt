@@ -237,41 +237,46 @@ class MainActivity : Activity() {
         super.onCreate(s)
         Monitor.attach(this)   // one sampler for the whole app; a screen subscribes to it instead of owning it
         window.statusBarColor = BG; window.navigationBarColor = BG
-        val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL; root.setPadding(dp(14), dp(20), dp(14), dp(24))
-        val title = TextView(this); title.text = "REDLINE"; mono(title, 30f, RED, true); title.letterSpacing = 0.08f
-                root.addView(title)
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
-        // The overlay controls and the permissions panel are a destination of their own now: they are settings, not
-        // the front page, and every look needs them somewhere that is not the first thing a person sees.
-        root.addView(btn("Settings") { openSettings() })
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
-
-        val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
-        val cpu = card("Processor", "Chip", "CPU cores", "CPU load", "CPU clock", "Thermal state", "Thermal load"); gauge(cpu, "therm", "THERMAL LOAD / THROTTLE LIMIT"); root.addView(cpu)
-        val mem = card("Memory and storage", "RAM used", "Storage used"); gauge(mem, "ram", "RAM"); gauge(mem, "sto", "STORAGE"); root.addView(mem)
-        root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
-        root.addView(card("Display", "Refresh rate", "Resolution"))
-        root.addView(card("Foreground app", "Front app"))
-
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
-
-
-        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
+        // The shell: a header, the tab bar, and one content area that swaps destinations. The order comes from
+        // Tabs.ORDER and nowhere else, so the phone and the desktop cannot drift apart: test/tab-order.py fails the
+        // build when src/ui/index.html and Tabs.kt disagree.
+        val shell = LinearLayout(this); shell.orientation = LinearLayout.VERTICAL
+        val head = LinearLayout(this); head.orientation = LinearLayout.VERTICAL
+        head.setPadding(dp(14), dp(20), dp(14), dp(6))
+        val title = TextView(this); title.text = "REDLINE"; mono(title, 26f, RED, true); title.letterSpacing = 0.08f
+        head.addView(title)
+        head.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
+        tabBar = LinearLayout(this); tabBar!!.orientation = LinearLayout.HORIZONTAL
+        val barScroll = android.widget.HorizontalScrollView(this); barScroll.isHorizontalScrollBarEnabled = false
+        barScroll.addView(tabBar)
+        head.addView(barScroll)
+        shell.addView(head)
+        val contentArea = android.widget.FrameLayout(this)
+        content = contentArea
+        shell.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
+        for ((id, label) in Tabs.ORDER) {
+            val b = Button(this); b.text = tr(label).uppercase(); b.isAllCaps = false
+            b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 10f; b.letterSpacing = 0.08f
+            val lp = LinearLayout.LayoutParams(-2, dp(34)); lp.setMargins(0, 0, dp(6), 0); b.layoutParams = lp
+            b.setPadding(dp(10), 0, dp(10), 0)
+            b.setOnClickListener { showTab(id) }
+            tabBar!!.addView(b); tabButtons[id] = b
+        }
+        showTab("mon")
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
         // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
         // Always gone by 2.5 s.
         val frame = android.widget.FrameLayout(this)
-        frame.addView(sc)
+        frame.addView(shell)
         val open = OpenView(this, nextOpenStyle())
         frame.addView(open, android.widget.FrameLayout.LayoutParams(-1, -1))
         setContentView(frame)
-        frontView = frame
         // The opening screen leaves when this content has painted, not on its own clock. The first pre-draw of the
         // content is that moment: after it the window has something to show. Without this the screen could finish its
         // animation over an unpainted window, which is a dark rectangle where the app should be.
-        root.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
+        shell.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
             override fun onPreDraw(): Boolean {
-                root.viewTreeObserver.removeOnPreDrawListener(this)
+                shell.viewTreeObserver.removeOnPreDrawListener(this)
                 open.onContentPainted()
                 return true
             }
@@ -293,7 +298,7 @@ class MainActivity : Activity() {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
-        sc.setOnApplyWindowInsetsListener { v, insets ->
+        shell.setOnApplyWindowInsetsListener { v, insets ->
             // The user's rule, 02:31: nothing drawn under the status bar, nothing clipped by the navigation or gesture
             // bar. The window draws edge to edge on purpose, so the dark background fills the whole screen, and every
             // inset a bar or a cutout occupies becomes padding on the content view: the cutout's top, left and right,
@@ -341,62 +346,105 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33 && !notifGranted() && !prefs().getBoolean("askedNotif", false)) askNotifications()
     }
 
-    private var settingsView: View? = null
-    private var frontView: View? = null
+    private var tabBar: LinearLayout? = null
+    private var content: android.widget.FrameLayout? = null
+    private var current = "mon"
+    private val tabViews = HashMap<String, View>()
+    private val tabButtons = HashMap<String, Button>()
     private var padL = 0; private var padT = 0; private var padR = 0; private var padB = 0
 
-    /** Settings: the overlay controls and the permissions, on their own screen, reached from the front page. */
-    private fun openSettings() {
-        val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL
-        root.setPadding(dp(14), dp(20), dp(14), dp(24))
-        val head = TextView(this); head.text = tr("Settings"); mono(head, 30f, RED, true); head.letterSpacing = 0.08f
-        root.addView(head)
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
-        root.addView(btn("Show overlay over other apps") { startOverlay() })
-        root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
-        val styleBtn = btn("Overlay style: " + STYLES[prefs().getInt("style", 0).coerceIn(0, STYLES.size - 1)].name) {}
-        styleBtn.setOnClickListener {
-            val p = prefs(); val n = (p.getInt("style", 0) + 1) % STYLES.size
-            p.edit().putInt("style", n).apply(); styleBtn.text = (tr("Overlay style: ") + STYLES[n].name).uppercase()
-            if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
+    /** One destination on screen at a time. The tab is built the first time it is opened, then kept. */
+    private fun showTab(id: String) {
+        val view = tabViews.getOrPut(id) { buildTab(id) }
+        content?.removeAllViews(); content?.addView(view)
+        current = id
+        for ((key, b) in tabButtons) {
+            val on = key == id
+            val bg = GradientDrawable(); bg.setColor(if (on) RED else CARD)
+            bg.setStroke(dp(1), if (on) RED else Color.parseColor("#2C2C32")); b.background = bg
+            b.setTextColor(if (on) Color.parseColor("#140604") else MUTE)
         }
-        root.addView(styleBtn)
-        val ivs = longArrayOf(1000, 2000, 5000)
-        fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
-        val ivBtn = btn(ivText()) {}
-        ivBtn.setOnClickListener {
-            val p = prefs(); val cur = p.getLong("interval", 2000L)
-            p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
-        }
-        root.addView(ivBtn)
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
-        val pc = panel(); title(pc, "Permissions"); root.addView(pc)
-        buildRows()
-        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
-        // Said once, where a person can find it, instead of a paragraph on the front page: what Android genuinely
-        // does not give an app, and that nothing here is estimated to fill the gap.
-        val pc2 = panel(); title(pc2, "What Android hides"); root.addView(pc2)
-        val note = TextView(this); mono(note, 11f, MUTE)
-        note.text = tr("Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.")
-        pc2.addView(note)
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
-        root.addView(btn("Back") { closeSettings() })
-        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
-        sc.setOnApplyWindowInsetsListener { v, insets -> v.setPadding(padL, padT, padR, padB); insets }
-        settingsView = sc
-        setContentView(sc)
-        refreshPerms()
+        if (id == "perms") { buildRows(); refreshPerms() }
     }
 
-    private fun closeSettings() {
-        settingsView = null
-        frontView?.let { setContentView(it) }
+    /** A tab body: a scrolling column with the app's own margins, so every destination starts in the same place. */
+    private fun tabScroll(build: (LinearLayout) -> Unit): View {
+        val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL
+        root.setPadding(dp(14), dp(6), dp(14), dp(28))
+        build(root)
+        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
+        return sc
+    }
+
+    private fun buildTab(id: String): View = when (id) {
+        "mon" -> tabScroll { root ->
+            val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
+            val cpu = card("Processor", "Chip", "CPU cores", "CPU load", "CPU clock", "Thermal state", "Thermal load"); gauge(cpu, "therm", "THERMAL LOAD / THROTTLE LIMIT"); root.addView(cpu)
+            val mem = card("Memory and storage", "RAM used", "Storage used"); gauge(mem, "ram", "RAM"); gauge(mem, "sto", "STORAGE"); root.addView(mem)
+            root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
+            root.addView(card("Display", "Refresh rate", "Resolution"))
+            root.addView(card("Foreground app", "Front app"))
+        }
+        "ctl" -> tabScroll { root ->
+            val c = panel(); title(c, "What this phone reports"); root.addView(c)
+            val note = TextView(this); mono(note, 11f, MUTE)
+            note.text = tr("Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.")
+            c.addView(note)
+            val c2 = panel(); title(c2, "Control"); root.addView(c2)
+            val note2 = TextView(this); mono(note2, 11f, MUTE)
+            note2.text = tr("A phone has no GPU power limit and no clock lock, so those stay on the desktop.")
+            c2.addView(note2)
+        }
+        "fps" -> tabScroll { root ->
+            root.addView(btn("Show overlay over other apps") { startOverlay() })
+            root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
+            val styleBtn = btn("Overlay style: " + STYLES[prefs().getInt("style", 0).coerceIn(0, STYLES.size - 1)].name) {}
+            styleBtn.setOnClickListener {
+                val p = prefs(); val n = (p.getInt("style", 0) + 1) % STYLES.size
+                p.edit().putInt("style", n).apply(); styleBtn.text = (tr("Overlay style: ") + STYLES[n].name).uppercase()
+                if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
+            }
+            root.addView(styleBtn)
+            val ivs = longArrayOf(1000, 2000, 5000)
+            fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
+            val ivBtn = btn(ivText()) {}
+            ivBtn.setOnClickListener {
+                val p = prefs(); val cur = p.getLong("interval", 2000L)
+                p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
+            }
+            root.addView(ivBtn)
+        }
+        "bench" -> tabScroll { root ->
+            val c = panel(); title(c, "Benchmark"); root.addView(c)
+            val note = TextView(this); mono(note, 11f, MUTE)
+            note.text = tr("Not built on the phone yet.")
+            c.addView(note)
+        }
+        "prof" -> tabScroll { root ->
+            val c = panel(); title(c, "Profiles"); root.addView(c)
+            val note = TextView(this); mono(note, 11f, MUTE)
+            note.text = tr("Not built on the phone yet.")
+            c.addView(note)
+        }
+        "games" -> tabScroll { root ->
+            val c = panel(); title(c, "Games"); root.addView(c)
+            val note = TextView(this); mono(note, 11f, MUTE)
+            note.text = tr("Not built on the phone yet.")
+            c.addView(note)
+        }
+        "perms" -> tabScroll { root ->
+            buildRows()
+            val pc = panel(); title(pc, "Permissions"); root.addView(pc)
+            for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
+        }
+        else -> tabScroll { root ->
+            val c = panel(); title(c, id); root.addView(c)
+        }
     }
 
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (settingsView != null) { closeSettings(); return }
+        if (current != "mon") { showTab("mon"); return }
         super.onBackPressed()
     }
 

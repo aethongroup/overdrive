@@ -48,7 +48,13 @@ def load_tm():
 
 
 def save_tm(tm):
-    json.dump(tm, open(os.path.join(HERE, "tm.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Written to a neighbour and moved into place: a run killed mid-write must not leave a truncated translation
+    # memory behind, which is what a plain overwrite did when the batch was interrupted.
+    path = os.path.join(HERE, "tm.json")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(tm, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
 
 
 def run_language(lang, keys, tm, log):
