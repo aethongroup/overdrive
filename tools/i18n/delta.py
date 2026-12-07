@@ -22,10 +22,14 @@ TM = os.path.join(HERE, "tm.json")
 
 
 def existing():
+    """The three surfaces as they stand. The Android tables are keyed by the Kotlin object name (DE, ZH_CN),
+    not by the language code the rest of the pipeline uses, so the map between the two is kept here."""
     en, web = i18nlib.load_web()
     _, desk, _ = i18nlib.load_desktop()
     _, andr, _ = i18nlib.load_android()
-    return {"web": web, "desktop": desk, "android": andr}
+    names = i18nlib.android_name_by_tag(open(i18nlib.ANDROID, encoding="utf-8").read())
+    android = {code: andr.get(name) or {} for code, name in names.items()}
+    return {"web": web, "desktop": desk, "android": android}
 
 
 def main():
@@ -43,7 +47,10 @@ def main():
         row = {"lang": lang, "written": {}, "missing": {}}
         for surface in ("web", "desktop", "android"):
             table = have[surface].get(lang) or {}
-            gap = [k for k in keys[surface] if k not in table]
+            # A gap already written down in exceptions.json is deliberate and dated; it is not a missing
+            # translation and it must not stop the new strings beside it from being written.
+            gap = [k for k in keys[surface]
+                   if k not in table and not i18nlib.excepted(surface, lang, k)]
             if not gap:
                 continue
             answers = {}
@@ -57,10 +64,10 @@ def main():
             if surface == "web":
                 regen.write_web(lang, answers)
             elif surface == "desktop":
-                regen.write_desktop(lang, answers, allowed["desktop"])
+                regen.write_desktop(lang, answers, set(keys["desktop"]))
             else:
                 tag = lang
-                regen.write_android(tag, answers, allowed["android"])
+                regen.write_android(tag, answers, set(keys["android"]))
             row["written"][surface] = len(answers)
         out.append(row)
         print(lang, row["written"], "missing" if row["missing"] else "", flush=True)
