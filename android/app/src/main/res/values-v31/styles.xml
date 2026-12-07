@@ -5,14 +5,17 @@
         <item name="android:navigationBarColor">#0E0E10</item>
         <item name="android:colorAccent">#FF3B30</item>
     </style>
-    <!-- Android 12+ draws the starting window itself. It is made the same picture as the app's first frame:
-         #0E0E10, and the mark at 29.6% of the short side, centred. The icon is our own drawable, so it is sized
-         from the screen rather than from a fixed dp value - a fixed size is exact on one screen shape only and
-         shows as a step on every other. No icon background colour: that would mask and shrink the mark. -->
+    <!-- Android 12+ draws the starting window itself. These items live under SplashTheme because that is the theme the
+         manifest applies to the launch activity (android:theme="@style/SplashTheme" on .MainActivity); under any other
+         name they would be dead, which is the fault the opening package carried. Same parent as the pre-12 theme, and
+         the activity switches to OdTheme in onCreate before it draws, so nothing here can sit behind the live content.
+         The icon is the package's 288 dp canvas with the mark at 0.29 of it: 83 dp of ink on a 390 dp phone, the same
+         size the app's own first frame draws. No icon background colour - that would mask and shrink the mark. -->
     <style name="SplashTheme" parent="@style/OdTheme">
         <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:colorBackground">@color/splash_bg</item>
         <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_mark</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
         <item name="android:windowSplashScreenAnimationDuration">0</item>
     </style>
 </resources>

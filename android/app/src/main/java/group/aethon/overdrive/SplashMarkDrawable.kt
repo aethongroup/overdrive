@@ -18,26 +18,29 @@ import android.util.AttributeSet
  * hand-over. Here the mark is computed from the screen's short side with the same 29.6% rule the page and OpenView
  * use, so the starting window and the app's first frame are the same picture on any screen shape.
  *
- * The mark itself is geometry, not a bitmap. At 288 dp on a 4x screen the starting-window icon slot wants about 460 px
- * of ink and the shipped render tops out at 370, so a bitmap there would have been an upscale.
+ * The mark is geometry, not a bitmap: a fixed dp size would be exact on one screen and wrong on the others, and a
+ * bitmap would be resampled at whatever the window happens to be. The box is the only number that matters.
+ *
+ * This is the pre-Android-12 starting window. On 12 and above the platform draws the system splash in its own 288 dp
+ * box and @drawable/splash_icon is used instead; see res/values-v31/styles.xml.
  */
 class SplashMarkDrawable(ctx: Context, attrs: AttributeSet?) : Drawable() {
     private val fill = Paint().apply { color = Color.parseColor("#0E0E10") }
     private val dm = ctx.resources.displayMetrics
     private val mark: Drawable? = try { ctx.getDrawable(R.drawable.splash_mark_vector) } catch (e: Throwable) { null }
-    private val shortSide = Math.min(dm.widthPixels, dm.heightPixels).toFloat()
 
     override fun draw(c: Canvas) {
         c.drawRect(bounds, fill)
         val m = mark ?: return
-        // The mark's box is 29.6% of the short side, exactly as OpenView measures it, so the starting window and the
-        // app's first frame are the same picture. The box is the 510 x 396 canvas the mark was drawn on, so the ink
-        // lands where the render's ink lands: 0.214 of the short side across.
-        val boxW = shortSide * 0.296f
-        val boxH = boxW * 396f / 510f
+        // A square box of 29.6% of the window's shorter side, exactly as the page and OpenView measure it, and the mark
+        // contained in it and never stretched: the same rule on every screen, so the hand-over cannot be seen as a
+        // step. Measured from the window, not the display, so a window that is not full screen is still right. The box
+        // is the 510 x 396 canvas the mark was drawn on, so the ink lands where the render's ink lands: 0.214 across.
+        val box = Math.round(Math.min(bounds.width(), bounds.height()) * 0.296f)
+        val scale = Math.min(box / 510f, box / 396f)
+        val w = 510f * scale; val h = 396f * scale
         val cx = bounds.exactCenterX(); val cy = bounds.exactCenterY()
-        m.setBounds(Math.round(cx - boxW / 2f), Math.round(cy - boxH / 2f),
-                Math.round(cx + boxW / 2f), Math.round(cy + boxH / 2f))
+        m.setBounds(Math.round(cx - w / 2f), Math.round(cy - h / 2f), Math.round(cx + w / 2f), Math.round(cy + h / 2f))
         m.draw(c)
     }
 
