@@ -737,6 +737,318 @@
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "it",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "Wi-Fi",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Camera",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "nl",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "es",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "es",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "CHARGE",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Contacts",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Notifications",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Styles (",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "Wi-Fi",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Allowed",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Applying...",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Assign",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "CHARGE",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Calculating",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Display",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Health",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Launch",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Maximize",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sv",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Position",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Processor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Wi-Fi",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
   }
  ]
 }

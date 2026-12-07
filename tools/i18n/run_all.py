@@ -92,7 +92,7 @@ def run_language(lang, keys, tm, log):
             if fixed != back:
                 edge += 1
             reasons = i18nlib.validate(lang, source, fixed)
-            one_word = " " not in source.strip() and len(source.strip()) <= 24
+            one_word = len(source.split()) <= 3 and len(source.strip()) <= 24   # a short fragment, not a sentence
             if reasons and reasons == ["echo"] and one_word:
                 have[source] = fixed          # the same word in this language: recorded as a gap, not English
                 for surface in surfaces_for(source, keys):
@@ -109,6 +109,22 @@ def run_language(lang, keys, tm, log):
         save_tm(tm)
 
     todo = [k for k in wanted if k not in have]
+    # The paragraph split: a long string whose marker moved is sent as two or three shorter pieces in one
+    # request and rejoined. The length is what moves the marker, so cutting the length settles the class.
+    split_fixed = []
+    for source in list(todo):
+        if len(source) < 60:
+            continue
+        back, why = gtx.translate_split(lang, source)
+        if back is None:
+            why_by[source] = why
+            continue
+        have[source] = back
+        split_fixed.append(source)
+    tm[lang] = have
+    save_tm(tm)
+    todo = [k for k in wanted if k not in have]
+
     # Third pass: a string that survived two batch attempts is sent on its own, because in a batch something
     # beside it can still shift a marker. It is one request per stubborn string, and there are usually none.
     for source in list(todo):
@@ -126,7 +142,7 @@ def run_language(lang, keys, tm, log):
             why_by[source] = "name-translated " + ",".join(lost)
             continue
         reasons = i18nlib.validate(lang, source, back)
-        if reasons and not (reasons == ["echo"] and " " not in source.strip()):
+        if reasons and not (reasons == ["echo"] and len(source.split()) <= 3 and len(source.strip()) <= 24):
             why_by[source] = ",".join(reasons)
             continue
         have[source] = back
@@ -156,7 +172,7 @@ def run_language(lang, keys, tm, log):
                           "--answers", path, "--write"], capture_output=True, text=True)
     wrote = "every one matches" in (out.stdout or "")
     return {"lang": lang, "strings": len(wanted), "translated": len(answers), "pending": False,
-            "written": wrote, "edge_space_restored": edge,
+            "written": wrote, "edge_space_restored": edge, "split": len(split_fixed),
             "requests": gtx.STATS["calls"] - before["calls"],
             "throttled_429": gtx.STATS["throttled"] - before["throttled"],
             "regen_tail": (out.stdout or "").strip().split("\n")[-1][:120]}

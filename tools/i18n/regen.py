@@ -143,13 +143,13 @@ def main():
         print(f"  MISSING {len(missing)}: {missing[:5]}")
     if excepted_missing:
         print(f"  {len(excepted_missing)} string(s) stay in English because the gap is recorded: {excepted_missing[:5]}")
-    # An echo is normally the model failing. It is the right answer in one case: a short single word
-    # whose German form is the same word (Name, Normal, Offline, Position). That is a gap the gate
+    # An echo is normally the model failing. It is the right answer in one case: a short fragment
+    # whose form is the same words (Name, Normal, Offline, Position; "Styles (", "max MHz"). That is a gap the gate
     # counts, so it is only accepted when it is already written down in exceptions.json for every
     # surface that carries the key. Nothing is waved through silently.
     excepted_echo = sorted(
         k for k, r in refused.items()
-        if r == ["echo"] and " " not in k.strip() and len(k.strip()) <= 24
+        if r == ["echo"] and len(k.split()) <= 3 and len(k.strip()) <= 24
         and all(i18nlib.excepted(surface, lang, k)
                 for surface in ("web", "desktop", "android") if k in keys[surface]))
     for k in excepted_echo:

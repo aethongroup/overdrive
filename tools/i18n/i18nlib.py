@@ -257,7 +257,11 @@ SCRIPT_RANGES = {
     "KANA": [(0x3040, 0x30FF)],
 }
 PLACEHOLDER = re.compile(r"%\d*\$?[sd]|\{\w+\}|<\w+/?>|\$\{\w+\}")
-MARKERS = re.compile(r"\b(TODO|TBD|FIXME|undefined|null|XXX)\b", re.I)
+# A leftover code marker is upper case. Matching case-insensitively refused a Spanish sentence for the word
+# "todo" ("for everything") and would refuse a German "null" for zero, so the marker list is case-sensitive.
+MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX)\b")
+# A code token the source itself carries has to survive; one the source does not carry proves nothing.
+CODE_TOKENS = re.compile(r"\b(undefined|null|NaN)\b")
 
 
 def script_chars(text, scripts):
@@ -337,6 +341,10 @@ def validate(lang, source, target):
         bad.append("control-char")
     if MARKERS.search(target):
         bad.append("marker")
+    for token in CODE_TOKENS.findall(source):
+        if token not in target:
+            bad.append("code-token-dropped:" + token)
+            break
     if sorted(PLACEHOLDER.findall(source)) != sorted(PLACEHOLDER.findall(target)):
         bad.append("placeholder-set")
     script = SCRIPTS.get(lang)

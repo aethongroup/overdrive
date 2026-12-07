@@ -601,7 +601,8 @@
   "Monitor": "Monitorear",
   "NVIDIA + admin": "NVIDIA + administrador",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android oculta la carga de la CPU, los relojes por núcleo y los datos de la GPU de las aplicaciones en la mayoría de los teléfonos, por lo que dicen Oculto por Android. Aquí no se estima nada. La velocidad del enlace es la cifra que informa la red, no una prueba de velocidad. Las lecturas de almacenamiento no necesitan permiso. FPS de otras aplicaciones no está disponible en Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows los controla en su propia Configuración. REDLINE no puede cambiarlos por sí mismo. Abra la configuración, cámbiela y luego presione Actualizar. Permitido o Denegado se muestra sólo cuando Windows lo informa; de lo contrario dice No informado."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows los controla en su propia Configuración. REDLINE no puede cambiarlos por sí mismo. Abra la configuración, cámbiela y luego presione Actualizar. Permitido o Denegado se muestra sólo cuando Windows lo informa; de lo contrario dice No informado.",
+  "Record a CSV of FPS, temperatures, load and power. Hotkeys for everything.": "Graba un CSV de FPS, temperaturas, carga y potencia. Teclas de acceso rápido para todo."
  },
  "fr": {
   " s (longer saves battery)": " s (économise plus la batterie)",
@@ -902,7 +903,8 @@
   "to": "à",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android masque la charge du processeur, les horloges par cœur et les données GPU des applications sur la plupart des téléphones, donc ceux-ci disent Caché par Android. Rien ici n'est estimé. La vitesse de la liaison est le chiffre rapporté par le réseau, et non un test de vitesse. Les lectures de stockage ne nécessitent aucune autorisation. Les FPS d'autres applications ne sont pas disponibles sur Android.",
   "REDLINE overlay is on": "La superposition REDLINE est activée",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows les contrôle dans ses propres paramètres. REDLINE ne peut pas les changer lui-même. Ouvrez le paramètre, modifiez-le, puis appuyez sur Actualiser. Autorisé ou Refusé s'affiche uniquement là où Windows le signale ; sinon, il est indiqué Non signalé."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows les contrôle dans ses propres paramètres. REDLINE ne peut pas les changer lui-même. Ouvrez le paramètre, modifiez-le, puis appuyez sur Actualiser. Autorisé ou Refusé s'affiche uniquement là où Windows le signale ; sinon, il est indiqué Non signalé.",
+  "Styles (": "Styles ("
  },
  "it": {
   " s (longer saves battery)": " s (risparmia più batteria)",
@@ -1203,7 +1205,8 @@
   "overlay": "sovrapposizione",
   "to": "a",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android nasconde il carico della CPU, gli orologi per core e i dati della GPU dalle app sulla maggior parte dei telefoni, quindi quelli dicono Nascosto da Android. Niente qui è stimato. La velocità del collegamento è il valore riportato dalla rete, non un test di velocità. Le letture della memoria non necessitano di autorizzazione. Gli FPS di altre app non sono disponibili su Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows li controlla nelle proprie Impostazioni. REDLINE non può cambiarli da solo. Apri l'impostazione, modificala, quindi premi Aggiorna. Consentito o Negato viene visualizzato solo dove Windows lo segnala; altrimenti dice Non segnalato."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows li controlla nelle proprie Impostazioni. REDLINE non può cambiarli da solo. Apri l'impostazione, modificala, quindi premi Aggiorna. Consentito o Negato viene visualizzato solo dove Windows lo segnala; altrimenti dice Non segnalato.",
+  "REDLINE Android app": "Applicazione Android REDLINE"
  },
  "pt": {
   " s (longer saves battery)": " s (economiza mais bateria)",
@@ -1806,7 +1809,8 @@
   "overlay": "overlay",
   "to": "aan",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android verbergt CPU-belasting, kloksnelheden per core en GPU-gegevens van apps op de meeste telefoons, dus die zeggen Hidden by Android. Hier wordt niets geschat. De verbindingssnelheid is het cijfer dat het netwerk rapporteert, geen snelheidstest. Voor opslagmetingen is geen toestemming vereist. FPS van andere apps is niet beschikbaar op Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows beheert deze in zijn eigen instellingen. REDLINE kan ze niet zelf omschakelen. Open de instelling, wijzig deze en druk vervolgens op Vernieuwen. Toegestaan ​​of Geweigerd wordt alleen weergegeven als Windows dit meldt; anders staat er Niet gerapporteerd."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows beheert deze in zijn eigen instellingen. REDLINE kan ze niet zelf omschakelen. Open de instelling, wijzig deze en druk vervolgens op Vernieuwen. Toegestaan ​​of Geweigerd wordt alleen weergegeven als Windows dit meldt; anders staat er Niet gerapporteerd.",
+  "REDLINE Android app": "REDLINE Android-app"
  },
  "sv": {
   " s (longer saves battery)": " s (sparar batteri längre)",
@@ -2103,6 +2107,11 @@
   "GPU power limit": "GPU-effektgräns",
   "If sensors exist": "Om det finns sensorer",
   "Installer .exe": "Installationsprogrammet .exe",
-  "NOT REPORTED": "EJ RAPPORTERAD"
+  "NOT REPORTED": "EJ RAPPORTERAD",
+  "REDLINE Android app": "REDLINE Android-app",
+  "CPU temp": "CPU-temp",
+  "GPU temp": "GPU-temp",
+  "NVIDIA + admin": "NVIDIA + admin",
+  "max MHz": "max MHz"
  }
 }

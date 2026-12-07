@@ -198,6 +198,79 @@ def settle(source, line, held, span):
     return i18nlib.restore_edge_space(source, back), None
 
 
+SENTENCE_END = re.compile(r"(?<=[.!?;:])\s+")
+
+
+def split_source(text, limit=90, most=4):
+    """Cut a long paragraph into at most `most` pieces at sentence boundaries, each near `limit` characters.
+
+    A marker that comes back in the wrong place inside a 300-character line is a property of the line's
+    length, not of the language: gtx reorders a long paragraph's clauses and the name travels with them.
+    Two or three shorter lines do not reorder, so splitting settles the class instead of retrying it.
+    """
+    text = text.strip()
+    if len(text) <= limit:
+        return [text]
+    sentences = [x for x in SENTENCE_END.split(text) if x]
+    if len(sentences) < 2:
+        return [text]                                   # one long clause: nothing safe to cut at
+    n = min(most, max(2, -(-len(text) // limit)))     # enough pieces that none has to carry a long tail
+    target = len(text) / n
+    pieces, current = [], ""
+    for sentence in sentences:
+        # Push only while there is room for the pieces still to come, so a long sentence cannot add a fourth.
+        ready = len(current) + 1 + len(sentence) > limit or len(current) >= target
+        if current and ready and len(pieces) < n - 1:
+            pieces.append(current)
+            current = sentence
+        else:
+            current = (current + " " + sentence).strip()
+    if current:
+        pieces.append(current)
+    # A five-character tail is not a piece: it would be translated with no context at all. Fold it back.
+    merged = []
+    for piece in pieces:
+        if merged and len(piece) < 20:
+            merged[-1] = merged[-1] + " " + piece
+        elif merged and len(merged[-1]) < 20:
+            merged[-1] = merged[-1] + " " + piece
+        else:
+            merged.append(piece)
+    return merged if 1 < len(merged) <= most else [text]
+
+
+def translate_split(tl, source, tries=2):
+    """Translate a long string as two or three pieces in one request and rejoin them.
+
+    Returns (answer, None) or (None, reason). The joined answer still has to pass the same validate as every
+    other answer, so a split cannot smuggle in a dropped name or a lost number.
+    """
+    pieces = split_source(source)
+    if len(pieces) < 2:
+        return None, "no-split"
+    last = None
+    for _ in range(tries):
+        result, err = translate_batch(tl, pieces)
+        if result is None:
+            last = "split batch failed: " + str(err)
+            continue
+        lines, held, owners = result
+        out = []
+        for i, piece in enumerate(pieces):
+            back, why = settle(piece, lines[i], held, owners[i])
+            if back is None:
+                last = "split piece %d %s" % (i, why)
+                break
+            out.append(back.strip())
+        else:
+            joined = i18nlib.restore_edge_space(source, " ".join(out))
+            reasons = i18nlib.validate(tl, source, joined)
+            if reasons:
+                return None, "split " + ",".join(reasons)
+            return joined, None
+    return None, last or "split failed"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", required=True)
