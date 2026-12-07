@@ -197,7 +197,7 @@ function createWindow() {
 function openWindow() {
   if (!win || win.isDestroyed()) {
     createWindow(); winWanted = true;
-    if (winPainted) showWin(); else setTimeout(showWin, 2500);
+    if (winPainted) showWin(); else setTimeout(showWin, 10000);
     return;
   }
   if (win.isMinimized()) win.restore();
@@ -488,7 +488,11 @@ if (gotLock) app.whenReady().then(() => {
     // appearance and not a sequence. The user asked for this at 02:33: exactly one screen before the app.
     winWanted = true;
     if (winPainted) showWin();
-    else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
+    // Only as a last resort, and deliberately late. At 2.5 s this fired before a slow page's first paint and put a
+    // dark window on screen, which is the fault the whole opening screen exists to avoid: 0.8.21's own start sequence
+    // shows the window at 2.56 s and the page painting at 3.5 s. A person who waits sees nothing, which is not the same
+    // as seeing a black app.
+    else setTimeout(showWin, 10000);
   }
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();

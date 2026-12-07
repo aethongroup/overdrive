@@ -5,7 +5,7 @@ android {
     defaultConfig {
         applicationId = "group.aethon.overdrive"
         minSdk = 26; targetSdk = 34
-        versionCode = 35; versionName = "0.8.21"
+        versionCode = 36; versionName = "0.8.22"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
