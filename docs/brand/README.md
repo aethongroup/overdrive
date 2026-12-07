@@ -46,3 +46,25 @@ fraction so the hand-over cannot be seen as a step. REDLINE is **0.213 across** 
 Mapped into the Android 12+ 288 dp starting-window canvas, 0.213 x 390 dp = 83 dp of ink, which is **0.29 of the
 canvas**. A flat 0.40 was issued on 2026-12-07 and corrected the same night: 0.40 belongs to an app whose fraction is
 0.296, and REDLINE's is 0.213. Do not carry 0.40 to another product.
+
+## The Android starting window, and why our drawable is not the portfolio one
+
+The pre-Android-12 starting window is drawn by `SplashMarkDrawable.kt` in `group.aethon.overdrive`. It differs from
+the portfolio's `SplashMarkDrawable.java` in two ways, and both matter:
+
+1. **It can be constructed from XML, so the theme can name it.** It is referenced by `res/drawable/launch_mark.xml`
+   and that drawable is `SplashTheme`'s `windowBackground`, the theme `.MainActivity` declares. A drawable that needs
+   a constructor taking context, resource, colour and fraction cannot be set from a theme: calling
+   `getWindow().setBackgroundDrawable(...)` in `onCreate` happens after the system has already built the starting
+   window, so the person still sees whatever the theme painted first. A starting-window background has to be reachable
+   from the theme or it does not draw at all.
+2. **It draws geometry, not a bitmap.** The mark is the fitted vector, so nothing is resampled at whatever size the
+   window happens to be.
+
+It also measures the mark's box from the window's shorter side, not the display's, so a window that is not full screen
+is sized correctly too.
+
+On Android 12 and above none of this applies: the platform draws the system splash in its own 288 dp box and
+`@drawable/splash_icon` is used instead. Those items live under `SplashTheme`, the theme the manifest applies to
+`.MainActivity`. Under any other theme name they are dead and the old splash stays, which is a fault worth checking in
+every program that adopts this package.
