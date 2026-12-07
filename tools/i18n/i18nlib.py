@@ -308,6 +308,20 @@ def _unpinned(text):
     return out.strip()
 
 
+# A technical label that is the same words in the target language. Named here so the rule can be read and
+# reviewed, instead of "identical is always wrong", which refused correct output ("Min / Avg / Max" in
+# Frisian) and would still wave English prose through the moment a model echoed a whole sentence.
+ECHO_TOKENS = {"FPS", "GPU", "CPU", "RAM", "VRAM", "SSD", "HDD", "APK", "MHz", "GHz", "USB", "BIOS",
+               "UEFI", "ARM", "x86", "x64", "DirectX", "Vulkan", "OpenGL", "Wi-Fi", "Benchmark",
+               "Chip", "Overlay", "Min", "Avg", "Max"}
+
+
+def echo_allowed(english):
+    """True when every word of the string is one of the named technical tokens, so identical is correct."""
+    words = [w for w in re.split(r"[^0-9A-Za-z\u00c0-\u024f]+", english) if w]
+    return bool(words) and all(w in ECHO_TOKENS for w in words)
+
+
 def validate(lang, source, target):
     """Return a list of refusal reasons; empty means the pair is acceptable."""
     bad = []
@@ -317,6 +331,8 @@ def validate(lang, source, target):
         return ["unknown-language"]
     if not isinstance(target, str) or not target.strip():
         return ["empty"]
+    if target.strip() == source.strip() and echo_allowed(source):
+        return bad                                  # a label made only of named technical tokens
     if target.strip() == source.strip():
         bad.append("echo")
     elif len(_unpinned(source)) >= 12 and len(_unpinned(source).split()) >= 3 and _unpinned(source) in _unpinned(target):

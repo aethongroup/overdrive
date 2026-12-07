@@ -2712,7 +2712,8 @@
   "Quit REDLINE": "REDLINEን አቋርጥ",
   "Turn on 'Allow display over other apps' for REDLINE, then come back": "ለREDLINE 'በሌሎች መተግበሪያዎች ላይ እንዲታይ ፍቀድ' የሚለውን ያብሩ እና ይመለሱ",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows እነዚህን በራሱ ቅንብሮች ውስጥ ይቆጣጠራል። REDLINE ራሱ መቀየር አይችልም። ቅንብሩን ይክፈቱ፣ ይቀይሩት፣ ከዚያ አድስ የሚለውን ይጫኑ። የሚፈቀደው ወይም የሚከለከል Windows ሪፖርት ሲደረግ ብቻ ነው የሚታየው። አለበለዚያ አልተዘገበም ይላል.",
-  "Hidden by Android": "በ Android ተደብቋል"
+  "Hidden by Android": "በ Android ተደብቋል",
+  ".deb package": ".deb ጥቅል"
  },
  "az": {
   " s (longer saves battery)": " s (batareyanı daha uzun saxlayır)",
@@ -3314,7 +3315,8 @@
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android хавае нагрузку на працэсар, тактавую частату кожнага ядра і дадзеныя графічнага працэсара ад праграм на большасці тэлефонаў, таму яны кажуць \"Схавана Android\". Тут нічога не ацэньваецца. Хуткасць спасылкі - гэта лічба, якую паведамляе сетка, а не тэст хуткасці. Сховішча паказанняў не патрабуе дазволу. FPS іншых праграм недаступны на Android.",
   "No NVIDIA GPU with power control found on this PC.": "На гэтым ПК не знойдзены графічны працэсар NVIDIA з кантролем харчавання.",
   "REDLINE overlay is on": "Накладанне REDLINE уключана",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows кіруе гэтым у сваіх наладах. REDLINE не можа пераключаць іх самастойна. Адкрыйце наладу, змяніце яе і націсніце Абнавіць. Дазволена або Забаронена паказваецца толькі там, дзе Windows паведамляе пра гэта; у адваротным выпадку напісана Не паведамляецца."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows кіруе гэтым у сваіх наладах. REDLINE не можа пераключаць іх самастойна. Адкрыйце наладу, змяніце яе і націсніце Абнавіць. Дазволена або Забаронена паказваецца толькі там, дзе Windows паведамляе пра гэта; у адваротным выпадку напісана Не паведамляецца.",
+  "FPS Overlay": "FPS Overlay"
  },
  "bg": {
   " s (longer saves battery)": " s (по-дълго пести батерията)",
@@ -4818,7 +4820,8 @@
   "overlay": "sapaw",
   "to": "sa",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Gitago sa Android ang CPU load, per-core nga mga orasan ug data sa GPU gikan sa mga app sa kadaghanan nga mga telepono, mao nga giingon nga Gitago sa Android. Wala dinhi gibanabana. Ang katulin sa link mao ang numero nga gitaho sa network, dili usa ka pagsulay sa tulin. Ang mga pagbasa sa pagtipig wala magkinahanglan og pagtugot. Ang FPS sa ubang mga app dili magamit sa Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Gikontrol kini sa Windows sa kaugalingon nga Mga Setting. Ang REDLINE dili makabalhin sa ilang kaugalingon. Ablihi ang setting, usba kini, dayon pindota ang Refresh. Gitugotan o Gibalibaran gipakita lamang kung diin ang Windows nagtaho niini; kon dili kini nag-ingon Dili gitaho."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Gikontrol kini sa Windows sa kaugalingon nga Mga Setting. Ang REDLINE dili makabalhin sa ilang kaugalingon. Ablihi ang setting, usba kini, dayon pindota ang Refresh. Gitugotan o Gibalibaran gipakita lamang kung diin ang Windows nagtaho niini; kon dili kini nag-ingon Dili gitaho.",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "cs": {
   " s (longer saves battery)": " s (déle šetří baterii)",
@@ -7231,7 +7234,8 @@
   "to": "به",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android بار CPU، ساعت‌های هسته‌ای و داده‌های GPU را از برنامه‌های اکثر گوشی‌ها پنهان می‌کند، بنابراین آن‌ها می‌گویند Hidden by Android. هیچ چیزی در اینجا تخمین زده نمی شود. سرعت پیوند رقمی است که شبکه گزارش می دهد، نه یک آزمایش سرعت. خوانش های ذخیره سازی نیازی به مجوز ندارند. FPS سایر برنامه ها در Android در دسترس نیست.",
   "REDLINE overlay": "پوشش REDLINE",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows اینها را در تنظیمات خودش کنترل می‌کند. REDLINE خود نمی‌تواند آنها را تغییر دهد. تنظیمات را باز کنید، آن را تغییر دهید، سپس Refresh را فشار دهید. مجاز یا رد شده فقط در جایی نشان داده می شود که Windows آن را گزارش کند. در غیر این صورت می گوید گزارش نشده است."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows اینها را در تنظیمات خودش کنترل می‌کند. REDLINE خود نمی‌تواند آنها را تغییر دهد. تنظیمات را باز کنید، آن را تغییر دهید، سپس Refresh را فشار دهید. مجاز یا رد شده فقط در جایی نشان داده می شود که Windows آن را گزارش کند. در غیر این صورت می گوید گزارش نشده است.",
+  ".deb package": "بسته .deb"
  },
  "fi": {
   " s (longer saves battery)": " s (pidempään säästää akkua)",
@@ -7833,7 +7837,8 @@
   "overlay": "oerlêst",
   "to": "oan",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android ferberget CPU-lading, per-kearnklokken en GPU-gegevens fan apps op de measte tillefoans, dus dy sizze Hidden by Android. Hjir wurdt neat rûsd. Keppelingssnelheid is it figuer dat it netwurk rapporteart, gjin snelheidstest. Opslachlêzingen hawwe gjin tastimming nedich. FPS fan oare apps is net beskikber op Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows kontrolearret dizze yn har eigen ynstellings. REDLINE kin net wikselje se sels. Iepenje de ynstelling, feroarje it en druk dan op Ferfarskje. Tastien of wegere wurdt allinich werjûn wêr't Windows it rapportearret; oars stiet Net rapportearre."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows kontrolearret dizze yn har eigen ynstellings. REDLINE kin net wikselje se sels. Iepenje de ynstelling, feroarje it en druk dan op Ferfarskje. Tastien of wegere wurdt allinich werjûn wêr't Windows it rapportearret; oars stiet Net rapportearre.",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "ga": {
   " s (longer saves battery)": " s (sábhálann sé ceallraí níos faide)",
@@ -9942,7 +9947,8 @@
   "Turn on 'Allow display over other apps' for REDLINE, then come back": "REDLINE के लिए 'अन्य ऐप्स पर डिस्प्ले की अनुमति दें' चालू करें, फिर वापस आएं",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows इन्हें अपनी सेटिंग्स में नियंत्रित करता है। REDLINE उन्हें स्वयं स्विच नहीं किया जा सकता। सेटिंग खोलें, इसे बदलें, फिर रिफ्रेश दबाएँ। अनुमति या अस्वीकृत केवल वहीं दिखाया जाता है जहां Windows इसकी रिपोर्ट करता है; अन्यथा यह कहता है रिपोर्ट नहीं किया गया।",
   "Quit REDLINE": "REDLINE छोड़ें",
-  "Show REDLINE": "REDLINE दिखाएँ"
+  "Show REDLINE": "REDLINE दिखाएँ",
+  ".deb package": ".deb पैकेज"
  },
  "hr": {
   " s (longer saves battery)": " s (dulje štedi bateriju)",
@@ -14152,7 +14158,8 @@
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "ئەندرۆید باری سی پی یو و کاتژمێرەکانی هەر ناوەکی و داتاکانی جی پی یو لە ئەپەکانی زۆربەی مۆبایلەکان دەشارێتەوە، بۆیە ئەوانەی دەڵێن Hidden by Android. لێرەدا هیچ شتێک مەزەندە ناکرێت. خێرایی بەستەر ئەو ژمارەیەیە کە تۆڕەکە ڕاپۆرتی دەکات نەک تاقیکردنەوەی خێرایی. خوێندنەوەکانی هەڵگرتن پێویستیان بە مۆڵەت نییە. FPS ی ئەپەکانی تر لەسەر ئەندرۆید بەردەست نییە.",
   "Show REDLINE": "REDLINE پیشان بدە",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows ئەمانە لە ڕێکخستنەکانی خۆیدا کۆنتڕۆڵ دەکات. REDLINE ناتوانێت خۆی بگۆڕێت. ڕێکخستنەکە بکەرەوە، بیگۆڕە، پاشان Refresh بکە. ڕێگەپێدراو یان ڕەتکراوە تەنها لەو شوێنانە نیشان دەدرێت کە Windows ڕاپۆرتی دەکات؛ ئەگەرنا دەڵێت Not reported.",
-  "CHARGE": "بارگاوی"
+  "CHARGE": "بارگاوی",
+  "FPS Overlay": "FPS Overlay"
  },
  "ky": {
   " s (longer saves battery)": " с (батареяны көбүрөөк үнөмдөйт)",
@@ -14447,7 +14454,8 @@
   "No game detected yet. Start a game with the overlay on (PresentMon needed).": "Азырынча оюн табылган жок. Оюнду үстүнкү катмар менен баштаңыз (PresentMon керек).",
   "Show REDLINE": "REDLINE көрсөтүү",
   "Turn on 'Allow display over other apps' for REDLINE, then come back": "REDLINE үчүн 'Башка колдонмолордун үстүнөн дисплейге уруксат берүү' күйгүзүп, кайра келиңиз",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows буларды өзүнүн Орнотууларында көзөмөлдөйт. REDLINE аларды өзү алмаштыра албайт. Жөндөөнү ачып, аны өзгөртүп, андан соң Жаңыртуу баскычын басыңыз. Уруксат берилген же четке кагылгандар Windows кабарлаган жерде гана көрсөтүлөт; антпесе кабарланган жок деп айтылат."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows буларды өзүнүн Орнотууларында көзөмөлдөйт. REDLINE аларды өзү алмаштыра албайт. Жөндөөнү ачып, аны өзгөртүп, андан соң Жаңыртуу баскычын басыңыз. Уруксат берилген же четке кагылгандар Windows кабарлаган жерде гана көрсөтүлөт; антпесе кабарланган жок деп айтылат.",
+  "Overlay": "Overlay"
  },
  "la": {
   " s (longer saves battery)": " s (iam servat altilium)",
@@ -14746,7 +14754,8 @@
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows has in Occasus suo moderatur. REDLINE eas ipsas commutare non potest. Aperi occasum, muta, preme Renova. Licitus vel negatus solum ostenditur ubi Fenestra nuntiat; aliter dicit Not auditur.",
   "Hotkeys: Ctrl+Shift+F show/hide overlay · Ctrl+Shift+T next style · Ctrl+Shift+M move mode · Ctrl+Shift+L start/stop log. FPS, lows and the frame-time graph need PresentMon and a running game; without it they show n/a.": "Hotkeys: Ctrl+Shift+F ostendo/hide obduco · Ctrl+Shift+T iuxta stilum · Ctrl+Shift+M modum movent · Ctrl+Shift+L initium/desine stipes. Etiam eget elementum felis, eget elementum cursus PresentMon et ludus cursus; sine qua ostendunt n/a.",
   "Default home app: REDLINE": "Default in domum suam app: REDLINE",
-  "REDLINE Android permissions": "REDLINE Android permissiones"
+  "REDLINE Android permissions": "REDLINE Android permissiones",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "lb": {
   " s (longer saves battery)": " s (méi spuert Batterie)",
@@ -16251,7 +16260,8 @@
   "to": "ho",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android dia manafina ny enta-mavesatra CPU, famantaranandro isaky ny fototra ary angona GPU amin'ny fampiharana amin'ny ankamaroan'ny telefaona, ka hoy ireo hoe Hidden by Android. Tsy misy tombana eto. Ny hafainganam-pandehan'ny rohy dia ny tarehimarika taterin'ny tambajotra fa tsy fitsapana hafainganam-pandeha. Tsy mila alalana ny famakiana fitahirizana. FPS amin'ny fampiharana hafa dia tsy hita amin'ny Android.",
   "Find REDLINE in the list and turn it on, then come back": "Mitadiava REDLINE ao amin'ny lisitra ary velomy izany, dia miverena",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows no mifehy azy ireo amin'ny Settings azy manokana. REDLINE dia tsy afaka manova azy ireo. Sokafy ny fanovana, ovay, ary tsindrio ny Refresh. Navela na nolavina dia tsy aseho afa-tsy amin'ny Windows mitatitra izany; raha tsy izany dia milaza hoe Tsy notaterina."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows no mifehy azy ireo amin'ny Settings azy manokana. REDLINE dia tsy afaka manova azy ireo. Sokafy ny fanovana, ovay, ary tsindrio ny Refresh. Navela na nolavina dia tsy aseho afa-tsy amin'ny Windows mitatitra izany; raha tsy izany dia milaza hoe Tsy notaterina.",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "mk": {
   " s (longer saves battery)": " s (подолго заштедува батерија)",
@@ -18356,7 +18366,8 @@
   "Show REDLINE": "REDLINE ကိုပြပါ။",
   "Turn on 'Allow display over other apps' for REDLINE, then come back": "REDLINE အတွက် 'အခြားအက်ပ်များကို ပြသခွင့်ပြုပါ' ကိုဖွင့်ပါ၊ ထို့နောက်ပြန်လာပါ။",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows သည် ၎င်းတို့ကို ၎င်း၏ကိုယ်ပိုင် ဆက်တင်များတွင် ထိန်းချုပ်သည်။ REDLINE သည် ၎င်းတို့ကိုယ်တိုင် မပြောင်းနိုင်ပါ။ ဆက်တင်ကိုဖွင့်ပါ၊ ပြောင်းပါ၊ ထို့နောက် Refresh ကိုနှိပ်ပါ။ ခွင့်ပြုသည် သို့မဟုတ် ငြင်းဆိုခြင်းကို Windows က သတင်းပို့သည့်နေရာတွင်သာ ပြသထားသည်။ မဟုတ်ရင် Not Report လို့ပြောတယ်။",
-  "NVIDIA + admin": "NVIDIA + စီမံခန့်ခွဲသူ"
+  "NVIDIA + admin": "NVIDIA + စီမံခန့်ခွဲသူ",
+  "Installer .exe": "ထည့်သွင်းသူ .exe"
  },
  "ne": {
   " s (longer saves battery)": " s (लामो समयसम्म ब्याट्री बचत गर्छ)",
@@ -19255,7 +19266,8 @@
   "to": "ku",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android imabisa katundu wa CPU, mawotchi apakati ndi deta ya GPU kuchokera ku mapulogalamu a mafoni ambiri, kotero iwo amati Obisika ndi Android. Palibe chilichonse apa. Kuthamanga kwa maulalo ndi chiwerengero chomwe netiweki ikunena, osati kuyesa liwiro. Kuwerenga kosungirako sikufuna chilolezo. FPS ya mapulogalamu ena sapezeka pa Android.",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows imawongolera izi muzokonda zake. REDLINE siyingasinthe yokha. Tsegulani zoikamo, zisinthe, kenako dinani Refresh. Kuloledwa kapena Kukanidwa kumawonetsedwa kokha kumene Windows ikunena; mwinamwake akuti Not report.",
-  "by DATUM": "ndi DATUM"
+  "by DATUM": "ndi DATUM",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "pa": {
   " s (longer saves battery)": " s (ਲੰਬਾ ਸਮਾਂ ਬੈਟਰੀ ਬਚਾਉਂਦਾ ਹੈ)",
@@ -22569,7 +22581,8 @@
   "overlay": "ufiufi",
   "to": "ia",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "O lo'o natia e Android le uta CPU, uati ta'itasi ma fa'amaumauga GPU mai polokalame i luga o le tele o telefoni, o lea e fai mai natia e le Android. E leai se mea iinei e fuafuaina. O le saoasaoa o feso'ota'iga o le fuainumera lea o lo'o lipotia e feso'ota'iga, ae le o se su'ega saoasaoa. E le mana'omia se fa'atagaga o fa'amatalaga teuina. FPS o isi polokalame e le maua ile Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "E pulea e Windows ia mea i ana lava Seti. E le mafai e le REDLINE ona fesuia'i ia lava. Tatala le faʻatulagaga, sui, ona oomi lea o le Refresh. Fa'ataga po'o Fa'afiti e fa'aalia na'o le mea e lipotia ai e Windows; a leai e fai mai E lei lipotia."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "E pulea e Windows ia mea i ana lava Seti. E le mafai e le REDLINE ona fesuia'i ia lava. Tatala le faʻatulagaga, sui, ona oomi lea o le Refresh. Fa'ataga po'o Fa'afiti e fa'aalia na'o le mea e lipotia ai e Windows; a leai e fai mai E lei lipotia.",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "sn": {
   " s (longer saves battery)": " s (kurebesa bhatiri)",
@@ -22867,7 +22880,8 @@
   "to": "ku",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android inovanza CPU mutoro, per-core wachi uye GPU dhata kubva kuapps pamafoni mazhinji, saka avo vanoti Yakavanzwa neAroid. Hapana chinofungidzirwa pano. Kumhanyisa kwekubatanidza ndiyo nhamba inoshuma netiweki, kwete yekumhanyisa bvunzo. Kuverenga kwekuchengeta hakudi mvumo. FPS yemamwe maapplication haisi kuwanikwa paAndroid.",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows inodzora izvi mune zvayo Zvirongwa. REDLINE haikwanise kudzichinja pachayo. Vhura marongero, chinja, wobva wadzvanya Refresh. Inotenderwa kana Kurambwa inoratidzwa chete apo Windows inozvizivisa; zvikasadaro inoti Not report.",
-  "REDLINE FPS overlay tab": "REDLINE FPS pamusoro petabhu"
+  "REDLINE FPS overlay tab": "REDLINE FPS pamusoro petabhu",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "so": {
   " s (longer saves battery)": " s (batterigu waqti dheer ayuu kaydiyaa)",
@@ -23167,7 +23181,8 @@
   "overlay": "dulsaar",
   "to": "ku",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android waxa ay ka qarisaa culayska CPU, saacad kasta iyo xogta GPU-ga apps ku jira inta badan telefoonada, sidaa darteed kuwaa waxa ay yidhaahdaan Qarsoon by Android. Wax halkan laguma qiyaaso. Xawaaraha isku xidhku waa jaantuska shabakadu ka warbixiso, ee maaha imtixaan xawaarood. Akhriska kaydinta uma baahna fasax FPS ee abka kale lagama heli karo Android.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Daaqadaha ayaa kuwan ku maamula Settings u gaar ah. REDLINE lafteeda ma beddeli karto. Fur goobta, beddel, ka dibna taabo Refresh. La ogolyahay ama la diiday waxa lagu muujiyaa kaliya halka ay Windows ka warbixinayso; haddii kale waxay odhanaysaa Lama sheegin."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Daaqadaha ayaa kuwan ku maamula Settings u gaar ah. REDLINE lafteeda ma beddeli karto. Fur goobta, beddel, ka dibna taabo Refresh. La ogolyahay ama la diiday waxa lagu muujiyaa kaliya halka ay Windows ka warbixinayso; haddii kale waxay odhanaysaa Lama sheegin.",
+  ".deb package": ".deb xirmo"
  },
  "sq": {
   " s (longer saves battery)": " s (kurse më gjatë baterinë)",
@@ -23769,7 +23784,8 @@
   "overlay": "преклапање",
   "to": "да",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows их контролише у сопственим подешавањима. REDLINE не може сам да их промени. Отворите подешавање, промените га, а затим притисните Освежи. Дозвољено или одбијено се приказује само тамо где Windows то пријављује; иначе пише Није пријављено.",
-  "No NVIDIA GPU with power control found on this PC.": "На овом рачунару није пронађен NVIDIA ГПУ са контролом напајања."
+  "No NVIDIA GPU with power control found on this PC.": "На овом рачунару није пронађен NVIDIA ГПУ са контролом напајања.",
+  ".deb package": ".deb пакет"
  },
  "sw": {
   " s (longer saves battery)": " s (inaokoa betri tena)",
@@ -25572,7 +25588,8 @@
   "to": "sa",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Itinatago ng Android ang CPU load, per-core na orasan at data ng GPU mula sa mga app sa karamihan ng mga telepono, kaya sinasabi ng mga iyon na Hidden by Android. Walang tinatantya dito. Ang bilis ng link ay ang figure na iniulat ng network, hindi isang pagsubok sa bilis. Ang mga pagbabasa ng storage ay hindi nangangailangan ng pahintulot. FPS of other apps is not available on Android.",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows controls these in its own Settings. REDLINE cannot switch them itself. Buksan ang setting, baguhin ito, pagkatapos ay pindutin ang I-refresh. Ang Pinapayagan o Tinanggihan ay ipinapakita lamang kung saan iniulat ito ng Windows; kung hindi ay sinasabing Hindi iniulat.",
-  "REDLINE overlay is on": "Naka-on ang REDLINE overlay"
+  "REDLINE overlay is on": "Naka-on ang REDLINE overlay",
+  "Min / Avg / Max": "Min / Avg / Max"
  },
  "tr": {
   " s (longer saves battery)": " s (daha uzun süre pil tasarrufu sağlar)",
@@ -26174,7 +26191,8 @@
   "to": "до",
   "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.": "Android приховує навантаження ЦП, тактову частоту кожного ядра та дані графічного процесора від додатків на більшості телефонів, тому вони кажуть «Приховано Android». Тут нічого не оцінюється. Швидкість з’єднання – це цифра, яку повідомляє мережа, а не тест швидкості. Зчитування пам’яті не потребує дозволу. FPS інших програм недоступний на Android.",
   "No NVIDIA GPU with power control found on this PC.": "На цьому ПК не знайдено графічного процесора NVIDIA з керуванням живленням.",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows керує ними у власних налаштуваннях. REDLINE не може перемикати їх самостійно. Відкрийте налаштування, змініть його та натисніть «Оновити». Дозволено або заборонено відображається лише там, де Windows повідомляє про це; інакше написано Не повідомляється."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows керує ними у власних налаштуваннях. REDLINE не може перемикати їх самостійно. Відкрийте налаштування, змініть його та натисніть «Оновити». Дозволено або заборонено відображається лише там, де Windows повідомляє про це; інакше написано Не повідомляється.",
+  "FPS Overlay": "FPS Overlay"
  },
  "ur": {
   " s (longer saves battery)": " s (زیادہ دیر تک بیٹری بچاتا ہے)",
