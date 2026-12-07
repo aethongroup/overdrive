@@ -15,7 +15,6 @@ import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
-import android.app.NotificationManager
 import android.app.AlarmManager
 import android.app.role.RoleManager
 import android.os.Bundle
@@ -192,13 +191,6 @@ class MainActivity : Activity() {
             requestPermissions(perms.filter { !granted(it) }.toTypedArray(), idx)
         })
     }
-    private fun specialRow(key: String, on: String, off: String, check: () -> Boolean, intent: () -> Intent) {
-        rows.add(Row(key, on, off, check) {
-            if (check()) { toast(tr("This is already on.")); return@Row }
-            toast(tr("Find REDLINE in the list and turn it on, then come back"))
-            try { startActivity(intent()) } catch (e: Exception) { try { openAppSettings() } catch (e2: Exception) { toast(tr("Open Settings and look for REDLINE")) } }
-        })
-    }
     private fun homeGranted(): Boolean {
         val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
@@ -217,9 +209,6 @@ class MainActivity : Activity() {
         rows.add(Row("overlay", "Display over apps allowed", "Allow display over apps", { overlayGranted() }) { askOverlay() })
         rows.add(Row("battery", "Battery optimisation off", "Keep alive: ignore battery limits", { batteryGranted() }) { askBattery() })
         rows.add(Row("usage", "Usage access allowed (shows front app)", "Allow usage access (shows front app)", { usageGranted() }) { askUsage() })
-        specialRow("nlist", "Notification access allowed", "Allow notification access",
-            { (Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: "").contains(packageName) },
-            { Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS) })
 
         rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }

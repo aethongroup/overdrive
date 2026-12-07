@@ -68,6 +68,8 @@ def main():
         for lang, table in langs.items():
             ident = 0
             for key in data["keys"]:
+                if i18nlib.invariant(key):
+                    continue   # brand name, file extension, unit: identical by design, English is correct
                 have = table.get(key)
                 if not have:
                     e = excepted(surface, lang, key)

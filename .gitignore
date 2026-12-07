@@ -4,3 +4,4 @@ vendor/PresentMon.exe
 out/
 *.jks
 *.keystore
+__pycache__/

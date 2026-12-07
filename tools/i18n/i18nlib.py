@@ -49,6 +49,30 @@ def load_web():
     return en, tables
 
 
+def _json_unesc(s):
+    return json.loads('"' + s + '"')
+
+
+def _kotlin_unesc(s):
+    out, i = [], 0
+    while i < len(s):
+        if s[i] == "\\" and i + 1 < len(s):
+            out.append({"n": "\n", "t": "\t", "\\": "\\", '"': '"', "$": "$"}.get(s[i + 1], s[i + 1]))
+            i += 2
+        else:
+            out.append(s[i])
+            i += 1
+    return "".join(out)
+
+
+def parse_json_pairs(body):
+    return {_json_unesc(k): _json_unesc(v) for k, v in PAIR.findall(body)}
+
+
+def parse_kotlin_pairs(body):
+    return {_kotlin_unesc(k): _kotlin_unesc(v) for k, v in KPAIR.findall(body)}
+
+
 DESKTOP_BLOCK = re.compile(r'\n("([A-Za-z_-]+)": \{)(.*?)\n\}', re.S)
 PAIR = re.compile(r'"((?:[^"\\]|\\.)*)":\s*"((?:[^"\\]|\\.)*)"')
 
@@ -59,7 +83,7 @@ def load_desktop():
     for m in DESKTOP_BLOCK.finditer(src):
         lang = m.group(2)
         body = m.group(3)
-        tables[lang] = {k: v for k, v in PAIR.findall(body)}
+        tables[lang] = parse_json_pairs(body)
         spans[lang] = (m.start(3), m.end(3))
     return src, tables, spans
 
@@ -78,7 +102,7 @@ def load_android():
     for m in ANDROID_BLOCK.finditer(src):
         name = m.group(2)
         body = m.group(3)
-        tables[name] = dict(KPAIR.findall(strip_kotlin_comments(body)))
+        tables[name] = parse_kotlin_pairs(strip_kotlin_comments(body))
         spans[name] = (m.start(3), m.end(3))
     return src, tables, spans
 
@@ -96,8 +120,33 @@ def android_universe(tables):
     return sorted(keys)
 
 
+DESKTOP_HTML = os.path.join(ROOT, "src", "ui", "index.html")
+
+
+def desktop_dom_strings():
+    """The strings the desktop engine will translate: text nodes and the attributes it rewrites.
+
+    The desktop has no English table - i18n.js translates whatever text is on the page - so a
+    string that was never added to i18n-data.js renders in English in every language. Reading
+    the page is the only way to see it.
+    """
+    import html as htmlmod
+    text = open(DESKTOP_HTML, encoding="utf-8").read()
+    text = re.sub(r"<script.*?</script>", "", text, flags=re.S)
+    text = re.sub(r"<style.*?</style>", "", text, flags=re.S)
+    found = re.findall(r">([^<>]+)<", text) + re.findall(r'(?:title|placeholder|aria-label|alt)="([^"]+)"', text)
+    out = set()
+    for t in found:
+        t = re.sub(r"\s+", " ", htmlmod.unescape(t)).strip()
+        if len(t) < 2 or re.fullmatch(r"[\d\s.,:%°+\-–—/×]+", t):
+            continue
+        out.add(t)
+    return out
+
+
 def desktop_universe(tables):
-    keys = set()
+    """Every key any table carries, plus every string the page itself shows."""
+    keys = set(desktop_dom_strings())
     for t in tables.values():
         keys |= set(t)
     return sorted(keys)
@@ -106,7 +155,8 @@ def desktop_universe(tables):
 # ---------------------------------------------------------------- gaps
 
 # Keys that are identical in every language on purpose.
-EXEMPT = {"Language / اللغة"}   # the language picker's bilingual tooltip, hardcoded in index.html
+EXEMPT = {"Language / اللغة",  # the language picker's bilingual tooltip, hardcoded in index.html
+          "°C", "n/a"}          # a unit and a placeholder for a missing reading
 
 
 def invariant(english):
@@ -271,7 +321,7 @@ def apply_desktop(changes, write):
 def load_desktop_from(src):
     tables, spans = {}, {}
     for m in DESKTOP_BLOCK.finditer(src):
-        tables[m.group(2)] = dict(PAIR.findall(m.group(3)))
+        tables[m.group(2)] = parse_json_pairs(m.group(3))
         spans[m.group(2)] = (m.start(3), m.end(3))
     return src, tables, spans
 
@@ -300,7 +350,7 @@ def apply_android(changes, write):
         inserts = []
         for key, val in pairs.items():
             kq, vq = _kotlin_escape(key), _kotlin_escape(val)
-            old = dict(KPAIR.findall(strip_kotlin_comments(body))).get(key)
+            old = parse_kotlin_pairs(strip_kotlin_comments(body)).get(key)
             if old is None:
                 inserts.append('        "{}" to "{}",\n'.format(kq, vq))
             else:

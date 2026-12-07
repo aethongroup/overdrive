@@ -30,9 +30,11 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity-alias>
-        <service android:name=".NotifAccess" android:exported="true" android:label="REDLINE" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
-        </service>
+        <!-- There was a NotificationListenerService here. It read nothing: the class was empty and no code
+             anywhere touched a notification. Its only effect was to make REDLINE appear in Android's
+             notification-access list so a row in the permissions screen could ask the user for access the app
+             never used. Asking for that is wrong whether or not Play Protect notices, and it is also what
+             blocks a browser install on his phone. Both the declaration and the row are gone. -->
         <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Floating on-screen system monitor drawn over other apps"/>
         </service>
