@@ -36,3 +36,21 @@ python3 tools/i18n/apply.py --batch answers.json --write       # write and read 
 ```
 
 Refusals, each with a test: Arabic (hand-written, never machine output), empty, echo, echo-prefix, replacement character, control character, `TODO`/`TBD`/`undefined`/`null`/`XXX`, placeholder-set mismatch, wrong script, mostly-latin, unknown language, already-translated.
+
+## The translation endpoint
+
+`regen.py --request` writes one file per chunk of 40; the endpoint takes those chunks as they are, one request each.
+
+- `POST https://aethon-translate.aethongroup.workers.dev/`, JSON only. Any other method is 405, and every path answers
+  the same way, so the root is the endpoint.
+- Header `x-aethon-key: <shared key>`. The key is the vault item "aethon-translate shared key": its username field is the
+  header name, its password field is the key. Read it with `vault write-file` and never print it. Without the header the
+  worker answers 403; with it and a wrong body, 400 with the missing field named.
+- Body `{"target_lang": "de", "strings": ["...", "..."]}`, at most 40 strings.
+- The answer names the model and gives one entry per string: `target`, `lang_guess`, and `rejected` with a reason. A
+  mixed answer is HTTP 207, not 200, so a client that only accepts 200 throws away every successful translation in it.
+
+The worker runs its own script and language gate. It refuses rather than guessing, which is why a run of 314 German
+strings came back with 280 translated and 34 refused: almost all single words or very short technical strings (`CPU`,
+`Android`, `Chip`, `Benchmark`) whose language cannot be detected from two or three letters. Those belong in the
+invariant list or an explicit exception, not in a retry loop.
