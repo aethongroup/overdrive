@@ -83,6 +83,17 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - run: cp android/app/build/outputs/apk/release/*.apk REDLINE-android.apk
+      - name: The update must not lose a permission the installed app has
+        run: |
+          set -e
+          # The repo manifest can fall behind the APK people already have, and
+          # Android installs a permission-reducing update without complaint.
+          BASE="$RUNNER_TEMP/baseline.apk"
+          curl -sSL -o "$BASE" https://aethon-dl.aethongroup.workers.dev/dl/redline/android
+          test -s "$BASE" || { echo "FAIL: the download route served no baseline APK"; exit 1; }
+          echo "baseline: $(stat -c%s "$BASE") bytes, sha256 $(sha256sum "$BASE" | cut -d' ' -f1)"
+          python3 tools/release/manifest-drift.py --new REDLINE-android.apk --baseline "$BASE" \
+            --label "REDLINE ${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with: { name: android, path: REDLINE-android.apk }
   release:
