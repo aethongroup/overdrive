@@ -1,0 +1,27 @@
+name: Web opening mark - how long the mark stays in the phone's browser
+# The site shows the same opening mark the desktop app shows. A starved headless browser held it for six seconds, which
+# says nothing about a phone, so this measures it on the emulator's own Chrome: one cold run (browser not running) and
+# one warm run (browser already on the page), recorded as video, with the moment the page content appears found frame by
+# frame afterwards. The videos are the evidence; a green run is not.
+on: workflow_dispatch
+jobs:
+  openmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash android/e2e/web-openmark.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: openmark-out, path: out }
