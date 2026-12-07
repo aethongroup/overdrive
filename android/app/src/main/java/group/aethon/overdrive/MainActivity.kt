@@ -235,6 +235,9 @@ class MainActivity : Activity() {
         // the live theme, so that mark never sits behind the content.
         setTheme(R.style.OdTheme)
         super.onCreate(s)
+        // A language chosen in the app wins over the device's, and is applied before anything is built so the whole
+        // screen comes up in it rather than half in one language and half in the other.
+        prefs().getString("lang", "")?.takeIf { it.isNotEmpty() }?.let { Tr.override(it) }
         Monitor.attach(this)   // one sampler for the whole app; a screen subscribes to it instead of owning it
         window.statusBarColor = BG; window.navigationBarColor = BG
         // The shell: a header, the tab bar, and one content area that swaps destinations. The order comes from
@@ -461,6 +464,7 @@ class MainActivity : Activity() {
             c.addView(note)
         }
         "perms" -> tabScroll { root ->
+            root.addView(btn(tr("Language") + ": " + langLabel()) { pickLanguage() })
             buildRows()
             val pc = panel(); title(pc, "Permissions"); root.addView(pc)
             for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
@@ -468,6 +472,27 @@ class MainActivity : Activity() {
         else -> tabScroll { root ->
             val c = panel(); title(c, id); root.addView(c)
         }
+    }
+
+    private fun langLabel(): String =
+        java.util.Locale.forLanguageTag(Tr.lang).getDisplayName(java.util.Locale.getDefault())
+
+    /** The site carries 97 languages and so does the app; this is where a person picks one without leaving it. */
+    private fun pickLanguage() {
+        // Every language the app carries, named in the language the app is showing. No separate "follow the
+        // device" entry: the device's own language is in the list, so choosing it is the same thing.
+        val codes = Tr.codes()
+        val labels = codes.map {
+            java.util.Locale.forLanguageTag(it).getDisplayName(java.util.Locale.getDefault())
+        }.toTypedArray()
+        android.app.AlertDialog.Builder(this)
+            .setTitle(tr("Language"))
+            .setItems(labels) { _, which ->
+                prefs().edit().putString("lang", codes[which]).apply()
+                Tr.override(codes[which])
+                recreate()
+            }
+            .show()
     }
 
     @Suppress("DEPRECATION")

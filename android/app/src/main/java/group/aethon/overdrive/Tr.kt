@@ -22,6 +22,12 @@ object Tr {
             return r
         }
 
+    /** A language chosen in the app wins over the device's; null goes back to following the device. */
+    fun override(code: String?) { resolved = code }
+
+    /** Every language this build carries, for the picker. "en" is the source, not a choice. */
+    fun codes(): List<String> = MAPS.keys.filter { it != "en" }.sorted()
+
     fun t(s: String): String = (MAPS[lang]?.get(s) ?: s)
 
     private val AR = mapOf(
@@ -37,6 +43,7 @@ object Tr {
         "Refresh rate" to "معدل التحديث", "Resolution" to "الدقة", "Front app" to "التطبيق الأمامي",
         "CHARGE" to "الشحن", "THERMAL LOAD / THROTTLE LIMIT" to "الحمل الحراري / حد الخنق", "RAM" to "الذاكرة", "STORAGE" to "التخزين",
         // what the phone does not do yet, said in one line rather than guessed at
+        "Language" to "اللغة",
         "Not built on the phone yet." to "لم يُبنَ على الهاتف بعد.",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "الهاتف لا يملك حدًا لطاقة كرت الرسوميات ولا قفلًا للتردد، لذا يبقى ذلك على الحاسوب.",
         // buttons and overlay controls
@@ -154,7 +161,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE la superposición está activada", "Open the app to turn it off" to "Abre la aplicación para apagarla.",
         "Turn off" to "Apagar", "Settings" to "Configuración",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un teléfono no tiene límite de potencia de GPU ni bloqueo de reloj, por lo que permanecen en el escritorio.",
-        "Not built on the phone yet." to "Aún no integrado en el teléfono."
+        "Not built on the phone yet." to "Aún no integrado en el teléfono.", "Language" to "Idioma"
     
     ) }
 
@@ -215,7 +222,7 @@ object Tr {
         "REDLINE overlay is on" to "La superposition REDLINE est activée", "Open the app to turn it off" to "Ouvrez l'application pour la désactiver",
         "Turn off" to "Éteindre", "Settings" to "Paramètres",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un téléphone n’a pas de limite de puissance GPU ni de verrouillage d’horloge, ceux-ci restent donc sur le bureau.",
-        "Not built on the phone yet." to "Pas encore construit sur le téléphone."
+        "Not built on the phone yet." to "Pas encore construit sur le téléphone.", "Language" to "Langue"
     
     ) }
 
@@ -272,7 +279,7 @@ object Tr {
         "Severe throttling" to "Schweres Drosseln", "REDLINE overlay" to "Überlagerung REDLINE", "REDLINE overlay is on" to "Überlagerung REDLINE ist aktiv",
         "Open the app to turn it off" to "Öffne die App, um sie zu deaktivieren", "Turn off" to "Ausschalten", "Settings" to "Einstellungen",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ein Telefon hat keine GPU-Leistungsbegrenzung und keine Taktsperre, sodass diese auf dem Desktop bleiben.",
-        "Not built on the phone yet." to "Noch nicht auf dem Telefon eingebaut."
+        "Not built on the phone yet." to "Noch nicht auf dem Telefon eingebaut.", "Language" to "Sprache"
     
     ) }
 
@@ -330,7 +337,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE sobreposição está ativada", "Open the app to turn it off" to "Abra o aplicativo para desligá-lo", "Turn off" to "Desligue",
         "Settings" to "Configurações",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Um telefone não tem limite de potência de GPU nem bloqueio de relógio, portanto, eles permanecem na área de trabalho.",
-        "Not built on the phone yet." to "Ainda não foi construído no telefone."
+        "Not built on the phone yet." to "Ainda não foi construído no telefone.", "Language" to "Idioma"
     
     ) }
 
@@ -390,7 +397,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE la sovrapposizione è attiva", "Open the app to turn it off" to "Apri l'app per disattivarla", "Turn off" to "Spegni",
         "Settings" to "Impostazioni",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telefono non ha limiti di potenza della GPU né blocco dell'orologio, quindi rimangono sul desktop.",
-        "Not built on the phone yet." to "Non ancora integrato sul telefono."
+        "Not built on the phone yet." to "Non ancora integrato sul telefono.", "Language" to "Lingua"
     
     ) }
 
@@ -448,7 +455,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE-overlay is ingeschakeld", "Open the app to turn it off" to "Open de app om deze uit te schakelen",
         "Turn off" to "Schakel uit", "Settings" to "Instellingen",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Een telefoon heeft geen GPU-vermogenslimiet en geen klokvergrendeling, dus die blijven op het bureaublad staan.",
-        "Not built on the phone yet." to "Nog niet op de telefoon gebouwd."
+        "Not built on the phone yet." to "Nog niet op de telefoon gebouwd.", "Language" to "Taal"
     
     ) }
 
@@ -504,7 +511,7 @@ object Tr {
         "Severe throttling" to "Kraftig strypning", "REDLINE overlay" to "REDLINE överlägg", "REDLINE overlay is on" to "REDLINE överlagring är på",
         "Open the app to turn it off" to "Öppna appen för att stänga av den", "Turn off" to "Stäng av", "Settings" to "Inställningar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strömbegränsning och inget klocklås, så de stannar på skrivbordet.",
-        "Not built on the phone yet." to "Inte byggd på telefonen ännu."
+        "Not built on the phone yet." to "Inte byggd på telefonen ännu.", "Language" to "Språk"
     
     ) }
 
@@ -561,7 +568,7 @@ object Tr {
         "Severe throttling" to "Kraftig drosling", "REDLINE overlay" to "REDLINE overlejring", "REDLINE overlay is on" to "REDLINE overlejring er aktiveret",
         "Open the app to turn it off" to "Åbn appen for at slukke den", "Turn off" to "Sluk", "Settings" to "Indstillinger",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strømgrænse og ingen urlås, så de bliver på skrivebordet.",
-        "Not built on the phone yet." to "Ikke bygget på telefonen endnu."
+        "Not built on the phone yet." to "Ikke bygget på telefonen endnu.", "Language" to "Sprog"
     
     ) }
 
@@ -617,7 +624,7 @@ object Tr {
         "Severe throttling" to "Kraftig struping", "REDLINE overlay" to "REDLINE overlegg", "REDLINE overlay is on" to "REDLINE overlegg er på",
         "Open the app to turn it off" to "Åpne appen for å slå den av", "Turn off" to "Slå av", "Settings" to "Innstillinger",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strømgrense og ingen klokkelås, så de forblir på skrivebordet.",
-        "Not built on the phone yet." to "Ikke bygget på telefonen ennå."
+        "Not built on the phone yet." to "Ikke bygget på telefonen ennå.", "Language" to "Språk"
     
     ) }
 
@@ -675,7 +682,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE peittokuva on päällä", "Open the app to turn it off" to "Avaa sovellus sammuttaaksesi sen", "Turn off" to "Sammuta",
         "Settings" to "Asetukset",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Puhelimessa ei ole grafiikkasuorittimen tehorajoitusta eikä kellon lukitusta, joten ne pysyvät työpöydällä.",
-        "Not built on the phone yet." to "Ei ole vielä rakennettu puhelimeen."
+        "Not built on the phone yet." to "Ei ole vielä rakennettu puhelimeen.", "Language" to "Kieli"
     
     ) }
 
@@ -735,7 +742,7 @@ object Tr {
         "REDLINE overlay is on" to "Nakładka REDLINE jest włączona", "Open the app to turn it off" to "Otwórz aplikację, aby ją wyłączyć", "Turn off" to "Wyłącz",
         "Settings" to "Ustawienia",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nie ma limitu mocy procesora graficznego ani blokady zegara, więc pozostają one na pulpicie.",
-        "Not built on the phone yet." to "Jeszcze nie zbudowany na telefonie."
+        "Not built on the phone yet." to "Jeszcze nie zbudowany na telefonie.", "Language" to "Język"
     
     ) }
 
@@ -791,7 +798,7 @@ object Tr {
         "Severe throttling" to "Silné škrcení", "REDLINE overlay" to "REDLINE překryvná vrstva", "REDLINE overlay is on" to "Překryvná vrstva REDLINE je zapnutá",
         "Open the app to turn it off" to "Otevřete aplikaci a vypněte ji", "Turn off" to "Vypněte", "Settings" to "Nastavení",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nemá žádné omezení výkonu GPU a žádný zámek hodin, takže ty zůstanou na ploše.",
-        "Not built on the phone yet." to "Ještě není postaveno na telefonu."
+        "Not built on the phone yet." to "Ještě není postaveno na telefonu.", "Language" to "Jazyk"
     
     ) }
 
@@ -849,7 +856,7 @@ object Tr {
         "REDLINE overlay is on" to "Prekrytie REDLINE je zapnuté", "Open the app to turn it off" to "Otvorte aplikáciu a vypnite ju", "Turn off" to "Vypnite",
         "Settings" to "Nastavenia",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefón nemá žiadne obmedzenie výkonu GPU ani blokovanie hodín, takže tieto zostávajú na pracovnej ploche.",
-        "Not built on the phone yet." to "Zatiaľ nie je postavený na telefóne."
+        "Not built on the phone yet." to "Zatiaľ nie je postavený na telefóne.", "Language" to "Jazyk"
     
     ) }
 
@@ -911,7 +918,7 @@ object Tr {
         "REDLINE overlay is on" to "A REDLINE fedvény be van kapcsolva", "Open the app to turn it off" to "Nyissa meg az alkalmazást a kikapcsolásához",
         "Turn off" to "Kapcsolja ki", "Settings" to "Beállítások elemre",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "A telefonnak nincs GPU-teljesítménykorlátja és nincs órazár, így ezek az asztalon maradnak.",
-        "Not built on the phone yet." to "Még nem épült a telefonra."
+        "Not built on the phone yet." to "Még nem épült a telefonra.", "Language" to "Nyelv"
     
     ) }
 
@@ -971,7 +978,7 @@ object Tr {
         "REDLINE overlay is on" to "Suprapunerea REDLINE este activată", "Open the app to turn it off" to "Deschideți aplicația pentru a o dezactiva",
         "Turn off" to "Opriți", "Settings" to "Setări",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telefon nu are limită de putere GPU și nici ceas de blocare, așa că acestea rămân pe desktop.",
-        "Not built on the phone yet." to "Nu este încă construit pe telefon."
+        "Not built on the phone yet." to "Nu este încă construit pe telefon.", "Language" to "Limba"
     
     ) }
 
@@ -1033,7 +1040,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE наслагването е включено", "Open the app to turn it off" to "Отворете приложението, за да го изключите",
         "Turn off" to "Изключете", "Settings" to "Настройки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонът няма ограничение на мощността на GPU и няма заключване на часовника, така че те остават на работния плот.",
-        "Not built on the phone yet." to "Все още не е изграден на телефона."
+        "Not built on the phone yet." to "Все още не е изграден на телефона.", "Language" to "език"
     
     ) }
 
@@ -1095,7 +1102,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE επικάλυψη", "REDLINE overlay is on" to "Η επικάλυψη REDLINE είναι ενεργοποιημένη",
         "Open the app to turn it off" to "Ανοίξτε την εφαρμογή για να την απενεργοποιήσετε", "Turn off" to "Απενεργοποιήστε", "Settings" to "Ρυθμίσεις",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ένα τηλέφωνο δεν έχει όριο ισχύος GPU και κλείδωμα ρολογιού, επομένως αυτά παραμένουν στην επιφάνεια εργασίας.",
-        "Not built on the phone yet." to "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο."
+        "Not built on the phone yet." to "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο.", "Language" to "Γλώσσα"
     
     ) }
 
@@ -1153,7 +1160,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE preklapanje je uključeno", "Open the app to turn it off" to "Otvorite aplikaciju da biste je isključili",
         "Turn off" to "Isključi se", "Settings" to "postavke",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nema ograničenje snage GPU-a i nema zaključavanje sata, tako da oni ostaju na radnoj površini.",
-        "Not built on the phone yet." to "Još nije izgrađen na telefonu."
+        "Not built on the phone yet." to "Još nije izgrađen na telefonu.", "Language" to "Jezik"
     
     ) }
 
@@ -1212,7 +1219,7 @@ object Tr {
         "REDLINE overlay is on" to "ЗКС0КЗ преклапање је укључено", "Open the app to turn it off" to "Отворите апликацију да бисте је искључили",
         "Turn off" to "Искључи",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефон нема ограничење снаге ГПУ-а и нема закључавања сата, тако да они остају на радној површини.",
-        "Not built on the phone yet." to "Још није направљено на телефону.", "Settings" to "Подешавања"
+        "Not built on the phone yet." to "Још није направљено на телефону.", "Settings" to "Подешавања", "Language" to "Језик"
     
     ) }
 
@@ -1270,7 +1277,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE prekrivanje je vklopljeno", "Open the app to turn it off" to "Odprite aplikacijo, da jo izklopite", "Turn off" to "Izklopi",
         "Settings" to "nastavitve",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nima omejitve moči GPU in zaklepanja ure, zato ostanejo na namizju.",
-        "Not built on the phone yet." to "Še ni zgrajen na telefonu."
+        "Not built on the phone yet." to "Še ni zgrajen na telefonu.", "Language" to "Jezik"
     
     ) }
 
@@ -1330,7 +1337,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE оверлей увімкнено", "Open the app to turn it off" to "Відкрийте програму, щоб вимкнути її", "Turn off" to "Вимкнути",
         "Settings" to "Налаштування",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "У телефоні немає обмеження потужності GPU та блокування годинника, тому вони залишаються на робочому столі.",
-        "Not built on the phone yet." to "Ще не побудовано на телефоні."
+        "Not built on the phone yet." to "Ще не побудовано на телефоні.", "Language" to "Мова"
     
     ) }
 
@@ -1389,7 +1396,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE оверлей включен", "Open the app to turn it off" to "Откройте приложение, чтобы отключить его", "Turn off" to "Выключить",
         "Settings" to "Настройки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "В телефоне нет ограничения мощности графического процессора и блокировки часов, поэтому они остаются на рабочем столе.",
-        "Not built on the phone yet." to "Еще не встроен в телефон."
+        "Not built on the phone yet." to "Еще не встроен в телефон.", "Language" to "Язык"
     
     ) }
 
@@ -1448,7 +1455,7 @@ object Tr {
         "REDLINE overlay is on" to "Накладанне REDLINE уключана", "Open the app to turn it off" to "Адкрыйце праграму, каб выключыць яе", "Turn off" to "Выключыць",
         "Settings" to "Налады",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Тэлефон не мае абмежавання магутнасці GPU і блакіроўкі гадзінніка, таму яны застаюцца на працоўным стале.",
-        "Not built on the phone yet." to "Пакуль не створана на тэлефоне."
+        "Not built on the phone yet." to "Пакуль не створана на тэлефоне.", "Language" to "мова"
     
     ) }
 
@@ -1508,7 +1515,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE perdanga įjungta", "Open the app to turn it off" to "Atidarykite programą, kad ją išjungtumėte", "Turn off" to "Išjungti",
         "Settings" to "Nustatymai",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonas neturi GPU galios apribojimo ir laikrodžio užrakto, todėl jie lieka darbalaukyje.",
-        "Not built on the phone yet." to "Telefone dar nesukurta."
+        "Not built on the phone yet." to "Telefone dar nesukurta.", "Language" to "Kalba"
     
     ) }
 
@@ -1567,7 +1574,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE pārklājums ir ieslēgts", "Open the app to turn it off" to "Atveriet lietotni, lai to izslēgtu", "Turn off" to "Izslēdziet",
         "Settings" to "Iestatījumi",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Tālrunim nav GPU jaudas ierobežojuma un pulksteņa bloķēšanas, tāpēc tie paliek uz darbvirsmas.",
-        "Not built on the phone yet." to "Tālrunī vēl nav uzbūvēts."
+        "Not built on the phone yet." to "Tālrunī vēl nav uzbūvēts.", "Language" to "Valoda"
     
     ) }
 
@@ -1624,7 +1631,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ülekate on sisse lülitatud", "Open the app to turn it off" to "Avage rakendus, et see välja lülitada",
         "Turn off" to "Lülita välja", "Settings" to "Seaded",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonil pole GPU võimsuspiirangut ega kella lukustamist, nii et need jäävad töölauale.",
-        "Not built on the phone yet." to "Pole veel telefoni peale ehitatud."
+        "Not built on the phone yet." to "Pole veel telefoni peale ehitatud.", "Language" to "Keel"
     
     ) }
 
@@ -1682,7 +1689,7 @@ object Tr {
         "Severe throttling" to "Şiddetli kısıtlama", "REDLINE overlay" to "REDLINE yer paylaşımı", "REDLINE overlay is on" to "REDLINE yer paylaşımı açık",
         "Open the app to turn it off" to "Kapatmak için uygulamayı açın", "Turn off" to "Kapat", "Settings" to "Ayarlar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonun GPU güç sınırı ve saat kilidi yoktur, dolayısıyla bunlar masaüstünde kalır.",
-        "Not built on the phone yet." to "Henüz telefona eklenmedi."
+        "Not built on the phone yet." to "Henüz telefona eklenmedi.", "Language" to "Dil"
     
     ) }
 
@@ -1742,7 +1749,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE örtük aktivdir", "Open the app to turn it off" to "Söndürmək üçün proqramı açın", "Turn off" to "Söndürün",
         "Settings" to "Parametrlər",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonda GPU güc limiti və saat kilidi yoxdur, ona görə də onlar masaüstündə qalırlar.",
-        "Not built on the phone yet." to "Hələ telefonda qurulmayıb."
+        "Not built on the phone yet." to "Hələ telefonda qurulmayıb.", "Language" to "Dil"
     
     ) }
 
@@ -1800,7 +1807,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE გადაფარვა ჩართულია", "Open the app to turn it off" to "გახსენით აპლიკაცია, რომ გამორთოთ", "Turn off" to "გამორთეთ",
         "Settings" to "პარამეტრები",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ტელეფონს არ აქვს GPU სიმძლავრის ლიმიტი და არ აქვს საათის ჩაკეტვა, ამიტომ ისინი რჩება სამუშაო მაგიდაზე.",
-        "Not built on the phone yet." to "ჯერ არ არის ჩაშენებული ტელეფონზე."
+        "Not built on the phone yet." to "ჯერ არ არის ჩაშენებული ტელეფონზე.", "Language" to "ენა"
     
     ) }
 
@@ -1860,7 +1867,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ծածկույթը միացված է", "Open the app to turn it off" to "Բացեք հավելվածը՝ այն անջատելու համար", "Turn off" to "Անջատեք",
         "Settings" to "Կարգավորումներ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Հեռախոսը չունի GPU էներգիայի սահմանափակում և չունի ժամացույցի կողպում, ուստի դրանք մնում են աշխատասեղանին:",
-        "Not built on the phone yet." to "Հեռախոսի վրա դեռ կառուցված չէ:"
+        "Not built on the phone yet." to "Հեռախոսի վրա դեռ կառուցված չէ:", "Language" to "Լեզու"
     
     ) }
 
@@ -1912,7 +1919,7 @@ object Tr {
         "REDLINE overlay" to "שכבת-על REDLINE", "REDLINE overlay is on" to "שכבת-על REDLINE מופעלת", "Open the app to turn it off" to "פתח את האפליקציה כדי לכבות אותה",
         "Turn off" to "כבה", "Settings" to "הגדרות",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "לטלפון אין מגבלת כוח של GPU וללא נעילת שעון, כך שהם נשארים על שולחן העבודה.",
-        "Not built on the phone yet." to "עדיין לא נבנה בטלפון."
+        "Not built on the phone yet." to "עדיין לא נבנה בטלפון.", "Language" to "שפה"
     
     ) }
 
@@ -1969,7 +1976,7 @@ object Tr {
         "Severe throttling" to "گاز شدید", "REDLINE overlay" to "پوشش REDLINE", "REDLINE overlay is on" to "پوشش REDLINE روشن است",
         "Open the app to turn it off" to "برنامه را باز کنید تا خاموش شود", "Turn off" to "خاموش کنید",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "تلفن محدودیت قدرت پردازنده گرافیکی و قفل ساعت ندارد، بنابراین آن ها روی دسکتاپ می مانند.",
-        "Not built on the phone yet." to "هنوز روی گوشی ساخته نشده است.", "Settings" to "تنظیمات"
+        "Not built on the phone yet." to "هنوز روی گوشی ساخته نشده است.", "Settings" to "تنظیمات", "Language" to "زبان"
     
     ) }
 
@@ -2025,7 +2032,7 @@ object Tr {
         "Severe throttling" to "شدید تھروٹلنگ", "REDLINE overlay" to "REDLINE اوورلے", "REDLINE overlay is on" to "REDLINE اوورلے آن ہے۔",
         "Open the app to turn it off" to "اسے بند کرنے کے لیے ایپ کھولیں۔", "Turn off" to "بند کر دیں۔",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "فون میں GPU پاور کی کوئی حد نہیں ہے اور کوئی گھڑی کا لاک نہیں ہے، لہذا وہ ڈیسک ٹاپ پر رہتے ہیں۔",
-        "Not built on the phone yet." to "ابھی تک فون پر نہیں بنایا گیا ہے۔", "Settings" to "ترتیبات"
+        "Not built on the phone yet." to "ابھی تک فون پر نہیں بنایا گیا ہے۔", "Settings" to "ترتیبات", "Language" to "زبان"
     
     ) }
 
@@ -2081,7 +2088,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE پوښښ", "REDLINE overlay is on" to "REDLINE پوښښ روان دی", "Open the app to turn it off" to "د بندولو لپاره ایپ خلاص کړئ",
         "Turn off" to "وتړئ", "Settings" to "ترتیبات",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "یو تلیفون د GPU بریښنا محدودیت نلري او د ساعت لاک نلري ، نو دا په ډیسټاپ کې پاتې کیږي.",
-        "Not built on the phone yet." to "تر اوسه په تلیفون کې نه دی جوړ شوی."
+        "Not built on the phone yet." to "تر اوسه په تلیفون کې نه دی جوړ شوی.", "Language" to "ژبه"
     
     ) }
 
@@ -2138,7 +2145,7 @@ object Tr {
         "Moderate throttling" to "Germkirina nerm", "Severe throttling" to "Xemgîniya giran", "REDLINE overlay" to "REDLINE sergirtî",
         "REDLINE overlay is on" to "REDLINE pêvekirî ye", "Open the app to turn it off" to "Serlêdanê vekin da ku wê vekin", "Turn off" to "Temirandin",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "مۆبایلێک هیچ سنوورێکی هێزی GPU ی نییە و هیچ قفڵێکی کاتژمێری نییە، بۆیە ئەوانە لەسەر مێزەکە دەمێننەوە.",
-        "Not built on the phone yet." to "هێشتا لەسەر مۆبایلەکە دروست نەکراوە.", "Settings" to "ڕێکخستنەکان"
+        "Not built on the phone yet." to "هێشتا لەسەر مۆبایلەکە دروست نەکراوە.", "Settings" to "ڕێکخستنەکان", "Language" to "زمان"
     
     ) }
 
@@ -2195,7 +2202,7 @@ object Tr {
         "Severe throttling" to "गंभीर गला घोंटना", "REDLINE overlay" to "REDLINE ओवरले", "REDLINE overlay is on" to "REDLINE ओवरले चालू है",
         "Open the app to turn it off" to "इसे बंद करने के लिए ऐप खोलें", "Turn off" to "बंद करें",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फ़ोन में कोई GPU पॉवर सीमा नहीं होती और कोई क्लॉक लॉक नहीं होता, इसलिए वे डेस्कटॉप पर ही रहते हैं।",
-        "Not built on the phone yet." to "फ़ोन पर अभी तक नहीं बनाया गया है.", "Settings" to "सेटिंग्स"
+        "Not built on the phone yet." to "फ़ोन पर अभी तक नहीं बनाया गया है.", "Settings" to "सेटिंग्स", "Language" to "भाषा"
     
     ) }
 
@@ -2252,7 +2259,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ওভারলে চালু আছে", "Open the app to turn it off" to "এটি বন্ধ করতে অ্যাপটি খুলুন", "Turn off" to "বন্ধ করুন",
         "Settings" to "সেটিংস",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "একটি ফোনের GPU পাওয়ার সীমা নেই এবং ঘড়ির লক নেই, তাই সেগুলি ডেস্কটপে থাকে।",
-        "Not built on the phone yet." to "ফোনে এখনো তৈরি হয়নি।"
+        "Not built on the phone yet." to "ফোনে এখনো তৈরি হয়নি।", "Language" to "ভাষা"
     
     ) }
 
@@ -2308,7 +2315,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE ਓਵਰਲੇ", "REDLINE overlay is on" to "REDLINE ਓਵਰਲੇ ਚਾਲੂ ਹੈ", "Open the app to turn it off" to "ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ ਐਪ ਖੋਲ੍ਹੋ",
         "Turn off" to "ਬੰਦ ਕਰ ਦਿਓ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ਇੱਕ ਫ਼ੋਨ ਵਿੱਚ ਕੋਈ GPU ਪਾਵਰ ਸੀਮਾ ਨਹੀਂ ਹੈ ਅਤੇ ਕੋਈ ਘੜੀ ਲਾਕ ਨਹੀਂ ਹੈ, ਇਸਲਈ ਉਹ ਡੈਸਕਟਾਪ 'ਤੇ ਰਹਿੰਦੇ ਹਨ।",
-        "Not built on the phone yet." to "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।", "Settings" to "ਸੈਟਿੰਗਾਂ"
+        "Not built on the phone yet." to "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।", "Settings" to "ਸੈਟਿੰਗਾਂ", "Language" to "ਭਾਸ਼ਾ"
     
     ) }
 
@@ -2364,7 +2371,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE ઓવરલે", "REDLINE overlay is on" to "REDLINE ઓવરલે ચાલુ છે", "Open the app to turn it off" to "તેને બંધ કરવા માટે એપ્લિકેશન ખોલો",
         "Turn off" to "બંધ કરો", "Settings" to "સેટિંગ્સ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ફોનમાં કોઈ GPU પાવર મર્યાદા નથી અને કોઈ ઘડિયાળ લોક નથી, તેથી તે ડેસ્કટોપ પર રહે છે.",
-        "Not built on the phone yet." to "હજુ સુધી ફોન પર બિલ્ટ નથી."
+        "Not built on the phone yet." to "હજુ સુધી ફોન પર બિલ્ટ નથી.", "Language" to "ભાષા"
     
     ) }
 
@@ -2420,7 +2427,7 @@ object Tr {
         "Severe throttling" to "गंभीर थ्रॉटलिंग", "REDLINE overlay" to "REDLINE आच्छादन", "REDLINE overlay is on" to "REDLINE आच्छादन चालू आहे",
         "Open the app to turn it off" to "ते बंद करण्यासाठी ॲप उघडा", "Turn off" to "बंद करा",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फोनमध्ये GPU पॉवर मर्यादा नाही आणि घड्याळ लॉक नाही, त्यामुळे ते डेस्कटॉपवरच राहतात.",
-        "Not built on the phone yet." to "फोनवर अद्याप तयार केलेले नाही.", "Settings" to "सेटिंग्ज"
+        "Not built on the phone yet." to "फोनवर अद्याप तयार केलेले नाही.", "Settings" to "सेटिंग्ज", "Language" to "भाषा"
     
     ) }
 
@@ -2482,7 +2489,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE மேலடுக்கு இயக்கத்தில் உள்ளது", "Open the app to turn it off" to "அதை அணைக்க பயன்பாட்டைத் திறக்கவும்",
         "Turn off" to "அணைக்கவும்",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ஃபோனில் GPU ஆற்றல் வரம்பு இல்லை மற்றும் கடிகார பூட்டு இல்லை, எனவே அவை டெஸ்க்டாப்பில் இருக்கும்.",
-        "Not built on the phone yet." to "இன்னும் போனில் கட்டப்படவில்லை.", "Settings" to "அமைப்புகள்"
+        "Not built on the phone yet." to "இன்னும் போனில் கட்டப்படவில்லை.", "Settings" to "அமைப்புகள்", "Language" to "மொழி"
     
     ) }
 
@@ -2541,7 +2548,7 @@ object Tr {
         "Moderate throttling" to "మితమైన థ్రోట్లింగ్", "Severe throttling" to "తీవ్రమైన థ్రెట్లింగ్", "REDLINE overlay" to "REDLINE అతివ్యాప్తి",
         "REDLINE overlay is on" to "REDLINE ఓవర్‌లే ఆన్‌లో ఉంది", "Open the app to turn it off" to "దీన్ని ఆఫ్ చేయడానికి యాప్‌ను తెరవండి", "Turn off" to "ఆఫ్ చేయండి",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ఫోన్‌కి GPU పవర్ లిమిట్ లేదు మరియు క్లాక్ లాక్ ఉండదు, కాబట్టి అవి డెస్క్‌టాప్‌లో ఉంటాయి.",
-        "Not built on the phone yet." to "ఇంకా ఫోన్‌లో నిర్మించబడలేదు.", "Settings" to "సెట్టింగ్‌లు"
+        "Not built on the phone yet." to "ఇంకా ఫోన్‌లో నిర్మించబడలేదు.", "Settings" to "సెట్టింగ్‌లు", "Language" to "భాష"
     
     ) }
 
@@ -2600,7 +2607,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ಓವರ್‌ಲೇ ಆನ್ ಆಗಿದೆ", "Open the app to turn it off" to "ಅದನ್ನು ಆಫ್ ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ", "Turn off" to "ಆಫ್ ಮಾಡಿ",
         "Settings" to "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ಫೋನ್‌ಗೆ ಯಾವುದೇ GPU ಪವರ್ ಮಿತಿಯಿಲ್ಲ ಮತ್ತು ಗಡಿಯಾರದ ಲಾಕ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
-        "Not built on the phone yet." to "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ."
+        "Not built on the phone yet." to "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ.", "Language" to "ಭಾಷೆ"
     
     ) }
 
@@ -2659,7 +2666,7 @@ object Tr {
         "Moderate throttling" to "മിതമായ ത്രോട്ടിലിംഗ്", "Severe throttling" to "കഠിനമായ ത്രോട്ടിലിംഗ്", "REDLINE overlay" to "REDLINE ഓവർലേ",
         "REDLINE overlay is on" to "REDLINE ഓവർലേ ഓണാണ്", "Open the app to turn it off" to "അത് ഓഫാക്കാൻ ആപ്പ് തുറക്കുക", "Turn off" to "ഓഫ് ചെയ്യുക",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ഫോണിന് ജിപിയു പവർ ലിമിറ്റും ക്ലോക്ക് ലോക്കും ഇല്ല, അതിനാൽ അവ ഡെസ്‌ക്‌ടോപ്പിൽ തന്നെ തുടരും.",
-        "Not built on the phone yet." to "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല.", "Settings" to "ക്രമീകരണങ്ങൾ"
+        "Not built on the phone yet." to "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല.", "Settings" to "ക്രമീകരണങ്ങൾ", "Language" to "ഭാഷ"
     
     ) }
 
@@ -2715,7 +2722,7 @@ object Tr {
         "Moderate throttling" to "මධ්යස්ථ තෙරපුම", "Severe throttling" to "දැඩි තෙරපුම", "REDLINE overlay" to "REDLINE උඩැතිරිය",
         "REDLINE overlay is on" to "REDLINE උඩැතිරිය ක්‍රියාත්මකයි", "Open the app to turn it off" to "එය අක්රිය කිරීමට යෙදුම විවෘත කරන්න", "Turn off" to "නිවා දමන්න",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "දුරකථනයකට GPU බල සීමාවක් සහ ඔරලෝසු අගුලක් නොමැත, එබැවින් ඒවා ඩෙස්ක්ටොප් එකේ පවතී.",
-        "Not built on the phone yet." to "තවම දුරකථනය මත ගොඩනගා නැත.", "Settings" to "සැකසීම්"
+        "Not built on the phone yet." to "තවම දුරකථනය මත ගොඩනගා නැත.", "Settings" to "සැකසීම්", "Language" to "භාෂාව"
     
     ) }
 
@@ -2773,7 +2780,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE ओभरले", "REDLINE overlay is on" to "REDLINE ओभरले सक्रिय छ", "Open the app to turn it off" to "यसलाई बन्द गर्न एप खोल्नुहोस्",
         "Turn off" to "बन्द गर्नुहोस्",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फोनमा कुनै GPU पावर सीमा छैन र घडी लक छैन, त्यसैले ती डेस्कटपमा रहन्छन्।",
-        "Not built on the phone yet." to "अझै फोनमा निर्माण गरिएको छैन।", "Settings" to "सेटिङहरू"
+        "Not built on the phone yet." to "अझै फोनमा निर्माण गरिएको छैन।", "Settings" to "सेटिङहरू", "Language" to "भाषा"
     
     ) }
 
@@ -2815,7 +2822,7 @@ object Tr {
         "Moderate throttling" to "适度节流", "Severe throttling" to "严重节流", "REDLINE overlay" to "REDLINE覆盖", "REDLINE overlay is on" to "REDLINE 覆盖已开启",
         "Open the app to turn it off" to "打开应用程序将其关闭", "Turn off" to "关闭", "Settings" to "设置",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "手机没有 GPU 功率限制，也没有时钟锁定，因此它们保留在桌面上。",
-        "Not built on the phone yet." to "尚未构建在手机上。"
+        "Not built on the phone yet." to "尚未构建在手机上。", "Language" to "语言"
     
     ) }
 
@@ -2857,7 +2864,7 @@ object Tr {
         "Moderate throttling" to "適度節流", "Severe throttling" to "嚴重節流", "REDLINE overlay" to "REDLINE覆蓋", "REDLINE overlay is on" to "REDLINE 覆蓋已開啟",
         "Open the app to turn it off" to "打開應用程式將其關閉", "Turn off" to "關閉", "Settings" to "設定",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "手機沒有 GPU 功率限制，也沒有時鐘鎖定，因此它們保留在桌面上。",
-        "Not built on the phone yet." to "尚未建置在手機上。"
+        "Not built on the phone yet." to "尚未建置在手機上。", "Language" to "語言"
     
     ) }
 
@@ -2903,7 +2910,7 @@ object Tr {
         "Light throttling" to "ライトスロットル", "Moderate throttling" to "中程度のスロットリング", "Severe throttling" to "厳しいスロットリング", "REDLINE overlay" to "REDLINEオーバーレイ",
         "REDLINE overlay is on" to "REDLINE オーバーレイがオンになっています", "Open the app to turn it off" to "アプリを開いてオフにします", "Turn off" to "消す",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "電話機には GPU 電力制限やクロック ロックがないため、それらはデスクトップ上に残ります。",
-        "Not built on the phone yet." to "まだ電話機に組み込まれていません。", "Settings" to "設定"
+        "Not built on the phone yet." to "まだ電話機に組み込まれていません。", "Settings" to "設定", "Language" to "言語"
     
     ) }
 
@@ -2947,7 +2954,7 @@ object Tr {
         "Light throttling" to "가벼운 조절", "Moderate throttling" to "보통 수준의 제한", "Severe throttling" to "심각한 제한", "REDLINE overlay" to "REDLINE 오버레이",
         "REDLINE overlay is on" to "REDLINE 오버레이가 켜져 있습니다.", "Open the app to turn it off" to "앱을 열어서 끄세요", "Turn off" to "끄다",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "휴대폰에는 GPU 전력 제한이나 시계 잠금이 없으므로 데스크톱에 유지됩니다.",
-        "Not built on the phone yet." to "아직 휴대폰에는 구축되지 않았습니다.", "Settings" to "설정"
+        "Not built on the phone yet." to "아직 휴대폰에는 구축되지 않았습니다.", "Settings" to "설정", "Language" to "언어"
     
     ) }
 
@@ -3003,7 +3010,7 @@ object Tr {
         "REDLINE overlay" to "โอเวอร์เลย์ REDLINE", "REDLINE overlay is on" to "การโอเวอร์เลย์ REDLINE เปิดอยู่", "Open the app to turn it off" to "เปิดแอปเพื่อปิด",
         "Turn off" to "ปิดเครื่อง",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "โทรศัพท์ไม่มีการจำกัดพลังงาน GPU และไม่มีการล็อคนาฬิกา ดังนั้นโทรศัพท์จึงอยู่บนเดสก์ท็อป",
-        "Not built on the phone yet." to "ยังไม่ได้สร้างบนโทรศัพท์", "Settings" to "การตั้งค่า"
+        "Not built on the phone yet." to "ยังไม่ได้สร้างบนโทรศัพท์", "Settings" to "การตั้งค่า", "Language" to "ภาษา"
     
     ) }
 
@@ -3059,7 +3066,7 @@ object Tr {
         "REDLINE overlay is on" to "Lớp phủ REDLINE đang bật", "Open the app to turn it off" to "Mở ứng dụng để tắt nó đi", "Turn off" to "Tắt",
         "Settings" to "Cài đặt",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Điện thoại không có giới hạn sức mạnh GPU và không có khóa đồng hồ, vì vậy chúng vẫn ở trên màn hình.",
-        "Not built on the phone yet." to "Chưa được xây dựng trên điện thoại."
+        "Not built on the phone yet." to "Chưa được xây dựng trên điện thoại.", "Language" to "Ngôn ngữ"
     
     ) }
 
@@ -3117,7 +3124,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE hamparan aktif", "Open the app to turn it off" to "Buka aplikasi untuk mematikannya", "Turn off" to "Matikan",
         "Settings" to "Pengaturan",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ponsel tidak memiliki batas daya GPU dan tidak ada kunci jam, sehingga ponsel tetap berada di desktop.",
-        "Not built on the phone yet." to "Belum dibuat di ponsel."
+        "Not built on the phone yet." to "Belum dibuat di ponsel.", "Language" to "Bahasa"
     
     ) }
 
@@ -3174,7 +3181,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE tindanan dihidupkan", "Open the app to turn it off" to "Buka apl untuk mematikannya", "Turn off" to "Matikan",
         "Settings" to "tetapan",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon tidak mempunyai had kuasa GPU dan tiada kunci jam, jadi telefon itu kekal pada desktop.",
-        "Not built on the phone yet." to "Belum dibina pada telefon lagi."
+        "Not built on the phone yet." to "Belum dibina pada telefon lagi.", "Language" to "Bahasa"
     
     ) }
 
@@ -3234,7 +3241,7 @@ object Tr {
         "Moderate throttling" to "Katamtamang throttling", "Severe throttling" to "Matinding throttling", "REDLINE overlay" to "REDLINE overlay",
         "REDLINE overlay is on" to "Naka-on ang REDLINE overlay", "Open the app to turn it off" to "Buksan ang app para i-off ito", "Turn off" to "Patayin",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ang isang telepono ay walang limitasyon sa kapangyarihan ng GPU at walang lock ng orasan, kaya nananatili ang mga iyon sa desktop.",
-        "Not built on the phone yet." to "Hindi pa binuo sa telepono.", "Settings" to "Mga setting"
+        "Not built on the phone yet." to "Hindi pa binuo sa telepono.", "Settings" to "Mga setting", "Language" to "Wika"
     
     ) }
 
@@ -3294,7 +3301,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ထပ်ဆင့်ဖွင့်ထားသည်။", "Open the app to turn it off" to "ပိတ်ရန် အက်ပ်ကိုဖွင့်ပါ။", "Turn off" to "ပိတ်ပါ။",
         "Settings" to "ဆက်တင်များ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ဖုန်းတွင် GPU ပါဝါကန့်သတ်ချက်မရှိ၍ နာရီလော့ခ်မရှိသောကြောင့် ၎င်းတို့သည် ဒက်စ်တော့ပေါ်တွင် ရှိနေမည်ဖြစ်သည်။",
-        "Not built on the phone yet." to "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။"
+        "Not built on the phone yet." to "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။", "Language" to "ဘာသာစကား"
     
     ) }
 
@@ -3351,7 +3358,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ការ​ត្រួត​គ្នា​ត្រូវ​បាន​បើក", "Open the app to turn it off" to "បើកកម្មវិធីដើម្បីបិទវា។", "Turn off" to "បិទ",
         "Settings" to "ការកំណត់",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ទូរសព្ទមិនមានដែនកំណត់ថាមពល GPU និងគ្មានការចាក់សោរនាឡិកា ដូច្នេះឧបករណ៍ទាំងនោះនឹងស្ថិតនៅលើផ្ទៃតុ។",
-        "Not built on the phone yet." to "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។"
+        "Not built on the phone yet." to "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។", "Language" to "ភាសា"
     
     ) }
 
@@ -3407,7 +3414,7 @@ object Tr {
         "REDLINE overlay" to "ວາງຊ້ອນ REDLINE", "REDLINE overlay is on" to "ການວາງຊ້ອນ REDLINE ເປີດຢູ່", "Open the app to turn it off" to "ເປີດແອັບເພື່ອປິດມັນ",
         "Turn off" to "ປິດ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ໂທລະສັບບໍ່ມີຂີດຈຳກັດພະລັງງານ GPU ແລະບໍ່ມີການລັອກໂມງ, ສະນັ້ນ ໂທລະສັບເຫຼົ່ານັ້ນຈະຢູ່ເທິງເດັສທັອບ.",
-        "Not built on the phone yet." to "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ.", "Settings" to "ການຕັ້ງຄ່າ"
+        "Not built on the phone yet." to "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ.", "Settings" to "ການຕັ້ງຄ່າ", "Language" to "ພາສາ"
     
     ) }
 
@@ -3464,7 +3471,7 @@ object Tr {
         "Moderate throttling" to "Дунд зэргийн бууралт", "Severe throttling" to "Хүчтэй сааруулагч", "REDLINE overlay" to "REDLINE давхарласан",
         "REDLINE overlay is on" to "REDLINE давхардсан байна", "Open the app to turn it off" to "Унтраахын тулд програмыг нээнэ үү", "Turn off" to "Унтраах",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Утсанд GPU тэжээлийн хязгаарлалт, цагны түгжээ байхгүй тул тэдгээр нь ширээний компьютер дээр үлддэг.",
-        "Not built on the phone yet." to "Одоогоор утсан дээр суулгаагүй байна.", "Settings" to "Тохиргоо"
+        "Not built on the phone yet." to "Одоогоор утсан дээр суулгаагүй байна.", "Settings" to "Тохиргоо", "Language" to "Хэл"
     
     ) }
 
@@ -3522,7 +3529,7 @@ object Tr {
         "Moderate throttling" to "Орташа дроссель", "Severe throttling" to "Қатты дроссель", "REDLINE overlay" to "REDLINE қабаттасуы",
         "REDLINE overlay is on" to "REDLINE қабаттасуы қосулы", "Open the app to turn it off" to "Өшіру үшін қолданбаны ашыңыз", "Turn off" to "Өшіру",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонда GPU қуат шектеуі және сағат құлпы жоқ, сондықтан олар жұмыс үстелінде қалады.",
-        "Not built on the phone yet." to "Телефонда әлі құрастырылмаған.", "Settings" to "Параметрлер"
+        "Not built on the phone yet." to "Телефонда әлі құрастырылмаған.", "Settings" to "Параметрлер", "Language" to "Тіл"
     
     ) }
 
@@ -3584,7 +3591,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE qoplamasi yoqilgan", "Open the app to turn it off" to "O'chirish uchun ilovani oching", "Turn off" to "Oʻchirish",
         "Settings" to "Sozlamalar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonda GPU quvvat chegarasi va soat blokirovkasi yo'q, shuning uchun ular ish stolida qoladi.",
-        "Not built on the phone yet." to "Hali telefonda o'rnatilmagan."
+        "Not built on the phone yet." to "Hali telefonda o'rnatilmagan.", "Language" to "Til"
     
     ) }
 
@@ -3643,7 +3650,7 @@ object Tr {
         "Moderate throttling" to "Орточо дроссель", "Severe throttling" to "Катуу басуу", "REDLINE overlay" to "REDLINE катмары",
         "REDLINE overlay is on" to "REDLINE катмары күйүк", "Open the app to turn it off" to "Аны өчүрүү үчүн колдонмону ачыңыз", "Turn off" to "Өчүрүү",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефондо GPU кубаттуулугунун чеги жок жана саат кулпусу жок, андыктан алар иш тактасында калышат.",
-        "Not built on the phone yet." to "Азырынча телефондо курула элек.", "Settings" to "Орнотуулар"
+        "Not built on the phone yet." to "Азырынча телефондо курула элек.", "Settings" to "Орнотуулар", "Language" to "Тил"
     
     ) }
 
@@ -3704,7 +3711,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay фаъол аст", "Open the app to turn it off" to "Барои хомӯш кардани он барномаро кушоед", "Turn off" to "Хомӯш кунед",
         "Settings" to "Танзимотҳо",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефон маҳдудияти қудрати GPU надорад ва қулфи соат надорад, бинобар ин онҳо дар мизи корӣ мемонанд.",
-        "Not built on the phone yet." to "Ҳанӯз дар телефон сохта нашудааст."
+        "Not built on the phone yet." to "Ҳанӯз дар телефон сохта нашудааст.", "Language" to "Забон"
     
     ) }
 
@@ -3761,7 +3768,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE uwekeleaji umewashwa", "Open the app to turn it off" to "Fungua programu ili kuizima", "Turn off" to "Zima",
         "Settings" to "Mipangilio",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Simu haina kikomo cha nguvu cha GPU na kufunga saa, kwa hivyo hizo hukaa kwenye eneo-kazi.",
-        "Not built on the phone yet." to "Bado haijajengwa kwenye simu."
+        "Not built on the phone yet." to "Bado haijajengwa kwenye simu.", "Language" to "Lugha"
     
     ) }
 
@@ -3809,7 +3816,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE ተደራቢ", "REDLINE overlay is on" to "REDLINE ተደራቢ በርቷል።", "Open the app to turn it off" to "ለማጥፋት መተግበሪያውን ይክፈቱ",
         "Turn off" to "አጥፋ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ስልክ የጂፒዩ ሃይል ገደብ የለውም እና የሰዓት መቆለፊያ የለውም፣ ስለዚህ እነዚያ በዴስክቶፕ ላይ ይቆያሉ።",
-        "Not built on the phone yet." to "እስካሁን በስልኩ ላይ አልተገነባም።", "Settings" to "ቅንብሮች"
+        "Not built on the phone yet." to "እስካሁን በስልኩ ላይ አልተገነባም።", "Settings" to "ቅንብሮች", "Language" to "ቋንቋ"
     
     ) }
 
@@ -3865,7 +3872,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay yana kunne", "Open the app to turn it off" to "Bude app ɗin don kashe shi", "Turn off" to "Kashe",
         "Settings" to "Saituna",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Waya ba ta da iyakacin ƙarfin GPU kuma ba ta kulle agogo, don haka waɗanda ke kan tebur.",
-        "Not built on the phone yet." to "Ba a gina kan wayar tukuna."
+        "Not built on the phone yet." to "Ba a gina kan wayar tukuna.", "Language" to "Harshe"
     
     ) }
 
@@ -3922,7 +3929,7 @@ object Tr {
         "Moderate throttling" to "Fifun iwọntunwọnsi", "Severe throttling" to "Fifun lile", "REDLINE overlay" to "REDLINE agbekọja",
         "REDLINE overlay is on" to "REDLINE agbekọja wa ni titan", "Open the app to turn it off" to "Ṣii app lati pa a", "Turn off" to "Pa a", "Settings" to "Eto",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foonu kan ko ni opin agbara GPU ati pe ko si titiipa aago, nitorinaa wọn duro lori deskitọpu.",
-        "Not built on the phone yet." to "Ko ti kọ sori foonu sibẹsibẹ."
+        "Not built on the phone yet." to "Ko ti kọ sori foonu sibẹsibẹ.", "Language" to "Ede"
     
     ) }
 
@@ -3975,7 +3982,7 @@ object Tr {
         "Moderate throttling" to "Ọkpụkpọ ahụ na-agafeghị oke", "Severe throttling" to "Ọkpụkpụ siri ike", "REDLINE overlay" to "REDLINE machie",
         "REDLINE overlay is on" to "REDLINE machie agbanyụrụ", "Open the app to turn it off" to "Mepee ngwa ka gbanyụọ ya", "Turn off" to "Gbanyụọ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ekwentị enweghị oke ike GPU yana enweghị mkpọchi elekere, yabụ ndị ahụ na-anọ na desktọpụ.",
-        "Not built on the phone yet." to "Ewubeghị na ekwentị.", "Settings" to "Ntọala"
+        "Not built on the phone yet." to "Ewubeghị na ekwentị.", "Settings" to "Ntọala", "Language" to "Asụsụ"
     
     ) }
 
@@ -4037,7 +4044,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE imbondela", "REDLINE overlay is on" to "Imbondela ye-REDLINE ivuliwe",
         "Open the app to turn it off" to "Vula uhlelo lokusebenza ukuze uluvale", "Turn off" to "Vala", "Settings" to "Izilungiselelo",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ifoni ayinawo umkhawulo wamandla we-GPU futhi ayinalo iwashi, ngakho lezo zihlala kudeskithophu.",
-        "Not built on the phone yet." to "Ayikakhiwe ocingweni okwamanje."
+        "Not built on the phone yet." to "Ayikakhiwe ocingweni okwamanje.", "Language" to "Ulimi"
     
     ) }
 
@@ -4096,7 +4103,7 @@ object Tr {
         "REDLINE overlay" to "I-REDLINE engaphezulu", "REDLINE overlay is on" to "I-REDLINE yokwaleka ivuliwe", "Open the app to turn it off" to "Vula i-app ukuyicima",
         "Turn off" to "Cima",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ifowuni ayinamda wamandla we-GPU kwaye akukho sitshixo iwotshi, ke ezo zihlala kwidesktop.",
-        "Not built on the phone yet." to "Ayikakhiwanga efowunini okwangoku.", "Settings" to "Iisetingi"
+        "Not built on the phone yet." to "Ayikakhiwanga efowunini okwangoku.", "Settings" to "Iisetingi", "Language" to "Ulwimi"
     
     ) }
 
@@ -4152,7 +4159,7 @@ object Tr {
         "Severe throttling" to "Erge versmoring", "REDLINE overlay" to "REDLINE oorleg", "REDLINE overlay is on" to "REDLINE oorleg is aan",
         "Open the app to turn it off" to "Maak die toepassing oop om dit af te skakel", "Turn off" to "Skakel af", "Settings" to "Instellings",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "'n Foon het geen GPU-kraglimiet nie en geen klokslot nie, so dit bly op die lessenaar.",
-        "Not built on the phone yet." to "Nog nie op die foon gebou nie."
+        "Not built on the phone yet." to "Nog nie op die foon gebou nie.", "Language" to "Taal"
     
     ) }
 
@@ -4209,7 +4216,7 @@ object Tr {
         "Moderate throttling" to "Calool-celinta dhexdhexaadka ah", "Severe throttling" to "Ceejin daran", "REDLINE overlay" to "dulsaar REDLINE",
         "REDLINE overlay is on" to "Dusha sare ee REDLINE waa shidan", "Open the app to turn it off" to "Fur abka si aad u damiso", "Turn off" to "Demi",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Taleefanka ma laha xadka awoodda GPU iyo quful saacad ah, markaa kuwaa waxay ku sii jiraan miiska.",
-        "Not built on the phone yet." to "Weli laguma dhisin taleefanka", "Settings" to "Dejinta"
+        "Not built on the phone yet." to "Weli laguma dhisin taleefanka", "Settings" to "Dejinta", "Language" to "Luuqad"
     
     ) }
 
@@ -4267,7 +4274,7 @@ object Tr {
         "Moderate throttling" to "Kubhoekana kuri pakati nepakati", "Severe throttling" to "Kugwinha kwakanyanya", "REDLINE overlay" to "REDLINE pamusoro",
         "REDLINE overlay is on" to "REDLINE yekufukidzira iripo", "Open the app to turn it off" to "Vhura iyo app kuti uidzima", "Turn off" to "Dzima",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foni haina GPU simba rekugumira uye haina wachi yekuvhara, saka izvo zvinogara padesktop.",
-        "Not built on the phone yet." to "Haisati yavakwa parunhare."
+        "Not built on the phone yet." to "Haisati yavakwa parunhare.", "Language" to "Mutauro"
     
     ) }
 
@@ -4326,7 +4333,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ny overlay dia mandeha", "Open the app to turn it off" to "Sokafy ny fampiharana hamono azy", "Turn off" to "Vonoy",
         "Settings" to "Settings",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Tsy misy fetran'ny herin'ny GPU ny telefaona iray ary tsy misy hidin'ny famantaranandro, ka mijanona eo amin'ny desktop ireo.",
-        "Not built on the phone yet." to "Mbola tsy namboarina tamin'ny finday."
+        "Not built on the phone yet." to "Mbola tsy namboarina tamin'ny finday.", "Language" to "Fiteny"
     
     ) }
 
@@ -4384,7 +4391,7 @@ object Tr {
         "Moderate throttling" to "Kuthamanga kwapakati", "Severe throttling" to "Kuthamanga kwambiri", "REDLINE overlay" to "Zithunzi za REDLINE",
         "REDLINE overlay is on" to "REDLINE zokutira zayatsidwa", "Open the app to turn it off" to "Tsegulani pulogalamuyi kuti muzimitsa", "Turn off" to "Zimitsa",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foni ilibe malire a mphamvu ya GPU komanso loko loko, kotero iwo amakhala pakompyuta.",
-        "Not built on the phone yet." to "Osamangidwa pa foni pano.", "Settings" to "Zokonda"
+        "Not built on the phone yet." to "Osamangidwa pa foni pano.", "Settings" to "Zokonda", "Language" to "Chiyankhulo"
     
     ) }
 
@@ -4440,7 +4447,7 @@ object Tr {
         "Severe throttling" to "Gukubita cyane", "REDLINE overlay" to "REDLINE hejuru", "REDLINE overlay is on" to "REDLINE kurenga kuri",
         "Open the app to turn it off" to "Fungura porogaramu kugirango uzimye", "Turn off" to "Zimya", "Settings" to "Igenamiterere",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Terefone ntigira ingufu za GPU kandi ntizifunga isaha, bityo abo baguma kuri desktop.",
-        "Not built on the phone yet." to "Ntabwo yubatswe kuri terefone."
+        "Not built on the phone yet." to "Ntabwo yubatswe kuri terefone.", "Language" to "Ururimi"
     
     ) }
 
@@ -4494,7 +4501,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE kouvri", "REDLINE overlay is on" to "Koupe REDLINE limen", "Open the app to turn it off" to "Louvri aplikasyon an pou etenn li",
         "Turn off" to "Fèmen", "Settings" to "Anviwònman",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Yon telefòn pa gen okenn limit pouvwa GPU ak pa gen okenn fèmen revèy, kidonk moun yo rete sou Desktop la.",
-        "Not built on the phone yet." to "Pa konstwi sou telefòn la ankò."
+        "Not built on the phone yet." to "Pa konstwi sou telefòn la ankò.", "Language" to "Lang"
     
     ) }
 
@@ -4553,7 +4560,7 @@ object Tr {
         "Moderate throttling" to "Kasarangan nga throttling", "Severe throttling" to "Grabe nga throttling", "REDLINE overlay" to "REDLINE overlay",
         "REDLINE overlay is on" to "Naka-on ang REDLINE overlay", "Open the app to turn it off" to "Ablihi ang app aron ma-off kini", "Turn off" to "Ipalong",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ang usa ka telepono walay limitasyon sa gahum sa GPU ug walay lock sa orasan, mao nga ang mga magpabilin sa desktop.",
-        "Not built on the phone yet." to "Wala pa gitukod sa telepono.", "Settings" to "Mga setting"
+        "Not built on the phone yet." to "Wala pa gitukod sa telepono.", "Settings" to "Mga setting", "Language" to "Pinulongan"
     
     ) }
 
@@ -4611,7 +4618,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE kau ka uhi", "Open the app to turn it off" to "E wehe i ka polokalamu e hoʻopau iā ia", "Turn off" to "Hoʻopio",
         "Settings" to "Nā hoʻonohonoho",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ʻAʻohe kelepona i ka palena mana GPU a ʻaʻohe laka uaki, no laila noho kēlā mau mea ma ka pākaukau.",
-        "Not built on the phone yet." to "ʻAʻole i kūkulu ʻia ma ke kelepona."
+        "Not built on the phone yet." to "ʻAʻole i kūkulu ʻia ma ke kelepona.", "Language" to "ʻŌlelo"
     
     ) }
 
@@ -4669,7 +4676,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE fa'ava'a o lo'o ola", "Open the app to turn it off" to "Tatala le app e tape ai", "Turn off" to "Tape",
         "Settings" to "Fa'atonuga",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "O se telefoni e leai se tapulaa o le GPU ma leai se loka uati, o lea e tumau ai i luga o le komepiuta.",
-        "Not built on the phone yet." to "E le'i fausia i luga ole telefoni."
+        "Not built on the phone yet." to "E le'i fausia i luga ole telefoni.", "Language" to "Gagana"
     
     ) }
 
@@ -4723,7 +4730,7 @@ object Tr {
         "Moderate throttling" to "Moderatus throttling", "Severe throttling" to "Gravibus throttling", "REDLINE overlay" to "REDLINE obduces",
         "REDLINE overlay is on" to "REDLINE operies on", "Open the app to turn it off" to "Aperi app ut vertere", "Turn off" to "Illuminationes",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Phone non habet potestatem GPU modum nec horologium seram, ergo illi in escritorio manent.",
-        "Not built on the phone yet." to "Telephonum nondum aedificatum est.", "Settings" to "Occasus"
+        "Not built on the phone yet." to "Telephonum nondum aedificatum est.", "Settings" to "Occasus", "Language" to "Linguae"
     
     ) }
 
@@ -4780,7 +4787,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE tegmento estas aktiva", "Open the app to turn it off" to "Malfermu la apon por malŝalti ĝin", "Turn off" to "Malŝaltu",
         "Settings" to "Agordoj",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefono havas neniun GPU-potenclimon kaj neniun horloĝan seruron, do tiuj restas sur la labortablo.",
-        "Not built on the phone yet." to "Ankoraŭ ne konstruita per la telefono."
+        "Not built on the phone yet." to "Ankoraŭ ne konstruita per la telefono.", "Language" to "Lingvo"
     
     ) }
 
@@ -4836,7 +4843,7 @@ object Tr {
         "Severe throttling" to "Alvarleg inngjöf", "REDLINE overlay" to "REDLINE yfirborð", "REDLINE overlay is on" to "REDLINE er kveikt á yfirborði",
         "Open the app to turn it off" to "Opnaðu forritið til að slökkva á því", "Turn off" to "Slökktu á", "Settings" to "Stillingar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Sími hefur engin afltakmörk fyrir GPU og engan klukkulás, svo þeir haldast á skjáborðinu.",
-        "Not built on the phone yet." to "Ekki byggt á símanum ennþá."
+        "Not built on the phone yet." to "Ekki byggt á símanum ennþá.", "Language" to "Tungumál"
     
     ) }
 
@@ -4894,7 +4901,7 @@ object Tr {
         "REDLINE overlay is on" to "Tá forleagan REDLINE ar siúl", "Open the app to turn it off" to "Oscail an app chun é a mhúchadh", "Turn off" to "Múch",
         "Settings" to "Socruithe",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Níl aon teorainn chumhachta GPU ag fón agus níl aon ghlas clog ann, mar sin fanann siad siúd ar an deasc.",
-        "Not built on the phone yet." to "Níl sé tógtha ar an bhfón fós."
+        "Not built on the phone yet." to "Níl sé tógtha ar an bhfón fós.", "Language" to "Teanga"
     
     ) }
 
@@ -4950,7 +4957,7 @@ object Tr {
         "Severe throttling" to "throtlo difrifol", "REDLINE overlay" to "REDLINE troshaen", "REDLINE overlay is on" to "Mae troshaen REDLINE ymlaen",
         "Open the app to turn it off" to "Agorwch yr app i'w ddiffodd", "Turn off" to "Trowch i ffwrdd", "Settings" to "Gosodiadau",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Nid oes gan ffôn derfyn pŵer GPU a dim clo cloc, felly mae'r rheini'n aros ar y bwrdd gwaith.",
-        "Not built on the phone yet." to "Heb ei adeiladu ar y ffôn eto."
+        "Not built on the phone yet." to "Heb ei adeiladu ar y ffôn eto.", "Language" to "Iaith"
     
     ) }
 
@@ -5006,7 +5013,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay hija mixgħula", "Open the app to turn it off" to "Iftaħ l-app biex itfiha", "Turn off" to "Itfi",
         "Settings" to "Settings",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefown m'għandu l-ebda limitu tal-qawwa tal-GPU u l-ebda lock tal-arloġġ, għalhekk dawk jibqgħu fuq id-desktop.",
-        "Not built on the phone yet." to "Għadu mhux mibni fuq it-telefon."
+        "Not built on the phone yet." to "Għadu mhux mibni fuq it-telefon.", "Language" to "Lingwa"
     
     ) }
 
@@ -5065,7 +5072,7 @@ object Tr {
         "REDLINE overlay is on" to "Mbivendosja REDLINE është aktive", "Open the app to turn it off" to "Hapni aplikacionin për ta fikur", "Turn off" to "Fike",
         "Settings" to "Cilësimet",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Një telefon nuk ka kufi të fuqisë së GPU-së dhe nuk ka bllokim të orës, kështu që ato qëndrojnë në desktop.",
-        "Not built on the phone yet." to "Nuk është ndërtuar ende në telefon."
+        "Not built on the phone yet." to "Nuk është ndërtuar ende në telefon.", "Language" to "Gjuha"
     
     ) }
 
@@ -5125,7 +5132,7 @@ object Tr {
         "REDLINE overlay is on" to "Преклопувањето REDLINE е вклучено", "Open the app to turn it off" to "Отворете ја апликацијата за да ја исклучите",
         "Turn off" to "Исклучи", "Settings" to "Поставки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонот нема ограничување на моќноста на графичкиот процесор и нема заклучување на часовникот, така што тие остануваат на работната површина.",
-        "Not built on the phone yet." to "Сè уште не е вградено на телефонот."
+        "Not built on the phone yet." to "Сè уште не е вградено на телефонот.", "Language" to "Јазик"
     
     ) }
 
@@ -5183,7 +5190,7 @@ object Tr {
         "Severe throttling" to "Ozbiljno prigušivanje", "REDLINE overlay" to "REDLINE preklapanje", "REDLINE overlay is on" to "REDLINE preklapanje je uključeno",
         "Open the app to turn it off" to "Otvorite aplikaciju da je isključite", "Turn off" to "Isključi", "Settings" to "Postavke",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nema ograničenje snage GPU-a i nema zaključavanja sata, tako da oni ostaju na radnoj površini.",
-        "Not built on the phone yet." to "Još nije napravljeno na telefonu."
+        "Not built on the phone yet." to "Još nije napravljeno na telefonu.", "Language" to "Jezik"
     
     ) }
 
@@ -5243,7 +5250,7 @@ object Tr {
         "REDLINE overlay is on" to "La superposició REDLINE està activada", "Open the app to turn it off" to "Obriu l'aplicació per desactivar-la",
         "Turn off" to "Apagueu", "Settings" to "Configuració",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telèfon no té límit de potència de GPU ni bloqueig de rellotge, de manera que es queden a l'escriptori.",
-        "Not built on the phone yet." to "Encara no està construït al telèfon."
+        "Not built on the phone yet." to "Encara no està construït al telèfon.", "Language" to "Llengua"
     
     ) }
 
@@ -5302,7 +5309,7 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE gainjartzea aktibatuta dago", "Open the app to turn it off" to "Ireki aplikazioa itzaltzeko", "Turn off" to "Itzali",
         "Settings" to "Ezarpenak",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefono batek ez du GPUaren potentzia-mugarik eta ez du erlojuaren blokeorik, beraz, mahaigainean geratzen dira.",
-        "Not built on the phone yet." to "Oraindik ez da telefonoan eraiki."
+        "Not built on the phone yet." to "Oraindik ez da telefonoan eraiki.", "Language" to "Hizkuntza"
     
     ) }
 
@@ -5361,7 +5368,7 @@ object Tr {
         "REDLINE overlay is on" to "A superposición REDLINE está activada", "Open the app to turn it off" to "Abre a aplicación para desactivala",
         "Turn off" to "Apague", "Settings" to "Configuración",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un teléfono non ten límite de potencia da GPU nin bloqueo do reloxo, polo que quedan no escritorio.",
-        "Not built on the phone yet." to "Aínda non construído no teléfono."
+        "Not built on the phone yet." to "Aínda non construído no teléfono.", "Language" to "Linguaxe"
     
     ) }
 
@@ -5416,7 +5423,7 @@ object Tr {
         "Severe throttling" to "Schwéier Drossel", "REDLINE overlay" to "REDLINE Iwwerlagerung", "REDLINE overlay is on" to "REDLINE Iwwerlagerung ass op",
         "Open the app to turn it off" to "Öffnen d'App fir se auszeschalten", "Turn off" to "Ausschalten",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En Telefon huet keng GPU Muecht Limite a keng Auer Spär, sou datt déi bleiwen um Desktop.",
-        "Not built on the phone yet." to "Nach net um Telefon gebaut.", "Settings" to "Astellungen"
+        "Not built on the phone yet." to "Nach net um Telefon gebaut.", "Settings" to "Astellungen", "Language" to "Sprooch"
     
     ) }
 
@@ -5472,7 +5479,7 @@ object Tr {
         "Severe throttling" to "Swiere smoarch", "REDLINE overlay" to "REDLINE overlay", "REDLINE overlay is on" to "REDLINE-overlay is oan",
         "Open the app to turn it off" to "Iepenje de app om it út te skeakeljen", "Turn off" to "Útsette",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "In telefoan hat gjin GPU macht limyt en gjin klok slot, sadat dy bliuwe op it buroblêd.",
-        "Not built on the phone yet." to "Net boud op 'e telefoan noch.", "Settings" to "Ynstellings"
+        "Not built on the phone yet." to "Net boud op 'e telefoan noch.", "Settings" to "Ynstellings", "Language" to "Taal"
     
     ) }
 
@@ -5527,7 +5534,7 @@ object Tr {
         "Severe throttling" to "שטרענג גערגל", "REDLINE overlay" to "REDLINE אָוווערליי", "REDLINE overlay is on" to "REDLINE אָוווערליי איז אויף",
         "Open the app to turn it off" to "עפֿענען די אַפּ צו קער עס אַוועק", "Turn off" to "קער אַוועק",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "א טעלעפאָן האט קיין גפּו מאַכט שיעור און קיין זייגער שלאָס, אַזוי די בלייבן אויף די דעסקטאַפּ.",
-        "Not built on the phone yet." to "ניט געבויט אויף די טעלעפאָן נאָך.", "Settings" to "סעטטינגס"
+        "Not built on the phone yet." to "ניט געבויט אויף די טעלעפאָן נאָך.", "Settings" to "סעטטינגס", "Language" to "שפּראַך"
     
     ) }
 
@@ -5583,7 +5590,7 @@ object Tr {
         "REDLINE overlay" to "REDLINE اوورلي", "REDLINE overlay is on" to "REDLINE اوورلي تي آهي", "Open the app to turn it off" to "ان کي بند ڪرڻ لاء ايپ کوليو",
         "Turn off" to "بند ڪريو",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "هڪ فون ۾ نه GPU پاور جي حد آهي ۽ نه گھڙي لاڪ، تنهنڪري اهي ڊيسڪ ٽاپ تي رهن ٿا.",
-        "Not built on the phone yet." to "اڃا تائين فون تي ٺهيل ناهي.", "Settings" to "سيٽنگون"
+        "Not built on the phone yet." to "اڃا تائين فون تي ٺهيل ناهي.", "Settings" to "سيٽنگون", "Language" to "ٻولي"
     
     ) }
 
