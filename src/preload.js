@@ -1,6 +1,9 @@
 const { contextBridge, ipcRenderer } = require('electron');
 const inv = (c) => (...a) => ipcRenderer.invoke(c, ...a);
 const on = (c) => (f) => ipcRenderer.on(c, (_e, s) => f(s));
+// The first line of our code the renderer runs, before the page exists. The opening script compares its own start
+// against this, so the log separates Chromium's startup from the page's.
+try { contextBridge.exposeInMainWorld('odPre', { at: Date.now(), origin: Math.round(performance.timeOrigin), now: Math.round(performance.now()) }); } catch (e) {}
 contextBridge.exposeInMainWorld('od', {
   info: inv('info'), caps: inv('caps'), bench: inv('bench'), profiles: inv('profiles'), saveProfile: inv('profile-save'), applyProfile: inv('profile-apply'),
   helperState: inv('helper-state'), gpuPower: inv('gpu-power'), gpuReset: inv('gpu-reset'), gpuLock: inv('gpu-lock'), overlay: inv('overlay'), themes: inv('themes'), setOverlay: inv('overlay-set'),

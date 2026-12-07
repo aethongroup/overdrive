@@ -21,6 +21,7 @@
     PT.marks.script = Math.round(performance.now());
     PT.marks.readyState = document.readyState;
     PT.marks.bodyPresent = !!document.body;
+    try { PT.pre = window.odPre || null; } catch (e) {}
     if (window.PerformanceObserver) {
       new PerformanceObserver(function (l) {
         var es = l.getEntries();

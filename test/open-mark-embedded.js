@@ -40,6 +40,10 @@ for (const p of PAGES) {
   const rel = path.relative(ROOT, p);
   ok(!/data-mark/i.test(html), rel + ' still passes data-mark: the page must not hand the overlay a mark file');
   ok(/data-bg=/.test(html), rel + ' no longer marks the overlay script with data-bg, so it will not self-start');
+  // The mark is a data: URI in a CSS background. Without img-src data: the page's CSP blocks it, the first frame has
+  // no mark at all, and the failure looks exactly like a fix that changed nothing.
+  const csp = (html.match(/Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+  ok(/img-src[^;]*data:/.test(csp), rel + ' CSP does not allow data: images, so the embedded mark cannot render');
 }
 
 ok(/if \(o\.mark\) \{\s*throw new Error\('redline-open: play\(\) was given a mark path/.test(src),

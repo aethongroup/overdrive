@@ -99,6 +99,23 @@ jobs:
           '--- renderer.log ---' | Out-File -FilePath out/startseq.txt -Append
           if (Test-Path out/renderer.log) { Get-Content out/renderer.log | Out-File -FilePath out/startseq.txt -Append }
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { '--- startup.log ---' | Out-File -FilePath out/startseq.txt -Append; Get-Content "$env:APPDATA\REDLINE\startup.log" | Out-File -FilePath out/startseq.txt -Append }
+      # The gate always measures the first launch after an install, with a brand-new profile. That is the worst case
+      # and it is not what a person sees on the second open, so measure both and keep them apart.
+      - name: Second launch on the same profile, for the cold/warm split
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Get-Process -Name REDLINE -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Copy-Item "$env:APPDATA\REDLINE\startup.log" out/launch-1.log -Force }
+          Remove-Item "$env:APPDATA\REDLINE\startup.log" -ErrorAction SilentlyContinue
+          $p2 = Start-Process -FilePath $env:REDLINE_EXE -PassThru
+          Start-Sleep -Seconds 12
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Copy-Item "$env:APPDATA\REDLINE\startup.log" out/launch-2.log -Force }
+          if (-not $p2.HasExited) { Stop-Process -Id $p2.Id -Force }
+          '--- launch-2: warm, same profile, no install in front of it ---' | Out-File -FilePath out/startseq.txt -Append
+          if (Test-Path out/launch-2.log) { Get-Content out/launch-2.log | Out-File -FilePath out/startseq.txt -Append }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: win-startseq, path: out }

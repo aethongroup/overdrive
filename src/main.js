@@ -183,6 +183,11 @@ function createWindow() {
   Menu.setApplicationMenu(null);
   win.once('ready-to-show', () => { winPainted = true; markPainted(); trace('window-painted wanted=' + winWanted); if (winWanted) showWin(); });
   trace('window-created');
+  // Split the wait: the renderer starts loading, then its DOM is ready, then the load finishes. Without these three
+  // lines the log cannot say whether a slow first frame is Chromium starting or our own page.
+  win.webContents.on('did-start-loading', () => trace('load-start'));
+  win.webContents.on('dom-ready', () => trace('dom-ready'));
+  win.webContents.once('did-finish-load', () => trace('load-done'));
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
   win.on('maximize', () => send('win-state', true));
