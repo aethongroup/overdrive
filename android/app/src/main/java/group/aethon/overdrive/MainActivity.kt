@@ -220,28 +220,10 @@ class MainActivity : Activity() {
         specialRow("nlist", "Notification access allowed", "Allow notification access",
             { (Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: "").contains(packageName) },
             { Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS) })
-        specialRow("allfiles", "All files access allowed", "Allow all files access",
-            { if (Build.VERSION.SDK_INT >= 30) Environment.isExternalStorageManager() else granted(Manifest.permission.READ_EXTERNAL_STORAGE) },
-            { if (Build.VERSION.SDK_INT >= 30) Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$packageName")) else Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")) })
-        runtimeRow("media", if (Build.VERSION.SDK_INT >= 33) arrayOf("android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_AUDIO") else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), "Photos, videos and audio allowed", "Allow photos, videos and audio")
-        runtimeRow("camera", arrayOf(Manifest.permission.CAMERA), "Camera allowed", "Allow camera")
-        runtimeRow("mic", arrayOf(Manifest.permission.RECORD_AUDIO), "Microphone allowed", "Allow microphone")
-        runtimeRow("loc", arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), "Location allowed", "Allow location")
-        runtimeRow("contacts", arrayOf(Manifest.permission.READ_CONTACTS), "Contacts allowed", "Allow contacts")
-        runtimeRow("cal", arrayOf(Manifest.permission.READ_CALENDAR), "Calendar allowed", "Allow calendar")
-        runtimeRow("phone", arrayOf(Manifest.permission.READ_PHONE_STATE), "Phone state allowed", "Allow phone state")
-        runtimeRow("sms", arrayOf(Manifest.permission.READ_SMS), "SMS allowed", "Allow SMS")
-        runtimeRow("bt", if (Build.VERSION.SDK_INT >= 31) arrayOf("android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_SCAN") else arrayOf(), "Nearby Bluetooth allowed", "Allow nearby Bluetooth")
-        runtimeRow("wifi", if (Build.VERSION.SDK_INT >= 33) arrayOf("android.permission.NEARBY_WIFI_DEVICES") else arrayOf(), "Nearby Wi-Fi allowed", "Allow nearby Wi-Fi")
-        specialRow("writeset", "Modify system settings allowed", "Allow modify system settings", { Settings.System.canWrite(this) },
+
             { Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName")) })
-        specialRow("dnd", "Do Not Disturb access allowed", "Allow Do Not Disturb access",
-            { (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).isNotificationPolicyAccessGranted },
             { Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) })
-        if (Build.VERSION.SDK_INT >= 31) specialRow("alarm", "Exact alarms allowed", "Allow exact alarms",
-            { (getSystemService(Context.ALARM_SERVICE) as AlarmManager).canScheduleExactAlarms() },
             { Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", Uri.parse("package:$packageName")) })
-        specialRow("install", "Install unknown apps allowed", "Allow install unknown apps", { packageManager.canRequestPackageInstalls() },
             { Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")) })
         rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }
