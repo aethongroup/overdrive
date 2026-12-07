@@ -308,12 +308,23 @@ class MainActivity : Activity() {
         for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
-        // 29.6% of the short side on #0E0E10, one motion, then it hands over. It removes itself by 1.95 s, always by 4 s.
+        // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
+        // Always gone by 2.5 s.
         val frame = android.widget.FrameLayout(this)
         frame.addView(sc)
         val open = OpenView(this, nextOpenStyle())
         frame.addView(open, android.widget.FrameLayout.LayoutParams(-1, -1))
         setContentView(frame)
+        // The opening screen leaves when this content has painted, not on its own clock. The first pre-draw of the
+        // content is that moment: after it the window has something to show. Without this the screen could finish its
+        // animation over an unpainted window, which is a dark rectangle where the app should be.
+        root.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                root.viewTreeObserver.removeOnPreDrawListener(this)
+                open.onContentPainted()
+                return true
+            }
+        })
         // Nothing under the status bar, nothing clipped by the navigation or gesture bar. The window is asked to draw
         // edge to edge on purpose, so the dark background fills the whole screen including the cutout area, and then the
         // real insets are applied to the scroll view so the content itself stays inside the safe area: top and bottom in

@@ -197,14 +197,16 @@ function showSplash(w, h) {
   try { svg = fs.readFileSync(MARK_FILE, 'utf8'); } catch { /* no mark file */ }
   // No mark file means no splash: a flat window is a fault, a splash with a missing or wrong mark is a worse one.
   if (!svg) { trace('splash-skipped no-mark-file'); return null; }
-  const s = new BrowserWindow({ width: w, height: h, frame: false, show: true, backgroundColor: '#0E0E10',
+  // Hidden until its own first frame is ready, so the first pixel anyone sees of this window is the mark. A window
+  // that appears a moment later is better than a dark rectangle that appears on time.
+  const s = new BrowserWindow({ width: w, height: h, frame: false, show: false, backgroundColor: '#0E0E10',
     resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
     skipTaskbar: true, hasShadow: false, title: 'REDLINE',
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
   harden(s);
+  s.once('ready-to-show', () => { if (s.isDestroyed()) return; s.show(); trace('splash-shown ' + w + 'x' + h); });
   s.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(splashHtml(svg, w, h)));
   s.on('closed', () => { if (splash === s) splash = null; });
-  trace('splash-shown ' + w + 'x' + h);
   return s;
 }
 function closeSplash(why) {

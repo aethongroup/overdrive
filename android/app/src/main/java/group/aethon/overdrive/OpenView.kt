@@ -21,8 +21,8 @@ import android.view.ViewGroup
  * The one screen before the app.
  *
  * Its first drawn frame is the whole of it: #0E0E10, REDLINE's mark centred, and nothing else. The mark then moves
- * once - one of three motions, a different one on every open - and the screen hands over. Tap anywhere to skip. It is
- * gone by 1.95 s and always by 4 s.
+ * once - one of three motions, a different one on every open - and the screen hands over. Tap anywhere to skip. It
+ * leaves once the app underneath has painted its first frame, and always by 2.5 s.
  *
  * The system starting window above this paints the same mark (res/drawable/launch_background.xml, the layer-list that
  * is the theme's windowBackground, with splash_icon on it), at the size the platform draws that icon. So this view
@@ -56,7 +56,12 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     private var t0 = 0L
     private var started = false
     private val dur = 1.95f
+    // The ceiling on the whole screen, whatever the app underneath is doing.
+    private val ceiling = 2.5f
     private var done = false
+    // Set by the app once its own content has painted a frame. The screen must not leave before that: it can finish
+    // its animation over a window that has not painted yet, and what a person sees then is a dark rectangle.
+    @Volatile private var contentPainted = false
 
     init {
         setBackgroundColor(bg)
@@ -65,13 +70,19 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         setOnClickListener { finish() }
     }
 
-    /** Starts the clock and the 4 s ceiling once, on the frame that is actually painted. */
+    /** Starts the clock and the ceiling once, on the frame that is actually painted. */
     private fun start() {
         if (started) return
         started = true
         t0 = SystemClock.uptimeMillis()
-        // A screen must never hold the app hostage: whatever happens above, it is gone by 4 s of being on screen.
-        Handler(Looper.getMainLooper()).postDelayed({ finish() }, 4000)
+        // A screen must never hold the app hostage: whatever happens above, it is gone by 2.5 s of being on screen.
+        Handler(Looper.getMainLooper()).postDelayed({ finish() }, 2500)
+    }
+
+    /** Called when the app's own content has painted its first frame. */
+    fun onContentPainted() {
+        contentPainted = true
+        postInvalidateOnAnimation()
     }
 
     fun finish() {
@@ -162,7 +173,10 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         }
 
         alpha = 1f - sg(t, dur - 0.40f, dur)
-        if (t >= dur) { finish(); return }
+        // It leaves when the app has painted, not when the animation happens to end. The ceiling ends it regardless,
+        // so a window that never paints cannot hold the mark.
+        if (t >= ceiling || (t >= dur && contentPainted)) { finish(); return }
+        if (t >= dur) postInvalidateOnAnimation()   // animation done, waiting for the app's first frame
         postInvalidateOnAnimation()
     }
 }
