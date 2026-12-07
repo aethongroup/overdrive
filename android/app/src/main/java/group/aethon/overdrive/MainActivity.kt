@@ -52,7 +52,6 @@ class GaugeView(ctx: Context) : View(ctx) {
 
 class MainActivity : Activity() {
     private val h = Handler(Looper.getMainLooper())
-    private lateinit var sampler: Sampler
     private val vals = LinkedHashMap<String, TextView>()
     private val gauges = HashMap<String, GaugeView>()
     private val BG = Color.parseColor("#0E0E10"); private val CARD = Color.parseColor("#17171A"); private val RED = Color.parseColor("#FF3B30")
@@ -236,7 +235,7 @@ class MainActivity : Activity() {
         // the live theme, so that mark never sits behind the content.
         setTheme(R.style.OdTheme)
         super.onCreate(s)
-        sampler = Sampler(this)
+        Monitor.attach(this)   // one sampler for the whole app; a screen subscribes to it instead of owning it
         window.statusBarColor = BG; window.navigationBarColor = BG
         val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL; root.setPadding(dp(14), dp(20), dp(14), dp(24))
         val title = TextView(this); title.text = "REDLINE"; mono(title, 30f, RED, true); title.letterSpacing = 0.08f
@@ -369,9 +368,9 @@ class MainActivity : Activity() {
         startForegroundService(Intent(this, OverlayService::class.java))
     }
 
-    private val tick = object : Runnable {
-        override fun run() {
-            val r = sampler.read()
+    // The screen no longer owns the sampling loop: Monitor reads the device, keeps the history the charts will use,
+    // and hands the same Reading to whoever is on screen. What is left here is rendering.
+    private val onReading: (Reading) -> Unit = { r ->
             fun set(k: String, v: String) { vals[k]?.text = v }
             val na = tr("Not reported")
             set("Level", fmt(r.batteryPct, "%")); set("Health", r.health?.let { tr(it) } ?: na); set("Temperature", fmt(r.batteryTempC, "°C", 1))
@@ -390,17 +389,15 @@ class MainActivity : Activity() {
             gauges["therm"]?.frac = (r.headroomPct ?: 0) / 100f
             gauges["ram"]?.frac = if (r.ramTotalMb > 0) r.ramUsedMb.toFloat() / r.ramTotalMb else 0f
             gauges["sto"]?.frac = if (r.storageTotalGb > 0) r.storageUsedGb / r.storageTotalGb else 0f
-            h.postDelayed(this, 2000)
-        }
     }
 
     override fun onResume() {
-        super.onResume(); h.post(tick); refreshPerms()
+        super.onResume(); Monitor.subscribe(onReading); refreshPerms()
         val p = prefs()
         if (p.getBoolean("pendingOverlay", false)) {
             p.edit().putBoolean("pendingOverlay", false).apply()
             if (overlayGranted()) startOverlay()
         }
     }
-    override fun onPause() { super.onPause(); h.removeCallbacks(tick) }
+    override fun onPause() { super.onPause(); Monitor.unsubscribe(onReading) }
 }
