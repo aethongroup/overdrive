@@ -89,8 +89,7 @@
 
       var box = document.createElement('div');
       box.style.cssText =
-        'position:absolute;left:50%;top:50%;width:' + W0 + 'px;height:' + H0 + 'px;margin:' +
-        (-W0 / 2) + 'px 0 0 ' + (-H0 / 2) + 'px;will-change:transform';
+        'position:absolute;left:50%;top:50%;width:' + W0 + 'px;height:' + H0 + 'px;margin-top:' + (-H0 / 2) + 'px;margin-left:' + (-W0 / 2) + 'px;will-change:transform';
 
       var mk = document.createElement('div');
       mk.style.cssText =
