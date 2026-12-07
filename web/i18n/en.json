@@ -68,5 +68,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "by DATUM"
+ "by DATUM": "by DATUM",
+ "Android (phone)": "Android (phone)",
+ "APK package": "APK package"
 }
