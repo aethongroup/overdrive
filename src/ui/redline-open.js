@@ -12,6 +12,25 @@
  * Self-starting from its own script tag (data-mark / data-bg), no inline call needed.
  */
 (function () {
+  // ---- First-paint timing ------------------------------------------------------------------------------------
+  // Every start-sequence run logs these numbers, so "why does the first frame take three seconds" is answered by
+  // the artifact instead of by guessing. Nothing here changes what is drawn.
+  var PT = { origin: 0, marks: {}, paint: {}, long: [] };
+  try {
+    PT.origin = Math.round(performance.timeOrigin || 0);
+    PT.marks.script = Math.round(performance.now());
+    PT.marks.readyState = document.readyState;
+    PT.marks.bodyPresent = !!document.body;
+    if (window.PerformanceObserver) {
+      new PerformanceObserver(function (l) {
+        var es = l.getEntries();
+        for (var i = 0; i < es.length && PT.long.length < 24; i++) {
+          PT.long.push([Math.round(es[i].startTime), Math.round(es[i].duration)]);
+        }
+      }).observe({ entryTypes: ['longtask'] });
+    }
+  } catch (e) {}
+  try { window.REDLINEPaint = PT; } catch (e) {}
   var STYLE_KEY = 'redline.open.style';
   var COUNT = 3;
   var LIME = '#ff3b30';
@@ -119,6 +138,7 @@
       for (var k = 0; k < sparks.length; k++) root.appendChild(sparks[k]);
       root.appendChild(box);
       (document.body || document.documentElement).appendChild(root);
+      try { PT.marks.attached = Math.round(performance.now()); } catch (e) {}
 
       // The fade and the hide are a compositor animation, not a timer. If the page's main thread is blocked - a shell
       // loading, a large layout - no timer and no frame callback can run, and a screen whose whole timeline is
@@ -283,7 +303,17 @@
         raf = requestAnimationFrame(frame);
       };
 
-      raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(function (ts) {
+        try { PT.marks.frame1 = Math.round(performance.now()); } catch (e) {}
+        requestAnimationFrame(function () {
+          try {
+            PT.marks.frame2 = Math.round(performance.now());
+            var pe = performance.getEntriesByType('paint');
+            for (var pi = 0; pi < pe.length; pi++) PT.paint[pe[pi].name] = Math.round(pe[pi].startTime);
+          } catch (e) {}
+        });
+        frame(ts);
+      });
     } catch (err) {
       try { if (window.console && console.error) console.error('redline-open failed: ' + (err && (err.stack || err.message))); } catch (e) {}
       try { if (root && root.parentNode) root.parentNode.removeChild(root); } catch (e) {}

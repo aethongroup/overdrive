@@ -159,7 +159,8 @@ function probeWin(when) {
   try {
     win.webContents.executeJavaScript(
       'JSON.stringify({vis:document.visibilityState,open:!!window.REDLINEOpen,' +
-      'overlay:!!document.getElementById("redlineopen"),state:window.REDLINEOpenState||null})')
+      'overlay:!!document.getElementById("redlineopen"),state:window.REDLINEOpenState||null,' +
+      'paint:window.REDLINEPaint||null})')
       .then(s => trace('renderer ' + when + ' ' + s)).catch(() => trace('renderer ' + when + ' unreadable'));
   } catch { /* window gone */ }
 }
