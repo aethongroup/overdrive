@@ -44,8 +44,20 @@ adb uninstall $PKG >/dev/null 2>&1 || true
 apk=$(ls "$OUT"/REDLINE-android-*-release.apk 2>/dev/null | head -1)
 say "installing $apk"
 adb install -r "$apk" || exit 1
+# Android's own notification dialog covered the app in every frame of the last attempt: the app asks for
+# POST_NOTIFICATIONS on first launch and the system draws that prompt over it, in Arabic, which looks exactly like
+# an app screen in a photograph. Grant it up front so the app's own screen is what gets photographed.
+for perm in android.permission.POST_NOTIFICATIONS; do
+  say "grant $perm: $(adb shell pm grant $PKG $perm 2>&1 | tr -d '\r')"
+done
 say "am start $ACT"
 adb shell am start -W -n "$ACT" 2>&1 | tr -d '\r' | sed 's/^/::   /'
+# If a system dialog still takes focus, send it away and start the app again.
+foc=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+case "$foc" in
+  *"$PKG"*) say "focus is the app" ;;
+  *) say "focus was $foc, dismissing and restarting"; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; adb shell am start -W -n "$ACT" >/dev/null 2>&1 ;;
+esac
 # The cover leaves inside the first three seconds (its own zero-frame run: up at 2.5 s, gone by 3.5 s), so the first
 # frames are taken early enough to catch it. The app after the cover is the easier half; the cover is the point.
 for t in 1 2 3 4 9 16; do
