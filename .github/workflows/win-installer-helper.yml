@@ -42,6 +42,16 @@ jobs:
             $code = $_.Exception.Response.StatusCode.value__
             if ($code -ne 404) { throw "could not check whether $tag exists (HTTP $code): $($_.Exception.Message)" }
           }
+          # The by-tag lookup does NOT return draft releases, so it says "nothing here" while a draft with this very
+          # tag is sitting there. Two drafts can then share one tag name, and /releases/download/<tag>/ resolves to
+          # whichever one GitHub picks - which is how a run gated one installer and published another. Ask for the
+          # list instead, drafts included, and refuse before anything is built on top of it.
+          $all = Invoke-RestMethod -Headers $H "$api/releases?per_page=100"
+          $same = @($all | Where-Object { $_.tag_name -eq $tag })
+          if ($same.Count -gt 0) {
+            $ids = ($same | ForEach-Object { "$($_.id) draft=$($_.draft)" }) -join ', '
+            throw "release $tag already exists ($ids); a version number is used once, and a draft sharing the tag would make the public URL ambiguous"
+          }
           if ($existing) { throw "release $tag already exists (id $($existing.id)); a version number is used once" }
           $body = @{ tag_name = $tag; name = "REDLINE $tag"; draft = $true; prerelease = $true; target_commitish = $env:GITHUB_SHA;
                      body = "Windows: the privileged helper (power limit and clock lock without running the app as administrator). Built from $env:GITHUB_SHA. Unsigned." } | ConvertTo-Json
