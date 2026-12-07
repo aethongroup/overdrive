@@ -241,6 +241,10 @@
         shownAt = pnow();
         if (painted) {
           t0 = 0; hiddenFor = 0; hiddenAt = 0;
+          // The clock restarts here, so any leave time taken on the old clock is meaningless: an app that reported
+          // itself up while the window was still hidden would otherwise park the leave time seconds into the future
+          // and hold the mark - and eat the first click - long after the app was up. Re-decide on the new clock.
+          leaveAt = -1;
           if (hard) { clearTimeout(hard); hard = 0; }
           armCss(APPWAIT);
         }
