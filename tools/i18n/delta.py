@@ -55,9 +55,13 @@ def main():
                 continue
             answers = {}
             for k in gap:
-                # The language may already carry this string on another surface: the site's table is the same
-                # language and the same English, so its value is a translation that already ships, not a guess.
-                value = tm.get(lang, {}).get(k) or (have["web"].get(lang) or {}).get(k)
+                # The language may already carry this string on another surface: the site's table and the
+                # desktop's are the same language and the same English, so a value from either is a translation
+                # that already ships, not a guess. The desktop goes second because it carries the longer
+                # sentences the phone borrows word for word (the benchmark note, for one).
+                value = (tm.get(lang, {}).get(k)
+                         or (have["web"].get(lang) or {}).get(k)
+                         or (have["desktop"].get(lang) or {}).get(k))
                 if isinstance(value, str) and value and not i18nlib.validate(lang, k, value):
                     answers[k] = value
             if len(answers) != len(gap):

@@ -52,6 +52,7 @@ class GaugeView(ctx: Context) : View(ctx) {
 
 class MainActivity : Activity() {
     private val h = Handler(Looper.getMainLooper())
+    private var benching = false
     private val vals = LinkedHashMap<String, TextView>()
     private val gauges = HashMap<String, GaugeView>()
     private val BG = Color.parseColor("#0E0E10"); private val CARD = Color.parseColor("#17171A"); private val RED = Color.parseColor("#FF3B30")
@@ -447,9 +448,9 @@ class MainActivity : Activity() {
         }
         "bench" -> tabScroll { root ->
             val c = panel(); title(c, "Benchmark"); root.addView(c)
-            val note = TextView(this); mono(note, 11f, MUTE)
-            note.text = tr("Not built on the phone yet.")
-            c.addView(note)
+            val out = TextView(this); mono(out, 12f, HOT); out.setPadding(0, dp(12), 0, dp(6)); c.addView(out)
+            out.setOnClickListener { runBenchmark(out) }
+            runBenchmark(out)
         }
         "prof" -> tabScroll { root ->
             val c = panel(); title(c, "Profiles"); root.addView(c)
@@ -472,6 +473,41 @@ class MainActivity : Activity() {
         else -> tabScroll { root ->
             val c = panel(); title(c, id); root.addView(c)
         }
+    }
+
+    /** Measured here, on this phone: integer work on one thread and on all of them, then a real disk write. */
+    private fun runBenchmark(out: TextView) {
+        if (benching) return
+        benching = true
+        out.text = ""
+        Thread {
+            val cores = Runtime.getRuntime().availableProcessors()
+            val n = 6_000_000
+            fun burn(): Long {
+                var x = 1L
+                for (i in 0 until n) { x = x * 6364136223846793005L + 1442695040888963407L; x = x xor (x ushr 17) }
+                return x
+            }
+            val t0 = System.nanoTime(); val sink = burn()
+            val one = ((System.nanoTime() - t0) / 1e9).coerceAtLeast(0.001)
+            val threads = (1..cores).map { Thread { burn() } }
+            val t1 = System.nanoTime(); threads.forEach { it.start() }; threads.forEach { it.join() }
+            val many = ((System.nanoTime() - t1) / 1e9).coerceAtLeast(0.001)
+            val mb = 48; val chunk = ByteArray(1 shl 20)
+            val f = java.io.File(cacheDir, "bench.bin")
+            val t2 = System.nanoTime()
+            java.io.FileOutputStream(f).use { o -> for (i in 0 until mb) o.write(chunk) }
+            val write = ((System.nanoTime() - t2) / 1e9).coerceAtLeast(0.001)
+            f.delete()
+            Log.i("REDLINE-BENCH", "sink=" + sink + " cores=" + cores)
+            val oneRate = n / one / 1e6
+            val manyRate = n * cores / many / 1e6
+            h.post {
+                out.text = String.format(java.util.Locale.US, "%s \u00d71: %.0f M ops/s\n%s \u00d7%d: %.0f M ops/s\n%s: %.0f MB/s",
+                        tr("CPU"), oneRate, tr("CPU"), cores, manyRate, tr("STORAGE"), mb / write)
+                benching = false
+            }
+        }.start()
     }
 
     private fun langLabel(): String =
