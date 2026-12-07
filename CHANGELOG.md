@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.29 - the opening screen cannot outstay its welcome
+
+### Fixed
+- **The opening mark could stay on screen forever.** Its 8 s backstop was armed from the first painted frame, so a page
+  that never painted a frame never armed it - which is exactly the page that needed it. It is now armed once, when the
+  overlay is attached, on a plain timer that no frame, no report and no visibility change can disarm.
+- **The website never told its opening screen the page was ready**, so every visit to redline-monitor.pages.dev sat on
+  the mark until the backstop or a tap: about seven seconds on the test emulator. The page now reports itself up on its
+  first painted frame, with a timer as the second path. Measured cold 7.0 s -> 2.6 s and warm 6.75 s -> 1.1 s on that
+  emulator, and 367 ms from overlay to report on a normal Chrome.
+
 ## 0.8.9 - the installer stops crashing on a fresh install
 
 ### Fixed
