@@ -1,0 +1,36 @@
+name: i18n gate
+# A string added in English must reach every shipped language, or be written down as a
+# deliberate exception in tools/i18n/exceptions.json. This is what stops the number of
+# untranslated strings from growing every time a feature lands: without it, new English
+# text ships in English in 97 languages and nothing notices.
+#
+# Read-only and fast: no build, no runner beyond a plain Linux box, about ten seconds.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/i18n/**"
+      - "src/ui/i18n-data.js"
+      - "src/ui/i18n.js"
+      - "src/ui/index.html"
+      - "src/ui/app.js"
+      - "android/**/Tr.kt"
+      - "tools/i18n/**"
+      - ".github/workflows/i18n-gate.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every shipped language carries every English string
+        run: python3 tools/i18n/gate.py --verbose

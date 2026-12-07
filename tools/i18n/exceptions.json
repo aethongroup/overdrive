@@ -1,0 +1,19 @@
+{
+ "note": "Every entry is a deliberate, dated gap. The gate fails on any gap that is not listed here.",
+ "exceptions": [
+  {
+   "surface": "web",
+   "lang": "*",
+   "key": "Android (phone)",
+   "reason": "added to the English table and not yet translated in 96 of 97 languages",
+   "added": "2026-12-07"
+  },
+  {
+   "surface": "web",
+   "lang": "*",
+   "key": "APK package",
+   "reason": "added to the English table and not yet translated in 96 of 97 languages",
+   "added": "2026-12-07"
+  }
+ ]
+}

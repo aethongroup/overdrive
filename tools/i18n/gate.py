@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Fail the build when a string is added in English and the shipped languages do not have it.
+
+Three surfaces, each with its own English source:
+  web      web/i18n/en.json is the source; every language table must carry every key
+  desktop  the keys in src/ui/i18n-data.js (the engine translates DOM text at runtime)
+  android  every tr("...") literal in the Kotlin sources, plus every key any table carries
+
+A missing key fails unless tools/i18n/exceptions.json records an exception for it, with a
+reason and the date it was granted. A string that is present but byte-identical to the
+English is counted, not failed: the recorded baseline in tools/i18n/baseline.json is the
+ceiling, and the gate fails if the count grows above it.
+
+  python3 tools/i18n/gate.py            # exit 1 on a new gap
+  python3 tools/i18n/gate.py --verbose  # list every gap, not just new ones
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18nlib
+
+EXCEPTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exceptions.json")
+BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "baseline.json")
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    return json.load(open(path, encoding="utf-8"))
+
+
+def english_sources():
+    en, web = i18nlib.load_web()
+    _, desk, _ = i18nlib.load_desktop()
+    _, andr, _ = i18nlib.load_android()
+    tag = i18nlib.android_tag_map(open(i18nlib.ANDROID, encoding="utf-8").read())
+    return {
+        "web": {"keys": list(en), "tables": {L: web[L] for L in web}},
+        "desktop": {"keys": i18nlib.desktop_universe(desk), "tables": desk},
+        "android": {"keys": i18nlib.android_universe(andr), "tables": {tag.get(n, n): andr[n] for n in andr}},
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+
+    exc = load_json(EXCEPTIONS, {"exceptions": []})["exceptions"]
+    base = load_json(BASELINE, {"identical": {}, "languages": {}})
+    src = english_sources()
+
+    def excepted(surface, lang, key):
+        for e in exc:
+            if e["surface"] != surface or e["key"] != key:
+                continue
+            if e.get("lang") in ("*", lang):
+                return e
+        return None
+
+    failures, used, identical = [], set(), {}
+    for surface, data in src.items():
+        langs = data["tables"]
+        for lang, table in langs.items():
+            ident = 0
+            for key in data["keys"]:
+                have = table.get(key)
+                if not have:
+                    e = excepted(surface, lang, key)
+                    if e:
+                        used.add(id(e))
+                        continue
+                    failures.append(f"{surface}: {lang} is missing {key[:70]!r}")
+                elif have == key:
+                    ident += 1
+            identical[f"{surface}:{lang}"] = ident
+
+    # a language in the picker must have a table on every surface, and the other way round
+    picker = json.load(open(os.path.join(i18nlib.WEB_DIR, "index.json"), encoding="utf-8"))
+    # the file lists its own name too; the page filters by a language whitelist, so only codes count here
+    picker = [p for p in picker if p != "en" and re.match(r"^[a-z]{2,3}(-[A-Z]{2})?$", p)]
+    for surface in ("web", "desktop", "android"):
+        missing = [L for L in picker if L not in src[surface]["tables"]]
+        extra = [L for L in src[surface]["tables"] if L not in picker]
+        for L in missing:
+            failures.append(f"{surface}: language {L} is in the picker but has no table")
+        for L in extra:
+            failures.append(f"{surface}: language {L} has a table but is not in the picker")
+
+    total_ident = sum(identical.values())
+    grew = []
+    for k, ceiling in base.get("identical", {}).items():
+        if identical.get(k, 0) > ceiling:
+            grew.append(f"{k}: {identical[k]} identical to English, ceiling was {ceiling}")
+    if total_ident > base.get("identical_total", total_ident):
+        grew.append(f"identical total {total_ident} is above the recorded ceiling {base['identical_total']}")
+
+    stale = [e for e in exc if id(e) not in used]
+    if stale:
+        print(f"note: {len(stale)} recorded exception(s) no longer cover a gap; remove them when convenient:")
+        for e in stale[:5]:
+            print(f"   {e['surface']} {e['lang']} {e['key'][:50]!r}")
+
+    if args.verbose:
+        print(f"keys: " + ", ".join(f"{s} {len(d['keys'])}" for s, d in src.items()))
+        print(f"languages: {len(src['web']['tables'])}")
+        print(f"strings identical to English: {total_ident} (ceiling {base.get('identical_total', total_ident)})")
+        for k in sorted(identical, key=lambda x: -identical[x])[:5]:
+            print(f"   {k}: {identical[k]}")
+
+    if failures or grew:
+        print(f"\nFAILED: {len(failures)} missing string(s), {len(grew)} growth(s) against the baseline")
+        for f in failures[:40]:
+            print("  ", f)
+        if len(failures) > 40:
+            print(f"   ... and {len(failures) - 40} more")
+        for g in grew:
+            print("  ", g)
+        print("\nEither translate the string into every shipped language, or record an exception in")
+        print("tools/i18n/exceptions.json with a reason and a date. The gate is what keeps the count")
+        print("from growing; the exceptions file is where a deliberate gap is written down.")
+        return 1
+
+    print(f"i18n gate: every shipped language carries every English string "
+          f"({total_ident} identical to English, within the recorded ceiling)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
