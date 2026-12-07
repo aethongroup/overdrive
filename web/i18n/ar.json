@@ -41,6 +41,7 @@
   "Neon, glass, retro, esports, streamer and more. Pick one and it is on screen.": "نيون، زجاجي، كلاسيكي، رياضات إلكترونية، ستريمر وغيرها. اختر واحدًا وسيظهر على الشاشة.",
   "No": "لا",
   "Not available": "غير متاح",
+  "Not offered yet": "غير متاح بعد",
   "One-click presets": "إعدادات جاهزة بنقرة واحدة",
   "Overlay": "التراكب",
   "Per-game profiles": "ملفات لكل لعبة",
@@ -65,8 +66,9 @@
   "Yes on X11, limited on Wayland": "نعم على X11، ومحدود على Wayland",
   "Yes, over other apps with permission": "نعم، فوق التطبيقات الأخرى بإذن",
   "Yes, with PresentMon (bundled)": "نعم، عبر PresentMon (مرفق)",
+  "by DATUM": "من DATUM",
   "macOS": "macOS",
   "macOS (Apple silicon)": "macOS (معالجات Apple)",
   "macOS (Intel)": "macOS (إنتل)",
-  "by DATUM": "من DATUM"
+  "macOS is built, but the .dmg is unsigned and Gatekeeper refuses an unsigned app on a double-click. It goes up the first time one has been opened on a real Mac. The last one published was 0.8.7 and it is not current.": "نسخة macOS مبنية، لكن ملف .dmg غير موقّع، وGatekeeper يرفض تطبيقًا غير موقّع عند النقر المزدوج. سيُنشر أول مرة يُفتح على جهاز Mac حقيقي. آخر نسخة نُشرت كانت 0.8.7 وهي ليست الحالية."
 }
