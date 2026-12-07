@@ -221,10 +221,6 @@ class MainActivity : Activity() {
             { (Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: "").contains(packageName) },
             { Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS) })
 
-            { Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName")) })
-            { Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) })
-            { Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", Uri.parse("package:$packageName")) })
-            { Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")) })
         rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.30 - the app stops asking for things it never uses
+
+### Fixed
+- **Play Protect blocked the install, and it was right to look.** The shipped APK declared 27 permissions and the code
+  used seven of them. The rest - SMS, contacts, calendar, phone state, camera, microphone, location, the media
+  libraries, all-files access, install-packages, write-settings, Do Not Disturb, exact alarms, Bluetooth, nearby Wi-Fi -
+  were declared and never called anywhere in `MainActivity`. An honest monitor asking to read your texts is what a
+  banking trojan looks like to a scanner, so the install was refused. The manifest now declares only what the app does:
+  display over other apps, the foreground service, notifications, network state, battery-optimisation exemption and
+  usage access. The permissions list in the app shows the same seven, because it now asks for nothing else.
+
+### Changed
+- **The icons lost their plates.** Every REDLINE icon - the .exe, the .AppImage and .deb, the web and PWA icons, the
+  Android launcher icon and the taskbar entry - was the mark on a black rounded square. It is now the mark alone on
+  transparency, so it sits on whatever is behind it instead of on a black card.
+
 ## 0.8.29 - the opening screen cannot outstay its welcome
 
 ### Fixed
