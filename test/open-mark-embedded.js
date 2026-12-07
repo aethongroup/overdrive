@@ -24,7 +24,11 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
 const src = fs.readFileSync(OPEN, 'utf8');
 const copy = fs.readFileSync(OPEN_COPY, 'utf8');
-const svg = fs.readFileSync(ART);
+// Compared with CRLF folded to LF. The file is LF in git (.gitattributes pins it), but a Windows checkout without that
+// file, or with autocrlf forced on, hands this test CRLF bytes and the guard then fails on a file nobody changed. That
+// happened: the Windows job of run 47756173104 failed here while the same commit passed on Linux. A guard that fails
+// for a line ending is worse than no guard, because the next real failure looks the same.
+const svg = Buffer.from(fs.readFileSync(ART, 'utf8').replace(/\r\n/g, '\n'));
 
 ok(src === copy, 'web/redline-open.js and src/ui/redline-open.js differ; the page and the live site must run the same file');
 

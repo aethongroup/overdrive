@@ -1,0 +1,27 @@
+# Line endings on every platform.
+#
+# The embedded opening mark is a base64 constant generated from web/redline-mark.svg by
+# tools/make-open-mark.py, and test/open-mark-embedded.js checks the constant decodes back to that file. On a Windows
+# checkout git's default autocrlf rewrote the SVG to CRLF, the bytes stopped matching, and the Windows test job failed
+# on a file that is byte-identical in git. A check that fails for a line-ending reason is a check that will be ignored
+# when it matters, so the text files here are LF everywhere.
+* text=auto eol=lf
+*.svg text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary
+*.webp binary
+*.node binary
+*.jks binary
+*.dmg binary
+*.exe binary

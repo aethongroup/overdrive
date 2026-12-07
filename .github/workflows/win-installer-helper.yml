@@ -13,6 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # The gate used to build and install without ever running the test suite, so a guard could fail on this platform
+      # and the release would still ship - which is what happened: the Windows job of build.yml failed on a line-ending
+      # artefact in open-mark-embedded while the 0.8.25 release gate passed. Cheap, deterministic, no Electron.
+      - name: The offline suite, on the platform this ships to
+        run: npm run test:offline
       - name: Build the installer
         shell: pwsh
         env:
