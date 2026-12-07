@@ -1,4 +1,13 @@
 #!/bin/bash
+# The recording is evidence only if the app ends up in front. A video of the launcher or of a system dialog is a
+# picture of something else, and it gets quoted as the start sequence.
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in *group.aethon.overdrive*) return 0 ;; esac
+  echo "::error::the app never came to the front, so the recording is not the start sequence ($f)"
+  exit 1
+}
 # The user's rule, 02:33: exactly ONE screen appears before a program - not two in a row, no system splash then an app
 # splash, no white flash then a coloured screen then the app. This records the real start of the installed app frame by
 # frame and prints the mean colour of every frame, so the sequence is counted from pictures instead of argued from code.
@@ -24,6 +33,7 @@ record() {   # record <file> <label>
   # no mark: the screen had not been drawn yet. Keep recording for 8 s after the launch, then stop the recorder so the
   # file is finalised.
   sleep 8
+  assert_app_focus
   adb shell pkill -INT screenrecord >/dev/null 2>&1 || true
   wait $rec 2>/dev/null || true
   sleep 1
