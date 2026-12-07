@@ -30,7 +30,10 @@ BRANDS = ["REDLINE", "NVIDIA", "AppImage", "PresentMon", "SmartScreen",
 # substring strip would turn "ALARM" into a gap the gate can no longer see, and a hidden gap is
 # worse than a translated acronym.
 TECH = ["CPU", "GPU", "VRAM", "RAM", "SSD", "HDD", "APK", "FPS", "MHz", "GHz", "USB", "BIOS",
-        "UEFI", "ARM", "x86", "x64", "DirectX", "Vulkan", "OpenGL", "Benchmark", "Chip"]
+        "UEFI", "ARM", "x86", "x64", "DirectX", "Vulkan", "OpenGL", "Benchmark", "Chip",
+        # Wi-Fi is written in Latin letters in every language we ship, Cyrillic and Greek included, so it is
+        # a fixed label rather than a gap. Sending it out got it back unchanged and then refused for script.
+        "Wi-Fi"]
 ANDROID_SRC_DIR = os.path.dirname(ANDROID)
 
 # ---------------------------------------------------------------- languages

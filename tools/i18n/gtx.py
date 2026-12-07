@@ -32,6 +32,10 @@ import i18nlib  # noqa: E402
 
 ENDPOINT = "https://translate.googleapis.com/translate_a/single"
 
+# The picker names a language by the tag the app stores; gtx names some of them differently. Kurdish is
+# Sorani (ckb) in the picker's sense, and asking gtx for "ku" answers nothing at all.
+LANG_CODE = {"ku": "ckb"}
+
 # Names that must survive a machine source untouched. The brand list is the product family; the rest are
 # the two names that are words in their own right and would otherwise be translated as common nouns.
 PINNED = list(i18nlib.BRANDS) + ["IDENT"]
@@ -88,7 +92,7 @@ def restore(text, held, source=None):
 def call(tl, text, tries=4):
     """One string. Retries a 429 with a growing pause, because gtx throttles a fast caller."""
     url = ENDPOINT + "?" + urllib.parse.urlencode(
-        {"client": "gtx", "sl": "en", "tl": tl, "dt": "t", "q": text})
+        {"client": "gtx", "sl": "en", "tl": LANG_CODE.get(tl, tl), "dt": "t", "q": text})
     wait = 1.0
     last = None
     STATS["calls"] += 1
@@ -134,7 +138,7 @@ def translate_batch(tl, strings, tries=3, pin=True):
     joined = "\n".join(bodies)
 
     url = ENDPOINT + "?" + urllib.parse.urlencode(
-        {"client": "gtx", "sl": "en", "tl": tl, "dt": "t", "q": joined})
+        {"client": "gtx", "sl": "en", "tl": LANG_CODE.get(tl, tl), "dt": "t", "q": joined})
     wait, last, data = 1.0, None, None
     STATS["calls"] += 1
     for _ in range(tries):
@@ -187,7 +191,10 @@ def settle(source, line, held, span):
             here = source.find(held[i])
             there = next((m.start() for m in MARKER_RE.finditer(text) if int(m.group(1)) == i), None)
             if here >= 0 and there is not None:
-                limit = 0.5 if len(source) > 120 else 0.34   # a long paragraph may reorder its sentences
+                # One limit for every length. On a three-word label a pinned name legitimately lands
+                # somewhere else in the line ("REDLINE Android app" -> "REDLINE Android app" in Japanese
+                # order), and 0.34 refused whole languages for it. A gross displacement is still refused.
+                limit = 0.5
                 if abs(here / len(source) - there / len(text)) > limit:
                     return None, "marker-moved"
     for i in sorted(need, reverse=True):

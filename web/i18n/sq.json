@@ -1,10 +1,10 @@
 {
  "(coming soon)": "(se shpejti)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".paketë deb",
  ".dmg": ".dmg",
- "58 overlay styles": "58 stile të mbivendosjes",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Një vlerë që një sistem nuk mund të raportojë tregon \"n/a\", kurrë një supozim. Kontrolli i ventilatorit GPU nuk mbështetet. Instaluesit nuk janë të nënshkruar me kod: Windows SmartScreen mund të paralajmërojë (\"Më shumë informacion\", pastaj \"Run anyway\"). Në macOS, kliko me të djathtën në aplikacion dhe zgjidh Hape herën e parë. FPS për lojë nuk është testuar në çdo GPU.",
+ "58 overlay styles": "58 stile mbivendosjeje",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Një vlerë që një sistem nuk mund të raportojë tregon \"n/a\", asnjëherë një supozim. Kontrolli i ventilatorit GPU nuk mbështetet. Instaluesit nuk janë të nënshkruar me kod: Windows SmartScreen mund të paralajmërojnë (\"Më shumë informacion\", më pas \"Run anyway\"). Në macOS, kliko me të djathtën në aplikacion dhe zgjidh Hape herën e parë. FPS për lojë nuk është testuar në çdo GPU.",
  "All releases": "Të gjitha lëshimet",
  "Android": "Android",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Aplikacioni Android, që funksionon në një emulator (një telefon i vërtetë tregon çipin dhe sensorët e tij).",
@@ -26,7 +26,7 @@
  "If the PC exposes it": "Nëse PC e ekspozon atë",
  "Installer .exe": "Instaluesi .exe",
  "Know what your machine is really doing.": "Dijeni se çfarë po bën vërtet makina juaj.",
- "Language": "Language",
+ "Language": "Gjuha",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "Versioni i fundit:",
  "Limited": "I kufizuar",
@@ -47,8 +47,8 @@
  "RAM, storage, network. CPU load is blocked by Android on most phones.": "RAM, ruajtja, rrjeti. Ngarkesa e CPU-së është e bllokuar nga Android në shumicën e telefonave.",
  "REDLINE": "REDLINE",
  "REDLINE Android app": "Aplikacioni Android REDLINE",
- "REDLINE Android permissions": "REDLINE Lejet Android",
- "REDLINE FPS overlay tab": "Skeda e mbivendosjes së REDLINE FPS",
+ "REDLINE Android permissions": "REDLINE Android lejet",
+ "REDLINE FPS overlay tab": "REDLINE Skeda e mbivendosjes FPS",
  "REDLINE desktop app monitor tab": "Skeda e monitorit të aplikacionit desktop REDLINE",
  "REDLINE overlay on screen": "Mbivendosja REDLINE në ekran",
  "REDLINE: live PC and phone monitor with an FPS overlay, 58 ready-made styles, benchmark and profiles. Free.": "REDLINE: monitor i drejtpërdrejtë i kompjuterit dhe telefonit me një mbivendosje FPS, 58 stile të gatshme, pikë referimi dhe profile. Falas.",
@@ -69,5 +69,7 @@
  "macOS (Apple silicon)": "macOS (silikoni i Apple)",
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "nga DATUM",
- "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Ndërtimi i panënshkruar: macOS bllokon një klikim të dyfishtë. Klikoni me të djathtën mbi REDLINE, zgjidhni Hap, pastaj Hap përsëri."
+ "Android (phone)": "Android (telefon)",
+ "APK package": "Paketa APK",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Ndërtimi i panënshkruar: macOS bllokon një klikim të dyfishtë. Klikoni me të djathtën REDLINE, zgjidhni Hap, pastaj Hap përsëri."
 }

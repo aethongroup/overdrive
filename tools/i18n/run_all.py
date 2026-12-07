@@ -128,7 +128,9 @@ def run_language(lang, keys, tm, log):
     # Third pass: a string that survived two batch attempts is sent on its own, because in a batch something
     # beside it can still shift a marker. It is one request per stubborn string, and there are usually none.
     for source in list(todo):
-        result, err = gtx.translate_batch(lang, [source], pin=False)
+        # Pinned: a name that is held behind a marker comes back where it belongs, and the check below is
+        # then about the sentence, not about a model that decided to translate "Android" into Amharic.
+        result, err = gtx.translate_batch(lang, [source], pin=True)
         if result is None:
             why_by[source] = "single-string request failed: " + str(err)
             continue

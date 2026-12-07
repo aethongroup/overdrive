@@ -1,5 +1,5 @@
 {
- "(coming soon)": "(nbọ laipẹ)",
+ "(coming soon)": "(nbo laipe)",
  ".apk": ".apk",
  ".deb package": ".deb package",
  ".dmg": ".dmg",
@@ -15,7 +15,7 @@
  "CPU single and multi thread, memory and disk speed in about 25 seconds.": "Sipiyu ẹyọkan ati okun pupọ, iranti ati iyara disk ni bii awọn aaya 25.",
  "CPU temperature": "Sipiyu otutu",
  "CPU, RAM, disk, network": "Sipiyu, Ramu, disk, nẹtiwọki",
- "Competitive, Streaming, Benchmarking, Find stutter, Laptop battery, Everyday.": "Idije, Sisanwọle, Benchmarking, Wa stutter, Batiri Kọǹpútà alágbèéká, Lojoojumọ.",
+ "Competitive, Streaming, Benchmarking, Find stutter, Laptop battery, Everyday.": "Idije, Sisanwọle, Benchmarking, Wa stutter, Laptop batiri, Lojoojumọ.",
  "English and Arabic are written by hand. Other languages are machine-translated, so some wording may be off.": "English ati Arabic ti wa ni kikọ nipa ọwọ. Awọn ede miiran jẹ itumọ ẹrọ, nitorina diẹ ninu awọn ọrọ le wa ni pipa.",
  "FPS and frame-time graph": "FPS ati fireemu-akoko awonya",
  "Frame stats": "Awọn iṣiro fireemu",
@@ -26,7 +26,7 @@
  "If the PC exposes it": "Ti PC ba fi han",
  "Installer .exe": "Insitola .exe",
  "Know what your machine is really doing.": "Mọ ohun ti ẹrọ rẹ n ṣe gaan.",
- "Language": "Language",
+ "Language": "Ede",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "Ẹya tuntun:",
  "Limited": "Lopin",
@@ -44,7 +44,7 @@
  "One-click presets": "Tẹ awọn tito tẹlẹ",
  "Overlay": "Apọju",
  "Per-game profiles": "Fun-game profaili",
- "RAM, storage, network. CPU load is blocked by Android on most phones.": "Ramu, ibi ipamọ, nẹtiwọki. Iwọn Sipiyu ti dina nipasẹ Android lori ọpọlọpọ awọn foonu.",
+ "RAM, storage, network. CPU load is blocked by Android on most phones.": "Ramu, ibi ipamọ, nẹtiwọki. Ẹru Sipiyu ti dina mọ nipasẹ Android lori ọpọlọpọ awọn foonu.",
  "REDLINE": "REDLINE",
  "REDLINE Android app": "REDLINE Android app",
  "REDLINE Android permissions": "REDLINE Android awọn igbanilaaye",
@@ -64,10 +64,12 @@
  "Yes (borderless or windowed games)": "Bẹẹni (awọn ere ti ko ni aala tabi awọn ere window)",
  "Yes on X11, limited on Wayland": "Bẹẹni lori X11, ni opin lori Wayland",
  "Yes, over other apps with permission": "Bẹẹni, lori awọn ohun elo miiran pẹlu igbanilaaye",
- "Yes, with PresentMon (bundled)": "Bẹẹni, pẹlu PresentMon (so pọ)",
+ "Yes, with PresentMon (bundled)": "Bẹẹni, pẹlu PresentMon (lapapo)",
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ohun alumọni Apple)",
  "macOS (Intel)": "macOS (Intel)",
  "by DATUM": "nipasẹ DATUM",
- "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Kọ ti a ko fowo si: macOS dina fun titẹ lẹẹmeji. Tẹ-ọtun REDLINE, yan Ṣii, lẹhinna Ṣii lẹẹkansi."
+ "Android (phone)": "Android (foonu)",
+ "APK package": "apk package",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Kọ ti a ko fowo si: macOS Tẹ-ọtun REDLINE, yan Ṣii, lẹhinna Ṣii lẹẹkansi."
 }
