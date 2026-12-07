@@ -14,13 +14,21 @@ adb shell am force-stop $PKG; sleep 1
 
 record() {   # record <file> <label>
   adb shell rm -f /sdcard/"$1" >/dev/null 2>&1
-  adb shell screenrecord --time-limit 9 --bit-rate 8000000 /sdcard/"$1" &
+  adb shell screenrecord --time-limit 20 --bit-rate 8000000 /sdcard/"$1" &
   local rec=$!
-  sleep 1.5
+  sleep 2
   note "start of $2 at $(date -u +%H:%M:%S.%N)"
   adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/.MainActivity >> "$OUT/startseq.txt" 2>&1
-  wait $rec
+  # The app can take seconds to reach its first frame on an emulator without a GPU, and the opening screen only starts
+  # then. Recording stopped as soon as am start returned, which is why an earlier run photographed a black window and
+  # no mark: the screen had not been drawn yet. Keep recording for 8 s after the launch, then stop the recorder so the
+  # file is finalised.
+  sleep 8
+  adb shell pkill -INT screenrecord >/dev/null 2>&1 || true
+  wait $rec 2>/dev/null || true
+  sleep 1
   adb pull /sdcard/"$1" "$OUT/$1" >/dev/null 2>&1 && note "pulled $1 $(wc -c < "$OUT/$1") bytes"
+  note "$2 screen: $(adb shell dumpsys window displays | grep -m1 -o 'init=[0-9]*x[0-9]*')"
 }
 
 # First open on this device: the case where a launch film used to play. Then a warm restart, for the same question.
@@ -52,5 +60,7 @@ PY
   note "=== $f: scene cuts reported by ffmpeg ==="
   ffmpeg -y -loglevel info -i "$OUT/$f.mp4" -vf "select='gt(scene,0.05)',showinfo" -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | sed 's/pts_time:/cut at /' >> "$OUT/startseq.txt" || true
 done
+adb logcat -d -v time > "$OUT/logcat.txt" 2>/dev/null || true
+grep -iE 'aethon|overdrive|FATAL|AndroidRuntime' "$OUT/logcat.txt" | tail -60 >> "$OUT/startseq.txt" || true
 adb shell settings put system accelerometer_rotation 1 >/dev/null 2>&1
 note "done"

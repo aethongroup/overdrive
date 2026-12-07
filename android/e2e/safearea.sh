@@ -50,6 +50,11 @@ sleep 2
 # the bars, and it can only be judged here, where env(safe-area-inset-*) is real rather than zero.
 if adb shell pm list packages | grep -q 'com.android.chrome'; then
   note "chrome present: opening the live page"
+  # A fresh emulator image puts Chrome's own first-run screen in front of the page. Mark the profile as already run,
+  # then, whatever it still shows, tap the one button that screen has (bottom centre of a 1080x2400 screen) and open
+  # the page again. The text-driven dismissal below is kept for the cards that do expose their labels.
+  adb root >/dev/null 2>&1; adb wait-for-device >/dev/null 2>&1
+  adb shell 'mkdir -p /data/data/com.android.chrome/app_chrome && touch "/data/data/com.android.chrome/app_chrome/First Run"' >/dev/null 2>&1 || true
   adb shell am start -a android.intent.action.VIEW -d "https://redline-monitor.pages.dev/" >/dev/null 2>&1
   sleep 7
   # A fresh emulator image puts Chrome's own cards in front of the page: the first-run welcome, then a notification
@@ -82,6 +87,14 @@ PYTAP
       break
     fi
   done
+  if [ -n "${TAPX:-}" ]; then :; else
+    # Nothing in the dump: the screen is Chrome's own, and its only button sits at the bottom centre.
+    adb shell input tap 540 2158 >/dev/null 2>&1; note "tapped the bottom-centre button blind (no label in the dump)"
+    sleep 3
+  fi
+  # Whatever the cards did, make sure the page itself is in front before the pictures.
+  adb shell am start -a android.intent.action.VIEW -d "https://redline-monitor.pages.dev/" >/dev/null 2>&1
+  sleep 6
   # Back to the top of the page, then the two pictures.
   for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1900 200; sleep 0.3; done
   sleep 1

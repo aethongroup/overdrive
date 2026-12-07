@@ -42,7 +42,11 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     private val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.6f * px; color = red }
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = red }
     private val sparkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = red }
-    private val t0 = SystemClock.uptimeMillis()
+    // The clock starts at the first painted frame, not at construction. On a slow phone or a cold emulator the app can
+    // take seconds to reach its first frame; starting the clock earlier made the whole screen expire before it was ever
+    // drawn, which is exactly what the first frame-by-frame run showed: a black window with no mark on it.
+    private var t0 = 0L
+    private var started = false
     private val dur = 1.95f
     private var done = false
 
@@ -51,7 +55,14 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         isClickable = true
         contentDescription = "REDLINE"
         setOnClickListener { finish() }
-        // A screen must never hold the app hostage: whatever happens above, it is gone by 4 s.
+    }
+
+    /** Starts the clock and the 4 s ceiling once, on the frame that is actually painted. */
+    private fun start() {
+        if (started) return
+        started = true
+        t0 = SystemClock.uptimeMillis()
+        // A screen must never hold the app hostage: whatever happens above, it is gone by 4 s of being on screen.
         Handler(Looper.getMainLooper()).postDelayed({ finish() }, 4000)
     }
 
@@ -68,6 +79,7 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         if (done) return
+        start()
         val t = (SystemClock.uptimeMillis() - t0) / 1000f
         val w = width.toFloat(); val h = height.toFloat()
         val short = Math.min(w, h)
