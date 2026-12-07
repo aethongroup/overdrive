@@ -7,7 +7,7 @@
  "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Ein Wert, den ein System nicht melden kann, zeigt „n/a“ an, niemals eine Schätzung. Die GPU-Lüftersteuerung wird nicht unterstützt. Installationsprogramme sind nicht mit Code signiert: Windows SmartScreen warnt möglicherweise („Weitere Informationen“, dann „Trotzdem ausführen“). Klicken Sie auf macOS mit der rechten Maustaste auf die App und wählen Sie „Beim ersten Mal öffnen“. Die FPS pro Spiel wurde nicht auf jeder GPU getestet.",
  "All releases": "Alle Versionen",
  "Android": "Android",
- "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Emulator-App, läuft auf einem Emulator (ein echtes Telefon zeigt seinen eigenen Chip und Sensoren).",
+ "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Android App, läuft auf einem Emulator (ein echtes Telefon zeigt seinen eigenen Chip und seine eigenen Sensoren).",
  "AppImage": "AppImage",
  "Assign a power profile to a game and it applies when the game starts.": "Weise einem Spiel ein Stromsparprofil zu und es wird beim Starten des Spiels angewendet.",
  "Battery temperature and thermal state": "Akkutemperatur und thermischer Zustand",
