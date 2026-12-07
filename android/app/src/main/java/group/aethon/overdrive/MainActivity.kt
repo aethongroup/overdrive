@@ -23,6 +23,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
@@ -59,6 +60,9 @@ class MainActivity : Activity() {
     private val ORANGE = Color.parseColor("#FF8A1F"); private val MUTE = Color.parseColor("#A39A94"); private val HOT = Color.parseColor("#FFE9DC")
     private val MONO = Typeface.MONOSPACE
     private val permButtons = HashMap<String, Button>()
+    // The last insets line logged, so an unchanged state is not logged twice: one line per distinct state, and
+    // rotation is what makes a second one. The shape is fixed because the shared gate asserts it.
+    private var lastInsetsLine = ""
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -343,14 +347,44 @@ class MainActivity : Activity() {
             }
         }
         sc.setOnApplyWindowInsetsListener { v, insets ->
+            // The user's rule, 02:31: nothing drawn under the status bar, nothing clipped by the navigation or gesture
+            // bar. The window draws edge to edge on purpose, so the dark background fills the whole screen, and every
+            // inset a bar or a cutout occupies becomes padding on the content view: the cutout's top, left and right,
+            // and the largest of the keyboard, the navigation bar and the gesture area at the bottom. The bars' own
+            // side insets are kept as well as the cutout's, because held sideways the navigation bar is on a side and
+            // the cutout alone would leave the content under it. One line per distinct state, in raw pixels.
+            var statusShown = true; var navShown = true
+            var ime = 0; var navBottom = 0; var gesture = 0
+            var cutTop = 0; var cutLeft = 0; var cutRight = 0
+            var padTop = 0; var padLeft = 0; var padRight = 0; var padBottom = 0
             if (Build.VERSION.SDK_INT >= 30) {
-                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
-                v.setPadding(i.left, i.top, i.right, i.bottom)
+                statusShown = insets.isVisible(WindowInsets.Type.statusBars())
+                navShown = insets.isVisible(WindowInsets.Type.navigationBars())
+                val cut = insets.getInsets(WindowInsets.Type.displayCutout())
+                val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                ime = insets.getInsets(WindowInsets.Type.ime()).bottom
+                navBottom = insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+                gesture = insets.getInsets(WindowInsets.Type.systemGestures()).bottom
+                cutTop = cut.top; cutLeft = cut.left; cutRight = cut.right
+                padTop = maxOf(cut.top, bars.top)
+                padLeft = maxOf(cut.left, bars.left)
+                padRight = maxOf(cut.right, bars.right)
+                padBottom = maxOf(ime, navBottom, gesture)
             } else {
                 @Suppress("DEPRECATION")
-                v.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop,
-                        insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+                run {
+                    padLeft = insets.systemWindowInsetLeft; padTop = insets.systemWindowInsetTop
+                    padRight = insets.systemWindowInsetRight; padBottom = insets.systemWindowInsetBottom
+                    navBottom = padBottom
+                    if (Build.VERSION.SDK_INT >= 28) insets.displayCutout?.let { d ->
+                        cutTop = d.safeInsetTop; cutLeft = d.safeInsetLeft; cutRight = d.safeInsetRight
+                    }
+                }
             }
+            v.setPadding(padLeft, padTop, padRight, padBottom)
+            val line = "insets status=$statusShown nav=$navShown ime=$ime navBottom=$navBottom gesture=$gesture" +
+                    " cutoutTop=$cutTop cutoutLeft=$cutLeft cutoutRight=$cutRight padBottom=$padBottom"
+            if (line != lastInsetsLine) { lastInsetsLine = line; Log.i("REDLINE-INSETS", line) }
             insets
         }
         refreshPerms()

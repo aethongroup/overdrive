@@ -5,6 +5,9 @@ PKG=group.aethon.overdrive
 OUT=$PWD/out; mkdir -p $OUT
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(wc -c < "$OUT/$1.png") bytes"; }
 note(){ echo "$1" | tee -a "$OUT/safearea.txt"; }
+# The insets the app applied, in the app's own words. The shared gate asserts this exact line, and the pictures are
+# read against it: the numbers here are raw pixels, and `wm density` is in the same file to turn them into dp.
+appinsets(){ adb logcat -d 2>/dev/null | grep -F 'insets status=' | tail -4 > "$OUT/insets-app-$1.txt"; note "app insets, $1:"; cat "$OUT/insets-app-$1.txt" >> "$OUT/safearea.txt"; }
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
@@ -17,6 +20,7 @@ sleep 9
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
 shot 01-portrait-top
+appinsets portrait
 
 # The bottom: scroll all the way down so the last control sits against the bottom edge.
 for i in 1 2 3 4 5 6; do adb shell input swipe 540 1800 540 400 250; sleep 0.6; done
@@ -33,6 +37,7 @@ cat "$OUT/insets-portrait.txt" >> "$OUT/safearea.txt"
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 4
+appinsets landscape
 # Sideways the list still scrolls top to bottom, so the swipe has to be vertical. It used to be horizontal here, which
 # scrolled nothing and made "landscape bottom" a second picture of the top.
 for i in 1 2 3 4 5 6; do adb shell input swipe 1200 700 1200 200 250; sleep 0.6; done
@@ -45,6 +50,40 @@ cat "$OUT/insets-landscape.txt" >> "$OUT/safearea.txt"
 
 adb shell settings put system user_rotation 0
 sleep 2
+
+# The floating panel is a program surface on this phone too, and it is dragged anywhere: the run pushes it into the
+# top-left corner and photographs it. If the clamp works the panel stops below the status bar, and its own log line
+# says where it landed and what it clamped against.
+adb shell settings put system user_rotation 0; sleep 2
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
+for i in 1 2 3 4 5 6 7; do adb shell input swipe 540 1800 540 500 200; sleep 0.4; done
+sleep 1
+adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
+OV=$(python3 - <<'PYOV'
+import re
+try: x = open('/tmp/ui2.xml', encoding='utf-8', errors='replace').read()
+except OSError: raise SystemExit
+for text, x1, y1, x2, y2 in re.findall(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+    t = text.upper()
+    if 'OVERLAY' in t and 'SHOW' in t:
+        print((int(x1) + int(x2)) // 2, (int(y1) + int(y2)) // 2); break
+PYOV
+)
+if [ -n "$OV" ]; then
+  note "tapping the overlay button at $OV"
+  adb shell input tap $OV >/dev/null 2>&1; sleep 5
+  shot 07-overlay-placed
+  # Drag it into the corner. The swipe starts on the panel, which sits at its remembered place.
+  adb shell input swipe 220 200 2 2 500 >/dev/null 2>&1; sleep 2
+  shot 08-overlay-corner
+  adb logcat -d 2>/dev/null | grep -F 'overlay x=' | tail -3 > "$OUT/overlay.txt"
+  note "overlay after dragging it into the corner:"; cat "$OUT/overlay.txt" >> "$OUT/safearea.txt"
+else
+  note "the overlay button was not in the dump: the overlay was not photographed here"
+fi
+adb shell am force-stop $PKG >/dev/null 2>&1
 
 # The web page in the phone's own browser, when the image has one: the page is the other surface that has to respect
 # the bars, and it can only be judged here, where env(safe-area-inset-*) is real rather than zero.
