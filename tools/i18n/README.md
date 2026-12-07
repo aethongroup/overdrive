@@ -118,3 +118,17 @@ and anything in braces or angle brackets. Both are swapped for `{b0}`, `{b1}` ma
 untouched; a marker that does not come back is reported as `marker-lost` rather than guessed at. Every answer then goes
 through `i18nlib.validate`, and `i18nlib.restore_edge_space` puts back a leading or trailing space the source has,
 because that space is part of a label's shape, not its words.
+
+### One request per language, and a translation memory
+
+A request per string spends this endpoint's allowance in minutes, so `run_all.py` sends a whole language in one GET:
+the strings joined by newlines, the answer split back on newlines, and the line count checked before anything is used.
+A language of 300 strings is one request, and the second request only carries what did not settle the first time.
+
+`tools/i18n/tm.json` is the translation memory, keyed by language and then by the English source, seeded with German.
+A string already in it is never requested again.
+
+A language is written whole or not at all. If a string cannot be settled, the language is left exactly as it is and
+named as pending, because a pack with English in it is worse than one that has not been regenerated yet. The second
+pass sends the names unprotected, since a paragraph that repeats one of them is where a marker shifts, and then checks
+that every name in the source survived: an unprotected name may survive, it may not be translated.

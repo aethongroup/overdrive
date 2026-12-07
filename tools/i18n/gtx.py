@@ -46,16 +46,21 @@ STATS = {"calls": 0, "retries": 0, "throttled": 0}
 PIN_RE = re.compile("|".join(r"(?<![A-Za-z0-9])" + re.escape(p) + r"(?![A-Za-z0-9])" for p in PINNED))
 
 
-def protect(text):
-    """Hold every pinned name and every brace/angle token behind a numeric marker."""
+def protect(text, base=0, pin=True):
+    """Hold every pinned name and every brace/angle token behind a numeric marker.
+
+    base keeps the numbering unique across a batch: every string in a batch is protected into the same
+    request, so two strings must never share a marker.
+    """
     held = []
 
     def swap(m):
         held.append(m.group(0))
-        return MARKER % (len(held) - 1)
+        return MARKER % (base + len(held) - 1)
 
     text = re.sub(r"\{[^{}]*\}|<[^<>]*>", swap, text)
-    text = PIN_RE.sub(swap, text)
+    if pin:
+        text = PIN_RE.sub(swap, text)
     return text, held
 
 
@@ -108,6 +113,89 @@ def call(tl, text, tries=4):
             time.sleep(wait)
             wait *= 2
     return None, last
+
+
+def translate_batch(tl, strings, tries=3, pin=True):
+    """One request for a whole language: the strings joined by newlines, the answer split back on newlines.
+
+    One request per string would spend this endpoint's per-minute and per-day allowance in minutes. gtx keeps
+    the line breaks, so a language of 300 strings is one GET and the reply has to come back with exactly the
+    same number of lines; anything else is reported, never guessed at.
+
+    Markers are numbered across the whole batch so two strings cannot share one, and each line is restored
+    with only its own tokens.
+    """
+    bodies, owners, held = [], [], []
+    for source in strings:
+        body, mine = protect(source, len(held), pin)
+        bodies.append(body)
+        owners.append((len(held), len(held) + len(mine)))
+        held.extend(mine)
+    joined = "\n".join(bodies)
+
+    url = ENDPOINT + "?" + urllib.parse.urlencode(
+        {"client": "gtx", "sl": "en", "tl": tl, "dt": "t", "q": joined})
+    wait, last, data = 1.0, None, None
+    STATS["calls"] += 1
+    for _ in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            last = "http_%d" % e.code
+            STATS["retries"] += 1
+            if e.code in (429, 500, 502, 503, 504):
+                if e.code == 429:
+                    STATS["throttled"] += 1
+                time.sleep(wait)
+                wait *= 3
+                continue
+            return None, last
+        except Exception as e:
+            last = type(e).__name__ + ": " + str(e)[:80]
+            STATS["retries"] += 1
+            time.sleep(wait)
+            wait *= 2
+    if data is None:
+        return None, last or "no answer"
+    segs = data[0] if data else []
+    out = "".join(seg[0] for seg in segs if seg and seg[0])
+    lines = out.split("\n")
+    if len(lines) != len(strings):
+        return None, "line_count %d != %d" % (len(lines), len(strings))
+    return (lines, held, owners), None
+
+
+MARKER_RE = re.compile(r"@@\s*(\d+)\s*@@")
+
+
+def settle(source, line, held, span):
+    """Turn one answered line into an answer, or a reason it is not usable.
+
+    gtx sometimes respaces around the digits ("@@ 12 @@"), which is still the same marker; anything else is a
+    real loss. A marker that comes back in a very different place is refused too, because the sentence would
+    read perfectly with the product name in the wrong slot.
+    """
+    found = {int(m.group(1)) for m in MARKER_RE.finditer(line)}
+    need = list(range(span[0], span[1]))
+    if not set(need) <= found:
+        return None, "marker-lost"
+    text = line.strip()
+    if source and len(source) > 8:
+        for i in need:
+            here = source.find(held[i])
+            there = next((m.start() for m in MARKER_RE.finditer(text) if int(m.group(1)) == i), None)
+            if here >= 0 and there is not None:
+                limit = 0.5 if len(source) > 120 else 0.34   # a long paragraph may reorder its sentences
+                if abs(here / len(source) - there / len(text)) > limit:
+                    return None, "marker-moved"
+    for i in sorted(need, reverse=True):
+        text = re.sub(r"@@\s*%d\s*@@" % i, lambda m, t=held[i]: t, text, count=1)
+    back = text.strip()
+    if not back:
+        return None, "empty"
+    return i18nlib.restore_edge_space(source, back), None
 
 
 def main():

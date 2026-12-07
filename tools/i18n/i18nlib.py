@@ -21,7 +21,7 @@ ANDROID = os.path.join(ROOT, "android", "app", "src", "main", "java", "group", "
 
 BRANDS = ["REDLINE", "NVIDIA", "AppImage", "PresentMon", "SmartScreen",
           # the product names, which stay Latin in every language
-          "CORTEX", "PRISM", "EON", "ORION", "SENTRIX", "LUCID", "FORGE", "DATUM",
+          "CORTEX", "PRISM", "EON", "ORION", "SENTRIX", "LUCID", "FORGE", "DATUM", "IDENT",
           # platform and vendor names a German, Arabic or Japanese sentence keeps as they are
           "Android", "Linux", "Windows", "macOS", "Debian", "Ubuntu", "Fedora", "Intel", "AMD",
           "Apple silicon", "Apple Silicon", "Ethernet"]
@@ -287,6 +287,18 @@ def restore_edge_space(source, target):
     return target
 
 
+def _unpinned(text):
+    """The text with the product names taken out, for comparing a phrase against its translation.
+
+    A pinned name is expected to come back verbatim, so it must not count as evidence of an echo:
+    "NVIDIA + admin" is "NVIDIA + administrador" in Spanish, and that is a translation, not a repeat.
+    """
+    out = text
+    for b in BRANDS:
+        out = out.replace(b, "")
+    return out.strip()
+
+
 def validate(lang, source, target):
     """Return a list of refusal reasons; empty means the pair is acceptable."""
     bad = []
@@ -298,7 +310,10 @@ def validate(lang, source, target):
         return ["empty"]
     if target.strip() == source.strip():
         bad.append("echo")
-    elif len(source.strip()) >= 4 and source.strip() in target:
+    elif len(_unpinned(source)) >= 12 and len(_unpinned(source).split()) >= 3 and _unpinned(source) in _unpinned(target):
+        # A phrase that reappears verbatim inside its own translation is the model failing. A single word
+        # that happens to be a prefix of the target is a cognate: "Calendar" is "Calendario" in Spanish and
+        # "Monitor" is "Monitorización", and neither is an echo.
         bad.append("echo-prefix")
     # The app builds some labels by concatenation ("Overlay refresh: " + seconds + " s"), so a space at
     # either edge of the source is load bearing. A target that drops it glues the number to the word.

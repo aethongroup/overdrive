@@ -42,60 +42,85 @@ def add_exception(surface, lang, key, reason):
     return True
 
 
-def run_language(lang, keys, log):
-    wanted = sorted({k for s in keys for k in keys[s] if not i18nlib.invariant(k)})
-    answers, refused, failed, pinned, edge = {}, [], [], 0, 0
-    for source in wanted:
-        body, held = gtx.protect(source)
-        if held:
-            pinned += 1
-        target, err = gtx.call(lang, body)
-        if target is None:
-            failed.append({"source": source, "error": err})
-            continue
-        back = gtx.restore(target.strip(), held)
-        if back is None:
-            refused.append({"source": source, "reason": "marker-lost", "target": target})
-            continue
-        if not back.strip():
-            refused.append({"source": source, "reason": "empty", "target": back})
-            continue
-        fixed = i18nlib.restore_edge_space(source, back)
-        if fixed != back:
-            edge += 1
-            back = fixed
-        reasons = i18nlib.validate(lang, source, back)
-        if reasons:
-            refused.append({"source": source, "reason": ",".join(reasons), "target": back})
-        else:
-            answers[source] = back
-        time.sleep(0.02)
+def load_tm():
+    path = os.path.join(HERE, "tm.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 
-    # A single word that came back unchanged is a real answer for a language that uses the same word, and it
-    # is recorded as such. Anything else that was refused is written down with its reason and named.
-    needs = []
-    for r in refused + failed:
-        key, reason = r["source"], r.get("reason") or r.get("error") or "failed"
-        one_word = " " not in key.strip() and len(key.strip()) <= 24
-        if reason == "echo" and one_word:
-            answers[key] = key
-            why = "the same word in this language, so it is identical to the English on purpose"
-        else:
-            why = "gtx did not give a usable answer (%s); needs a hand fix" % reason
-            needs.append({"string": key, "why": why})
-        for surface in surfaces_for(key, keys):
-            add_exception(surface, lang, key, why)
+
+def save_tm(tm):
+    json.dump(tm, open(os.path.join(HERE, "tm.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def run_language(lang, keys, tm, log):
+    """All of a language or none of it.
+
+    One request carries the whole language. A string that cannot be settled is not written down as a gap and
+    is not left in English: the language is left exactly as it is and named as pending, because a shipped pack
+    with English in it is worse than one that has not been regenerated yet.
+    """
+    wanted = sorted({k for s in keys for k in keys[s] if not i18nlib.invariant(k)})
+    have = tm.get(lang, {})
+    todo = [k for k in wanted if not have.get(k)]
+    before = dict(gtx.STATS)
+    refused, edge = [], 0
+
+    # Two attempts at most: the whole language, then whatever did not settle, once more. A second pass is
+    # cheap (one request) and a marker that shifted on a long paragraph often comes back right the next time.
+    for attempt in range(2):
+        if not todo:
+            break
+        result, err = gtx.translate_batch(lang, todo, pin=(attempt == 0))
+        if result is None:
+            return {"lang": lang, "strings": len(wanted), "pending": True,
+                    "why": "the batch request failed: " + str(err),
+                    "requests": gtx.STATS["calls"] - before["calls"],
+                    "throttled_429": gtx.STATS["throttled"] - before["throttled"]}
+        lines, held, owners = result
+        retry = []
+        for i, source in enumerate(todo):
+            back, why = gtx.settle(source, lines[i], held, owners[i])
+            if back is None:
+                retry.append({"source": source, "why": why})
+                continue
+            if attempt > 0:
+                lost = [b for b in i18nlib.BRANDS if b in source and b not in back]
+                if lost:
+                    retry.append({"source": source, "why": "name-translated " + ",".join(lost)})
+                    continue
+            fixed = i18nlib.restore_edge_space(source, back)
+            if fixed != back:
+                edge += 1
+            reasons = i18nlib.validate(lang, source, fixed)
+            one_word = " " not in source.strip() and len(source.strip()) <= 24
+            if reasons and reasons == ["echo"] and one_word:
+                have[source] = fixed          # the same word in this language: recorded as a gap, not English
+            elif reasons:
+                refused.append({"source": source, "why": ",".join(reasons)})
+            else:
+                have[source] = fixed
+        refused = retry
+        todo = [r["source"] for r in retry]
+        tm[lang] = have
+        save_tm(tm)
+
+    answers = {k: have[k] for k in wanted if have.get(k)}
+    missing = [k for k in wanted if k not in answers]
+    if missing:
+        return {"lang": lang, "strings": len(wanted), "translated": len(answers),
+                "pending": True, "unsettled": len(missing), "refused": refused[:8],
+                "requests": gtx.STATS["calls"] - before["calls"],
+                "throttled_429": gtx.STATS["throttled"] - before["throttled"]}
 
     path = "/tmp/i18n-%s.json" % lang
     json.dump(answers, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     out = subprocess.run([sys.executable, os.path.join(HERE, "regen.py"), "--lang", lang,
                           "--answers", path, "--write"], capture_output=True, text=True)
-    tail = (out.stdout or "").strip().split("\n")[-1] if out.stdout else (out.stderr or "")[-200:]
     wrote = "every one matches" in (out.stdout or "")
-    return {"lang": lang, "strings": len(wanted), "translated": len(answers),
-            "refused": len(refused), "failed": len(failed), "pinned": pinned,
-            "edge_space_restored": edge, "written": wrote, "regen_tail": tail,
-            "needs_work": needs}
+    return {"lang": lang, "strings": len(wanted), "translated": len(answers), "pending": False,
+            "written": wrote, "edge_space_restored": edge,
+            "requests": gtx.STATS["calls"] - before["calls"],
+            "throttled_429": gtx.STATS["throttled"] - before["throttled"],
+            "regen_tail": (out.stdout or "").strip().split("\n")[-1][:120]}
 
 
 def main():
@@ -117,6 +142,7 @@ def main():
         results = json.load(open(args.out, encoding="utf-8")).get("languages", [])
     done = {r["lang"] for r in results}
 
+    tm = load_tm()
     logf = open(args.log, "a", encoding="utf-8") if args.log else None
 
     def say(line):
@@ -131,16 +157,15 @@ def main():
             continue
         t0 = time.time()
         try:
-            r = run_language(L, keys, say)
+            r = run_language(L, keys, tm, say)
         except Exception as e:                       # one language must not stop the batch
             r = {"lang": L, "error": "%s: %s" % (type(e).__name__, str(e)[:160])}
         r["seconds"] = round(time.time() - t0, 1)
         results.append(r)
         json.dump({"languages": results}, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         say("%-6s %s" % (L, json.dumps({k: v for k, v in r.items() if k != "needs_work"}, ensure_ascii=False)))
-        if r.get("needs_work"):
-            for n in r["needs_work"][:5]:
-                say("        needs a hand: %r (%s)" % (n["string"][:60], n["why"][:80]))
+        for n in (r.get("refused") or [])[:4]:
+            say("        refused: %r (%s)" % (n["source"][:60], n["why"][:60]))
     say("done %s" % time.strftime("%H:%M:%S"))
 
 
