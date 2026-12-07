@@ -53,27 +53,36 @@ sleep 2
 
 # The floating panel is a program surface on this phone too, and it is dragged anywhere: the run pushes it into the
 # top-left corner and photographs it. If the clamp works the panel stops below the status bar, and its own log line
-# says where it landed and what it clamped against.
+# says where it landed and what it clamped against. The button sits in the middle of a long page, so the run scrolls a
+# screenful at a time and looks for it after each one instead of guessing how far to scroll.
 adb shell settings put system user_rotation 0; sleep 2
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
-for i in 1 2 3 4 5 6 7; do adb shell input swipe 540 1800 540 500 200; sleep 0.4; done
-sleep 1
-adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
-OV=$(python3 - <<'PYOV'
-import re
+note "focused window: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -s ' ')"
+OV=""
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  adb shell uiautomator dump /sdcard/ui2.xml > "$OUT/dump-$attempt.txt" 2>&1
+  adb pull /sdcard/ui2.xml /tmp/ui2.xml >> "$OUT/dump-$attempt.txt" 2>&1
+  OV=$(python3 - <<'PYOV'
+import re, sys
 try: x = open('/tmp/ui2.xml', encoding='utf-8', errors='replace').read()
 except OSError: raise SystemExit
+sys.stderr.write('dump chars %d\n' % len(x))
 for text, x1, y1, x2, y2 in re.findall(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
     t = text.upper()
     if 'OVERLAY' in t and 'SHOW' in t:
         print((int(x1) + int(x2)) // 2, (int(y1) + int(y2)) // 2); break
 PYOV
 )
+  note "scroll $attempt: ${OV:-no overlay button in the dump yet}"
+  [ -n "$OV" ] && break
+  adb shell input swipe 540 1600 540 900 250; sleep 1.2
+done
 if [ -n "$OV" ]; then
   note "tapping the overlay button at $OV"
   adb shell input tap $OV >/dev/null 2>&1; sleep 5
+  note "overlay service running: $(adb shell dumpsys activity services $PKG 2>/dev/null | grep -c OverlayService)"
   shot 07-overlay-placed
   # Drag it into the corner. The swipe starts on the panel, which sits at its remembered place.
   adb shell input swipe 220 200 2 2 500 >/dev/null 2>&1; sleep 2
@@ -81,7 +90,7 @@ if [ -n "$OV" ]; then
   adb logcat -d 2>/dev/null | grep -F 'overlay x=' | tail -3 > "$OUT/overlay.txt"
   note "overlay after dragging it into the corner:"; cat "$OUT/overlay.txt" >> "$OUT/safearea.txt"
 else
-  note "the overlay button was not in the dump: the overlay was not photographed here"
+  note "the overlay button was never in the dump: the overlay was not photographed here"
 fi
 adb shell am force-stop $PKG >/dev/null 2>&1
 
