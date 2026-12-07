@@ -721,6 +721,22 @@
    "key": "Position",
    "reason": "the German word for it is the same word, so it is identical to the English on purpose",
    "added": "2026-12-07"
+  },
+  {
+   "surface": "android",
+   "lang": "pt",
+   "key": "Wi-Fi",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "pt",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
   }
  ]
 }

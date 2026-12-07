@@ -62,6 +62,7 @@ def run_language(lang, keys, tm, log):
     have = tm.get(lang, {})
     todo = [k for k in wanted if not have.get(k)]
     before = dict(gtx.STATS)
+    why_by = {}
     refused, edge = [], 0
 
     # Two attempts at most: the whole language, then whatever did not settle, once more. A second pass is
@@ -94,22 +95,35 @@ def run_language(lang, keys, tm, log):
             one_word = " " not in source.strip() and len(source.strip()) <= 24
             if reasons and reasons == ["echo"] and one_word:
                 have[source] = fixed          # the same word in this language: recorded as a gap, not English
+                for surface in surfaces_for(source, keys):
+                    add_exception(surface, lang, source,
+                                  "the same word in this language, so it is identical to the English on purpose")
             elif reasons:
                 refused.append({"source": source, "why": ",".join(reasons)})
             else:
                 have[source] = fixed
-        refused = retry
+        for r in retry:
+            why_by[ r["source"] ] = r["why"]
         todo = [r["source"] for r in retry]
         tm[lang] = have
         save_tm(tm)
 
     answers = {k: have[k] for k in wanted if have.get(k)}
     missing = [k for k in wanted if k not in answers]
+    refused = [{"source": k, "why": why_by.get(k, "not settled")} for k in missing]
     if missing:
         return {"lang": lang, "strings": len(wanted), "translated": len(answers),
                 "pending": True, "unsettled": len(missing), "refused": refused[:8],
                 "requests": gtx.STATS["calls"] - before["calls"],
                 "throttled_429": gtx.STATS["throttled"] - before["throttled"]}
+
+    # A string served from the memory may be the same word in this language; the gap still has to be recorded,
+    # or the gate counts it as untranslated English and the write is refused.
+    for k, v in answers.items():
+        if v.strip() == k.strip():
+            for surface in surfaces_for(k, keys):
+                add_exception(surface, lang, k,
+                              "the same word in this language, so it is identical to the English on purpose")
 
     path = "/tmp/i18n-%s.json" % lang
     json.dump(answers, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
