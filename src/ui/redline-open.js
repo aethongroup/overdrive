@@ -116,6 +116,25 @@
       root.appendChild(box);
       (document.body || document.documentElement).appendChild(root);
 
+      // The fade and the hide are a compositor animation, not a timer. If the page's main thread is blocked - a shell
+      // loading, a large layout - no timer and no frame callback can run, and a screen whose whole timeline is
+      // JavaScript would stay up for seconds. This animation runs on the compositor whether or not JavaScript does and
+      // it ends in visibility:hidden, so the surface leaves even if nothing else ever executes. The mark's own motion
+      // stays in the frame loop, where it belongs.
+      try {
+        var sty = document.createElement('style');
+        sty.textContent = '@keyframes redlineOpenOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}' +
+          '#redlineopen{animation:redlineOpenOut .20s linear .70s forwards}';
+        (document.head || document.documentElement).appendChild(sty);
+      } catch (e) {}
+      function armCss() {
+        try {
+          root.style.animation = 'none';
+          void root.offsetWidth;
+          root.style.animation = 'redlineOpenOut .20s linear .70s forwards';
+        } catch (e) {}
+      }
+
       try {
         var full = new Image();
         full.onload = function () { try { mk.style.backgroundImage = 'url(' + mark + ')'; } catch (e) {} };
@@ -186,6 +205,7 @@
         if (painted) {
           t0 = 0; hiddenFor = 0; hiddenAt = 0;
           if (hard) { clearTimeout(hard); hard = 0; }
+          armCss();
         }
       }
       try { window.addEventListener('redline-surface-shown', onShown); } catch (e) {}
@@ -204,7 +224,7 @@
 
       var frame = function (now) {
         if (done) return;
-        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); }
+        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); armCss(); }
         var t = elapsed(now) / 1000;
         try { window.REDLINEOpenState = { vis: document.visibilityState, ms: Math.round(elapsed(now)), w: innerWidth, h: innerHeight }; } catch (e) {}
         // The mark is never faded: motion moves it and nothing else touches it, so the surface's fade takes the
