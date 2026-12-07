@@ -47,7 +47,7 @@ for (const [k, v] of [['author.name', pkg.author && pkg.author.name], ['build.pr
 }
 
 // 2. the pages a person reads
-for (const f of ['web/index.html', 'src/ui/index.html', 'src/ui/overlay.html', 'src/ui/launch.html', 'web/manifest.webmanifest']) {
+for (const f of ['web/index.html', 'src/ui/index.html', 'src/ui/overlay.html', 'web/manifest.webmanifest']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) scan(f, fs.readFileSync(p, 'utf8'), f);
 }

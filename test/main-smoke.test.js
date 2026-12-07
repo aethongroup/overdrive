@@ -55,23 +55,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   require('../src/main');
   await sleep(150);
-  // Launch film first: fullscreen, frameless, sandboxed, and the main window is still hidden behind it.
+  // One screen: the app itself. There is no launch film, no second window and nothing fullscreen before the app -
+  // the first thing that appears is the main window, on its first painted frame. This is the user's rule from 02:33
+  // (exactly one screen before a program), asserted here so the film cannot creep back in.
   const main = wins[0]; assert(main, 'main window was created');
-  const launch = wins[1]; assert(launch && launch.o.fullscreen, 'launch window was created');
-  assert.strictEqual(launch.o.fullscreen, true, 'launch window is fullscreen'); assert.strictEqual(launch.o.frame, false, 'launch window is frameless');
-  assert.strictEqual(launch.o.webPreferences.sandbox, true, 'launch window is sandboxed');
-  assert.strictEqual(launch.o.webPreferences.contextIsolation, true);
-  assert(/launch\.html$/.test(launch.loaded || ''), 'launch window loads launch.html: ' + launch.loaded);
-  assert.strictEqual(launch.opts.query.src, '../media/launch-512.mp4', 'desktop width gets the 512 film: ' + JSON.stringify(launch.opts.query));
-  assert.strictEqual(launch.opts.query.still, '../media/launch-still-512.png', 'matching still frame is passed too');
-  assert.strictEqual(main.o.show, false, 'main window starts hidden'); assert.strictEqual(main.vis, false, 'main window is not visible while the film plays');
-  // One tap on the film (or the end of the clip) closes it: the window goes, the app window comes up, the flag is written.
-  assert(ipcOn['launch-done'], 'launch-done is listened for');
-  ipcOn['launch-done']({ sender: launch.webContents });
-  await sleep(50);
-  assert.strictEqual(launch.isDestroyed(), true, 'launch window is gone after the tap');
-  assert.strictEqual(main.vis, true, 'main window is visible after the launch screen');
-  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(paths.userData, 'launch.json'), 'utf8')).seen, true, 'launch flag written to the profile, not the build');
+  assert.strictEqual(wins.length, 1, 'startup creates exactly one window, not a launch screen and then the app: ' + wins.length);
+  assert(/ui[\\/]index\.html$/.test(main.loaded || ''), 'that one window is the app page: ' + main.loaded);
+  assert.strictEqual(main.o.fullscreen === true, false, 'nothing fullscreen covers the app');
+  assert.strictEqual(main.o.show, false, 'main window is created hidden so no empty frame flashes');
+  await sleep(60);
+  assert.strictEqual(main.vis, true, 'main window is visible once its first frame is painted');
+  assert.strictEqual(fs.existsSync(path.join(paths.userData, 'launch.json')), false, 'no launch flag is written any more, because nothing is gated');
+  assert.strictEqual(ipcOn['launch-done'], undefined, 'no launch-done channel is listened for any more');
   assert.strictEqual(main.o.webPreferences.sandbox, true, 'main window is sandboxed');
   assert.strictEqual(main.o.webPreferences.contextIsolation, true);
   const call = (ch, ...a) => handlers[ch]({ sender: main.webContents }, ...a);
@@ -115,28 +110,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Overlay: its content scale follows the setting (main sends the real scale, not a constant 1).
   await call('overlay-set', { scale: 1.4 }); await call('overlay', true); await sleep(100);
-  const ov = wins[2]; assert(ov && ov.o.webPreferences.sandbox === true); await call('overlay-set', { scale: 1.4 });
+  const ov = wins[1]; assert(ov && ov.o.webPreferences.sandbox === true); await call('overlay-set', { scale: 1.4 });
   assert.strictEqual(ov.webContents.sent.filter(([ch]) => ch === 'theme').pop()[1].scale, 1.4);
 
-  // Second start with the flag already in the profile: the film must not come back, so an app update never resurrects it.
+  // Second start: still exactly one window, still the app, still no launch flag anywhere.
   let before = wins.length;
   delete require.cache[require.resolve('../src/main')];
   require('../src/main');
   await sleep(200);
   let fresh = wins.slice(before);
-  assert.strictEqual(fresh.filter((w) => w.o && w.o.fullscreen).length, 0, 'no launch window on the second start');
+  assert.strictEqual(fresh.length, 1, 'second start creates exactly one window too: ' + fresh.length);
+  assert.strictEqual(fresh.filter((w) => w.o && w.o.fullscreen).length, 0, 'nothing fullscreen on the second start');
   assert(fresh[0] && fresh[0].vis === true, 'app window opens straight away on the second start');
-
-  // A fresh profile but no film file shipped: no launch screen at all, the app opens straight away.
-  paths.userData = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-nofilm-'));
-  process.env.REDLINE_MEDIA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-media-'));
-  before = wins.length;
-  delete require.cache[require.resolve('../src/main')];
-  require('../src/main');
-  await sleep(200);
-  fresh = wins.slice(before);
-  assert.strictEqual(fresh.filter((w) => w.o && w.o.fullscreen).length, 0, 'no film file means no launch screen');
-  assert(fresh[0] && fresh[0].vis === true, 'app window opens straight away when the film is missing');
+  assert.strictEqual(fs.existsSync(path.join(paths.userData, 'launch.json')), false, 'still no launch flag written');
 
   appEvents['window-all-closed'] && appEvents['window-all-closed']();
   console.log('MAIN SMOKE PASS'); process.exit(0);

@@ -29,13 +29,15 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <application android:supportsRtl="true" android:label="REDLINE" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false"
         android:theme="@style/OdTheme">
-        <activity android:name=".LaunchActivity" android:exported="true" android:noHistory="true" android:configChanges="orientation|screenSize|keyboardHidden">
+        <!-- The launcher is the app itself. There used to be a LaunchActivity playing a film first, which meant the
+             system splash, then the film, then the app: three appearances for one tap. Now the system splash is the
+             single opening screen (charcoal, REDLINE mark) and the app follows it directly. -->
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".MainActivity" android:exported="true"/>
         <activity-alias android:name=".HomeAlias" android:targetActivity=".MainActivity" android:exported="true" android:enabled="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

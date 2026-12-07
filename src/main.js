@@ -149,62 +149,6 @@ function harden(w) {
   w.webContents.on('will-navigate', (e) => e.preventDefault());
 }
 
-// ---- Launch film: first open on this device only. The flag lives in the profile (launch.json), not in the build,
-// so an app update never shows it again. No film file = no launch screen, the app opens straight away. ----
-const lfile = () => path.join(dir(), 'launch.json');
-function launchSeen() { try { return JSON.parse(fs.readFileSync(lfile(), 'utf8')).seen === true; } catch { return false; } }
-function markLaunchSeen() { try { fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(lfile(), JSON.stringify({ seen: true, at: new Date().toISOString() })); } catch { /* read-only profile: it shows again next time, never blocks */ } }
-function launchMedia() {
-  let wide = 1280;
-  try { const d = screen.getPrimaryDisplay(); wide = ((d && (d.size || d.workArea)) || { width: 1280 }).width; } catch { /* headless */ }
-  const name = wide < 512 ? 'launch-360.mp4' : 'launch-512.mp4'; // phone width gets 360, anything wider the 512 file
-  const f = path.join(__dirname, 'media', name);
-  try { return fs.statSync(f).isFile() ? f : null; } catch { return null; }
-}
-let launchWin = null;
-function showLaunch(onDone) {
-  const media = launchMedia();
-  // The film is decoration and must never decide whether the app is usable. If it cannot render (software
-  // rendering, a broken codec, a slow machine), it gets out of the way instead of holding the window closed.
-  const forced = process.env.REDLINE_FILM_FAIL === '1';
-  trace('launch-film ' + (forced ? 'forced-fail' : !media ? 'no-media' : launchSeen() ? 'already-seen' : 'playing'));
-  if (forced || !media || launchSeen()) { onDone(); return; }
-  let finished = false;
-  let paintStop = null;
-  const finishLaunch = () => {
-    if (finished) return; finished = true;
-    clearTimeout(hardStop); clearTimeout(paintStop); ipcMain.removeListener('launch-done', finishLaunch);
-    if (launchWin && !launchWin.isDestroyed()) { try { launchWin.destroy(); } catch { /* already gone */ } }
-    launchWin = null; markLaunchSeen(); onDone();
-  };
-  // cover the whole screen: fullscreen where the platform honours it, the display's own bounds everywhere else
-  let bounds = { x: 0, y: 0, width: 1280, height: 800 };
-  try { const d = screen.getPrimaryDisplay(); bounds = Object.assign(bounds, d.bounds || { width: d.size.width, height: d.size.height }); } catch { /* headless */ }
-  launchWin = new BrowserWindow({ fullscreen: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false,
-    show: false, skipTaskbar: true, backgroundColor: '#0E0E10', ...bounds,
-    webPreferences: { preload: path.join(__dirname, 'launch-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
-  harden(launchWin);
-  const mediaName = path.basename(media);
-  const stillName = mediaName.replace(/^launch-(\d+)\.mp4$/, 'launch-still-$1.png');
-  launchWin.loadFile(path.join(__dirname, 'ui', 'launch.html'), { query: { src: '../media/' + mediaName, still: '../media/' + stillName } });
-  launchWin.once('ready-to-show', () => {
-    if (!launchWin || launchWin.isDestroyed()) return;
-    clearTimeout(paintStop);
-    markPainted();
-    launchWin.setBounds(bounds); // some Linux setups ignore fullscreen; the bounds still cover the screen
-    launchWin.show();
-  });
-  launchWin.on('closed', () => { launchWin = null; if (!finished) { finished = true; clearTimeout(hardStop); markLaunchSeen(); onDone(); } });
-  ipcMain.on('launch-done', finishLaunch);
-  // Two ceilings, both short: if the film has not put a frame on screen in 1.5 s it never will on this machine,
-  // and 3 s is the absolute limit before the app opens regardless of what the film is doing.
-  paintStop = setTimeout(() => {
-    if (finished) return;
-    trace('launch-film never painted, skipping it');
-    finishLaunch();
-  }, 1500);
-  const hardStop = setTimeout(finishLaunch, 3000);
-}
 // The window is shown only once the page has painted its first frame (ready-to-show), never before.
 // A window mapped earlier shows the platform's blank window background first, which reads as a white flash on open.
 let winPainted = false, winWanted = false;
@@ -517,11 +461,14 @@ if (gotLock) app.whenReady().then(() => {
     } catch (e) { trace('tray-test failed ' + ((e && e.message) || e)); }
   }, 6000);
   if (START_HIDDEN) trace('login-start: staying in the tray');
-  else showLaunch(() => {
-    winWanted = true; trace('launch-done painted=' + winPainted);
+  else {
+    // One screen: the app itself. There is no launch film and no second window to get through first - the window is
+    // shown as soon as its first frame is painted, over the same charcoal background, so opening the app is one
+    // appearance and not a sequence. The user asked for this at 02:33: exactly one screen before the app.
+    winWanted = true;
     if (winPainted) showWin();
     else setTimeout(showWin, 2500); // a page that never paints must still not leave the app invisible
-  });
+  }
   if (process.env.REDLINE_DEMO === '1' || process.env.OVERDRIVE_DEMO === '1') startDemo();
   startLoop();
   const reg = (k, f) => { try { globalShortcut.register(k, f); } catch (e) { /* key taken by another app */ } };
