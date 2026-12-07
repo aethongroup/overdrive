@@ -25,6 +25,8 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -294,6 +296,34 @@ class MainActivity : Activity() {
         buildRows()
         for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root); setContentView(sc)
+        // Nothing under the status bar, nothing clipped by the navigation or gesture bar. The window is asked to draw
+        // edge to edge on purpose, so the dark background fills the whole screen including the cutout area, and then the
+        // real insets are applied to the scroll view so the content itself stays inside the safe area: top and bottom in
+        // portrait, left and right too when a notched phone is held sideways, and the keyboard's inset with it.
+        // Platform APIs only - this app has no androidx dependency.
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION)
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        sc.setOnApplyWindowInsetsListener { v, insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
+                v.setPadding(i.left, i.top, i.right, i.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                v.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop,
+                        insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            insets
+        }
         refreshPerms()
         if (Build.VERSION.SDK_INT >= 33 && !prefs().getBoolean("askedNotif", false)) askNotifications()
     }
