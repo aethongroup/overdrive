@@ -126,6 +126,7 @@
         done = true;
         cancelAnimationFrame(raf);
         clearTimeout(hard);
+        try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
         try {
           root.style.opacity = '0';
           setTimeout(function () {
@@ -138,10 +139,40 @@
       root.addEventListener('click', finish);
       root.addEventListener('touchstart', finish, { passive: true });
 
+      // The clock runs while the surface is on screen, not while the page merely exists. The desktop app builds its
+      // window hidden and shows it on the first painted frame, and a tab can be opened in the background: in both cases
+      // the opening screen would spend its time unseen and be half over, or over entirely, before anyone saw it. So
+      // while the document is hidden the clock stands still and the 4 s ceiling is not armed at all; both start when
+      // the surface becomes visible. Nothing here may depend on wall time before the first visible frame.
+      var hiddenAt = 0, hiddenFor = 0;
+      function pnow() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+      function elapsed(now) {
+        var e = now - t0 - hiddenFor;
+        if (hiddenAt) e -= (now - hiddenAt);
+        return e;
+      }
+      function armHard() {
+        if (hard) { clearTimeout(hard); hard = 0; }
+        if (document.visibilityState === 'hidden') return;
+        var left = 4000 - elapsed(pnow());
+        hard = setTimeout(finish, left > 250 ? left : 250);
+      }
+      function onVis() {
+        if (document.visibilityState === 'hidden') {
+          if (!hiddenAt) hiddenAt = pnow();
+        } else if (hiddenAt) {
+          hiddenFor += pnow() - hiddenAt;
+          hiddenAt = 0;
+          armHard();
+        }
+      }
+      try { document.addEventListener('visibilitychange', onVis); } catch (e) {}
+      if (document.visibilityState === 'hidden') hiddenAt = pnow();
+
       var frame = function (now) {
         if (done) return;
         if (!t0) t0 = now;
-        var t = (now - t0) / 1000;
+        var t = elapsed(now) / 1000;
         var fade = 1 - sg(t, DUR - 0.40, DUR);
         var grow = eio(sg(t, 0.30, 1.15));
         var S = 1 + 0.34 * grow;
@@ -192,7 +223,7 @@
       };
 
       raf = requestAnimationFrame(frame);
-      hard = setTimeout(finish, 4000);
+      armHard();
     } catch (err) {
       try { if (root && root.parentNode) root.parentNode.removeChild(root); } catch (e) {}
       if (o.onDone) { try { o.onDone(); } catch (e) {} }
