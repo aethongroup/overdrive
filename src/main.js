@@ -152,7 +152,18 @@ function harden(w) {
 // The window is shown only once the page has painted its first frame (ready-to-show), never before.
 // A window mapped earlier shows the platform's blank window background first, which reads as a white flash on open.
 let winPainted = false, winWanted = false;
-function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); trace('window-shown'); } }
+// What the page itself thinks is happening, written to the same log: whether it believes it is visible, whether the
+// opening screen is in the document, and whether its clock has painted a frame at all. A blank window is otherwise
+// indistinguishable from a window whose page never ran.
+function probeWin(when) {
+  try {
+    win.webContents.executeJavaScript(
+      'JSON.stringify({vis:document.visibilityState,open:!!window.REDLINEOpen,' +
+      'overlay:!!document.getElementById("redlineopen"),state:window.REDLINEOpenState||null})')
+      .then(s => trace('renderer ' + when + ' ' + s)).catch(() => trace('renderer ' + when + ' unreadable'));
+  } catch { /* window gone */ }
+}
+function showWin() { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); trace('window-shown'); probeWin('at-show'); setTimeout(() => probeWin('plus-2s'), 2000); setTimeout(() => probeWin('plus-6s'), 6000); } }
 function createWindow() {
   winPainted = false;
   win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E0E10', title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,

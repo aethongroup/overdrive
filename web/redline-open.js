@@ -126,6 +126,7 @@
         done = true;
         cancelAnimationFrame(raf);
         clearTimeout(hard);
+        clearTimeout(dead);
         try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
         try {
           root.style.opacity = '0';
@@ -144,22 +145,25 @@
       // the opening screen would spend its time unseen and be half over, or over entirely, before anyone saw it. So
       // while the document is hidden the clock stands still and the 4 s ceiling is not armed at all; both start when
       // the surface becomes visible. Nothing here may depend on wall time before the first visible frame.
-      var hiddenAt = 0, hiddenFor = 0;
+      var hiddenAt = 0, hiddenFor = 0, painted = false;
       function pnow() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
       function elapsed(now) {
         var e = now - t0 - hiddenFor;
         if (hiddenAt) e -= (now - hiddenAt);
-        return e;
+        return e > 0 ? e : 0;
       }
+      // The 4 s ceiling is a ceiling on the opening screen, so it is armed by the first painted frame - never by the
+      // page load. A window the app builds hidden, or a tab opened in the background, cannot spend it unseen.
       function armHard() {
         if (hard) { clearTimeout(hard); hard = 0; }
-        if (document.visibilityState === 'hidden') return;
+        if (!painted || document.visibilityState === 'hidden') return;
         var left = 4000 - elapsed(pnow());
         hard = setTimeout(finish, left > 250 ? left : 250);
       }
       function onVis() {
         if (document.visibilityState === 'hidden') {
           if (!hiddenAt) hiddenAt = pnow();
+          if (hard) { clearTimeout(hard); hard = 0; }
         } else if (hiddenAt) {
           hiddenFor += pnow() - hiddenAt;
           hiddenAt = 0;
@@ -169,10 +173,16 @@
       try { document.addEventListener('visibilitychange', onVis); } catch (e) {}
       if (document.visibilityState === 'hidden') hiddenAt = pnow();
 
+      // A surface that never paints must never leave the opening screen in front of the app. If no frame has been
+      // painted a few seconds in, the overlay is taken away rather than kept. That is a failure path, not the opening
+      // screen's timing: when nothing has painted, nobody is looking at it.
+      var dead = setTimeout(function () { if (!painted) finish(); }, 3000);
+
       var frame = function (now) {
         if (done) return;
-        if (!t0) t0 = now;
+        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); }
         var t = elapsed(now) / 1000;
+        try { window.REDLINEOpenState = { vis: document.visibilityState, ms: Math.round(elapsed(now)), w: innerWidth, h: innerHeight }; } catch (e) {}
         var fade = 1 - sg(t, DUR - 0.40, DUR);
         var grow = eio(sg(t, 0.30, 1.15));
         var S = 1 + 0.34 * grow;
@@ -223,8 +233,8 @@
       };
 
       raf = requestAnimationFrame(frame);
-      armHard();
     } catch (err) {
+      try { if (window.console && console.error) console.error('redline-open failed: ' + (err && (err.stack || err.message))); } catch (e) {}
       try { if (root && root.parentNode) root.parentNode.removeChild(root); } catch (e) {}
       if (o.onDone) { try { o.onDone(); } catch (e) {} }
     }
