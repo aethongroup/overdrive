@@ -90,9 +90,11 @@
       // #0E0E10 underneath and the caller's colour over it. A caller that passes rgba() - and one did, at 62% -
       // then tints the fill instead of punching a hole in it, and the app cannot be seen through the opening
       // screen whatever colour the surface asks for.
-      // isolation:isolate is the other half. The mark is promoted to its own compositor layer by will-change, and
-      // without an isolated context a promoted layer of the app's own could be composited between the fill and the
-      // mark: the app drawn over the fill and under the mark, which is exactly the frame the external check caught.
+      // isolation:isolate is the other half: without an isolated context a composited layer of the app's own could be
+      // composited between the fill and the mark, the app drawn over the fill and under the mark, which is exactly the
+      // frame the external check caught. The mark itself is deliberately NOT promoted (no will-change, no transform,
+      // no filter): a mark in its own layer can be composited as the bare fill while the main thread is busy, which
+      // reads as a blank dark screen for seconds. It paints into this layer, with the fill, or not at all.
       root.style.cssText =
         'position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:manipulation;opacity:1;' +
         'transition:opacity .40s ease;will-change:opacity;isolation:isolate';
@@ -134,12 +136,11 @@
 
       var box = document.createElement('div');
       box.style.cssText =
-        'position:absolute;left:50%;top:50%;width:' + W0 + 'px;height:' + H0 + 'px;margin-top:' + (-H0 / 2) + 'px;margin-left:' + (-W0 / 2) + 'px;will-change:transform';
+        'position:absolute;left:50%;top:50%;width:' + W0 + 'px;height:' + H0 + 'px;margin-top:' + (-H0 / 2) + 'px;margin-left:' + (-W0 / 2) + 'px';
 
       var mk = document.createElement('div');
       mk.style.cssText =
-        'position:absolute;inset:0;background:url("' + MARK + '") center/contain no-repeat;opacity:1;' +
-        'will-change:transform;transform-origin:50% 50%';
+        'position:absolute;inset:0;background:url("' + MARK + '") center/contain no-repeat;opacity:1';
       box.appendChild(mk);
 
       /* sparks: eight small embers, placed once, invisible until their moment */
@@ -324,7 +325,6 @@
         var push = calm ? 0 : (1 - eio(sg(ta, 0, SETTLE)));
         var S = 1 + 0.10 * push;
 
-        box.style.transform = 'scale(' + S + ')';
         glow.style.opacity = 0.95 * eo(sg(u, 0.08, SETTLE)) * fade;
 
         if (idx === 0) {
@@ -340,7 +340,6 @@
             sparks[i].style.opacity = (q > 0 && q < 1) ? String(0.95 * (1 - q)) : '0';
             sparks[i].style.transform = 'translate(' + (Math.cos(ang) * rr) + 'px,' + (Math.sin(ang) * rr) + 'px)';
           }
-          mk.style.filter = 'none';
         } else if (idx === 1) {
           /* sparks: embers rise past the mark and cool */
           bar.style.opacity = 0;
@@ -352,7 +351,6 @@
             sparks[j].style.opacity = (p > 0 && p < 1) ? String(0.95 * (1 - p)) : '0';
             sparks[j].style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
           }
-          mk.style.filter = 'none';
         } else {
           /* heat: the rim closes and the mark warms from the bottom */
           bar.style.opacity = 0;
@@ -361,7 +359,6 @@
           var rs = 1.55 - 0.55 * h;
           rim.setAttribute('transform', 'translate(' + RCX + ' ' + RCY + ') scale(' + rs + ') translate(' + (-RCX) + ' ' + (-RCY) + ')');
           for (var m = 0; m < sparks.length; m++) sparks[m].style.opacity = '0';
-          mk.style.filter = 'brightness(' + (1 + 0.5 * h * (1 - sg(ta, 0.55, 0.95))) + ')';
         }
 
         root.style.opacity = fade;
