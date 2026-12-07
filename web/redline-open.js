@@ -48,7 +48,8 @@
 
       var W0 = Math.round(Math.min(innerWidth, innerHeight) * 0.296);
       var H0 = Math.round(W0 * 396 / 510);
-      var DUR = calm ? 1.05 : 1.95;
+      // One timeline on every surface: first painted frame 0.00, settled 0.50, fade 0.70-0.90, gone 1.15.
+      var DUR = 1.15, SETTLE = 0.50, FADE0 = 0.70, FADE1 = 0.90;
 
       root = document.createElement('div');
       root.id = 'redlineopen';
@@ -206,21 +207,23 @@
         if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); }
         var t = elapsed(now) / 1000;
         try { window.REDLINEOpenState = { vis: document.visibilityState, ms: Math.round(elapsed(now)), w: innerWidth, h: innerHeight }; } catch (e) {}
-        var fade = 1 - sg(t, DUR - 0.40, DUR);
-        var grow = eio(sg(t, 0.30, 1.15));
-        var S = 1 + 0.34 * grow;
+        // The mark is never faded: motion moves it and nothing else touches it, so the surface's fade takes the
+        // opening screen away and leaves the app's own mark underneath in the same place and at the same size.
+        var fade = 1 - sg(t, FADE0, FADE1);
+        var push = calm ? 0 : (1 - eio(sg(t, 0, SETTLE)));
+        var S = 1 + 0.10 * push;
 
         box.style.transform = 'scale(' + S + ')';
-        glow.style.opacity = 0.95 * eo(sg(t, 0.34, 1.15));
+        glow.style.opacity = 0.95 * eo(sg(t, 0.08, SETTLE)) * (1 - sg(t, FADE0, FADE1));
 
         if (idx === 0) {
           /* strike: the bar drops through the mark, then the embers fly */
-          var d = eo(sg(t, 0.26, 0.72));
+          var d = eo(sg(t, 0.10, 0.42));
           bar.style.opacity = d > 0 && d < 1 ? String(1 - 0.35 * d) : '0';
           bar.style.transform = 'translateY(' + (-H0 * 1.1 + d * H0 * 2.2) + 'px)';
           rim.setAttribute('opacity', '0');
           for (var i = 0; i < sparks.length; i++) {
-            var q = sg(t, 0.55 + i * 0.05, 1.25 + i * 0.05);
+            var q = sg(t, 0.26 + i * 0.025, 0.80 + i * 0.025);
             var ang = (i / sparks.length) * Math.PI * 2;
             var rr = 20 + q * (W0 * 0.9);
             sparks[i].style.opacity = (q > 0 && q < 1) ? String(0.95 * (1 - q)) : '0';
@@ -232,7 +235,7 @@
           bar.style.opacity = 0;
           rim.setAttribute('opacity', '0');
           for (var j = 0; j < sparks.length; j++) {
-            var p = sg(t, 0.30 + j * 0.06, 1.35 + j * 0.06);
+            var p = sg(t, 0.12 + j * 0.03, 0.80 + j * 0.03);
             var dx = ((j % 4) - 1.5) * W0 * 0.30;
             var dy = H0 * 0.55 - p * H0 * 1.9;
             sparks[j].style.opacity = (p > 0 && p < 1) ? String(0.95 * (1 - p)) : '0';
@@ -242,12 +245,12 @@
         } else {
           /* heat: the rim closes and the mark warms from the bottom */
           bar.style.opacity = 0;
-          var h = eo(sg(t, 0.28, 1.10));
-          rim.setAttribute('opacity', String(0.8 * eo(sg(t, 0.28, 1.10)) * (1 - sg(t, 1.30, 1.80))));
+          var h = eo(sg(t, 0.10, SETTLE));
+          rim.setAttribute('opacity', String(0.8 * eo(sg(t, 0.10, SETTLE)) * (1 - sg(t, FADE0, FADE1))));
           var rs = 1.55 - 0.55 * h;
           rim.setAttribute('transform', 'translate(' + RCX + ' ' + RCY + ') scale(' + rs + ') translate(' + (-RCX) + ' ' + (-RCY) + ')');
           for (var m = 0; m < sparks.length; m++) sparks[m].style.opacity = '0';
-          mk.style.filter = 'brightness(' + (1 + 0.5 * h * (1 - sg(t, 1.35, 1.80))) + ')';
+          mk.style.filter = 'brightness(' + (1 + 0.5 * h * (1 - sg(t, 0.55, 0.95))) + ')';
         }
 
         root.style.opacity = fade;

@@ -9,6 +9,6 @@
          app paints it in its first frame, so the hand-over cannot be seen as a step or a second screen. The app
          switches to OdTheme before it draws, so this mark never sits behind the live content. -->
     <style name="SplashTheme" parent="@style/OdTheme">
-        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowBackground">@drawable/launch_mark</item>
     </style>
 </resources>
