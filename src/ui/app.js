@@ -82,7 +82,7 @@ const HELPER_STATE_MSG = {
   'no-driver': 'No NVIDIA driver answered, so nothing was applied.',
   'driver-refused': 'The driver refused the value.'
 };
-const helperText = (r) => (r && r.state && HELPER_STATE_MSG[r.state]) || (r && r.error) || 'unknown';
+const helperText = (r) => ((r && r.state && HELPER_STATE_MSG[r.state]) || (r && r.error) || 'unknown') + (r && r.reason ? ' ' + r.reason : ''); // reason: why the installer did not register the helper
 const say = (el, r, ok) => { $(el).textContent = r.ok ? ok : helperText(r); };
 // At load, say up front whether the privileged controls can work at all, instead of waiting for a click to fail.
 if (od.helperState) od.helperState().then((s) => {

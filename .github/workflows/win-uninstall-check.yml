@@ -21,7 +21,7 @@ jobs:
           $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
           $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 8
-          $red = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $red = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $red) { $log += 'not installed'; $log | Out-File out/uninstall.txt; $log; exit 0 }
           $inst = $red.DirectoryName
           $log += "installed at $inst"

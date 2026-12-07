@@ -47,9 +47,11 @@ jobs:
           Install-Once 'clean'
           W '--- second install over the top ---'
           Install-Once 'upgrade'
-          W "--- what the gate looks for: $env:LOCALAPPDATA\Programs\REDLINE ---"
-          W "exists: $(Test-Path "$env:LOCALAPPDATA\Programs\REDLINE")"
-          if (Test-Path "$env:LOCALAPPDATA\Programs\REDLINE") { W (Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Force | ForEach-Object { "  $($_.Name)" }) }
+          foreach ($where in @("$env:ProgramFiles\REDLINE", "$env:LOCALAPPDATA\Programs\REDLINE")) {
+            W "--- what the gate looks for: $where ---"
+            W "exists: $(Test-Path $where)"
+            if (Test-Path $where) { W (Get-ChildItem $where -Force | ForEach-Object { "  $($_.Name)" }) }
+          }
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()

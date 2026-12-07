@@ -25,7 +25,7 @@ for ($i = 0; $i -lt 30; $i++) {
 }
 Write-Output "leftover instances cleared after $($i * 0.5)s"
 
-$exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+$exe = (Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
 if (-not $exe) { Write-Output 'FAIL: nothing installed'; exit 1 }
 # No machine here has an NVIDIA card, so the states where the helper is missing or broken would otherwise never be
 # shown. -TestGpu reports a plausible card so those states can be exercised; a real driver always wins, and this is

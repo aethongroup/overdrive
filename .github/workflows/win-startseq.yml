@@ -59,7 +59,7 @@ jobs:
           Start-Sleep -Seconds 5
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 2
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $exe = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $exe) { 'NOT INSTALLED' | Tee-Object -FilePath out/startseq.txt -Append; exit 1 }
           "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
           "installed: version=$($exe.VersionInfo.ProductVersion)" | Tee-Object -FilePath out/startseq.txt -Append

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.36 - the app installs where only an administrator can change it
+
+### Security
+- **The helper's scheduled task was a standing UAC bypass, and the install location was the hole.** The task starts
+  `REDLINE.exe --redline-helper` with the Highest run level, and the app used to install into
+  `%LOCALAPPDATA%\Programs\REDLINE`, which any program running as the user can write. Anything on the machine could
+  overwrite the exe, run the task, and get its own code executed elevated with no prompt; the pipe's caller check never
+  gets a chance to help, because the task launches whatever is at that path first.
+  - REDLINE now installs per machine, into `C:\Program Files\REDLINE`, behind the installer's UAC prompt.
+  - The installer refuses to register the helper for any location a standard user could change. It checks the owner and
+    the ACL of the exe, its folder and `resources\`, by well-known SID rather than account name, and walks up every
+    parent folder, because a writable folder above the install lets the whole tree be renamed or replaced. A refusal is
+    written to `%ProgramData%\REDLINE\install-result.txt` and shown in the app instead of the generic "reinstall".
+  - `%ProgramData%\REDLINE` is created with inheritance removed and an administrators-and-SYSTEM-only ACL, and a folder
+    a standard user created beforehand is removed first.
+  - The cases that prove the check are in `test/win/location-check.test.ps1` and run in the Windows build job.
+- The per-user `preInit` install-location workaround is gone with the per-user install. It existed to dodge a measured
+  `System.dll` crash (0xC0000005 at offset 0x1581, 3 of 20 installs in 0.8.7 and 7 of 40 in the rate run); per-machine
+  installs never resolve the per-user path, so the crash path is not reached.
+
 ## 0.8.32 - the window ends where the content ends
 
 ### Fixed

@@ -22,7 +22,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path out | Out-Null
           Invoke-WebRequest -Uri 'https://github.com/aethongroup/overdrive/releases/download/v0.8.0/REDLINE-Setup-0.8.0.exe' -OutFile "$env:TEMP\s080.exe"
           Start-Process -FilePath "$env:TEMP\s080.exe" -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $exe = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $exe) { throw 'not installed' }
           "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
           "installed 0.8.0: $($exe.FullName) version=$((Get-Item $exe.FullName).VersionInfo.ProductVersion)" | Tee-Object -FilePath out/install.txt

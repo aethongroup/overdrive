@@ -37,7 +37,7 @@ jobs:
           Start-Sleep -Seconds 8
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           Start-Sleep -Seconds 3
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          $exe = (Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
           if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
           Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
           $p = Start-Process -FilePath $exe.FullName -PassThru -RedirectStandardOutput out/n-out.txt -RedirectStandardError out/n-err.txt

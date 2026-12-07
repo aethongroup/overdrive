@@ -15,6 +15,12 @@ jobs:
       - run: npm test
       # The vendor binaries and the packaging are one recipe (npm run dist:win), shared with the release gate, so a
       # second copy of this logic cannot drift from it. It fails when a required runtime file is missing.
+      # The privileged helper task starts the app's exe elevated, so the installer refuses any location a standard user
+      # could change. These cases run the real check from build/helper-task.ps1 against fake ACLs (Windows ACL APIs do
+      # not exist on the runner in a way the check can be fed), including a folder whose own ACL looks safe but whose
+      # parent is writable.
+      - name: Install-location check for the elevated helper task (PowerShell, fake ACLs)
+        run: pwsh -NoProfile -File test/win/location-check.test.ps1
       - name: Build the Windows installer
         env:
           GH_TOKEN: ${{ github.token }}

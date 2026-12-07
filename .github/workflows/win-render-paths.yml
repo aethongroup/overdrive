@@ -41,7 +41,7 @@ jobs:
           $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 8
           Kill-Redline
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          $exe = (Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
           if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
           $txt = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe.FullName))
           W "manifest: $(if ($txt -match 'requestedExecutionLevel level=\"asInvoker\"') { 'asInvoker' } elseif ($txt -match 'requestedExecutionLevel level=\"requireAdministrator\"') { 'requireAdministrator' } else { 'not found' })"

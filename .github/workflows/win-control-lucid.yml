@@ -22,7 +22,7 @@ jobs:
           Start-Sleep -Seconds 8
           Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
           $lucid = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'LUCID.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-          $red = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $red = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $lucid) { throw 'LUCID not installed' }
           if (-not $red) { throw 'REDLINE not installed' }
           "LUCID_EXE=$($lucid.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append

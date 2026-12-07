@@ -17,23 +17,14 @@
 ; so in a service session it does nothing at all and the folder is left behind with no error anywhere. Exec
 ; starts the process directly, which works in a silent install and an uninstall alike.
 
-; The stock per-user install path is resolved by asking Windows for the per-user Program Files folder and then
-; reading the answer with System::Call '*$2(&w1024 .s)', which copies 2048 bytes out of an allocation the size of the
-; path it holds (about 96 bytes). On a fresh install - and only on a fresh install, because the upgrade path reads the
-; previous location from the registry first - that over-read lands past the end of the heap block and kills the
-; installer with 0xC0000005 inside System.dll. Measured before the fix: 0.8.7 crashed 3 of 20 installs, 0.8.8 6 of 20,
-; and the rate run 7 of 40, always at the same fault offset (0x1581) in System.dll.
+; This file used to carry a preInit macro that wrote $LOCALAPPDATA\Programs\REDLINE into HKCU before
+; electron-builder asked Windows for the per-user install folder. It dodged a real crash (a System.dll over-read,
+; 0xC0000005, 3 of 20 installs in 0.8.7 and 7 of 40 in the rate run) but it pinned the app to a folder any program
+; running as the user can write - and the privileged helper task starts that folder's exe elevated.
 ;
-; Writing the path that call would return, before initMultiUser asks for it, keeps the installer off that code path
-; completely. The value written is the documented default on Windows 7 and later. A machine that has redirected the
-; per-user Program Files folder gets the standard path instead of the redirected one, which is the only behaviour this
-; changes, and it is recorded in CHANGELOG.md.
-!macro preInit
-  ReadRegStr $0 HKCU "${INSTALL_REGISTRY_KEY}" InstallLocation
-  ${if} $0 == ""
-    WriteRegStr HKCU "${INSTALL_REGISTRY_KEY}" InstallLocation "$LOCALAPPDATA\Programs\${APP_FILENAME}"
-  ${endif}
-!macroend
+; 0.8.36 installs per-machine into Program Files behind a UAC prompt (nsis.perMachine in package.json), so the
+; per-user path is never resolved and the macro is gone. If this ever goes back to a per-user install the crash
+; comes back with it: the workaround and its measurements are in the history, and in CHANGELOG.md.
 
 !macro customUnInstall
   ${ifNot} ${isUpdated}

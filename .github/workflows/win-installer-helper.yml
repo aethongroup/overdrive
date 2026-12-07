@@ -186,7 +186,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Continue'
           function W($s) { $s | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          $exe = (Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
           & "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $exe.FullName -User "$env:USERDOMAIN\$env:USERNAME" 2>&1 | ForEach-Object { W $_ }
           # (a) the task is there but disabled - what Task Scheduler shows after a user turns it off
           Disable-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue | Out-Null
@@ -216,10 +216,10 @@ jobs:
           $log = @()
           function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/install.txt -Append -Encoding utf8 }
           # put the task back first, so the uninstall has something real to remove
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          $exe = (Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
           & "$env:SYSTEMROOT\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/helper-task.ps1 -Exe $exe.FullName -User "$env:USERDOMAIN\$env:USERNAME" 2>&1 | ForEach-Object { W $_ }
           W "task before uninstall: $([bool](Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue))"
-          $un = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $un = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           W "uninstaller: $(if ($un) { $un.FullName } else { 'NOT FOUND' })"
           if ($un) { $u = Start-Process -FilePath $un.FullName -ArgumentList '/S' -PassThru; $null = $u | Wait-Process -Timeout 300 -ErrorAction SilentlyContinue }
           Start-Sleep -Seconds 8
@@ -227,7 +227,7 @@ jobs:
           $dir = Test-Path (Join-Path $env:ProgramData 'REDLINE')
           # The install folder too, not just the two things the helper owns: an uninstall that leaves the program
           # behind is not an uninstall, and until now nothing here asserted it.
-          $app = Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\REDLINE')
+          $app = (Test-Path (Join-Path $env:ProgramFiles 'REDLINE')) -or (Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\REDLINE'))
           W "after uninstall: task=$([bool]$task) configDir=$dir installDir=$app"
           if ($task) { W 'FAIL: the task survived the uninstall'; exit 1 }
           if ($dir) { W 'FAIL: the helper config survived the uninstall'; exit 1 }
@@ -240,9 +240,9 @@ jobs:
           function CleanFresh {
             Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             Start-Sleep -Seconds 1
-            $u = Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            $u = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs\REDLINE" -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
             if ($u) { Start-Process -FilePath $u.FullName -ArgumentList '/S' -Wait -ErrorAction SilentlyContinue; Start-Sleep -Seconds 4 }
-            Remove-Item "$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
+            Remove-Item "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
             Unregister-ScheduledTask -TaskName 'REDLINE Helper' -Confirm:$false -ErrorAction SilentlyContinue
             Remove-Item "$env:ProgramData\REDLINE" -Recurse -Force -ErrorAction SilentlyContinue
             Get-ChildItem 'HKCU:\Software' -ErrorAction SilentlyContinue |
@@ -261,7 +261,7 @@ jobs:
             $sw.Stop(); $p.Refresh()
             $code = if ($p.HasExited) { $p.ExitCode } else { 'still running' }
             if ($code -eq -1073741819) { $crashes++ }
-            $installed = Test-Path "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe"
+            $installed = (Test-Path "$env:ProgramFiles\REDLINE\REDLINE.exe") -or (Test-Path "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe")
             W ("crash-run {0,2}: exit={1,-12} {2,4}s installed={3}" -f $i, $code, [int]$sw.Elapsed.TotalSeconds, $installed)
             if ($code -ne 0) {
               Get-WinEvent -LogName Application -MaxEvents 20 -ErrorAction SilentlyContinue |
