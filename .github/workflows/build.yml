@@ -21,7 +21,7 @@ jobs:
           ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}
         run: npm run dist:win
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: dist/*.exe }
+        with: { name: windows, path: dist/*.exe, if-no-files-found: error }
   linux:
     runs-on: ubuntu-latest
     steps:
@@ -34,6 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux
+          if-no-files-found: error
           path: |
             dist/*.AppImage
             dist/*.deb
@@ -48,7 +49,7 @@ jobs:
       - run: npm run dist:mac
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
       - uses: actions/upload-artifact@v4
-        with: { name: mac, path: dist/*.dmg }
+        with: { name: mac, path: dist/*.dmg, if-no-files-found: error }
   web:
     runs-on: ubuntu-latest   # UI + website smoke tests in a real browser (no hardware needed)
     steps:
@@ -92,6 +93,23 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
+      # The release publishes what the build produced, and nothing else. If a job built something and the file is not
+      # here, this release does not happen: a release missing an artifact is worse than no release, because the
+      # download cards and the .sha256 beside them all look correct.
+      - name: Every artifact the build produced is here, or this release does not happen
+        run: |
+          set -euo pipefail
+          cd out
+          miss=0
+          check() { if ! ls $1 >/dev/null 2>&1; then echo "::error::the build produced no $2, so the release would publish without it"; miss=1; fi; }
+          check '*.exe' 'Windows installer'
+          check '*.AppImage' 'Linux AppImage'
+          check '*.deb' 'Linux deb'
+          check '*.apk' 'Android APK'
+          check '*mac-arm64.dmg' 'macOS arm64 dmg'
+          check '*mac-x64.dmg' 'macOS x64 dmg'
+          ls -la
+          exit $miss
       - name: Checksums
         run: |
           set -euo pipefail
@@ -107,3 +125,17 @@ jobs:
           ls -la
       - uses: softprops/action-gh-release@v2
         with: { files: out/*, name: "REDLINE ${{ github.ref_name }}" }
+      # And the other half: read the release back and compare it to what was produced. An upload that silently skips
+      # a file leaves a release that looks complete.
+      - name: The release carries every file the build produced
+        env: { GH_TOKEN: ${{ github.token }} }
+        run: |
+          set -euo pipefail
+          gh release view "$GITHUB_REF_NAME" --json assets -q '.assets[].name' | sort > /tmp/published.txt
+          (cd out && ls -1) | sort > /tmp/produced.txt
+          echo "--- produced"; cat /tmp/produced.txt
+          echo "--- published"; cat /tmp/published.txt
+          if ! diff -u /tmp/produced.txt /tmp/published.txt; then
+            echo "::error::the release does not carry the same files the build produced"
+            exit 1
+          fi
