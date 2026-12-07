@@ -63,6 +63,8 @@ def protect(text, base=0, pin=True):
         return MARKER % (base + len(held) - 1)
 
     text = re.sub(r"\{[^{}]*\}|<[^<>]*>", swap, text)
+    # A file extension is a code value: ".deb" came back as "deb" and the JavaScript guard failed the build.
+    text = re.sub(r"\.[a-z]{2,4}\b", swap, text)
     if pin:
         text = PIN_RE.sub(swap, text)
     return text, held

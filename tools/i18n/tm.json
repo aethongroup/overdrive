@@ -2419,7 +2419,6 @@
  "am": {
   " s (longer saves battery)": " s (ባትሪ ረዘም ላለ ጊዜ ይቆጥባል)",
   "(coming soon)": "(በቅርብ ቀን)",
-  ".deb package": ".የደብዳቤ ጥቅል",
   "58 overlay styles": "58 ተደራቢ ቅጦች",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "አንድ ዳሳሽ ገደቡ ላይ ሲደርስ ማሳወቂያ ይመጣል። አንድ ጊዜ ያስጠነቅቃል, ከዚያም እንደገና ሴንሰሩ በ 5 ° ሴ ከቀዘቀዘ በኋላ ብቻ ነው.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "ስርዓቱ ሪፖርት ማድረግ የማይችለው እሴት “n/a”ን ያሳያል፣ በጭራሽ መገመት አይችልም። የጂፒዩ አድናቂ ቁጥጥር አይደገፍም። ጫኚዎች በኮድ የተፈረሙ አይደሉም፡WindowsSmartScreen ሊያስጠነቅቅ ይችላል (\"ተጨማሪ መረጃ\"፣ ከዚያ \"ለማንኛውም አሂድ\")። በmacOS ላይ፣ መተግበሪያውን በቀኝ ጠቅ ያድርጉ እና ለመጀመሪያ ጊዜ ክፈት የሚለውን ይምረጡ። በእያንዳንዱ ጨዋታ FPS በእያንዳንዱ ጂፒዩ ላይ አልተሞከረም።",
@@ -6937,7 +6936,6 @@
  "fa": {
   " s (longer saves battery)": " s (به مدت طولانی تری باعث صرفه جویی در باتری می شود)",
   "(coming soon)": "(به زودی)",
-  ".deb package": "بسته .deb",
   "58 overlay styles": "58 سبک همپوشانی",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "زمانی که سنسور به حد مجاز خود می رسد، یک اعلان ظاهر می شود. یک بار هشدار می دهد، سپس دوباره فقط پس از خنک شدن سنسور تا 5 درجه سانتیگراد.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "مقداری که سیستم نمی تواند گزارش دهد \"n/a\" را نشان می دهد، هرگز حدس نمی زنند. کنترل فن GPU پشتیبانی نمی شود. نصب‌کننده‌ها دارای امضای کد نیستند: Windows SmartScreen ممکن است هشدار دهند (\"اطلاعات بیشتر\"، سپس \"به هر حال اجرا شود\"). در macOS، روی برنامه کلیک راست کرده و Open the first time را انتخاب کنید. FPS هر بازی روی هر پردازنده گرافیکی تست نشده است.",
@@ -8745,7 +8743,6 @@
  "ha": {
   " s (longer saves battery)": " s (ya fi tsayi yana adana batir)",
   "(coming soon)": "(nan kusa)",
-  ".deb package": ".kunshin bashi",
   "58 overlay styles": "58 mai rufi salon",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Sanarwa yana bayyana lokacin da firikwensin ya kai iyakarsa. Yana faɗakarwa sau ɗaya, sannan kuma kawai bayan firikwensin ya yi sanyi da 5 ° C.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Ƙimar da tsarin ba zai iya ba da rahoto ba yana nuna \"n/a\", ba zato ba tsammani. Ba a tallafawa sarrafa fan na GPU. Masu sakawa ba su da rattaba hannu kan lamba: Windows SmartScreen na iya yin gargaɗi (\"Ƙarin bayani\", sannan \"Gudun ko ta yaya\"). A macOS, danna-dama akan app ɗin kuma zaɓi Buɗe karon farko. Ba a gwada FPS kowane wasa akan kowane GPU ba.",
@@ -9042,7 +9039,8 @@
   "NVIDIA only. Reset returns to automatic.": "NVIDIA kawai. Sake saitin yana dawowa ta atomatik.",
   "REDLINE FPS overlay tab": "REDLINE FPS mai rufi tab",
   "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows yana sarrafa waɗannan a cikin Saitunanta. REDLINE ba zai iya canza su da kanta ba. Bude saitin, canza shi, sannan danna Refresh. Ana nuna izini ko An ƙi shi ne kawai inda Windows ta ba da rahotonsa; in ba haka ba ya ce Ba a ruwaito ba.",
-  "by DATUM": "by DATUM"
+  "by DATUM": "by DATUM",
+  ".deb package": ".deb kunshin"
  },
  "haw": {
   " s (longer saves battery)": " s (lōʻihi ka mālama ʻana i ka pākaukau)",
@@ -9650,7 +9648,6 @@
  "hi": {
   " s (longer saves battery)": " एस (अब बैटरी बचाता है)",
   "(coming soon)": "(जल्द आ रहा है)",
-  ".deb package": ".डेब पैकेज",
   "58 overlay styles": "58 ओवरले शैलियाँ",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "जब कोई सेंसर अपनी सीमा तक पहुँच जाता है तो एक अधिसूचना प्रकट होती है। यह एक बार अलर्ट करता है, फिर सेंसर के 5 डिग्री सेल्सियस तक ठंडा होने के बाद ही दोबारा अलर्ट करता है।",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "कोई सिस्टम जिस मान की रिपोर्ट नहीं कर सकता वह \"एन/ए\" दिखाता है, कभी अनुमान नहीं। GPU पंखा नियंत्रण समर्थित नहीं है. इंस्टॉलर कोड-हस्ताक्षरित नहीं हैं: Windows SmartScreen चेतावनी दे सकते हैं (\"अधिक जानकारी\", फिर \"फिर भी चलाएँ\")। macOS पर, ऐप पर राइट-क्लिक करें और पहली बार खोलें चुनें। प्रत्येक जीपीयू पर प्रति-गेम एफपीएस का परीक्षण नहीं किया गया है।",
@@ -22875,7 +22872,6 @@
  "so": {
   " s (longer saves battery)": " s (batterigu waqti dheer ayuu kaydiyaa)",
   "(coming soon)": "(soo dhawoow)",
-  ".deb package": "xirmo deb",
   "58 overlay styles": "58 hab-daboolan",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Ogeysiisku wuxuu soo baxaa marka dareemaha uu gaaro xadka. Waxay soo jeedinaysaa hal mar, ka dibna mar labaad kaliya ka dib marka dareemaha qaboojiyo 5 ° C.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Qiimaha nidaamku ma soo sheegi karo wuxuu muujinayaa \"n/a\", marna male. Xakamaynta taageeraha GPU lama taageero Rakibayaasha lama saxiixin koodh: Windows SmartScreen ayaa laga yaabaa inay ka digaan (\"xog dheeraad ah\", ka dibna \"Orod si kastaba\"). On macOS, midig-guji abka oo dooro Fur marka ugu horeysa. Ciyaartii ciyaarta FPS laguma tijaabin GPU kasta.",
@@ -23176,7 +23172,6 @@
  "sq": {
   " s (longer saves battery)": " s (kurse më gjatë baterinë)",
   "(coming soon)": "(se shpejti)",
-  ".deb package": ".paketë deb",
   "58 overlay styles": "58 stile mbivendosjeje",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Një njoftim shfaqet kur një sensor arrin kufirin e tij. Ai sinjalizon një herë, pastaj përsëri vetëm pasi sensori të ftohet me 5 °C.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Një vlerë që një sistem nuk mund të raportojë tregon \"n/a\", asnjëherë një supozim. Kontrolli i ventilatorit GPU nuk mbështetet. Instaluesit nuk janë të nënshkruar me kod: Windows SmartScreen mund të paralajmërojnë (\"Më shumë informacion\", më pas \"Run anyway\"). Në macOS, kliko me të djathtën në aplikacion dhe zgjidh Hape herën e parë. FPS për lojë nuk është testuar në çdo GPU.",
@@ -23473,12 +23468,12 @@
   "REDLINE desktop app monitor tab": "Skeda e monitorit të aplikacionit desktop REDLINE",
   "REDLINE overlay is on": "Mbivendosja REDLINE është aktive",
   "REDLINE overlay on screen": "Mbivendosja REDLINE në ekran",
-  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows i kontrollon këto në cilësimet e veta. REDLINE nuk mund t'i ndërrojë ato vetë. Hapni cilësimin, ndryshoni atë dhe më pas shtypni Refresh. E lejuar ose e refuzuar shfaqet vetëm aty ku Windows e raporton; ndryshe shkruhet Nuk raportohet."
+  "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.": "Windows i kontrollon këto në cilësimet e veta. REDLINE nuk mund t'i ndërrojë ato vetë. Hapni cilësimin, ndryshoni atë dhe më pas shtypni Refresh. E lejuar ose e refuzuar shfaqet vetëm aty ku Windows e raporton; ndryshe shkruhet Nuk raportohet.",
+  ".deb package": "paketë .deb"
  },
  "sr": {
   " s (longer saves battery)": " с (дуже штеди батерију)",
   "(coming soon)": "(ускоро)",
-  ".deb package": ".деб пакет",
   "58 overlay styles": "58 стилова преклапања",
   "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Обавештење се појављује када сензор достигне своје ограничење. Упозорава једном, а затим поново тек након што се сензор охлади за 5 °Ц.",
   "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Вредност коју систем не може да пријави показује „н/а“, никада није погодна. Контрола ГПУ вентилатора није подржана. Инсталатори нису потписани кодом: Windows SmartScreen може упозорити („Више информација“, затим „Покрени свеједно“). На macOS, кликните десним тастером миша на апликацију и изаберите Отвори први пут. ФПС по игри није тестиран на сваком ГПУ-у.",

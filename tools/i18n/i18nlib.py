@@ -260,6 +260,8 @@ SCRIPT_RANGES = {
     "KANA": [(0x3040, 0x30FF)],
 }
 PLACEHOLDER = re.compile(r"%\d*\$?[sd]|\{\w+\}|<\w+/?>|\$\{\w+\}")
+# A file extension is a code value, not a word: ".deb package" came back as "paketë deb" and ".deb" was gone.
+EXTENSION = re.compile(r"\.[a-z]{2,4}\b")
 # A leftover code marker is upper case. Matching case-insensitively refused a Spanish sentence for the word
 # "todo" ("for everything") and would refuse a German "null" for zero, so the marker list is case-sensitive.
 MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX)\b")
@@ -350,6 +352,10 @@ def validate(lang, source, target):
             break
     if sorted(PLACEHOLDER.findall(source)) != sorted(PLACEHOLDER.findall(target)):
         bad.append("placeholder-set")
+    for ext in EXTENSION.findall(source):
+        if ext not in target:
+            bad.append("extension-dropped:" + ext)
+            break
     script = SCRIPTS.get(lang)
     if script:
         if script_chars(target, script) == 0:
