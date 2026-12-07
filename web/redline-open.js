@@ -97,7 +97,7 @@
       // reads as a blank dark screen for seconds. It paints into this layer, with the fill, or not at all.
       root.style.cssText =
         'position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:manipulation;opacity:1;' +
-        'transition:opacity .40s ease;will-change:opacity;isolation:isolate';
+        'will-change:opacity;isolation:isolate';
 
       var base = document.createElement('div');
       base.style.cssText = 'position:absolute;inset:0;z-index:0;background:#0e0e10';
@@ -114,7 +114,7 @@
       var bar = document.createElement('div');
       bar.style.cssText =
         'position:absolute;left:0;right:0;top:50%;z-index:1;height:2px;background:linear-gradient(to right,transparent,' +
-        LIME + ',transparent);box-shadow:0 0 18px 4px rgba(255,59,48,.55);opacity:0;will-change:transform';
+        LIME + ',transparent);box-shadow:0 0 18px 4px rgba(255,59,48,.55);opacity:0';
 
       /* the rim (style 2): a lime ring that closes around the mark. SVG, because REDLINE's own CSS
          resets border-radius, and an ellipse cannot be flattened by it. */
@@ -150,7 +150,7 @@
         var sz = 2 + (s % 3);
         sp.style.cssText =
           'position:absolute;left:50%;top:50%;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz / 2) +
-          'px 0 0 ' + (-sz / 2) + 'px;border-radius:50%;background:' + LIME + ';opacity:0;will-change:transform';
+          'px 0 0 ' + (-sz / 2) + 'px;border-radius:50%;background:' + LIME + ';opacity:0';
         sparks.push(sp);
       }
 
@@ -165,6 +165,22 @@
       // <body> and every mount point the app later creates is after it in document order. It is also the first thing
       // painted, because nothing else has been parsed yet.
       (document.body || document.documentElement).appendChild(root);
+      // Nothing inside the cover may sit on its own compositor layer. A promoted mark can be composited as the bare
+      // fill while the main thread is busy, and that reads as a blank dark screen for seconds while the app is
+      // already painted underneath. Every hint is cleared here, once, at the moment the cover is appended, so the
+      // fill and the mark are one painted layer and no style added later can put anything inside it on its own.
+      // The cover root keeps its single promotion, which is what lets its fade and hide run on the compositor
+      // during a stall. The motion stays in the script, on the decorations, never on the mark.
+      try {
+        var kin = root.querySelectorAll('*');
+        for (var q = 0; q < kin.length; q++) {
+          var ks = kin[q].style;
+          ks.willChange = 'auto';
+          ks.perspective = 'none';
+          ks.transformStyle = 'flat';
+          ks.backfaceVisibility = 'visible';
+        }
+      } catch (e) {}
       try { PT.marks.attached = Math.round(performance.now()); } catch (e) {}
 
       // The fade and the hide are a compositor animation, not a timer. If the page's main thread is blocked - a shell
@@ -361,7 +377,6 @@
           for (var m = 0; m < sparks.length; m++) sparks[m].style.opacity = '0';
         }
 
-        root.style.opacity = fade;
         // Nothing here decides when the mark leaves: the leave is a timer and a poll, so a starved frame loop cannot
         // hold the mark. The loop only draws, and records that it ran at all.
         try { PT.frames = (PT.frames || 0) + 1; } catch (e) {}
