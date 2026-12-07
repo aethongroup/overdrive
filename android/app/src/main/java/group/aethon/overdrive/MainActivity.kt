@@ -245,6 +245,15 @@ class MainActivity : Activity() {
         head.setPadding(dp(14), dp(20), dp(14), dp(6))
         val title = TextView(this); title.text = "REDLINE"; mono(title, 26f, RED, true); title.letterSpacing = 0.08f
         head.addView(title)
+        // The version this build actually is, read from the installed package rather than typed in anywhere, so a
+        // screenshot of the app says which build it is and nobody has to guess whether the phone has the new one.
+        run {
+            @Suppress("DEPRECATION")
+            val info = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+            val v = TextView(this); v.text = "v" + (info.versionName ?: "?") + "  build " + code
+            mono(v, 10f, MUTE); v.letterSpacing = 0.1f; head.addView(v)
+        }
         head.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
         tabBar = LinearLayout(this); tabBar!!.orientation = LinearLayout.HORIZONTAL
         val barScroll = android.widget.HorizontalScrollView(this); barScroll.isHorizontalScrollBarEnabled = false
@@ -394,6 +403,25 @@ class MainActivity : Activity() {
             val note2 = TextView(this); mono(note2, 11f, MUTE)
             note2.text = tr("A phone has no GPU power limit and no clock lock, so those stay on the desktop.")
             c2.addView(note2)
+            // The site's own table, in the app, with the phone's column telling the truth. Every string here is one
+            // the site already ships, so the app cannot drift from it in wording or in translation.
+            val c3 = panel(); title(c3, "What works on each system"); root.addView(c3)
+            fun cap(label: String, windows: String, linux: String, macos: String, android: String) {
+                val h = TextView(this); h.text = tr(label).uppercase(); mono(h, 11f, HOT, true); h.setPadding(0, dp(10), 0, dp(2)); c3.addView(h)
+                for ((who, what) in listOf("Windows" to windows, "Linux" to linux, "macOS" to macos, "Android" to android)) {
+                    val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL
+                    val l = TextView(this); l.text = who; mono(l, 10f, MUTE)
+                    val v = TextView(this); v.text = tr(what); mono(v, 10f, if (who == "Android") HOT else MUTE); v.gravity = Gravity.END
+                    row.addView(l, LinearLayout.LayoutParams(0, -2, 0.8f)); row.addView(v, LinearLayout.LayoutParams(0, -2, 2.6f))
+                    c3.addView(row)
+                }
+            }
+            cap("CPU, RAM, disk, network", "Yes", "Yes", "Yes", "RAM, storage, network. CPU load is blocked by Android on most phones.")
+            cap("CPU temperature", "If the PC exposes it", "If sensors exist", "Limited", "Battery temperature and thermal state")
+            cap("GPU readings", "NVIDIA full; others limited", "NVIDIA", "Limited", "Not available")
+            cap("FPS and frame-time graph", "Yes, with PresentMon (bundled)", "No", "No", "No")
+            cap("Overlay", "Yes (borderless or windowed games)", "Yes on X11, limited on Wayland", "Yes", "Yes, over other apps with permission")
+            cap("GPU power limit, power plans", "NVIDIA + admin", "No", "No", "No")
         }
         "fps" -> tabScroll { root ->
             root.addView(btn("Show overlay over other apps") { startOverlay() })

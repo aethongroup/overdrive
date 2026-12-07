@@ -55,7 +55,9 @@ def main():
                 continue
             answers = {}
             for k in gap:
-                value = tm.get(lang, {}).get(k)
+                # The language may already carry this string on another surface: the site's table is the same
+                # language and the same English, so its value is a translation that already ships, not a guess.
+                value = tm.get(lang, {}).get(k) or (have["web"].get(lang) or {}).get(k)
                 if isinstance(value, str) and value and not i18nlib.validate(lang, k, value):
                     answers[k] = value
             if len(answers) != len(gap):
