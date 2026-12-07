@@ -241,6 +241,10 @@ class MainActivity : Activity() {
         val title = TextView(this); title.text = "REDLINE"; mono(title, 30f, RED, true); title.letterSpacing = 0.08f
                 root.addView(title)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
+        // The overlay controls and the permissions panel are a destination of their own now: they are settings, not
+        // the front page, and every look needs them somewhere that is not the first thing a person sees.
+        root.addView(btn("Settings") { openSettings() })
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
 
         val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
         val cpu = card("Processor", "Chip", "CPU cores", "CPU load", "CPU clock", "Thermal state", "Thermal load"); gauge(cpu, "therm", "THERMAL LOAD / THROTTLE LIMIT"); root.addView(cpu)
@@ -249,33 +253,9 @@ class MainActivity : Activity() {
         root.addView(card("Display", "Refresh rate", "Resolution"))
         root.addView(card("Foreground app", "Front app"))
 
-        val note = TextView(this); mono(note, 11f, MUTE)
-        note.text = tr("Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.")
-        root.addView(note)
         root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
 
 
-        root.addView(btn("Show overlay over other apps") { startOverlay() })
-        root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
-        val styleBtn = btn("Overlay style: " + STYLES[prefs().getInt("style", 0).coerceIn(0, STYLES.size - 1)].name) {}
-        styleBtn.setOnClickListener {
-            val p = prefs(); val n = (p.getInt("style", 0) + 1) % STYLES.size
-            p.edit().putInt("style", n).apply(); styleBtn.text = (tr("Overlay style: ") + STYLES[n].name).uppercase()
-            if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
-        }
-        root.addView(styleBtn)
-        val ivs = longArrayOf(1000, 2000, 5000)
-        fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
-        val ivBtn = btn(ivText()) {}
-        ivBtn.setOnClickListener {
-            val p = prefs(); val cur = p.getLong("interval", 2000L)
-            p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
-        }
-        root.addView(ivBtn)
-        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
-        val pc = panel(); title(pc, "Permissions"); root.addView(pc)
-        buildRows()
-        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
         // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
@@ -285,6 +265,7 @@ class MainActivity : Activity() {
         val open = OpenView(this, nextOpenStyle())
         frame.addView(open, android.widget.FrameLayout.LayoutParams(-1, -1))
         setContentView(frame)
+        frontView = frame
         // The opening screen leaves when this content has painted, not on its own clock. The first pre-draw of the
         // content is that moment: after it the window has something to show. Without this the screen could finish its
         // animation over an unpainted window, which is a dark rectangle where the app should be.
@@ -348,6 +329,7 @@ class MainActivity : Activity() {
                 }
             }
             v.setPadding(padLeft, padTop, padRight, padBottom)
+            padL = padLeft; padT = padTop; padR = padRight; padB = padBottom
             val line = "insets status=$statusShown nav=$navShown ime=$ime navBottom=$navBottom gesture=$gesture" +
                     " cutoutTop=$cutTop cutoutLeft=$cutLeft cutoutRight=$cutRight padBottom=$padBottom"
             if (line != lastInsetsLine) { lastInsetsLine = line; Log.i("REDLINE-INSETS", line) }
@@ -357,6 +339,65 @@ class MainActivity : Activity() {
         // Ask only when the permission is actually missing. A fresh install can arrive with notifications already
         // allowed, and asking then answers with a system toast over the opening screen on every single launch.
         if (Build.VERSION.SDK_INT >= 33 && !notifGranted() && !prefs().getBoolean("askedNotif", false)) askNotifications()
+    }
+
+    private var settingsView: View? = null
+    private var frontView: View? = null
+    private var padL = 0; private var padT = 0; private var padR = 0; private var padB = 0
+
+    /** Settings: the overlay controls and the permissions, on their own screen, reached from the front page. */
+    private fun openSettings() {
+        val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL
+        root.setPadding(dp(14), dp(20), dp(14), dp(24))
+        val head = TextView(this); head.text = tr("Settings"); mono(head, 30f, RED, true); head.letterSpacing = 0.08f
+        root.addView(head)
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(14)))
+        root.addView(btn("Show overlay over other apps") { startOverlay() })
+        root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
+        val styleBtn = btn("Overlay style: " + STYLES[prefs().getInt("style", 0).coerceIn(0, STYLES.size - 1)].name) {}
+        styleBtn.setOnClickListener {
+            val p = prefs(); val n = (p.getInt("style", 0) + 1) % STYLES.size
+            p.edit().putInt("style", n).apply(); styleBtn.text = (tr("Overlay style: ") + STYLES[n].name).uppercase()
+            if (p.getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
+        }
+        root.addView(styleBtn)
+        val ivs = longArrayOf(1000, 2000, 5000)
+        fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
+        val ivBtn = btn(ivText()) {}
+        ivBtn.setOnClickListener {
+            val p = prefs(); val cur = p.getLong("interval", 2000L)
+            p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
+        }
+        root.addView(ivBtn)
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
+        val pc = panel(); title(pc, "Permissions"); root.addView(pc)
+        buildRows()
+        for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
+        // Said once, where a person can find it, instead of a paragraph on the front page: what Android genuinely
+        // does not give an app, and that nothing here is estimated to fill the gap.
+        val pc2 = panel(); title(pc2, "What Android hides"); root.addView(pc2)
+        val note = TextView(this); mono(note, 11f, MUTE)
+        note.text = tr("Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android.")
+        pc2.addView(note)
+        root.addView(View(this), LinearLayout.LayoutParams(-1, dp(12)))
+        root.addView(btn("Back") { closeSettings() })
+        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
+        sc.setOnApplyWindowInsetsListener { v, insets -> v.setPadding(padL, padT, padR, padB); insets }
+        settingsView = sc
+        setContentView(sc)
+        refreshPerms()
+    }
+
+    private fun closeSettings() {
+        settingsView = null
+        frontView?.let { setContentView(it) }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        if (settingsView != null) { closeSettings(); return }
+        super.onBackPressed()
     }
 
     private fun startOverlay() {
