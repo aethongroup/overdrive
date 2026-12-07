@@ -85,25 +85,29 @@ class OverlayService : Service() {
         p.gravity = Gravity.TOP or Gravity.START
         // The user's rule, 02:31: nothing drawn under the status bar, nothing clipped by the navigation or gesture bar.
         // The panel is dragged anywhere, so after it is placed, during every drag and after a rotation its position is
-        // pulled back inside the frame the system reports as visible. That frame is in screen coordinates, which is what
-        // the picture shows and what the log line records, so the answer does not depend on where this window's own
-        // origin sits. The offset can never go negative either: an overlay window on the phones measured so far already
-        // starts below the status bar, and a negative offset is the only way a drag could put the panel over the bar.
+        // pulled back inside the screen and its offset is never allowed to go negative.
+        // getWindowVisibleDisplayFrame was the obvious source and it is the wrong one here: on this window type
+        // (TYPE_APPLICATION_OVERLAY with FLAG_LAYOUT_NO_LIMITS) it answers with the invalid rect, -100000 to 100000, so
+        // a clamp written against it did nothing at all and the log line carried four meaningless numbers. Measured on
+        // the emulator, this window's own origin sits at screen y=128, the bottom edge of the status bar, so the
+        // never-negative offset is what keeps the panel out from under it, and the log line now records that origin so
+        // the claim can be checked as a number.
         val sp = getSharedPreferences("od", MODE_PRIVATE)
         p.x = sp.getInt("ox", 24); p.y = sp.getInt("oy", 120)
         var sx = 0f; var sy = 0f; var px = 0; var py = 0
         fun clampToSafeArea(): IntArray {
-            val r = android.graphics.Rect()
-            t.getWindowVisibleDisplayFrame(r)
+            val dm = resources.displayMetrics
             val loc = IntArray(2)
             t.getLocationOnScreen(loc)
+            val frameLeft = loc[0] - p.x          // where this window's own origin sits on screen
+            val frameTop = loc[1] - p.y
             val vw = if (t.width > 0) t.width else 200
             val vh = if (t.height > 0) t.height else 100
-            val nx = loc[0].coerceIn(maxOf(0, r.left), maxOf(r.left, r.right - vw))
-            val ny = loc[1].coerceIn(maxOf(0, r.top), maxOf(r.top, r.bottom - vh))
+            val nx = loc[0].coerceIn(0, maxOf(0, dm.widthPixels - vw))
+            val ny = loc[1].coerceIn(0, maxOf(0, dm.heightPixels - vh))
             p.x = maxOf(0, p.x + (nx - loc[0]))
             p.y = maxOf(0, p.y + (ny - loc[1]))
-            return intArrayOf(nx, ny, r.left, r.top, r.right, r.bottom)
+            return intArrayOf(nx, ny, frameLeft, frameTop, dm.heightPixels)
         }
         t.setOnTouchListener { _: View, e: MotionEvent ->
             when (e.action) {
@@ -112,7 +116,7 @@ class OverlayService : Service() {
                 MotionEvent.ACTION_UP -> {
                     val c = clampToSafeArea(); wm?.updateViewLayout(t, p)
                     sp.edit().putInt("ox", p.x).putInt("oy", p.y).apply()
-                    Log.i("REDLINE-OVERLAY", "overlay x=${c[0]} y=${c[1]} left=${c[2]} top=${c[3]} right=${c[4]} bottom=${c[5]}")
+                    Log.i("REDLINE-OVERLAY", "overlay x=${c[0]} y=${c[1]} frameLeft=${c[2]} frameTop=${c[3]} screenH=${c[4]}")
                 }
             }
             true

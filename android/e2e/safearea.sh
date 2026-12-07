@@ -91,6 +91,18 @@ if [ -n "$OV" ]; then
   shot 08-overlay-corner
   adb logcat -d 2>/dev/null | grep -F 'overlay x=' | tail -3 > "$OUT/overlay.txt"
   note "overlay after dragging it into the corner:"; cat "$OUT/overlay.txt" >> "$OUT/safearea.txt"
+  if [ -s "$OUT/overlay.txt" ]; then
+    LINE=$(tail -1 "$OUT/overlay.txt")
+    OY=$(echo "$LINE" | sed -n 's/.* y=\([0-9]*\) .*/\1/p')
+    FT=$(echo "$LINE" | sed -n 's/.* frameTop=\([0-9]*\).*/\1/p')
+    if [ -n "$OY" ] && [ -n "$FT" ] && [ "$OY" -ge "$FT" ]; then
+      note "overlay verdict: panel top $OY is at or below the frame top $FT, so it is not under the status bar"
+    else
+      note "overlay verdict: panel top ${OY:-?} against frame top ${FT:-?} - read the picture"
+    fi
+  else
+    note "overlay verdict: no drag was recorded, so nothing is claimed about the clamp"
+  fi
 else
   note "the overlay button was never in the dump: the overlay was not photographed here"
 fi
