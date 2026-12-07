@@ -9,7 +9,7 @@
  *   1 sparks - embers rise past the mark and cool
  *   2 heat   - the mark heats up from the bottom, a lime rim closing around it
  *
- * Self-starting from its own script tag (data-mark / data-bg), no inline call needed.
+ * Self-starting from its own script tag (data-bg), no inline call needed. The mark is embedded in this file.
  */
 (function () {
   // ---- First-paint timing ------------------------------------------------------------------------------------
@@ -35,7 +35,9 @@
   var COUNT = 3;
   var LIME = '#ff3b30';
 
-  var THUMB = 'data:image/webp;base64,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';
+  // >>> mark: generated by tools/make-open-mark.py from web/redline-mark.svg, do not edit by hand
+  var MARK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTAgMzk2IiB3aWR0aD0iNTEwIiBoZWlnaHQ9IjM5NiI+CiAgPHRpdGxlPlJFRExJTkUgbWFyazwvdGl0bGU+CiAgPHBhdGggZmlsbD0iI0ZGOEExRiIgZD0iTSA3MC4wMCAxOTIuMDUgTCAyNTQuNTcgNDMuNDQgTCA0NDAuMDAgMTkyLjg3IEwgNDQwLjAwIDI0Ny4xNiBMIDI1NC41NiA5Ny43MSBMIDcwLjAwIDI0Ni4zNSBaIi8+CiAgPHBhdGggZmlsbD0iI0ZGM0IzMCIgZD0iTSA3MC4wMCAyOTUuNTggTCAyNTQuNTcgMTQ2LjkyIEwgNDQwLjAwIDI5Ni4zOSBMIDQ0MC4wMCAzNTAuNjYgTCAyNTQuNTYgMjAxLjIwIEwgNzAuMDAgMzQ5Ljg1IFoiLz4KPC9zdmc+Cg==';
+  // <<< mark
 
   function nextStyle() {
     var last = -1;
@@ -62,7 +64,9 @@
       try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
       var idx = (typeof o.style === 'number') ? o.style : nextStyle();
-      var mark = o.mark || '/redline-mark.png';
+      if (o.mark) {
+        throw new Error('redline-open: play() was given a mark path (' + o.mark + '); the mark is embedded and the first frame must not fetch one');
+      }
       var BG = o.bg || '#0e0e10';
 
       var W0 = Math.round(Math.min(innerWidth, innerHeight) * 0.296);
@@ -117,7 +121,7 @@
 
       var mk = document.createElement('div');
       mk.style.cssText =
-        'position:absolute;inset:0;background:url(' + THUMB + ') center/contain no-repeat;opacity:1;' +
+        'position:absolute;inset:0;background:url("' + MARK + '") center/contain no-repeat;opacity:1;' +
         'will-change:transform;transform-origin:50% 50%';
       box.appendChild(mk);
 
@@ -158,12 +162,6 @@
           root.style.animation = 'redlineOpenOut .20s linear .70s forwards';
         } catch (e) {}
       }
-
-      try {
-        var full = new Image();
-        full.onload = function () { try { mk.style.backgroundImage = 'url(' + mark + ')'; } catch (e) {} };
-        full.src = mark;
-      } catch (e) {}
 
       function finish() {
         if (done) return;
@@ -325,11 +323,8 @@
 
   try {
     var cs = document.currentScript;
-    if (cs && cs.getAttribute('data-mark')) {
-      play({
-        mark: cs.getAttribute('data-mark') || undefined,
-        bg: cs.getAttribute('data-bg') || undefined
-      });
+    if (cs && cs.hasAttribute('data-bg')) {
+      play({ bg: cs.getAttribute('data-bg') || undefined });
     }
   } catch (e) {}
 })();

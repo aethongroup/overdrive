@@ -45,3 +45,24 @@ The overlay's mark is a CSS background that starts as an inline base64 thumbnail
 painted frame contains a mark with no fetch and no decode race. The full image swaps in when it loads. Any future
 change must keep a mark in the first frame: an overlay that is up with nothing on it is the same fault as a black
 window, by a different route.
+
+## The mark is embedded, and nothing may fetch it
+
+The opening screen's mark is one constant in `web/redline-open.js`, generated from `web/redline-mark.svg` by
+`tools/make-open-mark.py`. It is a data URI in the file, not a path, and no page passes a mark to `play()`: the
+page's only attribute is `data-bg`.
+
+Why: the first frame the window paints has to draw the mark itself. Anything fetched is not there yet on the
+first frame, and the old shape - the page passed `data-mark="redline-mark.png"` - made the overlay draw a
+4,718-byte webp thumbnail first and swap to the 18,649-byte file when the fetch landed, at about 1.75x upscale
+on a 720-high window. That is a mark that arrives soft and sharpens on every open, and a fetch on the first
+frame of a local page.
+
+PRISM had the same fault in a worse form: its overlay fetched its mark on every launch and the embedded copy it
+already had was unreachable, so every fix to the embedded mark was dead code. The lesson is the call site, not
+the mechanism: if a fix changes nothing, check what the caller passes before checking what the callee does.
+
+So `test/open-mark-embedded.js` (in `npm run test:offline`) fails the build if a page passes `data-mark`, if any
+call site hands `play()` a mark, if the script creates an `Image` or names a mark file, if the embedded constant
+does not decode to `web/redline-mark.svg`, or if the two copies of the opening script differ. `play()` throws on a
+mark path rather than ignoring it: a silent fallback is where a fix goes to die.

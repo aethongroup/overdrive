@@ -1,0 +1,69 @@
+// Guard: the first frame the window paints must draw the mark from the file itself, never from a fetch.
+//
+// PRISM's overlay took a mark path from its page, fetched and decoded it on every launch, painted its fill first
+// and drew the mark when the fetch landed. The embedded copy it already had was unreachable, so every fix to it
+// was dead code and nothing changed. Ours had the same shape: the page passed data-mark, play() preferred it, and
+// the first frame drew a 4,718-byte webp thumbnail at about 1.75x upscale and sharpened when the 18,649-byte file
+// arrived. Not a blank window, but a fetch on the first frame and a mark that looked cheap on every open.
+//
+// So: the mark is one generated constant (tools/make-open-mark.py from web/redline-mark.svg), no page may pass a
+// mark path, play() throws if one is handed to it, and the two copies of the opening script must stay identical.
+// A silent fallback is where a fix goes to die; this fails the build instead.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const OPEN = path.join(ROOT, 'web', 'redline-open.js');
+const OPEN_COPY = path.join(ROOT, 'src', 'ui', 'redline-open.js');
+const ART = path.join(ROOT, 'web', 'redline-mark.svg');
+const PAGES = [path.join(ROOT, 'src', 'ui', 'index.html'), path.join(ROOT, 'web', 'index.html')];
+
+const fails = [];
+const ok = (cond, msg) => { if (!cond) fails.push(msg); };
+
+const src = fs.readFileSync(OPEN, 'utf8');
+const copy = fs.readFileSync(OPEN_COPY, 'utf8');
+const svg = fs.readFileSync(ART);
+
+ok(src === copy, 'web/redline-open.js and src/ui/redline-open.js differ; the page and the live site must run the same file');
+
+const m = src.match(/var MARK = 'data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)';/);
+ok(!!m, 'the embedded mark constant (var MARK = data:image/svg+xml;base64,...) is missing from the opening script');
+if (m) {
+  const got = Buffer.from(m[1], 'base64');
+  ok(got.equals(svg), 'the embedded mark does not decode to web/redline-mark.svg; run python3 tools/make-open-mark.py');
+}
+
+for (const p of PAGES) {
+  const html = fs.readFileSync(p, 'utf8');
+  const rel = path.relative(ROOT, p);
+  ok(!/data-mark/i.test(html), rel + ' still passes data-mark: the page must not hand the overlay a mark file');
+  ok(/data-bg=/.test(html), rel + ' no longer marks the overlay script with data-bg, so it will not self-start');
+}
+
+ok(/if \(o\.mark\) \{\s*throw new Error\('redline-open: play\(\) was given a mark path/.test(src),
+  'play() must throw when it is given a mark path, not ignore it');
+ok(!/new Image\(\)/.test(src), 'the opening script still creates an Image, so something is still fetched or decoded');
+ok(!/redline-mark\.(png|webp)/.test(src), 'the opening script still names a mark file');
+ok(/background:url\("' \+ MARK \+ '"\)/.test(src), 'the mark layer does not draw the embedded constant');
+
+// Every call site: the overlay self-starts from its tag, and nothing may call play() with a mark.
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+  if (d.name === 'node_modules' || d.name === 'dist' || d.name === '.git') return [];
+  const p = path.join(dir, d.name);
+  return d.isDirectory() ? walk(p) : [p];
+});
+for (const f of walk(ROOT)) {
+  if (!/\.(html|js|mjs|kt)$/.test(f) || f === OPEN || f === OPEN_COPY) continue;
+  const text = fs.readFileSync(f, 'utf8');
+  const hit = text.match(/\.play\(\s*\{[^}]*\bmark\s*:/);
+  if (hit) fails.push(path.relative(ROOT, f) + ': a play() call passes a mark (' + hit[0].replace(/\s+/g, ' ').slice(0, 80) + ')');
+}
+
+if (fails.length) {
+  console.error('open-mark-embedded: ' + fails.length + ' problem(s)');
+  for (const f of fails) console.error('  - ' + f);
+  process.exit(1);
+}
+console.log('open-mark-embedded: ok - the mark is embedded, generated from the artwork, and no call site fetches it');
