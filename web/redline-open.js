@@ -78,6 +78,10 @@
       // appears. So the first HOLD seconds are the mark alone: nothing lights it, nothing crosses it. Anything that
       // starts at zero shows up as a flash at the swap, which is the same pop in a different coat.
       var HOLD = 0.22;
+      // The mark stays until the app reports itself up. These are the three numbers that are not the same number:
+      // the floor keeps a fast launch from flashing, the settle point freezes the motion so a held mark looks patient
+      // instead of stuck, and the backstop is the last resort for a page that never reports at all.
+      var FLOOR = 0.65, SETTLE_T = 2.5, APPWAIT = 8.0;
 
       root = document.createElement('div');
       root.id = 'redlineopen';
@@ -153,14 +157,16 @@
       try {
         var sty = document.createElement('style');
         sty.textContent = '@keyframes redlineOpenOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}' +
-          '#redlineopen{animation:redlineOpenOut .20s linear .70s forwards}';
+          '#redlineopen{animation:redlineOpenOut .20s linear 8s forwards}';
         (document.head || document.documentElement).appendChild(sty);
       } catch (e) {}
-      function armCss() {
+      // The compositor animation is what takes the surface down even if the page's main thread is blocked. It is armed
+      // for the backstop first, and re-armed with no delay when the app reports itself up.
+      function armCss(delay) {
         try {
           root.style.animation = 'none';
           void root.offsetWidth;
-          root.style.animation = 'redlineOpenOut .20s linear .70s forwards';
+          root.style.animation = 'redlineOpenOut .20s linear ' + (delay || 0) + 's forwards';
         } catch (e) {}
       }
 
@@ -196,12 +202,12 @@
         if (hiddenAt) e -= (now - hiddenAt);
         return e > 0 ? e : 0;
       }
-      // The 2.5 s ceiling is a ceiling on the opening screen, so it is armed by the first painted frame - never by the
+      // The backstop is armed by the first painted frame - never by the
       // page load. A window the app builds hidden, or a tab opened in the background, cannot spend it unseen.
       function armHard() {
         if (hard) { clearTimeout(hard); hard = 0; }
         if (!painted || document.visibilityState === 'hidden') return;
-        var left = 2500 - elapsed(pnow());
+        var left = 8000 - elapsed(pnow());
         hard = setTimeout(finish, left > 250 ? left : 250);
       }
       function onVis() {
@@ -222,13 +228,21 @@
       // The app says when its surface is really on screen; the opening screen starts then, once. A page in a browser
       // never receives this and behaves exactly as before.
       var shownAt = 0;
+      // The app reports its own first painted chrome. The mark holds until then - not until a timer says so.
+      var appUp = false, leaveAt = -1;
+      try {
+        window.addEventListener('redline-app-up', function () {
+          appUp = true;
+          try { PT.appUp = Math.round(performance.now()); } catch (e) {}
+        });
+      } catch (e) {}
       function onShown() {
         if (shownAt || done) return;
         shownAt = pnow();
         if (painted) {
           t0 = 0; hiddenFor = 0; hiddenAt = 0;
           if (hard) { clearTimeout(hard); hard = 0; }
-          armCss();
+          armCss(APPWAIT);
         }
       }
       try { window.addEventListener('redline-surface-shown', onShown); } catch (e) {}
@@ -247,18 +261,23 @@
 
       var frame = function (now) {
         if (done) return;
-        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); armCss(); }
+        if (!t0) { t0 = now; painted = true; clearTimeout(dead); armHard(); armCss(APPWAIT); }
         var t = elapsed(now) / 1000;
-        var u = t > HOLD ? t - HOLD : 0;   // the effect clock: the mark is bare until HOLD
+        // The animation clock stops at SETTLE_T while the wait clock keeps running.
+        var ta = t > SETTLE_T ? SETTLE_T : t;
+        var u = ta > HOLD ? ta - HOLD : 0;   // the effect clock: the mark is bare until HOLD
         try { window.REDLINEOpenState = { vis: document.visibilityState, ms: Math.round(elapsed(now)), w: innerWidth, h: innerHeight }; } catch (e) {}
         // The mark is never faded: motion moves it and nothing else touches it, so the surface's fade takes the
         // opening screen away and leaves the app's own mark underneath in the same place and at the same size.
-        var fade = 1 - sg(t, FADE0, FADE1);
-        var push = calm ? 0 : (1 - eio(sg(t, 0, SETTLE)));
+        // The mark leaves when the app says it is up, never on a schedule: leaving before the app has painted shows a
+        // dark rectangle, and leaving on time over a page still building is the same fault with better manners.
+        if (leaveAt < 0 && appUp && t >= FLOOR) { leaveAt = t; armCss(0); }
+        var fade = leaveAt >= 0 ? 1 - sg(t, leaveAt, leaveAt + 0.40) : 1;
+        var push = calm ? 0 : (1 - eio(sg(ta, 0, SETTLE)));
         var S = 1 + 0.10 * push;
 
         box.style.transform = 'scale(' + S + ')';
-        glow.style.opacity = 0.95 * eo(sg(u, 0.08, SETTLE)) * (1 - sg(t, FADE0, FADE1));
+        glow.style.opacity = 0.95 * eo(sg(u, 0.08, SETTLE)) * fade;
 
         if (idx === 0) {
           /* strike: the bar drops through the mark, then the embers fly */
@@ -290,15 +309,18 @@
           /* heat: the rim closes and the mark warms from the bottom */
           bar.style.opacity = 0;
           var h = eo(sg(u, 0.10, SETTLE));
-          rim.setAttribute('opacity', String(0.8 * eo(sg(u, 0.10, SETTLE)) * (1 - sg(t, FADE0, FADE1))));
+          rim.setAttribute('opacity', String(0.8 * eo(sg(u, 0.10, SETTLE)) * fade));
           var rs = 1.55 - 0.55 * h;
           rim.setAttribute('transform', 'translate(' + RCX + ' ' + RCY + ') scale(' + rs + ') translate(' + (-RCX) + ' ' + (-RCY) + ')');
           for (var m = 0; m < sparks.length; m++) sparks[m].style.opacity = '0';
-          mk.style.filter = 'brightness(' + (1 + 0.5 * h * (1 - sg(t, 0.55, 0.95))) + ')';
+          mk.style.filter = 'brightness(' + (1 + 0.5 * h * (1 - sg(ta, 0.55, 0.95))) + ')';
         }
 
         root.style.opacity = fade;
-        if (t >= DUR) { finish(); return; }
+        if (leaveAt >= 0 && t >= leaveAt + 0.40) { finish(); return; }
+        // The backstop firing is a failure, not a pass: the mark came down over a page that never reported up. The
+        // probe carries it so the gate can say so instead of counting it as a clean run.
+        if (t >= APPWAIT) { try { PT.backstop = true; } catch (e) {} finish(); return; }
         raf = requestAnimationFrame(frame);
       };
 

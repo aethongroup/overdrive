@@ -227,3 +227,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.od && window.od.trayLabels) window.od.trayLabels({ show: t('Show REDLINE'), start: t('Start REDLINE at login'), quit: t('Quit REDLINE') });
   } catch (e) { /* the tray keeps its English labels */ }
 });
+
+// The app's own "I am up" report. The opening screen holds until this fires, so it must mean what it says: the chrome
+// is built and a frame carrying it has been committed. Two frames, not one - the first callback can run before the
+// frame it schedules is on screen. A timer here would be a guess; this is the app answering for itself.
+try {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    try {
+      window.REDLINEAppUp = Math.round(performance.now());
+      window.dispatchEvent(new Event('redline-app-up'));
+    } catch (e) { /* the opening screen falls back to its backstop */ }
+  }));
+} catch (e) { /* ditto */ }

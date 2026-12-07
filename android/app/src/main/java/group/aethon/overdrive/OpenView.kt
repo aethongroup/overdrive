@@ -56,8 +56,16 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
     private var t0 = 0L
     private var started = false
     private val dur = 1.95f
-    // The ceiling on the whole screen, whatever the app underneath is doing.
-    private val ceiling = 2.5f
+    // The animation stops moving here and the mark stays put. A mark still animating at four seconds looks stuck;
+    // a mark that has settled looks patient.
+    private val settle = 2.5f
+    // The mark never flashes: if the app paints immediately it still holds this long.
+    private val floor = 0.65f
+    // Last resort, not pacing. The mark stays while the app has not painted, so the ceiling cannot be the animation's
+    // length; a page that genuinely never paints must still not hold a mark for ever.
+    private val backstop = 8.0f
+    // When the screen started leaving, -1 until then. The mark holds at full until this is set.
+    private var leaveAt = -1f
     private var done = false
     // Set by the app once its own content has painted a frame. The screen must not leave before that: it can finish
     // its animation over a window that has not painted yet, and what a person sees then is a dark rectangle.
@@ -70,13 +78,14 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         setOnClickListener { finish() }
     }
 
-    /** Starts the clock and the ceiling once, on the frame that is actually painted. */
+    /** Starts the clock and the backstop once, on the frame that is actually painted. */
     private fun start() {
         if (started) return
         started = true
         t0 = SystemClock.uptimeMillis()
-        // A screen must never hold the app hostage: whatever happens above, it is gone by 2.5 s of being on screen.
-        Handler(Looper.getMainLooper()).postDelayed({ finish() }, 2500)
+        // The backstop, armed once from the frame the screen is actually painted. Nothing else ends the screen while
+        // the app has not painted: the mark is what tells a person the app is coming.
+        Handler(Looper.getMainLooper()).postDelayed({ finish() }, (backstop * 1000).toLong())
     }
 
     /** Called when the app's own content has painted its first frame. */
@@ -100,6 +109,8 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         if (done) return
         start()
         val t = (SystemClock.uptimeMillis() - t0) / 1000f
+        // The animation clock stops at settle while the wait clock keeps running.
+        val ta = if (t > settle) settle else t
         val w = width.toFloat(); val h = height.toFloat()
         val mw = markW                     // the mark's ink, at the size the starting window's icon draws it
         val mh = mw * 396f / 510f          // the mark's own aspect
@@ -107,10 +118,10 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         val cx = w / 2f; val cy = h / 2f
         c.drawColor(bg)
 
-        val grow = eio(sg(t, 0.30f, 1.15f))
+        val grow = eio(sg(ta, 0.30f, 1.15f))
         val scale = 1f + 0.34f * grow
 
-        val gA = 0.95f * eo(sg(t, 0.34f, 1.15f))
+        val gA = 0.95f * eo(sg(ta, 0.34f, 1.15f))
         if (gA > 0.01f) {
             glowPaint.shader = RadialGradient(cx, cy, mw * 1.5f,
                 intArrayOf(Color.argb((0.20f * gA * 255).toInt(), 255, 59, 48),
@@ -123,14 +134,14 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
         paint.colorFilter = null
         when (style) {
             0 -> {   // strike: a red bar drops across the mark once and throws sparks
-                val d = eo(sg(t, 0.26f, 0.72f))
+                val d = eo(sg(ta, 0.26f, 0.72f))
                 if (d > 0f && d < 1f) {
                     barPaint.alpha = (255 * (1f - 0.35f * d)).toInt()
                     val y = cy - mh * 1.1f + d * mh * 2.2f
                     c.drawRect(cx - mw, y, cx + mw, y + 2f * px, barPaint)
                 }
                 for (i in 0 until 8) {
-                    val q = sg(t, 0.55f + i * 0.05f, 1.25f + i * 0.05f)
+                    val q = sg(ta, 0.55f + i * 0.05f, 1.25f + i * 0.05f)
                     if (q > 0f && q < 1f) {
                         val ang = (i / 8f) * (2 * Math.PI).toFloat()
                         val r = 20f * px + q * (mw * 0.9f)
@@ -142,7 +153,7 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
             }
             1 -> {   // sparks: embers rise past the mark and cool
                 for (j in 0 until 8) {
-                    val p = sg(t, 0.30f + j * 0.06f, 1.35f + j * 0.06f)
+                    val p = sg(ta, 0.30f + j * 0.06f, 1.35f + j * 0.06f)
                     if (p > 0f && p < 1f) {
                         val dx = ((j % 4) - 1.5f) * mw * 0.30f
                         val dy = mh * 0.55f - p * mh * 1.9f
@@ -152,15 +163,15 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
                 }
             }
             else -> { // heat: a red rim closes around the mark and it warms
-                val hh = eo(sg(t, 0.28f, 1.10f))
-                val rA = 0.8f * eo(sg(t, 0.28f, 1.10f)) * (1f - sg(t, 1.30f, 1.80f))
+                val hh = eo(sg(ta, 0.28f, 1.10f))
+                val rA = 0.8f * eo(sg(ta, 0.28f, 1.10f)) * (1f - sg(ta, 1.30f, 1.80f))
                 if (rA > 0.01f) {
                     rimPaint.alpha = (255 * rA).toInt()
                     val rs = 1.55f - 0.55f * hh
                     c.drawOval(RectF(cx - mw * 0.95f * rs, cy - mh * 0.95f * rs,
                                      cx + mw * 0.95f * rs, cy + mh * 0.95f * rs), rimPaint)
                 }
-                val b = 1f + 0.5f * hh * (1f - sg(t, 1.35f, 1.80f))
+                val b = 1f + 0.5f * hh * (1f - sg(ta, 1.35f, 1.80f))
                 val cm = ColorMatrix(); cm.setScale(b, b, b, 1f)
                 paint.colorFilter = ColorMatrixColorFilter(cm)
             }
@@ -172,11 +183,16 @@ class OpenView(ctx: Context, private val style: Int) : View(ctx) {
             c.drawBitmap(mark, null, dst, paint)
         }
 
-        alpha = 1f - sg(t, dur - 0.40f, dur)
-        // It leaves when the app has painted, not when the animation happens to end. The ceiling ends it regardless,
-        // so a window that never paints cannot hold the mark.
-        if (t >= ceiling || (t >= dur && contentPainted)) { finish(); return }
-        if (t >= dur) postInvalidateOnAnimation()   // animation done, waiting for the app's first frame
+        // The mark holds at full while the app has not painted, and it is never faded to nothing and then left
+        // holding an empty dark view: that is the black rectangle this screen exists to prevent.
+        if (leaveAt >= 0f) {
+            alpha = 1f - sg(t, leaveAt, leaveAt + 0.35f)
+            if (t >= leaveAt + 0.35f) { finish(); return }
+        } else {
+            alpha = 1f
+            if (contentPainted && t >= dur && t >= floor) leaveAt = t
+        }
+        if (t >= backstop) { finish(); return }
         postInvalidateOnAnimation()
     }
 }

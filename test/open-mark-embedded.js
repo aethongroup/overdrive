@@ -52,6 +52,14 @@ ok(!/new Image\(\)/.test(src), 'the opening script still creates an Image, so so
 ok(!/redline-mark\.(png|webp)/.test(src), 'the opening script still names a mark file');
 ok(/background:url\("' \+ MARK \+ '"\)/.test(src), 'the mark layer does not draw the embedded constant');
 
+// How long the mark stays. It holds until the app reports itself up, never on a timer, and a backstop that fires is a
+// failure the run has to be able to see - not a quiet pass.
+ok(/redline-app-up/.test(src), "the opening screen does not listen for the app's own up report");
+ok(/PT\.backstop = true/.test(src), "the backstop firing is not reported, so a stuck page would read as a clean run");
+ok(!/if \(t >= DUR\) \{ finish\(\)/.test(src), "the opening screen still leaves on a timer instead of on the app reporting up");
+const appjs = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'app.js'), 'utf8');
+ok(/dispatchEvent\(new Event\('redline-app-up'\)\)/.test(appjs), "app.js never reports itself up, so the mark would always wait for the backstop");
+
 // Every call site: the overlay self-starts from its tag, and nothing may call play() with a mark.
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
   if (d.name === 'node_modules' || d.name === 'dist' || d.name === '.git') return [];

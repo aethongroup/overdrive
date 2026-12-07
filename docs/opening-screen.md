@@ -66,3 +66,21 @@ So `test/open-mark-embedded.js` (in `npm run test:offline`) fails the build if a
 call site hands `play()` a mark, if the script creates an `Image` or names a mark file, if the embedded constant
 does not decode to `web/redline-mark.svg`, or if the two copies of the opening script differ. `play()` throws on a
 mark path rather than ignoring it: a silent fallback is where a fix goes to die.
+
+## How long the mark stays
+
+The rule on every program: the mark stays until the app has painted, and the ceiling is measured from the app's
+own first paint, not from the overlay's start. A cold launch that takes 3.5 s keeps its mark for 3.5 s - the mark
+is the thing telling the person the app is coming, and a blank fill tells them it is broken.
+
+Three numbers, and they are not the same number:
+- floor 0.65 s - the mark never flashes, even when the app paints immediately.
+- settle 2.5 s - past this the motion stops and the mark stays put. A mark still animating at four seconds looks
+  stuck; a mark that has settled looks patient.
+- backstop 8 s from the overlay starting - the last resort for a page that never paints. It is not pacing.
+
+A mark is never faded to nothing and then left holding an empty dark view while it waits for the app: that is the
+black rectangle the screen exists to prevent, drawn by the screen itself.
+
+Checks a start-sequence run has to show: the mark is gone before the app's chrome, the mark did not hide before
+the app painted, the app's paint came within the backstop, and on a fast launch the mark lasted at least the floor.
