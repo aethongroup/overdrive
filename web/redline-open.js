@@ -183,6 +183,12 @@
       } catch (e) {}
       try { PT.marks.attached = Math.round(performance.now()); } catch (e) {}
 
+      // The surface LIFTS, it does not dissolve: the animation has a 0s duration, so the cover is fully
+      // opaque for its whole life and the app is either completely hidden behind it or completely there.
+      // A .20s dissolve was the fault the probe caught at 12:50: for those 200 ms every card and line of the
+      // page was readable through a veil, which is the "you can see the app through the opening screen"
+      // complaint in its second form. The app's own mark sits underneath in the same place, so a cut reads
+      // as the mark staying still while the surface around it goes.
       // The fade and the hide are a compositor animation, not a timer. If the page's main thread is blocked - a shell
       // loading, a large layout - no timer and no frame callback can run, and a screen whose whole timeline is
       // JavaScript would stay up for seconds. This animation runs on the compositor whether or not JavaScript does and
@@ -191,7 +197,7 @@
       try {
         var sty = document.createElement('style');
         sty.textContent = '@keyframes redlineOpenOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}' +
-          '#redlineopen{animation:redlineOpenOut .20s linear 8s forwards}';
+          '#redlineopen{animation:redlineOpenOut 0s linear 8s forwards}';
         (document.head || document.documentElement).appendChild(sty);
       } catch (e) {}
       // The compositor animation is what takes the surface down even if the page's main thread is blocked. It is armed
@@ -200,7 +206,7 @@
         try {
           root.style.animation = 'none';
           void root.offsetWidth;
-          root.style.animation = 'redlineOpenOut .20s linear ' + (delay || 0) + 's forwards';
+          root.style.animation = 'redlineOpenOut 0s linear ' + (delay || 0) + 's forwards';
         } catch (e) {}
       }
 
