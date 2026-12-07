@@ -108,6 +108,31 @@ def run_language(lang, keys, tm, log):
         tm[lang] = have
         save_tm(tm)
 
+    todo = [k for k in wanted if k not in have]
+    # Third pass: a string that survived two batch attempts is sent on its own, because in a batch something
+    # beside it can still shift a marker. It is one request per stubborn string, and there are usually none.
+    for source in list(todo):
+        result, err = gtx.translate_batch(lang, [source], pin=False)
+        if result is None:
+            why_by[source] = "single-string request failed: " + str(err)
+            continue
+        lines, held, owners = result
+        back, why = gtx.settle(source, lines[0], held, owners[0])
+        if back is None:
+            why_by[source] = why
+            continue
+        lost = [b for b in i18nlib.BRANDS if b in source and b not in back]
+        if lost:
+            why_by[source] = "name-translated " + ",".join(lost)
+            continue
+        reasons = i18nlib.validate(lang, source, back)
+        if reasons and not (reasons == ["echo"] and " " not in source.strip()):
+            why_by[source] = ",".join(reasons)
+            continue
+        have[source] = back
+    tm[lang] = have
+    save_tm(tm)
+
     answers = {k: have[k] for k in wanted if have.get(k)}
     missing = [k for k in wanted if k not in answers]
     refused = [{"source": k, "why": why_by.get(k, "not settled")} for k in missing]
