@@ -86,9 +86,21 @@
       root = document.createElement('div');
       root.id = 'redlineopen';
       root.setAttribute('aria-hidden', 'true');
+      // The fill is an element of its own, not this root's background, and it is two layers deep: an opaque
+      // #0E0E10 underneath and the caller's colour over it. A caller that passes rgba() - and one did, at 62% -
+      // then tints the fill instead of punching a hole in it, and the app cannot be seen through the opening
+      // screen whatever colour the surface asks for.
+      // isolation:isolate is the other half. The mark is promoted to its own compositor layer by will-change, and
+      // without an isolated context a promoted layer of the app's own could be composited between the fill and the
+      // mark: the app drawn over the fill and under the mark, which is exactly the frame the external check caught.
       root.style.cssText =
-        'position:fixed;inset:0;z-index:2147483000;background:' + BG +
-        ';overflow:hidden;touch-action:manipulation;opacity:1;transition:opacity .40s ease;will-change:opacity';
+        'position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:manipulation;opacity:1;' +
+        'transition:opacity .40s ease;will-change:opacity;isolation:isolate';
+
+      var base = document.createElement('div');
+      base.style.cssText = 'position:absolute;inset:0;z-index:0;background:#0e0e10';
+      var fill = document.createElement('div');
+      fill.style.cssText = 'position:absolute;inset:0;z-index:0;background:' + BG;
 
       var glow = document.createElement('div');
       glow.style.cssText =
@@ -99,7 +111,7 @@
       /* the strike bar (style 0): a thin lime line that crosses the mark */
       var bar = document.createElement('div');
       bar.style.cssText =
-        'position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(to right,transparent,' +
+        'position:absolute;left:0;right:0;top:50%;z-index:1;height:2px;background:linear-gradient(to right,transparent,' +
         LIME + ',transparent);box-shadow:0 0 18px 4px rgba(255,59,48,.55);opacity:0;will-change:transform';
 
       /* the rim (style 2): a lime ring that closes around the mark. SVG, because REDLINE's own CSS
@@ -109,7 +121,7 @@
       svg.setAttribute('viewBox', '0 0 ' + innerWidth + ' ' + innerHeight);
       svg.setAttribute('width', innerWidth);
       svg.setAttribute('height', innerHeight);
-      svg.style.cssText = 'position:absolute;inset:0;overflow:visible;pointer-events:none';
+      svg.style.cssText = 'position:absolute;inset:0;z-index:1;overflow:visible;pointer-events:none';
       var RCX = innerWidth / 2, RCY = innerHeight / 2;
       var rim = document.createElementNS(NS, 'ellipse');
       rim.setAttribute('cx', RCX); rim.setAttribute('cy', RCY);
@@ -141,11 +153,16 @@
         sparks.push(sp);
       }
 
+      root.appendChild(base);
+      root.appendChild(fill);
       root.appendChild(glow);
       root.appendChild(svg);
       root.appendChild(bar);
       for (var k = 0; k < sparks.length; k++) root.appendChild(sparks[k]);
       root.appendChild(box);
+      // Into the document before the body exists: this script runs in <head>, so the root lands in <html> ahead of
+      // <body> and every mount point the app later creates is after it in document order. It is also the first thing
+      // painted, because nothing else has been parsed yet.
       (document.body || document.documentElement).appendChild(root);
       try { PT.marks.attached = Math.round(performance.now()); } catch (e) {}
 
