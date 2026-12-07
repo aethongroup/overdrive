@@ -1,0 +1,56 @@
+#!/bin/bash
+# The user's rule, 02:33: exactly ONE screen appears before a program - not two in a row, no system splash then an app
+# splash, no white flash then a coloured screen then the app. This records the real start of the installed app frame by
+# frame and prints the mean colour of every frame, so the sequence is counted from pictures instead of argued from code.
+set -u
+PKG=group.aethon.overdrive
+OUT=$PWD/out/startseq; mkdir -p "$OUT"
+note(){ echo "$1" | tee -a "$OUT/startseq.txt"; }
+
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb logcat -c
+adb shell am force-stop $PKG; sleep 1
+
+record() {   # record <file> <label>
+  adb shell rm -f /sdcard/"$1" >/dev/null 2>&1
+  adb shell screenrecord --time-limit 9 --bit-rate 8000000 /sdcard/"$1" &
+  local rec=$!
+  sleep 1.5
+  note "start of $2 at $(date -u +%H:%M:%S.%N)"
+  adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/.MainActivity >> "$OUT/startseq.txt" 2>&1
+  wait $rec
+  adb pull /sdcard/"$1" "$OUT/$1" >/dev/null 2>&1 && note "pulled $1 $(wc -c < "$OUT/$1") bytes"
+}
+
+# First open on this device: the case where a launch film used to play. Then a warm restart, for the same question.
+record start1.mp4 "first open"
+sleep 2
+adb shell am force-stop $PKG; sleep 1
+record start2.mp4 "restart"
+adb shell am force-stop $PKG
+
+for f in start1 start2; do
+  mkdir -p "$OUT/$f-frames"
+  ffmpeg -y -loglevel error -i "$OUT/$f.mp4" -vf "fps=10,scale=540:-1" "$OUT/$f-frames/f%03d.png" || note "ffmpeg frame extract failed for $f"
+  ffmpeg -y -loglevel error -i "$OUT/$f.mp4" -vf "scale=1:1,format=rgb24" -f rawvideo "$OUT/$f.rgb" || note "ffmpeg mean-colour extract failed for $f"
+  note "=== $f: mean colour of every frame (10 fps), and where it changes ==="
+  python3 - "$OUT" "$f" <<'PY' >> "$OUT/startseq.txt"
+import os, sys
+d, f = sys.argv[1], sys.argv[2]
+raw = open(os.path.join(d, f + '.rgb'), 'rb').read()
+rows = [tuple(raw[i:i+3]) for i in range(0, len(raw) - 2, 3)]
+prev = None
+for i, c in enumerate(rows):
+    mark = ''
+    if prev is not None and (abs(c[0]-prev[0]) + abs(c[1]-prev[1]) + abs(c[2]-prev[2]) > 20):
+        mark = '   <-- screen changes here'
+    print('%5.1fs  rgb(%3d,%3d,%3d)%s' % (i / 10.0, c[0], c[1], c[2], mark))
+    prev = c
+print('frames read:', len(rows))
+PY
+  note "=== $f: scene cuts reported by ffmpeg ==="
+  ffmpeg -y -loglevel info -i "$OUT/$f.mp4" -vf "select='gt(scene,0.05)',showinfo" -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | sed 's/pts_time:/cut at /' >> "$OUT/startseq.txt" || true
+done
+adb shell settings put system accelerometer_rotation 1 >/dev/null 2>&1
+note "done"
