@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.32 - the window ends where the content ends
+
+### Fixed
+- **The window was taller than its content, and the empty part read as an unfinished screen.** The default was
+  1180x760 while the Monitor tab's content is about 470 tall, so roughly a third of the window was empty glass. The
+  window is now sized to the content: a fitted default, one correction on the first paint for the real DPI and font
+  metrics, and a refit whenever the tab changes, because the tabs are different heights. It is capped to the screen, and
+  it stops correcting the moment the person resizes the window themselves, or maximises it.
+
 ## 0.8.31 - the glass
 
 ### Changed

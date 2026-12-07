@@ -74,3 +74,4 @@ nav button.on{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16)!important;border:2px solid transparent!important;background-clip:padding-box!important}
 /* no backdrop-filter (old Chromium, or a GPU that refuses it): keep the tint, drop the blur, stay readable */
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.card,.tb,.pc,.tc{background:rgba(13,13,16,.94)!important}}
+

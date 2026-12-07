@@ -175,6 +175,30 @@ function showWin() {
   }
 }
 
+// The window ends where the content ends. The default height is the Monitor tab's own height, and this corrects it once
+// for whatever the real DPI, font metrics and first sample make it - then again whenever the tab changes, because the
+// tabs are different heights. It never fights the person: a maximised or full-screen window is left alone, and so is a
+// window they have already resized by hand.
+let fittedByUser = false;
+let fitting = false;
+function fitToContent(force) {
+  if (!win || win.isDestroyed()) return;
+  if (typeof win.isMaximized === 'function' && win.isMaximized()) return;
+  if (typeof win.isFullScreen === 'function' && win.isFullScreen()) return;
+  if (fittedByUser && !force) return;
+  const js = "(()=>{const tb=document.querySelector('.tb'),t=document.querySelector('.tab.on');if(!tb||!t)return 0;"
+    + "const pad=parseFloat(getComputedStyle(document.body).paddingBottom)||0;"
+    + "return Math.ceil(tb.getBoundingClientRect().height+t.getBoundingClientRect().height+pad);})()";
+  win.webContents.executeJavaScript(js).then((h) => {
+    if (!win || win.isDestroyed() || !h || h < 200) return;
+    let area = { height: 900 };
+    try { area = require('electron').screen.getDisplayMatching(win.getBounds()).workAreaSize || area; } catch { /* no screen in a smoke test */ }
+    const target = Math.max(480, Math.min(Math.round(h), area.height - 80));
+    const [w] = win.getContentSize();
+    if (Math.abs(win.getContentSize()[1] - target) > 12) { fitting = true; win.setContentSize(w, target); setTimeout(() => { fitting = false; }, 400); }
+  }).catch(() => {});
+}
+
 function createWindow() {
   winPainted = false;
   // Translucent window, decided per platform because the three do not offer the same thing. Worst case on every one of
@@ -192,11 +216,12 @@ function createWindow() {
     process.platform === 'win32' ? { backgroundMaterial: 'acrylic' }
       : process.platform === 'darwin' ? { transparent: true, vibrancy: 'under-window', visualEffectState: 'active' }
         : { transparent: true });
-  win = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, show: false, ...GLASS, backgroundColor: (SOLID ? '#0E0E10' : '#00000000'), title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
+  win = new BrowserWindow({ width: 1180, height: 620, minWidth: 900, minHeight: 480, show: false, ...GLASS, backgroundColor: (SOLID ? '#0E0E10' : '#00000000'), title: 'REDLINE', icon: require('path').join(__dirname,'../build/icon.png'), autoHideMenuBar: true, frame: false,
     webPreferences: { preload: pre, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   harden(win);
   Menu.setApplicationMenu(null);
   win.once('ready-to-show', () => { winPainted = true; markPainted(); trace('window-painted wanted=' + winWanted); if (winWanted) showWin(); });
+  win.once('ready-to-show', () => setTimeout(() => fitToContent(false), 1600));
   trace('window-created');
   // Split the wait: the renderer starts loading, then its DOM is ready, then the load finishes. Without these three
   // lines the log cannot say whether a slow first frame is Chromium starting or our own page.
@@ -205,6 +230,7 @@ function createWindow() {
   win.webContents.once('did-finish-load', () => trace('load-done'));
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
+  win.on('resize', () => { if (!fitting) fittedByUser = true; });
   win.on('maximize', () => send('win-state', true));
   win.on('unmaximize', () => send('win-state', false));
   // Closing the window sends it to the tray instead of ending the monitor; Quit in the tray menu ends it.
@@ -425,6 +451,7 @@ if (gotLock) app.whenReady().then(() => {
   handle('win-min', () => { if (win && !win.isDestroyed()) win.minimize(); });
   handle('win-max', () => { if (!win || win.isDestroyed()) return; if (win.isMaximized()) win.unmaximize(); else win.maximize(); });
   handle('win-close', () => { if (win && !win.isDestroyed()) win.close(); });
+  handle('ui-fit', () => { fitToContent(true); return true; });
   handle('perms', () => PERMS.map(([key, label, url, kind]) => ({ key, label, state: permState(kind, key), canOpen: !!url && process.platform === 'win32' })));
   handle('perm-open', (_e, key) => { const r = PERMS.find((x) => x[0] === key); if (!r || !r[2] || process.platform !== 'win32') return false; shell.openExternal(r[2]); return true; });
   handle('games', () => gload());

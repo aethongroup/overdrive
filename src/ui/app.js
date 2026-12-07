@@ -19,6 +19,8 @@ const fmt = (v, u, d = 0) => (typeof v !== 'number' || !Number.isFinite(v) ? 'n/
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));
   b.classList.add('on'); $(b.dataset.t).classList.add('on');
+  // the tabs are different heights, so the window follows the content instead of leaving empty glass under it
+  if (od.uiFit) setTimeout(() => od.uiFit(), 40);
 });
 const hist = { cpu: [], gpu: [], ram: [], disk: [] };
 function spark(id, arr, max = 100) {
