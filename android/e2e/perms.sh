@@ -76,6 +76,19 @@ answer_allow(){ # answer_allow <adb command that grants it> <label>
   sleep 2
 }
 
+# Wait for one of the system's own screens. Two ways to recognise it, because the emulator image does not always put
+# the screen's title in the view hierarchy: the focused window's activity name, or a phrase on it. A screen that did
+# open but was judged by the wrong evidence is the failure mode this avoids - the second run failed the overlay step
+# while its window was com.android.settings/.Settings$OverlaySettingsActivity, which is the screen it was waiting for.
+wait_screen(){ local win="$1" text="$2" secs="${3:-30}" label="${4:-$1}"
+  for i in $(seq 1 $((secs*2))); do
+    if front_has "$win"; then note "seen: $label (window $win)"; return 0; fi
+    dump; if has_text "$text"; then note "seen: $label (text)"; return 0; fi
+    sleep 0.5
+  done
+  fail "$label never appeared within ${secs}s (screen: $(front))"; return 1; }
+front_has(){ case "$(front)" in *"$1"*) return 0;; esac; return 1; }
+
 # Wait for a phrase to be on screen. The system's own screens and dialogs are what we are waiting for, so this polls
 # the hierarchy rather than the app's window: a dump taken while the app is not in front still holds the dialog.
 wait_text(){ local t="$1" secs="${2:-15}" label="${3:-$1}"
@@ -90,6 +103,10 @@ relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.M
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
 revoke_all
 adb shell pm clear $PKG >/dev/null
+# Hiding the bars makes Android show a one-time "you are in fullscreen, swipe to exit" bubble, and it holds the focus
+# until it is dismissed, which hid the app from the dumps in the third run. Marking it seen is test setup, not a
+# change to the app: a person sees it once on a real phone, which is Android telling them how to get the bars back.
+adb shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1
 adb logcat -c
 note "== fresh install, nothing granted, opening the app"
 
@@ -105,11 +122,11 @@ fi
 
 # ---- 2. the overlay screen follows by itself ----
 anr_guard
-if wait_text "display over other apps" 30 "Android's own 'Display over other apps' screen, with no tap from us"; then
+if wait_screen "OverlaySettingsActivity" "display over other apps" 30 "Android's own display-over-apps screen, with no tap from us"; then
   shot 02-overlay-screen
   adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
-  adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
+adb shell input keyevent KEYCODE_BACK; sleep 2
 
 # ---- 3. the battery dialog follows by itself ----
 anr_guard
@@ -126,14 +143,16 @@ fi
 
 # ---- 4. the usage access screen follows by itself ----
 anr_guard
-if wait_text "usage access" 30 "Android's own usage access screen, with no tap from us"; then
+if wait_screen "UsageAccess" "usage access" 30 "Android's own usage access screen, with no tap from us"; then
   shot 04-usage-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
-  adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
+adb shell input keyevent KEYCODE_BACK; sleep 2
 
 # ---- 5. the sequence ends in the app, on the readings, with no list of permissions ----
-relaunch; sleep 5
+relaunch; sleep 5; anr_guard
+# Android's fullscreen hint and anything else transient is dismissed before the app is judged to be in front.
+adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
 shot 05-after-chain
 dump
 if has_text "battery" && has_text "processor"; then note "the app is on its readings after the chain"; else fail "the app did not come back to its readings after the chain"; fi
@@ -144,21 +163,21 @@ note "focus after the chain: $(front)"
 revoke_all; relaunch; sleep 6; anr_guard
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
-if wait_text "display over other apps" 25 "the overlay screen, raised by the Show overlay button"; then
+if wait_screen "OverlaySettingsActivity" "display over other apps" 25 "the display-over-apps screen, raised by the Show overlay button"; then
   shot 06-show-overlay-raises-screen
   adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
-  adb shell input keyevent KEYCODE_BACK; sleep 3
 fi
+adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # ---- 7. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
 relaunch; sleep 6; anr_guard
 tap_text "front app" >/dev/null; sleep 3
-if wait_text "usage access" 25 "the usage access screen, raised by touching the front app reading"; then
+if wait_screen "UsageAccess" "usage access" 25 "the usage access screen, raised by touching the front app reading"; then
   shot 07-front-app-raises-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
-  adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
+adb shell input keyevent KEYCODE_BACK; sleep 2
 
 adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in group.aethon" "$OUT/logcat.txt" > "$OUT/crashes.txt"
