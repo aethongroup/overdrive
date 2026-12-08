@@ -1,0 +1,49 @@
+language,surface,string_english,what_the_pack_shows_now,why_it_was_left,added,reason_written
+bs,android,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+bs,desktop,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ga,android,Per-game FPS (PresentMon),Per-game FPS (PresentMon),echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ga,desktop,Per-game FPS (PresentMon),Per-game FPS (PresentMon),marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+ko,android,NVIDIA GPU control,NVIDIA GPU control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ko,desktop,NVIDIA GPU control,NVIDIA GPU control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ko,android,Per-game FPS (PresentMon),Per-game FPS (PresentMon),echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ko,desktop,Per-game FPS (PresentMon),Per-game FPS (PresentMon),echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ky,android,Control,Control,other,2026-12-08,"the translation endpoint returned the English word for this one (echo, wrong-script), and Kyrgyz is a language nobody here reads, so it stays a recorded gap rather than a guess"
+la,android,NVIDIA GPU control,NVIDIA GPU control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+la,desktop,NVIDIA GPU control,NVIDIA GPU control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+la,android,Not available,Not available,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+la,desktop,Not available,Not available,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+la,android,Supported,Supported,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+la,desktop,Supported,Supported,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+lb,android,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+lb,desktop,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+mg,android,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+mg,desktop,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+no,android,Testing,Testing,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+no,desktop,Testing,Testing,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ny,android,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+ny,desktop,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+rw,android,NVIDIA GPU control,NVIDIA GPU control,marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+rw,desktop,NVIDIA GPU control,NVIDIA GPU control,marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+rw,android,Per-game FPS (PresentMon),Per-game FPS (PresentMon),marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+rw,desktop,Per-game FPS (PresentMon),Per-game FPS (PresentMon),marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+sn,android,Clock lock,Clock lock,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,Clock lock,Clock lock,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,android,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,GPU fan control,GPU fan control,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,android,Not available,Not available,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,Not available,Not available,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,android,Settings,Settings,other,2026-12-07,"new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets"
+sn,android,Testing,Testing,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,Testing,Testing,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,android,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,android,threads,threads,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+sn,desktop,threads,threads,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+tl,android,Per-game FPS (PresentMon),Per-game FPS (PresentMon),echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+tl,desktop,Per-game FPS (PresentMon),Per-game FPS (PresentMon),echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+tl,android,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+tl,desktop,thread,thread,echo,2026-12-08,the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation
+xh,android,Per-game FPS (PresentMon),Per-game FPS (PresentMon),marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+xh,desktop,Per-game FPS (PresentMon),Per-game FPS (PresentMon),marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+yo,android,NVIDIA GPU control,NVIDIA GPU control,marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
+yo,desktop,NVIDIA GPU control,NVIDIA GPU control,marker-lost,2026-12-08,"the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass"
