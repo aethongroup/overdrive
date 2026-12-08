@@ -105,16 +105,30 @@ import json,sys
 d=json.load(open(sys.argv[1]))
 print("handoff: %d file(s) for this run" % len(d))
 for a in d: print(a["id"], a["size"], a["name"])
-open("/tmp/handoff-list.txt","w").write("\n".join("%s\t%s\t%s" % (a["id"], a["size"], a["name"]) for a in d))
+# The trailing newline is load bearing. Without it the read loop below never runs for the last line, and on
+# 8 Dec 2026 that dropped the Windows installer from run 48106178821 while this step still exited 0.
+open("/tmp/handoff-list.txt","w").write("".join("%s\t%s\t%s\n" % (a["id"], a["size"], a["name"]) for a in d))
 PY
   [ -s /tmp/handoff-list.txt ] || { echo "::error::the handoff release carries no files"; exit 1; }
-  while IFS=$'\t' read -r id size name; do
+  # `|| [ -n "$name" ]` keeps a final line that has no newline from being dropped as well.
+  while IFS=$'\t' read -r id size name || [ -n "${name:-}" ]; do
     curl -sSL -H "Authorization: Bearer $TOKEN" -H "Accept: application/octet-stream" \
       "$API/releases/assets/$id" -o "$dest/$name" || { echo "::error::could not fetch $name"; exit 1; }
     got=$(wc -c < "$dest/$name" | tr -d ' ')
     [ "$got" = "$size" ] || { echo "::error::$name arrived as $got bytes, not $size"; exit 1; }
     echo "handoff: $name $got bytes in $dest"
   done < /tmp/handoff-list.txt
+  # What the handoff listed is the definition of complete. A step that wrote five of six files and exited 0 is how
+  # a build fault got blamed on the build, so every listed file is checked for on disk and named when it is missing.
+  missing=$(while IFS=$'\t' read -r id size name || [ -n "${name:-}" ]; do
+    [ -n "$name" ] || continue
+    [ -f "$dest/$name" ] || printf '%s ' "$name"
+  done < /tmp/handoff-list.txt)
+  if [ -n "$missing" ]; then
+    echo "::error::the handoff listed $(grep -c . /tmp/handoff-list.txt) file(s) and these are not in $dest: $missing"
+    exit 1
+  fi
+  echo "handoff: all $(grep -c . /tmp/handoff-list.txt) file(s) the handoff listed are in $dest"
   ;;
 *)
   echo "::error::usage: exchange.sh put <file>... | exchange.sh get <dir>"; exit 1;;
