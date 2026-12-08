@@ -13,6 +13,9 @@
 # Talks to the REST API with curl rather than the gh CLI: gh opened the release as a draft, and a draft's assets are
 # not downloadable, which is the opposite of the point.
 set -u
+# The Windows runners have python but often no python3 on PATH, and this script runs in the Windows job too.
+PY=$(command -v python3 || command -v python || true)
+[ -n "$PY" ] || { echo "::error::no python on this runner to read and write the API answers with"; exit 1; }
 LABEL=${1:?usage: evidence.sh <label> <dir>...}
 shift
 REPO="${GITHUB_REPOSITORY:-aethongroup/overdrive}"
@@ -53,18 +56,18 @@ if [ "$kept" -eq 0 ]; then
   exit 0
 fi
 
-rid=$(api "$API/releases/tags/$TAG" | python3 -c "import json,sys
+rid=$(api "$API/releases/tags/$TAG" | "$PY" -c "import json,sys
 try: print(json.load(sys.stdin).get('id',''))
 except Exception: print('')")
 if [ -z "$rid" ]; then
-  body=$(python3 - "$TAG" <<'PY'
+  body=$("$PY" - "$TAG" <<'PY'
 import json,sys
 print(json.dumps({"tag_name": sys.argv[1], "name": "CI evidence, run " + sys.argv[1].replace("ci-evidence-", ""),
   "body": "Pictures and logs from one CI run. Not a product release: nothing here is something to install.",
   "prerelease": True, "draft": False}))
 PY
 )
-  rid=$(api -X POST "$API/releases" -d "$body" | python3 -c "import json,sys
+  rid=$(api -X POST "$API/releases" -d "$body" | "$PY" -c "import json,sys
 try: print(json.load(sys.stdin).get('id',''))
 except Exception: print('')")
   [ -n "$rid" ] || { echo "::error::could not open the evidence release $TAG"; rm -rf "$stage"; exit 1; }
@@ -83,14 +86,14 @@ for f in "$stage"/*; do
         --data-binary @"$f" "https://uploads.github.com/repos/$REPO/releases/$rid/assets?name=$name")
   echo "$out" | grep -q '"state": *"uploaded"' || { echo "::error::could not keep $name: $out"; rm -rf "$stage"; exit 1; }
   echo "evidence: $BASE/releases/download/$TAG/$name"
-  echo "evidence-api: $(echo "$out" | python3 -c 'import json,sys;print(json.load(sys.stdin)["url"])')"
+  echo "evidence-api: $(echo "$out" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)["url"])')"
 done
 echo "evidence: $kept file(s) under $BASE/releases/tag/$TAG (private repository: sign in to open them)"
 rm -rf "$stage"
 
 # Keep the newest five evidence releases.
 n=0
-for id in $(api "$API/releases?per_page=100" | python3 -c "
+for id in $(api "$API/releases?per_page=100" | "$PY" -c "
 import json,sys
 try: rels=json.load(sys.stdin)
 except Exception: rels=[]
