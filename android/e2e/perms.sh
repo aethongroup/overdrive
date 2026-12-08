@@ -124,38 +124,34 @@ if wait_text "send you notifications" 30 "Android's own notification dialog, wit
   answer_allow "adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS" "notification dialog"
 fi
 
-# ---- 2. the overlay screen follows by itself ----
-anr_guard
-if wait_screen "OverlaySettingsActivity" "display over other apps" 30 "Android's own display-over-apps screen, with no tap from us"; then
-  shot 02-overlay-screen
-  adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
-fi
-adb shell input keyevent KEYCODE_BACK; sleep 2
-
-# ---- 3. the battery dialog follows by itself ----
-anr_guard
-if battery_exempt; then
-  note_only "this image already exempts the app from battery optimisation, so there was no dialog to raise"
-elif wait_text "run in the background" 30 "Android's own battery dialog"; then
-  shot 03-battery-dialog
-  answer_allow "adb shell cmd deviceidle whitelist +$PKG" "battery dialog"
-else
-  # Some images answer this intent with a plain settings page or nothing at all. Record it as a note, not a pass, and
-  # put the app in the state the dialog would have left it in so the rest of the sequence can still be measured.
-  note_only "this image showed no battery dialog for ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS ($(front))"
-  adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
-  adb shell input keyevent KEYCODE_BACK; sleep 2
-fi
-
-# ---- 4. the usage access screen follows by itself ----
+# ---- 2. the usage access screen follows by itself ----
 anr_guard
 if wait_screen "UsageAccess" "usage access" 30 "Android's own usage access screen, with no tap from us"; then
-  shot 04-usage-screen
+  shot 02-usage-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
 fi
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
-# ---- 5. the sequence ends in the app, on the readings, with no list of permissions ----
+# ---- 3. the overlay and the battery exemption were NOT asked on the first open ----
+# The overlay is asked only when someone turns the overlay on, and the battery exemption is gone from the manifest
+# entirely (8 Dec: overlay plus battery exemption plus usage stats is the combination Play Protect and OEM installers
+# block). A display-over-apps screen here, or an exemption granted, is a regression and fails this step.
+anr_guard
+if adb shell appops get $PKG SYSTEM_ALERT_WINDOW 2>/dev/null | grep -qi 'allow'; then
+  fail "the overlay was granted during the first open: it must be asked for only when the overlay is switched on"
+else
+  note "the overlay was not asked on the first open (still refused after the chain)"
+fi
+if battery_exempt; then
+  fail "a battery-optimisation exemption was granted during the first open: the app must not ask for one"
+else
+  note "no battery-optimisation exemption was requested"
+fi
+if adb shell dumpsys package $PKG 2>/dev/null | grep -q 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'; then
+  fail "the installed app still declares REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+fi
+
+# ---- 4. the sequence ends in the app, on the readings, with no list of permissions ----
 anr_guard; focus_app || fail "the app would not come back to the front after the chain"
 sleep 3; shot 05-after-chain
 dump
@@ -163,7 +159,7 @@ if has_text "battery" && has_text "processor"; then note "the app is on its read
 if has_text "[off] allow"; then fail "the app is showing its permission rows after the chain"; fi
 note "focus after the chain: $(front)"
 
-# ---- 6. the action that needs a permission asks for it: Show overlay ----
+# ---- 5. the action that needs a permission asks for it: Show overlay ----
 revoke_all; relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the overlay step"
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
@@ -173,7 +169,7 @@ if wait_screen "OverlaySettingsActivity" "display over other apps" 25 "the displ
 fi
 adb shell input keyevent KEYCODE_BACK; sleep 3
 
-# ---- 7. the action that needs a permission asks for it: the front app reading ----
+# ---- 6. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
 relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the front-app step"
 if ! tap_text "front app" >/dev/null; then

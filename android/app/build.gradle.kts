@@ -5,12 +5,18 @@ android {
     defaultConfig {
         applicationId = "group.aethon.overdrive"
         minSdk = 26; targetSdk = 34
-        versionCode = 53; versionName = "0.8.39"
+        versionCode = 54; versionName = "0.8.40"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
         if (ksPath != null) create("rel") {
             storeFile = file(ksPath); storePassword = System.getenv("KEYSTORE_PASSWORD")
+            // All three schemes, deliberately: v2 alone leaves older verifiers and some OEM installers reading the
+            // signature less cleanly, and a v1 signature costs nothing on a minSdk 26 app. The certificate itself is
+            // unchanged: a new key would break updates for everyone already installed.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
             keyAlias = "overdrive"; keyPassword = System.getenv("KEYSTORE_PASSWORD")
         }
     }

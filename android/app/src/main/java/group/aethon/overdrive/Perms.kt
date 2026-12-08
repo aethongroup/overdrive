@@ -27,21 +27,29 @@ object Perms {
         val prompt: Prompt,
         /** Row label when it is on, then when it is off. Already translated: both are strings the tables carry. */
         val on: String,
-        val off: String
+        val off: String,
+        /**
+         * Asked on the first open. False for a permission the app asks for at the moment its own feature is switched
+         * on: the overlay is asked when someone turns the overlay on, because that is the first moment it means
+         * anything, and asking for it on the first open made an honest monitor look like something it is not.
+         */
+        val atStart: Boolean = true
     )
 
     /**
      * Order matters. Notifications first, because the overlay's only way to be turned off lives in its notification;
-     * then the overlay, which is what the program is for; then staying alive; then the front-app reading, which is
-     * the last thing anyone misses.
+     * then the front-app reading, which is the last thing anyone misses.
+     *
+     * The overlay is listed but not asked here: it carries atStart = false and is requested from the switch that
+     * turns the overlay on. Staying alive is not asked at all any more: the overlay runs as a foreground service
+     * with FOREGROUND_SERVICE_SPECIAL_USE, and REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was removed on 8 Dec because
+     * overlay plus battery exemption plus usage stats is the combination Play Protect and OEM installers block.
      */
     val ORDER: List<Ask> = listOf(
         Ask("notif", "android.permission.POST_NOTIFICATIONS", Prompt.DIALOG,
             "Notifications allowed", "Allow notifications"),
         Ask("overlay", "android.permission.SYSTEM_ALERT_WINDOW", Prompt.SCREEN,
-            "Display over apps allowed", "Allow display over apps"),
-        Ask("battery", "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", Prompt.DIALOG,
-            "Battery optimisation off", "Keep alive: ignore battery limits"),
+            "Display over apps allowed", "Allow display over apps", atStart = false),
         Ask("usage", "android.permission.PACKAGE_USAGE_STATS", Prompt.SCREEN,
             "Usage access allowed (shows front app)", "Allow usage access (shows front app)")
     )

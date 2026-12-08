@@ -1,3 +1,17 @@
+## 0.8.40 - fewer permissions, the same signature, one fewer warning
+
+### Changed
+- **The overlay asks for its permission when you turn the overlay on.** It is no longer part of what the first open
+  asks for. The first open now asks for notifications, then usage access, and stops; the display-over-apps screen
+  appears when you switch the overlay on, which is the first moment that permission means anything.
+- **The app no longer asks for a battery-optimisation exemption.** The overlay runs as a foreground service, which is
+  what keeps it alive, so the exemption bought nothing, and an overlay permission next to a battery exemption next to
+  usage access is the combination Play Protect and some phone makers' installers warn about.
+
+### Fixed
+- **The APK is signed with the v1, v2 and v3 schemes instead of v2 alone**, so older verifiers and some installers
+  read the signature cleanly. The signing key is unchanged, so this installs as an ordinary update over 0.8.39.
+
 ## 0.8.39 - the app asks Android instead of telling you where to go
 
 ### Changed

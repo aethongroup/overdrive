@@ -128,7 +128,6 @@ class MainActivity : Activity() {
     // permission Android has permanently refused, where no prompt can appear again and App info is the only road.
     private fun notifGranted() = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
     private fun overlayGranted() = Settings.canDrawOverlays(this)
-    private fun batteryGranted() = (getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(packageName)
     @Suppress("DEPRECATION")
     private fun usageGranted() = (getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager)
         .checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), packageName) == AppOpsManager.MODE_ALLOWED
@@ -139,7 +138,6 @@ class MainActivity : Activity() {
     private fun keyGranted(key: String): Boolean = when (key) {
         "notif" -> notifGranted()
         "overlay" -> overlayGranted()
-        "battery" -> batteryGranted()
         "usage" -> usageGranted()
         "home" -> homeGranted()
         else -> false
@@ -167,13 +165,6 @@ class MainActivity : Activity() {
                 try { startActivityForResult(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION), 301) }
                 catch (e2: Exception) { openAppInfo() }
             }
-            "battery" -> try {
-                // A real system dialog, not a settings page: Android asks "Allow REDLINE to run in the background?".
-                startActivityForResult(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")), 302)
-            } catch (e: Exception) {
-                try { startActivityForResult(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS), 302) }
-                catch (e2: Exception) { openAppInfo() }
-            }
             "usage" -> try {
                 startActivityForResult(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName")), 303)
             } catch (e: Exception) {
@@ -196,7 +187,9 @@ class MainActivity : Activity() {
         p.edit().putBoolean("permChainDone", true).apply()
         buildRows()
         chain.clear()
-        for (a in Perms.ORDER) if (!keyGranted(a.key) && canStillAsk(a.key)) chain.addLast(a.key)
+        // Only the rows that belong to the first open. The overlay is asked from its own switch, so it is skipped
+        // here even when it is still missing.
+        for (a in Perms.ORDER) if (a.atStart && !keyGranted(a.key) && canStillAsk(a.key)) chain.addLast(a.key)
         nextPerm()
     }
 
@@ -227,7 +220,7 @@ class MainActivity : Activity() {
     @Deprecated("startActivityForResult is deprecated, and it is still the only way to learn that a Settings screen closed")
     override fun onActivityResult(req: Int, code: Int, data: Intent?) {
         super.onActivityResult(req, code, data)
-        if (req in 301..303) { refreshPerms(); if (chainWaiting && chainKind == Perms.Prompt.SCREEN) chainAdvance() }
+        if (req == 301 || req == 303) { refreshPerms(); if (chainWaiting && chainKind == Perms.Prompt.SCREEN) chainAdvance() }
     }
 
     private fun permButton(key: String, f: () -> Unit): Button {
@@ -661,7 +654,6 @@ class MainActivity : Activity() {
         // here - one at a time, never two system requests at once.
         if (!chainWaiting) {
             if (!notifGranted() && canStillAsk("notif")) ask("notif")
-            else if (!batteryGranted()) ask("battery")
         }
         startForegroundService(Intent(this, OverlayService::class.java))
     }

@@ -78,6 +78,9 @@ BANNED = {
     "android.permission.REQUEST_INSTALL_PACKAGES": "the app installs nothing",
     "android.permission.QUERY_ALL_PACKAGES": "the app asks the system for the foreground app instead",
     "android.permission.WRITE_SETTINGS": "the app changes no system settings",
+    # Removed 8 Dec: a foreground service with FOREGROUND_SERVICE_SPECIAL_USE covers staying alive, and overlay plus
+    # battery exemption plus usage stats is the combination Play Protect and OEM installers block at install.
+    "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS": "the overlay's foreground service covers staying alive",
 }
 
 # The words that replaced a request with an instruction. They must not come back: the app raises the system's own
@@ -177,6 +180,22 @@ def main():
         if 'ask("%s")' % a["key"] not in main_src:
             problems.append("%s is only ever asked from the rows in the Permissions tab; the action that needs it "
                             "must ask for it too (ask(\"%s\"))" % (a["permission"], a["key"]))
+
+    # 5b: a permission asked at the moment its feature is switched on, not on the first open. The overlay is the one
+    # that matters: asking for it on the first open is what made the app look like something it is not, and the
+    # switch that turns the overlay on is the first moment the permission means anything.
+    perms_src = open(PERMS_KT, encoding="utf-8").read()
+    chain_body = body_of(main_src, "private fun startPermChain")
+    if "a.atStart" not in chain_body:
+        problems.append("startPermChain queues every row in Perms.ORDER: a row marked atStart = false (the overlay) "
+                        "must not be asked on the first open")
+    overlay_at_start = re.search(r'Ask\(\s*"overlay".*?atStart\s*=\s*false', perms_src, re.S) is not None
+    if not overlay_at_start:
+        problems.append("the overlay row is not marked atStart = false: it must be asked when the overlay is "
+                        "switched on, not on the first open")
+    if 'ask("overlay")' not in body_of(main_src, "private fun startOverlay"):
+        problems.append("startOverlay does not ask for the overlay: the switch that turns it on must raise the "
+                        "system's own display-over-apps screen")
 
     # 6: no instruction text in place of a request.
     for dirpath, _, files in os.walk(ANDROID_SRC):
