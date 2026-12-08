@@ -17,6 +17,13 @@ assert_app_focus() {
 }
 
 shot(){ assert_app_focus; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(wc -c < "$OUT/$1.png") bytes"; }
+# The emulator's own System UI hangs under software rendering and its "isn't responding" box takes the focus, which
+# made this script refuse to photograph a run that was fine (8 Dec). Dismiss the box, then judge the app.
+anr_guard(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui-anr.xml >/dev/null 2>&1
+  if grep -qi "isn't responding" /tmp/ui-anr.xml 2>/dev/null; then
+    adb shell input tap 540 1363 >/dev/null 2>&1; sleep 2; echo "dismissed an emulator 'isn't responding' box" | tee -a "$OUT/safearea.txt"
+    sleep 2
+  fi; }
 note(){ echo "$1" | tee -a "$OUT/safearea.txt"; }
 # The insets the app applied, in the app's own words. The shared gate asserts this exact line, and the pictures are
 # read against it: the numbers here are raw pixels, and `wm density` is in the same file to turn them into dp.
@@ -39,6 +46,7 @@ adb logcat -c
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 9
 adb shell am force-stop $PKG; sleep 1
+anr_guard
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
 shot 01-portrait-top
 appinsets portrait

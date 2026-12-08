@@ -38,6 +38,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: bash android/e2e/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
