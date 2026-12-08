@@ -102,7 +102,7 @@ object Tr {
         "Critical" to "حرج", "Light throttling" to "خنق خفيف", "Moderate throttling" to "خنق متوسط", "Severe throttling" to "خنق شديد",
         // overlay service
         "REDLINE overlay" to "تراكب REDLINE", "REDLINE overlay is on" to "تراكب REDLINE يعمل",
-        "Open the app to turn it off" to "افتح التطبيق لإيقافه", "Turn off" to "إيقاف"
+        "Open the app to turn it off" to "افتح التطبيق لإيقافه", "Turn off" to "إيقاف",
         // profiles and games, 8 Dec: the tab names and panel titles the app had never translated, and the words the
         // two tabs that used to say "not built on the phone yet" needed once they were built
         "Monitor" to "المراقبة", "Control" to "التحكم", "FPS Overlay" to "تراكب FPS",
@@ -111,7 +111,7 @@ object Tr {
         "New profile" to "ملف تعريف جديد", "Name" to "الاسم", "Save" to "حفظ",
         "No profiles yet." to "لا توجد ملفات تعريف بعد.", "Show overlay" to "إظهار التراكب",
         "Add game" to "إضافة لعبة", "No games found" to "لا توجد ألعاب", "Installed apps" to "التطبيقات المثبتة",
-        "Cancel" to "إلغاء",,
+        "Cancel" to "إلغاء",
         "Benchmark failed:" to "فشل اختبار الأداء:",
         "Clock lock" to "قفل التردد",
         "Done moving" to "تم النقل",
