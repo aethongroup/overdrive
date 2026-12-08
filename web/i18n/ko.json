@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(곧 출시 예정)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb 패키지",
  ".dmg": ".dmg",
  ".dmg package": ".dmg 패키지",
  "58 overlay styles": "58가지 오버레이 스타일",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "PC에서 노출되면",
  "Installer .exe": "설치 프로그램 .exe",
  "Know what your machine is really doing.": "기계가 실제로 무엇을 하고 있는지 알아보세요.",
- "Language": "Language",
+ "Language": "언어",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "최신 버전:",
  "Limited": "제한된",

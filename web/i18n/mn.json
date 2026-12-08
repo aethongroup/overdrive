@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(удалгүй ирнэ)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb багц",
  ".dmg": ".dmg",
  ".dmg package": ".dmg багц",
  "58 overlay styles": "58 давхаргын хэв маяг",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "Хэрэв компьютер үүнийг ил гаргавал",
  "Installer .exe": "Суулгагч .exe",
  "Know what your machine is really doing.": "Таны машин үнэхээр юу хийж байгааг мэдэж аваарай.",
- "Language": "Language",
+ "Language": "Хэл",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "Хамгийн сүүлийн хувилбар:",
  "Limited": "Хязгаарлагдмал",

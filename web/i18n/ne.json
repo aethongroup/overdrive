@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(चाँडै आउँदैछ)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb प्याकेज",
  ".dmg": ".dmg",
  ".dmg package": ".dmg प्याकेज",
  "58 overlay styles": "58 ओभरले शैलीहरू",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "यदि पीसीले यसलाई उजागर गर्दछ",
  "Installer .exe": "स्थापनाकर्ता .exe",
  "Know what your machine is really doing.": "तपाईको मेसिनले वास्तवमा के गरिरहेको छ थाहा पाउनुहोस्।",
- "Language": "Language",
+ "Language": "भाषा",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "पछिल्लो संस्करण:",
  "Limited": "सीमित",

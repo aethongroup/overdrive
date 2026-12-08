@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(త్వరలో వస్తుంది)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb ప్యాకేజీ",
  ".dmg": ".dmg",
  ".dmg package": ".dmg ప్యాకేజీ",
  "58 overlay styles": "58 అతివ్యాప్తి శైలులు",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "PC దానిని బహిర్గతం చేస్తే",
  "Installer .exe": "ఇన్‌స్టాలర్ .exe",
  "Know what your machine is really doing.": "మీ యంత్రం నిజంగా ఏమి చేస్తుందో తెలుసుకోండి.",
- "Language": "Language",
+ "Language": "భాష",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "తాజా వెర్షన్:",
  "Limited": "పరిమితం చేయబడింది",

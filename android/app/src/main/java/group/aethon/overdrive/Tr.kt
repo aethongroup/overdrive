@@ -3186,7 +3186,7 @@ object Tr {
     ) }
 
     private val TL by lazy { mapOf(
-        "Battery" to "Baterya", "Processor" to "Processor", "Memory and storage" to "Memorya at imbakan", "Network" to "Network", "Display" to "Display",
+        "Battery" to "Baterya", "Processor" to "Processor", "Memory and storage" to "Memorya at imbakan", "Network" to "Network", "Display" to "Pagpapakita",
         "Foreground app" to "Foreground app", "Permissions" to "Mga Pahintulot", "Level" to "Antas", "Health" to "Kalusugan", "Temperature" to "Temperatura",
         "Power" to "kapangyarihan", "Current" to "Kasalukuyan", "Voltage" to "Boltahe", "Charging" to "Nagcha-charge", "Time to full" to "Oras para mapuno",
         "Chip" to "Chip", "CPU cores" to "Mga core ng CPU", "CPU load" to "load ng CPU", "CPU clock" to "CPU clock", "Thermal state" to "Thermal na estado",
@@ -4226,7 +4226,7 @@ object Tr {
         "Current" to "Current", "Voltage" to "Voltage", "Charging" to "Kuchaja", "Time to full" to "Nguva yekuzara", "Chip" to "Chip", "CPU cores" to "CPU cores",
         "CPU load" to "CPU mutoro", "CPU clock" to "CPU wachi", "Thermal state" to "Thermal state", "Thermal load" to "Thermal load", "RAM used" to "RAM yakashandiswa",
         "Storage used" to "Storage inoshandiswa", "Connection" to "Connection", "Link speed" to "Link speed", "Download" to "Download", "Upload" to "Upload",
-        "Refresh rate" to "Refresh rate", "Resolution" to "Resolution", "Front app" to "Front app", "CHARGE" to "CHARGE",
+        "Refresh rate" to "Refresh rate", "Resolution" to "Resolution", "Front app" to "Kumberi app", "CHARGE" to "CHARGE",
         "THERMAL LOAD / THROTTLE LIMIT" to "THERMAL LOAD / THROTTLE LIMIT", "RAM" to "RAM", "STORAGE" to "STORAGE",
         "Show overlay over other apps" to "Ratidza pamusoro pemamwe maapplication", "Hide overlay" to "Viga pamusoro", "Overlay style: " to "Overlay style:",
         "Overlay refresh: " to "Overlay refresh:", " s (longer saves battery)" to "s (kurebesa bhatiri)", "Not reported" to "Kwete kushumwa",
@@ -4557,7 +4557,7 @@ object Tr {
         "Cold" to "Bugnaw", "Dead" to "Patay", "Emergency" to "Emergency", "Good" to "Maayo", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Sobra sa boltahe", "Overheating" to "Sobra nga kainit", "Shutdown" to "Pagsira", "Connected" to "Konektado", "Ethernet" to "Ethernet",
         "Mobile data" to "Mobile data", "Wi-Fi" to "Wi-Fi", "Critical" to "Kritikal", "Light throttling" to "Gaan nga throttling",
-        "Moderate throttling" to "Kasarangan nga throttling", "Severe throttling" to "Grabe nga throttling", "REDLINE overlay" to "REDLINE overlay",
+        "Moderate throttling" to "Kasarangan nga throttling", "Severe throttling" to "Grabe nga throttling", "REDLINE overlay" to "REDLINE nga overlay",
         "REDLINE overlay is on" to "Naka-on ang REDLINE overlay", "Open the app to turn it off" to "Ablihi ang app aron ma-off kini", "Turn off" to "Ipalong",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ang usa ka telepono walay limitasyon sa gahum sa GPU ug walay lock sa orasan, mao nga ang mga magpabilin sa desktop.",
         "Not built on the phone yet." to "Wala pa gitukod sa telepono.", "Settings" to "Mga setting", "Language" to "Pinulongan"

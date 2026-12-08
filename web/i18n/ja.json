@@ -1,7 +1,7 @@
 {
  "(coming soon)": "（近日公開）",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb パッケージ",
  ".dmg": ".dmg",
  ".dmg package": ".dmg パッケージ",
  "58 overlay styles": "58 のオーバーレイ スタイル",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "PCがそれを暴露した場合",
  "Installer .exe": "インストーラー.exe",
  "Know what your machine is really doing.": "マシンが実際に何をしているのかを知りましょう。",
- "Language": "Language",
+ "Language": "言語",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "最新バージョン:",
  "Limited": "限定",

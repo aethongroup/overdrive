@@ -9598,7 +9598,7 @@ window.I18N_DATA = {
  "Frame": "Isakhelo",
  "GPU clock": "Iwotshi yeGPU",
  "GPU temp": "Ubushushu beGPU",
- "Min / Avg / Max": "Min / Avg / Max",
+ "Min / Avg / Max": "Ubuncinci / Avg / Max",
  "Time": "Ixesha",
  "No NVIDIA GPU with power control found.": "Akukho NVIDIA GPU enolawulo lwamandla olufunyenweyo.",
  "Power limit and clock lock need an NVIDIA GPU and administrator rights.": "Umda wamandla kunye newotshi yokutshixa idinga i-NVIDIA GPU kunye namalungelo omlawuli.",
@@ -9608,6 +9608,7 @@ window.I18N_DATA = {
  "Show REDLINE": "Bonisa iREDLINE",
  "Start REDLINE at login": "Qala i-REDLINE ekungeneni",
  "Quit REDLINE": "Yeka iREDLINE"
+
 },
 "af": {
  "Temperature alerts": "Temperatuur waarskuwings",

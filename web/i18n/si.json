@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(ඉක්මණින් පැමිණෙන)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": ".deb පැකේජය",
  ".dmg": ".dmg",
  ".dmg package": ".dmg පැකේජය",
  "58 overlay styles": "උඩැතිරි මෝස්තර 58ක්",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "පළාත් සභාව එය හෙළිදරව් කරන්නේ නම්",
  "Installer .exe": "ස්ථාපකය .exe",
  "Know what your machine is really doing.": "ඔබේ යන්ත්‍රය ඇත්තටම කරන්නේ කුමක්දැයි දැන ගන්න.",
- "Language": "Language",
+ "Language": "භාෂාව",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "නවතම අනුවාදය:",
  "Limited": "සීමා සහිතයි",

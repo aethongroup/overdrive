@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(ໄວໆນີ້)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": "ຊຸດ .deb",
  ".dmg": ".dmg",
  ".dmg package": "ຊຸດ .dmg",
  "58 overlay styles": "58 ຮູບແບບການຊ້ອນກັນ",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "ຖ້າ PC ເປີດເຜີຍມັນ",
  "Installer .exe": "ຕົວຕິດຕັ້ງ .exe",
  "Know what your machine is really doing.": "ຮູ້ວ່າເຄື່ອງຂອງເຈົ້າກຳລັງເຮັດຫຍັງແທ້ໆ.",
- "Language": "Language",
+ "Language": "ພາສາ",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "ຮຸ່ນຫຼ້າສຸດ:",
  "Limited": "ຈຳກັດ",

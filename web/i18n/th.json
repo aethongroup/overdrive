@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(เร็วๆ นี้)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": "แพ็คเกจ .deb",
  ".dmg": ".dmg",
  ".dmg package": ".dmg แพ็คเกจ",
  "58 overlay styles": "58 รูปแบบการซ้อนทับ",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "หากพีซีเปิดเผยมัน",
  "Installer .exe": "ตัวติดตั้ง .exe",
  "Know what your machine is really doing.": "รู้ว่าจริงๆ แล้วเครื่องของคุณกำลังทำอะไรอยู่",
- "Language": "Language",
+ "Language": "ภาษา",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "เวอร์ชันล่าสุด:",
  "Limited": "จำกัด",

@@ -1,7 +1,7 @@
 {
  "(coming soon)": "(به زودی)",
  ".apk": ".apk",
- ".deb package": ".deb package",
+ ".deb package": "بسته .deb",
  ".dmg": ".dmg",
  ".dmg package": "بسته .dmg",
  "58 overlay styles": "58 سبک همپوشانی",
@@ -29,7 +29,7 @@
  "If the PC exposes it": "اگر رایانه شخصی آن را افشا کند",
  "Installer .exe": "نصب کننده .exe",
  "Know what your machine is really doing.": "بدانید که دستگاه شما واقعاً چه کاری انجام می دهد.",
- "Language": "Language",
+ "Language": "زبان",
  "Language / اللغة": "Language / اللغة",
  "Latest version:": "آخرین نسخه:",
  "Limited": "محدود",
