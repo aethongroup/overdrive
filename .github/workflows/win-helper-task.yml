@@ -6,6 +6,7 @@ on: workflow_dispatch
 jobs:
   task:
     runs-on: windows-latest
+    permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -143,6 +144,8 @@ jobs:
           if ($dir) { W 'FAIL: the helper configuration survived the uninstall script'; exit 1 }
           W 'REMOVED'
           exit 0
-      - uses: actions/upload-artifact@v4
+      - name: Keep the evidence where a person can open it
         if: always()
-        with: { name: win-helper-task, path: out }
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh win-helper-task 'out'

@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silicium Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Les versions macOS existent et le lien mène à la version actuelle, mais le .dmg n'est pas signé, donc Gatekeeper le refuse en double-cliquant jusqu'à ce que quelqu'un en ouvre une sur un vrai Mac et confirme qu'il fonctionne. Personne ne l'a encore fait."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Les versions macOS existent et le lien mène à la version actuelle, mais le .dmg n'est pas signé, donc Gatekeeper le refuse en double-cliquant jusqu'à ce que quelqu'un en ouvre une sur un vrai Mac et confirme qu'il fonctionne. Personne ne l'a encore fait.",
+ "Benchmark failed:": "Échec du test :",
+ "Clock lock": "Verrouillage de l'horloge",
+ "Done moving": "Fini le déménagement",
+ "GPU fan control": "Contrôle du ventilateur du GPU",
+ "NVIDIA GPU control": "NVIDIA Contrôle GPU",
+ "Per-game FPS (PresentMon)": "FPS par jeu (PresentMon)",
+ "Per-game FPS stopped:": "FPS par jeu arrêté :",
+ "Power plans": "Plans d'alimentation",
+ "Stop session log": "Arrêter le journal de session",
+ "Supported": "Soutenu",
+ "Testing": "Essai",
+ "thread": "fil",
+ "threads": "fils de discussion"
 }

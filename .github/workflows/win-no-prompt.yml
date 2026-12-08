@@ -7,6 +7,7 @@ on: workflow_dispatch
 jobs:
   no-prompt:
     runs-on: windows-latest
+    permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,8 @@ jobs:
           & ./build/no-prompt-probe.ps1 -Out 'out/no-prompt.txt' 2>&1 | Tee-Object -FilePath out/probe-console.txt
           $v = Get-Content out/no-prompt.txt -Raw
           if ($v -notmatch 'PRIVILEGED-PATH-NEEDS-NO-ELEVATION') { Write-Output 'NOT PROVEN - see out/no-prompt.txt'; exit 1 }
-      - uses: actions/upload-artifact@v4
+      - name: Keep the evidence where a person can open it
         if: always()
-        with: { name: win-no-prompt, path: out }
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh win-no-prompt 'out'

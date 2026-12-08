@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Збірки macOS існують, і посилання веде на поточний випуск, але .dmg є непідписаним, тому Gatekeeper відхиляє його після подвійного клацання, доки хтось не відкриє його на справжньому Mac і не підтвердить, що він працює. Ще ніхто."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Збірки macOS існують, і посилання веде на поточний випуск, але .dmg є непідписаним, тому Gatekeeper відхиляє його після подвійного клацання, доки хтось не відкриє його на справжньому Mac і не підтвердить, що він працює. Ще ніхто.",
+ "Benchmark failed:": "Помилка тестування:",
+ "Clock lock": "Замок годинника",
+ "Done moving": "Закінчив рух",
+ "GPU fan control": "Керування вентилятором GPU",
+ "NVIDIA GPU control": "NVIDIA Керування GPU",
+ "Per-game FPS (PresentMon)": "FPS за гру (PresentMon)",
+ "Per-game FPS stopped:": "Зупинено FPS для кожної гри:",
+ "Power plans": "Плани живлення",
+ "Stop session log": "Зупинити журнал сеансу",
+ "Supported": "Підтримується",
+ "Testing": "Тестування",
+ "thread": "нитка",
+ "threads": "нитки"
 }

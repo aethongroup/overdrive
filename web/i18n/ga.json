@@ -73,5 +73,17 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple sileacain)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Tógann macOS ann agus téann an nasc chuig an scaoileadh reatha, ach níl an .dmg gan síniú, mar sin diúltaíonn Gatekeeper é ar chliceáil dúbailte go dtí go n-osclaíonn duine éigin ceann ar Mac fíor agus go ndeimhníonn sé go ritheann sé. Níl aon duine fós."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Tógann macOS ann agus téann an nasc chuig an scaoileadh reatha, ach níl an .dmg gan síniú, mar sin diúltaíonn Gatekeeper é ar chliceáil dúbailte go dtí go n-osclaíonn duine éigin ceann ar Mac fíor agus go ndeimhníonn sé go ritheann sé. Níl aon duine fós.",
+ "Benchmark failed:": "Theip ar an tagarmharc:",
+ "Clock lock": "Clog glas",
+ "Done moving": "Críochnaithe ag bogadh",
+ "GPU fan control": "Rialú lucht leanúna GPU",
+ "NVIDIA GPU control": "NVIDIA rialú GPU",
+ "Per-game FPS stopped:": "Cuireadh stop le FPS in aghaidh an chluiche:",
+ "Power plans": "Pleananna cumhachta",
+ "Stop session log": "Stop logáil seisiún",
+ "Supported": "Tacaithe",
+ "Testing": "Tástáil",
+ "thread": "snáithe",
+ "threads": "snáitheanna"
 }

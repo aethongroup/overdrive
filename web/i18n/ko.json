@@ -73,5 +73,16 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS(애플 실리콘)",
  "macOS (Intel)": "macOS (인텔)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS 빌드가 존재하고 링크는 현재 릴리스로 이동하지만 .dmg는 서명되지 않았으므로 Gatekeeper는 누군가 실제 Mac에서 빌드를 열고 실행을 확인할 때까지 두 번 클릭하여 이를 거부합니다. 아직 아무도 없습니다."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS 빌드가 존재하고 링크는 현재 릴리스로 이동하지만 .dmg는 서명되지 않았으므로 Gatekeeper는 누군가 실제 Mac에서 빌드를 열고 실행을 확인할 때까지 두 번 클릭하여 이를 거부합니다. 아직 아무도 없습니다.",
+ "Benchmark failed:": "벤치마크 실패:",
+ "Clock lock": "시계 잠금",
+ "Done moving": "이사 완료",
+ "GPU fan control": "GPU 팬 제어",
+ "Per-game FPS stopped:": "게임별 FPS가 중지되었습니다:",
+ "Power plans": "전원 계획",
+ "Stop session log": "세션 로그 중지",
+ "Supported": "지원됨",
+ "Testing": "테스트",
+ "thread": "실",
+ "threads": "스레드"
 }

@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (એપલ સિલિકોન)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS બિલ્ડ્સ અસ્તિત્વમાં છે અને લિંક વર્તમાન પ્રકાશનમાં જાય છે, પરંતુ .dmg સહી વિનાનું છે, તેથી ગેટકીપર તેને ડબલ-ક્લિક પર નકારે છે જ્યાં સુધી કોઈ વાસ્તવિક મેક પર તેને ખોલે છે અને તે ચાલે છે તેની પુષ્ટિ કરે છે. હજુ સુધી કોઈ પાસે નથી."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS બિલ્ડ્સ અસ્તિત્વમાં છે અને લિંક વર્તમાન પ્રકાશનમાં જાય છે, પરંતુ .dmg સહી વિનાનું છે, તેથી ગેટકીપર તેને ડબલ-ક્લિક પર નકારે છે જ્યાં સુધી કોઈ વાસ્તવિક મેક પર તેને ખોલે છે અને તે ચાલે છે તેની પુષ્ટિ કરે છે. હજુ સુધી કોઈ પાસે નથી.",
+ "Benchmark failed:": "બેન્ચમાર્ક નિષ્ફળ:",
+ "Clock lock": "ઘડિયાળનું તાળું",
+ "Done moving": "હલનચલન થયું",
+ "GPU fan control": "GPU ચાહક નિયંત્રણ",
+ "NVIDIA GPU control": "NVIDIA GPU નિયંત્રણ",
+ "Per-game FPS (PresentMon)": "રમત દીઠ FPS (PresentMon)",
+ "Per-game FPS stopped:": "પ્રતિ-ગેમ FPS બંધ:",
+ "Power plans": "પાવર યોજનાઓ",
+ "Stop session log": "સત્ર લોગ રોકો",
+ "Supported": "આધારભૂત",
+ "Testing": "પરીક્ષણ",
+ "thread": "દોરો",
+ "threads": "થ્રેડો"
 }

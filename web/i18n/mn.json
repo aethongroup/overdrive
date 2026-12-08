@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple цахиур)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS бүтээгдсэн бөгөөд холбоос нь одоогийн хувилбар руу очдог боловч .dmg гарын үсэг зураагүй тул хэн нэгэн жинхэнэ Mac дээр нэгийг нээж, ажиллаж байгааг баталгаажуулах хүртэл Gatekeeper давхар товшилтоор татгалздаг. Хэн ч хараахан аваагүй байна."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS бүтээгдсэн бөгөөд холбоос нь одоогийн хувилбар руу очдог боловч .dmg гарын үсэг зураагүй тул хэн нэгэн жинхэнэ Mac дээр нэгийг нээж, ажиллаж байгааг баталгаажуулах хүртэл Gatekeeper давхар товшилтоор татгалздаг. Хэн ч хараахан аваагүй байна.",
+ "Benchmark failed:": "Жишиг амжилтгүй болсон:",
+ "Clock lock": "Цагны түгжээ",
+ "Done moving": "Хөдөлж дууслаа",
+ "GPU fan control": "GPU сэнсний удирдлага",
+ "NVIDIA GPU control": "NVIDIA GPU удирдлага",
+ "Per-game FPS (PresentMon)": "Тоглоом бүрийн FPS (PresentMon)",
+ "Per-game FPS stopped:": "Тоглоом бүрийн FPS зогссон:",
+ "Power plans": "Эрчим хүчний төлөвлөгөө",
+ "Stop session log": "Сеансын бүртгэлийг зогсоох",
+ "Supported": "Дэмжигдсэн",
+ "Testing": "Туршилт хийх",
+ "thread": "утас",
+ "threads": "утаснууд"
 }

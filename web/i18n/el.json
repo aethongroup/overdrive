@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Οι εκδόσεις macOS υπάρχουν και ο σύνδεσμος πηγαίνει στην τρέχουσα έκδοση, αλλά το .dmg δεν είναι υπογεγραμμένο, επομένως ο Gatekeeper το αρνείται με διπλό κλικ μέχρι κάποιος να ανοίξει ένα σε πραγματικό Mac και να επιβεβαιώσει ότι εκτελείται. Κανείς δεν έχει ακόμη."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Οι εκδόσεις macOS υπάρχουν και ο σύνδεσμος πηγαίνει στην τρέχουσα έκδοση, αλλά το .dmg δεν είναι υπογεγραμμένο, επομένως ο Gatekeeper το αρνείται με διπλό κλικ μέχρι κάποιος να ανοίξει ένα σε πραγματικό Mac και να επιβεβαιώσει ότι εκτελείται. Κανείς δεν έχει ακόμη.",
+ "Benchmark failed:": "Αποτυχία συγκριτικής αξιολόγησης:",
+ "Clock lock": "Κλειδαριά ρολογιού",
+ "Done moving": "Ολοκληρώθηκε η μετακίνηση",
+ "GPU fan control": "Έλεγχος ανεμιστήρα GPU",
+ "NVIDIA GPU control": "NVIDIA Έλεγχος GPU",
+ "Per-game FPS (PresentMon)": "FPS ανά παιχνίδι (PresentMon)",
+ "Per-game FPS stopped:": "Το FPS ανά παιχνίδι σταμάτησε:",
+ "Power plans": "Σχέδια ηλεκτροδότησης",
+ "Stop session log": "Διακοπή αρχείου καταγραφής συνεδρίας",
+ "Supported": "Υποστηρίζεται",
+ "Testing": "Δοκιμές",
+ "thread": "νήμα",
+ "threads": "κλωστές"
 }

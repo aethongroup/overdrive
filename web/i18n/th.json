@@ -73,5 +73,18 @@
  "macOS": "ระบบปฏิบัติการ macOS",
  "macOS (Apple silicon)": "macOS (แอปเปิลซิลิคอน)",
  "macOS (Intel)": "macOS (อินเทล)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "มี macOS บิวด์อยู่และลิงก์ไปที่รีลีสปัจจุบัน แต่ .dmg นั้นไม่ได้ลงนาม ดังนั้น Gatekeeper จึงปฏิเสธมันด้วยการดับเบิลคลิกจนกว่าจะมีคนเปิดอันหนึ่งบน Mac จริงและยืนยันว่ามันรัน ยังไม่มีใครเลย"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "มี macOS บิวด์อยู่และลิงก์ไปที่รีลีสปัจจุบัน แต่ .dmg นั้นไม่ได้ลงนาม ดังนั้น Gatekeeper จึงปฏิเสธมันด้วยการดับเบิลคลิกจนกว่าจะมีคนเปิดอันหนึ่งบน Mac จริงและยืนยันว่ามันรัน ยังไม่มีใครเลย",
+ "Benchmark failed:": "เกณฑ์มาตรฐานล้มเหลว:",
+ "Clock lock": "ล็อคนาฬิกา",
+ "Done moving": "ย้ายเรียบร้อยแล้ว",
+ "GPU fan control": "การควบคุมพัดลม GPU",
+ "NVIDIA GPU control": "NVIDIA ควบคุม GPU",
+ "Per-game FPS (PresentMon)": "FPS ต่อเกม (PresentMon)",
+ "Per-game FPS stopped:": "FPS ต่อเกมหยุด:",
+ "Power plans": "แผนการใช้พลังงาน",
+ "Stop session log": "หยุดบันทึกเซสชัน",
+ "Supported": "รองรับ",
+ "Testing": "การทดสอบ",
+ "thread": "ด้าย",
+ "threads": "กระทู้"
 }

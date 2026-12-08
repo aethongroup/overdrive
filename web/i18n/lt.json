@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS („Apple Silicon“)",
  "macOS (Intel)": "„macOS“ („Intel“)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS versijos egzistuoja ir nuoroda eina į dabartinį leidimą, tačiau .dmg nepasirašytas, todėl Gatekeeper atsisako jo dukart spustelėjus, kol kas nors atidarys vieną tikrame Mac kompiuteryje ir patvirtins, kad jis veikia. Niekas dar neturi."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS versijos egzistuoja ir nuoroda eina į dabartinį leidimą, tačiau .dmg nepasirašytas, todėl Gatekeeper atsisako jo dukart spustelėjus, kol kas nors atidarys vieną tikrame Mac kompiuteryje ir patvirtins, kad jis veikia. Niekas dar neturi.",
+ "Benchmark failed:": "Palyginimas nepavyko:",
+ "Clock lock": "Laikrodžio užraktas",
+ "Done moving": "Perkraustymas baigtas",
+ "GPU fan control": "GPU ventiliatoriaus valdymas",
+ "NVIDIA GPU control": "NVIDIA GPU valdymas",
+ "Per-game FPS (PresentMon)": "Žaidimo FPS (PresentMon)",
+ "Per-game FPS stopped:": "Per žaidimą sustabdytas FPS:",
+ "Power plans": "Energijos planai",
+ "Stop session log": "Sustabdyti seanso žurnalą",
+ "Supported": "Palaikoma",
+ "Testing": "Testavimas",
+ "thread": "siūlas",
+ "threads": "siūlai"
 }

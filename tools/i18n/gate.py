@@ -39,7 +39,9 @@ def english_sources():
     _, andr, _ = i18nlib.load_android()
     tag = i18nlib.android_tag_map(open(i18nlib.ANDROID, encoding="utf-8").read())
     return {
-        "web": {"keys": list(en), "tables": {L: web[L] for L in web}},
+        "web": {"keys": list(en) + sorted(x for x in i18nlib.web_dom_strings()
+                                          if x not in en and not i18nlib.invariant(x)),
+                "tables": {L: web[L] for L in web}},
         "desktop": {"keys": i18nlib.desktop_universe(desk), "tables": desk},
         "android": {"keys": i18nlib.android_universe(andr), "tables": {tag.get(n, n): andr[n] for n in andr}},
     }

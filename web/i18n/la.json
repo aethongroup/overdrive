@@ -73,5 +73,16 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple Pii)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS aedificat existere et nexus ad dimissionem hodiernam pergit, sed .dmg non significatum est, sic Gatekeeper eam in bilinguis refutat donec quis unum in Mac reali aperit et confirmat currit. Nemo adhuc."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS aedificat existere et nexus ad dimissionem hodiernam pergit, sed .dmg non significatum est, sic Gatekeeper eam in bilinguis refutat donec quis unum in Mac reali aperit et confirmat currit. Nemo adhuc.",
+ "Benchmark failed:": "Probatio defecit:",
+ "Clock lock": "horologium cincinno",
+ "Done moving": "factum movens",
+ "GPU fan control": "GPU fan imperium",
+ "Per-game FPS (PresentMon)": "Per-ludum FPS (PresentMon)",
+ "Per-game FPS stopped:": "FPS ludus Per- cessavit;",
+ "Power plans": "Potentia consilia",
+ "Stop session log": "Sessionem iniuriarum subsisto",
+ "Testing": "Testis",
+ "thread": "filum",
+ "threads": "relatorum"
 }

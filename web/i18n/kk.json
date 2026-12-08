@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple кремнийі)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS құрастырулары бар және сілтеме ағымдағы шығарылымға өтеді, бірақ .dmg қолтаңбасы жоқ, сондықтан біреу нақты Mac жүйесінде біреуін ашқанша және оның іске қосылғанын растамайынша, Gatekeeper оны екі рет басу арқылы бас тартады. Әлі ешкімде жоқ."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS құрастырулары бар және сілтеме ағымдағы шығарылымға өтеді, бірақ .dmg қолтаңбасы жоқ, сондықтан біреу нақты Mac жүйесінде біреуін ашқанша және оның іске қосылғанын растамайынша, Gatekeeper оны екі рет басу арқылы бас тартады. Әлі ешкімде жоқ.",
+ "Benchmark failed:": "Бенчмарк сәтсіз аяқталды:",
+ "Clock lock": "Сағат құлпы",
+ "Done moving": "Қозғалыс аяқталды",
+ "GPU fan control": "GPU желдеткішін басқару",
+ "NVIDIA GPU control": "NVIDIA GPU басқару",
+ "Per-game FPS (PresentMon)": "Ойын сайынғы FPS (PresentMon)",
+ "Per-game FPS stopped:": "Ойын сайынғы FPS тоқтатылды:",
+ "Power plans": "Қуат жоспарлары",
+ "Stop session log": "Сеанс журналын тоқтату",
+ "Supported": "Қолдау көрсетіледі",
+ "Testing": "Тестілеу",
+ "thread": "жіп",
+ "threads": "жіптер"
 }

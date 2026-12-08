@@ -49,7 +49,7 @@ def asked_android():
 
 
 def asked_desktop():
-    return sorted(k for k in i18nlib.desktop_dom_strings() if not i18nlib.invariant(k))
+    return sorted(k for k in (i18nlib.desktop_dom_strings() | i18nlib.desktop_js_strings()) if not i18nlib.invariant(k))
 
 
 def packs_web_dir(path):

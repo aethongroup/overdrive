@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silikoon tufaax ah)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS wuu dhisan yahay xiriirkuna wuxuu tagayaa siideynta hadda, laakiin .dmg lama saxiixin, sidaa darteed Gatekeeper wuxuu ku diiday laba-guji ilaa qof ka furo mid Mac-ga dhabta ah oo uu xaqiijiyo inuu socdo. Qofna weli ma hayo."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS wuu dhisan yahay xiriirkuna wuxuu tagayaa siideynta hadda, laakiin .dmg lama saxiixin, sidaa darteed Gatekeeper wuxuu ku diiday laba-guji ilaa qof ka furo mid Mac-ga dhabta ah oo uu xaqiijiyo inuu socdo. Qofna weli ma hayo.",
+ "Benchmark failed:": "Benchmark wuu fashilmay:",
+ "Clock lock": "Quful saacad",
+ "Done moving": "Dhaqdhaqaaq la dhameeyay",
+ "GPU fan control": "Xakamaynta taageeraha GPU",
+ "NVIDIA GPU control": "NVIDIA GPU xakamaynta",
+ "Per-game FPS (PresentMon)": "Ciyaartii kasta FPS (PresentMon)",
+ "Per-game FPS stopped:": "Ciyaartiiba FPS waa joogsatay:",
+ "Power plans": "Qorshayaasha awoodda",
+ "Stop session log": "Jooji log fadhiga",
+ "Supported": "Taageeray",
+ "Testing": "Tijaabinta",
+ "thread": "dunta",
+ "threads": "dunta"
 }

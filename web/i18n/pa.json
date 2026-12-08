@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ਐਪਲ ਸਿਲੀਕਾਨ)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ਬਿਲਡ ਮੌਜੂਦ ਹਨ ਅਤੇ ਲਿੰਕ ਮੌਜੂਦਾ ਰੀਲੀਜ਼ 'ਤੇ ਜਾਂਦਾ ਹੈ, ਪਰ .dmg ਹਸਤਾਖਰਿਤ ਨਹੀਂ ਹੈ, ਇਸਲਈ ਗੇਟਕੀਪਰ ਇਸ ਨੂੰ ਡਬਲ-ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਇਨਕਾਰ ਕਰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਕੋਈ ਇੱਕ ਅਸਲੀ ਮੈਕ 'ਤੇ ਇੱਕ ਨੂੰ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ ਚੱਲਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ ਹੈ। ਅਜੇ ਤੱਕ ਕਿਸੇ ਕੋਲ ਨਹੀਂ ਹੈ।"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ਬਿਲਡ ਮੌਜੂਦ ਹਨ ਅਤੇ ਲਿੰਕ ਮੌਜੂਦਾ ਰੀਲੀਜ਼ 'ਤੇ ਜਾਂਦਾ ਹੈ, ਪਰ .dmg ਹਸਤਾਖਰਿਤ ਨਹੀਂ ਹੈ, ਇਸਲਈ ਗੇਟਕੀਪਰ ਇਸ ਨੂੰ ਡਬਲ-ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਇਨਕਾਰ ਕਰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਕੋਈ ਇੱਕ ਅਸਲੀ ਮੈਕ 'ਤੇ ਇੱਕ ਨੂੰ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ ਚੱਲਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ ਹੈ। ਅਜੇ ਤੱਕ ਕਿਸੇ ਕੋਲ ਨਹੀਂ ਹੈ।",
+ "Benchmark failed:": "ਬੈਂਚਮਾਰਕ ਅਸਫਲ:",
+ "Clock lock": "ਘੜੀ ਦਾ ਤਾਲਾ",
+ "Done moving": "ਚਲਦਾ ਹੋਇਆ",
+ "GPU fan control": "GPU ਪੱਖਾ ਕੰਟਰੋਲ",
+ "NVIDIA GPU control": "NVIDIA GPU ਕੰਟਰੋਲ",
+ "Per-game FPS (PresentMon)": "ਪ੍ਰਤੀ-ਗੇਮ FPS (PresentMon)",
+ "Per-game FPS stopped:": "ਪ੍ਰਤੀ-ਗੇਮ FPS ਰੋਕਿਆ ਗਿਆ:",
+ "Power plans": "ਪਾਵਰ ਯੋਜਨਾਵਾਂ",
+ "Stop session log": "ਸੈਸ਼ਨ ਲੌਗ ਨੂੰ ਰੋਕੋ",
+ "Supported": "ਦਾ ਸਮਰਥਨ ਕੀਤਾ",
+ "Testing": "ਟੈਸਟਿੰਗ",
+ "thread": "ਧਾਗਾ",
+ "threads": "ਥਰਿੱਡ"
 }

@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (سیلیکون اپل)",
  "macOS (Intel)": "macOS (اینتل)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "بیلدهای macOS وجود دارند و پیوند به نسخه فعلی می رود، اما .dmg بدون امضا است، بنابراین Gatekeeper با دوبار کلیک آن را رد می کند تا زمانی که شخصی یکی را در یک مک واقعی باز کند و اجرا شدن آن را تأیید کند. هیچ کس هنوز."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "بیلدهای macOS وجود دارند و پیوند به نسخه فعلی می رود، اما .dmg بدون امضا است، بنابراین Gatekeeper با دوبار کلیک آن را رد می کند تا زمانی که شخصی یکی را در یک مک واقعی باز کند و اجرا شدن آن را تأیید کند. هیچ کس هنوز.",
+ "Benchmark failed:": "معیار شکست خورد:",
+ "Clock lock": "قفل ساعت",
+ "Done moving": "حرکت انجام شد",
+ "GPU fan control": "کنترل فن GPU",
+ "NVIDIA GPU control": "NVIDIA کنترل GPU",
+ "Per-game FPS (PresentMon)": "FPS هر بازی (PresentMon)",
+ "Per-game FPS stopped:": "FPS هر بازی متوقف شد:",
+ "Power plans": "طرح های برق",
+ "Stop session log": "توقف گزارش جلسه",
+ "Supported": "پشتیبانی می شود",
+ "Testing": "تست کردن",
+ "thread": "نخ",
+ "threads": "رشته ها"
 }

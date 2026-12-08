@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (አፕል ሲሊከን)",
  "macOS (Intel)": "macOS (ኢንቴል)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ይገነባል እና አገናኙ ወደ የአሁኑ ልቀት ይሄዳል፣ ነገር ግን .dmg አልተፈረመም፣ ስለዚህ በር ጠባቂው አንድ ሰው በእውነተኛ ማክ ላይ ከፍቶ መስራቱን እስኪያረጋግጥ ድረስ ድርብ ጠቅ በማድረግ እምቢ አለ። ማንም እስካሁን ያለው የለም።"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ይገነባል እና አገናኙ ወደ የአሁኑ ልቀት ይሄዳል፣ ነገር ግን .dmg አልተፈረመም፣ ስለዚህ በር ጠባቂው አንድ ሰው በእውነተኛ ማክ ላይ ከፍቶ መስራቱን እስኪያረጋግጥ ድረስ ድርብ ጠቅ በማድረግ እምቢ አለ። ማንም እስካሁን ያለው የለም።",
+ "Benchmark failed:": "ቤንችማርክ አልተሳካም፦",
+ "Clock lock": "የሰዓት መቆለፊያ",
+ "Done moving": "መንቀሳቀስ ተጠናቀቀ",
+ "GPU fan control": "የጂፒዩ ደጋፊ ቁጥጥር",
+ "NVIDIA GPU control": "NVIDIA ጂፒዩ መቆጣጠሪያ",
+ "Per-game FPS (PresentMon)": "በየጨዋታው FPS (PresentMon)",
+ "Per-game FPS stopped:": "በየጨዋታው FPS ቆሟል፡",
+ "Power plans": "የኃይል እቅዶች",
+ "Stop session log": "የክፍለ ጊዜ ምዝግብ ማስታወሻን አቁም",
+ "Supported": "የሚደገፍ",
+ "Testing": "በመሞከር ላይ",
+ "thread": "ክር",
+ "threads": "ክሮች"
 }

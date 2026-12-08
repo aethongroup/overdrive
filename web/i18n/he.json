@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (סיליקון אפל)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "קיימות בונים macOS והקישור עובר לגרסה הנוכחית, אבל ה-.dmg אינו חתום, אז Gatekeeper מסרב לו בלחיצה כפולה עד שמישהו יפתח אחד ב-Mac אמיתי ויאשר שהוא פועל. אף אחד עדיין לא."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "קיימות בונים macOS והקישור עובר לגרסה הנוכחית, אבל ה-.dmg אינו חתום, אז Gatekeeper מסרב לו בלחיצה כפולה עד שמישהו יפתח אחד ב-Mac אמיתי ויאשר שהוא פועל. אף אחד עדיין לא.",
+ "Benchmark failed:": "בנצ'מרק נכשל:",
+ "Clock lock": "נעילת שעון",
+ "Done moving": "סיימתי להעביר",
+ "GPU fan control": "בקרת מאוורר GPU",
+ "NVIDIA GPU control": "NVIDIA בקרת GPU",
+ "Per-game FPS (PresentMon)": "FPS לכל משחק (PresentMon)",
+ "Per-game FPS stopped:": "FPS שנפסק לכל משחק:",
+ "Power plans": "תוכניות כוח",
+ "Stop session log": "עצור יומן הפעלה",
+ "Supported": "נתמך",
+ "Testing": "בּוֹחֵן",
+ "thread": "פְּתִיל",
+ "threads": "חוטים"
 }

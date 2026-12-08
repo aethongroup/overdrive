@@ -186,14 +186,16 @@ jobs:
           Write-Host ("closed cleanly after window close: " + $closed)
           if (-not $closed) { Get-Process REDLINE -ErrorAction SilentlyContinue | Stop-Process -Force; throw "app did not exit when its window closed" }
           Write-Host "WINDOWS SMOKE PASS (UI flows are gated in the linux-ui job on the same shared code)"
-      - uses: actions/upload-artifact@v4
+      - name: Hand the Windows installer to the publish job
         if: always()
-        with:
-          name: setup-${{ matrix.p }}
-          path: |
-            ${{ matrix.p }}-Setup.exe
-            evidence
-          compression-level: 0
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put '${{ matrix.p }}-Setup.exe'
+      - name: Keep the Windows evidence where a person can open it
+        if: always()
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh styled-overdrive-061 evidence
       - name: Publish evidence branch
         if: always()
         shell: bash
@@ -234,11 +236,10 @@ jobs:
           for a in 1 2 3; do ( (cd work && npx --yes electron-builder@25.1.8 --linux AppImage deb --publish never) ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
           cp work/dist/*.AppImage work/dist/*.deb out/
           ls -l out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux-${{ matrix.p }}
-          path: out/*
-          compression-level: 0
+      - name: Hand the Linux packages to the publish job
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put 'out/*'
 
   linux-ui:
     needs: linux
@@ -247,10 +248,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: linux-REDLINE
-          path: lin
+      - name: Collect the Linux packages this run built
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh get lin
       - name: Install the deb and X tools
         run: |
           sudo apt-get update -qq
@@ -382,12 +382,11 @@ jobs:
           code=$?
           tail -25 evidence-linux/app.out || true
           exit $code
-      - uses: actions/upload-artifact@v4
+      - name: Keep the UI-flow evidence where a person can open it
         if: always()
-        with:
-          name: linux-ui-evidence
-          path: evidence-linux
-          compression-level: 0
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh styled-overdrive-061 evidence-linux
       - name: Add evidence to the evidence branch
         if: always()
         run: |
@@ -412,14 +411,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: setup-${{ matrix.p }}
-          path: win
-      - uses: actions/download-artifact@v4
-        with:
-          name: linux-${{ matrix.p }}
-          path: lin
+      - name: Collect what this run built
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -euo pipefail
+          bash tools/release/exchange.sh get in
+          mkdir -p win lin
+          cp in/*-Setup.exe win/
+          cp in/*.AppImage in/*.deb lin/
+          ls -l win lin
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

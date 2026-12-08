@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple szilícium)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Léteznek macOS buildek, és a hivatkozás az aktuális kiadásra mutat, de a .dmg aláírás nélküli, így a Gatekeeper dupla kattintással visszautasítja, amíg valaki meg nem nyit egyet valódi Mac-en, és megerősíti, hogy fut. Még senki sem."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Léteznek macOS buildek, és a hivatkozás az aktuális kiadásra mutat, de a .dmg aláírás nélküli, így a Gatekeeper dupla kattintással visszautasítja, amíg valaki meg nem nyit egyet valódi Mac-en, és megerősíti, hogy fut. Még senki sem.",
+ "Benchmark failed:": "Az összehasonlítás sikertelen:",
+ "Clock lock": "Órazár",
+ "Done moving": "Költözés kész",
+ "GPU fan control": "GPU ventilátor vezérlés",
+ "NVIDIA GPU control": "NVIDIA GPU-vezérlés",
+ "Per-game FPS (PresentMon)": "Játékonkénti FPS (PresentMon)",
+ "Per-game FPS stopped:": "Játékonkénti FPS leállt:",
+ "Power plans": "Energetikai tervek",
+ "Stop session log": "Munkamenetnapló leállítása",
+ "Supported": "Támogatott",
+ "Testing": "Tesztelés",
+ "thread": "szál",
+ "threads": "szálak"
 }

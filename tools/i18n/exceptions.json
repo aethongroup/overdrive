@@ -4540,6 +4540,328 @@
    "reason": "the translation endpoint returned the English word for this one (echo, wrong-script), and Kyrgyz is a language nobody here reads, so it stays a recorded gap rather than a guess",
    "added": "2026-12-08",
    "added_by": "i18n-fill"
+  },
+  {
+   "surface": "desktop",
+   "lang": "no",
+   "key": "Testing",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ko",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ko",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tl",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tl",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "yo",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "xh",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Clock lock",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Not available",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Testing",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "threads",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ny",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Not available",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Supported",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ga",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lb",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "Testing",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "ko",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "ko",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Clock lock",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Not available",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Testing",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "threads",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "GPU fan control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "rw",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "rw",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "NVIDIA GPU control",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Not available",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Supported",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "ga",
+   "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
   }
  ]
 }

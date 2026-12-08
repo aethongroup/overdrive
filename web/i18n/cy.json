@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Afal silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "mae macOS yn adeiladu ac mae'r ddolen yn mynd i'r datganiad cyfredol, ond nid yw'r .dmg wedi'i lofnodi, felly mae Gatekeeper yn ei wrthod ar glic dwbl nes bod rhywun yn agor un ar Mac go iawn ac yn cadarnhau ei fod yn rhedeg. Does neb eto."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "mae macOS yn adeiladu ac mae'r ddolen yn mynd i'r datganiad cyfredol, ond nid yw'r .dmg wedi'i lofnodi, felly mae Gatekeeper yn ei wrthod ar glic dwbl nes bod rhywun yn agor un ar Mac go iawn ac yn cadarnhau ei fod yn rhedeg. Does neb eto.",
+ "Benchmark failed:": "Meincnod wedi methu:",
+ "Clock lock": "Clo cloc",
+ "Done moving": "Wedi gorffen symud",
+ "GPU fan control": "Rheolaeth gefnogwr GPU",
+ "NVIDIA GPU control": "NVIDIA rheolaeth GPU",
+ "Per-game FPS (PresentMon)": "FPS fesul gêm (PresentMon)",
+ "Per-game FPS stopped:": "Stopiwyd FPS fesul gêm:",
+ "Power plans": "Cynlluniau pŵer",
+ "Stop session log": "Stopio log sesiwn",
+ "Supported": "Cefnogwyd",
+ "Testing": "Profi",
+ "thread": "edau",
+ "threads": "edafedd"
 }

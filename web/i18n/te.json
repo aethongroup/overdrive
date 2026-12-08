@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (యాపిల్ సిలికాన్)",
  "macOS (Intel)": "macOS (ఇంటెల్)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS బిల్డ్‌లు ఉన్నాయి మరియు లింక్ ప్రస్తుత విడుదలకు వెళుతుంది, కానీ .dmg సంతకం చేయబడలేదు, కాబట్టి ఎవరైనా నిజమైన Macలో ఒకదాన్ని తెరిచి, అది అమలు చేయబడుతుందని నిర్ధారించే వరకు గేట్‌కీపర్ డబుల్-క్లిక్‌లో దాన్ని నిరాకరిస్తాడు. ఇంకా ఎవరూ లేరు."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS బిల్డ్‌లు ఉన్నాయి మరియు లింక్ ప్రస్తుత విడుదలకు వెళుతుంది, కానీ .dmg సంతకం చేయబడలేదు, కాబట్టి ఎవరైనా నిజమైన Macలో ఒకదాన్ని తెరిచి, అది అమలు చేయబడుతుందని నిర్ధారించే వరకు గేట్‌కీపర్ డబుల్-క్లిక్‌లో దాన్ని నిరాకరిస్తాడు. ఇంకా ఎవరూ లేరు.",
+ "Benchmark failed:": "బెంచ్‌మార్క్ విఫలమైంది:",
+ "Clock lock": "గడియారం తాళం",
+ "Done moving": "కదలడం పూర్తయింది",
+ "GPU fan control": "GPU ఫ్యాన్ నియంత్రణ",
+ "NVIDIA GPU control": "NVIDIA GPU నియంత్రణ",
+ "Per-game FPS (PresentMon)": "ఒక్కో గేమ్ FPS (PresentMon)",
+ "Per-game FPS stopped:": "ఒక్కో గేమ్ FPS ఆగిపోయింది:",
+ "Power plans": "పవర్ ప్లాన్స్",
+ "Stop session log": "సెషన్ లాగ్‌ను ఆపు",
+ "Supported": "మద్దతు ఇచ్చారు",
+ "Testing": "పరీక్షిస్తోంది",
+ "thread": "దారం",
+ "threads": "దారాలు"
 }

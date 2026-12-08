@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ກໍ່ສ້າງມີຢູ່ ແລະລິ້ງໄປຫາລຸ້ນປັດຈຸບັນ, ແຕ່ .dmg ບໍ່ໄດ້ເຊັນ, ດັ່ງນັ້ນ Gatekeeper ປະຕິເສດມັນດ້ວຍການຄລິກສອງເທື່ອຈົນກວ່າຈະມີໃຜເປີດອັນໜຶ່ງໃນ Mac ແທ້ ແລະຢືນຢັນວ່າມັນເຮັດວຽກ. ບໍ່ມີໃຜມີເທື່ອ."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ກໍ່ສ້າງມີຢູ່ ແລະລິ້ງໄປຫາລຸ້ນປັດຈຸບັນ, ແຕ່ .dmg ບໍ່ໄດ້ເຊັນ, ດັ່ງນັ້ນ Gatekeeper ປະຕິເສດມັນດ້ວຍການຄລິກສອງເທື່ອຈົນກວ່າຈະມີໃຜເປີດອັນໜຶ່ງໃນ Mac ແທ້ ແລະຢືນຢັນວ່າມັນເຮັດວຽກ. ບໍ່ມີໃຜມີເທື່ອ.",
+ "Benchmark failed:": "Benchmark ລົ້ມເຫລວ:",
+ "Clock lock": "ລັອກໂມງ",
+ "Done moving": "ສຳເລັດການເຄື່ອນຍ້າຍ",
+ "GPU fan control": "ການຄວບຄຸມພັດລົມ GPU",
+ "NVIDIA GPU control": "NVIDIA ການຄວບຄຸມ GPU",
+ "Per-game FPS (PresentMon)": "FPS ຕໍ່ເກມ (PresentMon)",
+ "Per-game FPS stopped:": "FPS ຕໍ່ເກມຢຸດ:",
+ "Power plans": "ແຜນການພະລັງງານ",
+ "Stop session log": "ຢຸດບັນທຶກເຊດຊັນ",
+ "Supported": "ສະຫນັບສະຫນູນ",
+ "Testing": "ການທົດສອບ",
+ "thread": "ກະທູ້",
+ "threads": "ກະທູ້"
 }

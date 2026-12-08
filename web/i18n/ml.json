@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ആപ്പിൾ സിലിക്കൺ)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ബിൽഡുകൾ നിലവിലുണ്ട്, ലിങ്ക് നിലവിലെ റിലീസിലേക്ക് പോകുന്നു, പക്ഷേ .dmg സൈൻ ചെയ്തിട്ടില്ല, അതിനാൽ ആരെങ്കിലും യഥാർത്ഥ മാക്കിൽ ഒന്ന് തുറന്ന് അത് പ്രവർത്തിക്കുന്നുവെന്ന് സ്ഥിരീകരിക്കുന്നത് വരെ ഗേറ്റ്കീപ്പർ ഇരട്ട-ക്ലിക്കിൽ അത് നിരസിക്കുന്നു. ഇതുവരെ ആരും ഇല്ല."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ബിൽഡുകൾ നിലവിലുണ്ട്, ലിങ്ക് നിലവിലെ റിലീസിലേക്ക് പോകുന്നു, പക്ഷേ .dmg സൈൻ ചെയ്തിട്ടില്ല, അതിനാൽ ആരെങ്കിലും യഥാർത്ഥ മാക്കിൽ ഒന്ന് തുറന്ന് അത് പ്രവർത്തിക്കുന്നുവെന്ന് സ്ഥിരീകരിക്കുന്നത് വരെ ഗേറ്റ്കീപ്പർ ഇരട്ട-ക്ലിക്കിൽ അത് നിരസിക്കുന്നു. ഇതുവരെ ആരും ഇല്ല.",
+ "Benchmark failed:": "ബെഞ്ച്മാർക്ക് പരാജയപ്പെട്ടു:",
+ "Clock lock": "ക്ലോക്ക് ലോക്ക്",
+ "Done moving": "നീങ്ങി കഴിഞ്ഞു",
+ "GPU fan control": "ജിപിയു ഫാൻ നിയന്ത്രണം",
+ "NVIDIA GPU control": "NVIDIA ജിപിയു നിയന്ത്രണം",
+ "Per-game FPS (PresentMon)": "ഓരോ ഗെയിമിനും FPS (PresentMon)",
+ "Per-game FPS stopped:": "ഓരോ ഗെയിമിനും FPS നിർത്തി:",
+ "Power plans": "പവർ പ്ലാനുകൾ",
+ "Stop session log": "സെഷൻ ലോഗ് നിർത്തുക",
+ "Supported": "പിന്തുണച്ചു",
+ "Testing": "ടെസ്റ്റിംഗ്",
+ "thread": "ത്രെഡ്",
+ "threads": "ത്രെഡുകൾ"
 }

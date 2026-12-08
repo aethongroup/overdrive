@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (অ্যাপল সিলিকন)",
  "macOS (Intel)": "macOS (ইন্টেল)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS বিল্ডগুলি বিদ্যমান এবং লিঙ্কটি বর্তমান রিলিজে যায়, কিন্তু .dmg স্বাক্ষরবিহীন, তাই গেটকিপার এটিকে ডাবল-ক্লিকে প্রত্যাখ্যান করে যতক্ষণ না কেউ একটি আসল ম্যাকে একটি খুলছে এবং এটি চালানোর বিষয়টি নিশ্চিত করে। কেউ এখনো পায়নি।"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS বিল্ডগুলি বিদ্যমান এবং লিঙ্কটি বর্তমান রিলিজে যায়, কিন্তু .dmg স্বাক্ষরবিহীন, তাই গেটকিপার এটিকে ডাবল-ক্লিকে প্রত্যাখ্যান করে যতক্ষণ না কেউ একটি আসল ম্যাকে একটি খুলছে এবং এটি চালানোর বিষয়টি নিশ্চিত করে। কেউ এখনো পায়নি।",
+ "Benchmark failed:": "বেঞ্চমার্ক ব্যর্থ হয়েছে:",
+ "Clock lock": "ঘড়ির তালা",
+ "Done moving": "চলন্ত সম্পন্ন",
+ "GPU fan control": "GPU ফ্যান নিয়ন্ত্রণ",
+ "NVIDIA GPU control": "NVIDIA জিপিইউ নিয়ন্ত্রণ",
+ "Per-game FPS (PresentMon)": "প্রতি-গেম FPS (PresentMon)",
+ "Per-game FPS stopped:": "প্রতি-গেম FPS বন্ধ হয়েছে:",
+ "Power plans": "শক্তি পরিকল্পনা",
+ "Stop session log": "সেশন লগ বন্ধ করুন",
+ "Supported": "সমর্থিত",
+ "Testing": "টেস্টিং",
+ "thread": "থ্রেড",
+ "threads": "থ্রেড"
 }

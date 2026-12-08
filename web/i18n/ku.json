@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds بوونیان هەیە و بەستەرەکە دەچێتە سەر بڵاوکراوەی ئێستا، بەڵام .dmg واژۆ نەکراوە، بۆیە Gatekeeper بە دوو کلیک ڕەتیدەکاتەوە تا کەسێک یەکێکیان لەسەر ماکێکی ڕاستەقینە دەکاتەوە و پشتڕاستی دەکاتەوە کە کاردەکات. تا ئێستا کەس نەیکردووە."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds بوونیان هەیە و بەستەرەکە دەچێتە سەر بڵاوکراوەی ئێستا، بەڵام .dmg واژۆ نەکراوە، بۆیە Gatekeeper بە دوو کلیک ڕەتیدەکاتەوە تا کەسێک یەکێکیان لەسەر ماکێکی ڕاستەقینە دەکاتەوە و پشتڕاستی دەکاتەوە کە کاردەکات. تا ئێستا کەس نەیکردووە.",
+ "Benchmark failed:": "بنچمارک شکستی هێنا:",
+ "Clock lock": "قوفڵی کاتژمێر",
+ "Done moving": "جووڵە تەواو بوو",
+ "GPU fan control": "کۆنترۆڵی پانکەی GPU",
+ "NVIDIA GPU control": "NVIDIA کۆنترۆڵی GPU",
+ "Per-game FPS (PresentMon)": "FPS بۆ هەر یارییەک (PresentMon)",
+ "Per-game FPS stopped:": "FPS بۆ هەر یارییەک وەستا:",
+ "Power plans": "پلانەکانی دەسەڵات",
+ "Stop session log": "لۆگی دانیشتنەکان بوەستێنە",
+ "Supported": "پشتگیری دەکرێت",
+ "Testing": "تاقیکردنەوە",
+ "thread": "داو",
+ "threads": "تەوەرەکان"
 }

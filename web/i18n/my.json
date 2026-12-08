@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple ဆီလီကွန်)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS တည်ဆောက်မှုများ တည်ရှိပြီး လင့်ခ်သည် လက်ရှိထုတ်ဝေမှုသို့ ရောက်သွားသော်လည်း .dmg သည် လက်မှတ်မထိုးထားသောကြောင့် တစ်စုံတစ်ဦးမှ အမှန်တကယ် Mac ပေါ်တွင် တစ်ခုဖွင့်ပြီး အလုပ်လုပ်ကြောင်း အတည်ပြုသည်အထိ Gatekeeper က ၎င်းကို double-click ဖြင့် ငြင်းပယ်ပါသည်။ ဘယ်သူမှ မရှိသေးဘူး။"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS တည်ဆောက်မှုများ တည်ရှိပြီး လင့်ခ်သည် လက်ရှိထုတ်ဝေမှုသို့ ရောက်သွားသော်လည်း .dmg သည် လက်မှတ်မထိုးထားသောကြောင့် တစ်စုံတစ်ဦးမှ အမှန်တကယ် Mac ပေါ်တွင် တစ်ခုဖွင့်ပြီး အလုပ်လုပ်ကြောင်း အတည်ပြုသည်အထိ Gatekeeper က ၎င်းကို double-click ဖြင့် ငြင်းပယ်ပါသည်။ ဘယ်သူမှ မရှိသေးဘူး။",
+ "Benchmark failed:": "စံသတ်မှတ်ချက် မအောင်မြင်ပါ-",
+ "Clock lock": "နာရီလော့ခ်",
+ "Done moving": "ရွှေ့ပြီးပြီ။",
+ "GPU fan control": "GPU ပန်ကာထိန်းချုပ်မှု",
+ "NVIDIA GPU control": "NVIDIA GPU ထိန်းချုပ်မှု",
+ "Per-game FPS (PresentMon)": "ဂိမ်းတစ်ခုလျှင် FPS (PresentMon)",
+ "Per-game FPS stopped:": "ဂိမ်းတစ်ခုလျှင် FPS ရပ်သွားသည်-",
+ "Power plans": "လျှပ်စစ်ဓာတ်အားပေးရေး အစီအစဉ်များ",
+ "Stop session log": "စက်ရှင်မှတ်တမ်းကို ရပ်ပါ။",
+ "Supported": "ထောက်ပံ့သည်။",
+ "Testing": "စမ်းသပ်ခြင်း။",
+ "thread": "ချည်",
+ "threads": "ချည်များ"
 }

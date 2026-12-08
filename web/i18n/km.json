@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ស៊ីលីកុន Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds មាន ហើយតំណភ្ជាប់ទៅកាន់ការចេញផ្សាយបច្ចុប្បន្ន ប៉ុន្តែ .dmg មិនត្រូវបានចុះហត្ថលេខា ដូច្នេះ Gatekeeper បដិសេធវាដោយចុចពីរដងរហូតដល់នរណាម្នាក់បើកវានៅលើ Mac ពិតប្រាកដ ហើយបញ្ជាក់ថាវាដំណើរការ។ គ្មាននរណាម្នាក់មាននៅឡើយទេ។"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds មាន ហើយតំណភ្ជាប់ទៅកាន់ការចេញផ្សាយបច្ចុប្បន្ន ប៉ុន្តែ .dmg មិនត្រូវបានចុះហត្ថលេខា ដូច្នេះ Gatekeeper បដិសេធវាដោយចុចពីរដងរហូតដល់នរណាម្នាក់បើកវានៅលើ Mac ពិតប្រាកដ ហើយបញ្ជាក់ថាវាដំណើរការ។ គ្មាននរណាម្នាក់មាននៅឡើយទេ។",
+ "Benchmark failed:": "Benchmark បរាជ័យ៖",
+ "Clock lock": "ចាក់សោនាឡិកា",
+ "Done moving": "ធ្វើចលនា",
+ "GPU fan control": "ការគ្រប់គ្រងកង្ហារ GPU",
+ "NVIDIA GPU control": "NVIDIA ការគ្រប់គ្រង GPU",
+ "Per-game FPS (PresentMon)": "FPS ក្នុងមួយហ្គេម (PresentMon)",
+ "Per-game FPS stopped:": "FPS ក្នុងមួយហ្គេមបានឈប់៖",
+ "Power plans": "ផែនការថាមពល",
+ "Stop session log": "បញ្ឈប់កំណត់ហេតុសម័យ",
+ "Supported": "គាំទ្រ",
+ "Testing": "ការធ្វើតេស្ត",
+ "thread": "ខ្សែស្រឡាយ",
+ "threads": "ខ្សែស្រឡាយ"
 }

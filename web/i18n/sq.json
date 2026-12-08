@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silikoni i Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Ndërtimet macOS ekzistojnë dhe lidhja shkon te versioni aktual, por .dmg është i panënshkruar, kështu që Gatekeeper e refuzon atë me një klikim të dyfishtë derisa dikush të hapë një në një Mac të vërtetë dhe të konfirmojë se funksionon. Askush nuk ka ende."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Ndërtimet macOS ekzistojnë dhe lidhja shkon te versioni aktual, por .dmg është i panënshkruar, kështu që Gatekeeper e refuzon atë me një klikim të dyfishtë derisa dikush të hapë një në një Mac të vërtetë dhe të konfirmojë se funksionon. Askush nuk ka ende.",
+ "Benchmark failed:": "Standardi dështoi:",
+ "Clock lock": "Kyçi i orës",
+ "Done moving": "Lëvizja e mbaruar",
+ "GPU fan control": "Kontrolli i ventilatorit GPU",
+ "NVIDIA GPU control": "NVIDIA Kontrolli i GPU-së",
+ "Per-game FPS (PresentMon)": "FPS për lojë (PresentMon)",
+ "Per-game FPS stopped:": "FPS për çdo lojë u ndal:",
+ "Power plans": "Planet e energjisë",
+ "Stop session log": "Ndalo regjistrin e sesioneve",
+ "Supported": "Mbështetur",
+ "Testing": "Testimi",
+ "thread": "filli",
+ "threads": "fijet"
 }

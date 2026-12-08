@@ -6,6 +6,7 @@ on: workflow_dispatch
 jobs:
   paths:
     runs-on: windows-latest
+    permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -80,6 +81,8 @@ jobs:
           if ($failed.Count -gt 0) { W "STEP FAILED: these paths did not paint a usable window: $($failed -join ', ')"; exit 1 }
           W 'STEP PASSED: every path ended in a live window that reported painted=true'
           exit 0
-      - uses: actions/upload-artifact@v4
+      - name: Keep the evidence where a person can open it
         if: always()
-        with: { name: win-render-paths, path: out }
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh win-render-paths 'out'

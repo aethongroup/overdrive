@@ -23,19 +23,29 @@ API=https://api.github.com/repos/$REPO
 [ -n "$TOKEN" ] || { echo "::error::no token to keep the evidence with"; exit 1; }
 api(){ curl -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
 
-shopt -s nullglob
+# Any file a step wrote is evidence, not only pictures and logs: a gate that leaves out the file it produced is a
+# gate whose result nobody can check. Empty files are skipped out loud (an empty crashes.txt means no crash), and a
+# file too big to be evidence (a build output that belongs in the handoff release) is skipped out loud too.
+MAXBYTES=${EVIDENCE_MAX_BYTES:-26214400}
 stage=$(mktemp -d)
 kept=0
 for d in "$@"; do
-  for f in "$d"/*.png "$d"/*.txt "$d"/*.log; do
-    [ -f "$f" ] || continue
+  [ -d "$d" ] || { echo "evidence: $d is not a directory"; continue; }
+  while IFS= read -r f; do
+    rel=${f#"$d"/}
+    name=${rel//\//_}
     if [ ! -s "$f" ]; then
-      echo "evidence: $(basename "$f") is empty, so there is nothing to keep (an empty crashes file means no crash)"
+      echo "evidence: $rel is empty, so there is nothing to keep (an empty crashes file means no crash)"
       continue
     fi
-    cp "$f" "$stage/${LABEL}-$(basename "$f")"
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "$size" -gt "$MAXBYTES" ]; then
+      echo "evidence: $rel is $size bytes, too big to keep as evidence (limit $MAXBYTES)"
+      continue
+    fi
+    cp "$f" "$stage/${LABEL}-${name}"
     kept=$((kept+1))
-  done
+  done < <(find "$d" -maxdepth 3 -type f | sort)
 done
 if [ "$kept" -eq 0 ]; then
   echo "evidence: nothing to keep from $*"
@@ -62,7 +72,13 @@ fi
 
 for f in "$stage"/*; do
   name=$(basename "$f")
-  case "$f" in *.png) ct=image/png;; *) ct=text/plain;; esac
+  case "$f" in
+    *.png) ct=image/png;;
+    *.jpg|*.jpeg) ct=image/jpeg;;
+    *.webp) ct=image/webp;;
+    *.json|*.txt|*.log|*.md|*.csv|*.html|*.xml|*.yml|*.yaml) ct=text/plain;;
+    *) ct=application/octet-stream;;
+  esac
   out=$(curl -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: $ct" \
         --data-binary @"$f" "https://uploads.github.com/repos/$REPO/releases/$rid/assets?name=$name")
   echo "$out" | grep -q '"state": *"uploaded"' || { echo "::error::could not keep $name: $out"; rm -rf "$stage"; exit 1; }

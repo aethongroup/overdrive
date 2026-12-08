@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silikonu)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS yapıları mevcuttur ve bağlantı mevcut sürüme gider, ancak .dmg imzasızdır, bu nedenle Gatekeeper, birisi gerçek bir Mac'te bir tane açıp çalıştığını onaylayana kadar çift tıklamayla bunu reddeder. Henüz kimse yok."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS yapıları mevcuttur ve bağlantı mevcut sürüme gider, ancak .dmg imzasızdır, bu nedenle Gatekeeper, birisi gerçek bir Mac'te bir tane açıp çalıştığını onaylayana kadar çift tıklamayla bunu reddeder. Henüz kimse yok.",
+ "Benchmark failed:": "Karşılaştırma başarısız oldu:",
+ "Clock lock": "Saat kilidi",
+ "Done moving": "Taşıma işlemi tamamlandı",
+ "GPU fan control": "GPU fan kontrolü",
+ "NVIDIA GPU control": "NVIDIA GPU kontrolü",
+ "Per-game FPS (PresentMon)": "Oyun başına FPS (PresentMon)",
+ "Per-game FPS stopped:": "Oyun başına FPS durduruldu:",
+ "Power plans": "Güç planları",
+ "Stop session log": "Oturum günlüğünü durdur",
+ "Supported": "Destekleniyor",
+ "Testing": "Test",
+ "thread": "iplik",
+ "threads": "Konular"
 }

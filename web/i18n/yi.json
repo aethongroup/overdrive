@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (עפּל סיליציום)",
  "macOS (Intel)": "macOS (ינטעל)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS בויען עקסיסטירן און דער לינק גייט צו די קראַנט מעלדונג, אָבער די .dmg איז אַנסיינד, אַזוי גייטקעעפּער אָפּזאָגן עס אויף אַ טאָפּל-גיט ביז עמעצער עפֿנט איינער אויף אַ פאַקטיש מעק און קאַנפערמז אַז עס לויפט. קיינער האט נאך נישט."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS בויען עקסיסטירן און דער לינק גייט צו די קראַנט מעלדונג, אָבער די .dmg איז אַנסיינד, אַזוי גייטקעעפּער אָפּזאָגן עס אויף אַ טאָפּל-גיט ביז עמעצער עפֿנט איינער אויף אַ פאַקטיש מעק און קאַנפערמז אַז עס לויפט. קיינער האט נאך נישט.",
+ "Benchmark failed:": "בענטשמאַרק דורכפאַל:",
+ "Clock lock": "זייגער שלאָס",
+ "Done moving": "געטאן מאָווינג",
+ "GPU fan control": "גפּו פאָכער קאָנטראָל",
+ "NVIDIA GPU control": "NVIDIA גפּו קאָנטראָל",
+ "Per-game FPS (PresentMon)": "פפּס פּער שפּיל (PresentMon)",
+ "Per-game FPS stopped:": "FPS פארשטאפט פּער שפּיל:",
+ "Power plans": "מאַכט פּלאַנז",
+ "Stop session log": "האַלטן סעסיע קלאָץ",
+ "Supported": "געשטיצט",
+ "Testing": "טעסטינג",
+ "thread": "פאָדעם",
+ "threads": "פֿעדעם"
 }

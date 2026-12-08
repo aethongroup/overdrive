@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silicon của Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Các bản dựng macOS tồn tại và liên kết đi tới bản phát hành hiện tại, nhưng .dmg chưa được ký, vì vậy Gatekeeper từ chối nó bằng cách nhấp đúp cho đến khi ai đó mở một bản trên máy Mac thực và xác nhận rằng nó chạy. Chưa có ai cả."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Các bản dựng macOS tồn tại và liên kết đi tới bản phát hành hiện tại, nhưng .dmg chưa được ký, vì vậy Gatekeeper từ chối nó bằng cách nhấp đúp cho đến khi ai đó mở một bản trên máy Mac thực và xác nhận rằng nó chạy. Chưa có ai cả.",
+ "Benchmark failed:": "Điểm chuẩn không thành công:",
+ "Clock lock": "Khóa đồng hồ",
+ "Done moving": "Di chuyển xong",
+ "GPU fan control": "Điều khiển quạt GPU",
+ "NVIDIA GPU control": "NVIDIA Điều khiển GPU",
+ "Per-game FPS (PresentMon)": "FPS mỗi trò chơi (PresentMon)",
+ "Per-game FPS stopped:": "FPS mỗi trận đã dừng:",
+ "Power plans": "Kế hoạch điện",
+ "Stop session log": "Dừng nhật ký phiên",
+ "Supported": "Được hỗ trợ",
+ "Testing": "Kiểm tra",
+ "thread": "chủ đề",
+ "threads": "chủ đề"
 }

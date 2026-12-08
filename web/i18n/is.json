@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple sílikon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS smíðar eru til og hlekkurinn fer í núverandi útgáfu, en .dmg er óundirritaður, svo Gatekeeper neitar því með tvísmelli þar til einhver opnar einn á alvöru Mac og staðfestir að hann keyri. Enginn hefur enn."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS smíðar eru til og hlekkurinn fer í núverandi útgáfu, en .dmg er óundirritaður, svo Gatekeeper neitar því með tvísmelli þar til einhver opnar einn á alvöru Mac og staðfestir að hann keyri. Enginn hefur enn.",
+ "Benchmark failed:": "Viðmið mistókst:",
+ "Clock lock": "Klukkulás",
+ "Done moving": "Búinn að flytja",
+ "GPU fan control": "GPU viftustýring",
+ "NVIDIA GPU control": "NVIDIA GPU stjórn",
+ "Per-game FPS (PresentMon)": "FPS í hverjum leik (PresentMon)",
+ "Per-game FPS stopped:": "FPS stöðvuð í hverjum leik:",
+ "Power plans": "Virkjunaráætlanir",
+ "Stop session log": "Stöðva lotuskrá",
+ "Supported": "Stuðningur",
+ "Testing": "Prófanir",
+ "thread": "þráður",
+ "threads": "þræðir"
 }

@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silikon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS binaan wujud dan pautan pergi ke keluaran semasa, tetapi .dmg tidak ditandatangani, jadi Gatekeeper menolaknya dengan klik dua kali sehingga seseorang membukanya pada Mac sebenar dan mengesahkan ia berjalan. Belum ada sesiapa lagi."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS binaan wujud dan pautan pergi ke keluaran semasa, tetapi .dmg tidak ditandatangani, jadi Gatekeeper menolaknya dengan klik dua kali sehingga seseorang membukanya pada Mac sebenar dan mengesahkan ia berjalan. Belum ada sesiapa lagi.",
+ "Benchmark failed:": "Penanda aras gagal:",
+ "Clock lock": "Kunci jam",
+ "Done moving": "Selesai bergerak",
+ "GPU fan control": "Kawalan kipas GPU",
+ "NVIDIA GPU control": "NVIDIA Kawalan GPU",
+ "Per-game FPS (PresentMon)": "FPS setiap permainan (PresentMon)",
+ "Per-game FPS stopped:": "FPS setiap permainan dihentikan:",
+ "Power plans": "Pelan kuasa",
+ "Stop session log": "Hentikan log sesi",
+ "Supported": "Disokong",
+ "Testing": "Menguji",
+ "thread": "benang",
+ "threads": "benang"
 }

@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ऐप्पल सिलिकॉन)",
  "macOS (Intel)": "macOS (इंटेल)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS बिल्ड मौजूद है और लिंक वर्तमान रिलीज़ पर जाता है, लेकिन .dmg अहस्ताक्षरित है, इसलिए गेटकीपर इसे डबल-क्लिक पर तब तक अस्वीकार कर देता है जब तक कि कोई वास्तविक मैक पर इसे नहीं खोलता और पुष्टि नहीं करता कि यह चलता है। अभी तक किसी के पास नहीं है."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS बिल्ड मौजूद है और लिंक वर्तमान रिलीज़ पर जाता है, लेकिन .dmg अहस्ताक्षरित है, इसलिए गेटकीपर इसे डबल-क्लिक पर तब तक अस्वीकार कर देता है जब तक कि कोई वास्तविक मैक पर इसे नहीं खोलता और पुष्टि नहीं करता कि यह चलता है। अभी तक किसी के पास नहीं है.",
+ "Benchmark failed:": "बेंचमार्क विफल:",
+ "Clock lock": "घड़ी का ताला",
+ "Done moving": "चलन पूरा हुआ",
+ "GPU fan control": "जीपीयू प्रशंसक नियंत्रण",
+ "NVIDIA GPU control": "NVIDIA जीपीयू नियंत्रण",
+ "Per-game FPS (PresentMon)": "प्रति-गेम एफपीएस (PresentMon)",
+ "Per-game FPS stopped:": "प्रति गेम एफपीएस बंद कर दिया गया:",
+ "Power plans": "बिजली योजनाएं",
+ "Stop session log": "सत्र लॉग रोकें",
+ "Supported": "का समर्थन किया",
+ "Testing": "परीक्षण",
+ "thread": "धागा",
+ "threads": "धागे"
 }

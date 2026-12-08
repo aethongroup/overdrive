@@ -8,6 +8,7 @@ permissions:
 jobs:
   rate:
     runs-on: windows-latest
+    permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +92,8 @@ jobs:
           Runs 'store' $store 20
           $crashes = (Select-String -Path out/rate.txt -Pattern 'exit=-1073741819' -ErrorAction SilentlyContinue).Count
           W "TOTAL crashes (0xC0000005): $crashes"
-      - uses: actions/upload-artifact@v4
+      - name: Keep the evidence where a person can open it
         if: always()
-        with: { name: win-installer-rate, path: out }
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh win-installer-rate 'out'

@@ -73,5 +73,16 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS yubaka irahari kandi ihuriro rijya kurekurwa kurubu, ariko .dmg ntabwo yashyizweho umukono, nuko Umuzamu arabyanga gukanda kabiri kugeza igihe umuntu afunguye imwe kuri Mac nyayo akemeza ko ikora. Nta muntu n'umwe."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS yubaka irahari kandi ihuriro rijya kurekurwa kurubu, ariko .dmg ntabwo yashyizweho umukono, nuko Umuzamu arabyanga gukanda kabiri kugeza igihe umuntu afunguye imwe kuri Mac nyayo akemeza ko ikora. Nta muntu n'umwe.",
+ "Benchmark failed:": "Ibipimo byatsinzwe:",
+ "Clock lock": "Gufunga isaha",
+ "Done moving": "Byakozwe",
+ "GPU fan control": "Kugenzura abafana ba GPU",
+ "Per-game FPS stopped:": "Kuri buri mukino FPS yarahagaze:",
+ "Power plans": "Gahunda z'ingufu",
+ "Stop session log": "Hagarika icyiciro",
+ "Supported": "Gushyigikirwa",
+ "Testing": "Kwipimisha",
+ "thread": "urudodo",
+ "threads": "insanganyamatsiko"
 }

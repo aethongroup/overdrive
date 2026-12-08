@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple սիլիկոն)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS build-ները գոյություն ունեն, և հղումը գնում է ընթացիկ թողարկմանը, բայց .dmg-ն ստորագրված չէ, ուստի Gatekeeper-ը մերժում է այն կրկնակի սեղմումով, մինչև ինչ-որ մեկը բացում է մեկը իրական Mac-ում և հաստատում, որ այն աշխատում է: Ոչ ոք դեռ չի ստացել։"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS build-ները գոյություն ունեն, և հղումը գնում է ընթացիկ թողարկմանը, բայց .dmg-ն ստորագրված չէ, ուստի Gatekeeper-ը մերժում է այն կրկնակի սեղմումով, մինչև ինչ-որ մեկը բացում է մեկը իրական Mac-ում և հաստատում, որ այն աշխատում է: Ոչ ոք դեռ չի ստացել։",
+ "Benchmark failed:": "Հենանիշը ձախողվեց.",
+ "Clock lock": "Ժամացույցի կողպեք",
+ "Done moving": "Շարժումն ավարտված է",
+ "GPU fan control": "GPU օդափոխիչի կառավարում",
+ "NVIDIA GPU control": "NVIDIA GPU կառավարում",
+ "Per-game FPS (PresentMon)": "FPS յուրաքանչյուր խաղի համար (PresentMon)",
+ "Per-game FPS stopped:": "Մեկ խաղի FPS-ն դադարեցվել է՝",
+ "Power plans": "Էլեկտրաէներգիայի պլաններ",
+ "Stop session log": "Դադարեցնել նիստերի մատյանը",
+ "Supported": "Աջակցված է",
+ "Testing": "Փորձարկում",
+ "thread": "թել",
+ "threads": "թելեր"
 }

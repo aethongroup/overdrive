@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ვაშლის სილიკონი)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds არსებობს და ბმული მიდის მიმდინარე გამოშვებაზე, მაგრამ .dmg ხელმოუწერელია, ამიტომ Gatekeeper უარს ამბობს ორჯერ დაწკაპუნებით, სანამ ვინმე არ გახსნის ერთს რეალურ Mac-ზე და არ დაადასტურებს, რომ ის მუშაობს. ჯერ არავის."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds არსებობს და ბმული მიდის მიმდინარე გამოშვებაზე, მაგრამ .dmg ხელმოუწერელია, ამიტომ Gatekeeper უარს ამბობს ორჯერ დაწკაპუნებით, სანამ ვინმე არ გახსნის ერთს რეალურ Mac-ზე და არ დაადასტურებს, რომ ის მუშაობს. ჯერ არავის.",
+ "Benchmark failed:": "საორიენტაციო ნიშანი ვერ მოხერხდა:",
+ "Clock lock": "საათის საკეტი",
+ "Done moving": "გადაადგილება დასრულდა",
+ "GPU fan control": "GPU ვენტილატორის კონტროლი",
+ "NVIDIA GPU control": "NVIDIA GPU კონტროლი",
+ "Per-game FPS (PresentMon)": "თითო თამაში FPS (PresentMon)",
+ "Per-game FPS stopped:": "თითო თამაში FPS შეჩერდა:",
+ "Power plans": "დენის გეგმები",
+ "Stop session log": "შეაჩერე სესიის ჟურნალი",
+ "Supported": "მხარდაჭერილი",
+ "Testing": "ტესტირება",
+ "thread": "ძაფი",
+ "threads": "ძაფები"
 }

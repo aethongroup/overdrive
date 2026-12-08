@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silīcijs)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS versijas pastāv, un saite tiek novirzīta uz pašreizējo laidienu, taču .dmg ir neparakstīts, tāpēc Gatekeeper atsakās no tā, veicot dubultklikšķi, līdz kāds to atver īstā Mac datorā un apstiprina, ka tas darbojas. Nevienam vēl nav."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS versijas pastāv, un saite tiek novirzīta uz pašreizējo laidienu, taču .dmg ir neparakstīts, tāpēc Gatekeeper atsakās no tā, veicot dubultklikšķi, līdz kāds to atver īstā Mac datorā un apstiprina, ka tas darbojas. Nevienam vēl nav.",
+ "Benchmark failed:": "Neizdevās etalons:",
+ "Clock lock": "Pulksteņa slēdzene",
+ "Done moving": "Pārvietošanās pabeigta",
+ "GPU fan control": "GPU ventilatora vadība",
+ "NVIDIA GPU control": "NVIDIA GPU vadība",
+ "Per-game FPS (PresentMon)": "Spēles FPS (PresentMon)",
+ "Per-game FPS stopped:": "Spēles FPS apturēta:",
+ "Power plans": "Jaudas plāni",
+ "Stop session log": "Apturēt sesijas žurnālu",
+ "Supported": "Atbalstīts",
+ "Testing": "Testēšana",
+ "thread": "pavediens",
+ "threads": "pavedieni"
 }

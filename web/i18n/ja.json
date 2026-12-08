@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS（アップルシリコン）",
  "macOS (Intel)": "macOS (インテル)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ビルドは存在し、リンクは現在のリリースに移動しますが、.dmg は署名されていないため、誰かが実際の Mac でビルドを開き、実行を確認するまで、Gatekeeper はダブルクリックでビルドを拒否します。まだ誰もやっていません。"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ビルドは存在し、リンクは現在のリリースに移動しますが、.dmg は署名されていないため、誰かが実際の Mac でビルドを開き、実行を確認するまで、Gatekeeper はダブルクリックでビルドを拒否します。まだ誰もやっていません。",
+ "Benchmark failed:": "ベンチマークが失敗しました:",
+ "Clock lock": "時計ロック",
+ "Done moving": "移動完了",
+ "GPU fan control": "GPUファン制御",
+ "NVIDIA GPU control": "NVIDIA GPU制御",
+ "Per-game FPS (PresentMon)": "ゲームごとの FPS (PresentMon)",
+ "Per-game FPS stopped:": "ゲームごとの FPS が停止されました:",
+ "Power plans": "電源プラン",
+ "Stop session log": "セッションログの停止",
+ "Supported": "サポートされています",
+ "Testing": "テスト",
+ "thread": "糸",
+ "threads": "スレッド"
 }

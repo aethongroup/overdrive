@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ஆப்பிள் சிலிக்கான்)",
  "macOS (Intel)": "macOS (இன்டெல்)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS பில்ட்கள் உள்ளன மற்றும் தற்போதைய வெளியீட்டிற்கு இணைப்பு செல்கிறது, ஆனால் .dmg கையொப்பமிடப்படவில்லை, எனவே உண்மையான மேக்கில் யாராவது ஒன்றைத் திறந்து அது இயங்குவதை உறுதிப்படுத்தும் வரை கேட்கீப்பர் அதை இருமுறை கிளிக் செய்வதன் மூலம் மறுக்கிறார். இதுவரை யாரும் இல்லை."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS பில்ட்கள் உள்ளன மற்றும் தற்போதைய வெளியீட்டிற்கு இணைப்பு செல்கிறது, ஆனால் .dmg கையொப்பமிடப்படவில்லை, எனவே உண்மையான மேக்கில் யாராவது ஒன்றைத் திறந்து அது இயங்குவதை உறுதிப்படுத்தும் வரை கேட்கீப்பர் அதை இருமுறை கிளிக் செய்வதன் மூலம் மறுக்கிறார். இதுவரை யாரும் இல்லை.",
+ "Benchmark failed:": "பெஞ்ச்மார்க் தோல்வி:",
+ "Clock lock": "கடிகார பூட்டு",
+ "Done moving": "நகர்த்த முடிந்தது",
+ "GPU fan control": "GPU விசிறி கட்டுப்பாடு",
+ "NVIDIA GPU control": "NVIDIA GPU கட்டுப்பாடு",
+ "Per-game FPS (PresentMon)": "ஒவ்வொரு விளையாட்டுக்கும் FPS (PresentMon)",
+ "Per-game FPS stopped:": "ஒவ்வொரு விளையாட்டுக்கும் FPS நிறுத்தப்பட்டது:",
+ "Power plans": "சக்தி திட்டங்கள்",
+ "Stop session log": "அமர்வு பதிவு நிறுத்து",
+ "Supported": "ஆதரிக்கப்பட்டது",
+ "Testing": "சோதனை",
+ "thread": "நூல்",
+ "threads": "நூல்கள்"
 }

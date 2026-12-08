@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Zgradbe macOS obstajajo in povezava vodi do trenutne izdaje, vendar je .dmg nepodpisan, zato ga Gatekeeper zavrne z dvojnim klikom, dokler ga nekdo ne odpre na pravem Macu in potrdi, da deluje. Nihče še ni."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Zgradbe macOS obstajajo in povezava vodi do trenutne izdaje, vendar je .dmg nepodpisan, zato ga Gatekeeper zavrne z dvojnim klikom, dokler ga nekdo ne odpre na pravem Macu in potrdi, da deluje. Nihče še ni.",
+ "Benchmark failed:": "Primerjava ni uspela:",
+ "Clock lock": "Zaklepanje ure",
+ "Done moving": "Konec premikanja",
+ "GPU fan control": "Nadzor ventilatorja GPU",
+ "NVIDIA GPU control": "NVIDIA GPE nadzor",
+ "Per-game FPS (PresentMon)": "FPS na igro (PresentMon)",
+ "Per-game FPS stopped:": "Ustavljen FPS na igro:",
+ "Power plans": "Načrti napajanja",
+ "Stop session log": "Ustavi dnevnik seje",
+ "Supported": "Podprto",
+ "Testing": "Testiranje",
+ "thread": "nit",
+ "threads": "niti"
 }

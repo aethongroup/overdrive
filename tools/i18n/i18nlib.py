@@ -188,15 +188,10 @@ def android_universe(tables):
 DESKTOP_HTML = os.path.join(ROOT, "src", "ui", "index.html")
 
 
-def desktop_dom_strings():
-    """The strings the desktop engine will translate: text nodes and the attributes it rewrites.
-
-    The desktop has no English table - i18n.js translates whatever text is on the page - so a
-    string that was never added to i18n-data.js renders in English in every language. Reading
-    the page is the only way to see it.
-    """
+def _html_strings(path):
+    """Text nodes and the attributes the engines rewrite, read off a page."""
     import html as htmlmod
-    text = open(DESKTOP_HTML, encoding="utf-8").read()
+    text = open(path, encoding="utf-8").read()
     text = re.sub(r"<script.*?</script>", "", text, flags=re.S)
     text = re.sub(r"<style.*?</style>", "", text, flags=re.S)
     found = re.findall(r">([^<>]+)<", text) + re.findall(r'(?:title|placeholder|aria-label|alt)="([^"]+)"', text)
@@ -209,9 +204,85 @@ def desktop_dom_strings():
     return out
 
 
+def desktop_dom_strings():
+    """The strings the desktop engine will translate: text nodes and the attributes it rewrites.
+
+    The desktop has no English table - i18n.js translates whatever text is on the page - so a
+    string that was never added to i18n-data.js renders in English in every language. Reading
+    the page is the only way to see it.
+    """
+    return _html_strings(DESKTOP_HTML)
+
+
+WEB_HTML = os.path.join(ROOT, "web", "index.html")
+
+
+def web_dom_strings():
+    """The strings the site's page shows, which the web gate never read.
+
+    asked_web() asked only whether every language carries every key of en.json. That is coverage of the table, not
+    coverage of the page: a string on the page that nobody added to en.json renders English in all 97 languages and
+    the gate stays green, which is the same blind spot the Android helper calls had. The page is read here so a
+    string on it has to be in the English table before any language can be asked for it.
+    """
+    return _html_strings(WEB_HTML)
+
+
+DESKTOP_UI_DIR = os.path.join(ROOT, "src", "ui")
+JS_SKIP = ("i18n-data.js", "i18n.js")
+
+
+def _plain(s):
+    """A literal that can be looked up as it stands: no interpolation, no CSS, no number-only label.
+
+    The engine normalises whitespace before it looks a string up, so the key is the trimmed text: ' thread' and
+    'threads' are looked up as 'thread' and 'threads'. A value assigned as text that is really a style ('var(--ok)',
+    a hex colour) is not a word anyone reads and is left out.
+    """
+    if not s:
+        return False
+    s = s.strip()
+    if not s or "${" in s or "{" in s or "}" in s:
+        return False
+    if re.match(r"(var\(|#[0-9a-fA-F]{3,8}$|rgba?\()", s):
+        return False
+    if not re.search(r"[A-Za-z]{2}", s):
+        return False
+    return True
+
+
+def desktop_js_strings():
+    """Visible text the desktop sets from JavaScript, which reading index.html cannot see.
+
+    The desktop engine translates whatever text reaches the DOM, so a label assigned in app.js is translated at
+    runtime - but only when the dictionary already carries it. The gate read the page and nothing else, so the
+    labels the app builds itself were in no table in any language: "No GPU detected", "Clock lock", "Power plans",
+    "Per-game FPS stopped:" and the capability list the Control tab draws all read English in all 97 languages while
+    the gate stayed green. This reads the literals the app assigns as text, the first element of the label arrays it
+    renders, and both sides of the short ternaries it picks a word from.
+    """
+    out = set()
+    for f in sorted(os.listdir(DESKTOP_UI_DIR)):
+        if not f.endswith(".js") or f in JS_SKIP:
+            continue
+        text = open(os.path.join(DESKTOP_UI_DIR, f), encoding="utf-8").read()
+        text = re.sub(r"^\s*//[^\n]*", "", text, flags=re.M)
+        for m in re.finditer(r"""(?:textContent|innerText)\s*=\s*(['"`])((?:[^'"`\\]|\\.)*?)\1""", text):
+            if _plain(m.group(2)):
+                out.add(m.group(2).strip())
+        for m in re.finditer(r"\[\s*['\"]([A-Z][^'\"]{2,})['\"]\s*,", text):
+            if _plain(m.group(1)):
+                out.add(m.group(1).strip())
+        for m in re.finditer(r"\?\s*['\"]([^'\"]{2,})['\"]\s*:\s*['\"]([^'\"]{2,})['\"]", text):
+            for g in (m.group(1), m.group(2)):
+                if _plain(g):
+                    out.add(g.strip())
+    return out
+
+
 def desktop_universe(tables):
     """Every key any table carries, plus every string the page itself shows."""
-    keys = set(desktop_dom_strings())
+    keys = set(desktop_dom_strings()) | set(desktop_js_strings())
     for t in tables.values():
         keys |= set(t)
     return sorted(keys)

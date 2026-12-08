@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Applen silikoni)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS-koontiversioita on olemassa ja linkki menee nykyiseen julkaisuun, mutta .dmg on allekirjoittamaton, joten Gatekeeper kieltäytyy siitä kaksoisnapsauttamalla, kunnes joku avaa sellaisen oikealla Macilla ja vahvistaa sen toimivan. Kukaan ei ole vielä tehnyt."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS-koontiversioita on olemassa ja linkki menee nykyiseen julkaisuun, mutta .dmg on allekirjoittamaton, joten Gatekeeper kieltäytyy siitä kaksoisnapsauttamalla, kunnes joku avaa sellaisen oikealla Macilla ja vahvistaa sen toimivan. Kukaan ei ole vielä tehnyt.",
+ "Benchmark failed:": "Vertailu epäonnistui:",
+ "Clock lock": "Kellon lukko",
+ "Done moving": "Muutto tehty",
+ "GPU fan control": "GPU-tuulettimen ohjaus",
+ "NVIDIA GPU control": "NVIDIA GPU-ohjaus",
+ "Per-game FPS (PresentMon)": "Pelikohtainen FPS (PresentMon)",
+ "Per-game FPS stopped:": "Pelikohtainen FPS pysäytetty:",
+ "Power plans": "Voimasuunnitelmat",
+ "Stop session log": "Pysäytä istuntoloki",
+ "Supported": "Tuettu",
+ "Testing": "Testaus",
+ "thread": "kierre",
+ "threads": "langat"
 }

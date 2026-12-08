@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ඇපල් සිලිකන්)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ගොඩනැගීම් පවතින අතර සබැඳිය වත්මන් නිකුතුවට යයි, නමුත් .dmg අත්සන් කර නැත, එබැවින් යමෙකු සැබෑ මැක් එකක එකක් විවෘත කර එය ක්‍රියාත්මක වන බව තහවුරු කරන තෙක් ද්වාර-ක්ලික් කිරීමකින් ගේට්කීපර් එය ප්‍රතික්ෂේප කරයි. තවම කවුරුවත් නැහැ."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ගොඩනැගීම් පවතින අතර සබැඳිය වත්මන් නිකුතුවට යයි, නමුත් .dmg අත්සන් කර නැත, එබැවින් යමෙකු සැබෑ මැක් එකක එකක් විවෘත කර එය ක්‍රියාත්මක වන බව තහවුරු කරන තෙක් ද්වාර-ක්ලික් කිරීමකින් ගේට්කීපර් එය ප්‍රතික්ෂේප කරයි. තවම කවුරුවත් නැහැ.",
+ "Benchmark failed:": "මිණුම් ලකුණ අසාර්ථක විය:",
+ "Clock lock": "ඔරලෝසු අගුල",
+ "Done moving": "චලනය කර අවසන්",
+ "GPU fan control": "GPU පංකා පාලනය",
+ "NVIDIA GPU control": "NVIDIA GPU පාලනය",
+ "Per-game FPS (PresentMon)": "එක් ක්‍රීඩාවකට FPS (PresentMon)",
+ "Per-game FPS stopped:": "එක් ක්‍රීඩාවකට FPS නැවැත්තුවා:",
+ "Power plans": "බල සැලසුම්",
+ "Stop session log": "සැසි ලොගය නවත්වන්න",
+ "Supported": "සහාය දුන්නා",
+ "Testing": "පරීක්ෂා කිරීම",
+ "thread": "නූල්",
+ "threads": "නූල්"
 }

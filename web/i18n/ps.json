@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (د اپل سیلیکون)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS جوړونه شتون لري او لینک اوسني ریلیز ته ځي ، مګر .dmg لاسلیک شوی نه دی ، نو ګیټ کیپر دا په دوه ځله کلیک کولو انکار کوي تر هغه چې څوک په ریښتیني میک کې یو خلاص کړي او تایید یې کړي چې دا چلیږي. هیڅوک لا تر اوسه ندي."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS جوړونه شتون لري او لینک اوسني ریلیز ته ځي ، مګر .dmg لاسلیک شوی نه دی ، نو ګیټ کیپر دا په دوه ځله کلیک کولو انکار کوي تر هغه چې څوک په ریښتیني میک کې یو خلاص کړي او تایید یې کړي چې دا چلیږي. هیڅوک لا تر اوسه ندي.",
+ "Benchmark failed:": "بنچمارک ناکام شو:",
+ "Clock lock": "د ساعت قلف",
+ "Done moving": "حرکت وکړ",
+ "GPU fan control": "د GPU فین کنټرول",
+ "NVIDIA GPU control": "NVIDIA GPU کنټرول",
+ "Per-game FPS (PresentMon)": "د هرې لوبې FPS (PresentMon)",
+ "Per-game FPS stopped:": "د هرې لوبې FPS ودرول:",
+ "Power plans": "د بریښنا پلانونه",
+ "Stop session log": "د سیشن لاګ بند کړئ",
+ "Supported": "ملاتړ شوی",
+ "Testing": "ازموینه",
+ "thread": "تار",
+ "threads": "تارونه"
 }

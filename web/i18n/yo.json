@@ -73,5 +73,17 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (ohun alumọni Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS kọ tẹlẹ ati ọna asopọ lọ si itusilẹ lọwọlọwọ, ṣugbọn .dmg ko forukọsilẹ, nitorinaa Olutọju Ẹnu kọ ọ lori titẹ lẹẹmeji titi ẹnikan yoo ṣii ọkan lori Mac gidi ati jẹrisi pe o nṣiṣẹ. Ko si eniti o ni sibẹsibẹ."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS kọ tẹlẹ ati ọna asopọ lọ si itusilẹ lọwọlọwọ, ṣugbọn .dmg ko forukọsilẹ, nitorinaa Olutọju Ẹnu kọ ọ lori titẹ lẹẹmeji titi ẹnikan yoo ṣii ọkan lori Mac gidi ati jẹrisi pe o nṣiṣẹ. Ko si eniti o ni sibẹsibẹ.",
+ "Benchmark failed:": "Aṣepari kuna:",
+ "Clock lock": "Titiipa aago",
+ "Done moving": "Ti pari gbigbe",
+ "GPU fan control": "GPU àìpẹ Iṣakoso",
+ "Per-game FPS (PresentMon)": "FPS-ere-kọọkan (PresentMon)",
+ "Per-game FPS stopped:": "Fun-ere FPS duro:",
+ "Power plans": "Awọn eto agbara",
+ "Stop session log": "Duro igba log",
+ "Supported": "Atilẹyin",
+ "Testing": "Idanwo",
+ "thread": "okùn",
+ "threads": "awon okun"
 }

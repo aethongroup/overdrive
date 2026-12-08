@@ -73,5 +73,17 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ukwakha kukho kwaye ikhonkco liya kukhupho lwangoku, kodwa i-.dmg ayisayinwanga, ngoko ke uMgcini-sango uyala ngokucofa kabini de umntu avule enye kwi-Mac yokwenyani kwaye aqinisekise ukuba iyasebenza. Akukho mntu okwangoku."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS ukwakha kukho kwaye ikhonkco liya kukhupho lwangoku, kodwa i-.dmg ayisayinwanga, ngoko ke uMgcini-sango uyala ngokucofa kabini de umntu avule enye kwi-Mac yokwenyani kwaye aqinisekise ukuba iyasebenza. Akukho mntu okwangoku.",
+ "Benchmark failed:": "Umlinganiselo awuphumelelanga:",
+ "Clock lock": "Isitshixo sewotshi",
+ "Done moving": "Ugqibile ukuhambisa",
+ "GPU fan control": "Ulawulo lwabalandeli beGPU",
+ "NVIDIA GPU control": "NVIDIA GPU ulawulo",
+ "Per-game FPS stopped:": "I-FPS yomdlalo ngamnye iyekile:",
+ "Power plans": "Izicwangciso zamandla",
+ "Stop session log": "Misa ilog yeseshoni",
+ "Supported": "Ixhasiwe",
+ "Testing": "Uvavanyo",
+ "thread": "umsonto",
+ "threads": "imisonto"
 }

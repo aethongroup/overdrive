@@ -73,5 +73,18 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS（蘋果晶片）",
  "macOS (Intel)": "macOS（英特爾）",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS 版本存在，連結指向當前版本，但 .dmg 未簽名，因此 Gatekeeper 在雙擊時拒絕它，直到有人在真正的 Mac 上打開一個並確認它運行。還沒有人。"
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS 版本存在，連結指向當前版本，但 .dmg 未簽名，因此 Gatekeeper 在雙擊時拒絕它，直到有人在真正的 Mac 上打開一個並確認它運行。還沒有人。",
+ "Benchmark failed:": "基準測試失敗：",
+ "Clock lock": "時鐘鎖",
+ "Done moving": "搬家完畢",
+ "GPU fan control": "GPU風扇控制",
+ "NVIDIA GPU control": "NVIDIA GPU控制",
+ "Per-game FPS (PresentMon)": "每場遊戲 FPS (PresentMon)",
+ "Per-game FPS stopped:": "每場遊戲 FPS 停止：",
+ "Power plans": "電源計劃",
+ "Stop session log": "停止會話日誌",
+ "Supported": "支援",
+ "Testing": "測試",
+ "thread": "線",
+ "threads": "執行緒"
 }

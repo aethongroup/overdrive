@@ -73,5 +73,16 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Umiiral ang mga build ng macOS at napupunta ang link sa kasalukuyang release, ngunit hindi napirmahan ang .dmg, kaya tinanggihan ito ng Gatekeeper sa isang double-click hanggang sa may magbukas ng isa sa isang tunay na Mac at kumpirmahin na tumatakbo ito. Wala pang tao."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Umiiral ang mga build ng macOS at napupunta ang link sa kasalukuyang release, ngunit hindi napirmahan ang .dmg, kaya tinanggihan ito ng Gatekeeper sa isang double-click hanggang sa may magbukas ng isa sa isang tunay na Mac at kumpirmahin na tumatakbo ito. Wala pang tao.",
+ "Benchmark failed:": "Nabigo ang benchmark:",
+ "Clock lock": "Lock ng orasan",
+ "Done moving": "Tapos na gumalaw",
+ "GPU fan control": "Kontrol ng fan ng GPU",
+ "NVIDIA GPU control": "NVIDIA kontrol ng GPU",
+ "Per-game FPS stopped:": "Huminto ang FPS sa bawat laro:",
+ "Power plans": "Mga plano sa kapangyarihan",
+ "Stop session log": "Ihinto ang log ng session",
+ "Supported": "Sinusuportahan",
+ "Testing": "Pagsubok",
+ "threads": "mga thread"
 }
