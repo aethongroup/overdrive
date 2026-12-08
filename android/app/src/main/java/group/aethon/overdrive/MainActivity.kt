@@ -422,9 +422,13 @@ class MainActivity : Activity() {
         shell.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
         for ((id, label) in Tabs.ORDER) {
             val b = Button(this); b.text = tr(label).uppercase(); b.isAllCaps = false
+            // Android gives a Button an 88dp minimum width, which made seven tabs much wider than their words: the bar
+            // scrolled, Games and Permissions sat off the right edge, and the emulator could not find them at all. A
+            // tab is as wide as its label here, so all seven are on screen and nothing is hidden behind a swipe.
+            b.minWidth = 0; b.minimumWidth = 0
             b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 10f; b.letterSpacing = 0.08f
             val lp = LinearLayout.LayoutParams(-2, dp(34)); lp.setMargins(0, 0, dp(6), 0); b.layoutParams = lp
-            b.setPadding(dp(10), 0, dp(10), 0)
+            b.setPadding(dp(7), 0, dp(7), 0)
             b.setOnClickListener { showTab(id) }
             tabBar!!.addView(b); tabButtons[id] = b
         }

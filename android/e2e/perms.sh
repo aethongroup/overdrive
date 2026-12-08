@@ -256,13 +256,17 @@ if has_text "select a home app"; then
   focus_app || fail "the app was not in front after the home-app chooser ($(front) / $(screen_texts))"
 fi
 sleep 2
-if tap_text "profiles" >/dev/null; then
+if tap_tab "profiles" >/dev/null; then
   sleep 2; dump
   if has_text "not built on the phone yet"; then fail "the Profiles tab still says it is not built: $(screen_texts)"; fi
   if has_text "new profile"; then note "the Profiles tab has its own editor (style, refresh, overlay, save)"
   else fail "the Profiles tab has no profile editor: $(screen_texts)"; fi
 else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
-if tap_text "games" >/dev/null; then
+# A tab can sit off the right edge of a scrolling bar. Swipe the bar once and look again before calling it missing.
+tap_tab(){ tap_text "$1" >/dev/null && return 0
+  adb shell input swipe 600 240 200 240 250; sleep 1
+  tap_text "$1" >/dev/null; }
+if tap_tab "games" >/dev/null; then
   sleep 2; dump
   front_has "group.aethon.overdrive" || fail "the Games tab tap did not stay in the app ($(front) / $(screen_texts))"
   if has_text "not built on the phone yet"; then fail "the Games tab still says it is not built: $(screen_texts)"; fi
