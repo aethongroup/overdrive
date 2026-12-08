@@ -14,6 +14,7 @@ OUT=$PWD/out/perms; mkdir -p $OUT
 LOG=$OUT/perms.txt; PROB=$OUT/problems.txt; NOTES=$OUT/notes.txt
 : > "$LOG"; : > "$PROB"; : > "$NOTES"
 note(){ echo "$1" | tee -a "$LOG"; }
+anr_dismissed=0
 # A failure prints the focused window and the words that were on screen: a missing row and a dialog over the app
 # look the same in a message that only says "not found", and that cost this harness two runs today.
 fail(){ echo "FAIL: $1 | screen: $(front) | on screen: $(screen_texts)" | tee -a "$LOG"; echo "$1" >> "$PROB"; }
@@ -92,6 +93,13 @@ anr_guard(){ dump
   if has_text "isn't responding"; then
     if has_id aerr_wait; then tap_id aerr_wait >/dev/null; else adb shell input keyevent KEYCODE_BACK; fi
     note_only "dismissed an emulator 'isn't responding' dialog ($(front))"
+    anr_dismissed=$((anr_dismissed+1))
+    # Once the emulator's own System UI is stuck it stays stuck: on 8 Dec it took the notification dialog, the usage
+    # screen and the overlay screen with it, and the run recorded three app failures for a phone that never answered.
+    # One dismissal is the emulator hiccuping; the second means nothing measured after this is about the app.
+    if [ "$anr_dismissed" -ge 2 ]; then
+      void_run "the emulator's System UI is not responding, so nothing in this run is about the app"
+    fi
     sleep 2
   fi
 }
