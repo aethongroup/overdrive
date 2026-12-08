@@ -271,6 +271,11 @@ adb shell input keyevent KEYCODE_BACK; sleep 2
 # fine. Put the app in front by name instead of pressing back and hoping.
 focus_app || void_run "the app was not in front for the tabs step"
 sleep 2
+# Every destination has to be on screen at once. A tab behind an unmarked swipe is a tab the user does not have, and
+# this is the check that would have caught Games and Permissions sitting past the right edge for two runs.
+dump; missing=""
+for t in monitor control "fps overlay" benchmark profiles games permissions; do has_text "$t" || missing="$missing $t"; done
+[ -n "$missing" ] && fail "the tab bar does not show all seven tabs; missing:$missing"
 if tap_tab "profiles" >/dev/null; then
   sleep 2; dump
   if has_text "not built on the phone yet"; then fail "the Profiles tab still says it is not built: $(screen_texts)"; fi

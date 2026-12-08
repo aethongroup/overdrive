@@ -398,26 +398,34 @@ class MainActivity : Activity() {
             mono(v, 10f, MUTE); v.letterSpacing = 0.1f; head.addView(v)
         }
         head.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
-        tabBar = LinearLayout(this); tabBar!!.orientation = LinearLayout.HORIZONTAL
-        val barScroll = android.widget.HorizontalScrollView(this); barScroll.isHorizontalScrollBarEnabled = false
-        barScroll.addView(tabBar)
-        head.addView(barScroll)
+        // Seven tabs, all of them on screen, no swipe. The bar used to scroll and the last two sat past the right
+        // edge, where uiautomator could not even find them: a destination behind an unmarked swipe is a destination
+        // the user does not have. Two weighted rows fit any language; the labels shrink to fit instead of being cut.
+        tabBar = LinearLayout(this); tabBar!!.orientation = LinearLayout.VERTICAL
+        for (row in Tabs.ORDER.chunked(4)) {
+            val r = LinearLayout(this); r.orientation = LinearLayout.HORIZONTAL
+            for ((id, label) in row) {
+                val b = Button(this); b.text = tr(label).uppercase(); b.isAllCaps = false
+                b.minWidth = 0; b.minimumWidth = 0
+                b.typeface = Typeface.create(MONO, Typeface.BOLD)
+                b.letterSpacing = 0.04f
+                b.isSingleLine = true
+                b.setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+                b.setPadding(dp(4), 0, dp(4), 0)
+                val lp = LinearLayout.LayoutParams(0, dp(32), 1f); lp.setMargins(0, 0, dp(6), dp(4)); b.layoutParams = lp
+                b.setOnClickListener { showTab(id) }
+                r.addView(b); tabButtons[id] = b
+            }
+            // an empty cell keeps the second row's columns under the first row's
+            while (r.childCount < 4) r.addView(View(this), LinearLayout.LayoutParams(0, dp(32), 1f))
+            tabBar!!.addView(r)
+        }
+        head.addView(tabBar)
         shell.addView(head)
         val contentArea = android.widget.FrameLayout(this)
         content = contentArea
         shell.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
         for ((id, label) in Tabs.ORDER) {
-            val b = Button(this); b.text = tr(label).uppercase(); b.isAllCaps = false
-            // Android gives a Button an 88dp minimum width, which made seven tabs much wider than their words: the bar
-            // scrolled, Games and Permissions sat off the right edge, and the emulator could not find them at all. A
-            // tab is as wide as its label here, so all seven are on screen and nothing is hidden behind a swipe.
-            b.minWidth = 0; b.minimumWidth = 0
-            b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 10f; b.letterSpacing = 0.08f
-            val lp = LinearLayout.LayoutParams(-2, dp(34)); lp.setMargins(0, 0, dp(6), 0); b.layoutParams = lp
-            b.setPadding(dp(7), 0, dp(7), 0)
-            b.setOnClickListener { showTab(id) }
-            tabBar!!.addView(b); tabButtons[id] = b
-        }
         showTab("mon")
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
         // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
