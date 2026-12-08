@@ -3,10 +3,13 @@
  ".apk": ".apk",
  ".deb package": ".deb package",
  ".dmg": ".dmg",
+ ".dmg package": ".dmg 패키지",
  "58 overlay styles": "58가지 오버레이 스타일",
  "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "시스템이 보고할 수 없는 값은 \"해당 사항 없음\"으로 표시되며 추측이 아닙니다. GPU 팬 제어는 지원되지 않습니다. 설치 프로그램은 코드 서명되지 않습니다. Windows SmartScreen는 경고할 수 있습니다(\"추가 정보\"를 누른 다음 \"어쨌든 실행\"). macOS에서는 앱을 마우스 오른쪽 버튼으로 클릭하고 처음으로 열기를 선택합니다. 게임별 FPS는 모든 GPU에서 테스트되지 않았습니다.",
+ "APK package": "APK package",
  "All releases": "모든 릴리스",
  "Android": "기계적 인조 인간",
+ "Android (phone)": "Android (phone)",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "에뮬레이터에서 실행되는 Android 앱(실제 휴대폰에는 자체 칩과 센서가 표시됨)",
  "AppImage": "AppImage",
  "Assign a power profile to a game and it applies when the game starts.": "게임에 전원 프로필을 할당하면 게임이 시작될 때 적용됩니다.",
@@ -57,6 +60,7 @@
  "See the releases page for downloads.": "다운로드하려면 릴리스 페이지를 참조하세요.",
  "Session logs": "세션 로그",
  "Source and releases": "소스 및 릴리스",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "서명되지 않은 빌드: macOS는 더블클릭을 차단합니다. REDLINE을 마우스 오른쪽 버튼으로 클릭하고 열기를 선택한 다음 다시 열기를 선택합니다.",
  "What works on each system": "각 시스템에서 작동하는 것",
  "What you get": "당신이 얻는 것",
  "Windows": "윈도우",
@@ -65,9 +69,9 @@
  "Yes on X11, limited on Wayland": "X11에서는 예, Wayland에서는 제한됨",
  "Yes, over other apps with permission": "예, 권한이 있는 다른 앱보다",
  "Yes, with PresentMon (bundled)": "예, PresentMon 포함(번들)",
+ "by DATUM": "DATUM 제공",
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS(애플 실리콘)",
  "macOS (Intel)": "macOS (인텔)",
- "by DATUM": "DATUM 제공",
- "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "서명되지 않은 빌드: macOS는 더블클릭을 차단합니다. REDLINE을 마우스 오른쪽 버튼으로 클릭하고 열기를 선택한 다음 다시 열기를 선택합니다."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS 빌드가 존재하고 링크는 현재 릴리스로 이동하지만 .dmg는 서명되지 않았으므로 Gatekeeper는 누군가 실제 Mac에서 빌드를 열고 실행을 확인할 때까지 두 번 클릭하여 이를 거부합니다. 아직 아무도 없습니다."
 }

@@ -3,10 +3,13 @@
  ".apk": ".apk",
  ".deb package": ".deb package",
  ".dmg": ".dmg",
+ ".dmg package": ".dmg package",
  "58 overlay styles": "58 overlay masitaera",
  "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Kukosha kwehurongwa husingagone kutaura hunoratidza \"n/a\", kusambofungidzira. GPU fan control haitsigirwe. Vanoisa havana kusaina kodhi: Windows SmartScreen inogona kunyevera (\"More info\", wozoti \"Mhanya zvakadaro\"). Pa macOS, tinya-kurudyi app uye sarudza Vhura kekutanga. Per-mutambo FPS haina kuedzwa paGPU yega yega.",
+ "APK package": "APK package",
  "All releases": "Zvese zvinoburitswa",
  "Android": "Android",
+ "Android (phone)": "Android (phone)",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Android app, inomhanya pane emulator (foni chaiyo inoratidza yayo chip uye sensors).",
  "AppImage": "AppImage",
  "Assign a power profile to a game and it applies when the game starts.": "Ipa mbiri yesimba kumutambo uye inoshanda kana mutambo watanga.",
@@ -57,6 +60,7 @@
  "See the releases page for downloads.": "Ona peji yekuburitsa kuti utore.",
  "Session logs": "Session logs",
  "Source and releases": "Kwakabva uye kuburitswa",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Kuvaka kusina kusaina: macOS inovhara kudzvanya kaviri. Tinya-kurudyi REDLINE, sarudza Vhura, wozovhura zvakare.",
  "What works on each system": "Chii chinoshanda pane imwe neimwe system",
  "What you get": "Zvaunowana",
  "Windows": "Windows",
@@ -65,9 +69,9 @@
  "Yes on X11, limited on Wayland": "Hongu paX11, yakaganhurwa paWayland",
  "Yes, over other apps with permission": "Ehe, pamusoro pemamwe maapplication ane mvumo",
  "Yes, with PresentMon (bundled)": "Ehe, nePresentMon (yakaunganidzwa)",
+ "by DATUM": "kubva ku DATUM",
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "kubva ku DATUM",
- "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Kuvaka kusina kusaina: macOS inovhara kudzvanya kaviri. Tinya-kurudyi REDLINE, sarudza Vhura, wozovhura zvakare."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS inovaka iripo uye chinongedzo chinoenda kune yazvino kuburitswa, asi iyo .dmg haina kusaina, saka Gatekeeper anoramba iyo nekudzvanya-kaviri kusvikira mumwe munhu avhura imwe paMac chaiyo uye asimbisa kuti inomhanya. Hapana asvika."
 }

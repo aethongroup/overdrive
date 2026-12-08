@@ -5545,6 +5545,22 @@
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sn",
+   "key": ".dmg package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "yo",
+   "key": ".dmg package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
   }
  ]
 }

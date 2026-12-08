@@ -3,10 +3,13 @@
  ".apk": ".apk",
  ".deb package": ".deb package",
  ".dmg": ".dmg",
+ ".dmg package": ".dmg pakete",
  "58 overlay styles": "58 mga estilo ng overlay",
  "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "Ang isang halaga na hindi maiuulat ng isang system ay nagpapakita ng \"n/a\", hindi kailanman isang hula. Hindi sinusuportahan ang kontrol ng GPU fan. Ang mga installer ay hindi nilagdaan ng code: Maaaring magbabala ang Windows SmartScreen (\"Higit pang impormasyon\", pagkatapos ay \"Tumakbo pa rin\"). Sa macOS, i-right-click ang app at piliin ang Buksan sa unang pagkakataon. Ang FPS sa bawat laro ay hindi pa nasubok sa bawat GPU.",
+ "APK package": "APK package",
  "All releases": "Lahat ng release",
  "Android": "Android",
+ "Android (phone)": "Android (phone)",
  "Android app, running on an emulator (a real phone shows its own chip and sensors).": "Android app, na tumatakbo sa isang emulator (ang isang tunay na telepono ay nagpapakita ng sarili nitong chip at mga sensor).",
  "AppImage": "AppImage",
  "Assign a power profile to a game and it applies when the game starts.": "Magtalaga ng power profile sa isang laro at nalalapat ito kapag nagsimula ang laro.",
@@ -57,6 +60,7 @@
  "See the releases page for downloads.": "Tingnan ang pahina ng paglabas para sa mga pag-download.",
  "Session logs": "Mga log ng session",
  "Source and releases": "Pinagmulan at mga release",
+ "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Unsigned build: Hinaharangan ng macOS ang isang double-click. I-right-click ang REDLINE, piliin ang Buksan, pagkatapos ay Buksan muli.",
  "What works on each system": "Ano ang gumagana sa bawat sistema",
  "What you get": "Kung ano ang makukuha mo",
  "Windows": "Windows",
@@ -65,9 +69,9 @@
  "Yes on X11, limited on Wayland": "Oo sa X11, limitado sa Wayland",
  "Yes, over other apps with permission": "Oo, sa iba pang mga app na may pahintulot",
  "Yes, with PresentMon (bundled)": "Oo, kasama ang PresentMon (naka-bundle)",
+ "by DATUM": "ng DATUM",
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "by DATUM": "ng DATUM",
- "Unsigned build: macOS blocks a double-click. Right-click REDLINE, choose Open, then Open again.": "Unsigned build: Hinaharangan ng macOS ang isang double-click. I-right-click ang REDLINE, piliin ang Buksan, pagkatapos ay Buksan muli."
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Umiiral ang mga build ng macOS at napupunta ang link sa kasalukuyang release, ngunit hindi napirmahan ang .dmg, kaya tinanggihan ito ng Gatekeeper sa isang double-click hanggang sa may magbukas ng isa sa isang tunay na Mac at kumpirmahin na tumatakbo ito. Wala pang tao."
 }
