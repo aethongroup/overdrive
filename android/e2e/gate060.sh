@@ -48,6 +48,14 @@ to_perms(){ for i in 1 2 3 4 5 6; do adb shell input swipe 540 1700 540 400 150;
 
 echo '== 1. install public 0.5.7 and seed a non-default style'
 adb install -r od057.apk || exit 1
+
+# The app asks for what it needs on its first open - Android's own dialog and its own screens, one after another - so
+# a script that photographs the app must grant those first, or the system's screens stand in front of the app and the
+# picture is of something else. (The prompts themselves are measured in android/e2e/perms.sh.)
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
 shot 00-old-first-launch
 tap_id permission_deny_button; sleep 2   # old build auto-asks notifications; deny so the update can re-ask for real

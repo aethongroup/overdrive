@@ -57,6 +57,14 @@ adb uninstall $PKG >/dev/null 2>&1 || true
 apk=$(ls "$OUT"/REDLINE-android-*-release.apk 2>/dev/null | head -1)
 say "installing $apk"
 adb install -r "$apk" || exit 1
+
+# The app asks for what it needs on its first open - Android's own dialog and its own screens, one after another - so
+# a script that photographs the app must grant those first, or the system's screens stand in front of the app and the
+# picture is of something else. (The prompts themselves are measured in android/e2e/perms.sh.)
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 # Android's own notification dialog covered the app in every frame of the last attempt: the app asks for
 # POST_NOTIFICATIONS on first launch and the system draws that prompt over it, in Arabic, which looks exactly like
 # an app screen in a photograph. Grant it up front so the app's own screen is what gets photographed.

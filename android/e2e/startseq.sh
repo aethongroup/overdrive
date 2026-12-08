@@ -17,6 +17,14 @@ OUT=$PWD/out/startseq; mkdir -p "$OUT"
 note(){ echo "$1" | tee -a "$OUT/startseq.txt"; }
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+
+# The app asks for what it needs on its first open - Android's own dialog and its own screens, one after another - so
+# a script that photographs the app must grant those first, or the system's screens stand in front of the app and the
+# picture is of something else. (The prompts themselves are measured in android/e2e/perms.sh.)
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb logcat -c
 adb shell am force-stop $PKG; sleep 1
