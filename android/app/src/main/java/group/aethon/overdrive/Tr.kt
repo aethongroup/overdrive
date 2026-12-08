@@ -32,7 +32,7 @@ object Tr {
 
     private val AR = mapOf(
         // titles and labels
-        "Battery" to "البطارية", "Processor" to "المعالج", "Memory and storage" to "الذاكرة والتخزين",
+        "Settings" to "الإعدادات", "Battery" to "البطارية", "Processor" to "المعالج", "Memory and storage" to "الذاكرة والتخزين",
         "Network" to "الشبكة", "Display" to "الشاشة", "Foreground app" to "التطبيق في المقدمة", "Permissions" to "الأذونات",
         "Level" to "المستوى", "Health" to "الصحة", "Temperature" to "الحرارة", "Power" to "الطاقة",
         "Current" to "التيار", "Voltage" to "الجهد", "Charging" to "الشحن", "Time to full" to "الوقت حتى الاكتمال",
@@ -4331,7 +4331,7 @@ object Tr {
         "Ethernet" to "Ethernet", "Mobile data" to "Data finday", "Wi-Fi" to "Wifi", "Critical" to "mitsikera", "Light throttling" to "Fandrefesana maivana",
         "Moderate throttling" to "Fampihenana antonony", "Severe throttling" to "Fihenjanana mafy", "REDLINE overlay" to "REDLINE overlay",
         "REDLINE overlay is on" to "REDLINE ny overlay dia mandeha", "Open the app to turn it off" to "Sokafy ny fampiharana hamono azy", "Turn off" to "Vonoy",
-        "Settings" to "Settings",
+        "Settings" to "Fikirana",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Tsy misy fetran'ny herin'ny GPU ny telefaona iray ary tsy misy hidin'ny famantaranandro, ka mijanona eo amin'ny desktop ireo.",
         "Not built on the phone yet." to "Mbola tsy namboarina tamin'ny finday.", "Language" to "Fiteny"
     
