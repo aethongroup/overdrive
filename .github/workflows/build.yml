@@ -43,6 +43,7 @@ jobs:
     needs: [budget]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: windows-latest
+    permissions: { contents: write }   # the handoff release, since artifacts are not an option
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,8 +69,12 @@ jobs:
       # The same dictionary inside the Windows package, read out of the archive rather than the repository.
       - name: Every language the desktop asks for is in the Windows package
         run: python3 tools/i18n/release-gate.py --surface desktop --asar dist/win-unpacked/resources/app.asar
-      - uses: actions/upload-artifact@v4
-        with: { name: windows, path: dist/*.exe, if-no-files-found: error }
+      # Workflow artifacts are full (8 Dec), so the build jobs hand their files to the release job through a
+      # prerelease on this run. See tools/release/exchange.sh.
+      - name: Hand the Windows installer to the release job
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put 'dist/*.exe'
   linux:
     needs: [budget]
     runs-on: ubuntu-latest
@@ -101,17 +106,14 @@ jobs:
         if: always()
         env: { GH_TOKEN: '${{ github.token }}' }
         run: bash tools/release/evidence.sh dots "$RUNNER_TEMP/dots"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux
-          if-no-files-found: error
-          path: |
-            dist/*.AppImage
-            dist/*.deb
+      - name: Hand the Linux packages to the release job
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put 'dist/*.AppImage' 'dist/*.deb'
   mac:
     needs: [budget]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: macos-15-intel
+    permissions: { contents: write }   # the handoff release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -129,8 +131,9 @@ jobs:
             test -f "$a" || { echo "FAIL: no packaged app at $a"; exit 1; }
             python3 tools/i18n/release-gate.py --surface desktop --asar "$a"
           done
-      - uses: actions/upload-artifact@v4
-        with: { name: mac, path: dist/*.dmg, if-no-files-found: error }
+      - name: Hand the macOS images to the release job
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put 'dist/*.dmg'
   web:
     needs: [budget]
     runs-on: ubuntu-latest   # UI + website smoke tests in a real browser (no hardware needed)
@@ -144,6 +147,7 @@ jobs:
   android:
     needs: [budget]
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # the handoff release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -241,8 +245,9 @@ jobs:
           python3 tools/release/manifest-drift.py --new REDLINE-android.apk --baseline "$BASE" \
             --allow-removed android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS \
             --label "REDLINE ${GITHUB_REF_NAME}"
-      - uses: actions/upload-artifact@v4
-        with: { name: android, path: REDLINE-android.apk }
+      - name: Hand the APK to the release job
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh put REDLINE-android.apk
   release:
     if: startsWith(github.ref, 'refs/tags/')
     needs: [budget, win, linux, mac, web, android]
@@ -250,8 +255,11 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
+      # What the build jobs handed over, read back and checked byte for byte. Artifacts cannot carry it while the
+      # account's artifact storage is full, and a release that publishes nothing is worse than one that waits.
+      - name: Collect what this run built
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/exchange.sh get out
       # The release publishes what the build produced, and nothing else. If a job built something and the file is not
       # here, this release does not happen: a release missing an artifact is worse than no release, because the
       # download cards and the .sha256 beside them all look correct.

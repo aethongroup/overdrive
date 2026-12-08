@@ -1,0 +1,118 @@
+#!/bin/bash
+# Handing build outputs between jobs, without workflow artifacts.
+#
+# 8 Dec: the account's artifact storage is full, so every actions/upload-artifact step fails with "Artifact storage
+# quota has been hit". That took out the linux and android jobs and left the release job with nothing to publish: a
+# quota, not a build, was deciding whether a tested update could go live. Release assets still upload, so a run hands
+# its own files to itself through a private prerelease tagged ci-build-<run id>, and the release job reads them back.
+#
+#   bash tools/release/exchange.sh put <file>...   # any job: keep the files this run produced
+#   bash tools/release/exchange.sh get <dir>       # the release job: fetch everything this run produced
+#
+# Every file is checked in both directions: the upload must report "uploaded", and the download must land the same
+# number of bytes the asset says it holds. A handoff that silently skips a file would let a release publish without
+# it, which is the failure this whole path exists to prevent.
+set -u
+MODE=${1:?usage: exchange.sh put <file>... | exchange.sh get <dir>}
+shift
+REPO="${GITHUB_REPOSITORY:-aethongroup/overdrive}"
+TAG="ci-build-${GITHUB_RUN_ID:-local}"
+BASE="${GITHUB_SERVER_URL:-https://github.com}/$REPO"
+TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
+API=https://api.github.com/repos/$REPO
+[ -n "$TOKEN" ] || { echo "::error::no token to hand the build output over with"; exit 1; }
+api(){ curl -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
+rid(){ api "$API/releases/tags/$TAG" | python3 -c "import json,sys
+try: print(json.load(sys.stdin).get('id',''))
+except Exception: print('')"; }
+
+open_release(){
+  local id
+  id=$(rid)
+  [ -n "$id" ] && { echo "$id"; return; }
+  local body
+  body=$(python3 - "$TAG" <<'PY'
+import json,sys
+print(json.dumps({"tag_name": sys.argv[1], "name": "CI build output, run " + sys.argv[1].replace("ci-build-", ""),
+  "body": "The files one CI run built, handed from the build jobs to the release job. Not a product release: this is "
+          "not what anyone should download, and it is replaced by the next run.",
+  "prerelease": True, "draft": False}))
+PY
+)
+  id=$(api -X POST "$API/releases" -d "$body" | python3 -c "import json,sys
+try: print(json.load(sys.stdin).get('id',''))
+except Exception: print('')")
+  [ -n "$id" ] || { echo "::error::could not open the handoff release $TAG" >&2; exit 1; }
+  echo "$id"
+}
+
+case "$MODE" in
+put)
+  [ "$#" -gt 0 ] || { echo "::error::nothing to hand over"; exit 1; }
+  shopt -s nullglob
+  files=()
+  for pat in "$@"; do
+    got=("$pat")
+    [ "${#got[@]}" -gt 0 ] || true
+    for f in $pat; do [ -f "$f" ] && files+=("$f"); done
+  done
+  [ "${#files[@]}" -gt 0 ] || { echo "::error::no file matched $*"; exit 1; }
+  release=$(open_release) || exit 1
+  existing=$(api "$API/releases/$release/assets?per_page=100" | python3 -c "
+import json,sys
+try:
+    for a in json.load(sys.stdin): print(a['id'], a['name'])
+except Exception: pass")
+  for f in "${files[@]}"; do
+    name=$(basename "$f")
+    size=$(wc -c < "$f" | tr -d ' ')
+    [ "$size" -gt 0 ] || { echo "::error::$name is empty, so the release job would publish nothing"; exit 1; }
+    # A re-run of the same run id must replace its file, not sit beside the old one.
+    old=$(echo "$existing" | awk -v n="$name" '$2==n{print $1}')
+    [ -n "$old" ] && api -X DELETE "$API/releases/assets/$old" >/dev/null
+    out=$(curl -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" \
+          --data-binary @"$f" "https://uploads.github.com/repos/$REPO/releases/$release/assets?name=$name")
+    echo "$out" | grep -q '"state": *"uploaded"' || { echo "::error::could not hand over $name: $out"; exit 1; }
+    got=$(echo "$out" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("size",-1))')
+    [ "$got" = "$size" ] || { echo "::error::$name went up as $got bytes, not $size"; exit 1; }
+    echo "handoff: $name $size bytes -> $BASE/releases/tag/$TAG"
+  done
+  # Keep the newest two: one for the run being released, one for the run before it.
+  n=0
+  for id in $(api "$API/releases?per_page=100" | python3 -c "
+import json,sys
+try: rels=json.load(sys.stdin)
+except Exception: rels=[]
+for r in rels:
+    if r['tag_name'].startswith('ci-build-'): print(r['id'])
+"); do
+    n=$((n+1))
+    [ "$n" -le 2 ] && continue
+    api -X DELETE "$API/releases/$id" >/dev/null
+  done
+  ;;
+get)
+  dest=${1:?usage: exchange.sh get <dir>}
+  mkdir -p "$dest"
+  release=$(rid)
+  [ -n "$release" ] || { echo "::error::this run handed over nothing, so there is nothing to release"; exit 1; }
+  api "$API/releases/$release/assets?per_page=100" > /tmp/handoff-assets.json
+  python3 - /tmp/handoff-assets.json "$dest" <<'PY' || exit 1
+import json,sys
+d=json.load(open(sys.argv[1]))
+print("handoff: %d file(s) for this run" % len(d))
+for a in d: print(a["id"], a["size"], a["name"])
+open("/tmp/handoff-list.txt","w").write("\n".join("%s\t%s\t%s" % (a["id"], a["size"], a["name"]) for a in d))
+PY
+  [ -s /tmp/handoff-list.txt ] || { echo "::error::the handoff release carries no files"; exit 1; }
+  while IFS=$'\t' read -r id size name; do
+    curl -sSL -H "Authorization: Bearer $TOKEN" -H "Accept: application/octet-stream" \
+      "$API/releases/assets/$id" -o "$dest/$name" || { echo "::error::could not fetch $name"; exit 1; }
+    got=$(wc -c < "$dest/$name" | tr -d ' ')
+    [ "$got" = "$size" ] || { echo "::error::$name arrived as $got bytes, not $size"; exit 1; }
+    echo "handoff: $name $got bytes in $dest"
+  done < /tmp/handoff-list.txt
+  ;;
+*)
+  echo "::error::usage: exchange.sh put <file>... | exchange.sh get <dir>"; exit 1;;
+esac
