@@ -85,12 +85,6 @@ PY
  adb shell input tap "$x" "$y" >>"$LOG" 2>&1 || echo "note: adb reported an error for the tap at $x,$y" >> "$LOG"; return 0; }
 # A tab tap, with one retry: the first tap can land while the screen is still settling after a system dialog closes.
 tap_tab(){ tap_text "$1" >/dev/null && return 0; sleep 1; tap_text "$1" >/dev/null; }
-# Every helper has to exist before the first line that calls one. tap_tab was defined below its first call on 8 Dec,
-# so "the Profiles tab could not be tapped" failed three runs in a row while the tab was on screen and working: bash
-# runs an undefined command as "command not found" and the branch reads it as a failed tap.
-for f in dump count_text has_text has_id shot front screen_texts tap_text tap_id tap_tab front_has; do
-  command -v "$f" >/dev/null || { echo "FAIL: helper $f is not defined before it is used" | tee -a "$LOG"; exit 9; }
-done
 # The emulator's own System UI can hang under software rendering, and its "isn't responding" dialog then sits over
 # everything, which is what the second run of this script photographed instead of the app. It is the emulator, not
 # the app: dismiss it and carry on, and say so in the notes rather than let it be read as a failure of the app.
@@ -181,6 +175,16 @@ void_run(){
   exit 4
 }
 battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi "$PKG"; }
+
+# Every helper has to exist before the first line that calls one. tap_tab was defined below its first call on 8 Dec,
+# so "the Profiles tab could not be tapped" failed three runs in a row while the tab was on screen and working: bash
+# runs an undefined command as "command not found", and the branch that checks the tab read that as a failed tap. This
+# runs once, after every definition and before any action, so the next one of these is a message instead of a mystery.
+for f in note fail note_only dump count_text has_text has_id shot front screen_texts tap_text tap_id tap_tab \
+         anr_guard answer_allow settle scroll_to wait_screen front_has wait_text revoke_notifications revoke_all \
+         relaunch focus_app void_run battery_exempt; do
+  command -v "$f" >/dev/null || { echo "FAIL: helper $f is not defined before it is used" | tee -a "$LOG"; exit 9; }
+done
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
 revoke_all
