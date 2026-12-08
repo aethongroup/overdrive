@@ -148,8 +148,8 @@ window.I18N_DATA = {
  "Stop session log": "إيقاف سجل الجلسة",
  "Supported": "مدعوم",
  "Testing": "جارٍ الاختبار",
- "thread": "خيط",
- "threads": "خيوط"
+ "thread": "خيط معالجة",
+ "threads": "خيوط معالجة"
 },
 "es": {
  "Benchmark failed:": "El punto de referencia falló:",
@@ -464,7 +464,7 @@ window.I18N_DATA = {
  "Stop session log": "Sitzungsprotokoll stoppen",
  "Supported": "Unterstützt",
  "Testing": "Testen",
- "thread": "Faden",
+ "thread": "Thread",
  "threads": "Threads",
  "Temperature alerts": "Temperaturwarnungen",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Eine Benachrichtigung erscheint, wenn ein Sensor seinen Grenzwert erreicht. Sie warnt einmal, dann erst wieder, wenn der Sensor um 5 °C abkühlt.",

@@ -87,6 +87,6 @@
  "Stop session log": "إيقاف سجل الجلسة",
  "Supported": "مدعوم",
  "Testing": "جارٍ الاختبار",
- "thread": "خيط",
- "threads": "خيوط"
+ "thread": "خيط معالجة",
+ "threads": "خيوط معالجة"
 }

@@ -4571,13 +4571,6 @@
   },
   {
    "surface": "desktop",
-   "lang": "tl",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
    "lang": "yo",
    "key": "NVIDIA GPU control",
    "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
@@ -4615,20 +4608,6 @@
    "surface": "desktop",
    "lang": "sn",
    "key": "Testing",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sn",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sn",
-   "key": "threads",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
   },
@@ -4686,20 +4665,6 @@
    "lang": "ga",
    "key": "Per-game FPS (PresentMon)",
    "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
-   "lang": "bs",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lb",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
   },
   {
@@ -4732,13 +4697,6 @@
   },
   {
    "surface": "android",
-   "lang": "tl",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
    "lang": "yo",
    "key": "NVIDIA GPU control",
    "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
@@ -4776,20 +4734,6 @@
    "surface": "android",
    "lang": "sn",
    "key": "Testing",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "threads",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
   },
@@ -4846,6 +4790,62 @@
    "surface": "android",
    "lang": "ga",
    "key": "Per-game FPS (PresentMon)",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tl",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "threads",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lb",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "thread",
+   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "threads",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
   },

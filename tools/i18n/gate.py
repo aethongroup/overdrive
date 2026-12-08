@@ -47,6 +47,28 @@ def english_sources():
     }
 
 
+def kotlin_shape_gaps(path=None):
+    """A map line that lost its comma still parses as Kotlin pairs, so a broken insert drops keys silently.
+
+    The Android build caught two of these after an Arabic insert, once as a missing comma and once as a doubled
+    one. The pair reader walks straight past both, which means the gate would have reported a clean language that
+    was in fact missing every key below the break. The shape is checked here so the gate fails first, on the run
+    that broke it, instead of the APK build ten minutes later.
+    """
+    path = path or i18nlib.ANDROID
+    src = open(path, encoding="utf-8").read()
+    bad = []
+    for m in i18nlib.ANDROID_BLOCK.finditer(src):
+        name, body = m.group(2), m.group(3)
+        if re.search(r",\s*,", body):
+            bad.append("%s: a doubled comma" % name)
+        rows = [ln.strip() for ln in body.split("\n") if ln.strip() and not ln.strip().startswith("//")]
+        for ln in rows[:-1]:
+            if not ln.endswith(","):
+                bad.append("%s: a line with no comma after it: %s" % (name, ln[:50]))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
@@ -55,6 +77,15 @@ def main():
     exc = load_json(EXCEPTIONS, {"exceptions": []})["exceptions"]
     base = load_json(BASELINE, {"identical": {}, "languages": {}})
     src = english_sources()
+
+    # A malformed map line costs keys without costing a line in the report, so the shape is checked before the
+    # content: the run that breaks a table is the run that has to fail.
+    shape = kotlin_shape_gaps()
+    if shape:
+        print("FAILED: the Android maps are malformed, so keys go missing without a missing-key line:")
+        for b in shape[:20]:
+            print("   " + b)
+        return 1
 
     def excepted(surface, lang, key):
         for e in exc:

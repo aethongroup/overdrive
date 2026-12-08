@@ -124,8 +124,8 @@ object Tr {
         "Stop session log" to "إيقاف سجل الجلسة",
         "Supported" to "مدعوم",
         "Testing" to "جارٍ الاختبار",
-        "thread" to "خيط",
-        "threads" to "خيوط"
+        "thread" to "خيط معالجة",
+        "threads" to "خيوط معالجة"
     )
 
 
