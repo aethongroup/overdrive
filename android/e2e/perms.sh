@@ -147,7 +147,20 @@ revoke_all(){ adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1
 relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; }
 # Something on this image keeps taking the focus - a chooser, a store page, its own hung System UI - so every step
 # that is about the app starts by putting the app in front and waiting until it really is.
-focus_app(){ adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; for i in $(seq 1 20); do front_has "group.aethon.overdrive" && { sleep 1; return 0; }; sleep 0.5; done; return 1; }
+# REDLINE can be set as the phone's home app on purpose (there is a row for it), so Android can put its "Select a Home
+# app" chooser in front and the launcher can take the focus back after a permission screen closes. On 8 Dec that cost
+# three runs: every step after the chain reported "the app was not in front" while the app was on screen the whole
+# time. Launch it the way a launcher icon does, answer the chooser, and only then call it missing.
+focus_app(){
+  for i in $(seq 1 6); do
+    adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1
+    tap_text "just once" >/dev/null 2>&1 && sleep 1
+    front_has "group.aethon.overdrive" && { sleep 1; return 0; }
+    adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1; sleep 1
+    front_has "group.aethon.overdrive" && { sleep 1; return 0; }
+  done
+  return 1
+}
 battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi "$PKG"; }
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
