@@ -133,7 +133,9 @@ window.I18N_DATA = {
  "Unknown plan.": "خطة غير معروفة.",
  "Show REDLINE": "إظهار REDLINE",
  "Start REDLINE at login": "تشغيل REDLINE عند تسجيل الدخول",
- "Quit REDLINE": "إنهاء REDLINE"
+ "Quit REDLINE": "إنهاء REDLINE",
+ "Language": "اللغة"
+
 },
 "es": {
  "Temperature alerts": "Alertas de temperatura",
@@ -2715,7 +2717,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Непознати план.",
  "Show REDLINE": "Схов REDLINE",
  "Start REDLINE at login": "Покрените REDLINE при пријављивању",
- "Quit REDLINE": "Напусти REDLINE"
+ "Quit REDLINE": "Напусти REDLINE",
+ "Language": "Језик"
+
 },
 "sl": {
  "Temperature alerts": "Temperaturna opozorila",
@@ -4481,7 +4485,9 @@ window.I18N_DATA = {
  "Unknown plan.": "طرح ناشناخته",
  "Show REDLINE": "REDLINE را نشان دهید",
  "Start REDLINE at login": "با ورود به سیستم، REDLINE را شروع کنید",
- "Quit REDLINE": "REDLINE را ترک کنید"
+ "Quit REDLINE": "REDLINE را ترک کنید",
+ "Language": "زبان"
+
 },
 "ur": {
  "Temperature alerts": "درجہ حرارت کے انتباہات",
@@ -4615,7 +4621,9 @@ window.I18N_DATA = {
  "Unknown plan.": "نامعلوم منصوبہ۔",
  "Show REDLINE": "REDLINE دکھائیں۔",
  "Start REDLINE at login": "لاگ ان پر REDLINE شروع کریں۔",
- "Quit REDLINE": "REDLINE چھوڑیں۔"
+ "Quit REDLINE": "REDLINE چھوڑیں۔",
+ "Language": "زبان"
+
 },
 "ps": {
  "Temperature alerts": "د تودوخې خبرتیاوې",
@@ -4885,7 +4893,8 @@ window.I18N_DATA = {
  "Unknown plan.": "Plana nenas.",
  "Show REDLINE": "REDLINE nîşan bide",
  "Start REDLINE at login": "Di têketinê de REDLINE dest pê bikin",
- "Quit REDLINE": "Ji REDLINE derkeve"
+ "Quit REDLINE": "Ji REDLINE derkeve",
+ "Language": "زمان"
 
 },
 "hi": {
@@ -5020,7 +5029,9 @@ window.I18N_DATA = {
  "Unknown plan.": "अज्ञात योजना.",
  "Show REDLINE": "REDLINE दिखाएँ",
  "Start REDLINE at login": "लॉगिन पर REDLINE प्रारंभ करें",
- "Quit REDLINE": "REDLINE से बाहर निकलें"
+ "Quit REDLINE": "REDLINE से बाहर निकलें",
+ "Language": "भाषा"
+
 },
 "bn": {
  "Temperature alerts": "তাপমাত্রার সতর্কতা",
@@ -5290,7 +5301,9 @@ window.I18N_DATA = {
  "Unknown plan.": "ਅਗਿਆਤ ਯੋਜਨਾ।",
  "Show REDLINE": "REDLINE ਦਿਖਾਓ",
  "Start REDLINE at login": "ਲੌਗਇਨ 'ਤੇ REDLINE ਸ਼ੁਰੂ ਕਰੋ",
- "Quit REDLINE": "REDLINE ਛੱਡੋ"
+ "Quit REDLINE": "REDLINE ਛੱਡੋ",
+ "Language": "ਭਾਸ਼ਾ"
+
 },
 "gu": {
  "Temperature alerts": "તાપમાન ચેતવણીઓ",
@@ -5560,7 +5573,9 @@ window.I18N_DATA = {
  "Unknown plan.": "अज्ञात योजना.",
  "Show REDLINE": "REDLINE दाखवा",
  "Start REDLINE at login": "लॉगिनवर REDLINE सुरू करा",
- "Quit REDLINE": "REDLINE सोडा"
+ "Quit REDLINE": "REDLINE सोडा",
+ "Language": "भाषा"
+
 },
 "ta": {
  "Temperature alerts": "வெப்பநிலை எச்சரிக்கைகள்",
@@ -5694,7 +5709,9 @@ window.I18N_DATA = {
  "Unknown plan.": "தெரியாத திட்டம்.",
  "Show REDLINE": "REDLINE ஐக் காட்டு",
  "Start REDLINE at login": "உள்நுழைவில் REDLINE ஐத் தொடங்கவும்",
- "Quit REDLINE": "REDLINE ஐ விட்டு வெளியேறு"
+ "Quit REDLINE": "REDLINE ஐ விட்டு வெளியேறு",
+ "Language": "மொழி"
+
 },
 "te": {
  "Temperature alerts": "ఉష్ణోగ్రత హెచ్చరికలు",
@@ -5828,7 +5845,9 @@ window.I18N_DATA = {
  "Unknown plan.": "తెలియని ప్రణాళిక.",
  "Show REDLINE": "REDLINE చూపించు",
  "Start REDLINE at login": "లాగిన్ వద్ద REDLINE ప్రారంభించండి",
- "Quit REDLINE": "REDLINE నుండి నిష్క్రమించండి"
+ "Quit REDLINE": "REDLINE నుండి నిష్క్రమించండి",
+ "Language": "భాష"
+
 },
 "kn": {
  "Temperature alerts": "ತಾಪಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
@@ -6098,7 +6117,9 @@ window.I18N_DATA = {
  "Unknown plan.": "അജ്ഞാത പ്ലാൻ.",
  "Show REDLINE": "REDLINE കാണിക്കുക",
  "Start REDLINE at login": "ലോഗിൻ ചെയ്യുമ്പോൾ REDLINE ആരംഭിക്കുക",
- "Quit REDLINE": "REDLINE ഉപേക്ഷിക്കുക"
+ "Quit REDLINE": "REDLINE ഉപേക്ഷിക്കുക",
+ "Language": "ഭാഷ"
+
 },
 "si": {
  "Temperature alerts": "උෂ්ණත්ව අනතුරු ඇඟවීම්",
@@ -6232,7 +6253,9 @@ window.I18N_DATA = {
  "Unknown plan.": "නොදන්නා සැලැස්ම.",
  "Show REDLINE": "REDLINE පෙන්වන්න",
  "Start REDLINE at login": "පුරනය වීමේදී REDLINE ආරම්භ කරන්න",
- "Quit REDLINE": "REDLINE අත්හරින්න"
+ "Quit REDLINE": "REDLINE අත්හරින්න",
+ "Language": "භාෂාව"
+
 },
 "ne": {
  "Temperature alerts": "तापमान अलर्ट",
@@ -6366,7 +6389,9 @@ window.I18N_DATA = {
  "Unknown plan.": "अज्ञात योजना।",
  "Show REDLINE": "REDLINE देखाउनुहोस्",
  "Start REDLINE at login": "लगइनमा REDLINE सुरु गर्नुहोस्",
- "Quit REDLINE": "REDLINE छोड्नुहोस्"
+ "Quit REDLINE": "REDLINE छोड्नुहोस्",
+ "Language": "भाषा"
+
 },
 "zh-CN": {
  "Temperature alerts": "温度警报",
@@ -6772,7 +6797,9 @@ window.I18N_DATA = {
  "Unknown plan.": "未知の計画。",
  "Show REDLINE": "REDLINEを表示する",
  "Start REDLINE at login": "ログイン時にREDLINEを起動する",
- "Quit REDLINE": "REDLINEをやめる"
+ "Quit REDLINE": "REDLINEをやめる",
+ "Language": "言語"
+
 },
 "ko": {
  "Temperature alerts": "온도 경고",
@@ -6906,7 +6933,9 @@ window.I18N_DATA = {
  "Unknown plan.": "알 수 없는 계획입니다.",
  "Show REDLINE": "REDLINE 표시",
  "Start REDLINE at login": "로그인 시 REDLINE 시작",
- "Quit REDLINE": "REDLINE 종료"
+ "Quit REDLINE": "REDLINE 종료",
+ "Language": "언어"
+
 },
 "th": {
  "Temperature alerts": "การแจ้งเตือนอุณหภูมิ",
@@ -7040,7 +7069,9 @@ window.I18N_DATA = {
  "Unknown plan.": "แผนการที่ไม่รู้จัก",
  "Show REDLINE": "แสดง REDLINE",
  "Start REDLINE at login": "เริ่ม REDLINE เมื่อเข้าสู่ระบบ",
- "Quit REDLINE": "ออกจาก REDLINE"
+ "Quit REDLINE": "ออกจาก REDLINE",
+ "Language": "ภาษา"
+
 },
 "vi": {
  "Temperature alerts": "Cảnh báo nhiệt độ",
@@ -7582,7 +7613,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Hindi kilalang plano.",
  "Show REDLINE": "Ipakita ang REDLINE",
  "Start REDLINE at login": "Simulan ang REDLINE sa pag-login",
- "Quit REDLINE": "Tumigil sa REDLINE"
+ "Quit REDLINE": "Tumigil sa REDLINE",
+ "Language": "Wika"
+
 },
 "my": {
  "Temperature alerts": "အပူချိန်သတိပေးချက်များ",
@@ -7988,7 +8021,9 @@ window.I18N_DATA = {
  "Unknown plan.": "ແຜນການທີ່ບໍ່ຮູ້ຈັກ.",
  "Show REDLINE": "ສະແດງ REDLINE",
  "Start REDLINE at login": "ເລີ່ມ REDLINE ໃນເວລາເຂົ້າສູ່ລະບົບ",
- "Quit REDLINE": "ອອກຈາກ REDLINE"
+ "Quit REDLINE": "ອອກຈາກ REDLINE",
+ "Language": "ພາສາ"
+
 },
 "mn": {
  "Temperature alerts": "Температурын дохиолол",
@@ -8122,7 +8157,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Үл мэдэгдэх төлөвлөгөө.",
  "Show REDLINE": "REDLINE харуулах",
  "Start REDLINE at login": "Нэвтрэх үед REDLINE-г эхлүүлнэ үү",
- "Quit REDLINE": "REDLINE-г орхи"
+ "Quit REDLINE": "REDLINE-г орхи",
+ "Language": "Хэл"
+
 },
 "kk": {
  "Temperature alerts": "Температура ескертулері",
@@ -8256,7 +8293,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Белгісіз жоспар.",
  "Show REDLINE": "REDLINE көрсету",
  "Start REDLINE at login": "Жүйеге кіру кезінде REDLINE бастаңыз",
- "Quit REDLINE": "REDLINE-дан шығыңыз"
+ "Quit REDLINE": "REDLINE-дан шығыңыз",
+ "Language": "Тіл"
+
 },
 "uz": {
  "Temperature alerts": "Harorat haqida ogohlantirishlar",
@@ -8526,7 +8565,8 @@ window.I18N_DATA = {
  "Unknown plan.": "Белгисиз план.",
  "Show REDLINE": "REDLINE көрсөтүү",
  "Start REDLINE at login": "Кирүүдө REDLINE баштаңыз",
- "Quit REDLINE": "REDLINEден чык"
+ "Quit REDLINE": "REDLINEден чык",
+ "Language": "Тил"
 
 },
 "tg": {
@@ -8933,7 +8973,9 @@ window.I18N_DATA = {
  "Unknown plan.": "ያልታወቀ እቅድ።",
  "Show REDLINE": "REDLINE አሳይ",
  "Start REDLINE at login": "በመግቢያው ላይ REDLINE ን ያስጀምሩ",
- "Quit REDLINE": "REDLINE አቋርጥ"
+ "Quit REDLINE": "REDLINE አቋርጥ",
+ "Language": "ቋንቋ"
+
 },
 "ha": {
  "Temperature alerts": "Faɗakarwar yanayin zafi",
@@ -9339,7 +9381,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Atụmatụ amaghị.",
  "Show REDLINE": "Gosi REDLINE",
  "Start REDLINE at login": "Malite REDLINE na nbanye",
- "Quit REDLINE": "Kwụsị REDLINE"
+ "Quit REDLINE": "Kwụsị REDLINE",
+ "Language": "Asụsụ"
+
 },
 "zu": {
  "Temperature alerts": "Izexwayiso ngezinga lokushisa",
@@ -9609,7 +9653,8 @@ window.I18N_DATA = {
  "Unknown plan.": "Isicwangciso esingaziwayo.",
  "Show REDLINE": "Bonisa iREDLINE",
  "Start REDLINE at login": "Qala i-REDLINE ekungeneni",
- "Quit REDLINE": "Yeka iREDLINE"
+ "Quit REDLINE": "Yeka iREDLINE",
+ "Language": "Ulwimi"
 
 },
 "af": {
@@ -9880,7 +9925,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Qorshe aan la garanayn.",
  "Show REDLINE": "Muuji REDLINE",
  "Start REDLINE at login": "Ka bilow REDLINE markaad soo gasho",
- "Quit REDLINE": "Jooji REDLINE"
+ "Quit REDLINE": "Jooji REDLINE",
+ "Language": "Luuqad"
+
 },
 "sn": {
  "Temperature alerts": "Zviziviso zvetembiricha",
@@ -10014,7 +10061,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Chirongwa chisingazivikanwi.",
  "Show REDLINE": "Ratidza REDLINE",
  "Start REDLINE at login": "Tanga REDLINE paunopinda",
- "Quit REDLINE": "Kusiya REDLINE"
+ "Quit REDLINE": "Kusiya REDLINE",
+ "Language": "Mutauro"
+
 },
 "mg": {
  "Temperature alerts": "Fampandrenesana maripana",
@@ -10284,7 +10333,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Dongosolo losadziwika.",
  "Show REDLINE": "Onetsani REDLINE",
  "Start REDLINE at login": "Yambitsani REDLINE pakulowa",
- "Quit REDLINE": "Pitani ku REDLINE"
+ "Quit REDLINE": "Pitani ku REDLINE",
+ "Language": "Chiyankhulo"
+
 },
 "rw": {
  "Temperature alerts": "Ubushyuhe",
@@ -10690,7 +10741,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Wala mailhi nga plano.",
  "Show REDLINE": "Ipakita ang REDLINE",
  "Start REDLINE at login": "Sugdi ang REDLINE sa pag-login",
- "Quit REDLINE": "Hunong REDLINE"
+ "Quit REDLINE": "Hunong REDLINE",
+ "Language": "Pinulongan"
+
 },
 "haw": {
  "Temperature alerts": "Makaala wela",
@@ -11096,7 +11149,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Ignotum consilium.",
  "Show REDLINE": "Monstrare REDLINE",
  "Start REDLINE at login": "Satus REDLINE ad login",
- "Quit REDLINE": "quit REDLINE"
+ "Quit REDLINE": "quit REDLINE",
+ "Language": "Linguae"
+
 },
 "eo": {
  "Temperature alerts": "Atentigoj pri temperaturo",
@@ -12726,7 +12781,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Onbekannt Plang.",
  "Show REDLINE": "REDLINE weisen",
  "Start REDLINE at login": "Start REDLINE beim Login",
- "Quit REDLINE": "REDLINE ophalen"
+ "Quit REDLINE": "REDLINE ophalen",
+ "Language": "Sprooch"
+
 },
 "fy": {
  "Temperature alerts": "Temperatuer warskôgings",
@@ -12860,7 +12917,9 @@ window.I18N_DATA = {
  "Unknown plan.": "Unbekend plan.",
  "Show REDLINE": "Lit REDLINE sjen",
  "Start REDLINE at login": "Start REDLINE by oanmelding",
- "Quit REDLINE": "REDLINE ôfslute"
+ "Quit REDLINE": "REDLINE ôfslute",
+ "Language": "Taal"
+
 },
 "yi": {
  "Temperature alerts": "טעמפּעראַטור אַלערץ",
@@ -12994,7 +13053,9 @@ window.I18N_DATA = {
  "Unknown plan.": "אומבאַקאַנט פּלאַן.",
  "Show REDLINE": "ווייַזן REDLINE",
  "Start REDLINE at login": "אָנהייב REDLINE ביי לאָגין",
- "Quit REDLINE": "פאַרלאָזן REDLINE"
+ "Quit REDLINE": "פאַרלאָזן REDLINE",
+ "Language": "שפּראַך"
+
 },
 "sd": {
  "Temperature alerts": "درجه حرارت جي خبرداري",
@@ -13128,6 +13189,8 @@ window.I18N_DATA = {
  "Unknown plan.": "اڻڄاتل منصوبو.",
  "Show REDLINE": "ڏيکاريو REDLINE",
  "Start REDLINE at login": "لاگ ان تي REDLINE شروع ڪريو",
- "Quit REDLINE": "REDLINE ڇڏي ڏيو"
+ "Quit REDLINE": "REDLINE ڇڏي ڏيو",
+ "Language": "ٻولي"
+
 }
 };

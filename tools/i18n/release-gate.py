@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Fail a release when a shipped language pack is short of the strings the program asks for.
+
+The reference is the asked-key list: the strings the program itself looks up. What gets measured is the pack
+that actually ships - the deployed dictionaries for the site, the asset inside the built APK, the data file
+inside the packaged desktop app. Not the repository, and not a count: a pack can hold more keys than another
+and still be missing the one a screen needs.
+
+  python3 tools/i18n/release-gate.py --surface web --base https://redline-monitor.pages.dev
+  python3 tools/i18n/release-gate.py --surface web --dir /tmp/packs
+  python3 tools/i18n/release-gate.py --surface android --apk REDLINE-android.apk
+  python3 tools/i18n/release-gate.py --surface desktop --asar dist/linux-unpacked/resources/app.asar
+
+Exit 1 names every locale and every string it is short of.
+"""
+import argparse
+import json
+import os
+import re
+import struct
+import sys
+import urllib.request
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import i18nlib  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
+UA = {"user-agent": "aethon-release-gate/1.0"}
+
+
+def asked_web():
+    en, _ = i18nlib.load_web()
+    # A string the engine renders as it stands (°C, a unit, a file extension) is not asked of a pack.
+    return [k for k in en if not i18nlib.invariant(k)]
+
+
+def asked_android():
+    keys = set()
+    src = os.path.join(ROOT, "android", "app", "src", "main", "java", "group", "aethon", "overdrive")
+    for name in sorted(os.listdir(src)):
+        if not name.endswith(".kt"):
+            continue
+        text = i18nlib.strip_kotlin_comments(open(os.path.join(src, name), encoding="utf-8").read())
+        keys |= {m.group(1) for m in re.finditer(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*\)', text, re.S)}
+    return sorted(k for k in keys if not i18nlib.invariant(k))
+
+
+def asked_desktop():
+    return sorted(k for k in i18nlib.desktop_dom_strings() if not i18nlib.invariant(k))
+
+
+def packs_web_dir(path):
+    out = {}
+    for name in sorted(os.listdir(path)):
+        if name in ("en.json", "index.json") or not name.endswith(".json"):
+            continue
+        data = json.load(open(os.path.join(path, name), encoding="utf-8"))
+        if isinstance(data, dict):
+            out[name[:-5]] = data
+    return out
+
+
+def packs_web_base(base):
+    base = base.rstrip("/")
+    with urllib.request.urlopen(urllib.request.Request(base + "/i18n/index.json", headers=UA), timeout=30) as r:
+        codes = json.load(r)
+    out = {}
+    for code in codes:
+        # the served index lists itself as well as the languages; only real tags are packs
+        if code == "en" or not re.match(r"^[a-z]{2,3}(-[A-Z]{2})?$", code):
+            continue
+        with urllib.request.urlopen(urllib.request.Request("%s/i18n/%s.json" % (base, code), headers=UA), timeout=30) as r:
+            data = json.load(r)
+        if not isinstance(data, dict):
+            raise SystemExit("FAIL: %s/i18n/%s.json is not a language pack (the server answered with %s)"
+                             % (base, code, type(data).__name__))
+        out[code] = data
+    return out
+
+
+def packs_android(apk):
+    with zipfile.ZipFile(apk) as z:
+        names = [n for n in z.namelist() if n.endswith("assets/i18n.json")]
+        if not names:
+            raise SystemExit("FAIL: %s carries no assets/i18n.json, so the shipped tables cannot be measured. "
+                             "Run tools/i18n/android-assets.py before the build." % apk)
+        return json.loads(z.read(names[0]).decode("utf-8"))
+
+
+def asar_read(asar, member):
+    """Read one file out of an Electron asar archive without any tooling: the format is a size-prefixed
+    JSON header followed by the files at their recorded offsets."""
+    with open(asar, "rb") as f:
+        head = f.read(16)
+        if len(head) < 16:
+            raise SystemExit("FAIL: %s is too small to be an asar archive" % asar)
+        _, header_size = struct.unpack("<II", head[:8])
+        f.seek(8)
+        header = json.loads(f.read(header_size).decode("utf-8"))
+        base = 8 + header_size
+        node = header["files"]
+        for part in member.split("/"):
+            node = node[part]
+        f.seek(base + int(node["offset"]))
+        return f.read(int(node["size"]))
+
+
+def packs_desktop_file(path):
+    text = open(path, encoding="utf-8").read()
+    m = re.search(r"window\.I18N_DATA\s*=\s*(\{.*\})\s*;?\s*$", text, re.S)
+    if not m:
+        raise SystemExit("FAIL: %s does not contain window.I18N_DATA" % path)
+    return json.loads(m.group(1))
+
+
+def check(surface, asked, packs):
+    if not packs:
+        raise SystemExit("FAIL: %s: no language packs found to measure" % surface)
+    failures = 0
+    for locale in sorted(packs):
+        table = packs[locale] or {}
+        missing = [k for k in asked if not table.get(k)]
+        if missing:
+            failures += 1
+            print("FAIL %s: %s is short of %d of %d asked strings: %s"
+                  % (surface, locale, len(missing), len(asked),
+                     ", ".join(repr(k[:60]) for k in missing[:6]) + (" ..." if len(missing) > 6 else "")))
+    if failures:
+        print("\n%d of %d %s locales are short. A release must not ship a language it cannot speak." %
+              (failures, len(packs), surface))
+        return 1
+    print("OK %s: every one of %d locales carries all %d asked strings" % (surface, len(packs), len(asked)))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--surface", required=True, choices=["web", "android", "desktop"])
+    ap.add_argument("--base", help="web: the deployed site to measure")
+    ap.add_argument("--dir", help="web: a directory of dictionaries to measure")
+    ap.add_argument("--apk", help="android: the built APK to measure")
+    ap.add_argument("--asar", help="desktop: the packaged app.asar to measure")
+    ap.add_argument("--file", help="desktop: an i18n-data.js to measure instead of an archive")
+    args = ap.parse_args()
+
+    if args.surface == "web":
+        asked = asked_web()
+        if args.base:
+            packs = packs_web_base(args.base)
+            where = args.base
+        elif args.dir:
+            packs = packs_web_dir(args.dir)
+            where = args.dir
+        else:
+            raise SystemExit("FAIL: --surface web needs --base or --dir")
+    elif args.surface == "android":
+        if not args.apk:
+            raise SystemExit("FAIL: --surface android needs --apk")
+        asked = asked_android()
+        packs = packs_android(args.apk)
+        where = args.apk
+    else:
+        asked = asked_desktop()
+        if args.asar:
+            packs = packs_desktop_file_bytes(asar_read(args.asar, "src/ui/i18n-data.js"))
+            where = args.asar
+        elif args.file:
+            packs = packs_desktop_file(args.file)
+            where = args.file
+        else:
+            raise SystemExit("FAIL: --surface desktop needs --asar or --file")
+    print("measuring %s against %d asked strings" % (where, len(asked)))
+    return check(args.surface, asked, packs)
+
+
+def packs_desktop_file_bytes(raw):
+    text = raw.decode("utf-8")
+    m = re.search(r"window\.I18N_DATA\s*=\s*(\{.*\})\s*;?\s*$", text, re.S)
+    if not m:
+        raise SystemExit("FAIL: the packaged i18n-data.js does not contain window.I18N_DATA")
+    return json.loads(m.group(1))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

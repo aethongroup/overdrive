@@ -37,6 +37,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run dist:linux
+      # The desktop's own dictionary, read out of the packaged app rather than out of the repository.
+      - name: Every language the desktop asks for is in the packaged app
+        run: python3 tools/i18n/release-gate.py --surface desktop --asar dist/linux-unpacked/resources/app.asar
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -85,12 +88,18 @@ jobs:
         env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
       - name: The phone's style list is the desktop's style list
         run: node tools/gen-android-styles.js --check
+      # The tables live in Kotlin and cannot be read back out of an APK, so the same tables are written to an
+      # asset before the build: that asset is the shipped pack, and the release gate measures it in the APK.
+      - name: Write the shipped translation tables into the APK
+        run: python3 tools/i18n/android-assets.py
       - name: Build APK
         working-directory: android
         run: gradle assembleRelease --no-daemon
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - run: cp android/app/build/outputs/apk/release/*.apk REDLINE-android.apk
+      - name: Every language the app asks for is in the APK
+        run: python3 tools/i18n/release-gate.py --surface android --apk REDLINE-android.apk
       - name: The update must not lose a permission the installed app has
         run: |
           set -e

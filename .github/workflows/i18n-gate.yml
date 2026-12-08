@@ -34,3 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Every shipped language carries every English string
         run: python3 tools/i18n/gate.py --verbose
+      # The pack that actually serves the site, measured against the strings the page asks for. A locale
+      # short of one of them fails here, by name, instead of falling back to English in silence.
+      - name: The served site carries every string the page asks for
+        run: python3 tools/i18n/release-gate.py --surface web --base https://redline-monitor.pages.dev
