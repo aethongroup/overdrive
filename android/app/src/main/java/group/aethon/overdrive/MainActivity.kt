@@ -832,7 +832,10 @@ class MainActivity : Activity() {
             set("Level", fmt(r.batteryPct, "%")); set("Health", r.health?.let { tr(it) } ?: na); set("Temperature", fmt(r.batteryTempC, "°C", 1))
             set("Power", if (r.powerW != null) fmt(r.powerW, "W", 2) else na); set("Current", fmt(r.currentMa, "mA").let { if (it == "n/a") na else it })
             set("Voltage", fmt(r.voltageV, "V", 2)); set("Charging", if (r.charging) tr("Yes") else tr("No"))
-            set("Time to full", if (!r.charging) tr("Not charging") else if (r.chargeMin != null) "${r.chargeMin} " + tr("min") else tr("Calculating"))
+            // computeChargeTimeRemaining() answers -1 on most phones, and on an emulator always: the word "Calculating" sat
+            // there for the whole run looking like a spinner that had stopped. A value the system will not report says
+            // so, the same way every other unreadable reading does.
+            set("Time to full", when { !r.charging -> tr("Not charging"); r.chargeMin != null -> "${r.chargeMin} " + tr("min"); else -> tr("Not reported") })
             set("Chip", r.soc.ifEmpty { na }); set("CPU cores", r.cores.toString())
             set("CPU load", if (r.cpuPct != null) "${r.cpuPct}%" else tr("Hidden by Android")); set("CPU clock", if (r.cpuMhz != null) "${r.cpuMhz} MHz" else tr("Hidden by Android"))
             dropHidden("CPU load", "CPU clock")
