@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.8.38 - the phone catches up, and every language is checked inside the file you download
+
+### Added
+- **The phone is the same program as the desktop, not a smaller one.** The seven destinations are tabs built on the
+  current look, the style gallery carries the desktop's 58 styles generated from the same list and checked against it in
+  the build, the benchmark measures real CPU and storage numbers on the device, Settings and permissions are a
+  destination of their own with the note about what Android hides, and the app shows the version it actually is, read
+  from the installed package, together with the site's support table.
+- **A language picker in the phone app: 97 languages**, switching between the packs the app already ships, with no new
+  translation text.
+- **A release gate that measures the language pack inside the file you download.** `tools/i18n/release-gate.py` takes the
+  strings each program asks for and checks them against the pack that actually ships: the deployed site, the APK's
+  `assets/i18n.json`, the Linux package's `app.asar`, the Windows `app.asar`, and both macOS `app.asar` files. It fails
+  naming the locale and the string. It was proved to fail by deleting one string from each surface's pack before anyone
+  trusted it, and it found a real gap on its first run.
+
+### Fixed
+- **The desktop's own "Language" label was missing in 32 languages.** The new gate found it. Each language's word comes
+  from its own web table, and Arabic was written by hand.
+- **The phone's Settings tab label was in English in four languages, not the 96 the exception list claimed.** 92 of those
+  entries were stale and are gone. Malagasy now has its own word and Arabic was written by hand; Maltese keeps the
+  English word because that is what the machine returns for it, and Sinhala has no word for it yet. Both stay named.
+- **170 recorded exceptions that no longer covered a gap were removed**, so the gate enforces those strings instead of
+  waving them through.
+- **123 strings were identical to English in every language; 11 remain**, all unit and chip labels ("Min / Avg / Max",
+  "CPU temp", "CPU cores") that are the same in every language on purpose.
+- **Hindi and Amharic had the wrong word for the `.deb` package**, and four download cards' alt text was English in every
+  language. Both fixed.
+- **A translation that drops a number is refused** and the number is put back. German strings that had lost the product
+  name are refused, and the Android emulator line keeps the platform name and its meaning.
+- **A file extension is pinned and checked**, so a language cannot rewrite `.deb` or `.exe`; identical output is allowed
+  only for named technical tokens, recorded one by one with a date.
+
+### Changed
+- **The site speaks every language it offers.** The macOS note and the dmg card label are in every language (the note
+  stays in Latin script), the Welsh, Persian and Irish dmg label matches each language's own `.deb` label, and the
+  Arabic page no longer falls back to English there. The macOS cards carry the unsigned-build warning and what to do
+  about it on the card itself, instead of leaving it to be discovered.
+- The site header keeps the chevron mark and the wordmark on one line at phone width, and the language picker is wide
+  enough to show the language it is on.
+
+### Known limits
+- **The Windows installer and both macOS disk images are unsigned.** Windows shows a SmartScreen warning (More info,
+  then Run anyway) and macOS refuses a double-click (right-click the app, choose Open, then Open again). A code-signing
+  certificate costs money, so this stays as it is until that is bought.
+- **Nobody has opened these packages on a real Windows PC or a real Mac.** They are built and hashed here, and the
+  language pack is read back out of the packaged archive, but no window has been opened on those systems.
+- **The APK is signed with the release key** (a release build refuses to publish one that would fall back to the debug
+  key), but it is not distributed through Google Play, so Android asks for the "install unknown apps" permission.
+- **English and Arabic are written by hand; the other languages come from a machine translator**, with
+  dictionary-sourced words where the machine had none. Kurdish Sorani is 15 strings short, Kyrgyz 4, and Sinhala is
+  missing the Settings word: those stay English rather than carry a word nobody could source, and each is listed with
+  its reason and date in `tools/i18n/exceptions.json`.
+
 ## 0.8.37 - the monitor stops guessing: one GPU, one sample, one quit
 
 ### Fixed
