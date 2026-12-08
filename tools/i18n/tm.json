@@ -304,7 +304,14 @@
   "overlay": "Überlagerung",
   "to": "zu",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ein Telefon hat keine GPU-Leistungsbegrenzung und keine Taktsperre, sodass diese auf dem Desktop bleiben.",
-  "Not built on the phone yet.": "Noch nicht auf dem Telefon eingebaut."
+  "Not built on the phone yet.": "Noch nicht auf dem Telefon eingebaut.",
+  "What this phone reports": "Was dieses Telefon meldet",
+  "New profile": "Neues Profil",
+  "No profiles yet.": "Noch keine Profile.",
+  "Add game": "Spiel hinzufügen",
+  "No games found": "Keine Spiele gefunden",
+  "Installed apps": "Installierte Apps",
+  "Cancel": "Abbrechen"
  },
  "es": {
   " s (longer saves battery)": " s (ya ahorra batería)",
@@ -611,7 +618,14 @@
   "overlay": "superposición",
   "to": "a",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un teléfono no tiene límite de potencia de GPU ni bloqueo de reloj, por lo que permanecen en el escritorio.",
-  "Not built on the phone yet.": "Aún no integrado en el teléfono."
+  "Not built on the phone yet.": "Aún no integrado en el teléfono.",
+  "What this phone reports": "Lo que informa este teléfono",
+  "New profile": "Nuevo perfil",
+  "No profiles yet.": "Aún no hay perfiles.",
+  "Add game": "Agregar juego",
+  "No games found": "No se encontraron juegos",
+  "Installed apps": "Aplicaciones instaladas",
+  "Cancel": "Cancelar"
  },
  "fr": {
   " s (longer saves battery)": " s (économise plus la batterie)",
@@ -918,7 +932,14 @@
   "overlay": "superposition",
   "to": "à",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un téléphone n’a pas de limite de puissance GPU ni de verrouillage d’horloge, ceux-ci restent donc sur le bureau.",
-  "Not built on the phone yet.": "Pas encore construit sur le téléphone."
+  "Not built on the phone yet.": "Pas encore construit sur le téléphone.",
+  "What this phone reports": "Ce que rapporte ce téléphone",
+  "New profile": "Nouveau profil",
+  "No profiles yet.": "Aucun profil pour l'instant.",
+  "Add game": "Ajouter un jeu",
+  "No games found": "Aucun jeu trouvé",
+  "Installed apps": "Applications installées",
+  "Cancel": "Annuler"
  },
  "it": {
   " s (longer saves battery)": " s (risparmia più batteria)",
@@ -1225,7 +1246,14 @@
   "overlay": "sovrapposizione",
   "to": "a",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un telefono non ha limiti di potenza della GPU né blocco dell'orologio, quindi rimangono sul desktop.",
-  "Not built on the phone yet.": "Non ancora integrato sul telefono."
+  "Not built on the phone yet.": "Non ancora integrato sul telefono.",
+  "What this phone reports": "Cosa riporta questo telefono",
+  "New profile": "Nuovo profilo",
+  "No profiles yet.": "Nessun profilo ancora.",
+  "Add game": "Aggiungi gioco",
+  "No games found": "Nessun gioco trovato",
+  "Installed apps": "App installate",
+  "Cancel": "Annulla"
  },
  "pt": {
   " s (longer saves battery)": " s (economiza mais bateria)",
@@ -1533,7 +1561,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "O benchmark do telefone está sendo construído: CPU single e multi thread e, em seguida, gravação de armazenamento. Até chegar aqui, esta guia indica isso, em vez de mostrar um número que ninguém mediu.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "A biblioteca de jogos lança arquivos .exe, portanto permanece na área de trabalho. Um telefone não tem .exe para iniciar.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Um telefone não tem limite de potência de GPU nem bloqueio de relógio, portanto, eles permanecem na área de trabalho.",
-  "Not built on the phone yet.": "Ainda não foi construído no telefone."
+  "Not built on the phone yet.": "Ainda não foi construído no telefone.",
+  "What this phone reports": "O que este telefone informa",
+  "New profile": "Novo perfil",
+  "No profiles yet.": "Ainda não há perfis.",
+  "Add game": "Adicionar jogo",
+  "No games found": "Nenhum jogo encontrado",
+  "Installed apps": "Aplicativos instalados",
+  "Cancel": "Cancelar"
  },
  "nl": {
   " s (longer saves battery)": " s (langer spaart de batterij)",
@@ -1841,7 +1876,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "De telefoonbenchmark wordt gebouwd: CPU single en multi-thread, daarna opslag schrijven. Totdat het hier is, zegt dit tabblad dat in plaats van een getal weer te geven dat niemand heeft gemeten.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "De gamebibliotheek lanceert .exe-bestanden, zodat deze op het bureaublad blijft staan. Een telefoon heeft geen .exe om te starten.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Een telefoon heeft geen GPU-vermogenslimiet en geen klokvergrendeling, dus die blijven op het bureaublad staan.",
-  "Not built on the phone yet.": "Nog niet op de telefoon gebouwd."
+  "Not built on the phone yet.": "Nog niet op de telefoon gebouwd.",
+  "What this phone reports": "Wat deze telefoon meldt",
+  "New profile": "Nieuw profiel",
+  "No profiles yet.": "Nog geen profielen.",
+  "Add game": "Spel toevoegen",
+  "No games found": "Geen spellen gevonden",
+  "Installed apps": "Geïnstalleerde apps",
+  "Cancel": "Annuleer"
  },
  "sv": {
   " s (longer saves battery)": " s (sparar batteri längre)",
@@ -2149,7 +2191,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Telefonens riktmärke håller på att byggas: CPU enkel- och multitråd, sedan lagringsskrivning. Tills den är här säger den här fliken det snarare än att visa en siffra som ingen mätt.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Spelbiblioteket startar .exe-filer, så det stannar på skrivbordet. En telefon har inget .exe att starta.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "En telefon har ingen GPU-strömbegränsning och inget klocklås, så de stannar på skrivbordet.",
-  "Not built on the phone yet.": "Inte byggd på telefonen ännu."
+  "Not built on the phone yet.": "Inte byggd på telefonen ännu.",
+  "What this phone reports": "Vad den här telefonen rapporterar",
+  "New profile": "Ny profil",
+  "No profiles yet.": "Inga profiler än.",
+  "Add game": "Lägg till spel",
+  "No games found": "Inga spel hittades",
+  "Installed apps": "Installerade appar",
+  "Cancel": "Avbryt"
  },
  "af": {
   " s (longer saves battery)": " s (spaar battery langer)",
@@ -2456,7 +2505,14 @@
   "overlay": "oorlê",
   "to": "aan",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "'n Foon het geen GPU-kraglimiet nie en geen klokslot nie, so dit bly op die lessenaar.",
-  "Not built on the phone yet.": "Nog nie op die foon gebou nie."
+  "Not built on the phone yet.": "Nog nie op die foon gebou nie.",
+  "What this phone reports": "Wat hierdie foon rapporteer",
+  "New profile": "Nuwe profiel",
+  "No profiles yet.": "Nog geen profiele nie.",
+  "Add game": "Voeg speletjie by",
+  "No games found": "Geen speletjies gevind nie",
+  "Installed apps": "Geïnstalleerde toepassings",
+  "Cancel": "Kanselleer"
  },
  "am": {
   " s (longer saves battery)": " s (ባትሪ ረዘም ላለ ጊዜ ይቆጥባል)",
@@ -2761,7 +2817,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "የስልኩ ቤንችማርክ እየተገነባ ነው፡ ሲፒዩ ነጠላ እና መልቲ ክር፣ ከዚያም ማከማቻ ይፃፉ። እዚህ እስኪሆን ድረስ ይህ ትር ማንም ያልለካውን ቁጥር ከማሳየት ይልቅ እንዲህ ይላል።",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "የጨዋታዎች ቤተ-መጽሐፍት .exe ፋይሎችን ይጀምራል፣ ስለዚህ በዴስክቶፕ ላይ ይቆያል። ስልክ ለመጀመር .exe የለውም።",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ስልክ የጂፒዩ ሃይል ገደብ የለውም እና የሰዓት መቆለፊያ የለውም፣ ስለዚህ እነዚያ በዴስክቶፕ ላይ ይቆያሉ።",
-  "Not built on the phone yet.": "እስካሁን በስልኩ ላይ አልተገነባም።"
+  "Not built on the phone yet.": "እስካሁን በስልኩ ላይ አልተገነባም።",
+  "What this phone reports": "ይህ ስልክ ምን እንደሚዘግብ",
+  "New profile": "አዲስ መገለጫ",
+  "No profiles yet.": "እስካሁን ምንም መገለጫዎች የሉም።",
+  "Add game": "ጨዋታ ጨምር",
+  "No games found": "ምንም ጨዋታዎች አልተገኙም።",
+  "Installed apps": "የተጫኑ መተግበሪያዎች",
+  "Cancel": "ሰርዝ"
  },
  "az": {
   " s (longer saves battery)": " s (batareyanı daha uzun saxlayır)",
@@ -3068,7 +3131,14 @@
   "overlay": "üst-üstə düşmə",
   "to": "üçün",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonda GPU güc limiti və saat kilidi yoxdur, ona görə də onlar masaüstündə qalırlar.",
-  "Not built on the phone yet.": "Hələ telefonda qurulmayıb."
+  "Not built on the phone yet.": "Hələ telefonda qurulmayıb.",
+  "What this phone reports": "Bu telefon nə xəbər verir",
+  "New profile": "Yeni profil",
+  "No profiles yet.": "Hələ profil yoxdur.",
+  "Add game": "Oyun əlavə edin",
+  "No games found": "Heç bir oyun tapılmadı",
+  "Installed apps": "Quraşdırılmış proqramlar",
+  "Cancel": "Ləğv et"
  },
  "be": {
   " s (longer saves battery)": " s (даўжэй захоўвае батарэю)",
@@ -3375,7 +3445,14 @@
   "overlay": "накладка",
   "to": "каб",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Тэлефон не мае абмежавання магутнасці GPU і блакіроўкі гадзінніка, таму яны застаюцца на працоўным стале.",
-  "Not built on the phone yet.": "Пакуль не створана на тэлефоне."
+  "Not built on the phone yet.": "Пакуль не створана на тэлефоне.",
+  "What this phone reports": "Пра што паведамляе гэты тэлефон",
+  "New profile": "Новы профіль",
+  "No profiles yet.": "Профіляў пакуль няма.",
+  "Add game": "Дадаць гульню",
+  "No games found": "Гульні не знойдзены",
+  "Installed apps": "Усталяваныя праграмы",
+  "Cancel": "Адмяніць"
  },
  "bg": {
   " s (longer saves battery)": " s (по-дълго пести батерията)",
@@ -3682,7 +3759,14 @@
   "overlay": "наслагване",
   "to": "към",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефонът няма ограничение на мощността на GPU и няма заключване на часовника, така че те остават на работния плот.",
-  "Not built on the phone yet.": "Все още не е изграден на телефона."
+  "Not built on the phone yet.": "Все още не е изграден на телефона.",
+  "What this phone reports": "Какво съобщава този телефон",
+  "New profile": "Нов профил",
+  "No profiles yet.": "Все още няма профили.",
+  "Add game": "Добавете игра",
+  "No games found": "Няма намерени игри",
+  "Installed apps": "Инсталирани приложения",
+  "Cancel": "Отказ"
  },
  "bn": {
   " s (longer saves battery)": " s (আরও ব্যাটারি বাঁচায়)",
@@ -3989,7 +4073,14 @@
   "overlay": "ওভারলে",
   "to": "থেকে",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "একটি ফোনের GPU পাওয়ার সীমা নেই এবং ঘড়ির লক নেই, তাই সেগুলি ডেস্কটপে থাকে।",
-  "Not built on the phone yet.": "ফোনে এখনো তৈরি হয়নি।"
+  "Not built on the phone yet.": "ফোনে এখনো তৈরি হয়নি।",
+  "What this phone reports": "কি এই ফোন রিপোর্ট",
+  "New profile": "নতুন প্রোফাইল",
+  "No profiles yet.": "এখনো কোনো প্রোফাইল নেই.",
+  "Add game": "খেলা যোগ করুন",
+  "No games found": "কোনো গেম পাওয়া যায়নি",
+  "Installed apps": "ইনস্টল করা অ্যাপস",
+  "Cancel": "বাতিল করুন"
  },
  "bs": {
   " s (longer saves battery)": " s (duže štedi bateriju)",
@@ -4296,7 +4387,14 @@
   "overlay": "preklapanje",
   "to": "to",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon nema ograničenje snage GPU-a i nema zaključavanja sata, tako da oni ostaju na radnoj površini.",
-  "Not built on the phone yet.": "Još nije napravljeno na telefonu."
+  "Not built on the phone yet.": "Još nije napravljeno na telefonu.",
+  "What this phone reports": "Šta ovaj telefon javlja",
+  "New profile": "Novi profil",
+  "No profiles yet.": "Još nema profila.",
+  "Add game": "Dodaj igru",
+  "No games found": "Nema pronađenih igara",
+  "Installed apps": "Instalirane aplikacije",
+  "Cancel": "Otkaži"
  },
  "ca": {
   " s (longer saves battery)": " s (més estalvia bateria)",
@@ -4603,7 +4701,14 @@
   "overlay": "superposició",
   "to": "a",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un telèfon no té límit de potència de GPU ni bloqueig de rellotge, de manera que es queden a l'escriptori.",
-  "Not built on the phone yet.": "Encara no està construït al telèfon."
+  "Not built on the phone yet.": "Encara no està construït al telèfon.",
+  "What this phone reports": "Què informa aquest telèfon",
+  "New profile": "Nou perfil",
+  "No profiles yet.": "Encara no hi ha perfils.",
+  "Add game": "Afegeix un joc",
+  "No games found": "No s'han trobat jocs",
+  "Installed apps": "Aplicacions instal·lades",
+  "Cancel": "Cancel·la"
  },
  "ceb": {
   " s (longer saves battery)": " s (mas taas nga makadaginot sa baterya)",
@@ -4907,7 +5012,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Gitukod ang benchmark sa telepono: CPU single ug multi thread, dayon isulat ang storage. Hangtud nga ania dinhi kini nga tab nag-ingon imbes nga magpakita usa ka numero nga wala’y gisukod.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ang librarya sa mga dula naglansad sa .exe nga mga file, mao nga nagpabilin kini sa desktop. Ang usa ka telepono walay .exe nga ilusad.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ang usa ka telepono walay limitasyon sa gahum sa GPU ug walay lock sa orasan, mao nga ang mga magpabilin sa desktop.",
-  "Not built on the phone yet.": "Wala pa gitukod sa telepono."
+  "Not built on the phone yet.": "Wala pa gitukod sa telepono.",
+  "What this phone reports": "Unsa ang gitaho sa kini nga telepono",
+  "New profile": "Bag-ong profile",
+  "No profiles yet.": "Wala pay mga profile.",
+  "Add game": "Idugang ang dula",
+  "No games found": "Walay dula nga nakit-an",
+  "Installed apps": "Gi-install nga mga app",
+  "Cancel": "Pagkanselar"
  },
  "cs": {
   " s (longer saves battery)": " s (déle šetří baterii)",
@@ -5214,7 +5326,14 @@
   "overlay": "překrytí",
   "to": "do",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon nemá žádné omezení výkonu GPU a žádný zámek hodin, takže ty zůstanou na ploše.",
-  "Not built on the phone yet.": "Ještě není postaveno na telefonu."
+  "Not built on the phone yet.": "Ještě není postaveno na telefonu.",
+  "What this phone reports": "Co tento telefon hlásí",
+  "New profile": "Nový profil",
+  "No profiles yet.": "Zatím žádné profily.",
+  "Add game": "Přidat hru",
+  "No games found": "Nebyly nalezeny žádné hry",
+  "Installed apps": "Nainstalované aplikace",
+  "Cancel": "Zrušit"
  },
  "cy": {
   " s (longer saves battery)": " s (yn hirach yn arbed batri)",
@@ -5521,7 +5640,14 @@
   "overlay": "troshaen",
   "to": "i",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Nid oes gan ffôn derfyn pŵer GPU a dim clo cloc, felly mae'r rheini'n aros ar y bwrdd gwaith.",
-  "Not built on the phone yet.": "Heb ei adeiladu ar y ffôn eto."
+  "Not built on the phone yet.": "Heb ei adeiladu ar y ffôn eto.",
+  "What this phone reports": "Beth mae'r ffôn hwn yn ei adrodd",
+  "New profile": "Proffil newydd",
+  "No profiles yet.": "Dim proffiliau eto.",
+  "Add game": "Ychwanegu gêm",
+  "No games found": "Heb ganfod gemau",
+  "Installed apps": "Apiau wedi'u gosod",
+  "Cancel": "Canslo"
  },
  "da": {
   " s (longer saves battery)": " s (længere sparer batteri)",
@@ -5828,7 +5954,14 @@
   "overlay": "overlejring",
   "to": "til",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "En telefon har ingen GPU-strømgrænse og ingen urlås, så de bliver på skrivebordet.",
-  "Not built on the phone yet.": "Ikke bygget på telefonen endnu."
+  "Not built on the phone yet.": "Ikke bygget på telefonen endnu.",
+  "What this phone reports": "Hvad denne telefon rapporterer",
+  "New profile": "Ny profil",
+  "No profiles yet.": "Ingen profiler endnu.",
+  "Add game": "Tilføj spil",
+  "No games found": "Ingen spil fundet",
+  "Installed apps": "Installerede apps",
+  "Cancel": "Annuller"
  },
  "el": {
   " s (longer saves battery)": " s (περισσότερο εξοικονόμηση μπαταρίας)",
@@ -6135,7 +6268,14 @@
   "overlay": "επικάλυψη",
   "to": "να",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ένα τηλέφωνο δεν έχει όριο ισχύος GPU και κλείδωμα ρολογιού, επομένως αυτά παραμένουν στην επιφάνεια εργασίας.",
-  "Not built on the phone yet.": "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο."
+  "Not built on the phone yet.": "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο.",
+  "What this phone reports": "Τι αναφέρει αυτό το τηλέφωνο",
+  "New profile": "Νέο προφίλ",
+  "No profiles yet.": "Δεν υπάρχουν ακόμα προφίλ.",
+  "Add game": "Προσθήκη παιχνιδιού",
+  "No games found": "Δεν βρέθηκαν παιχνίδια",
+  "Installed apps": "Εγκατεστημένες εφαρμογές",
+  "Cancel": "Ακύρωση"
  },
  "eo": {
   " s (longer saves battery)": " s (pli longe ŝparas baterion)",
@@ -6442,7 +6582,14 @@
   "overlay": "overlay",
   "to": "al",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefono havas neniun GPU-potenclimon kaj neniun horloĝan seruron, do tiuj restas sur la labortablo.",
-  "Not built on the phone yet.": "Ankoraŭ ne konstruita per la telefono."
+  "Not built on the phone yet.": "Ankoraŭ ne konstruita per la telefono.",
+  "What this phone reports": "Kion raportas ĉi tiu telefono",
+  "New profile": "Nova profilo",
+  "No profiles yet.": "Ankoraŭ neniuj profiloj.",
+  "Add game": "Aldonu ludon",
+  "No games found": "Neniuj ludoj trovitaj",
+  "Installed apps": "Instalitaj aplikaĵoj",
+  "Cancel": "Nuligi"
  },
  "et": {
   " s (longer saves battery)": " s (säästab kauem akut)",
@@ -6749,7 +6896,14 @@
   "overlay": "ülekate",
   "to": "juurde",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonil pole GPU võimsuspiirangut ega kella lukustamist, nii et need jäävad töölauale.",
-  "Not built on the phone yet.": "Pole veel telefoni peale ehitatud."
+  "Not built on the phone yet.": "Pole veel telefoni peale ehitatud.",
+  "What this phone reports": "Mida see telefon teatab",
+  "New profile": "Uus profiil",
+  "No profiles yet.": "Profiilid veel puuduvad.",
+  "Add game": "Lisa mäng",
+  "No games found": "Ühtegi mängu ei leitud",
+  "Installed apps": "Installitud rakendused",
+  "Cancel": "Tühista"
  },
  "eu": {
   " s (longer saves battery)": " s (bateria gehiago aurrezten du)",
@@ -7056,7 +7210,14 @@
   "overlay": "gainjarri",
   "to": "to",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefono batek ez du GPUaren potentzia-mugarik eta ez du erlojuaren blokeorik, beraz, mahaigainean geratzen dira.",
-  "Not built on the phone yet.": "Oraindik ez da telefonoan eraiki."
+  "Not built on the phone yet.": "Oraindik ez da telefonoan eraiki.",
+  "What this phone reports": "Telefono honek jakinarazten duena",
+  "New profile": "Profil berria",
+  "No profiles yet.": "Oraindik ez dago profilik.",
+  "Add game": "Gehitu jokoa",
+  "No games found": "Ez da jokorik aurkitu",
+  "Installed apps": "Instalatutako aplikazioak",
+  "Cancel": "Utzi"
  },
  "fa": {
   " s (longer saves battery)": " s (به مدت طولانی تری باعث صرفه جویی در باتری می شود)",
@@ -7363,7 +7524,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "کتابخانه بازی فایل‌های .exe را راه‌اندازی می‌کند، بنابراین روی دسک‌تاپ می‌ماند. یک تلفن .exe برای راه اندازی ندارد.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "معیار تلفن در حال ساخت است: CPU تک رشته ای و چند رشته ای و سپس نوشتن ذخیره سازی. تا زمانی که اینجا نیست، این برگه به ​​جای نشان دادن عددی که هیچ کس اندازه گیری نکرده است، این را می گوید.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "تلفن محدودیت قدرت پردازنده گرافیکی و قفل ساعت ندارد، بنابراین آن ها روی دسکتاپ می مانند.",
-  "Not built on the phone yet.": "هنوز روی گوشی ساخته نشده است."
+  "Not built on the phone yet.": "هنوز روی گوشی ساخته نشده است.",
+  "What this phone reports": "آنچه این گوشی گزارش می دهد",
+  "New profile": "پروفایل جدید",
+  "No profiles yet.": "هنوز پروفایلی وجود ندارد",
+  "Add game": "اضافه کردن بازی",
+  "No games found": "هیچ بازی پیدا نشد",
+  "Installed apps": "برنامه های نصب شده",
+  "Cancel": "لغو کنید"
  },
  "fi": {
   " s (longer saves battery)": " s (pidempään säästää akkua)",
@@ -7670,7 +7838,14 @@
   "overlay": "peittokuva",
   "to": "to",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Puhelimessa ei ole grafiikkasuorittimen tehorajoitusta eikä kellon lukitusta, joten ne pysyvät työpöydällä.",
-  "Not built on the phone yet.": "Ei ole vielä rakennettu puhelimeen."
+  "Not built on the phone yet.": "Ei ole vielä rakennettu puhelimeen.",
+  "What this phone reports": "Mitä tämä puhelin kertoo",
+  "New profile": "Uusi profiili",
+  "No profiles yet.": "Ei vielä profiileja.",
+  "Add game": "Lisää peli",
+  "No games found": "Pelejä ei löytynyt",
+  "Installed apps": "Asennetut sovellukset",
+  "Cancel": "Peruuta"
  },
  "fy": {
   " s (longer saves battery)": " s (besparret batterij langer)",
@@ -7977,7 +8152,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "De telefoan benchmark wurdt boud: CPU single en multi thread, dan opslach skriuwen. Oant it hjir is, seit dizze ljepper dat ynstee fan in nûmer te toanen dat nimmen hat mjitten.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "De spultsjesbibleteek lanseart .exe-bestannen, sadat it op it buroblêd bliuwt. In tillefoan hat gjin .exe om te starten.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "In telefoan hat gjin GPU macht limyt en gjin klok slot, sadat dy bliuwe op it buroblêd.",
-  "Not built on the phone yet.": "Net boud op 'e telefoan noch."
+  "Not built on the phone yet.": "Net boud op 'e telefoan noch.",
+  "What this phone reports": "Wat dizze telefoan rapportearret",
+  "New profile": "Nij profyl",
+  "No profiles yet.": "Noch gjin profilen.",
+  "Add game": "Add spultsje",
+  "No games found": "Gjin spultsjes fûn",
+  "Installed apps": "Ynstallearre apps",
+  "Cancel": "Ofbrekke"
  },
  "ga": {
   " s (longer saves battery)": " s (sábhálann sé ceallraí níos faide)",
@@ -8284,7 +8466,14 @@
   "overlay": "forleagan",
   "to": "chuig",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Níl aon teorainn chumhachta GPU ag fón agus níl aon ghlas clog ann, mar sin fanann siad siúd ar an deasc.",
-  "Not built on the phone yet.": "Níl sé tógtha ar an bhfón fós."
+  "Not built on the phone yet.": "Níl sé tógtha ar an bhfón fós.",
+  "What this phone reports": "Cad a thuairiscíonn an fón seo",
+  "New profile": "Próifíl nua",
+  "No profiles yet.": "Níl próifílí ann fós.",
+  "Add game": "Cuir cluiche",
+  "No games found": "Níor aimsíodh aon cluichí",
+  "Installed apps": "Aipeanna suiteáilte",
+  "Cancel": "Cealaigh"
  },
  "gl": {
   " s (longer saves battery)": " s (aforra batería)",
@@ -8591,7 +8780,14 @@
   "overlay": "superposición",
   "to": "a",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un teléfono non ten límite de potencia da GPU nin bloqueo do reloxo, polo que quedan no escritorio.",
-  "Not built on the phone yet.": "Aínda non construído no teléfono."
+  "Not built on the phone yet.": "Aínda non construído no teléfono.",
+  "What this phone reports": "O que informa este teléfono",
+  "New profile": "Novo perfil",
+  "No profiles yet.": "Aínda non hai perfís.",
+  "Add game": "Engadir xogo",
+  "No games found": "Non se atoparon xogos",
+  "Installed apps": "Aplicacións instaladas",
+  "Cancel": "Cancelar"
  },
  "gu": {
   " s (longer saves battery)": " s (લાંબા સમય સુધી બેટરી બચાવે છે)",
@@ -8898,7 +9094,14 @@
   "overlay": "ઓવરલે",
   "to": "થી",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ફોનમાં કોઈ GPU પાવર મર્યાદા નથી અને કોઈ ઘડિયાળ લોક નથી, તેથી તે ડેસ્કટોપ પર રહે છે.",
-  "Not built on the phone yet.": "હજુ સુધી ફોન પર બિલ્ટ નથી."
+  "Not built on the phone yet.": "હજુ સુધી ફોન પર બિલ્ટ નથી.",
+  "What this phone reports": "આ ફોન શું અહેવાલ આપે છે",
+  "New profile": "નવી પ્રોફાઇલ",
+  "No profiles yet.": "હજુ સુધી કોઈ પ્રોફાઇલ નથી.",
+  "Add game": "રમત ઉમેરો",
+  "No games found": "કોઈ રમતો મળી નથી",
+  "Installed apps": "ઇન્સ્ટોલ કરેલ એપ્લિકેશન્સ",
+  "Cancel": "રદ કરો"
  },
  "ha": {
   " s (longer saves battery)": " s (ya fi tsayi yana adana batir)",
@@ -9205,7 +9408,14 @@
   "overlay": "mai rufi",
   "to": "ku",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Waya ba ta da iyakacin ƙarfin GPU kuma ba ta kulle agogo, don haka waɗanda ke kan tebur.",
-  "Not built on the phone yet.": "Ba a gina kan wayar tukuna."
+  "Not built on the phone yet.": "Ba a gina kan wayar tukuna.",
+  "What this phone reports": "Me wannan wayar ta ruwaito",
+  "New profile": "Sabuwar bayanin martaba",
+  "No profiles yet.": "Babu bayanan martaba tukuna.",
+  "Add game": "Ƙara wasa",
+  "No games found": "Babu wasannin da aka samu",
+  "Installed apps": "An shigar da apps",
+  "Cancel": "Soke"
  },
  "haw": {
   " s (longer saves battery)": " s (lōʻihi ka mālama ʻana i ka pākaukau)",
@@ -9512,7 +9722,14 @@
   "overlay": "uhi ʻia",
   "to": "i",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ʻAʻohe kelepona i ka palena mana GPU a ʻaʻohe laka uaki, no laila noho kēlā mau mea ma ka pākaukau.",
-  "Not built on the phone yet.": "ʻAʻole i kūkulu ʻia ma ke kelepona."
+  "Not built on the phone yet.": "ʻAʻole i kūkulu ʻia ma ke kelepona.",
+  "What this phone reports": "ʻO ka mea a kēia kelepona hōʻike",
+  "New profile": "Hōʻike hou",
+  "No profiles yet.": "ʻAʻohe ʻaoʻao i kēia manawa.",
+  "Add game": "Pāʻani pāʻani",
+  "No games found": "ʻAʻohe pāʻani i loaʻa",
+  "Installed apps": "Nā polokalamu i hoʻokomo ʻia",
+  "Cancel": "Hoʻopau"
  },
  "he": {
   " s (longer saves battery)": " s (חוסך יותר בסוללה)",
@@ -9819,7 +10036,14 @@
   "overlay": "שכבת-על",
   "to": "ל",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "לטלפון אין מגבלת כוח של GPU וללא נעילת שעון, כך שהם נשארים על שולחן העבודה.",
-  "Not built on the phone yet.": "עדיין לא נבנה בטלפון."
+  "Not built on the phone yet.": "עדיין לא נבנה בטלפון.",
+  "What this phone reports": "מה הטלפון הזה מדווח",
+  "New profile": "פרופיל חדש",
+  "No profiles yet.": "עדיין אין פרופילים.",
+  "Add game": "הוסף משחק",
+  "No games found": "לא נמצאו משחקים",
+  "Installed apps": "אפליקציות מותקנות",
+  "Cancel": "בטל"
  },
  "hi": {
   " s (longer saves battery)": " एस (अब बैटरी बचाता है)",
@@ -10125,7 +10349,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "फ़ोन बेंचमार्क बनाया जा रहा है: सीपीयू सिंगल और मल्टी थ्रेड, फिर स्टोरेज राइट। जब तक यह यहां नहीं है तब तक यह टैब किसी भी द्वारा मापी गई संख्या को दिखाने के बजाय ऐसा कहता है।",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "गेम्स लाइब्रेरी .exe फ़ाइलें लॉन्च करती है, इसलिए यह डेस्कटॉप पर रहती है। फ़ोन को लॉन्च करने के लिए कोई .exe नहीं है।",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "फ़ोन में कोई GPU पॉवर सीमा नहीं होती और कोई क्लॉक लॉक नहीं होता, इसलिए वे डेस्कटॉप पर ही रहते हैं।",
-  "Not built on the phone yet.": "फ़ोन पर अभी तक नहीं बनाया गया है."
+  "Not built on the phone yet.": "फ़ोन पर अभी तक नहीं बनाया गया है.",
+  "What this phone reports": "यह फ़ोन क्या रिपोर्ट करता है",
+  "New profile": "नई प्रोफ़ाइल",
+  "No profiles yet.": "अभी तक कोई प्रोफ़ाइल नहीं.",
+  "Add game": "गेम जोड़ें",
+  "No games found": "कोई गेम नहीं मिला",
+  "Installed apps": "इंस्टॉल किए गए ऐप्स",
+  "Cancel": "रद्द करें"
  },
  "hr": {
   " s (longer saves battery)": " s (dulje štedi bateriju)",
@@ -10432,7 +10663,14 @@
   "overlay": "preklapanje",
   "to": "do",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon nema ograničenje snage GPU-a i nema zaključavanje sata, tako da oni ostaju na radnoj površini.",
-  "Not built on the phone yet.": "Još nije izgrađen na telefonu."
+  "Not built on the phone yet.": "Još nije izgrađen na telefonu.",
+  "What this phone reports": "Što javlja ovaj telefon",
+  "New profile": "Novi profil",
+  "No profiles yet.": "Još nema profila.",
+  "Add game": "Dodaj igru",
+  "No games found": "Nije pronađena nijedna igra",
+  "Installed apps": "Instalirane aplikacije",
+  "Cancel": "Odustani"
  },
  "ht": {
   " s (longer saves battery)": " s (pi long sove batri)",
@@ -10739,7 +10977,14 @@
   "overlay": "kouvri",
   "to": "pou",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Yon telefòn pa gen okenn limit pouvwa GPU ak pa gen okenn fèmen revèy, kidonk moun yo rete sou Desktop la.",
-  "Not built on the phone yet.": "Pa konstwi sou telefòn la ankò."
+  "Not built on the phone yet.": "Pa konstwi sou telefòn la ankò.",
+  "What this phone reports": "Ki sa telefòn sa a rapòte",
+  "New profile": "Nouvo pwofil",
+  "No profiles yet.": "Pa gen pwofil ankò.",
+  "Add game": "Ajoute jwèt",
+  "No games found": "Pa gen jwèt yo te jwenn",
+  "Installed apps": "Enstale aplikasyon yo",
+  "Cancel": "Anile"
  },
  "hu": {
   " s (longer saves battery)": " s (tovább kíméli az akkumulátort)",
@@ -11046,7 +11291,14 @@
   "overlay": "átfedés",
   "to": "hogy",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "A telefonnak nincs GPU-teljesítménykorlátja és nincs órazár, így ezek az asztalon maradnak.",
-  "Not built on the phone yet.": "Még nem épült a telefonra."
+  "Not built on the phone yet.": "Még nem épült a telefonra.",
+  "What this phone reports": "Mit jelent ez a telefon",
+  "New profile": "Új profil",
+  "No profiles yet.": "Még nincsenek profilok.",
+  "Add game": "Játék hozzáadása",
+  "No games found": "Nem található játék",
+  "Installed apps": "Telepített alkalmazások",
+  "Cancel": "Mégse"
  },
  "hy": {
   " s (longer saves battery)": " s (ավելի երկար է խնայում մարտկոցը)",
@@ -11353,7 +11605,14 @@
   "overlay": "ծածկույթը",
   "to": "դեպի",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Հեռախոսը չունի GPU էներգիայի սահմանափակում և չունի ժամացույցի կողպում, ուստի դրանք մնում են աշխատասեղանին:",
-  "Not built on the phone yet.": "Հեռախոսի վրա դեռ կառուցված չէ:"
+  "Not built on the phone yet.": "Հեռախոսի վրա դեռ կառուցված չէ:",
+  "What this phone reports": "Ինչ է հաղորդում այս հեռախոսը",
+  "New profile": "Նոր պրոֆիլ",
+  "No profiles yet.": "Դեռևս պրոֆիլներ չկան:",
+  "Add game": "Ավելացնել խաղ",
+  "No games found": "Խաղեր չեն գտնվել",
+  "Installed apps": "Տեղադրված հավելվածներ",
+  "Cancel": "Չեղարկել"
  },
  "id": {
   " s (longer saves battery)": " s (lebih hemat baterai)",
@@ -11660,7 +11919,14 @@
   "overlay": "hamparan",
   "to": "untuk",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ponsel tidak memiliki batas daya GPU dan tidak ada kunci jam, sehingga ponsel tetap berada di desktop.",
-  "Not built on the phone yet.": "Belum dibuat di ponsel."
+  "Not built on the phone yet.": "Belum dibuat di ponsel.",
+  "What this phone reports": "Apa yang dilaporkan telepon ini",
+  "New profile": "Profil baru",
+  "No profiles yet.": "Belum ada profil.",
+  "Add game": "Tambahkan permainan",
+  "No games found": "Tidak ada permainan yang ditemukan",
+  "Installed apps": "Aplikasi yang diinstal",
+  "Cancel": "Batalkan"
  },
  "ig": {
   " s (longer saves battery)": " s (na-echekwa batrị ogologo oge)",
@@ -11967,7 +12233,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "A na-ewu akara ekwentị: CPU single and multi thread, wee dee nchekwa. Ruo mgbe ọ bịara ebe a taabụ na-ekwu otu a kama igosi ọnụọgụ ọ nweghị onye tụrụ.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ọbá akwụkwọ egwuregwu na-ebupụta faịlụ .exe, yabụ ọ na-anọ na desktọpụ. Ekwentị enweghị .exe iji malite.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ekwentị enweghị oke ike GPU yana enweghị mkpọchi elekere, yabụ ndị ahụ na-anọ na desktọpụ.",
-  "Not built on the phone yet.": "Ewubeghị na ekwentị."
+  "Not built on the phone yet.": "Ewubeghị na ekwentị.",
+  "What this phone reports": "Ihe ekwentị a na-akọ",
+  "New profile": "Profaịlụ ọhụrụ",
+  "No profiles yet.": "Enweghị profaịlụ.",
+  "Add game": "Tinye egwuregwu",
+  "No games found": "Enweghị egwuregwu ahụrụ",
+  "Installed apps": "Ngwa arụnyere",
+  "Cancel": "Kagbuo"
  },
  "is": {
   " s (longer saves battery)": " s (sparar lengur rafhlöðu)",
@@ -12274,7 +12547,14 @@
   "overlay": "yfirlag",
   "to": "til",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Sími hefur engin afltakmörk fyrir GPU og engan klukkulás, svo þeir haldast á skjáborðinu.",
-  "Not built on the phone yet.": "Ekki byggt á símanum ennþá."
+  "Not built on the phone yet.": "Ekki byggt á símanum ennþá.",
+  "What this phone reports": "Það sem þessi sími segir frá",
+  "New profile": "Nýtt snið",
+  "No profiles yet.": "Engir prófílar ennþá.",
+  "Add game": "Bæta við leik",
+  "No games found": "Engir leikir fundust",
+  "Installed apps": "Uppsett forrit",
+  "Cancel": "Hætta við"
  },
  "ja": {
   " s (longer saves battery)": " s (長くするとバッテリーが節約されます)",
@@ -12580,7 +12860,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "電話のベンチマークが構築されています。CPU シングルスレッドとマルチスレッド、次にストレージ書き込みです。ここに来るまで、このタブは誰も測定した数値を表示するのではなく、そのことを示しています。",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ゲーム ライブラリは .exe ファイルを起動するため、デスクトップ上に残ります。 電話機には起動する .exe がありません。",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "電話機には GPU 電力制限やクロック ロックがないため、それらはデスクトップ上に残ります。",
-  "Not built on the phone yet.": "まだ電話機に組み込まれていません。"
+  "Not built on the phone yet.": "まだ電話機に組み込まれていません。",
+  "What this phone reports": "この電話が報告する内容",
+  "New profile": "新しいプロフィール",
+  "No profiles yet.": "まだプロフィールはありません。",
+  "Add game": "ゲームを追加",
+  "No games found": "ゲームが見つかりません",
+  "Installed apps": "インストールされているアプリ",
+  "Cancel": "キャンセル"
  },
  "ka": {
   " s (longer saves battery)": " s (უფრო დიდხანს ზოგავს ბატარეას)",
@@ -12887,7 +13174,14 @@
   "overlay": "გადაფარვა",
   "to": "რომ",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ტელეფონს არ აქვს GPU სიმძლავრის ლიმიტი და არ აქვს საათის ჩაკეტვა, ამიტომ ისინი რჩება სამუშაო მაგიდაზე.",
-  "Not built on the phone yet.": "ჯერ არ არის ჩაშენებული ტელეფონზე."
+  "Not built on the phone yet.": "ჯერ არ არის ჩაშენებული ტელეფონზე.",
+  "What this phone reports": "რას იტყობინება ეს ტელეფონი",
+  "New profile": "ახალი პროფილი",
+  "No profiles yet.": "ჯერ არ არის პროფილები.",
+  "Add game": "თამაშის დამატება",
+  "No games found": "თამაშები ვერ მოიძებნა",
+  "Installed apps": "დაინსტალირებული აპლიკაციები",
+  "Cancel": "გაუქმება"
  },
  "kk": {
   " s (longer saves battery)": " s (батареяны ұзағырақ үнемдейді)",
@@ -13194,7 +13488,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Телефон эталоны құрылуда: процессордың жалғыз және көп ағыны, содан кейін жадты жазу. Осы жерде болғанша бұл қойынды ешкім өлшенбеген санды көрсетпейді.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ойындар кітапханасы .exe файлдарын іске қосады, сондықтан ол жұмыс үстелінде қалады. Телефонда іске қосу үшін .exe жоқ.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефонда GPU қуат шектеуі және сағат құлпы жоқ, сондықтан олар жұмыс үстелінде қалады.",
-  "Not built on the phone yet.": "Телефонда әлі құрастырылмаған."
+  "Not built on the phone yet.": "Телефонда әлі құрастырылмаған.",
+  "What this phone reports": "Бұл телефон не туралы хабарлайды",
+  "New profile": "Жаңа профиль",
+  "No profiles yet.": "Әзірге профильдер жоқ.",
+  "Add game": "Ойын қосу",
+  "No games found": "Ойындар табылмады",
+  "Installed apps": "Орнатылған қолданбалар",
+  "Cancel": "Болдырмау"
  },
  "km": {
   " s (longer saves battery)": " s (សន្សំសំចៃថ្មបានយូរ)",
@@ -13502,7 +13803,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "បណ្ណាល័យហ្គេមបើកដំណើរការឯកសារ .exe ដូច្នេះវានៅតែមាននៅលើកុំព្យូទ័រ។ ទូរស័ព្ទមិនមាន .exe ដើម្បីបើកដំណើរការ។",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ស្តង់ដារទូរស័ព្ទកំពុងត្រូវបានបង្កើតឡើង៖ ស៊ីភីយូតែមួយ និងខ្សែពហុ បន្ទាប់មកសរសេរទំហំផ្ទុក។ រហូតដល់វានៅទីនេះផ្ទាំងនេះនិយាយដូច្នេះជាជាងបង្ហាញលេខគ្មាននរណាម្នាក់វាស់។",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ទូរសព្ទមិនមានដែនកំណត់ថាមពល GPU និងគ្មានការចាក់សោរនាឡិកា ដូច្នេះឧបករណ៍ទាំងនោះនឹងស្ថិតនៅលើផ្ទៃតុ។",
-  "Not built on the phone yet.": "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។"
+  "Not built on the phone yet.": "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។",
+  "What this phone reports": "អ្វីដែលទូរស័ព្ទនេះរាយការណ៍",
+  "New profile": "ប្រវត្តិរូបថ្មី។",
+  "No profiles yet.": "មិនទាន់មានប្រវត្តិរូបទេ។",
+  "Add game": "បន្ថែមហ្គេម",
+  "No games found": "រកមិនឃើញហ្គេមទេ។",
+  "Installed apps": "កម្មវិធីដែលបានដំឡើង",
+  "Cancel": "បោះបង់"
  },
  "kn": {
   " s (longer saves battery)": " s (ಮುಂದೆ ಬ್ಯಾಟರಿ ಉಳಿಸುತ್ತದೆ)",
@@ -13809,7 +14117,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ಫೋನ್ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತಿದೆ: CPU ಸಿಂಗಲ್ ಮತ್ತು ಮಲ್ಟಿ ಥ್ರೆಡ್, ನಂತರ ಸ್ಟೋರೇಜ್ ರೈಟ್. ಇಲ್ಲಿ ತನಕ ಈ ಟ್ಯಾಬ್ ಯಾರೂ ಅಳತೆ ಮಾಡದ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸುವ ಬದಲು ಹಾಗೆ ಹೇಳುತ್ತದೆ.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ಆಟಗಳ ಲೈಬ್ರರಿಯು .exe ಫೈಲ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಇದು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. ಫೋನ್ ಪ್ರಾರಂಭಿಸಲು .exe ಅನ್ನು ಹೊಂದಿಲ್ಲ.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ಫೋನ್‌ಗೆ ಯಾವುದೇ GPU ಪವರ್ ಮಿತಿಯಿಲ್ಲ ಮತ್ತು ಗಡಿಯಾರದ ಲಾಕ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
-  "Not built on the phone yet.": "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ."
+  "Not built on the phone yet.": "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ.",
+  "What this phone reports": "ಈ ಫೋನ್ ಏನು ವರದಿ ಮಾಡುತ್ತದೆ",
+  "New profile": "ಹೊಸ ಪ್ರೊಫೈಲ್",
+  "No profiles yet.": "ಇನ್ನೂ ಯಾವುದೇ ಪ್ರೊಫೈಲ್‌ಗಳಿಲ್ಲ.",
+  "Add game": "ಆಟವನ್ನು ಸೇರಿಸಿ",
+  "No games found": "ಯಾವುದೇ ಆಟಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+  "Installed apps": "ಸ್ಥಾಪಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
+  "Cancel": "ರದ್ದುಮಾಡು"
  },
  "ko": {
   " s (longer saves battery)": " s(배터리가 오래 절약됨)",
@@ -14111,7 +14426,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "전화 벤치마크가 구축 중입니다. CPU 단일 및 다중 스레드, 그 다음 스토리지 쓰기. 여기까지 이 탭에는 아무도 측정하지 않은 숫자가 표시되지 않고 그렇게 표시됩니다.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "게임 라이브러리는 .exe 파일을 실행하므로 해당 파일은 데스크탑에 유지됩니다. 전화기에 실행할 .exe이 없습니다.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "휴대폰에는 GPU 전력 제한이나 시계 잠금이 없으므로 데스크톱에 유지됩니다.",
-  "Not built on the phone yet.": "아직 휴대폰에는 구축되지 않았습니다."
+  "Not built on the phone yet.": "아직 휴대폰에는 구축되지 않았습니다.",
+  "What this phone reports": "이 휴대전화에서 보고하는 내용",
+  "New profile": "새 프로필",
+  "No profiles yet.": "아직 프로필이 없습니다.",
+  "Add game": "게임 추가",
+  "No games found": "게임을 찾을 수 없습니다.",
+  "Installed apps": "설치된 앱",
+  "Cancel": "취소"
  },
  "ku": {
   " s (longer saves battery)": " s (درێژتر پاتری پاشەکەوت دەکات)",
@@ -14414,7 +14736,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "کتێبخانەی یارییەکان فایلەکانی .exe دەخاتە کار، بۆیە لەسەر مێزەکە دەمێنێتەوە. مۆبایلێک .exe ی نییە بۆ خستنەبازاڕ.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "بنچمارکی مۆبایلەکە دروست دەکرێت: CPU single و multi thread، پاشان storage write. تا لێرەدایە ئەم تابە وا دەڵێت نەک ژمارەیەک نیشان بدات کە کەس پێوانە نەکردووە.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "مۆبایلێک هیچ سنوورێکی هێزی GPU ی نییە و هیچ قفڵێکی کاتژمێری نییە، بۆیە ئەوانە لەسەر مێزەکە دەمێننەوە.",
-  "Not built on the phone yet.": "هێشتا لەسەر مۆبایلەکە دروست نەکراوە."
+  "Not built on the phone yet.": "هێشتا لەسەر مۆبایلەکە دروست نەکراوە.",
+  "What this phone reports": "ئەوەی ئەم مۆبایلە ڕاپۆرت دەکات",
+  "New profile": "پڕۆفایلی نوێ",
+  "No profiles yet.": "هێشتا هیچ پڕۆفایلی نییە.",
+  "Add game": "یاری زیاد بکە",
+  "No games found": "هیچ یارییەک نەدۆزراوەتەوە",
+  "Installed apps": "ئەپەکانی دامەزراو",
+  "Cancel": "هەڵوەشاندنەوە"
  },
  "ky": {
   " s (longer saves battery)": " с (батареяны көбүрөөк үнөмдөйт)",
@@ -14716,7 +15045,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Телефондун эталондору курулууда: CPU бир жана көп жип, андан кийин сактагыч жазуу. Бул жерге чейин бул өтмөк эч ким өлчөгөн санды көрсөтүүнүн ордуна ушундай дейт.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Оюндар китепканасы .exe файлдарын ишке киргизет, ошондуктан ал иш тактасында калат. Телефонду иштетүү үчүн .exe жок.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефондо GPU кубаттуулугунун чеги жок жана саат кулпусу жок, андыктан алар иш тактасында калышат.",
-  "Not built on the phone yet.": "Азырынча телефондо курула элек."
+  "Not built on the phone yet.": "Азырынча телефондо курула элек.",
+  "What this phone reports": "Бул телефон эмнени билдирет",
+  "New profile": "Жаңы профиль",
+  "No profiles yet.": "Азырынча профилдер жок.",
+  "Add game": "Оюн кошуу",
+  "No games found": "Оюндар табылган жок",
+  "Installed apps": "Орнотулган колдонмолор",
+  "Cancel": "Жокко чыгаруу"
  },
  "la": {
   " s (longer saves battery)": " s (iam servat altilium)",
@@ -15022,7 +15358,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ludi bibliotheca .exe imagini movet, ut in escritorio remanet. Telephonium non .exe habet quam ut deducas.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Probatio telephonica aedificatur: CPU unum et multi stamina, deinde reposita scribe. Donec hic est, haec tab dicit potius quam numerum demonstrans nemo metiri.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Phone non habet potestatem GPU modum nec horologium seram, ergo illi in escritorio manent.",
-  "Not built on the phone yet.": "Telephonum nondum aedificatum est."
+  "Not built on the phone yet.": "Telephonum nondum aedificatum est.",
+  "What this phone reports": "Quid hoc telephonum tradit?",
+  "New profile": "Nova profile",
+  "No profiles yet.": "No profiles adhuc.",
+  "Add game": "Add ludum",
+  "No games found": "Non ludos invenerunt",
+  "Installed apps": "installed apps",
+  "Cancel": "Cancel"
  },
  "lb": {
   " s (longer saves battery)": " s (méi spuert Batterie)",
@@ -15329,7 +15672,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Den Telefon Benchmark gëtt gebaut: CPU Single a Multi Thread, dann Späicher Schreiwen. Bis et hei ass, seet dës Tab dat anstatt eng Zuel ze weisen déi kee gemooss huet.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "D'Spillbibliothéik lancéiert .exe Dateien, sou datt et um Desktop bleift. En Telefon huet keen .exe fir ze starten.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "En Telefon huet keng GPU Muecht Limite a keng Auer Spär, sou datt déi bleiwen um Desktop.",
-  "Not built on the phone yet.": "Nach net um Telefon gebaut."
+  "Not built on the phone yet.": "Nach net um Telefon gebaut.",
+  "What this phone reports": "Wat dësen Telefon bericht",
+  "New profile": "Neie Profil",
+  "No profiles yet.": "Nee Profiler nach.",
+  "Add game": "Spill dobäisetzen",
+  "No games found": "Keng Spiller fonnt",
+  "Installed apps": "Installéiert Apps",
+  "Cancel": "Ofbriechen"
  },
  "lo": {
   " s (longer saves battery)": " s (ປະຫຍັດແບດເຕີຣີໄດ້ດົນກວ່າ)",
@@ -15634,7 +15984,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ຫ້ອງສະໝຸດເກມເປີດໄຟລ໌ .exe, ສະນັ້ນມັນຢູ່ໃນເດັສທັອບ. ໂທລະສັບບໍ່ມີ .exe ເພື່ອເປີດຕົວ.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ມາດຕະຖານໂທລະສັບກໍາລັງຖືກສ້າງ: CPU ດຽວແລະຫຼາຍ thread, ຫຼັງຈາກນັ້ນຂຽນການເກັບຮັກສາ. ຈົນກ່ວາມັນຢູ່ທີ່ນີ້ແຖບນີ້ເວົ້າດັ່ງນັ້ນແທນທີ່ຈະສະແດງໃຫ້ເຫັນຕົວເລກທີ່ບໍ່ມີໃຜວັດແທກ.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ໂທລະສັບບໍ່ມີຂີດຈຳກັດພະລັງງານ GPU ແລະບໍ່ມີການລັອກໂມງ, ສະນັ້ນ ໂທລະສັບເຫຼົ່ານັ້ນຈະຢູ່ເທິງເດັສທັອບ.",
-  "Not built on the phone yet.": "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ."
+  "Not built on the phone yet.": "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ.",
+  "What this phone reports": "ສິ່ງທີ່ໂທລະສັບນີ້ລາຍງານ",
+  "New profile": "ໂປຣໄຟລ໌ໃໝ່",
+  "No profiles yet.": "ບໍ່ມີໂປຣໄຟລ໌ເທື່ອ.",
+  "Add game": "ເພີ່ມເກມ",
+  "No games found": "ບໍ່ພົບເກມ",
+  "Installed apps": "ແອັບທີ່ຕິດຕັ້ງແລ້ວ",
+  "Cancel": "ຍົກເລີກ"
  },
  "lt": {
   " s (longer saves battery)": " s (ilgiau taupo akumuliatorių)",
@@ -15942,7 +16299,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Žaidimų biblioteka paleidžia .exe failus, todėl jie lieka darbalaukyje. Telefone nėra .exe, kurį būtų galima paleisti.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Telefono etalonas kuriamas: vienos ir kelių gijų CPU, tada įrašymas į saugyklą. Kol dar nėra čia, šiame skirtuke taip rašoma, o ne rodomas skaičius, kurio niekas neišmatavo.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonas neturi GPU galios apribojimo ir laikrodžio užrakto, todėl jie lieka darbalaukyje.",
-  "Not built on the phone yet.": "Telefone dar nesukurta."
+  "Not built on the phone yet.": "Telefone dar nesukurta.",
+  "What this phone reports": "Ką praneša šis telefonas",
+  "New profile": "Naujas profilis",
+  "No profiles yet.": "Dar nėra profilių.",
+  "Add game": "Pridėti žaidimą",
+  "No games found": "Žaidimų nerasta",
+  "Installed apps": "Įdiegtos programėlės",
+  "Cancel": "Atšaukti"
  },
  "lv": {
   " s (longer saves battery)": " s (ilgāk ietaupa akumulatoru)",
@@ -16250,7 +16614,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Tālruņa etalons tiek veidots: CPU viens un vairāki pavedieni, pēc tam krātuves rakstīšana. Līdz brīdim, kad tas ir šeit, šajā cilnē tas ir norādīts, nevis tiek rādīts neviens neizmērīts skaitlis.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Spēļu bibliotēka palaiž .exe failus, tāpēc tā paliek uz darbvirsmas. Tālrunim nav .exe, ko palaist.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Tālrunim nav GPU jaudas ierobežojuma un pulksteņa bloķēšanas, tāpēc tie paliek uz darbvirsmas.",
-  "Not built on the phone yet.": "Tālrunī vēl nav uzbūvēts."
+  "Not built on the phone yet.": "Tālrunī vēl nav uzbūvēts.",
+  "What this phone reports": "Par ko šis tālrunis ziņo",
+  "New profile": "Jauns profils",
+  "No profiles yet.": "Vēl nav neviena profila.",
+  "Add game": "Pievienot spēli",
+  "No games found": "Nav atrasta neviena spēle",
+  "Installed apps": "Instalētās lietotnes",
+  "Cancel": "Atcelt"
  },
  "mg": {
   " s (longer saves battery)": " s (mitsitsy bateria lava kokoa)",
@@ -16557,7 +16928,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ny tranomboky lalao dia manomboka .exe rakitra, ka mijanona eo amin'ny desktop. Tsy misy .exe ny finday iray hatomboka.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Ny benchmark an-telefaona dia amboarina: CPU tokana sy kofehy maromaro, avy eo soraty ny fitahirizana. Mandra-pahatongan'izany dia milaza izany ity tabilao ity fa tsy mampiseho isa tsy misy refesina.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Tsy misy fetran'ny herin'ny GPU ny telefaona iray ary tsy misy hidin'ny famantaranandro, ka mijanona eo amin'ny desktop ireo.",
-  "Not built on the phone yet.": "Mbola tsy namboarina tamin'ny finday."
+  "Not built on the phone yet.": "Mbola tsy namboarina tamin'ny finday.",
+  "What this phone reports": "Inona no taterin'ity telefaona ity",
+  "New profile": "Profil vaovao",
+  "No profiles yet.": "Tsy mbola misy mombamomba.",
+  "Add game": "Ampio lalao",
+  "No games found": "Tsy misy lalao hita",
+  "Installed apps": "Apps napetraka",
+  "Cancel": "Manafoana"
  },
  "mk": {
   " s (longer saves battery)": " s (подолго заштедува батерија)",
@@ -16864,7 +17242,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Реперот на телефонот се гради: процесорот со единечна и повеќе нишка, потоа запишување за складирање. Сè додека не е тука, ова јазиче вели така наместо да прикажува број што никој не го измерил.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Библиотеката за игри стартува датотеки .exe, така што останува на работната површина. Телефонот нема .exe за стартување.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефонот нема ограничување на моќноста на графичкиот процесор и нема заклучување на часовникот, така што тие остануваат на работната површина.",
-  "Not built on the phone yet.": "Сè уште не е вградено на телефонот."
+  "Not built on the phone yet.": "Сè уште не е вградено на телефонот.",
+  "What this phone reports": "Што известува овој телефон",
+  "New profile": "Нов профил",
+  "No profiles yet.": "Сè уште нема профили.",
+  "Add game": "Додадете игра",
+  "No games found": "Не се пронајдени игри",
+  "Installed apps": "Инсталирани апликации",
+  "Cancel": "Откажи"
  },
  "ml": {
   " s (longer saves battery)": " s (നീണ്ട ബാറ്ററി ലാഭിക്കുന്നു)",
@@ -17169,7 +17554,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ഫോൺ ബെഞ്ച്മാർക്ക് നിർമ്മിക്കുന്നു: സിപിയു സിംഗിൾ, മൾട്ടി ത്രെഡ്, തുടർന്ന് സ്റ്റോറേജ് റൈറ്റ്. ഇവിടെ വരെ ഈ ടാബ് ആരും അളക്കാത്ത ഒരു സംഖ്യ കാണിക്കുന്നതിനുപകരം അങ്ങനെ പറയുന്നു.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ഗെയിം ലൈബ്രറി .exe ഫയലുകൾ സമാരംഭിക്കുന്നു, അതിനാൽ അത് ഡെസ്‌ക്‌ടോപ്പിൽ തുടരും. ഒരു ഫോണിന് ലോഞ്ച് ചെയ്യാൻ .exe ഇല്ല.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ഫോണിന് ജിപിയു പവർ ലിമിറ്റും ക്ലോക്ക് ലോക്കും ഇല്ല, അതിനാൽ അവ ഡെസ്‌ക്‌ടോപ്പിൽ തന്നെ തുടരും.",
-  "Not built on the phone yet.": "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല."
+  "Not built on the phone yet.": "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല.",
+  "What this phone reports": "ഈ ഫോൺ എന്താണ് റിപ്പോർട്ട് ചെയ്യുന്നത്",
+  "New profile": "പുതിയ പ്രൊഫൈൽ",
+  "No profiles yet.": "ഇതുവരെ പ്രൊഫൈലുകളൊന്നുമില്ല.",
+  "Add game": "ഗെയിം ചേർക്കുക",
+  "No games found": "ഗെയിമുകളൊന്നും കണ്ടെത്തിയില്ല",
+  "Installed apps": "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ",
+  "Cancel": "റദ്ദാക്കുക"
  },
  "mn": {
   " s (longer saves battery)": " s (батерейг илүү удаан хэмнэдэг)",
@@ -17474,7 +17866,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Утасны жишиг бүтээгдэж байна: CPU-ийн нэг ба олон утас, дараа нь хадгалах сан бичих. Энд хүртэл энэ таб нь хэн ч хэмжээгүй тоог харуулахын оронд тэгж хэлж байна.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Тоглоомын сан нь .exe файлуудыг ажиллуулдаг тул ширээний компьютер дээр үлддэг. Утсанд эхлүүлэх .exe байхгүй.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Утсанд GPU тэжээлийн хязгаарлалт, цагны түгжээ байхгүй тул тэдгээр нь ширээний компьютер дээр үлддэг.",
-  "Not built on the phone yet.": "Одоогоор утсан дээр суулгаагүй байна."
+  "Not built on the phone yet.": "Одоогоор утсан дээр суулгаагүй байна.",
+  "What this phone reports": "Энэ утас юу мэдээлдэг",
+  "New profile": "Шинэ профайл",
+  "No profiles yet.": "Одоогоор профайл байхгүй байна.",
+  "Add game": "Тоглоом нэмэх",
+  "No games found": "Тоглоом олдсонгүй",
+  "Installed apps": "Суулгасан програмууд",
+  "Cancel": "Цуцлах"
  },
  "mr": {
   " s (longer saves battery)": " s (बॅटरी जास्त वेळ वाचवते)",
@@ -17781,7 +18180,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "फोन बेंचमार्क तयार केला जात आहे: CPU सिंगल आणि मल्टी थ्रेड, नंतर स्टोरेज लिहा. येथे असेपर्यंत हा टॅब कोणीही मोजलेला नंबर दाखवण्याऐवजी असे म्हणतो.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "गेम्स लायब्ररी .exe फाइल्स लाँच करते, त्यामुळे ती डेस्कटॉपवर राहते. फोन लाँच करण्यासाठी .exe नाही.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "फोनमध्ये GPU पॉवर मर्यादा नाही आणि घड्याळ लॉक नाही, त्यामुळे ते डेस्कटॉपवरच राहतात.",
-  "Not built on the phone yet.": "फोनवर अद्याप तयार केलेले नाही."
+  "Not built on the phone yet.": "फोनवर अद्याप तयार केलेले नाही.",
+  "What this phone reports": "हा फोन काय सांगतो",
+  "New profile": "नवीन प्रोफाइल",
+  "No profiles yet.": "अद्याप कोणतेही प्रोफाइल नाहीत.",
+  "Add game": "खेळ जोडा",
+  "No games found": "कोणतेही गेम आढळले नाहीत",
+  "Installed apps": "इंस्टॉल केलेले ॲप्स",
+  "Cancel": "रद्द करा"
  },
  "ms": {
   " s (longer saves battery)": " s (lebih lama menjimatkan bateri)",
@@ -18089,7 +18495,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Penanda aras telefon sedang dibina: CPU tunggal dan berbilang benang, kemudian tulis storan. Sehingga di sini tab ini berkata begitu dan bukannya menunjukkan nombor yang tidak diukur oleh sesiapa.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Pustaka permainan melancarkan .exe fail, jadi ia kekal pada desktop. Telefon tidak mempunyai .exe untuk dilancarkan.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon tidak mempunyai had kuasa GPU dan tiada kunci jam, jadi telefon itu kekal pada desktop.",
-  "Not built on the phone yet.": "Belum dibina pada telefon lagi."
+  "Not built on the phone yet.": "Belum dibina pada telefon lagi.",
+  "What this phone reports": "Apa yang dilaporkan oleh telefon ini",
+  "New profile": "Profil baharu",
+  "No profiles yet.": "Tiada profil lagi.",
+  "Add game": "Tambah permainan",
+  "No games found": "Tiada permainan ditemui",
+  "Installed apps": "Apl yang dipasang",
+  "Cancel": "Batal"
  },
  "mt": {
   " s (longer saves battery)": " s (itwal tiffranka l-batterija)",
@@ -18397,7 +18810,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Il-punt ta 'referenza tat-telefon qed jinbena: CPU single and multi thread, imbagħad ħażna ikteb. Sakemm tkun hawn din it-tab tgħid hekk aktar milli turi numru li ħadd ma kejjel.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Il-librerija tal-logħob tniedi .exe fajls, għalhekk tibqa' fuq id-desktop. Telefon m'għandux .exe biex jitniedi.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefown m'għandu l-ebda limitu tal-qawwa tal-GPU u l-ebda lock tal-arloġġ, għalhekk dawk jibqgħu fuq id-desktop.",
-  "Not built on the phone yet.": "Għadu mhux mibni fuq it-telefon."
+  "Not built on the phone yet.": "Għadu mhux mibni fuq it-telefon.",
+  "What this phone reports": "X'jirrapporta dan it-telefon",
+  "New profile": "Profil ġdid",
+  "No profiles yet.": "Għadu l-ebda profil.",
+  "Add game": "Żid logħba",
+  "No games found": "Ma nstab l-ebda logħob",
+  "Installed apps": "Apps installati",
+  "Cancel": "Ikkanċella"
  },
  "my": {
   " s (longer saves battery)": " s (ဘက်ထရီ ပိုကြာကြာ သက်သာစေသည်)",
@@ -18704,7 +19124,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ဖုန်းအခြေခံစံနှုန်းကို တည်ဆောက်နေသည်- CPU တစ်ခုတည်းနှင့် multi thread၊ ထို့နောက် storage ကိုရေးပါ။ ဤတဲဘ်သည် ဤနေရာအထိ ကိန်းဂဏန်းတစ်ခုကို ပြသမည့်အစား မည်သူမျှ မတိုင်းတာနိုင်ပါ။",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ဂိမ်းဒစ်ဂျစ်တိုက်သည် .exe ဖိုင်များကို ဖွင့်ပေးသောကြောင့် ၎င်းသည် ဒက်စ်တော့ပေါ်တွင် ဆက်ရှိနေမည်ဖြစ်သည်။ ဖုန်းတွင် ဖွင့်ရန် .exe မရှိပါ။",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ဖုန်းတွင် GPU ပါဝါကန့်သတ်ချက်မရှိ၍ နာရီလော့ခ်မရှိသောကြောင့် ၎င်းတို့သည် ဒက်စ်တော့ပေါ်တွင် ရှိနေမည်ဖြစ်သည်။",
-  "Not built on the phone yet.": "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။"
+  "Not built on the phone yet.": "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။",
+  "What this phone reports": "ဒီဖုန်းက ဘာသတင်းပေးလဲ။",
+  "New profile": "ပရိုဖိုင်အသစ်",
+  "No profiles yet.": "ပရိုဖိုင်များ မရှိသေးပါ။",
+  "Add game": "ဂိမ်းထည့်ပါ။",
+  "No games found": "ဂိမ်းမတွေ့ပါ။",
+  "Installed apps": "ထည့်သွင်းထားသောအက်ပ်များ",
+  "Cancel": "မလုပ်တော့"
  },
  "ne": {
   " s (longer saves battery)": " s (लामो समयसम्म ब्याट्री बचत गर्छ)",
@@ -19008,7 +19435,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "फोन बेन्चमार्क निर्माण भइरहेको छ: CPU एकल र बहु ​​थ्रेड, त्यसपछि भण्डारण लेखन। यो यहाँ नभएसम्म यो ट्याब कसैले मापन नगरेको संख्या देखाउनुको सट्टा यसो भन्छ।",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "खेल पुस्तकालयले .exe फाइलहरू लन्च गर्दछ, त्यसैले यो डेस्कटपमा रहन्छ। लन्च गर्न फोनमा .exe छैन।",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "फोनमा कुनै GPU पावर सीमा छैन र घडी लक छैन, त्यसैले ती डेस्कटपमा रहन्छन्।",
-  "Not built on the phone yet.": "अझै फोनमा निर्माण गरिएको छैन।"
+  "Not built on the phone yet.": "अझै फोनमा निर्माण गरिएको छैन।",
+  "What this phone reports": "यो फोन के रिपोर्ट गर्छ",
+  "New profile": "नयाँ प्रोफाइल",
+  "No profiles yet.": "अहिलेसम्म कुनै प्रोफाइल छैन।",
+  "Add game": "खेल थप्नुहोस्",
+  "No games found": "कुनै खेल भेटिएन",
+  "Installed apps": "स्थापना गरिएका एपहरू",
+  "Cancel": "रद्द गर्नुहोस्"
  },
  "no": {
   " s (longer saves battery)": " s (sparer batteri lenger)",
@@ -19316,7 +19750,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Telefonens benchmark bygges: CPU-enkeltråd og multitråd, deretter lagringsskriving. Inntil den er her sier denne fanen det i stedet for å vise et tall som ingen har målt.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Spillbiblioteket lanserer .exe-filer, så det forblir på skrivebordet. En telefon har ingen .exe å starte.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "En telefon har ingen GPU-strømgrense og ingen klokkelås, så de forblir på skrivebordet.",
-  "Not built on the phone yet.": "Ikke bygget på telefonen ennå."
+  "Not built on the phone yet.": "Ikke bygget på telefonen ennå.",
+  "What this phone reports": "Hva denne telefonen rapporterer",
+  "New profile": "Ny profil",
+  "No profiles yet.": "Ingen profiler ennå.",
+  "Add game": "Legg til spill",
+  "No games found": "Ingen spill funnet",
+  "Installed apps": "Installerte apper",
+  "Cancel": "Avbryt"
  },
  "ny": {
   " s (longer saves battery)": " s (kupulumutsa batire kwa nthawi yayitali)",
@@ -19622,7 +20063,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Benchmark ya foni ikupangidwa: CPU imodzi ndi ulusi wambiri, kenako lembani zosungira. Mpaka pomwe ili pano tsamba ili likunena choncho m'malo mowonetsa nambala yomwe palibe amene adayesa.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Laibulale yamasewera imakhazikitsa .exe mafayilo, kotero imakhalabe pakompyuta. Foni ilibe .exe kuti iyambike.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Foni ilibe malire a mphamvu ya GPU komanso loko loko, kotero iwo amakhala pakompyuta.",
-  "Not built on the phone yet.": "Osamangidwa pa foni pano."
+  "Not built on the phone yet.": "Osamangidwa pa foni pano.",
+  "What this phone reports": "Zomwe foni iyi ikunena",
+  "New profile": "Mbiri yatsopano",
+  "No profiles yet.": "Palibe mbiri pano.",
+  "Add game": "Onjezani masewera",
+  "No games found": "Palibe masewera omwe apezeka",
+  "Installed apps": "Mapulogalamu oikidwa",
+  "Cancel": "Letsani"
  },
  "pa": {
   " s (longer saves battery)": " s (ਲੰਬਾ ਸਮਾਂ ਬੈਟਰੀ ਬਚਾਉਂਦਾ ਹੈ)",
@@ -19928,7 +20376,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ਫ਼ੋਨ ਬੈਂਚਮਾਰਕ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ: CPU ਸਿੰਗਲ ਅਤੇ ਮਲਟੀ ਥ੍ਰੈਡ, ਫਿਰ ਸਟੋਰੇਜ ਰਾਈਟ। ਜਦੋਂ ਤੱਕ ਇਹ ਇੱਥੇ ਹੈ, ਇਹ ਟੈਬ ਕਿਸੇ ਨੂੰ ਮਾਪਿਆ ਨਹੀਂ ਗਿਆ ਨੰਬਰ ਦਿਖਾਉਣ ਦੀ ਬਜਾਏ ਅਜਿਹਾ ਕਹਿੰਦਾ ਹੈ।",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ਗੇਮਜ਼ ਲਾਇਬ੍ਰੇਰੀ .exe ਫਾਈਲਾਂ ਨੂੰ ਲਾਂਚ ਕਰਦੀ ਹੈ, ਇਸਲਈ ਇਹ ਡੈਸਕਟਾਪ 'ਤੇ ਰਹਿੰਦੀ ਹੈ। ਇੱਕ ਫੋਨ ਨੂੰ ਲਾਂਚ ਕਰਨ ਲਈ .exe ਨਹੀਂ ਹੈ।",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ਇੱਕ ਫ਼ੋਨ ਵਿੱਚ ਕੋਈ GPU ਪਾਵਰ ਸੀਮਾ ਨਹੀਂ ਹੈ ਅਤੇ ਕੋਈ ਘੜੀ ਲਾਕ ਨਹੀਂ ਹੈ, ਇਸਲਈ ਉਹ ਡੈਸਕਟਾਪ 'ਤੇ ਰਹਿੰਦੇ ਹਨ।",
-  "Not built on the phone yet.": "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।"
+  "Not built on the phone yet.": "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
+  "What this phone reports": "ਇਹ ਫੋਨ ਕੀ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ",
+  "New profile": "ਨਵਾਂ ਪ੍ਰੋਫਾਈਲ",
+  "No profiles yet.": "ਅਜੇ ਤੱਕ ਕੋਈ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ।",
+  "Add game": "ਗੇਮ ਸ਼ਾਮਲ ਕਰੋ",
+  "No games found": "ਕੋਈ ਗੇਮ ਨਹੀਂ ਮਿਲੀ",
+  "Installed apps": "ਸਥਾਪਤ ਕੀਤੀਆਂ ਐਪਾਂ",
+  "Cancel": "ਰੱਦ ਕਰੋ"
  },
  "pl": {
   " s (longer saves battery)": " s (dłużej oszczędza baterię)",
@@ -20236,7 +20691,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Trwa tworzenie testu porównawczego telefonu: procesor jedno- i wielowątkowy, następnie zapis w pamięci. Dopóki nie jest tutaj, ta zakładka mówi to zamiast pokazywać liczbę, której nikt nie mierzył.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Biblioteka gier uruchamia pliki .exe, więc pozostają one na pulpicie. Telefon nie ma .exe do uruchomienia.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon nie ma limitu mocy procesora graficznego ani blokady zegara, więc pozostają one na pulpicie.",
-  "Not built on the phone yet.": "Jeszcze nie zbudowany na telefonie."
+  "Not built on the phone yet.": "Jeszcze nie zbudowany na telefonie.",
+  "What this phone reports": "Co raportuje ten telefon",
+  "New profile": "Nowy profil",
+  "No profiles yet.": "Nie ma jeszcze profili.",
+  "Add game": "Dodaj grę",
+  "No games found": "Nie znaleziono żadnych gier",
+  "Installed apps": "Zainstalowane aplikacje",
+  "Cancel": "Anuluj"
  },
  "ps": {
   " s (longer saves battery)": " s (ډیر وخت بیټرۍ خوندي کوي)",
@@ -20544,7 +21006,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "د تلیفون بنچمارک جوړیږي: CPU واحد او څو تار، بیا د ذخیره کولو لیکل. تر هغه چې دا دلته وي دا ټب د شمیرې ښودلو پرځای داسې وايي چې هیڅ څوک اندازه شوي ندي.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "د لوبو کتابتون .exe فایلونه پیلوي، نو دا په ډیسټاپ کې پاتې کیږي. یو تلیفون د لانچ کولو لپاره .exe نلري.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "یو تلیفون د GPU بریښنا محدودیت نلري او د ساعت لاک نلري ، نو دا په ډیسټاپ کې پاتې کیږي.",
-  "Not built on the phone yet.": "تر اوسه په تلیفون کې نه دی جوړ شوی."
+  "Not built on the phone yet.": "تر اوسه په تلیفون کې نه دی جوړ شوی.",
+  "What this phone reports": "دا تلیفون څه راپور ورکوي",
+  "New profile": "نوی پروفایل",
+  "No profiles yet.": "تراوسه هیڅ پروفایل نشته.",
+  "Add game": "لوبه اضافه کړئ",
+  "No games found": "هیڅ لوبه ونه موندل شوه",
+  "Installed apps": "نصب شوي ایپسونه",
+  "Cancel": "لغوه کړئ"
  },
  "ro": {
   " s (longer saves battery)": " s (economisește mai mult bateria)",
@@ -20852,7 +21321,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Se construiește benchmark-ul telefonului: CPU single și multi thread, apoi scriere de stocare. Până când nu este aici, această filă spune acest lucru în loc să arate un număr pe care nimeni nu l-a măsurat.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Biblioteca de jocuri lansează fișiere .exe, așa că rămâne pe desktop. Un telefon nu are .exe de lansat.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Un telefon nu are limită de putere GPU și nici ceas de blocare, așa că acestea rămân pe desktop.",
-  "Not built on the phone yet.": "Nu este încă construit pe telefon."
+  "Not built on the phone yet.": "Nu este încă construit pe telefon.",
+  "What this phone reports": "Ce raportează acest telefon",
+  "New profile": "Profil nou",
+  "No profiles yet.": "Niciun profil încă.",
+  "Add game": "Adaugă joc",
+  "No games found": "Nu s-au găsit jocuri",
+  "Installed apps": "Aplicații instalate",
+  "Cancel": "Anulează"
  },
  "ru": {
   " s (longer saves battery)": " с (дольше экономит батарею)",
@@ -21159,7 +21635,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Тест телефона строится: однопоточный и многопоточный процессор, затем запись в хранилище. Пока она не находится здесь, на этой вкладке именно об этом и говорится, а не отображается число, которое никто не измерял.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Библиотека игр запускает файлы .exe, поэтому остается на рабочем столе. На телефоне нет .exe для запуска.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "В телефоне нет ограничения мощности графического процессора и блокировки часов, поэтому они остаются на рабочем столе.",
-  "Not built on the phone yet.": "Еще не встроен в телефон."
+  "Not built on the phone yet.": "Еще не встроен в телефон.",
+  "What this phone reports": "Что сообщает этот телефон",
+  "New profile": "Новый профиль",
+  "No profiles yet.": "Профилей пока нет.",
+  "Add game": "Добавить игру",
+  "No games found": "Игры не найдены",
+  "Installed apps": "Установленные приложения",
+  "Cancel": "Отмена"
  },
  "rw": {
   " s (longer saves battery)": " s (igihe kirekire kibika bateri)",
@@ -21467,7 +21950,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Igipimo cya terefone kirimo kubakwa: CPU imwe hamwe nuudodo twinshi, hanyuma wandike ububiko. Kugeza aho ari hano iyi tab irabivuga aho kwerekana umubare ntamuntu wapimye.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Isomero ryimikino ritangiza dosiye ya .exe, bityo iguma kuri desktop. Terefone idafite .exe yo gutangiza.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Terefone ntigira ingufu za GPU kandi ntizifunga isaha, bityo abo baguma kuri desktop.",
-  "Not built on the phone yet.": "Ntabwo yubatswe kuri terefone."
+  "Not built on the phone yet.": "Ntabwo yubatswe kuri terefone.",
+  "What this phone reports": "Ibyo iyi terefone ivuga",
+  "New profile": "Umwirondoro mushya",
+  "No profiles yet.": "Nta mwirondoro.",
+  "Add game": "Ongeraho umukino",
+  "No games found": "Nta mukino wabonetse",
+  "Installed apps": "Porogaramu zashyizweho",
+  "Cancel": "Kureka"
  },
  "sd": {
   " s (longer saves battery)": " s (وڌيڪ بيٽري بچائي ٿو)",
@@ -21774,7 +22264,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "فون جو معيار ٺاھيو پيو وڃي: سي پي يو سنگل ۽ ملٽي ٿريڊ، پوءِ اسٽوريج لکڻ. جيستائين اهو هتي آهي هي ٽيب ائين چوي ٿو بجاءِ هڪ نمبر ڏيکارڻ بجاءِ جيڪو ڪنهن به ماپ نه ڪيو.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "راندين جي لائبريري لانچ ڪري ٿي .exe فائلون، تنهنڪري اهو ڊيسڪ ٽاپ تي رهي ٿو. هڪ فون نه آهي .exe لانچ ڪرڻ لاءِ.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "هڪ فون ۾ نه GPU پاور جي حد آهي ۽ نه گھڙي لاڪ، تنهنڪري اهي ڊيسڪ ٽاپ تي رهن ٿا.",
-  "Not built on the phone yet.": "اڃا تائين فون تي ٺهيل ناهي."
+  "Not built on the phone yet.": "اڃا تائين فون تي ٺهيل ناهي.",
+  "What this phone reports": "ڇا هي فون رپورٽ ڪري ٿو",
+  "New profile": "نئون پروفائل",
+  "No profiles yet.": "في الحال ڪوبه پروفائيل ناهي.",
+  "Add game": "راند شامل ڪريو",
+  "No games found": "ڪابه راند نه ملي",
+  "Installed apps": "انسٽال ٿيل ائپس",
+  "Cancel": "منسوخ ڪريو"
  },
  "si": {
   " s (longer saves battery)": " s (තවත් බැටරි ඉතිරි කරයි)",
@@ -22079,7 +22576,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "දුරකථන මිණුම් ලකුණ ගොඩනගා ඇත: CPU තනි සහ බහු නූල්, පසුව ගබඩා ලිවීම. එය මෙහි ඇති තුරු මෙම ටැබය කිසිවෙකු මනින ලද අංකයක් පෙන්වීමට වඩා එසේ කියයි.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ක්‍රීඩා පුස්තකාලය .exe ගොනු දියත් කරයි, එබැවින් එය ඩෙස්ක්ටොප් එකේ පවතී. දුරකථනයකට දියත් කිරීමට .exe නැත.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "දුරකථනයකට GPU බල සීමාවක් සහ ඔරලෝසු අගුලක් නොමැත, එබැවින් ඒවා ඩෙස්ක්ටොප් එකේ පවතී.",
-  "Not built on the phone yet.": "තවම දුරකථනය මත ගොඩනගා නැත."
+  "Not built on the phone yet.": "තවම දුරකථනය මත ගොඩනගා නැත.",
+  "What this phone reports": "මෙම දුරකථනය වාර්තා කරන දේ",
+  "New profile": "නව පැතිකඩ",
+  "No profiles yet.": "තවම පැතිකඩ නැත.",
+  "Add game": "ක්රීඩාව එක් කරන්න",
+  "No games found": "ක්‍රීඩා කිසිවක් හමු නොවීය",
+  "Installed apps": "ස්ථාපිත යෙදුම්",
+  "Cancel": "අවලංගු කරන්න"
  },
  "sk": {
   " s (longer saves battery)": " s (dlhšie šetrí batériu)",
@@ -22387,7 +22891,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Vytvára sa benchmark telefónu: jedno a viacvláknové CPU, potom zápis do úložiska. Kým to nie je tu, táto karta to hovorí, namiesto toho, aby zobrazovala číslo, ktoré nikto nemeral.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Knižnica hier spustí súbory .exe, takže zostane na pracovnej ploche. Telefón nemá .exe na spustenie.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefón nemá žiadne obmedzenie výkonu GPU ani blokovanie hodín, takže tieto zostávajú na pracovnej ploche.",
-  "Not built on the phone yet.": "Zatiaľ nie je postavený na telefóne."
+  "Not built on the phone yet.": "Zatiaľ nie je postavený na telefóne.",
+  "What this phone reports": "Čo hlási tento telefón",
+  "New profile": "Nový profil",
+  "No profiles yet.": "Zatiaľ žiadne profily.",
+  "Add game": "Pridať hru",
+  "No games found": "Nenašli sa žiadne hry",
+  "Installed apps": "Nainštalované aplikácie",
+  "Cancel": "Zrušiť"
  },
  "sl": {
   " s (longer saves battery)": " s (dlje varčuje z baterijo)",
@@ -22695,7 +23206,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Vzpostavlja se merilo uspešnosti za telefon: CPE z eno in več nitmi, nato pisanje v pomnilnik. Dokler ni tu, ta zavihek pravi tako, namesto da prikazuje številko, ki je nihče ni izmeril.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Knjižnica iger zažene datoteke .exe, tako da ostane na namizju. Telefon nima .exe za zagon.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefon nima omejitve moči GPU in zaklepanja ure, zato ostanejo na namizju.",
-  "Not built on the phone yet.": "Še ni zgrajen na telefonu."
+  "Not built on the phone yet.": "Še ni zgrajen na telefonu.",
+  "What this phone reports": "Kaj sporoča ta telefon",
+  "New profile": "Nov profil",
+  "No profiles yet.": "Še ni profilov.",
+  "Add game": "Dodaj igro",
+  "No games found": "Ni najdenih iger",
+  "Installed apps": "Nameščene aplikacije",
+  "Cancel": "Prekliči"
  },
  "sm": {
   " s (longer saves battery)": " s (sefe umi maa)",
@@ -23002,7 +23520,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "O loʻo fausia le faʻailoga telefoni: CPU tasi ma le tele filo, ona tusi ai lea o le teuina. Seia o'o mai i'inei o lo'o fa'apea mai le fa'ailoga nai lo le fa'aalia o se numera e leai se tasi na fuaina.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "O le faletusi o taaloga e fa'alauiloa .exe faila, o lea e tumau ai i luga o le desktop. Ole telefoni e leai se .exe e fa'alauiloa.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "O se telefoni e leai se tapulaa o le GPU ma leai se loka uati, o lea e tumau ai i luga o le komepiuta.",
-  "Not built on the phone yet.": "E le'i fausia i luga ole telefoni."
+  "Not built on the phone yet.": "E le'i fausia i luga ole telefoni.",
+  "What this phone reports": "O le a le lipoti a lenei telefoni",
+  "New profile": "Tala'aga fou",
+  "No profiles yet.": "E le'i iai ni fa'amatalaga.",
+  "Add game": "Faaopoopo taaloga",
+  "No games found": "Leai ni ta'aloga na maua",
+  "Installed apps": "Fa'apipi'i polokalame",
+  "Cancel": "Fa'aleaogaina"
  },
  "sn": {
   " s (longer saves battery)": " s (kurebesa bhatiri)",
@@ -23307,7 +23832,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Iyo bhenji yefoni iri kuvakwa: CPU imwechete uye yakawanda shinda, wobva wanyora chengetedzo. Kusvika yave pano iyi tebhu inodaro pane kuratidza nhamba hapana akayerwa.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Raibhurari yemitambo inotanga .exe mafaira, saka inogara padesktop. Foni haina .exe yekuvhurwa.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Foni haina GPU simba rekugumira uye haina wachi yekuvhara, saka izvo zvinogara padesktop.",
-  "Not built on the phone yet.": "Haisati yavakwa parunhare."
+  "Not built on the phone yet.": "Haisati yavakwa parunhare.",
+  "What this phone reports": "Zvinotaurwa nefoni iyi",
+  "New profile": "New profile",
+  "No profiles yet.": "Hapana ma profiles parizvino.",
+  "Add game": "Wedzera mutambo",
+  "No games found": "Hapana mitambo yawanikwa",
+  "Installed apps": "Mapurogiramu akaiswa",
+  "Cancel": "Cancel"
  },
  "so": {
   " s (longer saves battery)": " s (batterigu waqti dheer ayuu kaydiyaa)",
@@ -23614,7 +24146,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Halbeegga taleefanka ayaa la dhisayaa: CPU single and multi thread, ka dibna kaydinta qor. Ilaa inta laga gaarayo halkan tabkan ayaa sidaas leh halkii uu muujin lahaa lambar qofna ma cabbirin.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Maktabadda ciyaaruhu waxay soo saartaa .exefaylalka, si ay ugu sii jirto miiska. Taleefanka ma laha .exe si loo bilaabo",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Taleefanka ma laha xadka awoodda GPU iyo quful saacad ah, markaa kuwaa waxay ku sii jiraan miiska.",
-  "Not built on the phone yet.": "Weli laguma dhisin taleefanka"
+  "Not built on the phone yet.": "Weli laguma dhisin taleefanka",
+  "What this phone reports": "Maxaa telifoonkan ka warramaya",
+  "New profile": "profile cusub",
+  "No profiles yet.": "Weli profiles ma jiro",
+  "Add game": "Ciyaar ku dar",
+  "No games found": "Wax ciyaar ah lama helin",
+  "Installed apps": "Apps la rakibay",
+  "Cancel": "Jooji"
  },
  "sq": {
   " s (longer saves battery)": " s (kurse më gjatë baterinë)",
@@ -23921,7 +24460,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Standardi i telefonit po ndërtohet: CPU me një fije të vetme dhe me shumë fije, më pas shkrimi i ruajtjes. Derisa të jetë këtu, kjo skedë thotë kështu në vend që të tregojë një numër që askush nuk e ka matur.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Biblioteka e lojërave lëshon skedarët .exe, kështu që qëndron në desktop. Një telefon nuk ka .exe për të nisur.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Një telefon nuk ka kufi të fuqisë së GPU-së dhe nuk ka bllokim të orës, kështu që ato qëndrojnë në desktop.",
-  "Not built on the phone yet.": "Nuk është ndërtuar ende në telefon."
+  "Not built on the phone yet.": "Nuk është ndërtuar ende në telefon.",
+  "What this phone reports": "Çfarë raporton ky telefon",
+  "New profile": "Profili i ri",
+  "No profiles yet.": "Nuk ka ende profile.",
+  "Add game": "Shto lojë",
+  "No games found": "Nuk u gjet asnjë lojë",
+  "Installed apps": "Aplikacionet e instaluara",
+  "Cancel": "Anulo"
  },
  "sr": {
   " s (longer saves battery)": " с (дуже штеди батерију)",
@@ -24228,7 +24774,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "У току је израда референтне вредности телефона: ЦПУ једноструки и вишеструки, затим уписивање у меморију. Док није овде, ова картица то говори уместо да приказује број који нико није мерио.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Библиотека игара покреће .exe датотеке, тако да остаје на радној површини. Телефон нема .exe за покретање.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефон нема ограничење снаге ГПУ-а и нема закључавања сата, тако да они остају на радној површини.",
-  "Not built on the phone yet.": "Још није направљено на телефону."
+  "Not built on the phone yet.": "Још није направљено на телефону.",
+  "What this phone reports": "Шта овај телефон извештава",
+  "New profile": "Нови профил",
+  "No profiles yet.": "Још нема профила.",
+  "Add game": "Додај игру",
+  "No games found": "Нема пронађених игара",
+  "Installed apps": "Инсталиране апликације",
+  "Cancel": "Откажи"
  },
  "sw": {
   " s (longer saves battery)": " s (inaokoa betri tena)",
@@ -24536,7 +25089,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Kigezo cha simu kinajengwa: CPU moja na nyuzi nyingi, kisha hifadhi andika. Mpaka hapa kichupo hiki kinasema hivyo badala ya kuonyesha nambari ambayo hakuna mtu aliyepimwa.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Maktaba ya michezo huzindua faili za .exe, kwa hivyo itabaki kwenye eneo-kazi. Simu haina .exe ya kuzindua.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Simu haina kikomo cha nguvu cha GPU na kufunga saa, kwa hivyo hizo hukaa kwenye eneo-kazi.",
-  "Not built on the phone yet.": "Bado haijajengwa kwenye simu."
+  "Not built on the phone yet.": "Bado haijajengwa kwenye simu.",
+  "What this phone reports": "Simu hii inaripoti nini",
+  "New profile": "Wasifu mpya",
+  "No profiles yet.": "Bado hakuna wasifu.",
+  "Add game": "Ongeza mchezo",
+  "No games found": "Hakuna michezo iliyopatikana",
+  "Installed apps": "Programu zilizosakinishwa",
+  "Cancel": "Ghairi"
  },
  "ta": {
   " s (longer saves battery)": " கள் (நீண்ட நேரம் பேட்டரியைச் சேமிக்கும்)",
@@ -24842,7 +25402,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ஃபோன் பெஞ்ச்மார்க் கட்டமைக்கப்படுகிறது: CPU ஒற்றை மற்றும் பல நூல், பின்னர் சேமிப்பு எழுதுதல். இங்கே இருக்கும் வரை இந்த தாவல் யாரும் அளவிடாத எண்ணைக் காட்டுவதற்குப் பதிலாக அவ்வாறு கூறுகிறது.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "கேம்ஸ் லைப்ரரி .exe கோப்புகளைத் தொடங்குகிறது, எனவே அது டெஸ்க்டாப்பில் இருக்கும். ஃபோனில் தொடங்குவதற்கு .exe இல்லை.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ஃபோனில் GPU ஆற்றல் வரம்பு இல்லை மற்றும் கடிகார பூட்டு இல்லை, எனவே அவை டெஸ்க்டாப்பில் இருக்கும்.",
-  "Not built on the phone yet.": "இன்னும் போனில் கட்டப்படவில்லை."
+  "Not built on the phone yet.": "இன்னும் போனில் கட்டப்படவில்லை.",
+  "What this phone reports": "இந்த ஃபோன் என்ன தெரிவிக்கிறது",
+  "New profile": "புதிய சுயவிவரம்",
+  "No profiles yet.": "இதுவரை சுயவிவரங்கள் இல்லை.",
+  "Add game": "விளையாட்டைச் சேர்க்கவும்",
+  "No games found": "கேம்கள் எதுவும் இல்லை",
+  "Installed apps": "நிறுவப்பட்ட பயன்பாடுகள்",
+  "Cancel": "ரத்து செய்"
  },
  "te": {
   " s (longer saves battery)": " s (ఇక బ్యాటరీని ఆదా చేస్తుంది)",
@@ -25148,7 +25715,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "ఫోన్ బెంచ్‌మార్క్ నిర్మించబడుతోంది: CPU సింగిల్ మరియు మల్టీ థ్రెడ్, ఆపై స్టోరేజ్ రైట్. ఇది ఇక్కడ ఉండే వరకు ఈ ట్యాబ్ ఎవరూ కొలవని సంఖ్యను చూపడం కంటే అలా చెబుతుంది.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "గేమ్‌ల లైబ్రరీ .exe ఫైల్‌లను ప్రారంభిస్తుంది, కనుక ఇది డెస్క్‌టాప్‌లో ఉంటుంది. లాంచ్ చేయడానికి ఫోన్‌లో .exe లేదు.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "ఫోన్‌కి GPU పవర్ లిమిట్ లేదు మరియు క్లాక్ లాక్ ఉండదు, కాబట్టి అవి డెస్క్‌టాప్‌లో ఉంటాయి.",
-  "Not built on the phone yet.": "ఇంకా ఫోన్‌లో నిర్మించబడలేదు."
+  "Not built on the phone yet.": "ఇంకా ఫోన్‌లో నిర్మించబడలేదు.",
+  "What this phone reports": "ఈ ఫోన్ ఏమి నివేదిస్తుంది",
+  "New profile": "కొత్త ప్రొఫైల్",
+  "No profiles yet.": "ఇంకా ప్రొఫైల్‌లు లేవు.",
+  "Add game": "గేమ్ జోడించండి",
+  "No games found": "గేమ్‌లు ఏవీ కనుగొనబడలేదు",
+  "Installed apps": "ఇన్‌స్టాల్ చేసిన యాప్‌లు",
+  "Cancel": "రద్దు చేయి"
  },
  "tg": {
   " s (longer saves battery)": " s (дарозтар батареяро сарфа мекунад)",
@@ -25456,7 +26030,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Нишондиҳандаи телефон сохта шуда истодааст: CPU як ришта ва чанд ришта, пас сабти нигаҳдорӣ. То он даме, ки дар ин ҷо аст, ин ҷадвал ба ҷои нишон додани рақаме, ки касе чен накардааст, чунин мегӯяд.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Китобхонаи бозиҳо файлҳои .exe -ро оғоз мекунад, бинобар ин он дар мизи корӣ мемонад. Телефон барои оғоз кардан .exe надорад.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Телефон маҳдудияти қудрати GPU надорад ва қулфи соат надорад, бинобар ин онҳо дар мизи корӣ мемонанд.",
-  "Not built on the phone yet.": "Ҳанӯз дар телефон сохта нашудааст."
+  "Not built on the phone yet.": "Ҳанӯз дар телефон сохта нашудааст.",
+  "What this phone reports": "Ин телефон чӣ хабар медиҳад",
+  "New profile": "Профили нав",
+  "No profiles yet.": "Ҳанӯз профилҳо нест.",
+  "Add game": "Бозӣ илова кунед",
+  "No games found": "Ягон бозиҳо ёфт нашуд",
+  "Installed apps": "Барномаҳои насбшуда",
+  "Cancel": "Бекор кардан"
  },
  "th": {
   " s (longer saves battery)": " s (ประหยัดแบตเตอรี่อีกต่อไป)",
@@ -25763,7 +26344,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "กำลังสร้างเกณฑ์มาตรฐานโทรศัพท์: CPU เธรดเดี่ยวและหลายเธรด จากนั้นจึงเขียนที่เก็บข้อมูล จนกระทั่งมาถึงที่นี่ แท็บนี้จะบอกว่าเป็นเช่นนั้น แทนที่จะแสดงตัวเลขที่ไม่มีใครวัดได้",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "ไลบรารีเกมเปิดตัวไฟล์ .exe ดังนั้นไฟล์จึงยังคงอยู่บนเดสก์ท็อป โทรศัพท์ไม่มี .exe ที่จะเปิดใช้งาน",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "โทรศัพท์ไม่มีการจำกัดพลังงาน GPU และไม่มีการล็อคนาฬิกา ดังนั้นโทรศัพท์จึงอยู่บนเดสก์ท็อป",
-  "Not built on the phone yet.": "ยังไม่ได้สร้างบนโทรศัพท์"
+  "Not built on the phone yet.": "ยังไม่ได้สร้างบนโทรศัพท์",
+  "What this phone reports": "โทรศัพท์เครื่องนี้รายงานอะไร",
+  "New profile": "โปรไฟล์ใหม่",
+  "No profiles yet.": "ยังไม่มีโปรไฟล์",
+  "Add game": "เพิ่มเกม",
+  "No games found": "ไม่พบเกม",
+  "Installed apps": "แอพที่ติดตั้ง",
+  "Cancel": "ยกเลิก"
  },
  "tl": {
   " s (longer saves battery)": " s (mas matagal na nakakatipid ng baterya)",
@@ -26068,7 +26656,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Ginagawa ang benchmark ng telepono: CPU single at multi thread, pagkatapos ay storage write. Hanggang dito ay sinasabi ng tab na ito sa halip na magpakita ng numerong walang sinukat.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ang library ng mga laro ay naglulunsad ng .exe na mga file, kaya nananatili ito sa desktop. Ang isang telepono ay walang .exe na ilulunsad.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ang isang telepono ay walang limitasyon sa kapangyarihan ng GPU at walang lock ng orasan, kaya nananatili ang mga iyon sa desktop.",
-  "Not built on the phone yet.": "Hindi pa binuo sa telepono."
+  "Not built on the phone yet.": "Hindi pa binuo sa telepono.",
+  "What this phone reports": "Ano ang iniulat ng teleponong ito",
+  "New profile": "Bagong profile",
+  "No profiles yet.": "Wala pang mga profile.",
+  "Add game": "Magdagdag ng laro",
+  "No games found": "Walang nahanap na laro",
+  "Installed apps": "Mga naka-install na app",
+  "Cancel": "Kanselahin"
  },
  "tr": {
   " s (longer saves battery)": " s (daha uzun süre pil tasarrufu sağlar)",
@@ -26376,7 +26971,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Telefon karşılaştırması oluşturuluyor: CPU tekli ve çoklu iş parçacığı, ardından depolama yazma. Buraya gelene kadar bu sekme kimsenin ölçtüğü bir sayıyı göstermek yerine öyle diyor.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Oyun kitaplığı .exe dosyalarını başlatır, böylece masaüstünde kalır. Bir telefonun başlatılacak .exe özelliği yoktur.",
   "Not built on the phone yet.": "Henüz telefona eklenmedi.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonun GPU güç sınırı ve saat kilidi yoktur, dolayısıyla bunlar masaüstünde kalır."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonun GPU güç sınırı ve saat kilidi yoktur, dolayısıyla bunlar masaüstünde kalır.",
+  "What this phone reports": "Bu telefon ne rapor ediyor?",
+  "New profile": "Yeni profil",
+  "No profiles yet.": "Henüz profil yok.",
+  "Add game": "Oyun ekle",
+  "No games found": "Oyun bulunamadı",
+  "Installed apps": "Yüklü uygulamalar",
+  "Cancel": "İptal"
  },
  "uk": {
   " s (longer saves battery)": " s (довше зберігає батарею)",
@@ -26683,7 +27285,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Розробляється еталонний тест телефону: ЦП одно- та багатопотоковий, потім запис у сховище. Поки він не з’явився тут, ця вкладка говорить про це, а не показує число, яке ніхто не вимірював.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Бібліотека ігор запускає файли .exe, тому вона залишається на робочому столі. Телефон не має .exe для запуску.",
   "Not built on the phone yet.": "Ще не побудовано на телефоні.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "У телефоні немає обмеження потужності GPU та блокування годинника, тому вони залишаються на робочому столі."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "У телефоні немає обмеження потужності GPU та блокування годинника, тому вони залишаються на робочому столі.",
+  "What this phone reports": "Про що повідомляє цей телефон",
+  "New profile": "Новий профіль",
+  "No profiles yet.": "Ще немає профілів.",
+  "Add game": "Додати гру",
+  "No games found": "Ігор не знайдено",
+  "Installed apps": "Встановлені програми",
+  "Cancel": "Скасувати"
  },
  "ur": {
   " s (longer saves battery)": " s (زیادہ دیر تک بیٹری بچاتا ہے)",
@@ -26989,7 +27598,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "فون کا بینچ مارک بنایا جا رہا ہے: سی پی یو سنگل اور ملٹی تھریڈ، پھر اسٹوریج لکھیں۔ جب تک یہ یہاں نہیں ہے یہ ٹیب ایسا کہتا ہے بجائے اس کے کہ کوئی بھی ناپا ہوا نمبر دکھائے۔",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "گیمز لائبریری .exe فائلوں کو لانچ کرتی ہے، لہذا یہ ڈیسک ٹاپ پر رہتی ہے۔ فون میں لانچ کرنے کے لیے .exe نہیں ہے۔",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "فون میں GPU پاور کی کوئی حد نہیں ہے اور کوئی گھڑی کا لاک نہیں ہے، لہذا وہ ڈیسک ٹاپ پر رہتے ہیں۔",
-  "Not built on the phone yet.": "ابھی تک فون پر نہیں بنایا گیا ہے۔"
+  "Not built on the phone yet.": "ابھی تک فون پر نہیں بنایا گیا ہے۔",
+  "What this phone reports": "یہ فون کیا رپورٹ کرتا ہے۔",
+  "New profile": "نیا پروفائل",
+  "No profiles yet.": "ابھی تک کوئی پروفائلز نہیں ہیں۔",
+  "Add game": "گیم شامل کریں۔",
+  "No games found": "کوئی گیمز نہیں ملے",
+  "Installed apps": "انسٹال کردہ ایپس",
+  "Cancel": "منسوخ کریں۔"
  },
  "uz": {
   " s (longer saves battery)": " s (batareyani uzoqroq tejaydi)",
@@ -27297,7 +27913,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Telefonning benchmarki qurilmoqda: protsessor bitta va ko'p tarmoqli, keyin xotira yozish. Bu yergacha bu yorliq hech kim o'lchamagan raqamni ko'rsatish o'rniga shunday deydi.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "O'yinlar kutubxonasi .exe fayllarini ishga tushiradi, shuning uchun u ish stolida qoladi. Telefonda ishga tushirish uchun .exe yo'q.",
   "Not built on the phone yet.": "Hali telefonda o'rnatilmagan.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonda GPU quvvat chegarasi va soat blokirovkasi yo'q, shuning uchun ular ish stolida qoladi."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Telefonda GPU quvvat chegarasi va soat blokirovkasi yo'q, shuning uchun ular ish stolida qoladi.",
+  "What this phone reports": "Bu telefon nima haqida xabar beradi",
+  "New profile": "Yangi profil",
+  "No profiles yet.": "Hozircha profil yo'q.",
+  "Add game": "O'yin qo'shish",
+  "No games found": "Hech qanday oʻyin topilmadi",
+  "Installed apps": "O'rnatilgan ilovalar",
+  "Cancel": "Bekor qilish"
  },
  "vi": {
   " s (longer saves battery)": " s (tiết kiệm pin lâu hơn)",
@@ -27604,7 +28227,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Điểm chuẩn của điện thoại đang được xây dựng: CPU đơn và đa luồng, sau đó ghi vào bộ nhớ. Cho đến khi ở đây, tab này nói như vậy thay vì hiển thị một con số chưa ai đo được.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Thư viện trò chơi khởi chạy các tệp .exe nên nó vẫn ở trên màn hình nền. Điện thoại không có .exe để khởi chạy.",
   "Not built on the phone yet.": "Chưa được xây dựng trên điện thoại.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Điện thoại không có giới hạn sức mạnh GPU và không có khóa đồng hồ, vì vậy chúng vẫn ở trên màn hình."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Điện thoại không có giới hạn sức mạnh GPU và không có khóa đồng hồ, vì vậy chúng vẫn ở trên màn hình.",
+  "What this phone reports": "Điện thoại này báo cáo gì",
+  "New profile": "Hồ sơ mới",
+  "No profiles yet.": "Chưa có hồ sơ nào.",
+  "Add game": "Thêm trò chơi",
+  "No games found": "Không tìm thấy trò chơi nào",
+  "Installed apps": "Ứng dụng đã cài đặt",
+  "Cancel": "Hủy bỏ"
  },
  "xh": {
   " s (longer saves battery)": " s (igcina ixesha elide ibhetri)",
@@ -27910,7 +28540,14 @@
   "Profiles on the phone are being built. The desktop saves a profile per game; a phone has no per-game power control to save.": "Iiprofayili kwifowuni ziyakhiwa. Idesktop igcina inkangeleko ngomdlalo ngamnye; ifowuni ayinalo ulawulo lwamandla ngomdlalo ngamnye ukugcina.",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Ibhentshi yefowuni iyakhiwa: i-CPU eyodwa kunye nemisonto emininzi, emva koko bhala ugcino. Ide ibelapha le thebhu itsho njalo endaweni yokubonisa inani akukho mntu ulinganisiweyo.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ifowuni ayinamda wamandla we-GPU kwaye akukho sitshixo iwotshi, ke ezo zihlala kwidesktop.",
-  "Not built on the phone yet.": "Ayikakhiwanga efowunini okwangoku."
+  "Not built on the phone yet.": "Ayikakhiwanga efowunini okwangoku.",
+  "What this phone reports": "Yintoni le fowuni ibikayo",
+  "New profile": "Iprofayile entsha",
+  "No profiles yet.": "Akukho ziprofayile okwangoku.",
+  "Add game": "Yongeza umdlalo",
+  "No games found": "Akukho midlalo ifunyenweyo",
+  "Installed apps": "Usetyenziso olufakiweyo",
+  "Cancel": "Rhoxisa"
  },
  "yi": {
   " s (longer saves battery)": " s (מער סאַוועס באַטאַרייע)",
@@ -28215,7 +28852,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "דער טעלעפאָן בענטשמאַרק איז געבויט: קפּו איין און מאַלטי פאָדעם, און סטאָרידזש שרייַבן. ביז עס איז דאָ דעם קוויטל זאגט אַזוי אלא ווי צו ווייַזן אַ נומער וואָס קיינער געמאסטן.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "די שפּיל ביבליאָטעק לאָנטשיז .exe טעקעס, אַזוי עס סטייז אויף די דעסקטאַפּ. א טעלעפאָן האט קיין .exe צו קאַטער.",
   "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "א טעלעפאָן האט קיין גפּו מאַכט שיעור און קיין זייגער שלאָס, אַזוי די בלייבן אויף די דעסקטאַפּ.",
-  "Not built on the phone yet.": "ניט געבויט אויף די טעלעפאָן נאָך."
+  "Not built on the phone yet.": "ניט געבויט אויף די טעלעפאָן נאָך.",
+  "What this phone reports": "וואָס דעם טעלעפאָן ריפּאָרץ",
+  "New profile": "נייַ פּראָפיל",
+  "No profiles yet.": "נאָך קיין פּראָופיילז.",
+  "Add game": "לייג שפּיל",
+  "No games found": "קיין שפּילערייַ געפונען",
+  "Installed apps": "אינסטאַלירן אַפּפּס",
+  "Cancel": "באָטל מאַכן"
  },
  "yo": {
   " s (longer saves battery)": " s (fi batiri pamọ gun)",
@@ -28523,7 +29167,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Aami ipilẹ foonu ti wa ni kikọ: Sipiyu ẹyọkan ati okun pupọ, lẹhinna kọ ibi ipamọ. Titi ti o fi de ibi yi taabu sọ bẹ dipo fifi nọmba kan han ko si ẹnikan ti o wọn.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ile ikawe awọn ere ṣe ifilọlẹ awọn faili .exe, nitorinaa o duro lori deskitọpu. Foonu kan ko ni .exe lati ṣe ifilọlẹ.",
   "Not built on the phone yet.": "Ko ti kọ sori foonu sibẹsibẹ.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Foonu kan ko ni opin agbara GPU ati pe ko si titiipa aago, nitorinaa wọn duro lori deskitọpu."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Foonu kan ko ni opin agbara GPU ati pe ko si titiipa aago, nitorinaa wọn duro lori deskitọpu.",
+  "What this phone reports": "Kini ijabọ foonu yii",
+  "New profile": "Profaili tuntun",
+  "No profiles yet.": "Ko si awọn profaili sibẹsibẹ.",
+  "Add game": "Fi ere kun",
+  "No games found": "Ko si awọn ere ti a rii",
+  "Installed apps": "Awọn ohun elo ti a fi sori ẹrọ",
+  "Cancel": "Fagilee"
  },
  "zh-CN": {
   " s (longer saves battery)": " s（时间更长可以节省电池）",
@@ -28830,7 +29481,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "游戏库启动.exe 文件，因此它保留在桌面上。手机没有.exe来启动。",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "手机基准测试正在构建：CPU 单线程和多线程，然后是存储写入。在此之前，此选项卡是这样说明的，而不是显示无人测量的数字。",
   "Not built on the phone yet.": "尚未构建在手机上。",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "手机没有 GPU 功率限制，也没有时钟锁定，因此它们保留在桌面上。"
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "手机没有 GPU 功率限制，也没有时钟锁定，因此它们保留在桌面上。",
+  "What this phone reports": "此电话报告的内容",
+  "New profile": "新的个人资料",
+  "No profiles yet.": "还没有个人资料。",
+  "Add game": "添加游戏",
+  "No games found": "没有找到游戏",
+  "Installed apps": "已安装的应用程序",
+  "Cancel": "取消"
  },
  "zh-TW": {
   " s (longer saves battery)": " s（時間更長可以節省電池）",
@@ -29137,7 +29795,14 @@
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "遊戲庫啟動.exe 文件，因此它保留在桌面上。手機沒有.exe來啟動。",
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "手機基準測試正在建置：CPU 單線程和多線程，然後是儲存寫入。在此之前，此選項卡是這樣說明的，而不是顯示無人測量的數字。",
   "Not built on the phone yet.": "尚未建置在手機上。",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "手機沒有 GPU 功率限制，也沒有時鐘鎖定，因此它們保留在桌面上。"
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "手機沒有 GPU 功率限制，也沒有時鐘鎖定，因此它們保留在桌面上。",
+  "What this phone reports": "此電話報告的內容",
+  "New profile": "新的個人資料",
+  "No profiles yet.": "還沒有個人資料。",
+  "Add game": "新增遊戲",
+  "No games found": "沒有找到遊戲",
+  "Installed apps": "已安裝的應用程式",
+  "Cancel": "取消"
  },
  "zu": {
   " s (longer saves battery)": " s (ilondoloza isikhathi eside ibhethri)",
@@ -29445,7 +30110,14 @@
   "The phone benchmark is being built: CPU single and multi thread, then storage write. Until it is here this tab says so rather than showing a number nobody measured.": "Ibhentshimakhi yefoni iyakhiwa: I-CPU eyodwa nemicu eminingi, bese kubhalwa isitoreji. Kuze kube lapha le thebhu isho njalo esikhundleni sokubonisa inombolo engekho olinganisiwe.",
   "The games library launches .exe files, so it stays on the desktop. A phone has no .exe to launch.": "Ilabhulali yemidlalo yethula amafayela okuthi .exe, ngakho-ke ihlala kudeskithophu. Ifoni ayinayo i-.exe ezokwethulwa.",
   "Not built on the phone yet.": "Ayikakhiwe ocingweni okwamanje.",
-  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ifoni ayinawo umkhawulo wamandla we-GPU futhi ayinalo iwashi, ngakho lezo zihlala kudeskithophu."
+  "A phone has no GPU power limit and no clock lock, so those stay on the desktop.": "Ifoni ayinawo umkhawulo wamandla we-GPU futhi ayinalo iwashi, ngakho lezo zihlala kudeskithophu.",
+  "What this phone reports": "Okubikwa yile foni",
+  "New profile": "Iphrofayela entsha",
+  "No profiles yet.": "Awekho amaphrofayela okwamanje.",
+  "Add game": "Engeza umdlalo",
+  "No games found": "Ayikho imidlalo etholiwe",
+  "Installed apps": "Izinhlelo zokusebenza ezifakiwe",
+  "Cancel": "Khansela"
  },
  "new": {
   "languages": [

@@ -44,6 +44,7 @@ def asked_android():
             continue
         text = i18nlib.strip_kotlin_comments(open(os.path.join(src, name), encoding="utf-8").read())
         keys |= {m.group(1) for m in re.finditer(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*\)', text, re.S)}
+    keys |= i18nlib.android_ui_strings()   # the labels a helper draws, and the tab names
     return sorted(k for k in keys if not i18nlib.invariant(k))
 
 

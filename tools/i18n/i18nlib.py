@@ -121,8 +121,58 @@ def load_android():
     return src, tables, spans
 
 
+# gauge(card, key, label): its second argument is an internal key ("bat", "therm"), not a word anyone reads, so the
+# gauge call is not read here. Its labels are already in the tables.
+UI_HELPERS = ("title", "card", "btn")
+
+
+def _call_strings(text, name):
+    """String literals handed to one UI helper, read with balanced parentheses so a nested call cannot cut it short."""
+    out = []
+    for m in re.finditer(r"(?<![\w.])%s\s*\(" % re.escape(name), text):
+        i, depth, j, in_str = m.end(), 1, m.end(), False
+        while j < len(text) and depth:
+            ch = text[j]
+            if in_str:
+                if ch == "\\":
+                    j += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            j += 1
+        out += [s.group(1) for s in re.finditer(r'"((?:[^"\\]|\\.)*)"', text[i:j - 1])]
+    return out
+
+
+def android_ui_strings():
+    """Every display string the phone can show, not only the ones written inside a tr("...") call.
+
+    Most of the app's labels are handed to a helper that translates them itself: title(c, "Profiles"),
+    card("Battery", "Level", ...), btn("Hide overlay"), gauge(c, "bat", "CHARGE"), and the tab bar's names come from
+    Tabs.ORDER. The gate counted only tr("...") literals, so the tab names and the panel titles had never been
+    translated and read English in all 97 languages while the gate stayed green. This reads the helper call sites
+    and Tabs.ORDER as well.
+    """
+    keys = set()
+    for f in sorted(os.listdir(ANDROID_SRC_DIR)):
+        if not f.endswith(".kt"):
+            continue
+        text = strip_kotlin_comments(open(os.path.join(ANDROID_SRC_DIR, f), encoding="utf-8").read())
+        for helper in UI_HELPERS:
+            keys |= set(_call_strings(text, helper))
+    tabs = strip_kotlin_comments(open(os.path.join(ANDROID_SRC_DIR, "Tabs.kt"), encoding="utf-8").read())
+    keys |= {m.group(2) for m in re.finditer(r'"([^"]+)"\s+to\s+"([^"]+)"', tabs)}
+    return keys
+
+
 def android_universe(tables):
-    """English source set: every key any table carries, plus every tr("...") literal."""
+    """English source set: every key any table carries, every tr("...") literal, and every string a UI helper draws."""
     keys = set()
     for t in tables.values():
         keys |= set(t)
@@ -131,6 +181,7 @@ def android_universe(tables):
             continue
         text = strip_kotlin_comments(open(os.path.join(ANDROID_SRC_DIR, f), encoding="utf-8").read())
         keys |= {m.group(1) for m in re.finditer(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*\)', text, re.S)}
+    keys |= android_ui_strings()
     return sorted(keys)
 
 

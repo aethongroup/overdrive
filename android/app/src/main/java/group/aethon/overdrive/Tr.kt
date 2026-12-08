@@ -103,6 +103,15 @@ object Tr {
         // overlay service
         "REDLINE overlay" to "تراكب REDLINE", "REDLINE overlay is on" to "تراكب REDLINE يعمل",
         "Open the app to turn it off" to "افتح التطبيق لإيقافه", "Turn off" to "إيقاف"
+        // profiles and games, 8 Dec: the tab names and panel titles the app had never translated, and the words the
+        // two tabs that used to say "not built on the phone yet" needed once they were built
+        "Monitor" to "المراقبة", "Control" to "التحكم", "FPS Overlay" to "تراكب FPS",
+        "Profiles" to "ملفات التعريف", "Games" to "الألعاب",
+        "What this phone reports" to "ما يبلغ عنه هذا الهاتف", "What works on each system" to "ما يعمل على كل نظام",
+        "New profile" to "ملف تعريف جديد", "Name" to "الاسم", "Save" to "حفظ",
+        "No profiles yet." to "لا توجد ملفات تعريف بعد.", "Show overlay" to "إظهار التراكب",
+        "Add game" to "إضافة لعبة", "No games found" to "لا توجد ألعاب", "Installed apps" to "التطبيقات المثبتة",
+        "Cancel" to "إلغاء",
     )
 
 
@@ -161,7 +170,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE la superposición está activada", "Open the app to turn it off" to "Abre la aplicación para apagarla.",
         "Turn off" to "Apagar", "Settings" to "Configuración",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un teléfono no tiene límite de potencia de GPU ni bloqueo de reloj, por lo que permanecen en el escritorio.",
-        "Not built on the phone yet." to "Aún no integrado en el teléfono.", "Language" to "Idioma"
+        "Not built on the phone yet." to "Aún no integrado en el teléfono.", "Language" to "Idioma",
+        "Monitor" to "Monitorear",
+        "Control" to "controlar",
+        "FPS Overlay" to "Superposición de FPS",
+        "Profiles" to "Perfiles",
+        "Games" to "Juegos",
+        "What this phone reports" to "Lo que informa este teléfono",
+        "What works on each system" to "Qué funciona en cada sistema",
+        "New profile" to "Nuevo perfil",
+        "Name" to "Nombre",
+        "Save" to "Guardar",
+        "No profiles yet." to "Aún no hay perfiles.",
+        "Show overlay" to "Mostrar superposición",
+        "Add game" to "Agregar juego",
+        "No games found" to "No se encontraron juegos",
+        "Installed apps" to "Aplicaciones instaladas",
+        "Cancel" to "Cancelar"
     
     ) }
 
@@ -222,7 +247,23 @@ object Tr {
         "REDLINE overlay is on" to "La superposition REDLINE est activée", "Open the app to turn it off" to "Ouvrez l'application pour la désactiver",
         "Turn off" to "Éteindre", "Settings" to "Paramètres",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un téléphone n’a pas de limite de puissance GPU ni de verrouillage d’horloge, ceux-ci restent donc sur le bureau.",
-        "Not built on the phone yet." to "Pas encore construit sur le téléphone.", "Language" to "Langue"
+        "Not built on the phone yet." to "Pas encore construit sur le téléphone.", "Language" to "Langue",
+        "Monitor" to "Moniteur",
+        "Control" to "Contrôle",
+        "FPS Overlay" to "Superposition FPS",
+        "Profiles" to "Profils",
+        "Games" to "Jeux",
+        "What this phone reports" to "Ce que rapporte ce téléphone",
+        "What works on each system" to "Ce qui fonctionne sur chaque système",
+        "New profile" to "Nouveau profil",
+        "Name" to "Nom",
+        "Save" to "Enregistrer",
+        "No profiles yet." to "Aucun profil pour l'instant.",
+        "Show overlay" to "Afficher la superposition",
+        "Add game" to "Ajouter un jeu",
+        "No games found" to "Aucun jeu trouvé",
+        "Installed apps" to "Applications installées",
+        "Cancel" to "Annuler"
     
     ) }
 
@@ -279,7 +320,23 @@ object Tr {
         "Severe throttling" to "Schweres Drosseln", "REDLINE overlay" to "Überlagerung REDLINE", "REDLINE overlay is on" to "Überlagerung REDLINE ist aktiv",
         "Open the app to turn it off" to "Öffne die App, um sie zu deaktivieren", "Turn off" to "Ausschalten", "Settings" to "Einstellungen",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ein Telefon hat keine GPU-Leistungsbegrenzung und keine Taktsperre, sodass diese auf dem Desktop bleiben.",
-        "Not built on the phone yet." to "Noch nicht auf dem Telefon eingebaut.", "Language" to "Sprache"
+        "Not built on the phone yet." to "Noch nicht auf dem Telefon eingebaut.", "Language" to "Sprache",
+        "Monitor" to "Überwachung",
+        "Control" to "Steuerung",
+        "FPS Overlay" to "FPS-Überlagerung",
+        "Profiles" to "Profile",
+        "Games" to "Spiele",
+        "What this phone reports" to "Was dieses Telefon meldet",
+        "What works on each system" to "Was auf jedem System funktioniert",
+        "New profile" to "Neues Profil",
+        "Name" to "Name",
+        "Save" to "Speichern",
+        "No profiles yet." to "Noch keine Profile.",
+        "Show overlay" to "Anzeige überlagern",
+        "Add game" to "Spiel hinzufügen",
+        "No games found" to "Keine Spiele gefunden",
+        "Installed apps" to "Installierte Apps",
+        "Cancel" to "Abbrechen"
     
     ) }
 
@@ -337,7 +394,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE sobreposição está ativada", "Open the app to turn it off" to "Abra o aplicativo para desligá-lo", "Turn off" to "Desligue",
         "Settings" to "Configurações",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Um telefone não tem limite de potência de GPU nem bloqueio de relógio, portanto, eles permanecem na área de trabalho.",
-        "Not built on the phone yet." to "Ainda não foi construído no telefone.", "Language" to "Idioma"
+        "Not built on the phone yet." to "Ainda não foi construído no telefone.", "Language" to "Idioma",
+        "Monitor" to "Monitorar",
+        "Control" to "Controle",
+        "FPS Overlay" to "Sobreposição de FPS",
+        "Profiles" to "Perfis",
+        "Games" to "Jogos",
+        "What this phone reports" to "O que este telefone informa",
+        "What works on each system" to "O que funciona em cada sistema",
+        "New profile" to "Novo perfil",
+        "Name" to "Nome",
+        "Save" to "Salvar",
+        "No profiles yet." to "Ainda não há perfis.",
+        "Show overlay" to "Mostrar sobreposição",
+        "Add game" to "Adicionar jogo",
+        "No games found" to "Nenhum jogo encontrado",
+        "Installed apps" to "Aplicativos instalados",
+        "Cancel" to "Cancelar"
     
     ) }
 
@@ -397,7 +470,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE la sovrapposizione è attiva", "Open the app to turn it off" to "Apri l'app per disattivarla", "Turn off" to "Spegni",
         "Settings" to "Impostazioni",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telefono non ha limiti di potenza della GPU né blocco dell'orologio, quindi rimangono sul desktop.",
-        "Not built on the phone yet." to "Non ancora integrato sul telefono.", "Language" to "Lingua"
+        "Not built on the phone yet." to "Non ancora integrato sul telefono.", "Language" to "Lingua",
+        "Monitor" to "Monitorare",
+        "Control" to "Controllo",
+        "FPS Overlay" to "Sovrapposizione FPS",
+        "Profiles" to "Profili",
+        "Games" to "Giochi",
+        "What this phone reports" to "Cosa riporta questo telefono",
+        "What works on each system" to "Cosa funziona su ciascun sistema",
+        "New profile" to "Nuovo profilo",
+        "Name" to "Nome",
+        "Save" to "Salva",
+        "No profiles yet." to "Nessun profilo ancora.",
+        "Show overlay" to "Mostra sovrapposizione",
+        "Add game" to "Aggiungi gioco",
+        "No games found" to "Nessun gioco trovato",
+        "Installed apps" to "App installate",
+        "Cancel" to "Annulla"
     
     ) }
 
@@ -455,7 +544,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE-overlay is ingeschakeld", "Open the app to turn it off" to "Open de app om deze uit te schakelen",
         "Turn off" to "Schakel uit", "Settings" to "Instellingen",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Een telefoon heeft geen GPU-vermogenslimiet en geen klokvergrendeling, dus die blijven op het bureaublad staan.",
-        "Not built on the phone yet." to "Nog niet op de telefoon gebouwd.", "Language" to "Taal"
+        "Not built on the phone yet." to "Nog niet op de telefoon gebouwd.", "Language" to "Taal",
+        "Monitor" to "Monitor",
+        "Control" to "Controle",
+        "FPS Overlay" to "FPS-overlay",
+        "Profiles" to "Profielen",
+        "Games" to "Spellen",
+        "What this phone reports" to "Wat deze telefoon meldt",
+        "What works on each system" to "Wat werkt op elk systeem",
+        "New profile" to "Nieuw profiel",
+        "Name" to "Naam",
+        "Save" to "Opslaan",
+        "No profiles yet." to "Nog geen profielen.",
+        "Show overlay" to "Overlay weergeven",
+        "Add game" to "Spel toevoegen",
+        "No games found" to "Geen spellen gevonden",
+        "Installed apps" to "Geïnstalleerde apps",
+        "Cancel" to "Annuleer"
     
     ) }
 
@@ -511,7 +616,23 @@ object Tr {
         "Severe throttling" to "Kraftig strypning", "REDLINE overlay" to "REDLINE överlägg", "REDLINE overlay is on" to "REDLINE överlagring är på",
         "Open the app to turn it off" to "Öppna appen för att stänga av den", "Turn off" to "Stäng av", "Settings" to "Inställningar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strömbegränsning och inget klocklås, så de stannar på skrivbordet.",
-        "Not built on the phone yet." to "Inte byggd på telefonen ännu.", "Language" to "Språk"
+        "Not built on the phone yet." to "Inte byggd på telefonen ännu.", "Language" to "Språk",
+        "Monitor" to "Övervaka",
+        "Control" to "Kontroll",
+        "FPS Overlay" to "FPS-överlägg",
+        "Profiles" to "Profiler",
+        "Games" to "Spel",
+        "What this phone reports" to "Vad den här telefonen rapporterar",
+        "What works on each system" to "Vad som fungerar på varje system",
+        "New profile" to "Ny profil",
+        "Name" to "Namn",
+        "Save" to "Spara",
+        "No profiles yet." to "Inga profiler än.",
+        "Show overlay" to "Visa överlägg",
+        "Add game" to "Lägg till spel",
+        "No games found" to "Inga spel hittades",
+        "Installed apps" to "Installerade appar",
+        "Cancel" to "Avbryt"
     
     ) }
 
@@ -568,7 +689,23 @@ object Tr {
         "Severe throttling" to "Kraftig drosling", "REDLINE overlay" to "REDLINE overlejring", "REDLINE overlay is on" to "REDLINE overlejring er aktiveret",
         "Open the app to turn it off" to "Åbn appen for at slukke den", "Turn off" to "Sluk", "Settings" to "Indstillinger",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strømgrænse og ingen urlås, så de bliver på skrivebordet.",
-        "Not built on the phone yet." to "Ikke bygget på telefonen endnu.", "Language" to "Sprog"
+        "Not built on the phone yet." to "Ikke bygget på telefonen endnu.", "Language" to "Sprog",
+        "Monitor" to "Overvåg",
+        "Control" to "Kontrol",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profiler",
+        "Games" to "Spil",
+        "What this phone reports" to "Hvad denne telefon rapporterer",
+        "What works on each system" to "Hvad virker på hvert system",
+        "New profile" to "Ny profil",
+        "Name" to "Navn",
+        "Save" to "Gem",
+        "No profiles yet." to "Ingen profiler endnu.",
+        "Show overlay" to "Vis overlejring",
+        "Add game" to "Tilføj spil",
+        "No games found" to "Ingen spil fundet",
+        "Installed apps" to "Installerede apps",
+        "Cancel" to "Annuller"
     
     ) }
 
@@ -624,7 +761,23 @@ object Tr {
         "Severe throttling" to "Kraftig struping", "REDLINE overlay" to "REDLINE overlegg", "REDLINE overlay is on" to "REDLINE overlegg er på",
         "Open the app to turn it off" to "Åpne appen for å slå den av", "Turn off" to "Slå av", "Settings" to "Innstillinger",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En telefon har ingen GPU-strømgrense og ingen klokkelås, så de forblir på skrivebordet.",
-        "Not built on the phone yet." to "Ikke bygget på telefonen ennå.", "Language" to "Språk"
+        "Not built on the phone yet." to "Ikke bygget på telefonen ennå.", "Language" to "Språk",
+        "Monitor" to "Overvåke",
+        "Control" to "Kontroll",
+        "FPS Overlay" to "FPS-overlegg",
+        "Profiles" to "Profiler",
+        "Games" to "Spill",
+        "What this phone reports" to "Hva denne telefonen rapporterer",
+        "What works on each system" to "Hva fungerer på hvert system",
+        "New profile" to "Ny profil",
+        "Name" to "Navn",
+        "Save" to "Lagre",
+        "No profiles yet." to "Ingen profiler ennå.",
+        "Show overlay" to "Vis overlegg",
+        "Add game" to "Legg til spill",
+        "No games found" to "Ingen spill funnet",
+        "Installed apps" to "Installerte apper",
+        "Cancel" to "Avbryt"
     
     ) }
 
@@ -682,7 +835,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE peittokuva on päällä", "Open the app to turn it off" to "Avaa sovellus sammuttaaksesi sen", "Turn off" to "Sammuta",
         "Settings" to "Asetukset",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Puhelimessa ei ole grafiikkasuorittimen tehorajoitusta eikä kellon lukitusta, joten ne pysyvät työpöydällä.",
-        "Not built on the phone yet." to "Ei ole vielä rakennettu puhelimeen.", "Language" to "Kieli"
+        "Not built on the phone yet." to "Ei ole vielä rakennettu puhelimeen.", "Language" to "Kieli",
+        "Monitor" to "Monitor",
+        "Control" to "Ohjaus",
+        "FPS Overlay" to "FPS-peittokuva",
+        "Profiles" to "Profiilit",
+        "Games" to "Pelit",
+        "What this phone reports" to "Mitä tämä puhelin kertoo",
+        "What works on each system" to "Mikä toimii kussakin järjestelmässä",
+        "New profile" to "Uusi profiili",
+        "Name" to "Nimi",
+        "Save" to "Tallenna",
+        "No profiles yet." to "Ei vielä profiileja.",
+        "Show overlay" to "Näytä peittokuva",
+        "Add game" to "Lisää peli",
+        "No games found" to "Pelejä ei löytynyt",
+        "Installed apps" to "Asennetut sovellukset",
+        "Cancel" to "Peruuta"
     
     ) }
 
@@ -742,7 +911,23 @@ object Tr {
         "REDLINE overlay is on" to "Nakładka REDLINE jest włączona", "Open the app to turn it off" to "Otwórz aplikację, aby ją wyłączyć", "Turn off" to "Wyłącz",
         "Settings" to "Ustawienia",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nie ma limitu mocy procesora graficznego ani blokady zegara, więc pozostają one na pulpicie.",
-        "Not built on the phone yet." to "Jeszcze nie zbudowany na telefonie.", "Language" to "Język"
+        "Not built on the phone yet." to "Jeszcze nie zbudowany na telefonie.", "Language" to "Język",
+        "Monitor" to "Monitoruj",
+        "Control" to "Kontrola",
+        "FPS Overlay" to "Nakładka FPS",
+        "Profiles" to "Profile",
+        "Games" to "Gry",
+        "What this phone reports" to "Co raportuje ten telefon",
+        "What works on each system" to "Co działa na każdym systemie",
+        "New profile" to "Nowy profil",
+        "Name" to "Imię",
+        "Save" to "Zapisz",
+        "No profiles yet." to "Nie ma jeszcze profili.",
+        "Show overlay" to "Pokaż nakładkę",
+        "Add game" to "Dodaj grę",
+        "No games found" to "Nie znaleziono żadnych gier",
+        "Installed apps" to "Zainstalowane aplikacje",
+        "Cancel" to "Anuluj"
     
     ) }
 
@@ -798,7 +983,23 @@ object Tr {
         "Severe throttling" to "Silné škrcení", "REDLINE overlay" to "REDLINE překryvná vrstva", "REDLINE overlay is on" to "Překryvná vrstva REDLINE je zapnutá",
         "Open the app to turn it off" to "Otevřete aplikaci a vypněte ji", "Turn off" to "Vypněte", "Settings" to "Nastavení",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nemá žádné omezení výkonu GPU a žádný zámek hodin, takže ty zůstanou na ploše.",
-        "Not built on the phone yet." to "Ještě není postaveno na telefonu.", "Language" to "Jazyk"
+        "Not built on the phone yet." to "Ještě není postaveno na telefonu.", "Language" to "Jazyk",
+        "Monitor" to "Monitor",
+        "Control" to "Ovládání",
+        "FPS Overlay" to "Překrytí FPS",
+        "Profiles" to "Profily",
+        "Games" to "Hry",
+        "What this phone reports" to "Co tento telefon hlásí",
+        "What works on each system" to "Co funguje na každém systému",
+        "New profile" to "Nový profil",
+        "Name" to "Jméno",
+        "Save" to "Uložit",
+        "No profiles yet." to "Zatím žádné profily.",
+        "Show overlay" to "Zobrazit překryvnou vrstvu",
+        "Add game" to "Přidat hru",
+        "No games found" to "Nebyly nalezeny žádné hry",
+        "Installed apps" to "Nainstalované aplikace",
+        "Cancel" to "Zrušit"
     
     ) }
 
@@ -856,7 +1057,23 @@ object Tr {
         "REDLINE overlay is on" to "Prekrytie REDLINE je zapnuté", "Open the app to turn it off" to "Otvorte aplikáciu a vypnite ju", "Turn off" to "Vypnite",
         "Settings" to "Nastavenia",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefón nemá žiadne obmedzenie výkonu GPU ani blokovanie hodín, takže tieto zostávajú na pracovnej ploche.",
-        "Not built on the phone yet." to "Zatiaľ nie je postavený na telefóne.", "Language" to "Jazyk"
+        "Not built on the phone yet." to "Zatiaľ nie je postavený na telefóne.", "Language" to "Jazyk",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrola",
+        "FPS Overlay" to "Prekrytie FPS",
+        "Profiles" to "Profily",
+        "Games" to "Hry",
+        "What this phone reports" to "Čo hlási tento telefón",
+        "What works on each system" to "Čo funguje na každom systéme",
+        "New profile" to "Nový profil",
+        "Name" to "Meno",
+        "Save" to "Uložiť",
+        "No profiles yet." to "Zatiaľ žiadne profily.",
+        "Show overlay" to "Zobraziť prekrytie",
+        "Add game" to "Pridať hru",
+        "No games found" to "Nenašli sa žiadne hry",
+        "Installed apps" to "Nainštalované aplikácie",
+        "Cancel" to "Zrušiť"
     
     ) }
 
@@ -918,7 +1135,23 @@ object Tr {
         "REDLINE overlay is on" to "A REDLINE fedvény be van kapcsolva", "Open the app to turn it off" to "Nyissa meg az alkalmazást a kikapcsolásához",
         "Turn off" to "Kapcsolja ki", "Settings" to "Beállítások elemre",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "A telefonnak nincs GPU-teljesítménykorlátja és nincs órazár, így ezek az asztalon maradnak.",
-        "Not built on the phone yet." to "Még nem épült a telefonra.", "Language" to "Nyelv"
+        "Not built on the phone yet." to "Még nem épült a telefonra.", "Language" to "Nyelv",
+        "Monitor" to "Monitor",
+        "Control" to "Irányítás",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profilok",
+        "Games" to "Játékok",
+        "What this phone reports" to "Mit jelent ez a telefon",
+        "What works on each system" to "Mi működik az egyes rendszereken",
+        "New profile" to "Új profil",
+        "Name" to "Név",
+        "Save" to "Mentés",
+        "No profiles yet." to "Még nincsenek profilok.",
+        "Show overlay" to "Fedvény megjelenítése",
+        "Add game" to "Játék hozzáadása",
+        "No games found" to "Nem található játék",
+        "Installed apps" to "Telepített alkalmazások",
+        "Cancel" to "Mégse"
     
     ) }
 
@@ -978,7 +1211,23 @@ object Tr {
         "REDLINE overlay is on" to "Suprapunerea REDLINE este activată", "Open the app to turn it off" to "Deschideți aplicația pentru a o dezactiva",
         "Turn off" to "Opriți", "Settings" to "Setări",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telefon nu are limită de putere GPU și nici ceas de blocare, așa că acestea rămân pe desktop.",
-        "Not built on the phone yet." to "Nu este încă construit pe telefon.", "Language" to "Limba"
+        "Not built on the phone yet." to "Nu este încă construit pe telefon.", "Language" to "Limba",
+        "Monitor" to "Monitorizați",
+        "Control" to "Control",
+        "FPS Overlay" to "Suprapunere FPS",
+        "Profiles" to "Profiluri",
+        "Games" to "Jocuri",
+        "What this phone reports" to "Ce raportează acest telefon",
+        "What works on each system" to "Ce funcționează pe fiecare sistem",
+        "New profile" to "Profil nou",
+        "Name" to "Nume",
+        "Save" to "Salvați",
+        "No profiles yet." to "Niciun profil încă.",
+        "Show overlay" to "Afișați suprapunerea",
+        "Add game" to "Adaugă joc",
+        "No games found" to "Nu s-au găsit jocuri",
+        "Installed apps" to "Aplicații instalate",
+        "Cancel" to "Anulează"
     
     ) }
 
@@ -1040,7 +1289,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE наслагването е включено", "Open the app to turn it off" to "Отворете приложението, за да го изключите",
         "Turn off" to "Изключете", "Settings" to "Настройки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонът няма ограничение на мощността на GPU и няма заключване на часовника, така че те остават на работния плот.",
-        "Not built on the phone yet." to "Все още не е изграден на телефона.", "Language" to "език"
+        "Not built on the phone yet." to "Все още не е изграден на телефона.", "Language" to "език",
+        "Monitor" to "Монитор",
+        "Control" to "контрол",
+        "FPS Overlay" to "FPS наслагване",
+        "Profiles" to "Профили",
+        "Games" to "игри",
+        "What this phone reports" to "Какво съобщава този телефон",
+        "What works on each system" to "Какво работи на всяка система",
+        "New profile" to "Нов профил",
+        "Name" to "Име",
+        "Save" to "Запазване",
+        "No profiles yet." to "Все още няма профили.",
+        "Show overlay" to "Показване на наслагване",
+        "Add game" to "Добавете игра",
+        "No games found" to "Няма намерени игри",
+        "Installed apps" to "Инсталирани приложения",
+        "Cancel" to "Отказ"
     
     ) }
 
@@ -1102,7 +1367,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE επικάλυψη", "REDLINE overlay is on" to "Η επικάλυψη REDLINE είναι ενεργοποιημένη",
         "Open the app to turn it off" to "Ανοίξτε την εφαρμογή για να την απενεργοποιήσετε", "Turn off" to "Απενεργοποιήστε", "Settings" to "Ρυθμίσεις",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ένα τηλέφωνο δεν έχει όριο ισχύος GPU και κλείδωμα ρολογιού, επομένως αυτά παραμένουν στην επιφάνεια εργασίας.",
-        "Not built on the phone yet." to "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο.", "Language" to "Γλώσσα"
+        "Not built on the phone yet." to "Δεν έχει κατασκευαστεί ακόμα στο τηλέφωνο.", "Language" to "Γλώσσα",
+        "Monitor" to "Οθόνη",
+        "Control" to "Έλεγχος",
+        "FPS Overlay" to "Επικάλυψη FPS",
+        "Profiles" to "Προφίλ",
+        "Games" to "Παιχνίδια",
+        "What this phone reports" to "Τι αναφέρει αυτό το τηλέφωνο",
+        "What works on each system" to "Τι λειτουργεί σε κάθε σύστημα",
+        "New profile" to "Νέο προφίλ",
+        "Name" to "Όνομα",
+        "Save" to "Αποθήκευση",
+        "No profiles yet." to "Δεν υπάρχουν ακόμα προφίλ.",
+        "Show overlay" to "Εμφάνιση επικάλυψης",
+        "Add game" to "Προσθήκη παιχνιδιού",
+        "No games found" to "Δεν βρέθηκαν παιχνίδια",
+        "Installed apps" to "Εγκατεστημένες εφαρμογές",
+        "Cancel" to "Ακύρωση"
     
     ) }
 
@@ -1160,7 +1441,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE preklapanje je uključeno", "Open the app to turn it off" to "Otvorite aplikaciju da biste je isključili",
         "Turn off" to "Isključi se", "Settings" to "postavke",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nema ograničenje snage GPU-a i nema zaključavanje sata, tako da oni ostaju na radnoj površini.",
-        "Not built on the phone yet." to "Još nije izgrađen na telefonu.", "Language" to "Jezik"
+        "Not built on the phone yet." to "Još nije izgrađen na telefonu.", "Language" to "Jezik",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrola",
+        "FPS Overlay" to "FPS preklapanje",
+        "Profiles" to "Profili",
+        "Games" to "Igre",
+        "What this phone reports" to "Što javlja ovaj telefon",
+        "What works on each system" to "Što radi na svakom sustavu",
+        "New profile" to "Novi profil",
+        "Name" to "Ime",
+        "Save" to "spremiti",
+        "No profiles yet." to "Još nema profila.",
+        "Show overlay" to "Prikaži sloj",
+        "Add game" to "Dodaj igru",
+        "No games found" to "Nije pronađena nijedna igra",
+        "Installed apps" to "Instalirane aplikacije",
+        "Cancel" to "Odustani"
     
     ) }
 
@@ -1219,7 +1516,23 @@ object Tr {
         "REDLINE overlay is on" to "ЗКС0КЗ преклапање је укључено", "Open the app to turn it off" to "Отворите апликацију да бисте је искључили",
         "Turn off" to "Искључи",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефон нема ограничење снаге ГПУ-а и нема закључавања сата, тако да они остају на радној површини.",
-        "Not built on the phone yet." to "Још није направљено на телефону.", "Settings" to "Подешавања", "Language" to "Језик"
+        "Not built on the phone yet." to "Још није направљено на телефону.", "Settings" to "Подешавања", "Language" to "Језик",
+        "Monitor" to "Монитор",
+        "Control" to "Контрола",
+        "FPS Overlay" to "ФПС Оверлаи",
+        "Profiles" to "Профили",
+        "Games" to "Игре",
+        "What this phone reports" to "Шта овај телефон извештава",
+        "What works on each system" to "Шта ради на сваком систему",
+        "New profile" to "Нови профил",
+        "Name" to "Име",
+        "Save" to "Сачувај",
+        "No profiles yet." to "Још нема профила.",
+        "Show overlay" to "Прикажи преклапање",
+        "Add game" to "Додај игру",
+        "No games found" to "Нема пронађених игара",
+        "Installed apps" to "Инсталиране апликације",
+        "Cancel" to "Откажи"
     
     ) }
 
@@ -1277,7 +1590,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE prekrivanje je vklopljeno", "Open the app to turn it off" to "Odprite aplikacijo, da jo izklopite", "Turn off" to "Izklopi",
         "Settings" to "nastavitve",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nima omejitve moči GPU in zaklepanja ure, zato ostanejo na namizju.",
-        "Not built on the phone yet." to "Še ni zgrajen na telefonu.", "Language" to "Jezik"
+        "Not built on the phone yet." to "Še ni zgrajen na telefonu.", "Language" to "Jezik",
+        "Monitor" to "Monitor",
+        "Control" to "Nadzor",
+        "FPS Overlay" to "FPS prekrivanje",
+        "Profiles" to "Profili",
+        "Games" to "igre",
+        "What this phone reports" to "Kaj sporoča ta telefon",
+        "What works on each system" to "Kaj deluje na posameznem sistemu",
+        "New profile" to "Nov profil",
+        "Name" to "Ime",
+        "Save" to "Shrani",
+        "No profiles yet." to "Še ni profilov.",
+        "Show overlay" to "Pokaži prekrivanje",
+        "Add game" to "Dodaj igro",
+        "No games found" to "Ni najdenih iger",
+        "Installed apps" to "Nameščene aplikacije",
+        "Cancel" to "Prekliči"
     
     ) }
 
@@ -1337,7 +1666,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE оверлей увімкнено", "Open the app to turn it off" to "Відкрийте програму, щоб вимкнути її", "Turn off" to "Вимкнути",
         "Settings" to "Налаштування",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "У телефоні немає обмеження потужності GPU та блокування годинника, тому вони залишаються на робочому столі.",
-        "Not built on the phone yet." to "Ще не побудовано на телефоні.", "Language" to "Мова"
+        "Not built on the phone yet." to "Ще не побудовано на телефоні.", "Language" to "Мова",
+        "Monitor" to "Монітор",
+        "Control" to "контроль",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Профілі",
+        "Games" to "Ігри",
+        "What this phone reports" to "Про що повідомляє цей телефон",
+        "What works on each system" to "Що працює в кожній системі",
+        "New profile" to "Новий профіль",
+        "Name" to "Ім'я",
+        "Save" to "зберегти",
+        "No profiles yet." to "Ще немає профілів.",
+        "Show overlay" to "Показати накладання",
+        "Add game" to "Додати гру",
+        "No games found" to "Ігор не знайдено",
+        "Installed apps" to "Встановлені програми",
+        "Cancel" to "Скасувати"
     
     ) }
 
@@ -1396,7 +1741,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE оверлей включен", "Open the app to turn it off" to "Откройте приложение, чтобы отключить его", "Turn off" to "Выключить",
         "Settings" to "Настройки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "В телефоне нет ограничения мощности графического процессора и блокировки часов, поэтому они остаются на рабочем столе.",
-        "Not built on the phone yet." to "Еще не встроен в телефон.", "Language" to "Язык"
+        "Not built on the phone yet." to "Еще не встроен в телефон.", "Language" to "Язык",
+        "Monitor" to "Монитор",
+        "Control" to "Контроль",
+        "FPS Overlay" to "Наложение FPS",
+        "Profiles" to "Профили",
+        "Games" to "Игры",
+        "What this phone reports" to "Что сообщает этот телефон",
+        "What works on each system" to "Что работает в каждой системе",
+        "New profile" to "Новый профиль",
+        "Name" to "Имя",
+        "Save" to "Сохранить",
+        "No profiles yet." to "Профилей пока нет.",
+        "Show overlay" to "Показать наложение",
+        "Add game" to "Добавить игру",
+        "No games found" to "Игры не найдены",
+        "Installed apps" to "Установленные приложения",
+        "Cancel" to "Отмена"
     
     ) }
 
@@ -1455,7 +1816,23 @@ object Tr {
         "REDLINE overlay is on" to "Накладанне REDLINE уключана", "Open the app to turn it off" to "Адкрыйце праграму, каб выключыць яе", "Turn off" to "Выключыць",
         "Settings" to "Налады",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Тэлефон не мае абмежавання магутнасці GPU і блакіроўкі гадзінніка, таму яны застаюцца на працоўным стале.",
-        "Not built on the phone yet." to "Пакуль не створана на тэлефоне.", "Language" to "мова"
+        "Not built on the phone yet." to "Пакуль не створана на тэлефоне.", "Language" to "мова",
+        "Monitor" to "Манітор",
+        "Control" to "Кантроль",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Профілі",
+        "Games" to "гульні",
+        "What this phone reports" to "Пра што паведамляе гэты тэлефон",
+        "What works on each system" to "Што працуе ў кожнай сістэме",
+        "New profile" to "Новы профіль",
+        "Name" to "Імя",
+        "Save" to "Захаваць",
+        "No profiles yet." to "Профіляў пакуль няма.",
+        "Show overlay" to "Паказаць накладку",
+        "Add game" to "Дадаць гульню",
+        "No games found" to "Гульні не знойдзены",
+        "Installed apps" to "Усталяваныя праграмы",
+        "Cancel" to "Адмяніць"
     
     ) }
 
@@ -1515,7 +1892,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE perdanga įjungta", "Open the app to turn it off" to "Atidarykite programą, kad ją išjungtumėte", "Turn off" to "Išjungti",
         "Settings" to "Nustatymai",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonas neturi GPU galios apribojimo ir laikrodžio užrakto, todėl jie lieka darbalaukyje.",
-        "Not built on the phone yet." to "Telefone dar nesukurta.", "Language" to "Kalba"
+        "Not built on the phone yet." to "Telefone dar nesukurta.", "Language" to "Kalba",
+        "Monitor" to "Monitorius",
+        "Control" to "Kontrolė",
+        "FPS Overlay" to "FPS perdanga",
+        "Profiles" to "Profiliai",
+        "Games" to "Žaidimai",
+        "What this phone reports" to "Ką praneša šis telefonas",
+        "What works on each system" to "Kas veikia kiekvienoje sistemoje",
+        "New profile" to "Naujas profilis",
+        "Name" to "Vardas",
+        "Save" to "Išsaugoti",
+        "No profiles yet." to "Dar nėra profilių.",
+        "Show overlay" to "Rodyti perdangą",
+        "Add game" to "Pridėti žaidimą",
+        "No games found" to "Žaidimų nerasta",
+        "Installed apps" to "Įdiegtos programėlės",
+        "Cancel" to "Atšaukti"
     
     ) }
 
@@ -1574,7 +1967,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE pārklājums ir ieslēgts", "Open the app to turn it off" to "Atveriet lietotni, lai to izslēgtu", "Turn off" to "Izslēdziet",
         "Settings" to "Iestatījumi",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Tālrunim nav GPU jaudas ierobežojuma un pulksteņa bloķēšanas, tāpēc tie paliek uz darbvirsmas.",
-        "Not built on the phone yet." to "Tālrunī vēl nav uzbūvēts.", "Language" to "Valoda"
+        "Not built on the phone yet." to "Tālrunī vēl nav uzbūvēts.", "Language" to "Valoda",
+        "Monitor" to "Monitors",
+        "Control" to "Kontrole",
+        "FPS Overlay" to "FPS pārklājums",
+        "Profiles" to "Profili",
+        "Games" to "Spēles",
+        "What this phone reports" to "Par ko šis tālrunis ziņo",
+        "What works on each system" to "Kas darbojas katrā sistēmā",
+        "New profile" to "Jauns profils",
+        "Name" to "Vārds",
+        "Save" to "Saglabāt",
+        "No profiles yet." to "Vēl nav neviena profila.",
+        "Show overlay" to "Rādīt pārklājumu",
+        "Add game" to "Pievienot spēli",
+        "No games found" to "Nav atrasta neviena spēle",
+        "Installed apps" to "Instalētās lietotnes",
+        "Cancel" to "Atcelt"
     
     ) }
 
@@ -1631,7 +2040,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ülekate on sisse lülitatud", "Open the app to turn it off" to "Avage rakendus, et see välja lülitada",
         "Turn off" to "Lülita välja", "Settings" to "Seaded",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonil pole GPU võimsuspiirangut ega kella lukustamist, nii et need jäävad töölauale.",
-        "Not built on the phone yet." to "Pole veel telefoni peale ehitatud.", "Language" to "Keel"
+        "Not built on the phone yet." to "Pole veel telefoni peale ehitatud.", "Language" to "Keel",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrolli",
+        "FPS Overlay" to "FPS-i ülekate",
+        "Profiles" to "Profiilid",
+        "Games" to "Mängud",
+        "What this phone reports" to "Mida see telefon teatab",
+        "What works on each system" to "Mis töötab igas süsteemis",
+        "New profile" to "Uus profiil",
+        "Name" to "Nimi",
+        "Save" to "Salvesta",
+        "No profiles yet." to "Profiilid veel puuduvad.",
+        "Show overlay" to "Kuva ülekate",
+        "Add game" to "Lisa mäng",
+        "No games found" to "Ühtegi mängu ei leitud",
+        "Installed apps" to "Installitud rakendused",
+        "Cancel" to "Tühista"
     
     ) }
 
@@ -1689,7 +2114,23 @@ object Tr {
         "Severe throttling" to "Şiddetli kısıtlama", "REDLINE overlay" to "REDLINE yer paylaşımı", "REDLINE overlay is on" to "REDLINE yer paylaşımı açık",
         "Open the app to turn it off" to "Kapatmak için uygulamayı açın", "Turn off" to "Kapat", "Settings" to "Ayarlar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonun GPU güç sınırı ve saat kilidi yoktur, dolayısıyla bunlar masaüstünde kalır.",
-        "Not built on the phone yet." to "Henüz telefona eklenmedi.", "Language" to "Dil"
+        "Not built on the phone yet." to "Henüz telefona eklenmedi.", "Language" to "Dil",
+        "Monitor" to "Monitör",
+        "Control" to "Kontrol",
+        "FPS Overlay" to "FPS Yer Paylaşımı",
+        "Profiles" to "Profiller",
+        "Games" to "Oyunlar",
+        "What this phone reports" to "Bu telefon ne rapor ediyor?",
+        "What works on each system" to "Her sistemde ne işe yarar?",
+        "New profile" to "Yeni profil",
+        "Name" to "İsim",
+        "Save" to "Kaydet",
+        "No profiles yet." to "Henüz profil yok.",
+        "Show overlay" to "Yer paylaşımını göster",
+        "Add game" to "Oyun ekle",
+        "No games found" to "Oyun bulunamadı",
+        "Installed apps" to "Yüklü uygulamalar",
+        "Cancel" to "İptal"
     
     ) }
 
@@ -1749,7 +2190,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE örtük aktivdir", "Open the app to turn it off" to "Söndürmək üçün proqramı açın", "Turn off" to "Söndürün",
         "Settings" to "Parametrlər",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonda GPU güc limiti və saat kilidi yoxdur, ona görə də onlar masaüstündə qalırlar.",
-        "Not built on the phone yet." to "Hələ telefonda qurulmayıb.", "Language" to "Dil"
+        "Not built on the phone yet." to "Hələ telefonda qurulmayıb.", "Language" to "Dil",
+        "Monitor" to "Monitor",
+        "Control" to "Nəzarət",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profillər",
+        "Games" to "Oyunlar",
+        "What this phone reports" to "Bu telefon nə xəbər verir",
+        "What works on each system" to "Hər sistemdə nə işləyir",
+        "New profile" to "Yeni profil",
+        "Name" to "ad",
+        "Save" to "Saxla",
+        "No profiles yet." to "Hələ profil yoxdur.",
+        "Show overlay" to "Üst qatı göstərin",
+        "Add game" to "Oyun əlavə edin",
+        "No games found" to "Heç bir oyun tapılmadı",
+        "Installed apps" to "Quraşdırılmış proqramlar",
+        "Cancel" to "Ləğv et"
     
     ) }
 
@@ -1807,7 +2264,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE გადაფარვა ჩართულია", "Open the app to turn it off" to "გახსენით აპლიკაცია, რომ გამორთოთ", "Turn off" to "გამორთეთ",
         "Settings" to "პარამეტრები",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ტელეფონს არ აქვს GPU სიმძლავრის ლიმიტი და არ აქვს საათის ჩაკეტვა, ამიტომ ისინი რჩება სამუშაო მაგიდაზე.",
-        "Not built on the phone yet." to "ჯერ არ არის ჩაშენებული ტელეფონზე.", "Language" to "ენა"
+        "Not built on the phone yet." to "ჯერ არ არის ჩაშენებული ტელეფონზე.", "Language" to "ენა",
+        "Monitor" to "მონიტორი",
+        "Control" to "კონტროლი",
+        "FPS Overlay" to "FPS გადაფარვა",
+        "Profiles" to "პროფილები",
+        "Games" to "თამაშები",
+        "What this phone reports" to "რას იტყობინება ეს ტელეფონი",
+        "What works on each system" to "რა მუშაობს თითოეულ სისტემაზე",
+        "New profile" to "ახალი პროფილი",
+        "Name" to "სახელი",
+        "Save" to "შენახვა",
+        "No profiles yet." to "ჯერ არ არის პროფილები.",
+        "Show overlay" to "გადაფარვის ჩვენება",
+        "Add game" to "თამაშის დამატება",
+        "No games found" to "თამაშები ვერ მოიძებნა",
+        "Installed apps" to "დაინსტალირებული აპლიკაციები",
+        "Cancel" to "გაუქმება"
     
     ) }
 
@@ -1867,7 +2340,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ծածկույթը միացված է", "Open the app to turn it off" to "Բացեք հավելվածը՝ այն անջատելու համար", "Turn off" to "Անջատեք",
         "Settings" to "Կարգավորումներ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Հեռախոսը չունի GPU էներգիայի սահմանափակում և չունի ժամացույցի կողպում, ուստի դրանք մնում են աշխատասեղանին:",
-        "Not built on the phone yet." to "Հեռախոսի վրա դեռ կառուցված չէ:", "Language" to "Լեզու"
+        "Not built on the phone yet." to "Հեռախոսի վրա դեռ կառուցված չէ:", "Language" to "Լեզու",
+        "Monitor" to "Մոնիտոր",
+        "Control" to "Վերահսկողություն",
+        "FPS Overlay" to "FPS ծածկույթ",
+        "Profiles" to "Պրոֆիլներ",
+        "Games" to "Խաղեր",
+        "What this phone reports" to "Ինչ է հաղորդում այս հեռախոսը",
+        "What works on each system" to "Ինչ է աշխատում յուրաքանչյուր համակարգի վրա",
+        "New profile" to "Նոր պրոֆիլ",
+        "Name" to "Անուն",
+        "Save" to "Պահպանել",
+        "No profiles yet." to "Դեռևս պրոֆիլներ չկան:",
+        "Show overlay" to "Ցույց տալ ծածկույթը",
+        "Add game" to "Ավելացնել խաղ",
+        "No games found" to "Խաղեր չեն գտնվել",
+        "Installed apps" to "Տեղադրված հավելվածներ",
+        "Cancel" to "Չեղարկել"
     
     ) }
 
@@ -1919,7 +2408,23 @@ object Tr {
         "REDLINE overlay" to "שכבת-על REDLINE", "REDLINE overlay is on" to "שכבת-על REDLINE מופעלת", "Open the app to turn it off" to "פתח את האפליקציה כדי לכבות אותה",
         "Turn off" to "כבה", "Settings" to "הגדרות",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "לטלפון אין מגבלת כוח של GPU וללא נעילת שעון, כך שהם נשארים על שולחן העבודה.",
-        "Not built on the phone yet." to "עדיין לא נבנה בטלפון.", "Language" to "שפה"
+        "Not built on the phone yet." to "עדיין לא נבנה בטלפון.", "Language" to "שפה",
+        "Monitor" to "צג",
+        "Control" to "שליטה",
+        "FPS Overlay" to "שכבת FPS",
+        "Profiles" to "פרופילים",
+        "Games" to "משחקים",
+        "What this phone reports" to "מה הטלפון הזה מדווח",
+        "What works on each system" to "מה עובד בכל מערכת",
+        "New profile" to "פרופיל חדש",
+        "Name" to "שם",
+        "Save" to "שמור",
+        "No profiles yet." to "עדיין אין פרופילים.",
+        "Show overlay" to "הצג שכבת-על",
+        "Add game" to "הוסף משחק",
+        "No games found" to "לא נמצאו משחקים",
+        "Installed apps" to "אפליקציות מותקנות",
+        "Cancel" to "בטל"
     
     ) }
 
@@ -1976,7 +2481,23 @@ object Tr {
         "Severe throttling" to "گاز شدید", "REDLINE overlay" to "پوشش REDLINE", "REDLINE overlay is on" to "پوشش REDLINE روشن است",
         "Open the app to turn it off" to "برنامه را باز کنید تا خاموش شود", "Turn off" to "خاموش کنید",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "تلفن محدودیت قدرت پردازنده گرافیکی و قفل ساعت ندارد، بنابراین آن ها روی دسکتاپ می مانند.",
-        "Not built on the phone yet." to "هنوز روی گوشی ساخته نشده است.", "Settings" to "تنظیمات", "Language" to "زبان"
+        "Not built on the phone yet." to "هنوز روی گوشی ساخته نشده است.", "Settings" to "تنظیمات", "Language" to "زبان",
+        "Monitor" to "نظارت کنید",
+        "Control" to "کنترل کنید",
+        "FPS Overlay" to "پوشش FPS",
+        "Profiles" to "پروفایل ها",
+        "Games" to "بازی ها",
+        "What this phone reports" to "آنچه این گوشی گزارش می دهد",
+        "What works on each system" to "آنچه در هر سیستم کار می کند",
+        "New profile" to "پروفایل جدید",
+        "Name" to "نام",
+        "Save" to "ذخیره کنید",
+        "No profiles yet." to "هنوز پروفایلی وجود ندارد",
+        "Show overlay" to "نمایش همپوشانی",
+        "Add game" to "اضافه کردن بازی",
+        "No games found" to "هیچ بازی پیدا نشد",
+        "Installed apps" to "برنامه های نصب شده",
+        "Cancel" to "لغو کنید"
     
     ) }
 
@@ -2032,7 +2553,23 @@ object Tr {
         "Severe throttling" to "شدید تھروٹلنگ", "REDLINE overlay" to "REDLINE اوورلے", "REDLINE overlay is on" to "REDLINE اوورلے آن ہے۔",
         "Open the app to turn it off" to "اسے بند کرنے کے لیے ایپ کھولیں۔", "Turn off" to "بند کر دیں۔",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "فون میں GPU پاور کی کوئی حد نہیں ہے اور کوئی گھڑی کا لاک نہیں ہے، لہذا وہ ڈیسک ٹاپ پر رہتے ہیں۔",
-        "Not built on the phone yet." to "ابھی تک فون پر نہیں بنایا گیا ہے۔", "Settings" to "ترتیبات", "Language" to "زبان"
+        "Not built on the phone yet." to "ابھی تک فون پر نہیں بنایا گیا ہے۔", "Settings" to "ترتیبات", "Language" to "زبان",
+        "Monitor" to "مانیٹر",
+        "Control" to "کنٹرول",
+        "FPS Overlay" to "FPS اوورلے",
+        "Profiles" to "پروفائلز",
+        "Games" to "گیمز",
+        "What this phone reports" to "یہ فون کیا رپورٹ کرتا ہے۔",
+        "What works on each system" to "ہر سسٹم پر کیا کام کرتا ہے۔",
+        "New profile" to "نیا پروفائل",
+        "Name" to "نام",
+        "Save" to "محفوظ کریں۔",
+        "No profiles yet." to "ابھی تک کوئی پروفائلز نہیں ہیں۔",
+        "Show overlay" to "اوورلے دکھائیں۔",
+        "Add game" to "گیم شامل کریں۔",
+        "No games found" to "کوئی گیمز نہیں ملے",
+        "Installed apps" to "انسٹال کردہ ایپس",
+        "Cancel" to "منسوخ کریں۔"
     
     ) }
 
@@ -2088,7 +2625,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE پوښښ", "REDLINE overlay is on" to "REDLINE پوښښ روان دی", "Open the app to turn it off" to "د بندولو لپاره ایپ خلاص کړئ",
         "Turn off" to "وتړئ", "Settings" to "ترتیبات",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "یو تلیفون د GPU بریښنا محدودیت نلري او د ساعت لاک نلري ، نو دا په ډیسټاپ کې پاتې کیږي.",
-        "Not built on the phone yet." to "تر اوسه په تلیفون کې نه دی جوړ شوی.", "Language" to "ژبه"
+        "Not built on the phone yet." to "تر اوسه په تلیفون کې نه دی جوړ شوی.", "Language" to "ژبه",
+        "Monitor" to "څارنه",
+        "Control" to "کنټرول",
+        "FPS Overlay" to "د FPS پوښ",
+        "Profiles" to "پروفایلونه",
+        "Games" to "لوبې",
+        "What this phone reports" to "دا تلیفون څه راپور ورکوي",
+        "What works on each system" to "په هر سیسټم کې څه کار کوي",
+        "New profile" to "نوی پروفایل",
+        "Name" to "نوم",
+        "Save" to "خوندي کړئ",
+        "No profiles yet." to "تراوسه هیڅ پروفایل نشته.",
+        "Show overlay" to "پوښښ ښکاره کړئ",
+        "Add game" to "لوبه اضافه کړئ",
+        "No games found" to "هیڅ لوبه ونه موندل شوه",
+        "Installed apps" to "نصب شوي ایپسونه",
+        "Cancel" to "لغوه کړئ"
     
     ) }
 
@@ -2145,7 +2698,23 @@ object Tr {
         "Moderate throttling" to "Germkirina nerm", "Severe throttling" to "Xemgîniya giran", "REDLINE overlay" to "REDLINE sergirtî",
         "REDLINE overlay is on" to "REDLINE pêvekirî ye", "Open the app to turn it off" to "Serlêdanê vekin da ku wê vekin", "Turn off" to "Temirandin",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "مۆبایلێک هیچ سنوورێکی هێزی GPU ی نییە و هیچ قفڵێکی کاتژمێری نییە، بۆیە ئەوانە لەسەر مێزەکە دەمێننەوە.",
-        "Not built on the phone yet." to "هێشتا لەسەر مۆبایلەکە دروست نەکراوە.", "Settings" to "ڕێکخستنەکان", "Language" to "زمان"
+        "Not built on the phone yet." to "هێشتا لەسەر مۆبایلەکە دروست نەکراوە.", "Settings" to "ڕێکخستنەکان", "Language" to "زمان",
+        "Monitor" to "مۆنیتەر",
+        "Control" to "کۆنتڕۆڵکردن",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "پڕۆفایلی",
+        "Games" to "یارییەکان",
+        "What this phone reports" to "ئەوەی ئەم مۆبایلە ڕاپۆرت دەکات",
+        "What works on each system" to "ئەوەی لەسەر هەر سیستەمێک کاردەکات",
+        "New profile" to "پڕۆفایلی نوێ",
+        "Name" to "ناو",
+        "Save" to "پاشەکەوت بکە",
+        "No profiles yet." to "هێشتا هیچ پڕۆفایلی نییە.",
+        "Show overlay" to "Overlay پیشان بدە",
+        "Add game" to "یاری زیاد بکە",
+        "No games found" to "هیچ یارییەک نەدۆزراوەتەوە",
+        "Installed apps" to "ئەپەکانی دامەزراو",
+        "Cancel" to "هەڵوەشاندنەوە"
     
     ) }
 
@@ -2202,7 +2771,23 @@ object Tr {
         "Severe throttling" to "गंभीर गला घोंटना", "REDLINE overlay" to "REDLINE ओवरले", "REDLINE overlay is on" to "REDLINE ओवरले चालू है",
         "Open the app to turn it off" to "इसे बंद करने के लिए ऐप खोलें", "Turn off" to "बंद करें",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फ़ोन में कोई GPU पॉवर सीमा नहीं होती और कोई क्लॉक लॉक नहीं होता, इसलिए वे डेस्कटॉप पर ही रहते हैं।",
-        "Not built on the phone yet." to "फ़ोन पर अभी तक नहीं बनाया गया है.", "Settings" to "सेटिंग्स", "Language" to "भाषा"
+        "Not built on the phone yet." to "फ़ोन पर अभी तक नहीं बनाया गया है.", "Settings" to "सेटिंग्स", "Language" to "भाषा",
+        "Monitor" to "मॉनिटर",
+        "Control" to "नियंत्रण",
+        "FPS Overlay" to "एफपीएस ओवरले",
+        "Profiles" to "प्रोफाइल",
+        "Games" to "खेल",
+        "What this phone reports" to "यह फ़ोन क्या रिपोर्ट करता है",
+        "What works on each system" to "प्रत्येक सिस्टम पर क्या काम करता है",
+        "New profile" to "नई प्रोफ़ाइल",
+        "Name" to "नाम",
+        "Save" to "सहेजें",
+        "No profiles yet." to "अभी तक कोई प्रोफ़ाइल नहीं.",
+        "Show overlay" to "ओवरले दिखाएँ",
+        "Add game" to "गेम जोड़ें",
+        "No games found" to "कोई गेम नहीं मिला",
+        "Installed apps" to "इंस्टॉल किए गए ऐप्स",
+        "Cancel" to "रद्द करें"
     
     ) }
 
@@ -2259,7 +2844,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ওভারলে চালু আছে", "Open the app to turn it off" to "এটি বন্ধ করতে অ্যাপটি খুলুন", "Turn off" to "বন্ধ করুন",
         "Settings" to "সেটিংস",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "একটি ফোনের GPU পাওয়ার সীমা নেই এবং ঘড়ির লক নেই, তাই সেগুলি ডেস্কটপে থাকে।",
-        "Not built on the phone yet." to "ফোনে এখনো তৈরি হয়নি।", "Language" to "ভাষা"
+        "Not built on the phone yet." to "ফোনে এখনো তৈরি হয়নি।", "Language" to "ভাষা",
+        "Monitor" to "মনিটর",
+        "Control" to "নিয়ন্ত্রণ",
+        "FPS Overlay" to "FPS ওভারলে",
+        "Profiles" to "প্রোফাইল",
+        "Games" to "গেমস",
+        "What this phone reports" to "কি এই ফোন রিপোর্ট",
+        "What works on each system" to "প্রতিটি সিস্টেমে কি কাজ করে",
+        "New profile" to "নতুন প্রোফাইল",
+        "Name" to "নাম",
+        "Save" to "সংরক্ষণ করুন",
+        "No profiles yet." to "এখনো কোনো প্রোফাইল নেই.",
+        "Show overlay" to "ওভারলে দেখান",
+        "Add game" to "খেলা যোগ করুন",
+        "No games found" to "কোনো গেম পাওয়া যায়নি",
+        "Installed apps" to "ইনস্টল করা অ্যাপস",
+        "Cancel" to "বাতিল করুন"
     
     ) }
 
@@ -2315,7 +2916,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE ਓਵਰਲੇ", "REDLINE overlay is on" to "REDLINE ਓਵਰਲੇ ਚਾਲੂ ਹੈ", "Open the app to turn it off" to "ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ ਐਪ ਖੋਲ੍ਹੋ",
         "Turn off" to "ਬੰਦ ਕਰ ਦਿਓ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ਇੱਕ ਫ਼ੋਨ ਵਿੱਚ ਕੋਈ GPU ਪਾਵਰ ਸੀਮਾ ਨਹੀਂ ਹੈ ਅਤੇ ਕੋਈ ਘੜੀ ਲਾਕ ਨਹੀਂ ਹੈ, ਇਸਲਈ ਉਹ ਡੈਸਕਟਾਪ 'ਤੇ ਰਹਿੰਦੇ ਹਨ।",
-        "Not built on the phone yet." to "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।", "Settings" to "ਸੈਟਿੰਗਾਂ", "Language" to "ਭਾਸ਼ਾ"
+        "Not built on the phone yet." to "ਅਜੇ ਤੱਕ ਫੋਨ 'ਤੇ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ ਹੈ।", "Settings" to "ਸੈਟਿੰਗਾਂ", "Language" to "ਭਾਸ਼ਾ",
+        "Monitor" to "ਮਾਨੀਟਰ",
+        "Control" to "ਕੰਟਰੋਲ",
+        "FPS Overlay" to "FPS ਓਵਰਲੇ",
+        "Profiles" to "ਪ੍ਰੋਫਾਈਲਾਂ",
+        "Games" to "ਖੇਡਾਂ",
+        "What this phone reports" to "ਇਹ ਫੋਨ ਕੀ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ",
+        "What works on each system" to "ਹਰੇਕ ਸਿਸਟਮ 'ਤੇ ਕੀ ਕੰਮ ਕਰਦਾ ਹੈ",
+        "New profile" to "ਨਵਾਂ ਪ੍ਰੋਫਾਈਲ",
+        "Name" to "ਨਾਮ",
+        "Save" to "ਸੇਵ ਕਰੋ",
+        "No profiles yet." to "ਅਜੇ ਤੱਕ ਕੋਈ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ।",
+        "Show overlay" to "ਓਵਰਲੇ ਦਿਖਾਓ",
+        "Add game" to "ਗੇਮ ਸ਼ਾਮਲ ਕਰੋ",
+        "No games found" to "ਕੋਈ ਗੇਮ ਨਹੀਂ ਮਿਲੀ",
+        "Installed apps" to "ਸਥਾਪਤ ਕੀਤੀਆਂ ਐਪਾਂ",
+        "Cancel" to "ਰੱਦ ਕਰੋ"
     
     ) }
 
@@ -2371,7 +2988,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE ઓવરલે", "REDLINE overlay is on" to "REDLINE ઓવરલે ચાલુ છે", "Open the app to turn it off" to "તેને બંધ કરવા માટે એપ્લિકેશન ખોલો",
         "Turn off" to "બંધ કરો", "Settings" to "સેટિંગ્સ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ફોનમાં કોઈ GPU પાવર મર્યાદા નથી અને કોઈ ઘડિયાળ લોક નથી, તેથી તે ડેસ્કટોપ પર રહે છે.",
-        "Not built on the phone yet." to "હજુ સુધી ફોન પર બિલ્ટ નથી.", "Language" to "ભાષા"
+        "Not built on the phone yet." to "હજુ સુધી ફોન પર બિલ્ટ નથી.", "Language" to "ભાષા",
+        "Monitor" to "મોનીટર",
+        "Control" to "નિયંત્રણ",
+        "FPS Overlay" to "FPS ઓવરલે",
+        "Profiles" to "પ્રોફાઇલ્સ",
+        "Games" to "રમતો",
+        "What this phone reports" to "આ ફોન શું અહેવાલ આપે છે",
+        "What works on each system" to "દરેક સિસ્ટમ પર શું કામ કરે છે",
+        "New profile" to "નવી પ્રોફાઇલ",
+        "Name" to "નામ",
+        "Save" to "સાચવો",
+        "No profiles yet." to "હજુ સુધી કોઈ પ્રોફાઇલ નથી.",
+        "Show overlay" to "ઓવરલે બતાવો",
+        "Add game" to "રમત ઉમેરો",
+        "No games found" to "કોઈ રમતો મળી નથી",
+        "Installed apps" to "ઇન્સ્ટોલ કરેલ એપ્લિકેશન્સ",
+        "Cancel" to "રદ કરો"
     
     ) }
 
@@ -2427,7 +3060,23 @@ object Tr {
         "Severe throttling" to "गंभीर थ्रॉटलिंग", "REDLINE overlay" to "REDLINE आच्छादन", "REDLINE overlay is on" to "REDLINE आच्छादन चालू आहे",
         "Open the app to turn it off" to "ते बंद करण्यासाठी ॲप उघडा", "Turn off" to "बंद करा",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फोनमध्ये GPU पॉवर मर्यादा नाही आणि घड्याळ लॉक नाही, त्यामुळे ते डेस्कटॉपवरच राहतात.",
-        "Not built on the phone yet." to "फोनवर अद्याप तयार केलेले नाही.", "Settings" to "सेटिंग्ज", "Language" to "भाषा"
+        "Not built on the phone yet." to "फोनवर अद्याप तयार केलेले नाही.", "Settings" to "सेटिंग्ज", "Language" to "भाषा",
+        "Monitor" to "मॉनिटर",
+        "Control" to "नियंत्रण",
+        "FPS Overlay" to "FPS आच्छादन",
+        "Profiles" to "प्रोफाइल",
+        "Games" to "खेळ",
+        "What this phone reports" to "हा फोन काय सांगतो",
+        "What works on each system" to "प्रत्येक प्रणालीवर काय कार्य करते",
+        "New profile" to "नवीन प्रोफाइल",
+        "Name" to "नाव",
+        "Save" to "जतन करा",
+        "No profiles yet." to "अद्याप कोणतेही प्रोफाइल नाहीत.",
+        "Show overlay" to "आच्छादन दर्शवा",
+        "Add game" to "खेळ जोडा",
+        "No games found" to "कोणतेही गेम आढळले नाहीत",
+        "Installed apps" to "इंस्टॉल केलेले ॲप्स",
+        "Cancel" to "रद्द करा"
     
     ) }
 
@@ -2489,7 +3138,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE மேலடுக்கு இயக்கத்தில் உள்ளது", "Open the app to turn it off" to "அதை அணைக்க பயன்பாட்டைத் திறக்கவும்",
         "Turn off" to "அணைக்கவும்",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ஃபோனில் GPU ஆற்றல் வரம்பு இல்லை மற்றும் கடிகார பூட்டு இல்லை, எனவே அவை டெஸ்க்டாப்பில் இருக்கும்.",
-        "Not built on the phone yet." to "இன்னும் போனில் கட்டப்படவில்லை.", "Settings" to "அமைப்புகள்", "Language" to "மொழி"
+        "Not built on the phone yet." to "இன்னும் போனில் கட்டப்படவில்லை.", "Settings" to "அமைப்புகள்", "Language" to "மொழி",
+        "Monitor" to "கண்காணிக்கவும்",
+        "Control" to "கட்டுப்பாடு",
+        "FPS Overlay" to "FPS மேலடுக்கு",
+        "Profiles" to "சுயவிவரங்கள்",
+        "Games" to "விளையாட்டுகள்",
+        "What this phone reports" to "இந்த ஃபோன் என்ன தெரிவிக்கிறது",
+        "What works on each system" to "ஒவ்வொரு அமைப்பிலும் என்ன வேலை செய்கிறது",
+        "New profile" to "புதிய சுயவிவரம்",
+        "Name" to "பெயர்",
+        "Save" to "சேமிக்கவும்",
+        "No profiles yet." to "இதுவரை சுயவிவரங்கள் இல்லை.",
+        "Show overlay" to "மேலோட்டத்தைக் காட்டு",
+        "Add game" to "விளையாட்டைச் சேர்க்கவும்",
+        "No games found" to "கேம்கள் எதுவும் இல்லை",
+        "Installed apps" to "நிறுவப்பட்ட பயன்பாடுகள்",
+        "Cancel" to "ரத்து செய்"
     
     ) }
 
@@ -2548,7 +3213,23 @@ object Tr {
         "Moderate throttling" to "మితమైన థ్రోట్లింగ్", "Severe throttling" to "తీవ్రమైన థ్రెట్లింగ్", "REDLINE overlay" to "REDLINE అతివ్యాప్తి",
         "REDLINE overlay is on" to "REDLINE ఓవర్‌లే ఆన్‌లో ఉంది", "Open the app to turn it off" to "దీన్ని ఆఫ్ చేయడానికి యాప్‌ను తెరవండి", "Turn off" to "ఆఫ్ చేయండి",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ఫోన్‌కి GPU పవర్ లిమిట్ లేదు మరియు క్లాక్ లాక్ ఉండదు, కాబట్టి అవి డెస్క్‌టాప్‌లో ఉంటాయి.",
-        "Not built on the phone yet." to "ఇంకా ఫోన్‌లో నిర్మించబడలేదు.", "Settings" to "సెట్టింగ్‌లు", "Language" to "భాష"
+        "Not built on the phone yet." to "ఇంకా ఫోన్‌లో నిర్మించబడలేదు.", "Settings" to "సెట్టింగ్‌లు", "Language" to "భాష",
+        "Monitor" to "మానిటర్",
+        "Control" to "నియంత్రణ",
+        "FPS Overlay" to "FPS అతివ్యాప్తి",
+        "Profiles" to "ప్రొఫైల్స్",
+        "Games" to "ఆటలు",
+        "What this phone reports" to "ఈ ఫోన్ ఏమి నివేదిస్తుంది",
+        "What works on each system" to "ప్రతి సిస్టమ్‌లో ఏమి పని చేస్తుంది",
+        "New profile" to "కొత్త ప్రొఫైల్",
+        "Name" to "పేరు",
+        "Save" to "సేవ్ చేయండి",
+        "No profiles yet." to "ఇంకా ప్రొఫైల్‌లు లేవు.",
+        "Show overlay" to "అతివ్యాప్తిని చూపించు",
+        "Add game" to "గేమ్ జోడించండి",
+        "No games found" to "గేమ్‌లు ఏవీ కనుగొనబడలేదు",
+        "Installed apps" to "ఇన్‌స్టాల్ చేసిన యాప్‌లు",
+        "Cancel" to "రద్దు చేయి"
     
     ) }
 
@@ -2607,7 +3288,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ಓವರ್‌ಲೇ ಆನ್ ಆಗಿದೆ", "Open the app to turn it off" to "ಅದನ್ನು ಆಫ್ ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ", "Turn off" to "ಆಫ್ ಮಾಡಿ",
         "Settings" to "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ಫೋನ್‌ಗೆ ಯಾವುದೇ GPU ಪವರ್ ಮಿತಿಯಿಲ್ಲ ಮತ್ತು ಗಡಿಯಾರದ ಲಾಕ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
-        "Not built on the phone yet." to "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ.", "Language" to "ಭಾಷೆ"
+        "Not built on the phone yet." to "ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿಲ್ಲ.", "Language" to "ಭಾಷೆ",
+        "Monitor" to "ಮಾನಿಟರ್",
+        "Control" to "ನಿಯಂತ್ರಣ",
+        "FPS Overlay" to "ಎಫ್ಪಿಎಸ್ ಓವರ್ಲೇ",
+        "Profiles" to "ಪ್ರೊಫೈಲ್ಗಳು",
+        "Games" to "ಆಟಗಳು",
+        "What this phone reports" to "ಈ ಫೋನ್ ಏನು ವರದಿ ಮಾಡುತ್ತದೆ",
+        "What works on each system" to "ಪ್ರತಿ ಸಿಸ್ಟಂನಲ್ಲಿ ಏನು ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+        "New profile" to "ಹೊಸ ಪ್ರೊಫೈಲ್",
+        "Name" to "ಹೆಸರು",
+        "Save" to "ಉಳಿಸಿ",
+        "No profiles yet." to "ಇನ್ನೂ ಯಾವುದೇ ಪ್ರೊಫೈಲ್‌ಗಳಿಲ್ಲ.",
+        "Show overlay" to "ಓವರ್‌ಲೇ ತೋರಿಸು",
+        "Add game" to "ಆಟವನ್ನು ಸೇರಿಸಿ",
+        "No games found" to "ಯಾವುದೇ ಆಟಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+        "Installed apps" to "ಸ್ಥಾಪಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
+        "Cancel" to "ರದ್ದುಮಾಡು"
     
     ) }
 
@@ -2666,7 +3363,23 @@ object Tr {
         "Moderate throttling" to "മിതമായ ത്രോട്ടിലിംഗ്", "Severe throttling" to "കഠിനമായ ത്രോട്ടിലിംഗ്", "REDLINE overlay" to "REDLINE ഓവർലേ",
         "REDLINE overlay is on" to "REDLINE ഓവർലേ ഓണാണ്", "Open the app to turn it off" to "അത് ഓഫാക്കാൻ ആപ്പ് തുറക്കുക", "Turn off" to "ഓഫ് ചെയ്യുക",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ഫോണിന് ജിപിയു പവർ ലിമിറ്റും ക്ലോക്ക് ലോക്കും ഇല്ല, അതിനാൽ അവ ഡെസ്‌ക്‌ടോപ്പിൽ തന്നെ തുടരും.",
-        "Not built on the phone yet." to "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല.", "Settings" to "ക്രമീകരണങ്ങൾ", "Language" to "ഭാഷ"
+        "Not built on the phone yet." to "ഇതുവരെ ഫോണിൽ നിർമ്മിച്ചിട്ടില്ല.", "Settings" to "ക്രമീകരണങ്ങൾ", "Language" to "ഭാഷ",
+        "Monitor" to "മോണിറ്റർ",
+        "Control" to "നിയന്ത്രണം",
+        "FPS Overlay" to "FPS ഓവർലേ",
+        "Profiles" to "പ്രൊഫൈലുകൾ",
+        "Games" to "ഗെയിമുകൾ",
+        "What this phone reports" to "ഈ ഫോൺ എന്താണ് റിപ്പോർട്ട് ചെയ്യുന്നത്",
+        "What works on each system" to "ഓരോ സിസ്റ്റത്തിലും എന്താണ് പ്രവർത്തിക്കുന്നത്",
+        "New profile" to "പുതിയ പ്രൊഫൈൽ",
+        "Name" to "പേര്",
+        "Save" to "സംരക്ഷിക്കുക",
+        "No profiles yet." to "ഇതുവരെ പ്രൊഫൈലുകളൊന്നുമില്ല.",
+        "Show overlay" to "ഓവർലേ കാണിക്കുക",
+        "Add game" to "ഗെയിം ചേർക്കുക",
+        "No games found" to "ഗെയിമുകളൊന്നും കണ്ടെത്തിയില്ല",
+        "Installed apps" to "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ",
+        "Cancel" to "റദ്ദാക്കുക"
     
     ) }
 
@@ -2722,7 +3435,23 @@ object Tr {
         "Moderate throttling" to "මධ්යස්ථ තෙරපුම", "Severe throttling" to "දැඩි තෙරපුම", "REDLINE overlay" to "REDLINE උඩැතිරිය",
         "REDLINE overlay is on" to "REDLINE උඩැතිරිය ක්‍රියාත්මකයි", "Open the app to turn it off" to "එය අක්රිය කිරීමට යෙදුම විවෘත කරන්න", "Turn off" to "නිවා දමන්න",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "දුරකථනයකට GPU බල සීමාවක් සහ ඔරලෝසු අගුලක් නොමැත, එබැවින් ඒවා ඩෙස්ක්ටොප් එකේ පවතී.",
-        "Not built on the phone yet." to "තවම දුරකථනය මත ගොඩනගා නැත.", "Settings" to "සැකසීම්", "Language" to "භාෂාව"
+        "Not built on the phone yet." to "තවම දුරකථනය මත ගොඩනගා නැත.", "Settings" to "සැකසීම්", "Language" to "භාෂාව",
+        "Monitor" to "නිරීක්ෂණය කරන්න",
+        "Control" to "පාලනය කරන්න",
+        "FPS Overlay" to "FPS ආවරණයක්",
+        "Profiles" to "පැතිකඩ",
+        "Games" to "ක්රීඩා",
+        "What this phone reports" to "මෙම දුරකථනය වාර්තා කරන දේ",
+        "What works on each system" to "එක් එක් පද්ධතියේ වැඩ කරන දේ",
+        "New profile" to "නව පැතිකඩ",
+        "Name" to "නම",
+        "Save" to "සුරකින්න",
+        "No profiles yet." to "තවම පැතිකඩ නැත.",
+        "Show overlay" to "උඩැතිරිය පෙන්වන්න",
+        "Add game" to "ක්රීඩාව එක් කරන්න",
+        "No games found" to "ක්‍රීඩා කිසිවක් හමු නොවීය",
+        "Installed apps" to "ස්ථාපිත යෙදුම්",
+        "Cancel" to "අවලංගු කරන්න"
     
     ) }
 
@@ -2780,7 +3509,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE ओभरले", "REDLINE overlay is on" to "REDLINE ओभरले सक्रिय छ", "Open the app to turn it off" to "यसलाई बन्द गर्न एप खोल्नुहोस्",
         "Turn off" to "बन्द गर्नुहोस्",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "फोनमा कुनै GPU पावर सीमा छैन र घडी लक छैन, त्यसैले ती डेस्कटपमा रहन्छन्।",
-        "Not built on the phone yet." to "अझै फोनमा निर्माण गरिएको छैन।", "Settings" to "सेटिङहरू", "Language" to "भाषा"
+        "Not built on the phone yet." to "अझै फोनमा निर्माण गरिएको छैन।", "Settings" to "सेटिङहरू", "Language" to "भाषा",
+        "Monitor" to "मनिटर",
+        "Control" to "नियन्त्रण",
+        "FPS Overlay" to "FPS ओभरले",
+        "Profiles" to "प्रोफाइलहरू",
+        "Games" to "खेलहरू",
+        "What this phone reports" to "यो फोन के रिपोर्ट गर्छ",
+        "What works on each system" to "प्रत्येक प्रणालीमा के काम गर्दछ",
+        "New profile" to "नयाँ प्रोफाइल",
+        "Name" to "नाम",
+        "Save" to "बचत गर्नुहोस्",
+        "No profiles yet." to "अहिलेसम्म कुनै प्रोफाइल छैन।",
+        "Show overlay" to "ओभरले देखाउनुहोस्",
+        "Add game" to "खेल थप्नुहोस्",
+        "No games found" to "कुनै खेल भेटिएन",
+        "Installed apps" to "स्थापना गरिएका एपहरू",
+        "Cancel" to "रद्द गर्नुहोस्"
     
     ) }
 
@@ -2822,7 +3567,23 @@ object Tr {
         "Moderate throttling" to "适度节流", "Severe throttling" to "严重节流", "REDLINE overlay" to "REDLINE覆盖", "REDLINE overlay is on" to "REDLINE 覆盖已开启",
         "Open the app to turn it off" to "打开应用程序将其关闭", "Turn off" to "关闭", "Settings" to "设置",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "手机没有 GPU 功率限制，也没有时钟锁定，因此它们保留在桌面上。",
-        "Not built on the phone yet." to "尚未构建在手机上。", "Language" to "语言"
+        "Not built on the phone yet." to "尚未构建在手机上。", "Language" to "语言",
+        "Monitor" to "监视器",
+        "Control" to "控制",
+        "FPS Overlay" to "FPS 叠加",
+        "Profiles" to "型材",
+        "Games" to "游戏",
+        "What this phone reports" to "此电话报告的内容",
+        "What works on each system" to "每个系统上都有哪些功能",
+        "New profile" to "新的个人资料",
+        "Name" to "名称",
+        "Save" to "保存",
+        "No profiles yet." to "还没有个人资料。",
+        "Show overlay" to "显示叠加层",
+        "Add game" to "添加游戏",
+        "No games found" to "没有找到游戏",
+        "Installed apps" to "已安装的应用程序",
+        "Cancel" to "取消"
     
     ) }
 
@@ -2864,7 +3625,23 @@ object Tr {
         "Moderate throttling" to "適度節流", "Severe throttling" to "嚴重節流", "REDLINE overlay" to "REDLINE覆蓋", "REDLINE overlay is on" to "REDLINE 覆蓋已開啟",
         "Open the app to turn it off" to "打開應用程式將其關閉", "Turn off" to "關閉", "Settings" to "設定",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "手機沒有 GPU 功率限制，也沒有時鐘鎖定，因此它們保留在桌面上。",
-        "Not built on the phone yet." to "尚未建置在手機上。", "Language" to "語言"
+        "Not built on the phone yet." to "尚未建置在手機上。", "Language" to "語言",
+        "Monitor" to "監視器",
+        "Control" to "控制",
+        "FPS Overlay" to "FPS 疊加",
+        "Profiles" to "型材",
+        "Games" to "遊戲",
+        "What this phone reports" to "此電話報告的內容",
+        "What works on each system" to "每個系統上都有哪些功能",
+        "New profile" to "新的個人資料",
+        "Name" to "名稱",
+        "Save" to "儲存",
+        "No profiles yet." to "還沒有個人資料。",
+        "Show overlay" to "顯示疊加層",
+        "Add game" to "新增遊戲",
+        "No games found" to "沒有找到遊戲",
+        "Installed apps" to "已安裝的應用程式",
+        "Cancel" to "取消"
     
     ) }
 
@@ -2910,7 +3687,23 @@ object Tr {
         "Light throttling" to "ライトスロットル", "Moderate throttling" to "中程度のスロットリング", "Severe throttling" to "厳しいスロットリング", "REDLINE overlay" to "REDLINEオーバーレイ",
         "REDLINE overlay is on" to "REDLINE オーバーレイがオンになっています", "Open the app to turn it off" to "アプリを開いてオフにします", "Turn off" to "消す",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "電話機には GPU 電力制限やクロック ロックがないため、それらはデスクトップ上に残ります。",
-        "Not built on the phone yet." to "まだ電話機に組み込まれていません。", "Settings" to "設定", "Language" to "言語"
+        "Not built on the phone yet." to "まだ電話機に組み込まれていません。", "Settings" to "設定", "Language" to "言語",
+        "Monitor" to "モニター",
+        "Control" to "制御",
+        "FPS Overlay" to "FPS オーバーレイ",
+        "Profiles" to "プロフィール",
+        "Games" to "ゲーム",
+        "What this phone reports" to "この電話が報告する内容",
+        "What works on each system" to "各システムで動作するもの",
+        "New profile" to "新しいプロフィール",
+        "Name" to "名前",
+        "Save" to "保存",
+        "No profiles yet." to "まだプロフィールはありません。",
+        "Show overlay" to "オーバーレイを表示する",
+        "Add game" to "ゲームを追加",
+        "No games found" to "ゲームが見つかりません",
+        "Installed apps" to "インストールされているアプリ",
+        "Cancel" to "キャンセル"
     
     ) }
 
@@ -2954,7 +3747,23 @@ object Tr {
         "Light throttling" to "가벼운 조절", "Moderate throttling" to "보통 수준의 제한", "Severe throttling" to "심각한 제한", "REDLINE overlay" to "REDLINE 오버레이",
         "REDLINE overlay is on" to "REDLINE 오버레이가 켜져 있습니다.", "Open the app to turn it off" to "앱을 열어서 끄세요", "Turn off" to "끄다",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "휴대폰에는 GPU 전력 제한이나 시계 잠금이 없으므로 데스크톱에 유지됩니다.",
-        "Not built on the phone yet." to "아직 휴대폰에는 구축되지 않았습니다.", "Settings" to "설정", "Language" to "언어"
+        "Not built on the phone yet." to "아직 휴대폰에는 구축되지 않았습니다.", "Settings" to "설정", "Language" to "언어",
+        "Monitor" to "모니터",
+        "Control" to "제어",
+        "FPS Overlay" to "FPS 오버레이",
+        "Profiles" to "프로필",
+        "Games" to "게임",
+        "What this phone reports" to "이 휴대전화에서 보고하는 내용",
+        "What works on each system" to "각 시스템에서 작동하는 것",
+        "New profile" to "새 프로필",
+        "Name" to "이름",
+        "Save" to "저장",
+        "No profiles yet." to "아직 프로필이 없습니다.",
+        "Show overlay" to "오버레이 표시",
+        "Add game" to "게임 추가",
+        "No games found" to "게임을 찾을 수 없습니다.",
+        "Installed apps" to "설치된 앱",
+        "Cancel" to "취소"
     
     ) }
 
@@ -3010,7 +3819,23 @@ object Tr {
         "REDLINE overlay" to "โอเวอร์เลย์ REDLINE", "REDLINE overlay is on" to "การโอเวอร์เลย์ REDLINE เปิดอยู่", "Open the app to turn it off" to "เปิดแอปเพื่อปิด",
         "Turn off" to "ปิดเครื่อง",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "โทรศัพท์ไม่มีการจำกัดพลังงาน GPU และไม่มีการล็อคนาฬิกา ดังนั้นโทรศัพท์จึงอยู่บนเดสก์ท็อป",
-        "Not built on the phone yet." to "ยังไม่ได้สร้างบนโทรศัพท์", "Settings" to "การตั้งค่า", "Language" to "ภาษา"
+        "Not built on the phone yet." to "ยังไม่ได้สร้างบนโทรศัพท์", "Settings" to "การตั้งค่า", "Language" to "ภาษา",
+        "Monitor" to "จอภาพ",
+        "Control" to "การควบคุม",
+        "FPS Overlay" to "การซ้อนทับ FPS",
+        "Profiles" to "โปรไฟล์",
+        "Games" to "เกมส์",
+        "What this phone reports" to "โทรศัพท์เครื่องนี้รายงานอะไร",
+        "What works on each system" to "สิ่งที่ทำงานในแต่ละระบบ",
+        "New profile" to "โปรไฟล์ใหม่",
+        "Name" to "ชื่อ",
+        "Save" to "บันทึก",
+        "No profiles yet." to "ยังไม่มีโปรไฟล์",
+        "Show overlay" to "แสดงภาพซ้อนทับ",
+        "Add game" to "เพิ่มเกม",
+        "No games found" to "ไม่พบเกม",
+        "Installed apps" to "แอพที่ติดตั้ง",
+        "Cancel" to "ยกเลิก"
     
     ) }
 
@@ -3066,7 +3891,23 @@ object Tr {
         "REDLINE overlay is on" to "Lớp phủ REDLINE đang bật", "Open the app to turn it off" to "Mở ứng dụng để tắt nó đi", "Turn off" to "Tắt",
         "Settings" to "Cài đặt",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Điện thoại không có giới hạn sức mạnh GPU và không có khóa đồng hồ, vì vậy chúng vẫn ở trên màn hình.",
-        "Not built on the phone yet." to "Chưa được xây dựng trên điện thoại.", "Language" to "Ngôn ngữ"
+        "Not built on the phone yet." to "Chưa được xây dựng trên điện thoại.", "Language" to "Ngôn ngữ",
+        "Monitor" to "Màn hình",
+        "Control" to "Kiểm soát",
+        "FPS Overlay" to "Lớp phủ FPS",
+        "Profiles" to "Hồ sơ",
+        "Games" to "Trò chơi",
+        "What this phone reports" to "Điện thoại này báo cáo gì",
+        "What works on each system" to "Những gì hoạt động trên mỗi hệ thống",
+        "New profile" to "Hồ sơ mới",
+        "Name" to "Tên",
+        "Save" to "Lưu",
+        "No profiles yet." to "Chưa có hồ sơ nào.",
+        "Show overlay" to "Hiển thị lớp phủ",
+        "Add game" to "Thêm trò chơi",
+        "No games found" to "Không tìm thấy trò chơi nào",
+        "Installed apps" to "Ứng dụng đã cài đặt",
+        "Cancel" to "Hủy bỏ"
     
     ) }
 
@@ -3124,7 +3965,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE hamparan aktif", "Open the app to turn it off" to "Buka aplikasi untuk mematikannya", "Turn off" to "Matikan",
         "Settings" to "Pengaturan",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ponsel tidak memiliki batas daya GPU dan tidak ada kunci jam, sehingga ponsel tetap berada di desktop.",
-        "Not built on the phone yet." to "Belum dibuat di ponsel.", "Language" to "Bahasa"
+        "Not built on the phone yet." to "Belum dibuat di ponsel.", "Language" to "Bahasa",
+        "Monitor" to "Memantau",
+        "Control" to "Kontrol",
+        "FPS Overlay" to "Hamparan FPS",
+        "Profiles" to "Profil",
+        "Games" to "Permainan",
+        "What this phone reports" to "Apa yang dilaporkan telepon ini",
+        "What works on each system" to "Apa yang berfungsi pada setiap sistem",
+        "New profile" to "Profil baru",
+        "Name" to "Nama",
+        "Save" to "Simpan",
+        "No profiles yet." to "Belum ada profil.",
+        "Show overlay" to "Tampilkan hamparan",
+        "Add game" to "Tambahkan permainan",
+        "No games found" to "Tidak ada permainan yang ditemukan",
+        "Installed apps" to "Aplikasi yang diinstal",
+        "Cancel" to "Batalkan"
     
     ) }
 
@@ -3181,7 +4038,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE tindanan dihidupkan", "Open the app to turn it off" to "Buka apl untuk mematikannya", "Turn off" to "Matikan",
         "Settings" to "tetapan",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon tidak mempunyai had kuasa GPU dan tiada kunci jam, jadi telefon itu kekal pada desktop.",
-        "Not built on the phone yet." to "Belum dibina pada telefon lagi.", "Language" to "Bahasa"
+        "Not built on the phone yet." to "Belum dibina pada telefon lagi.", "Language" to "Bahasa",
+        "Monitor" to "Pantau",
+        "Control" to "Kawalan",
+        "FPS Overlay" to "Tindanan FPS",
+        "Profiles" to "Profil",
+        "Games" to "Permainan",
+        "What this phone reports" to "Apa yang dilaporkan oleh telefon ini",
+        "What works on each system" to "Apa yang berfungsi pada setiap sistem",
+        "New profile" to "Profil baharu",
+        "Name" to "Nama",
+        "Save" to "Jimat",
+        "No profiles yet." to "Tiada profil lagi.",
+        "Show overlay" to "Tunjukkan tindanan",
+        "Add game" to "Tambah permainan",
+        "No games found" to "Tiada permainan ditemui",
+        "Installed apps" to "Apl yang dipasang",
+        "Cancel" to "Batal"
     
     ) }
 
@@ -3241,7 +4114,23 @@ object Tr {
         "Moderate throttling" to "Katamtamang throttling", "Severe throttling" to "Matinding throttling", "REDLINE overlay" to "REDLINE overlay",
         "REDLINE overlay is on" to "Naka-on ang REDLINE overlay", "Open the app to turn it off" to "Buksan ang app para i-off ito", "Turn off" to "Patayin",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ang isang telepono ay walang limitasyon sa kapangyarihan ng GPU at walang lock ng orasan, kaya nananatili ang mga iyon sa desktop.",
-        "Not built on the phone yet." to "Hindi pa binuo sa telepono.", "Settings" to "Mga setting", "Language" to "Wika"
+        "Not built on the phone yet." to "Hindi pa binuo sa telepono.", "Settings" to "Mga setting", "Language" to "Wika",
+        "Monitor" to "Subaybayan",
+        "Control" to "Kontrolin",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Mga profile",
+        "Games" to "Mga laro",
+        "What this phone reports" to "Ano ang iniulat ng teleponong ito",
+        "What works on each system" to "Ano ang gumagana sa bawat sistema",
+        "New profile" to "Bagong profile",
+        "Name" to "Pangalan",
+        "Save" to "I-save",
+        "No profiles yet." to "Wala pang mga profile.",
+        "Show overlay" to "Ipakita ang overlay",
+        "Add game" to "Magdagdag ng laro",
+        "No games found" to "Walang nahanap na laro",
+        "Installed apps" to "Mga naka-install na app",
+        "Cancel" to "Kanselahin"
     
     ) }
 
@@ -3301,7 +4190,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ထပ်ဆင့်ဖွင့်ထားသည်။", "Open the app to turn it off" to "ပိတ်ရန် အက်ပ်ကိုဖွင့်ပါ။", "Turn off" to "ပိတ်ပါ။",
         "Settings" to "ဆက်တင်များ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ဖုန်းတွင် GPU ပါဝါကန့်သတ်ချက်မရှိ၍ နာရီလော့ခ်မရှိသောကြောင့် ၎င်းတို့သည် ဒက်စ်တော့ပေါ်တွင် ရှိနေမည်ဖြစ်သည်။",
-        "Not built on the phone yet." to "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။", "Language" to "ဘာသာစကား"
+        "Not built on the phone yet." to "ဖုန်းပေါ်မှာ မတည်ဆောက်ရသေးပါဘူး။", "Language" to "ဘာသာစကား",
+        "Monitor" to "စောင့်ကြည့်",
+        "Control" to "ထိန်းချုပ်မှု",
+        "FPS Overlay" to "FPS ထပ်ဆင့်",
+        "Profiles" to "ကိုယ်ရေးအကျဉ်းများ",
+        "Games" to "ဂိမ်းများ",
+        "What this phone reports" to "ဒီဖုန်းက ဘာသတင်းပေးလဲ။",
+        "What works on each system" to "စနစ်တစ်ခုစီတွင် မည်သို့အလုပ်လုပ်သနည်း။",
+        "New profile" to "ပရိုဖိုင်အသစ်",
+        "Name" to "နာမည်",
+        "Save" to "သိမ်းဆည်းပါ။",
+        "No profiles yet." to "ပရိုဖိုင်များ မရှိသေးပါ။",
+        "Show overlay" to "ထပ်ဆင့်ပြပါ။",
+        "Add game" to "ဂိမ်းထည့်ပါ။",
+        "No games found" to "ဂိမ်းမတွေ့ပါ။",
+        "Installed apps" to "ထည့်သွင်းထားသောအက်ပ်များ",
+        "Cancel" to "မလုပ်တော့"
     
     ) }
 
@@ -3358,7 +4263,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ការ​ត្រួត​គ្នា​ត្រូវ​បាន​បើក", "Open the app to turn it off" to "បើកកម្មវិធីដើម្បីបិទវា។", "Turn off" to "បិទ",
         "Settings" to "ការកំណត់",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ទូរសព្ទមិនមានដែនកំណត់ថាមពល GPU និងគ្មានការចាក់សោរនាឡិកា ដូច្នេះឧបករណ៍ទាំងនោះនឹងស្ថិតនៅលើផ្ទៃតុ។",
-        "Not built on the phone yet." to "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។", "Language" to "ភាសា"
+        "Not built on the phone yet." to "មិន​ទាន់​បាន​បង្កើត​ឡើង​នៅ​លើ​ទូរស័ព្ទ។", "Language" to "ភាសា",
+        "Monitor" to "ម៉ូនីទ័រ",
+        "Control" to "គ្រប់គ្រង",
+        "FPS Overlay" to "ការលាបលើ FPS",
+        "Profiles" to "ប្រវត្តិរូប",
+        "Games" to "ហ្គេម",
+        "What this phone reports" to "អ្វីដែលទូរស័ព្ទនេះរាយការណ៍",
+        "What works on each system" to "អ្វីដែលដំណើរការលើប្រព័ន្ធនីមួយៗ",
+        "New profile" to "ប្រវត្តិរូបថ្មី។",
+        "Name" to "ឈ្មោះ",
+        "Save" to "រក្សាទុក",
+        "No profiles yet." to "មិនទាន់មានប្រវត្តិរូបទេ។",
+        "Show overlay" to "បង្ហាញការត្រួតលើគ្នា។",
+        "Add game" to "បន្ថែមហ្គេម",
+        "No games found" to "រកមិនឃើញហ្គេមទេ។",
+        "Installed apps" to "កម្មវិធីដែលបានដំឡើង",
+        "Cancel" to "បោះបង់"
     
     ) }
 
@@ -3414,7 +4335,23 @@ object Tr {
         "REDLINE overlay" to "ວາງຊ້ອນ REDLINE", "REDLINE overlay is on" to "ການວາງຊ້ອນ REDLINE ເປີດຢູ່", "Open the app to turn it off" to "ເປີດແອັບເພື່ອປິດມັນ",
         "Turn off" to "ປິດ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ໂທລະສັບບໍ່ມີຂີດຈຳກັດພະລັງງານ GPU ແລະບໍ່ມີການລັອກໂມງ, ສະນັ້ນ ໂທລະສັບເຫຼົ່ານັ້ນຈະຢູ່ເທິງເດັສທັອບ.",
-        "Not built on the phone yet." to "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ.", "Settings" to "ການຕັ້ງຄ່າ", "Language" to "ພາສາ"
+        "Not built on the phone yet." to "ຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂທລະສັບເທື່ອ.", "Settings" to "ການຕັ້ງຄ່າ", "Language" to "ພາສາ",
+        "Monitor" to "ຕິດຕາມກວດກາ",
+        "Control" to "ການຄວບຄຸມ",
+        "FPS Overlay" to "ການວາງຊ້ອນ FPS",
+        "Profiles" to "ໂປຣໄຟລ໌",
+        "Games" to "ເກມ",
+        "What this phone reports" to "ສິ່ງທີ່ໂທລະສັບນີ້ລາຍງານ",
+        "What works on each system" to "ສິ່ງທີ່ເຮັດວຽກຢູ່ໃນແຕ່ລະລະບົບ",
+        "New profile" to "ໂປຣໄຟລ໌ໃໝ່",
+        "Name" to "ຊື່",
+        "Save" to "ບັນທຶກ",
+        "No profiles yet." to "ບໍ່ມີໂປຣໄຟລ໌ເທື່ອ.",
+        "Show overlay" to "ສະແດງການວາງຊ້ອນ",
+        "Add game" to "ເພີ່ມເກມ",
+        "No games found" to "ບໍ່ພົບເກມ",
+        "Installed apps" to "ແອັບທີ່ຕິດຕັ້ງແລ້ວ",
+        "Cancel" to "ຍົກເລີກ"
     
     ) }
 
@@ -3471,7 +4408,23 @@ object Tr {
         "Moderate throttling" to "Дунд зэргийн бууралт", "Severe throttling" to "Хүчтэй сааруулагч", "REDLINE overlay" to "REDLINE давхарласан",
         "REDLINE overlay is on" to "REDLINE давхардсан байна", "Open the app to turn it off" to "Унтраахын тулд програмыг нээнэ үү", "Turn off" to "Унтраах",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Утсанд GPU тэжээлийн хязгаарлалт, цагны түгжээ байхгүй тул тэдгээр нь ширээний компьютер дээр үлддэг.",
-        "Not built on the phone yet." to "Одоогоор утсан дээр суулгаагүй байна.", "Settings" to "Тохиргоо", "Language" to "Хэл"
+        "Not built on the phone yet." to "Одоогоор утсан дээр суулгаагүй байна.", "Settings" to "Тохиргоо", "Language" to "Хэл",
+        "Monitor" to "Хяналт",
+        "Control" to "Хяналт",
+        "FPS Overlay" to "FPS давхарлах",
+        "Profiles" to "Профайлууд",
+        "Games" to "Тоглоомууд",
+        "What this phone reports" to "Энэ утас юу мэдээлдэг",
+        "What works on each system" to "Систем бүр дээр юу ажилладаг",
+        "New profile" to "Шинэ профайл",
+        "Name" to "Нэр",
+        "Save" to "Хадгалах",
+        "No profiles yet." to "Одоогоор профайл байхгүй байна.",
+        "Show overlay" to "Давхаргыг харуулах",
+        "Add game" to "Тоглоом нэмэх",
+        "No games found" to "Тоглоом олдсонгүй",
+        "Installed apps" to "Суулгасан програмууд",
+        "Cancel" to "Цуцлах"
     
     ) }
 
@@ -3529,7 +4482,23 @@ object Tr {
         "Moderate throttling" to "Орташа дроссель", "Severe throttling" to "Қатты дроссель", "REDLINE overlay" to "REDLINE қабаттасуы",
         "REDLINE overlay is on" to "REDLINE қабаттасуы қосулы", "Open the app to turn it off" to "Өшіру үшін қолданбаны ашыңыз", "Turn off" to "Өшіру",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонда GPU қуат шектеуі және сағат құлпы жоқ, сондықтан олар жұмыс үстелінде қалады.",
-        "Not built on the phone yet." to "Телефонда әлі құрастырылмаған.", "Settings" to "Параметрлер", "Language" to "Тіл"
+        "Not built on the phone yet." to "Телефонда әлі құрастырылмаған.", "Settings" to "Параметрлер", "Language" to "Тіл",
+        "Monitor" to "Монитор",
+        "Control" to "Бақылау",
+        "FPS Overlay" to "FPS қабаттасуы",
+        "Profiles" to "Профильдер",
+        "Games" to "Ойындар",
+        "What this phone reports" to "Бұл телефон не туралы хабарлайды",
+        "What works on each system" to "Әрбір жүйеде не жұмыс істейді",
+        "New profile" to "Жаңа профиль",
+        "Name" to "Аты",
+        "Save" to "Сақтау",
+        "No profiles yet." to "Әзірге профильдер жоқ.",
+        "Show overlay" to "Қабаттауды көрсету",
+        "Add game" to "Ойын қосу",
+        "No games found" to "Ойындар табылмады",
+        "Installed apps" to "Орнатылған қолданбалар",
+        "Cancel" to "Болдырмау"
     
     ) }
 
@@ -3591,7 +4560,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE qoplamasi yoqilgan", "Open the app to turn it off" to "O'chirish uchun ilovani oching", "Turn off" to "Oʻchirish",
         "Settings" to "Sozlamalar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefonda GPU quvvat chegarasi va soat blokirovkasi yo'q, shuning uchun ular ish stolida qoladi.",
-        "Not built on the phone yet." to "Hali telefonda o'rnatilmagan.", "Language" to "Til"
+        "Not built on the phone yet." to "Hali telefonda o'rnatilmagan.", "Language" to "Til",
+        "Monitor" to "Monitor",
+        "Control" to "Nazorat",
+        "FPS Overlay" to "FPS qoplamasi",
+        "Profiles" to "Profillar",
+        "Games" to "O'yinlar",
+        "What this phone reports" to "Bu telefon nima haqida xabar beradi",
+        "What works on each system" to "Har bir tizimda nima ishlaydi",
+        "New profile" to "Yangi profil",
+        "Name" to "Ism",
+        "Save" to "Saqlash",
+        "No profiles yet." to "Hozircha profil yo'q.",
+        "Show overlay" to "Overlayni ko'rsatish",
+        "Add game" to "O'yin qo'shish",
+        "No games found" to "Hech qanday oʻyin topilmadi",
+        "Installed apps" to "O'rnatilgan ilovalar",
+        "Cancel" to "Bekor qilish"
     
     ) }
 
@@ -3650,7 +4635,22 @@ object Tr {
         "Moderate throttling" to "Орточо дроссель", "Severe throttling" to "Катуу басуу", "REDLINE overlay" to "REDLINE катмары",
         "REDLINE overlay is on" to "REDLINE катмары күйүк", "Open the app to turn it off" to "Аны өчүрүү үчүн колдонмону ачыңыз", "Turn off" to "Өчүрүү",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефондо GPU кубаттуулугунун чеги жок жана саат кулпусу жок, андыктан алар иш тактасында калышат.",
-        "Not built on the phone yet." to "Азырынча телефондо курула элек.", "Settings" to "Орнотуулар", "Language" to "Тил"
+        "Not built on the phone yet." to "Азырынча телефондо курула элек.", "Settings" to "Орнотуулар", "Language" to "Тил",
+        "Monitor" to "Монитор",
+        "FPS Overlay" to "FPS катмары",
+        "Profiles" to "Профильдер",
+        "Games" to "Оюндар",
+        "What this phone reports" to "Бул телефон эмнени билдирет",
+        "What works on each system" to "Ар бир системада эмне иштейт",
+        "New profile" to "Жаңы профиль",
+        "Name" to "аты",
+        "Save" to "Сактоо",
+        "No profiles yet." to "Азырынча профилдер жок.",
+        "Show overlay" to "Үстүнкү катмарды көрсөтүү",
+        "Add game" to "Оюн кошуу",
+        "No games found" to "Оюндар табылган жок",
+        "Installed apps" to "Орнотулган колдонмолор",
+        "Cancel" to "Жокко чыгаруу"
     
     ) }
 
@@ -3711,7 +4711,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay фаъол аст", "Open the app to turn it off" to "Барои хомӯш кардани он барномаро кушоед", "Turn off" to "Хомӯш кунед",
         "Settings" to "Танзимотҳо",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефон маҳдудияти қудрати GPU надорад ва қулфи соат надорад, бинобар ин онҳо дар мизи корӣ мемонанд.",
-        "Not built on the phone yet." to "Ҳанӯз дар телефон сохта нашудааст.", "Language" to "Забон"
+        "Not built on the phone yet." to "Ҳанӯз дар телефон сохта нашудааст.", "Language" to "Забон",
+        "Monitor" to "Монитор",
+        "Control" to "Назорат",
+        "FPS Overlay" to "Ҷойгиркунии FPS",
+        "Profiles" to "Профилҳо",
+        "Games" to "Бозиҳо",
+        "What this phone reports" to "Ин телефон чӣ хабар медиҳад",
+        "What works on each system" to "Чӣ дар ҳар як система кор мекунад",
+        "New profile" to "Профили нав",
+        "Name" to "Ном",
+        "Save" to "Захира кунед",
+        "No profiles yet." to "Ҳанӯз профилҳо нест.",
+        "Show overlay" to "Намоиши қабати болоӣ",
+        "Add game" to "Бозӣ илова кунед",
+        "No games found" to "Ягон бозиҳо ёфт нашуд",
+        "Installed apps" to "Барномаҳои насбшуда",
+        "Cancel" to "Бекор кардан"
     
     ) }
 
@@ -3768,7 +4784,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE uwekeleaji umewashwa", "Open the app to turn it off" to "Fungua programu ili kuizima", "Turn off" to "Zima",
         "Settings" to "Mipangilio",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Simu haina kikomo cha nguvu cha GPU na kufunga saa, kwa hivyo hizo hukaa kwenye eneo-kazi.",
-        "Not built on the phone yet." to "Bado haijajengwa kwenye simu.", "Language" to "Lugha"
+        "Not built on the phone yet." to "Bado haijajengwa kwenye simu.", "Language" to "Lugha",
+        "Monitor" to "Kufuatilia",
+        "Control" to "Udhibiti",
+        "FPS Overlay" to "Uwekeleaji wa ramprogrammen",
+        "Profiles" to "Wasifu",
+        "Games" to "Michezo",
+        "What this phone reports" to "Simu hii inaripoti nini",
+        "What works on each system" to "Ni nini kinachofanya kazi kwenye kila mfumo",
+        "New profile" to "Wasifu mpya",
+        "Name" to "Jina",
+        "Save" to "Hifadhi",
+        "No profiles yet." to "Bado hakuna wasifu.",
+        "Show overlay" to "Onyesha kiwekelea",
+        "Add game" to "Ongeza mchezo",
+        "No games found" to "Hakuna michezo iliyopatikana",
+        "Installed apps" to "Programu zilizosakinishwa",
+        "Cancel" to "Ghairi"
     
     ) }
 
@@ -3816,7 +4848,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE ተደራቢ", "REDLINE overlay is on" to "REDLINE ተደራቢ በርቷል።", "Open the app to turn it off" to "ለማጥፋት መተግበሪያውን ይክፈቱ",
         "Turn off" to "አጥፋ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ስልክ የጂፒዩ ሃይል ገደብ የለውም እና የሰዓት መቆለፊያ የለውም፣ ስለዚህ እነዚያ በዴስክቶፕ ላይ ይቆያሉ።",
-        "Not built on the phone yet." to "እስካሁን በስልኩ ላይ አልተገነባም።", "Settings" to "ቅንብሮች", "Language" to "ቋንቋ"
+        "Not built on the phone yet." to "እስካሁን በስልኩ ላይ አልተገነባም።", "Settings" to "ቅንብሮች", "Language" to "ቋንቋ",
+        "Monitor" to "ክትትል",
+        "Control" to "ቁጥጥር",
+        "FPS Overlay" to "FPS ተደራቢ",
+        "Profiles" to "መገለጫዎች",
+        "Games" to "ጨዋታዎች",
+        "What this phone reports" to "ይህ ስልክ ምን እንደሚዘግብ",
+        "What works on each system" to "በእያንዳንዱ ስርዓት ላይ የሚሰራው",
+        "New profile" to "አዲስ መገለጫ",
+        "Name" to "ስም",
+        "Save" to "አስቀምጥ",
+        "No profiles yet." to "እስካሁን ምንም መገለጫዎች የሉም።",
+        "Show overlay" to "ተደራቢ አሳይ",
+        "Add game" to "ጨዋታ ጨምር",
+        "No games found" to "ምንም ጨዋታዎች አልተገኙም።",
+        "Installed apps" to "የተጫኑ መተግበሪያዎች",
+        "Cancel" to "ሰርዝ"
     
     ) }
 
@@ -3872,7 +4920,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay yana kunne", "Open the app to turn it off" to "Bude app ɗin don kashe shi", "Turn off" to "Kashe",
         "Settings" to "Saituna",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Waya ba ta da iyakacin ƙarfin GPU kuma ba ta kulle agogo, don haka waɗanda ke kan tebur.",
-        "Not built on the phone yet." to "Ba a gina kan wayar tukuna.", "Language" to "Harshe"
+        "Not built on the phone yet." to "Ba a gina kan wayar tukuna.", "Language" to "Harshe",
+        "Monitor" to "Saka idanu",
+        "Control" to "Sarrafa",
+        "FPS Overlay" to "Farashin FPS",
+        "Profiles" to "Bayanan martaba",
+        "Games" to "Wasanni",
+        "What this phone reports" to "Me wannan wayar ta ruwaito",
+        "What works on each system" to "Abin da ke aiki akan kowane tsarin",
+        "New profile" to "Sabuwar bayanin martaba",
+        "Name" to "Suna",
+        "Save" to "Ajiye",
+        "No profiles yet." to "Babu bayanan martaba tukuna.",
+        "Show overlay" to "Nuna mai rufi",
+        "Add game" to "Ƙara wasa",
+        "No games found" to "Babu wasannin da aka samu",
+        "Installed apps" to "An shigar da apps",
+        "Cancel" to "Soke"
     
     ) }
 
@@ -3929,7 +4993,23 @@ object Tr {
         "Moderate throttling" to "Fifun iwọntunwọnsi", "Severe throttling" to "Fifun lile", "REDLINE overlay" to "REDLINE agbekọja",
         "REDLINE overlay is on" to "REDLINE agbekọja wa ni titan", "Open the app to turn it off" to "Ṣii app lati pa a", "Turn off" to "Pa a", "Settings" to "Eto",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foonu kan ko ni opin agbara GPU ati pe ko si titiipa aago, nitorinaa wọn duro lori deskitọpu.",
-        "Not built on the phone yet." to "Ko ti kọ sori foonu sibẹsibẹ.", "Language" to "Ede"
+        "Not built on the phone yet." to "Ko ti kọ sori foonu sibẹsibẹ.", "Language" to "Ede",
+        "Monitor" to "Atẹle",
+        "Control" to "Iṣakoso",
+        "FPS Overlay" to "FPS apọju",
+        "Profiles" to "Awọn profaili",
+        "Games" to "Awọn ere",
+        "What this phone reports" to "Kini ijabọ foonu yii",
+        "What works on each system" to "Ohun ti ṣiṣẹ lori kọọkan eto",
+        "New profile" to "Profaili tuntun",
+        "Name" to "Oruko",
+        "Save" to "Fipamọ",
+        "No profiles yet." to "Ko si awọn profaili sibẹsibẹ.",
+        "Show overlay" to "Ṣe afihan agbekọja",
+        "Add game" to "Fi ere kun",
+        "No games found" to "Ko si awọn ere ti a rii",
+        "Installed apps" to "Awọn ohun elo ti a fi sori ẹrọ",
+        "Cancel" to "Fagilee"
     
     ) }
 
@@ -3982,7 +5062,23 @@ object Tr {
         "Moderate throttling" to "Ọkpụkpọ ahụ na-agafeghị oke", "Severe throttling" to "Ọkpụkpụ siri ike", "REDLINE overlay" to "REDLINE machie",
         "REDLINE overlay is on" to "REDLINE machie agbanyụrụ", "Open the app to turn it off" to "Mepee ngwa ka gbanyụọ ya", "Turn off" to "Gbanyụọ",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ekwentị enweghị oke ike GPU yana enweghị mkpọchi elekere, yabụ ndị ahụ na-anọ na desktọpụ.",
-        "Not built on the phone yet." to "Ewubeghị na ekwentị.", "Settings" to "Ntọala", "Language" to "Asụsụ"
+        "Not built on the phone yet." to "Ewubeghị na ekwentị.", "Settings" to "Ntọala", "Language" to "Asụsụ",
+        "Monitor" to "Nyochaa",
+        "Control" to "Njikwa",
+        "FPS Overlay" to "FPS machie",
+        "Profiles" to "Profaịlụ",
+        "Games" to "Egwuregwu",
+        "What this phone reports" to "Ihe ekwentị a na-akọ",
+        "What works on each system" to "Ihe na-arụ ọrụ na usoro ọ bụla",
+        "New profile" to "Profaịlụ ọhụrụ",
+        "Name" to "Aha",
+        "Save" to "Chekwa",
+        "No profiles yet." to "Enweghị profaịlụ.",
+        "Show overlay" to "Gosi ihe mkpuchi",
+        "Add game" to "Tinye egwuregwu",
+        "No games found" to "Enweghị egwuregwu ahụrụ",
+        "Installed apps" to "Ngwa arụnyere",
+        "Cancel" to "Kagbuo"
     
     ) }
 
@@ -4044,7 +5140,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE imbondela", "REDLINE overlay is on" to "Imbondela ye-REDLINE ivuliwe",
         "Open the app to turn it off" to "Vula uhlelo lokusebenza ukuze uluvale", "Turn off" to "Vala", "Settings" to "Izilungiselelo",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ifoni ayinawo umkhawulo wamandla we-GPU futhi ayinalo iwashi, ngakho lezo zihlala kudeskithophu.",
-        "Not built on the phone yet." to "Ayikakhiwe ocingweni okwamanje.", "Language" to "Ulimi"
+        "Not built on the phone yet." to "Ayikakhiwe ocingweni okwamanje.", "Language" to "Ulimi",
+        "Monitor" to "Gada",
+        "Control" to "Lawula",
+        "FPS Overlay" to "Imbondela ye-FPS",
+        "Profiles" to "Amaphrofayili",
+        "Games" to "Imidlalo",
+        "What this phone reports" to "Okubikwa yile foni",
+        "What works on each system" to "Yini esebenza ohlelweni ngalunye",
+        "New profile" to "Iphrofayela entsha",
+        "Name" to "Igama",
+        "Save" to "Londoloza",
+        "No profiles yet." to "Awekho amaphrofayela okwamanje.",
+        "Show overlay" to "Bonisa imbondela",
+        "Add game" to "Engeza umdlalo",
+        "No games found" to "Ayikho imidlalo etholiwe",
+        "Installed apps" to "Izinhlelo zokusebenza ezifakiwe",
+        "Cancel" to "Khansela"
     
     ) }
 
@@ -4103,7 +5215,23 @@ object Tr {
         "REDLINE overlay" to "I-REDLINE engaphezulu", "REDLINE overlay is on" to "I-REDLINE yokwaleka ivuliwe", "Open the app to turn it off" to "Vula i-app ukuyicima",
         "Turn off" to "Cima",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ifowuni ayinamda wamandla we-GPU kwaye akukho sitshixo iwotshi, ke ezo zihlala kwidesktop.",
-        "Not built on the phone yet." to "Ayikakhiwanga efowunini okwangoku.", "Settings" to "Iisetingi", "Language" to "Ulwimi"
+        "Not built on the phone yet." to "Ayikakhiwanga efowunini okwangoku.", "Settings" to "Iisetingi", "Language" to "Ulwimi",
+        "Monitor" to "Ukubeka iliso",
+        "Control" to "Ulawulo",
+        "FPS Overlay" to "FPS Ukwaleka",
+        "Profiles" to "Iiprofayili",
+        "Games" to "Imidlalo",
+        "What this phone reports" to "Yintoni le fowuni ibikayo",
+        "What works on each system" to "Yintoni esebenzayo kwinkqubo nganye",
+        "New profile" to "Iprofayile entsha",
+        "Name" to "Igama",
+        "Save" to "Gcina",
+        "No profiles yet." to "Akukho ziprofayile okwangoku.",
+        "Show overlay" to "Bonisa umaleko",
+        "Add game" to "Yongeza umdlalo",
+        "No games found" to "Akukho midlalo ifunyenweyo",
+        "Installed apps" to "Usetyenziso olufakiweyo",
+        "Cancel" to "Rhoxisa"
     
     ) }
 
@@ -4159,7 +5287,23 @@ object Tr {
         "Severe throttling" to "Erge versmoring", "REDLINE overlay" to "REDLINE oorleg", "REDLINE overlay is on" to "REDLINE oorleg is aan",
         "Open the app to turn it off" to "Maak die toepassing oop om dit af te skakel", "Turn off" to "Skakel af", "Settings" to "Instellings",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "'n Foon het geen GPU-kraglimiet nie en geen klokslot nie, so dit bly op die lessenaar.",
-        "Not built on the phone yet." to "Nog nie op die foon gebou nie.", "Language" to "Taal"
+        "Not built on the phone yet." to "Nog nie op die foon gebou nie.", "Language" to "Taal",
+        "Monitor" to "Monitor",
+        "Control" to "Beheer",
+        "FPS Overlay" to "FPS oorleg",
+        "Profiles" to "Profiele",
+        "Games" to "Speletjies",
+        "What this phone reports" to "Wat hierdie foon rapporteer",
+        "What works on each system" to "Wat werk op elke stelsel",
+        "New profile" to "Nuwe profiel",
+        "Name" to "Naam",
+        "Save" to "Stoor",
+        "No profiles yet." to "Nog geen profiele nie.",
+        "Show overlay" to "Wys oorleg",
+        "Add game" to "Voeg speletjie by",
+        "No games found" to "Geen speletjies gevind nie",
+        "Installed apps" to "Geïnstalleerde toepassings",
+        "Cancel" to "Kanselleer"
     
     ) }
 
@@ -4216,7 +5360,23 @@ object Tr {
         "Moderate throttling" to "Calool-celinta dhexdhexaadka ah", "Severe throttling" to "Ceejin daran", "REDLINE overlay" to "dulsaar REDLINE",
         "REDLINE overlay is on" to "Dusha sare ee REDLINE waa shidan", "Open the app to turn it off" to "Fur abka si aad u damiso", "Turn off" to "Demi",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Taleefanka ma laha xadka awoodda GPU iyo quful saacad ah, markaa kuwaa waxay ku sii jiraan miiska.",
-        "Not built on the phone yet." to "Weli laguma dhisin taleefanka", "Settings" to "Dejinta", "Language" to "Luuqad"
+        "Not built on the phone yet." to "Weli laguma dhisin taleefanka", "Settings" to "Dejinta", "Language" to "Luuqad",
+        "Monitor" to "La soco",
+        "Control" to "Xakamaynta",
+        "FPS Overlay" to "Dulsaarka FPS",
+        "Profiles" to "Profiles",
+        "Games" to "Ciyaaraha",
+        "What this phone reports" to "Maxaa telifoonkan ka warramaya",
+        "What works on each system" to "Maxaa ka shaqeeya nidaam kasta",
+        "New profile" to "profile cusub",
+        "Name" to "Magaca",
+        "Save" to "Badbaadin",
+        "No profiles yet." to "Weli profiles ma jiro",
+        "Show overlay" to "Muuji dulsaar",
+        "Add game" to "Ciyaar ku dar",
+        "No games found" to "Wax ciyaar ah lama helin",
+        "Installed apps" to "Apps la rakibay",
+        "Cancel" to "Jooji"
     
     ) }
 
@@ -4274,7 +5434,23 @@ object Tr {
         "Moderate throttling" to "Kubhoekana kuri pakati nepakati", "Severe throttling" to "Kugwinha kwakanyanya", "REDLINE overlay" to "REDLINE pamusoro",
         "REDLINE overlay is on" to "REDLINE yekufukidzira iripo", "Open the app to turn it off" to "Vhura iyo app kuti uidzima", "Turn off" to "Dzima",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foni haina GPU simba rekugumira uye haina wachi yekuvhara, saka izvo zvinogara padesktop.",
-        "Not built on the phone yet." to "Haisati yavakwa parunhare.", "Language" to "Mutauro"
+        "Not built on the phone yet." to "Haisati yavakwa parunhare.", "Language" to "Mutauro",
+        "Monitor" to "Monitor",
+        "Control" to "Kudzora",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profiles",
+        "Games" to "Mitambo",
+        "What this phone reports" to "Zvinotaurwa nefoni iyi",
+        "What works on each system" to "Chii chinoshanda pane imwe neimwe system",
+        "New profile" to "New profile",
+        "Name" to "Zita",
+        "Save" to "Sevha",
+        "No profiles yet." to "Hapana ma profiles parizvino.",
+        "Show overlay" to "Ratidza pamusoro",
+        "Add game" to "Wedzera mutambo",
+        "No games found" to "Hapana mitambo yawanikwa",
+        "Installed apps" to "Mapurogiramu akaiswa",
+        "Cancel" to "Cancel"
     
     ) }
 
@@ -4333,7 +5509,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE ny overlay dia mandeha", "Open the app to turn it off" to "Sokafy ny fampiharana hamono azy", "Turn off" to "Vonoy",
         "Settings" to "Fikirana",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Tsy misy fetran'ny herin'ny GPU ny telefaona iray ary tsy misy hidin'ny famantaranandro, ka mijanona eo amin'ny desktop ireo.",
-        "Not built on the phone yet." to "Mbola tsy namboarina tamin'ny finday.", "Language" to "Fiteny"
+        "Not built on the phone yet." to "Mbola tsy namboarina tamin'ny finday.", "Language" to "Fiteny",
+        "Monitor" to "Monitor",
+        "Control" to "Control",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profiles",
+        "Games" to "Lalao",
+        "What this phone reports" to "Inona no taterin'ity telefaona ity",
+        "What works on each system" to "Inona no miasa amin'ny rafitra tsirairay",
+        "New profile" to "Profil vaovao",
+        "Name" to "Anarana",
+        "Save" to "Vonjeo",
+        "No profiles yet." to "Tsy mbola misy mombamomba.",
+        "Show overlay" to "Asehoy ny overlay",
+        "Add game" to "Ampio lalao",
+        "No games found" to "Tsy misy lalao hita",
+        "Installed apps" to "Apps napetraka",
+        "Cancel" to "Manafoana"
     
     ) }
 
@@ -4391,7 +5583,23 @@ object Tr {
         "Moderate throttling" to "Kuthamanga kwapakati", "Severe throttling" to "Kuthamanga kwambiri", "REDLINE overlay" to "Zithunzi za REDLINE",
         "REDLINE overlay is on" to "REDLINE zokutira zayatsidwa", "Open the app to turn it off" to "Tsegulani pulogalamuyi kuti muzimitsa", "Turn off" to "Zimitsa",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Foni ilibe malire a mphamvu ya GPU komanso loko loko, kotero iwo amakhala pakompyuta.",
-        "Not built on the phone yet." to "Osamangidwa pa foni pano.", "Settings" to "Zokonda", "Language" to "Chiyankhulo"
+        "Not built on the phone yet." to "Osamangidwa pa foni pano.", "Settings" to "Zokonda", "Language" to "Chiyankhulo",
+        "Monitor" to "Woyang'anira",
+        "Control" to "Kulamulira",
+        "FPS Overlay" to "Kuphimba kwa FPS",
+        "Profiles" to "Mbiri",
+        "Games" to "Masewera",
+        "What this phone reports" to "Zomwe foni iyi ikunena",
+        "What works on each system" to "Zomwe zimagwira pa dongosolo lililonse",
+        "New profile" to "Mbiri yatsopano",
+        "Name" to "Dzina",
+        "Save" to "Sungani",
+        "No profiles yet." to "Palibe mbiri pano.",
+        "Show overlay" to "Onetsani pamwamba",
+        "Add game" to "Onjezani masewera",
+        "No games found" to "Palibe masewera omwe apezeka",
+        "Installed apps" to "Mapulogalamu oikidwa",
+        "Cancel" to "Letsani"
     
     ) }
 
@@ -4447,7 +5655,23 @@ object Tr {
         "Severe throttling" to "Gukubita cyane", "REDLINE overlay" to "REDLINE hejuru", "REDLINE overlay is on" to "REDLINE kurenga kuri",
         "Open the app to turn it off" to "Fungura porogaramu kugirango uzimye", "Turn off" to "Zimya", "Settings" to "Igenamiterere",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Terefone ntigira ingufu za GPU kandi ntizifunga isaha, bityo abo baguma kuri desktop.",
-        "Not built on the phone yet." to "Ntabwo yubatswe kuri terefone.", "Language" to "Ururimi"
+        "Not built on the phone yet." to "Ntabwo yubatswe kuri terefone.", "Language" to "Ururimi",
+        "Monitor" to "Gukurikirana",
+        "Control" to "Kugenzura",
+        "FPS Overlay" to "FPS",
+        "Profiles" to "Umwirondoro",
+        "Games" to "Imikino",
+        "What this phone reports" to "Ibyo iyi terefone ivuga",
+        "What works on each system" to "Niki gikora kuri buri sisitemu",
+        "New profile" to "Umwirondoro mushya",
+        "Name" to "Izina",
+        "Save" to "Bika",
+        "No profiles yet." to "Nta mwirondoro.",
+        "Show overlay" to "Erekana hejuru",
+        "Add game" to "Ongeraho umukino",
+        "No games found" to "Nta mukino wabonetse",
+        "Installed apps" to "Porogaramu zashyizweho",
+        "Cancel" to "Kureka"
     
     ) }
 
@@ -4501,7 +5725,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE kouvri", "REDLINE overlay is on" to "Koupe REDLINE limen", "Open the app to turn it off" to "Louvri aplikasyon an pou etenn li",
         "Turn off" to "Fèmen", "Settings" to "Anviwònman",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Yon telefòn pa gen okenn limit pouvwa GPU ak pa gen okenn fèmen revèy, kidonk moun yo rete sou Desktop la.",
-        "Not built on the phone yet." to "Pa konstwi sou telefòn la ankò.", "Language" to "Lang"
+        "Not built on the phone yet." to "Pa konstwi sou telefòn la ankò.", "Language" to "Lang",
+        "Monitor" to "Siveye",
+        "Control" to "Kontwòl",
+        "FPS Overlay" to "FPS kouvri",
+        "Profiles" to "Des",
+        "Games" to "Jwèt",
+        "What this phone reports" to "Ki sa telefòn sa a rapòte",
+        "What works on each system" to "Ki sa ki travay sou chak sistèm",
+        "New profile" to "Nouvo pwofil",
+        "Name" to "Non",
+        "Save" to "Sove",
+        "No profiles yet." to "Pa gen pwofil ankò.",
+        "Show overlay" to "Montre kouvri",
+        "Add game" to "Ajoute jwèt",
+        "No games found" to "Pa gen jwèt yo te jwenn",
+        "Installed apps" to "Enstale aplikasyon yo",
+        "Cancel" to "Anile"
     
     ) }
 
@@ -4560,7 +5800,23 @@ object Tr {
         "Moderate throttling" to "Kasarangan nga throttling", "Severe throttling" to "Grabe nga throttling", "REDLINE overlay" to "REDLINE nga overlay",
         "REDLINE overlay is on" to "Naka-on ang REDLINE overlay", "Open the app to turn it off" to "Ablihi ang app aron ma-off kini", "Turn off" to "Ipalong",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Ang usa ka telepono walay limitasyon sa gahum sa GPU ug walay lock sa orasan, mao nga ang mga magpabilin sa desktop.",
-        "Not built on the phone yet." to "Wala pa gitukod sa telepono.", "Settings" to "Mga setting", "Language" to "Pinulongan"
+        "Not built on the phone yet." to "Wala pa gitukod sa telepono.", "Settings" to "Mga setting", "Language" to "Pinulongan",
+        "Monitor" to "Monitor",
+        "Control" to "Pagkontrol",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Mga profile",
+        "Games" to "Mga dula",
+        "What this phone reports" to "Unsa ang gitaho sa kini nga telepono",
+        "What works on each system" to "Unsa ang nagtrabaho sa matag sistema",
+        "New profile" to "Bag-ong profile",
+        "Name" to "Ngalan",
+        "Save" to "Tipigi",
+        "No profiles yet." to "Wala pay mga profile.",
+        "Show overlay" to "Ipakita ang overlay",
+        "Add game" to "Idugang ang dula",
+        "No games found" to "Walay dula nga nakit-an",
+        "Installed apps" to "Gi-install nga mga app",
+        "Cancel" to "Pagkanselar"
     
     ) }
 
@@ -4618,7 +5874,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE kau ka uhi", "Open the app to turn it off" to "E wehe i ka polokalamu e hoʻopau iā ia", "Turn off" to "Hoʻopio",
         "Settings" to "Nā hoʻonohonoho",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "ʻAʻohe kelepona i ka palena mana GPU a ʻaʻohe laka uaki, no laila noho kēlā mau mea ma ka pākaukau.",
-        "Not built on the phone yet." to "ʻAʻole i kūkulu ʻia ma ke kelepona.", "Language" to "ʻŌlelo"
+        "Not built on the phone yet." to "ʻAʻole i kūkulu ʻia ma ke kelepona.", "Language" to "ʻŌlelo",
+        "Monitor" to "Mākaʻikaʻi",
+        "Control" to "Manao",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Nā moʻolelo",
+        "Games" to "Pāʻani",
+        "What this phone reports" to "ʻO ka mea a kēia kelepona hōʻike",
+        "What works on each system" to "He aha ka hana ma kēlā me kēia ʻōnaehana",
+        "New profile" to "Hōʻike hou",
+        "Name" to "Inoa",
+        "Save" to "Mālama",
+        "No profiles yet." to "ʻAʻohe ʻaoʻao i kēia manawa.",
+        "Show overlay" to "Hōʻike i ka uhi",
+        "Add game" to "Pāʻani pāʻani",
+        "No games found" to "ʻAʻohe pāʻani i loaʻa",
+        "Installed apps" to "Nā polokalamu i hoʻokomo ʻia",
+        "Cancel" to "Hoʻopau"
     
     ) }
 
@@ -4676,7 +5948,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE fa'ava'a o lo'o ola", "Open the app to turn it off" to "Tatala le app e tape ai", "Turn off" to "Tape",
         "Settings" to "Fa'atonuga",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "O se telefoni e leai se tapulaa o le GPU ma leai se loka uati, o lea e tumau ai i luga o le komepiuta.",
-        "Not built on the phone yet." to "E le'i fausia i luga ole telefoni.", "Language" to "Gagana"
+        "Not built on the phone yet." to "E le'i fausia i luga ole telefoni.", "Language" to "Gagana",
+        "Monitor" to "Mataitu",
+        "Control" to "Pulea",
+        "FPS Overlay" to "FPS Fa'amau",
+        "Profiles" to "Tala'aga",
+        "Games" to "Taaloga",
+        "What this phone reports" to "O le a le lipoti a lenei telefoni",
+        "What works on each system" to "O mea e aoga i faiga ta'itasi",
+        "New profile" to "Tala'aga fou",
+        "Name" to "Igoa",
+        "Save" to "Faasaoina",
+        "No profiles yet." to "E le'i iai ni fa'amatalaga.",
+        "Show overlay" to "Fa'aali fa'alava",
+        "Add game" to "Faaopoopo taaloga",
+        "No games found" to "Leai ni ta'aloga na maua",
+        "Installed apps" to "Fa'apipi'i polokalame",
+        "Cancel" to "Fa'aleaogaina"
     
     ) }
 
@@ -4730,7 +6018,23 @@ object Tr {
         "Moderate throttling" to "Moderatus throttling", "Severe throttling" to "Gravibus throttling", "REDLINE overlay" to "REDLINE obduces",
         "REDLINE overlay is on" to "REDLINE operies on", "Open the app to turn it off" to "Aperi app ut vertere", "Turn off" to "Illuminationes",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Phone non habet potestatem GPU modum nec horologium seram, ergo illi in escritorio manent.",
-        "Not built on the phone yet." to "Telephonum nondum aedificatum est.", "Settings" to "Occasus", "Language" to "Linguae"
+        "Not built on the phone yet." to "Telephonum nondum aedificatum est.", "Settings" to "Occasus", "Language" to "Linguae",
+        "Monitor" to "Monitor",
+        "Control" to "Imperium",
+        "FPS Overlay" to "Etiam deaurabis",
+        "Profiles" to "Profiles",
+        "Games" to "Ludi",
+        "What this phone reports" to "Quid hoc telephonum tradit?",
+        "What works on each system" to "Quid operatur in unaquaque ratio?",
+        "New profile" to "Nova profile",
+        "Name" to "Nomen",
+        "Save" to "Servare",
+        "No profiles yet." to "No profiles adhuc.",
+        "Show overlay" to "Ostende operies",
+        "Add game" to "Add ludum",
+        "No games found" to "Non ludos invenerunt",
+        "Installed apps" to "installed apps",
+        "Cancel" to "Cancel"
     
     ) }
 
@@ -4787,7 +6091,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE tegmento estas aktiva", "Open the app to turn it off" to "Malfermu la apon por malŝalti ĝin", "Turn off" to "Malŝaltu",
         "Settings" to "Agordoj",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefono havas neniun GPU-potenclimon kaj neniun horloĝan seruron, do tiuj restas sur la labortablo.",
-        "Not built on the phone yet." to "Ankoraŭ ne konstruita per la telefono.", "Language" to "Lingvo"
+        "Not built on the phone yet." to "Ankoraŭ ne konstruita per la telefono.", "Language" to "Lingvo",
+        "Monitor" to "Monitoro",
+        "Control" to "Kontrolo",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profiloj",
+        "Games" to "Ludoj",
+        "What this phone reports" to "Kion raportas ĉi tiu telefono",
+        "What works on each system" to "Kio funkcias en ĉiu sistemo",
+        "New profile" to "Nova profilo",
+        "Name" to "Nomo",
+        "Save" to "Konservu",
+        "No profiles yet." to "Ankoraŭ neniuj profiloj.",
+        "Show overlay" to "Montru superkovron",
+        "Add game" to "Aldonu ludon",
+        "No games found" to "Neniuj ludoj trovitaj",
+        "Installed apps" to "Instalitaj aplikaĵoj",
+        "Cancel" to "Nuligi"
     
     ) }
 
@@ -4843,7 +6163,23 @@ object Tr {
         "Severe throttling" to "Alvarleg inngjöf", "REDLINE overlay" to "REDLINE yfirborð", "REDLINE overlay is on" to "REDLINE er kveikt á yfirborði",
         "Open the app to turn it off" to "Opnaðu forritið til að slökkva á því", "Turn off" to "Slökktu á", "Settings" to "Stillingar",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Sími hefur engin afltakmörk fyrir GPU og engan klukkulás, svo þeir haldast á skjáborðinu.",
-        "Not built on the phone yet." to "Ekki byggt á símanum ennþá.", "Language" to "Tungumál"
+        "Not built on the phone yet." to "Ekki byggt á símanum ennþá.", "Language" to "Tungumál",
+        "Monitor" to "Fylgjast með",
+        "Control" to "Stjórna",
+        "FPS Overlay" to "FPS yfirborð",
+        "Profiles" to "Snið",
+        "Games" to "Leikir",
+        "What this phone reports" to "Það sem þessi sími segir frá",
+        "What works on each system" to "Hvað virkar á hverju kerfi",
+        "New profile" to "Nýtt snið",
+        "Name" to "Nafn",
+        "Save" to "Vista",
+        "No profiles yet." to "Engir prófílar ennþá.",
+        "Show overlay" to "Sýna yfirlag",
+        "Add game" to "Bæta við leik",
+        "No games found" to "Engir leikir fundust",
+        "Installed apps" to "Uppsett forrit",
+        "Cancel" to "Hætta við"
     
     ) }
 
@@ -4901,7 +6237,23 @@ object Tr {
         "REDLINE overlay is on" to "Tá forleagan REDLINE ar siúl", "Open the app to turn it off" to "Oscail an app chun é a mhúchadh", "Turn off" to "Múch",
         "Settings" to "Socruithe",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Níl aon teorainn chumhachta GPU ag fón agus níl aon ghlas clog ann, mar sin fanann siad siúd ar an deasc.",
-        "Not built on the phone yet." to "Níl sé tógtha ar an bhfón fós.", "Language" to "Teanga"
+        "Not built on the phone yet." to "Níl sé tógtha ar an bhfón fós.", "Language" to "Teanga",
+        "Monitor" to "Monatóir",
+        "Control" to "Rialú",
+        "FPS Overlay" to "Forleagan CCT",
+        "Profiles" to "Próifílí",
+        "Games" to "Cluichí",
+        "What this phone reports" to "Cad a thuairiscíonn an fón seo",
+        "What works on each system" to "Cad a oibríonn ar gach córas",
+        "New profile" to "Próifíl nua",
+        "Name" to "Ainm",
+        "Save" to "Sábháil",
+        "No profiles yet." to "Níl próifílí ann fós.",
+        "Show overlay" to "Taispeáin forleagan",
+        "Add game" to "Cuir cluiche",
+        "No games found" to "Níor aimsíodh aon cluichí",
+        "Installed apps" to "Aipeanna suiteáilte",
+        "Cancel" to "Cealaigh"
     
     ) }
 
@@ -4957,7 +6309,23 @@ object Tr {
         "Severe throttling" to "throtlo difrifol", "REDLINE overlay" to "REDLINE troshaen", "REDLINE overlay is on" to "Mae troshaen REDLINE ymlaen",
         "Open the app to turn it off" to "Agorwch yr app i'w ddiffodd", "Turn off" to "Trowch i ffwrdd", "Settings" to "Gosodiadau",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Nid oes gan ffôn derfyn pŵer GPU a dim clo cloc, felly mae'r rheini'n aros ar y bwrdd gwaith.",
-        "Not built on the phone yet." to "Heb ei adeiladu ar y ffôn eto.", "Language" to "Iaith"
+        "Not built on the phone yet." to "Heb ei adeiladu ar y ffôn eto.", "Language" to "Iaith",
+        "Monitor" to "Monitro",
+        "Control" to "Rheolaeth",
+        "FPS Overlay" to "Troshaen FPS",
+        "Profiles" to "Proffiliau",
+        "Games" to "Gemau",
+        "What this phone reports" to "Beth mae'r ffôn hwn yn ei adrodd",
+        "What works on each system" to "Beth sy'n gweithio ar bob system",
+        "New profile" to "Proffil newydd",
+        "Name" to "Enw",
+        "Save" to "Arbed",
+        "No profiles yet." to "Dim proffiliau eto.",
+        "Show overlay" to "Dangos troshaen",
+        "Add game" to "Ychwanegu gêm",
+        "No games found" to "Heb ganfod gemau",
+        "Installed apps" to "Apiau wedi'u gosod",
+        "Cancel" to "Canslo"
     
     ) }
 
@@ -5013,7 +6381,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE overlay hija mixgħula", "Open the app to turn it off" to "Iftaħ l-app biex itfiha", "Turn off" to "Itfi",
         "Settings" to "Settings",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefown m'għandu l-ebda limitu tal-qawwa tal-GPU u l-ebda lock tal-arloġġ, għalhekk dawk jibqgħu fuq id-desktop.",
-        "Not built on the phone yet." to "Għadu mhux mibni fuq it-telefon.", "Language" to "Lingwa"
+        "Not built on the phone yet." to "Għadu mhux mibni fuq it-telefon.", "Language" to "Lingwa",
+        "Monitor" to "Monitor",
+        "Control" to "Kontroll",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profili",
+        "Games" to "Logħob",
+        "What this phone reports" to "X'jirrapporta dan it-telefon",
+        "What works on each system" to "Dak li jaħdem fuq kull sistema",
+        "New profile" to "Profil ġdid",
+        "Name" to "Isem",
+        "Save" to "Ħlief",
+        "No profiles yet." to "Għadu l-ebda profil.",
+        "Show overlay" to "Uri overlay",
+        "Add game" to "Żid logħba",
+        "No games found" to "Ma nstab l-ebda logħob",
+        "Installed apps" to "Apps installati",
+        "Cancel" to "Ikkanċella"
     
     ) }
 
@@ -5072,7 +6456,23 @@ object Tr {
         "REDLINE overlay is on" to "Mbivendosja REDLINE është aktive", "Open the app to turn it off" to "Hapni aplikacionin për ta fikur", "Turn off" to "Fike",
         "Settings" to "Cilësimet",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Një telefon nuk ka kufi të fuqisë së GPU-së dhe nuk ka bllokim të orës, kështu që ato qëndrojnë në desktop.",
-        "Not built on the phone yet." to "Nuk është ndërtuar ende në telefon.", "Language" to "Gjuha"
+        "Not built on the phone yet." to "Nuk është ndërtuar ende në telefon.", "Language" to "Gjuha",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrolli",
+        "FPS Overlay" to "Mbivendosja FPS",
+        "Profiles" to "Profilet",
+        "Games" to "Lojëra",
+        "What this phone reports" to "Çfarë raporton ky telefon",
+        "What works on each system" to "Çfarë funksionon në secilin sistem",
+        "New profile" to "Profili i ri",
+        "Name" to "Emri",
+        "Save" to "Ruaj",
+        "No profiles yet." to "Nuk ka ende profile.",
+        "Show overlay" to "Shfaq mbivendosjen",
+        "Add game" to "Shto lojë",
+        "No games found" to "Nuk u gjet asnjë lojë",
+        "Installed apps" to "Aplikacionet e instaluara",
+        "Cancel" to "Anulo"
     
     ) }
 
@@ -5132,7 +6532,23 @@ object Tr {
         "REDLINE overlay is on" to "Преклопувањето REDLINE е вклучено", "Open the app to turn it off" to "Отворете ја апликацијата за да ја исклучите",
         "Turn off" to "Исклучи", "Settings" to "Поставки",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Телефонот нема ограничување на моќноста на графичкиот процесор и нема заклучување на часовникот, така што тие остануваат на работната површина.",
-        "Not built on the phone yet." to "Сè уште не е вградено на телефонот.", "Language" to "Јазик"
+        "Not built on the phone yet." to "Сè уште не е вградено на телефонот.", "Language" to "Јазик",
+        "Monitor" to "Монитор",
+        "Control" to "Контрола",
+        "FPS Overlay" to "Преклопување на FPS",
+        "Profiles" to "Профили",
+        "Games" to "Игри",
+        "What this phone reports" to "Што известува овој телефон",
+        "What works on each system" to "Што работи на секој систем",
+        "New profile" to "Нов профил",
+        "Name" to "Име",
+        "Save" to "Зачувај",
+        "No profiles yet." to "Сè уште нема профили.",
+        "Show overlay" to "Прикажи преклоп",
+        "Add game" to "Додадете игра",
+        "No games found" to "Не се пронајдени игри",
+        "Installed apps" to "Инсталирани апликации",
+        "Cancel" to "Откажи"
     
     ) }
 
@@ -5190,7 +6606,23 @@ object Tr {
         "Severe throttling" to "Ozbiljno prigušivanje", "REDLINE overlay" to "REDLINE preklapanje", "REDLINE overlay is on" to "REDLINE preklapanje je uključeno",
         "Open the app to turn it off" to "Otvorite aplikaciju da je isključite", "Turn off" to "Isključi", "Settings" to "Postavke",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefon nema ograničenje snage GPU-a i nema zaključavanja sata, tako da oni ostaju na radnoj površini.",
-        "Not built on the phone yet." to "Još nije napravljeno na telefonu.", "Language" to "Jezik"
+        "Not built on the phone yet." to "Još nije napravljeno na telefonu.", "Language" to "Jezik",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrola",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profili",
+        "Games" to "Igre",
+        "What this phone reports" to "Šta ovaj telefon javlja",
+        "What works on each system" to "Šta radi na svakom sistemu",
+        "New profile" to "Novi profil",
+        "Name" to "Ime",
+        "Save" to "Sačuvaj",
+        "No profiles yet." to "Još nema profila.",
+        "Show overlay" to "Prikaži preklapanje",
+        "Add game" to "Dodaj igru",
+        "No games found" to "Nema pronađenih igara",
+        "Installed apps" to "Instalirane aplikacije",
+        "Cancel" to "Otkaži"
     
     ) }
 
@@ -5250,7 +6682,23 @@ object Tr {
         "REDLINE overlay is on" to "La superposició REDLINE està activada", "Open the app to turn it off" to "Obriu l'aplicació per desactivar-la",
         "Turn off" to "Apagueu", "Settings" to "Configuració",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un telèfon no té límit de potència de GPU ni bloqueig de rellotge, de manera que es queden a l'escriptori.",
-        "Not built on the phone yet." to "Encara no està construït al telèfon.", "Language" to "Llengua"
+        "Not built on the phone yet." to "Encara no està construït al telèfon.", "Language" to "Llengua",
+        "Monitor" to "Monitor",
+        "Control" to "Control",
+        "FPS Overlay" to "Superposició de FPS",
+        "Profiles" to "Perfils",
+        "Games" to "Jocs",
+        "What this phone reports" to "Què informa aquest telèfon",
+        "What works on each system" to "Què funciona a cada sistema",
+        "New profile" to "Nou perfil",
+        "Name" to "Nom",
+        "Save" to "Desa",
+        "No profiles yet." to "Encara no hi ha perfils.",
+        "Show overlay" to "Mostra la superposició",
+        "Add game" to "Afegeix un joc",
+        "No games found" to "No s'han trobat jocs",
+        "Installed apps" to "Aplicacions instal·lades",
+        "Cancel" to "Cancel·la"
     
     ) }
 
@@ -5309,7 +6757,23 @@ object Tr {
         "REDLINE overlay is on" to "REDLINE gainjartzea aktibatuta dago", "Open the app to turn it off" to "Ireki aplikazioa itzaltzeko", "Turn off" to "Itzali",
         "Settings" to "Ezarpenak",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Telefono batek ez du GPUaren potentzia-mugarik eta ez du erlojuaren blokeorik, beraz, mahaigainean geratzen dira.",
-        "Not built on the phone yet." to "Oraindik ez da telefonoan eraiki.", "Language" to "Hizkuntza"
+        "Not built on the phone yet." to "Oraindik ez da telefonoan eraiki.", "Language" to "Hizkuntza",
+        "Monitor" to "Monitorea",
+        "Control" to "Kontrola",
+        "FPS Overlay" to "FPS gainjartzea",
+        "Profiles" to "Profilak",
+        "Games" to "Jolasak",
+        "What this phone reports" to "Telefono honek jakinarazten duena",
+        "What works on each system" to "Sistema bakoitzean funtzionatzen duena",
+        "New profile" to "Profil berria",
+        "Name" to "Izena",
+        "Save" to "Gorde",
+        "No profiles yet." to "Oraindik ez dago profilik.",
+        "Show overlay" to "Erakutsi gainjartzea",
+        "Add game" to "Gehitu jokoa",
+        "No games found" to "Ez da jokorik aurkitu",
+        "Installed apps" to "Instalatutako aplikazioak",
+        "Cancel" to "Utzi"
     
     ) }
 
@@ -5368,7 +6832,23 @@ object Tr {
         "REDLINE overlay is on" to "A superposición REDLINE está activada", "Open the app to turn it off" to "Abre a aplicación para desactivala",
         "Turn off" to "Apague", "Settings" to "Configuración",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "Un teléfono non ten límite de potencia da GPU nin bloqueo do reloxo, polo que quedan no escritorio.",
-        "Not built on the phone yet." to "Aínda non construído no teléfono.", "Language" to "Linguaxe"
+        "Not built on the phone yet." to "Aínda non construído no teléfono.", "Language" to "Linguaxe",
+        "Monitor" to "Monitor",
+        "Control" to "Control",
+        "FPS Overlay" to "Superposición de FPS",
+        "Profiles" to "Perfís",
+        "Games" to "Xogos",
+        "What this phone reports" to "O que informa este teléfono",
+        "What works on each system" to "O que funciona en cada sistema",
+        "New profile" to "Novo perfil",
+        "Name" to "Nome",
+        "Save" to "Gardar",
+        "No profiles yet." to "Aínda non hai perfís.",
+        "Show overlay" to "Mostrar superposición",
+        "Add game" to "Engadir xogo",
+        "No games found" to "Non se atoparon xogos",
+        "Installed apps" to "Aplicacións instaladas",
+        "Cancel" to "Cancelar"
     
     ) }
 
@@ -5424,7 +6904,23 @@ object Tr {
         "Severe throttling" to "Schwéier Drossel", "REDLINE overlay" to "REDLINE Iwwerlagerung", "REDLINE overlay is on" to "REDLINE Iwwerlagerung ass op",
         "Open the app to turn it off" to "Öffnen d'App fir se auszeschalten", "Turn off" to "Ausschalten",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "En Telefon huet keng GPU Muecht Limite a keng Auer Spär, sou datt déi bleiwen um Desktop.",
-        "Not built on the phone yet." to "Nach net um Telefon gebaut.", "Settings" to "Astellungen", "Language" to "Sprooch"
+        "Not built on the phone yet." to "Nach net um Telefon gebaut.", "Settings" to "Astellungen", "Language" to "Sprooch",
+        "Monitor" to "Monitor",
+        "Control" to "Kontroll",
+        "FPS Overlay" to "FPS Iwwerlagerung",
+        "Profiles" to "Profiler",
+        "Games" to "Spiller",
+        "What this phone reports" to "Wat dësen Telefon bericht",
+        "What works on each system" to "Wat Wierker op all System",
+        "New profile" to "Neie Profil",
+        "Name" to "Numm",
+        "Save" to "Spueren",
+        "No profiles yet." to "Nee Profiler nach.",
+        "Show overlay" to "Iwwerlagerung weisen",
+        "Add game" to "Spill dobäisetzen",
+        "No games found" to "Keng Spiller fonnt",
+        "Installed apps" to "Installéiert Apps",
+        "Cancel" to "Ofbriechen"
     
     ) }
 
@@ -5480,7 +6976,23 @@ object Tr {
         "Severe throttling" to "Swiere smoarch", "REDLINE overlay" to "REDLINE overlay", "REDLINE overlay is on" to "REDLINE-overlay is oan",
         "Open the app to turn it off" to "Iepenje de app om it út te skeakeljen", "Turn off" to "Útsette",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "In telefoan hat gjin GPU macht limyt en gjin klok slot, sadat dy bliuwe op it buroblêd.",
-        "Not built on the phone yet." to "Net boud op 'e telefoan noch.", "Settings" to "Ynstellings", "Language" to "Taal"
+        "Not built on the phone yet." to "Net boud op 'e telefoan noch.", "Settings" to "Ynstellings", "Language" to "Taal",
+        "Monitor" to "Monitor",
+        "Control" to "Kontrôle",
+        "FPS Overlay" to "FPS Overlay",
+        "Profiles" to "Profilen",
+        "Games" to "Games",
+        "What this phone reports" to "Wat dizze telefoan rapportearret",
+        "What works on each system" to "Wat wurket op elk systeem",
+        "New profile" to "Nij profyl",
+        "Name" to "Namme",
+        "Save" to "Bewarje",
+        "No profiles yet." to "Noch gjin profilen.",
+        "Show overlay" to "Overlay sjen litte",
+        "Add game" to "Add spultsje",
+        "No games found" to "Gjin spultsjes fûn",
+        "Installed apps" to "Ynstallearre apps",
+        "Cancel" to "Ofbrekke"
     
     ) }
 
@@ -5535,7 +7047,23 @@ object Tr {
         "Severe throttling" to "שטרענג גערגל", "REDLINE overlay" to "REDLINE אָוווערליי", "REDLINE overlay is on" to "REDLINE אָוווערליי איז אויף",
         "Open the app to turn it off" to "עפֿענען די אַפּ צו קער עס אַוועק", "Turn off" to "קער אַוועק",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "א טעלעפאָן האט קיין גפּו מאַכט שיעור און קיין זייגער שלאָס, אַזוי די בלייבן אויף די דעסקטאַפּ.",
-        "Not built on the phone yet." to "ניט געבויט אויף די טעלעפאָן נאָך.", "Settings" to "סעטטינגס", "Language" to "שפּראַך"
+        "Not built on the phone yet." to "ניט געבויט אויף די טעלעפאָן נאָך.", "Settings" to "סעטטינגס", "Language" to "שפּראַך",
+        "Monitor" to "מאָניטאָר",
+        "Control" to "קאָנטראָל",
+        "FPS Overlay" to "FPS אָוווערליי",
+        "Profiles" to "פּראָפילעס",
+        "Games" to "גאַמעס",
+        "What this phone reports" to "וואָס דעם טעלעפאָן ריפּאָרץ",
+        "What works on each system" to "וואָס אַרבעט אויף יעדער סיסטעם",
+        "New profile" to "נייַ פּראָפיל",
+        "Name" to "נאָמען",
+        "Save" to "היט",
+        "No profiles yet." to "נאָך קיין פּראָופיילז.",
+        "Show overlay" to "ווייַזן אָוווערליי",
+        "Add game" to "לייג שפּיל",
+        "No games found" to "קיין שפּילערייַ געפונען",
+        "Installed apps" to "אינסטאַלירן אַפּפּס",
+        "Cancel" to "באָטל מאַכן"
     
     ) }
 
@@ -5591,7 +7119,23 @@ object Tr {
         "REDLINE overlay" to "REDLINE اوورلي", "REDLINE overlay is on" to "REDLINE اوورلي تي آهي", "Open the app to turn it off" to "ان کي بند ڪرڻ لاء ايپ کوليو",
         "Turn off" to "بند ڪريو",
         "A phone has no GPU power limit and no clock lock, so those stay on the desktop." to "هڪ فون ۾ نه GPU پاور جي حد آهي ۽ نه گھڙي لاڪ، تنهنڪري اهي ڊيسڪ ٽاپ تي رهن ٿا.",
-        "Not built on the phone yet." to "اڃا تائين فون تي ٺهيل ناهي.", "Settings" to "سيٽنگون", "Language" to "ٻولي"
+        "Not built on the phone yet." to "اڃا تائين فون تي ٺهيل ناهي.", "Settings" to "سيٽنگون", "Language" to "ٻولي",
+        "Monitor" to "مانيٽر",
+        "Control" to "ڪنٽرول",
+        "FPS Overlay" to "FPS اوورلي",
+        "Profiles" to "پروفائلز",
+        "Games" to "رانديون",
+        "What this phone reports" to "ڇا هي فون رپورٽ ڪري ٿو",
+        "What works on each system" to "هر سسٽم تي ڇا ڪم ڪري ٿو",
+        "New profile" to "نئون پروفائل",
+        "Name" to "نالو",
+        "Save" to "بچايو",
+        "No profiles yet." to "في الحال ڪوبه پروفائيل ناهي.",
+        "Show overlay" to "اوورلي ڏيکاريو",
+        "Add game" to "راند شامل ڪريو",
+        "No games found" to "ڪابه راند نه ملي",
+        "Installed apps" to "انسٽال ٿيل ائپس",
+        "Cancel" to "منسوخ ڪريو"
     
     ) }
 

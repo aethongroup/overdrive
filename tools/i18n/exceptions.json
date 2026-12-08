@@ -4532,6 +4532,14 @@
    "key": "APK package",
    "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
    "added": "2026-12-08"
+  },
+  {
+   "surface": "android",
+   "lang": "ky",
+   "key": "Control",
+   "reason": "the translation endpoint returned the English word for this one (echo, wrong-script), and Kyrgyz is a language nobody here reads, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-08",
+   "added_by": "i18n-fill"
   }
  ]
 }

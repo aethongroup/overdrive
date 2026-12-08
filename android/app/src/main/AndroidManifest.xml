@@ -10,6 +10,15 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
+    <!-- Seeing which apps are installed is not a permission: a <queries> entry is the declaration Android 11 and up
+         asks for, and this one names only the launcher intent, which is exactly the list the Games tab reads. No
+         QUERY_ALL_PACKAGES, and no new permission in the list above. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
     <application android:supportsRtl="true" android:label="REDLINE" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false"
         android:theme="@style/OdTheme">
         <!-- The launcher is the app itself. There used to be a LaunchActivity playing a film first, which meant the

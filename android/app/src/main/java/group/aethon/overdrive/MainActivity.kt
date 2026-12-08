@@ -33,6 +33,11 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.app.AlertDialog
+import android.content.pm.ApplicationInfo
+import android.widget.EditText
+import org.json.JSONArray
+import org.json.JSONObject
 
 /** Segmented industrial gauge: 24 hard-edged blocks, orange to red. */
 class GaugeView(ctx: Context) : View(ctx) {
@@ -132,8 +137,8 @@ class MainActivity : Activity() {
         val g = GaugeView(this); c.addView(g, LinearLayout.LayoutParams(-1, dp(14))); gauges[key] = g
     }
 
-    private fun btn(text: String, f: () -> Unit): Button {
-        val b = Button(this); b.text = tr(text).uppercase(); b.setTextColor(Color.parseColor("#140604")); b.isAllCaps = false
+    private fun styledButton(label: String, f: () -> Unit): Button {
+        val b = Button(this); b.text = label; b.setTextColor(Color.parseColor("#140604")); b.isAllCaps = false
         b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 12f; b.letterSpacing = 0.06f
         val bg = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(RED, ORANGE)); bg.cornerRadius = 0f; b.background = bg
         b.setOnClickListener { f() }
@@ -141,7 +146,80 @@ class MainActivity : Activity() {
         return b
     }
 
+    private fun btn(text: String, f: () -> Unit): Button = styledButton(tr(text).uppercase(), f)
+
+    /** The same button as btn(), for a label that changes as the person taps it (a chosen style, a chosen interval).
+     *  btn() translates a fixed string and uppercases it; this one asks for the label each time it is painted. */
+    private fun pill(label: () -> String, f: () -> Unit): Button {
+        val b = styledButton(label().uppercase(), f)
+        b.setOnClickListener { f(); b.text = label().uppercase() }
+        return b
+    }
+
     private fun prefs() = getSharedPreferences("od", MODE_PRIVATE)
+
+    // ---- profiles and games ------------------------------------------------------------------------------------
+    // A profile is the set of things a phone can actually change, saved under a name: the overlay style, how often the
+    // overlay refreshes, and whether the overlay runs. A desktop profile also sets a power plan and a GPU limit; a
+    // phone has neither, which is what the Control tab says once instead of offering a control that does nothing.
+    private fun profilesOf(p: android.content.SharedPreferences): MutableList<JSONObject> {
+        val out = ArrayList<JSONObject>()
+        try {
+            val a = JSONArray(p.getString("profiles", "[]") ?: "[]")
+            for (i in 0 until a.length()) out.add(a.getJSONObject(i))
+        } catch (_: Exception) { }
+        return out
+    }
+
+    private fun saveProfiles(p: android.content.SharedPreferences, list: List<JSONObject>) {
+        val a = JSONArray(); for (o in list) a.put(o)
+        p.edit().putString("profiles", a.toString()).apply()
+    }
+
+    /** Applying a profile does what the profile says and nothing else: the style and the interval are saved, and the
+     *  overlay is started or stopped through the same path the buttons use, so a profile cannot grant a permission the
+     *  overlay screen has not been answered for. */
+    private fun applyProfile(o: JSONObject) {
+        val p = prefs()
+        saveStyle(p, o.optString("style", styleOf(p).name))
+        p.edit().putLong("interval", o.optLong("interval", 2000L)).apply()
+        if (o.optBoolean("overlay", false)) startOverlay()
+        else startService(Intent(this, OverlayService::class.java).setAction("STOP"))
+        if (prefs().getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE"))
+    }
+
+    /** The games on this phone: the ones Android files under its own game category, plus the ones the person added.
+     *  The category comes from the store's listing, so a game installed from a file has none and only the person can
+     *  say it is one; that is what Add game is for. No permission is involved: the manifest declares the launcher
+     *  intent in <queries>, which is what lets an app see what else is installed. */
+    private fun gamesOf(): List<Pair<String, String>> {
+        val pm = packageManager
+        val out = LinkedHashMap<String, String>()
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        for (ri in pm.queryIntentActivities(intent, 0)) {
+            val ai = ri.activityInfo.applicationInfo
+            if (ai.packageName == packageName) continue
+            if (ai.category == ApplicationInfo.CATEGORY_GAME) out[ai.packageName] = pm.getApplicationLabel(ai).toString()
+        }
+        for (pkg in prefs().getStringSet("games", emptySet()) ?: emptySet()) {
+            val label = try { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { pkg }
+            out[pkg] = label
+        }
+        return out.map { it.value to it.key }.sortedBy { it.first.lowercase() }
+    }
+
+    private fun pickGame(then: () -> Unit) {
+        val pm = packageManager
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val apps = pm.queryIntentActivities(intent, 0).map { it.activityInfo.applicationInfo }
+            .filter { it.packageName != packageName }.distinctBy { it.packageName }
+            .sortedBy { pm.getApplicationLabel(it).toString().lowercase() }
+        val labels = apps.map { pm.getApplicationLabel(it).toString() }.toTypedArray()
+        AlertDialog.Builder(this).setTitle(tr("Installed apps")).setItems(labels) { _, i ->
+            val set = HashSet(prefs().getStringSet("games", emptySet()) ?: emptySet())
+            set.add(apps[i].packageName); prefs().edit().putStringSet("games", set).apply(); then()
+        }.setNegativeButton(tr("Cancel")) { d, _ -> d.dismiss() }.show()
+    }
 
     // ---- permissions -------------------------------------------------------------------------------------------
     // The user's rule, 8 Dec: opening the app must not present a page of the permissions it needs. It must raise
@@ -582,16 +660,83 @@ class MainActivity : Activity() {
             runBenchmark(out)
         }
         "prof" -> tabScroll { root ->
-            val c = panel(); title(c, "Profiles"); root.addView(c)
-            val note = TextView(this); mono(note, 11f, MUTE)
-            note.text = tr("Not built on the phone yet.")
-            c.addView(note)
+            val listPanel = panel(); title(listPanel, "Profiles"); root.addView(listPanel)
+            val rowsBox = LinearLayout(this); rowsBox.orientation = LinearLayout.VERTICAL; listPanel.addView(rowsBox)
+            val empty = TextView(this); mono(empty, 11f, MUTE); empty.text = tr("No profiles yet."); listPanel.addView(empty)
+
+            val editPanel = panel(); title(editPanel, "New profile"); root.addView(editPanel)
+            val nameIn = EditText(this)
+            nameIn.hint = tr("Name"); nameIn.setTextColor(HOT); nameIn.setHintTextColor(MUTE)
+            nameIn.typeface = Typeface.MONOSPACE; nameIn.textSize = 13f
+            editPanel.addView(nameIn)
+
+            var style = styleOf(prefs()).name
+            var interval = prefs().getLong("interval", 2000L)
+            var wantOverlay = prefs().getBoolean("running", false)
+            val ivs = listOf(1000L, 2000L, 3000L, 5000L)
+            val styleBtn = pill({ tr("Overlay style: ") + style }) {
+                style = STYLES[(STYLES.indexOfFirst { it.name == style } + 1) % STYLES.size].name
+            }
+            val intervalBtn = pill({ tr("Overlay refresh: ") + (interval / 1000) + tr(" s (longer saves battery)") }) {
+                interval = ivs[(ivs.indexOf(interval).coerceAtLeast(0) + 1) % ivs.size]
+            }
+            val overlayBtn = pill({ if (wantOverlay) tr("Hide overlay") else tr("Show overlay") }) { wantOverlay = !wantOverlay }
+            editPanel.addView(styleBtn); editPanel.addView(intervalBtn); editPanel.addView(overlayBtn)
+
+            fun paint() {
+                styleBtn.text = (tr("Overlay style: ") + style).uppercase()
+                intervalBtn.text = (tr("Overlay refresh: ") + (interval / 1000) + tr(" s (longer saves battery)")).uppercase()
+                overlayBtn.text = (if (wantOverlay) tr("Hide overlay") else tr("Show overlay")).uppercase()
+                rowsBox.removeAllViews()
+                val list = profilesOf(prefs())
+                empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+                for (o in list) {
+                    val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.setPadding(0, dp(8), 0, dp(8))
+                    val t = TextView(this)
+                    t.text = o.optString("name") + "   " + o.optString("style") + "   " + (o.optLong("interval", 2000L) / 1000) + "s"
+                    mono(t, 12f, HOT, true)
+                    row.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+                    val x = TextView(this); x.text = "\u00d7"; mono(x, 18f, MUTE); x.setPadding(dp(14), 0, dp(6), 0)
+                    x.setOnClickListener {
+                        val l = profilesOf(prefs()); l.removeAll { it.optString("name") == o.optString("name") }
+                        saveProfiles(prefs(), l); paint()
+                    }
+                    row.addView(x)
+                    row.setOnClickListener { applyProfile(o); paint() }
+                    rowsBox.addView(row)
+                }
+            }
+            editPanel.addView(btn("Save") {
+                val name = nameIn.text.toString().trim().ifEmpty { style }
+                val list = profilesOf(prefs())
+                list.removeAll { it.optString("name") == name }
+                list.add(JSONObject().put("name", name).put("style", style).put("interval", interval).put("overlay", wantOverlay))
+                saveProfiles(prefs(), list)
+                nameIn.setText("")
+                paint()
+            })
+            paint()
         }
         "games" -> tabScroll { root ->
             val c = panel(); title(c, "Games"); root.addView(c)
-            val note = TextView(this); mono(note, 11f, MUTE)
-            note.text = tr("Not built on the phone yet.")
-            c.addView(note)
+            val listBox = LinearLayout(this); listBox.orientation = LinearLayout.VERTICAL; c.addView(listBox)
+            val empty = TextView(this); mono(empty, 11f, MUTE); empty.text = tr("No games found"); c.addView(empty)
+            fun paint() {
+                listBox.removeAllViews()
+                val games = gamesOf()
+                empty.visibility = if (games.isEmpty()) View.VISIBLE else View.GONE
+                for ((label, pkg) in games) {
+                    val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.setPadding(0, dp(8), 0, dp(8))
+                    val t = TextView(this); t.text = label; mono(t, 12f, HOT, true)
+                    row.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+                    val p = TextView(this); p.text = pkg.substringAfterLast('.'); mono(p, 9f, MUTE)
+                    row.addView(p)
+                    row.setOnClickListener { packageManager.getLaunchIntentForPackage(pkg)?.let { startActivity(it) } }
+                    listBox.addView(row)
+                }
+            }
+            root.addView(btn("Add game") { pickGame { paint() } })
+            paint()
         }
         "perms" -> tabScroll { root ->
             root.addView(btn(tr("Language") + ": " + langLabel()) { pickLanguage() })

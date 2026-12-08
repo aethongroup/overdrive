@@ -1,6 +1,16 @@
 ## 0.8.40 - fewer permissions, the same signature, one fewer warning
 
+### Added
+- **Profiles and Games are real tabs on the phone.** Profiles saves the things a phone can actually change under a
+  name: the overlay style, how often the overlay refreshes, and whether the overlay runs. Games lists the games this
+  phone has, from Android's own game category plus any app you add by hand, and opens one on a tap. Both used to say
+  "Not built on the phone yet."
+
 ### Changed
+- **Every tab name and panel title is translated.** The tab bar read English in all 97 languages because those names
+  never went through the translation tables, and the gate could not see them: it only counted strings written inside a
+  translation call, and these are drawn by the helpers. The gate reads the helper call sites now, so a label that
+  never reaches the tables fails the build.
 - **The processor panel stops printing "Hidden by Android" as if it were a reading.** Android gives no app the
   phone's CPU load or its per-core clocks, so those two rows are gone instead of repeating the platform's refusal
   twice in the first panel a person sees, and the panel says the limit once, quietly, at its foot. Chip, cores and the

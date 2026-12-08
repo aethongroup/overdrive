@@ -244,6 +244,24 @@ if wait_screen "UsageAccess" "usage access" 25 "the usage access screen, raised 
 fi
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
+# ---- 7. the two tabs that used to say "not built on the phone yet" now do something ----
+# This is the same failure the user found by putting the site next to the app: a screen that apologises. The check is
+# that the apology is gone and the tab has its own controls, not that the pixels are pretty.
+adb shell input keyevent KEYCODE_BACK; sleep 1
+if tap_text "profiles" >/dev/null; then
+  sleep 2; dump
+  if has_text "not built on the phone yet"; then fail "the Profiles tab still says it is not built: $(screen_texts)"; fi
+  if has_text "new profile"; then note "the Profiles tab has its own editor (style, refresh, overlay, save)"
+  else fail "the Profiles tab has no profile editor: $(screen_texts)"; fi
+else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
+if tap_text "games" >/dev/null; then
+  sleep 2; dump
+  if has_text "not built on the phone yet"; then fail "the Games tab still says it is not built: $(screen_texts)"; fi
+  if has_text "add game"; then note "the Games tab lists this phone's games and can add one by hand"
+  else fail "the Games tab has no add-game control: $(screen_texts)"; fi
+else fail "the Games tab could not be tapped: $(screen_texts)"; fi
+adb shell input keyevent KEYCODE_BACK; sleep 1
+
 adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in group.aethon" "$OUT/logcat.txt" > "$OUT/crashes.txt"
 cat "$OUT/crashes.txt"
