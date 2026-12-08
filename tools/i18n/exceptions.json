@@ -5561,6 +5561,214 @@
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-08",
    "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ku",
+   "key": "Limited",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "web",
+   "lang": "ku",
+   "key": "NVIDIA + admin",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "web",
+   "lang": "ku",
+   "key": "Overlay",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "web",
+   "lang": "ky",
+   "key": "Overlay",
+   "reason": "no dictionary source for this word in Kyrgyz; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Avg",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Balanced",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "FPS Overlay",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Network down",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Network up",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Notifications",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Overlay",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Overlay off.",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "overlay",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ky",
+   "key": "Overlay",
+   "reason": "no dictionary source for this word in Kyrgyz; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "android",
+   "lang": "ku",
+   "key": "Charging",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "android",
+   "lang": "ku",
+   "key": "Processor",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "android",
+   "lang": "ku",
+   "key": "Resolution",
+   "reason": "no dictionary source for this word in Sorani Kurdish; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "android",
+   "lang": "ky",
+   "key": "CHARGE",
+   "reason": "no dictionary source for this word in Kyrgyz; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "android",
+   "lang": "ky",
+   "key": "Voltage",
+   "reason": "no dictionary source for this word in Kyrgyz; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "glosbe-wiktionary-lookup"
+  },
+  {
+   "surface": "web",
+   "lang": "ceb",
+   "key": "CPU, RAM, disk, network",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ny",
+   "key": "CPU, RAM, disk, network",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "tl",
+   "key": "CPU, RAM, disk, network",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "REDLINE desktop app monitor tab",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "REDLINE overlay",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "yi",
+   "key": "CHARGE",
+   "reason": "both engines returned the English unchanged for this word in this language; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "la",
+   "key": "REDLINE desktop app monitor tab",
+   "reason": "both engines returned the English unchanged; left in English and recorded as a named gap",
+   "added": "2026-12-08",
+   "added_by": "gtx-run"
   }
  ]
 }

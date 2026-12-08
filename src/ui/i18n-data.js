@@ -4800,7 +4800,7 @@ window.I18N_DATA = {
  "GPU clock lock": "Girtina demjimêra GPU",
  "GPU power": "Hêza GPU",
  "GPU power limit": "Sînorê hêza GPU",
- "Games": "Games",
+ "Games": "یارییەکان",
  "Games library": "Pirtûkxaneya Games",
  "Hide overlay": "Zêdekirina veşêre",
  "High performance": "Performansa bilind",
@@ -4833,7 +4833,7 @@ window.I18N_DATA = {
  "Position": "Rewş",
  "Power": "Erk",
  "Power saver": "Saver Power",
- "Profiles": "Profiles",
+ "Profiles": "پرۆفایل",
  "RAM": "RAM",
  "REDLINE": "REDLINE",
  "Refresh": "Hênikkirin",
@@ -4873,7 +4873,7 @@ window.I18N_DATA = {
  "Battery": "Pîl",
  "CPU temp": "Germahiya CPU",
  "FPS": "FPS",
- "Frame": "Çarçove",
+ "Frame": "چوارچێوە",
  "GPU clock": "demjimêra GPU",
  "GPU temp": "Germahiya GPU",
  "Min / Avg / Max": "Min / Awg / Max",
@@ -4886,6 +4886,7 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE nîşan bide",
  "Start REDLINE at login": "Di têketinê de REDLINE dest pê bikin",
  "Quit REDLINE": "Ji REDLINE derkeve"
+
 },
 "hi": {
  "Temperature alerts": "तापमान अलर्ट",
@@ -8426,7 +8427,7 @@ window.I18N_DATA = {
  "Checking...": "Текшерилүүдө...",
  "Clock": "Саат",
  "Close": "Жабуу",
- "Control": "Control",
+ "Control": "башкаруу",
  "Core / Memory clock": "Негизги / Эстутум сааты",
  "Detected game:": "Табылган оюн:",
  "Disk and network": "Диск жана тармак",
@@ -8500,7 +8501,7 @@ window.I18N_DATA = {
  "Camera": "Камера",
  "Microphone": "Микрофон",
  "Location": "Жайгашкан жер",
- "Notifications": "Эскертмелер",
+ "Notifications": "билдирме",
  "Contacts": "Байланыштар",
  "Calendar": "Календар",
  "All files": "Бардык файлдар",
@@ -8513,7 +8514,7 @@ window.I18N_DATA = {
  "Battery": "Батарея",
  "CPU temp": "CPU температурасы",
  "FPS": "FPS",
- "Frame": "Frame",
+ "Frame": "кадр",
  "GPU clock": "GPU сааты",
  "GPU temp": "GPU температурасы",
  "Min / Avg / Max": "Минимум / Орт / Макс",
@@ -8526,6 +8527,7 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE көрсөтүү",
  "Start REDLINE at login": "Кирүүдө REDLINE баштаңыз",
  "Quit REDLINE": "REDLINEден чык"
+
 },
 "tg": {
  "Temperature alerts": "Огоҳӣ дар бораи ҳарорат",
