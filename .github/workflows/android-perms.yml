@@ -47,26 +47,7 @@ jobs:
           # Software rendering on a two-core, 2 GB AVD is what hung the emulator's own System UI on the second run.
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
-          # One emulator session carries the whole batch: boot once, install once, run every check in order, and a
-          # screenshot at each step. A cold boot per run multiplies the one part that keeps failing. When the
-          # emulator's own System UI hangs, the batch voids itself (exit 4) and the recovery is a reboot inside this
-          # same session and the checks again from the first one - a stuck System UI means the window layer is gone,
-          # so every screen after it would be meaningless. Main, 8 Dec 17:40.
-          script: |
-            set +e
-            bash android/e2e/perms.sh; rc=$?
-            if [ "$rc" -eq 4 ]; then
-              echo "::warning::void run - rebooting the emulator and starting the checks again from the first one"
-              adb reboot
-              adb wait-for-device
-              for i in $(seq 1 120); do
-                [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
-                sleep 3
-              done
-              sleep 25
-              bash android/e2e/perms.sh; rc=$?
-            fi
-            exit $rc
+          script: bash android/e2e/perms-batch.sh
       # A run where the app was never provably in front is void, not red: it says nothing about the app. The script
       # exits 4 for that, and this line makes the reason visible in the run's own summary.
       - name: Say so when the run proved nothing
