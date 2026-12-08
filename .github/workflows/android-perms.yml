@@ -6,6 +6,7 @@ on: workflow_dispatch
 jobs:
   perms:
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # evidence releases
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +48,9 @@ jobs:
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: bash android/e2e/perms.sh
-      - uses: actions/upload-artifact@v4
+      # Screenshots and the run's own logs go to a release on this run, not to workflow artifacts: the artifact
+      # quota stopped every upload on 8 Dec and left runs whose only evidence was text.
+      - name: Keep the screenshots where a person can open them
         if: always()
-        with: { name: perms-out, path: out/perms }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh perms out/perms

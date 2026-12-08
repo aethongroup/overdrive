@@ -73,6 +73,7 @@ jobs:
   linux:
     needs: [budget]
     runs-on: ubuntu-latest
+    permissions: { contents: write }   # evidence releases
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -94,11 +95,12 @@ jobs:
           BIN=$(find dist/linux-unpacked -maxdepth 1 -type f -executable -name 'redline*' | head -1)
           if [ -z "$BIN" ]; then echo "::error::the packaged Linux build has no executable to measure"; exit 1; fi
           REDLINE_DOTS_SHOT_DIR="$RUNNER_TEMP/dots" bash tools/release/dots-audit.sh "$BIN"
+      # The dot screenshots go to a release on this run: artifacts are full (8 Dec) and a gate whose pictures nobody
+      # can open is a gate that gets taken on trust.
       - name: Keep the window-control screenshots
         if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with: { name: dots-shots, path: '${{ runner.temp }}/dots', if-no-files-found: ignore }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh dots "$RUNNER_TEMP/dots"
       - uses: actions/upload-artifact@v4
         with:
           name: linux

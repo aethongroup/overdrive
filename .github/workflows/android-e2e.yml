@@ -3,6 +3,7 @@ on: workflow_dispatch
 jobs:
   e2e:
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # evidence releases
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +42,7 @@ jobs:
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: bash android/e2e/run.sh
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures where a person can open them
         if: always()
-        with: { name: e2e-out, path: out }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh e2e out

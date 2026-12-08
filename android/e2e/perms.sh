@@ -14,7 +14,9 @@ OUT=$PWD/out/perms; mkdir -p $OUT
 LOG=$OUT/perms.txt; PROB=$OUT/problems.txt; NOTES=$OUT/notes.txt
 : > "$LOG"; : > "$PROB"; : > "$NOTES"
 note(){ echo "$1" | tee -a "$LOG"; }
-fail(){ echo "FAIL: $1" | tee -a "$LOG"; echo "$1" >> "$PROB"; }
+# A failure prints the focused window and the words that were on screen: a missing row and a dialog over the app
+# look the same in a message that only says "not found", and that cost this harness two runs today.
+fail(){ echo "FAIL: $1 | screen: $(front) | on screen: $(screen_texts)" | tee -a "$LOG"; echo "$1" >> "$PROB"; }
 note_only(){ echo "note: $1" | tee -a "$LOG"; echo "$1" >> "$NOTES"; }
 
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }

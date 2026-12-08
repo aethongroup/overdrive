@@ -6,6 +6,7 @@ on: workflow_dispatch
 jobs:
   startseq:
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # evidence releases
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +59,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: bash android/e2e/startseq.sh
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures where a person can open them
         if: always()
-        with: { name: startseq-out, path: out }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh startseq out

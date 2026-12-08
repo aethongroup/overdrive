@@ -3,6 +3,7 @@ on: workflow_dispatch
 jobs:
   scroll:
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # evidence releases
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -10,6 +11,7 @@ jobs:
       - run: npm ci
       - run: xvfb-run -a -s "-screen 0 1280x800x24" npx electron --no-sandbox --disable-gpu test/scroll-check.js
       - run: test -s out/scroll.json && cat out/scroll.json | head -80
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures where a person can open them
         if: always()
-        with: { name: scroll-out, path: out }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/release/evidence.sh scroll out
