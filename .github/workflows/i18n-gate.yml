@@ -34,6 +34,11 @@ jobs:
           python-version: "3.12"
       - name: Every shipped language carries every English string
         run: python3 tools/i18n/gate.py --verbose
+      # A key count cannot see a half-translated sentence: every key is there and one of them reads "Read-only
+      # browser of device storage" in a pack that is otherwise finished. This looks for the little English words
+      # no language on the picker shares, inside strings that are not simply the English source.
+      - name: No English words left inside a translated string
+        run: python3 tools/i18n/english-words.py
       # The pack that actually serves the site, measured against the strings the page asks for. A locale
       # short of one of them fails here, by name, instead of falling back to English in silence.
       - name: The served site carries every string the page asks for

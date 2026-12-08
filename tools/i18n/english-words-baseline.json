@@ -1,0 +1,5 @@
+{
+ "accepted": [],
+ "note": "English function words inside a translated string that already existed when the check was written. Fix the string, or add it here with --accept, never by editing the count.",
+ "recorded": "2026-12-08"
+}
