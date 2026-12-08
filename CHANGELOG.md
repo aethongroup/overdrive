@@ -1,5 +1,10 @@
 ## 0.8.39 - the app asks Android instead of telling you where to go
 
+### Changed
+- **The app opens fullscreen.** The status bar and the navigation bar are hidden rather than drawn under, and a swipe
+  from an edge brings them back as transient bars the way Android expects. The cutout, the rounded corners and the
+  gesture area are still padded, so nothing that matters ends up where a thumb cannot reach it.
+
 ### Fixed
 - **Opening the app now raises Android's own prompts, one after another, instead of showing a page of the permissions
   it needs.** On a fresh install the first open asks for notifications with Android's dialog, then opens the system's

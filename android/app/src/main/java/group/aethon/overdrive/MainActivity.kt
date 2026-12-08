@@ -26,6 +26,7 @@ import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
@@ -348,13 +349,8 @@ class MainActivity : Activity() {
         // real insets are applied to the scroll view so the content itself stays inside the safe area: top and bottom in
         // portrait, left and right too when a notched phone is held sideways, and the keyboard's inset with it.
         // Platform APIs only - this app has no androidx dependency.
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.setDecorFitsSystemWindows(false)
-        } else {
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION)
-        }
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+        hideBars()
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
@@ -406,6 +402,36 @@ class MainActivity : Activity() {
         // First open of an install: Android's own prompt for each permission the app still needs, one after another.
         // Not a screen of ours and not a list of what it wants: the queue in Perms order, fired from here.
         startPermChain()
+    }
+
+    /**
+     * The user's rule, 8 Dec: every app opens fullscreen - the whole screen, with no status bar and no navigation bar
+     * taking a strip off it. The bars are hidden rather than drawn under, and a swipe from an edge brings them back as
+     * transient bars, which is how Android says a hidden bar comes back. Hiding them is not the same as letting content
+     * run off the edge: the inset listener above still pads the cutout, the rounded corners and the gesture area, so
+     * the last control on a screen stays where a thumb can reach it.
+     */
+    private fun hideBars() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.insetsController?.let {
+                it.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
+                it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+        }
+    }
+
+    /** A dialog, a settings screen or a call gives the window focus back with the bars showing: hide them again. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideBars()
     }
 
     private var tabBar: LinearLayout? = null
@@ -659,7 +685,7 @@ class MainActivity : Activity() {
     }
 
     override fun onResume() {
-        super.onResume(); Monitor.subscribe(onReading); refreshPerms()
+        super.onResume(); Monitor.subscribe(onReading); refreshPerms(); hideBars()
         val p = prefs()
         if (p.getBoolean("pendingOverlay", false)) {
             p.edit().putBoolean("pendingOverlay", false).apply()

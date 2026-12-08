@@ -36,6 +36,14 @@ seek(){ T="$1"; for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1; shot 00-launch-first-open; sleep 0.6; shot 00b-launch-first-open-later; dump; cp $OUT/ui.xml $OUT/ui-launch.xml
 sleep 7; dump
 if grep -qiE 'battery|processor|memory and storage' $OUT/ui.xml; then echo "launch screen closed into the app: yes"; else echo "launch screen did not close into the app" >> $OUT/problems.txt; fi
+# Fullscreen: the app logs the insets the system reports, so the line itself says whether the bars are hidden. The
+# user's rule, 8 Dec: every app opens fullscreen, with no status bar and no navigation bar taking a strip off it.
+INS=$(adb logcat -d 2>/dev/null | grep -F 'insets status=' | tail -1)
+echo "insets line: $INS" | tee -a $OUT/fullscreen.txt
+case "$INS" in
+  *"status=false"*"nav=false"*) echo "PASS both system bars hidden" >> $OUT/fullscreen.txt ;;
+  *) echo "FAIL the system bars still take a strip: $INS" >> $OUT/fullscreen.txt; echo "fullscreen:bars-visible" >> $OUT/problems.txt ;;
+esac
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity; sleep 6; shot 01-main-top
 echo "== dump of readings" ; dump; python3 -c "
