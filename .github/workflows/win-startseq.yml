@@ -97,6 +97,22 @@ jobs:
           "frames: $i" | Tee-Object -FilePath out/startseq.txt -Append
           $lines | Tee-Object -FilePath out/startseq.txt -Append
           if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          # A green job has to mean a window appeared. Until 8 Dec 2026 this step photographed twenty seconds and
+          # exited 0 whether or not anything opened, so "it passed" only meant the script ran to the end and a person
+          # had to read the frames to find out. The limit is 8 s, under the 10 s fallback that shows the window even
+          # when the page never painted: a run that only reached the fallback fails here instead of looking fine.
+          $firstWin = $lines | Where-Object { $_ -match 'window=[1-9][0-9]* title=''REDLINE''' } | Select-Object -First 1
+          $lastFrame = "out/frames/f{0:d3}.png" -f $i
+          if (-not $firstWin) {
+            "::error::no window titled REDLINE in $i frames over 20 s: the app started and no window appeared. Last frame: $lastFrame"
+            exit 1
+          }
+          $t0 = [double]($firstWin -replace '^([0-9.]+)s.*','$1')
+          "first REDLINE window at $([math]::Round($t0,2)) s" | Tee-Object -FilePath out/startseq.txt -Append
+          if ($t0 -gt 8) {
+            "::error::the REDLINE window took $([math]::Round($t0,2)) s to appear, over the 8 s limit. Last frame: $lastFrame"
+            exit 1
+          }
           '--- renderer.log ---' | Out-File -FilePath out/startseq.txt -Append
           if (Test-Path out/renderer.log) { Get-Content out/renderer.log | Out-File -FilePath out/startseq.txt -Append }
           if (Test-Path "$env:APPDATA\REDLINE\startup.log") { '--- startup.log ---' | Out-File -FilePath out/startseq.txt -Append; Get-Content "$env:APPDATA\REDLINE\startup.log" | Out-File -FilePath out/startseq.txt -Append }
