@@ -83,6 +83,14 @@ for n in ET.parse('out/perms/ui.xml').iter('node'):
 PY
  read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND id: $1" >> "$LOG"; return 1; fi
  adb shell input tap "$x" "$y" >>"$LOG" 2>&1 || echo "note: adb reported an error for the tap at $x,$y" >> "$LOG"; return 0; }
+# A tab tap, with one retry: the first tap can land while the screen is still settling after a system dialog closes.
+tap_tab(){ tap_text "$1" >/dev/null && return 0; sleep 1; tap_text "$1" >/dev/null; }
+# Every helper has to exist before the first line that calls one. tap_tab was defined below its first call on 8 Dec,
+# so "the Profiles tab could not be tapped" failed three runs in a row while the tab was on screen and working: bash
+# runs an undefined command as "command not found" and the branch reads it as a failed tap.
+for f in dump count_text has_text has_id shot front screen_texts tap_text tap_id tap_tab front_has; do
+  command -v "$f" >/dev/null || { echo "FAIL: helper $f is not defined before it is used" | tee -a "$LOG"; exit 9; }
+done
 # The emulator's own System UI can hang under software rendering, and its "isn't responding" dialog then sits over
 # everything, which is what the second run of this script photographed instead of the app. It is the emulator, not
 # the app: dismiss it and carry on, and say so in the notes rather than let it be read as a failure of the app.
@@ -288,7 +296,6 @@ if tap_tab "profiles" >/dev/null; then
   else fail "the Profiles tab has no profile editor: $(screen_texts)"; fi
 else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
 # A tab can sit off the right edge of a scrolling bar. Swipe the bar once and look again before calling it missing.
-tap_tab(){ tap_text "$1" >/dev/null && return 0; sleep 1; tap_text "$1" >/dev/null; }
 if tap_tab "games" >/dev/null; then
   sleep 2; dump
   front_has "group.aethon.overdrive" || fail "the Games tab tap did not stay in the app ($(front) / $(screen_texts))"
