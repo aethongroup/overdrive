@@ -21,11 +21,17 @@ jobs:
       # parent is writable.
       - name: Install-location check for the elevated helper task (PowerShell, fake ACLs)
         run: pwsh -NoProfile -File test/win/location-check.test.ps1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Build the Windows installer
         env:
           GH_TOKEN: ${{ github.token }}
           ALLOW_NO_PRESENTMON: ${{ vars.ALLOW_NO_PRESENTMON }}
         run: npm run dist:win
+      # The same dictionary inside the Windows package, read out of the archive rather than the repository.
+      - name: Every language the desktop asks for is in the Windows package
+        run: python3 tools/i18n/release-gate.py --surface desktop --asar dist/win-unpacked/resources/app.asar
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: dist/*.exe, if-no-files-found: error }
   linux:
@@ -57,6 +63,15 @@ jobs:
       - run: npm test
       - run: npm run dist:mac
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      # Both builds are packaged from the same files, and "the same files" is an assumption: each package is
+      # opened and measured on its own.
+      - name: Every language the desktop asks for is in both macOS packages
+        run: |
+          set -e
+          for a in dist/mac-arm64/REDLINE.app/Contents/Resources/app.asar dist/mac/REDLINE.app/Contents/Resources/app.asar; do
+            test -f "$a" || { echo "FAIL: no packaged app at $a"; exit 1; }
+            python3 tools/i18n/release-gate.py --surface desktop --asar "$a"
+          done
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: dist/*.dmg, if-no-files-found: error }
   web:

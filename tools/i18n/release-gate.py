@@ -90,21 +90,28 @@ def packs_android(apk):
 
 
 def asar_read(asar, member):
-    """Read one file out of an Electron asar archive without any tooling: the format is a size-prefixed
-    JSON header followed by the files at their recorded offsets."""
+    """Read one file out of an Electron asar archive without any tooling.
+
+    The layout is: a 4-byte constant, a 4-byte header size, then the JSON header padded to the recorded size,
+    then the file contents at the offsets the header records, measured from 8 + header size.
+    """
     with open(asar, "rb") as f:
-        head = f.read(16)
-        if len(head) < 16:
-            raise SystemExit("FAIL: %s is too small to be an asar archive" % asar)
-        _, header_size = struct.unpack("<II", head[:8])
-        f.seek(8)
-        header = json.loads(f.read(header_size).decode("utf-8"))
-        base = 8 + header_size
-        node = header["files"]
-        for part in member.split("/"):
-            node = node[part]
-        f.seek(base + int(node["offset"]))
-        return f.read(int(node["size"]))
+        blob = f.read()
+    if len(blob) < 16:
+        raise SystemExit("FAIL: %s is too small to be an asar archive" % asar)
+    marker, header_size = struct.unpack("<II", blob[:8])
+    if marker != 4:
+        raise SystemExit("FAIL: %s is not an asar archive (first field %d, expected 4)" % (asar, marker))
+    start = blob.index(b"{", 12)
+    header, _ = json.JSONDecoder().raw_decode(blob[start:].decode("utf-8", "replace"))
+    base = 8 + header_size
+    parts = member.split("/")
+    node = header["files"]
+    for part in parts[:-1]:
+        node = node[part]["files"]
+    entry = node[parts[-1]]
+    start_at = base + int(entry["offset"])
+    return blob[start_at:start_at + int(entry["size"])]
 
 
 def packs_desktop_file(path):
