@@ -183,8 +183,13 @@ jobs:
           set -e
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           cp REDLINE-android.apk unsigned.apk
+          # apksigner leaves the JAR signature out of an APK whose minSdkVersion is 24 or higher, even with
+          # --v1-signing-enabled true. Run 48040615854 is the proof: v1 false, v2 and v3 true, one signer, the
+          # existing certificate. Telling it the signature has to verify from Android 6 makes it write v1 too.
+          # The app's own minSdk stays 26 - this decides which schemes the file carries, nothing else.
           "$BT/apksigner" sign --ks "$KEYSTORE_PATH" --ks-key-alias overdrive \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
+            --min-sdk-version 23 \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out REDLINE-android.apk unsigned.apk
           rm -f unsigned.apk
@@ -194,13 +199,21 @@ jobs:
         run: |
           set -e
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" version
+          "$BT/aapt" dump badging REDLINE-android.apk | grep -E '^(package|sdkVersion|targetSdkVersion)' || true
+          echo "--- every permission the file itself declares"
+          "$BT/aapt" dump permissions REDLINE-android.apk || true
           "$BT/apksigner" verify --print-certs -v REDLINE-android.apk | tee /tmp/sig.txt
+          # v1 is only read by Android versions below 7, so apksigner reports it for the range where it counts:
+          # on a minSdk 26 APK the default run above says v1 false whether or not the signature is there. The second
+          # read asks for the range that includes it, and the assertions below use that one.
+          "$BT/apksigner" verify --min-sdk-version 23 --print-certs -v REDLINE-android.apk | tee /tmp/sig23.txt
           for s in "v1 scheme (JAR signing): true" "v2 scheme (APK Signature Scheme v2): true" "v3 scheme (APK Signature Scheme v3): true"; do
-            grep -qF "$s" /tmp/sig.txt || { echo "::error::the APK is missing the $s"; exit 1; }
+            grep -qF "$s" /tmp/sig23.txt || { echo "::error::the APK is missing the $s"; exit 1; }
           done
-          signers=$(grep -o 'Signer #[0-9]*' /tmp/sig.txt | sort -u | wc -l)
+          signers=$(grep -o 'Signer #[0-9]*' /tmp/sig23.txt | sort -u | wc -l)
           test "$signers" -eq 1 || { echo "::error::the APK has $signers signers, expected one"; exit 1; }
-          grep -qi 'CN=OVERDRIVE' /tmp/sig.txt || { echo "::error::the signing certificate is not the one already installed"; exit 1; }
+          grep -qi 'CN=OVERDRIVE' /tmp/sig23.txt || { echo "::error::the signing certificate is not the one already installed"; exit 1; }
       - name: Every language the app asks for is in the APK
         run: python3 tools/i18n/release-gate.py --surface android --apk REDLINE-android.apk
       - name: The update must not lose a permission the installed app has

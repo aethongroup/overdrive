@@ -36,6 +36,20 @@ PY
 }
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; }
 front(){ adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r'; }
+# The window name alone does not say whether the app was hidden behind one of the system's dialogs, which is what
+# lost the Front app step on 8 Dec: its taps went to a notification dialog and the row was never on screen. Print
+# what is actually there when something is missing.
+screen_texts(){ dump; python3 - <<'PY' 2>/dev/null
+import xml.etree.ElementTree as ET
+try: nodes=list(ET.parse('out/perms/ui.xml').iter('node'))
+except Exception: raise SystemExit
+seen=[]
+for n in nodes:
+    t=(n.get('text') or '').strip()
+    if t and t not in seen: seen.append(t)
+print(' | '.join(seen[:10]))
+PY
+}
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
 import sys,re,xml.etree.ElementTree as ET
 t=sys.argv[1].lower()
@@ -76,6 +90,14 @@ answer_allow(){ # answer_allow <adb command that grants it> <label>
   sleep 2
 }
 
+# A dialog from an earlier step keeps the focus and hides the app from the dumps, so answer whatever is still asking
+# before a step judges what is in front. Only the very first open is meant to raise the notification dialog.
+settle(){ anr_guard; dump
+  if has_text "send you notifications"; then
+    answer_allow "adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS" "notification dialog, raised again by a later step"
+  fi
+}
+
 # Wait for one of the system's own screens. Two ways to recognise it, because the emulator image does not always put
 # the screen's title in the view hierarchy: the focused window's activity name, or a phrase on it. A screen that did
 # open but was judged by the wrong evidence is the failure mode this avoids - the second run failed the overlay step
@@ -86,7 +108,7 @@ wait_screen(){ local win="$1" text="$2" secs="${3:-30}" label="${4:-$1}"
     dump; if has_text "$text"; then note "seen: $label (text)"; return 0; fi
     sleep 0.5
   done
-  fail "$label never appeared within ${secs}s (screen: $(front))"; return 1; }
+  fail "$label never appeared within ${secs}s (screen: $(front)) (on screen: $(screen_texts))"; return 1; }
 front_has(){ case "$(front)" in *"$1"*) return 0;; esac; return 1; }
 
 # Wait for a phrase to be on screen. The system's own screens and dialogs are what we are waiting for, so this polls
@@ -94,8 +116,10 @@ front_has(){ case "$(front)" in *"$1"*) return 0;; esac; return 1; }
 wait_text(){ local t="$1" secs="${2:-15}" label="${3:-$1}"
   for i in $(seq 1 $((secs*2))); do dump; if has_text "$t"; then note "seen: $label"; return 0; fi; sleep 0.5; done
   fail "$label never appeared within ${secs}s (screen: $(front))"; return 1; }
-revoke_all(){ adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-  adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1
+# The notification permission is not part of this: revoking it here made every later relaunch raise its dialog again,
+# which is how the Front app step ended up tapping a dialog instead of the readings.
+revoke_notifications(){ adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; }
+revoke_all(){ adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1
   adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
   adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; }
 relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; }
@@ -106,6 +130,7 @@ battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi 
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
 revoke_all
+revoke_notifications
 adb shell pm clear $PKG >/dev/null
 # Hiding the bars makes Android show a one-time "you are in fullscreen, swipe to exit" bubble, and it holds the focus
 # until it is dismissed, which hid the app from the dumps in the third run. Marking it seen is test setup, not a
@@ -160,7 +185,7 @@ if has_text "[off] allow"; then fail "the app is showing its permission rows aft
 note "focus after the chain: $(front)"
 
 # ---- 5. the action that needs a permission asks for it: Show overlay ----
-revoke_all; relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the overlay step"
+revoke_all; relaunch; sleep 6; settle; focus_app || fail "the app was not in front for the overlay step ($(front) / $(screen_texts))"
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
 if wait_screen "OverlaySettingsActivity" "display over other apps" 25 "the display-over-apps screen, raised by the Show overlay button"; then
@@ -171,8 +196,9 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # ---- 6. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
-relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the front-app step"
+relaunch; sleep 6; settle; focus_app || fail "the app was not in front for the front-app step ($(front) / $(screen_texts))"
 if ! tap_text "front app" >/dev/null; then
+  note "the Front app row was not on screen: $(front) / $(screen_texts)"
   anr_guard; focus_app >/dev/null; sleep 2; tap_text "front app" >/dev/null || fail "the Front app row could not be found on the monitor"
 fi
 sleep 3
