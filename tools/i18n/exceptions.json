@@ -2,20 +2,6 @@
  "note": "Every entry is a deliberate, dated gap. The gate fails on any gap that is not listed here.",
  "exceptions": [
   {
-   "surface": "web",
-   "lang": "*",
-   "key": "Android (phone)",
-   "reason": "added to the English table and not yet translated in 96 of 97 languages",
-   "added": "2026-12-07"
-  },
-  {
-   "surface": "web",
-   "lang": "*",
-   "key": "APK package",
-   "reason": "added to the English table and not yet translated in 96 of 97 languages",
-   "added": "2026-12-07"
-  },
-  {
    "surface": "android",
    "lang": "mt",
    "key": "Settings",
@@ -4504,6 +4490,48 @@
    "reason": "both engines returned the English unchanged; left in English and recorded as a named gap",
    "added": "2026-12-08",
    "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ko",
+   "key": "Android (phone)",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "web",
+   "lang": "la",
+   "key": "Android (phone)",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "web",
+   "lang": "sn",
+   "key": "Android (phone)",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "web",
+   "lang": "la",
+   "key": "APK package",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "web",
+   "lang": "sn",
+   "key": "APK package",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
+  },
+  {
+   "surface": "web",
+   "lang": "tl",
+   "key": "APK package",
+   "reason": "the machine translator returns the English for it and no sourced word was found; named gap",
+   "added": "2026-12-08"
   }
  ]
 }

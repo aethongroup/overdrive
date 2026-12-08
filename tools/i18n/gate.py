@@ -108,11 +108,19 @@ def main():
     if total_ident > base.get("identical_total", total_ident):
         grew.append(f"identical total {total_ident} is above the recorded ceiling {base['identical_total']}")
 
+    # An exception is a dated promise that a gap is deliberate. Two ways it stops being true: it no longer covers
+    # a gap (the string was translated, or the key was removed), or it was written without the date and the reason
+    # that make it a promise. Both fail here, because an allow-list nobody re-tests becomes permission.
+    undated = [e for e in exc
+               if not str(e.get("reason") or "").strip()
+               or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(e.get("added") or ""))]
+    for e in undated:
+        failures.append(f"exception without a reason and a date: {e.get('surface')} {e.get('lang')} "
+                        f"{str(e.get('key'))[:50]!r}")
     stale = [e for e in exc if id(e) not in used]
-    if stale:
-        print(f"note: {len(stale)} recorded exception(s) no longer cover a gap; remove them when convenient:")
-        for e in stale[:5]:
-            print(f"   {e['surface']} {e['lang']} {e['key'][:50]!r}")
+    for e in stale:
+        failures.append(f"exception no longer covers a gap, so remove it: {e['surface']} {e['lang']} "
+                        f"{e['key'][:60]!r} (written {e.get('added')}: {str(e.get('reason'))[:60]})")
 
     if args.verbose:
         print(f"keys: " + ", ".join(f"{s} {len(d['keys'])}" for s, d in src.items()))

@@ -6,7 +6,7 @@
  ".dmg package": ".dmg 패키지",
  "58 overlay styles": "58가지 오버레이 스타일",
  "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "시스템이 보고할 수 없는 값은 \"해당 사항 없음\"으로 표시되며 추측이 아닙니다. GPU 팬 제어는 지원되지 않습니다. 설치 프로그램은 코드 서명되지 않습니다. Windows SmartScreen는 경고할 수 있습니다(\"추가 정보\"를 누른 다음 \"어쨌든 실행\"). macOS에서는 앱을 마우스 오른쪽 버튼으로 클릭하고 처음으로 열기를 선택합니다. 게임별 FPS는 모든 GPU에서 테스트되지 않았습니다.",
- "APK package": "APK package",
+ "APK package": "APK 패키지",
  "All releases": "모든 릴리스",
  "Android": "기계적 인조 인간",
  "Android (phone)": "Android (phone)",
