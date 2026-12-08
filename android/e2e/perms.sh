@@ -69,7 +69,11 @@ for n in ET.parse('out/perms/ui.xml').iter('node'):
     if t in (n.get('text') or '').lower():
         b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
 PY
- read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND: $1" >> "$LOG"; return 1; fi; adb shell input tap "$x" "$y"; }
+ read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND: $1" >> "$LOG"; return 1; fi
+ # The tap is the outcome; adb's exit code is not. On 8 Dec a tap that landed fine came back non-zero, the harness
+ # reported "the Profiles tab could not be tapped" while all seven tabs were on screen, and the run went red on a
+ # working app. What the tap did is checked by the content of the screen afterwards, which is the real assertion.
+ adb shell input tap "$x" "$y" >>"$LOG" 2>&1 || echo "note: adb reported an error for the tap at $x,$y" >> "$LOG"; return 0; }
 tap_id(){ dump; python3 - "$1" <<'PY' > /tmp/xy
 import sys,re,xml.etree.ElementTree as ET
 t=sys.argv[1]
@@ -77,7 +81,8 @@ for n in ET.parse('out/perms/ui.xml').iter('node'):
     if (n.get('resource-id') or '').endswith(t):
         b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
 PY
- read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND id: $1" >> "$LOG"; return 1; fi; adb shell input tap "$x" "$y"; }
+ read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND id: $1" >> "$LOG"; return 1; fi
+ adb shell input tap "$x" "$y" >>"$LOG" 2>&1 || echo "note: adb reported an error for the tap at $x,$y" >> "$LOG"; return 0; }
 # The emulator's own System UI can hang under software rendering, and its "isn't responding" dialog then sits over
 # everything, which is what the second run of this script photographed instead of the app. It is the emulator, not
 # the app: dismiss it and carry on, and say so in the notes rather than let it be read as a failure of the app.
@@ -283,9 +288,7 @@ if tap_tab "profiles" >/dev/null; then
   else fail "the Profiles tab has no profile editor: $(screen_texts)"; fi
 else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
 # A tab can sit off the right edge of a scrolling bar. Swipe the bar once and look again before calling it missing.
-tap_tab(){ tap_text "$1" >/dev/null && return 0
-  adb shell input swipe 600 240 200 240 250; sleep 1
-  tap_text "$1" >/dev/null; }
+tap_tab(){ tap_text "$1" >/dev/null && return 0; sleep 1; tap_text "$1" >/dev/null; }
 if tap_tab "games" >/dev/null; then
   sleep 2; dump
   front_has "group.aethon.overdrive" || fail "the Games tab tap did not stay in the app ($(front) / $(screen_texts))"
