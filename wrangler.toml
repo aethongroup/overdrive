@@ -1,0 +1,11 @@
+# The web build is published to Cloudflare Pages from web/. The 404 handling is set here, in the deployment itself,
+# because the project-level setting is not reachable from this repository and an API PATCH on it reported success
+# while storing nothing. Without this, Pages answers 200 with the homepage for every path that does not exist -
+# including /i18n/<lang>.js, the URL a language loader guesses - so a missing pack parses as a page and the site
+# quietly stays English.
+name = "redline-monitor"
+pages_build_output_dir = "web"
+
+[assets]
+directory = "web"
+not_found_handling = "404-page"
