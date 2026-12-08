@@ -20,6 +20,16 @@ fail(){ echo "FAIL: $1 | screen: $(front) | on screen: $(screen_texts)" | tee -a
 note_only(){ echo "note: $1" | tee -a "$LOG"; echo "$1" >> "$NOTES"; }
 
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+count_text(){ dump; python3 - "${1}" <<'PY'
+import sys,xml.etree.ElementTree as ET
+t=sys.argv[1].lower(); n=0
+try: nodes=list(ET.parse('out/perms/ui.xml').iter('node'))
+except Exception: print(0); raise SystemExit
+for x in nodes:
+    if t in (x.get('text') or '').lower(): n += 1
+print(n)
+PY
+}
 has_text(){ python3 - "$1" <<'PY'
 import sys,xml.etree.ElementTree as ET
 t=sys.argv[1].lower()
@@ -194,6 +204,17 @@ sleep 3; shot 05-after-chain
 dump
 if has_text "battery" && has_text "processor"; then note "the app is on its readings after the chain"; else fail "the app did not come back to its readings after the chain"; fi
 if has_text "[off] allow"; then fail "the app is showing its permission rows after the chain"; fi
+# A row whose value is an apology is not a reading: Android gives no app the phone's CPU load or per-core clocks, so
+# those rows are gone and the panel says it once. This fails if either comes back.
+if has_text "cpu load" || has_text "cpu clock"; then
+  fail "the monitor still shows a CPU load or clock row, which Android gives no app: $(screen_texts)"
+fi
+apologies=$(count_text "hidden by android")
+if [ "${apologies:-0}" -gt 1 ]; then
+  fail "the monitor repeats the platform's limit ${apologies} times instead of saying it once: $(screen_texts)"
+elif [ "${apologies:-0}" -eq 1 ]; then
+  note "the processor panel states the platform's limit once, at its foot"
+fi
 note "focus after the chain: $(front)"
 
 # ---- 5. the action that needs a permission asks for it: Show overlay ----

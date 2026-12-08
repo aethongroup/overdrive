@@ -55,6 +55,8 @@ class MainActivity : Activity() {
     private val h = Handler(Looper.getMainLooper())
     private var benching = false
     private val vals = LinkedHashMap<String, TextView>()
+    private val rowViews = LinkedHashMap<String, View>()
+    private val notedPanels = HashSet<LinearLayout>()
     private val gauges = HashMap<String, GaugeView>()
     private val BG = Color.parseColor("#0E0E10"); private val CARD = Color.parseColor("#17171A"); private val RED = Color.parseColor("#FF3B30")
     private val ORANGE = Color.parseColor("#FF8A1F"); private val MUTE = Color.parseColor("#A39A94"); private val HOT = Color.parseColor("#FFE9DC")
@@ -88,6 +90,28 @@ class MainActivity : Activity() {
         val t = TextView(this); t.text = "// " + tr(text).uppercase(); mono(t, 11f, ORANGE, true); t.letterSpacing = 0.12f; t.setPadding(0, 0, 0, dp(4)); c.addView(t)
     }
 
+    /** Android gives no app the phone's CPU load or its per-core clocks, so those two rows can only ever say so. A row
+     *  whose value is an apology is not a reading: take it out of the panel and say the fact once, quietly, at the
+     *  foot of that panel. The words are the string the app already ships for this exact fact, so every language the
+     *  app carries has them; nothing new is invented here. */
+    private fun dropHidden(vararg names: String) {
+        val hidden = tr("Hidden by Android")
+        val panels = LinkedHashSet<LinearLayout>()
+        for (n in names) {
+            val v = vals[n] ?: continue
+            if (v.text?.toString() != hidden) continue
+            val row = v.parent as? LinearLayout ?: continue
+            val panel = row.parent as? LinearLayout ?: continue
+            panel.removeView(row); panels.add(panel)
+        }
+        for (panel in panels) {
+            if (!notedPanels.add(panel)) continue
+            val note = TextView(this); note.text = hidden
+            mono(note, 10f, MUTE); note.setPadding(0, dp(8), 0, 0)
+            panel.addView(note)
+        }
+    }
+
     private fun card(title: String, vararg rows: String): LinearLayout {
         val c = panel(); title(c, title)
         for (r in rows) {
@@ -98,7 +122,7 @@ class MainActivity : Activity() {
             // A reading that needs a permission asks for it when its row is touched: the row is the action, not a
             // line of text beside it. Set in rowClicks by whoever builds the tab.
             rowClicks[r]?.let { act -> row.isClickable = true; row.setOnClickListener { act() } }
-            c.addView(row); vals[r] = v
+            c.addView(row); vals[r] = v; rowViews[r] = row
         }
         return c
     }
@@ -669,6 +693,7 @@ class MainActivity : Activity() {
             set("Time to full", if (!r.charging) tr("Not charging") else if (r.chargeMin != null) "${r.chargeMin} " + tr("min") else tr("Calculating"))
             set("Chip", r.soc.ifEmpty { na }); set("CPU cores", r.cores.toString())
             set("CPU load", if (r.cpuPct != null) "${r.cpuPct}%" else tr("Hidden by Android")); set("CPU clock", if (r.cpuMhz != null) "${r.cpuMhz} MHz" else tr("Hidden by Android"))
+            dropHidden("CPU load", "CPU clock")
             set("Thermal state", r.thermal?.let { tr(it) } ?: na); set("Thermal load", if (r.headroomPct != null) "${r.headroomPct}% " + tr("of throttle limit") else na)
             set("RAM used", "${r.ramUsedMb} / ${r.ramTotalMb} MB"); set("Storage used", String.format(java.util.Locale.US, "%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb))
             set("Connection", tr(r.netType)); set("Link speed", if (r.linkMbps != null) "${r.linkMbps} Mbps" else na)

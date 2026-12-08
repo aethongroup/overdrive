@@ -1,6 +1,10 @@
 ## 0.8.40 - fewer permissions, the same signature, one fewer warning
 
 ### Changed
+- **The processor panel stops printing "Hidden by Android" as if it were a reading.** Android gives no app the
+  phone's CPU load or its per-core clocks, so those two rows are gone instead of repeating the platform's refusal
+  twice in the first panel a person sees, and the panel says the limit once, quietly, at its foot. Chip, cores and the
+  thermal readings, which Android does report, stay where they were.
 - **The overlay asks for its permission when you turn the overlay on.** It is no longer part of what the first open
   asks for. The first open now asks for notifications, then usage access, and stops; the display-over-apps screen
   appears when you switch the overlay on, which is the first moment that permission means anything.
