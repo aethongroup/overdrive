@@ -14,9 +14,25 @@ jobs:
     # Refuses a release build before it spends the rest of the month's minutes. On a plain push it only reports.
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: { actions: read, contents: read }   # reading the run list needs actions: read
+    permissions: { actions: write, contents: read }  # the run list and the artifact prune both need actions: read
     steps:
       - uses: actions/checkout@v4
+      # Artifact storage on the free plan is small next to this product: one run builds a Windows installer, a Linux
+      # AppImage and deb, two macOS dmgs and an APK. Once it fills, every upload fails with "Artifact storage quota
+      # has been hit" and no release can be published (run 48039639797). Keeping the newest five artifacts leaves
+      # room for the run that is starting.
+      - name: Free artifact storage before the build
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+          | python3 -c "import json,sys; a=sorted(json.load(sys.stdin).get('artifacts',[]),key=lambda x:x['created_at'],reverse=True); print(chr(10).join(str(x['id']) for x in a[5:]))" \
+          | while read -r id; do
+              [ -n "$id" ] || continue
+              curl -sS -o /dev/null -X DELETE -H "Authorization: Bearer $GH_TOKEN" \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            done
       - name: Actions minutes left
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -80,6 +96,7 @@ jobs:
           REDLINE_DOTS_SHOT_DIR="$RUNNER_TEMP/dots" bash tools/release/dots-audit.sh "$BIN"
       - name: Keep the window-control screenshots
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with: { name: dots-shots, path: '${{ runner.temp }}/dots', if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
@@ -155,6 +172,22 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - run: cp android/app/build/outputs/apk/release/*.apk REDLINE-android.apk
+      # AGP 8.5 signed with v2 and v3 and left v1 off even with enableV1Signing = true (measured in run 48039639797:
+      # "Verified using v1 scheme (JAR signing): false"). Signing here states exactly which schemes are wanted, with
+      # the same key and alias, and the step below proves all three out of the finished file.
+      - name: Sign the APK with v1, v2 and v3, with the existing key
+        if: env.KEYSTORE_PATH != ''
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp REDLINE-android.apk unsigned.apk
+          "$BT/apksigner" sign --ks "$KEYSTORE_PATH" --ks-key-alias overdrive \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out REDLINE-android.apk unsigned.apk
+          rm -f unsigned.apk
       # What a phone's package verifier sees, read out of the APK: one signer, the certificate already installed on
       # people's phones, and all three signature schemes. v2 alone was what shipped until 0.8.40.
       - name: The APK is signed with the existing key, with v1, v2 and v3
