@@ -60,6 +60,8 @@ class MainActivity : Activity() {
     private val ORANGE = Color.parseColor("#FF8A1F"); private val MUTE = Color.parseColor("#A39A94"); private val HOT = Color.parseColor("#FFE9DC")
     private val MONO = Typeface.MONOSPACE
     private val permButtons = HashMap<String, Button>()
+    /** Rows that do something when they are touched, keyed by the row's own label. */
+    private val rowClicks = HashMap<String, () -> Unit>()
     // The last insets line logged, so an unchanged state is not logged twice: one line per distinct state, and
     // rotation is what makes a second one. The shape is fixed because the shared gate asserts it.
     private var lastInsetsLine = ""
@@ -93,6 +95,9 @@ class MainActivity : Activity() {
             val l = TextView(this); l.text = tr(r).uppercase(); mono(l, 12f, MUTE)
             val v = TextView(this); v.text = "..."; mono(v, 13f, HOT, true); v.gravity = Gravity.END
             row.addView(l, LinearLayout.LayoutParams(0, -2, 1f)); row.addView(v, LinearLayout.LayoutParams(0, -2, 1.2f))
+            // A reading that needs a permission asks for it when its row is touched: the row is the action, not a
+            // line of text beside it. Set in rowClicks by whoever builds the tab.
+            rowClicks[r]?.let { act -> row.isClickable = true; row.setOnClickListener { act() } }
             c.addView(row); vals[r] = v
         }
         return c
@@ -290,6 +295,9 @@ class MainActivity : Activity() {
         // screen comes up in it rather than half in one language and half in the other.
         prefs().getString("lang", "")?.takeIf { it.isNotEmpty() }?.let { Tr.override(it) }
         Monitor.attach(this)   // one sampler for the whole app; a screen subscribes to it instead of owning it
+        // The moment of need for usage access, set before the monitor is built so the row arrives clickable: touching
+        // the Front app reading raises Android's own screen for the permission that reading needs.
+        rowClicks["Front app"] = { if (!usageGranted()) ask("usage") }
         window.statusBarColor = BG; window.navigationBarColor = BG
         // The shell: a header, the tab bar, and one content area that swaps destinations. The order comes from
         // Tabs.ORDER and nowhere else, so the phone and the desktop cannot drift apart: test/tab-order.py fails the
@@ -472,9 +480,6 @@ class MainActivity : Activity() {
             root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
             root.addView(card("Display", "Refresh rate", "Resolution"))
             root.addView(card("Foreground app", "Front app"))
-            // The moment of need for usage access: the row that needs the permission asks for it when it is touched,
-            // with Android's own screen, instead of printing that it needs something.
-            vals["Front app"]?.setOnClickListener { if (!usageGranted()) ask("usage") }
         }
         "ctl" -> tabScroll { root ->
             val c = panel(); title(c, "What this phone reports"); root.addView(c)
