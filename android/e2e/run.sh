@@ -94,7 +94,11 @@ seek "Hide overlay"; tap_text "Hide overlay"; sleep 3; adb shell input keyevent 
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count-after.txt
 
 
-# ---- permission flows: grant, deny, retry, ON/OFF text ----
+# ---- permission rows: ON when the permission is on, OFF when it is off ----
+# The first-open prompts themselves are measured in android/e2e/perms.sh, which drives a fresh install and asserts
+# each system request appears by itself. What is left for this script is the rows: they must read the truth about
+# the four permissions the app actually has, and they must not list permissions the manifest no longer declares.
+# Everything is granted through adb here on purpose, so no system dialog stands between the checks and the rows.
 PN=0; PERMLOG=$OUT/permission-result.txt; : > $PERMLOG
 relaunch(){ adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4; }
 to_perms(){ T="$1"; for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1800 100; done
@@ -113,49 +117,34 @@ for n in ET.parse('out/ui.xml').iter('node'):
         b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
 PY
  read x y < /tmp/xy; [ -n "$x" ] && adb shell input tap $x $y || echo "NOT FOUND id $1" >> $PERMLOG; }
-# notifications: first launch asks by itself -> deny -> OFF -> retry -> allow -> ON
-adb shell pm clear $PKG >/dev/null; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; shot perm-01-notif-dialog
-tap_id permission_deny_button; sleep 2; shot perm-02-notif-denied
-expect "[OFF] ALLOW NOTIFICATIONS" "notifications denied shows OFF"
-to_perms "Allow notifications"; tap_text "Allow notifications"; sleep 2; shot perm-03-notif-retry-dialog
-tap_id permission_allow_button; sleep 2; shot perm-04-notif-allowed
-expect "[ON]  NOTIFICATIONS ALLOWED" "notifications retry+allow shows ON"
-# overlay: deny -> OFF, button opens the Settings screen, allow -> ON
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny; relaunch; shot perm-05-overlay-off
-expect "[OFF] ALLOW DISPLAY OVER APPS" "overlay denied shows OFF"
-to_perms "Allow display over apps"; tap_text "Allow display over apps"; sleep 3; shot perm-06-overlay-settings
-adb shell dumpsys window | grep -ciE "SubSettings|ManageAppOverlay|AppInfo|Settings" > $OUT/overlay-settings-open.txt
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; adb shell am force-stop com.android.settings; relaunch; shot perm-07-overlay-on
-expect "[ON]  DISPLAY OVER APPS ALLOWED" "overlay allowed shows ON"
-# battery
-adb shell cmd deviceidle whitelist -$PKG >/dev/null; relaunch; shot perm-08-battery-off
-expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
-to_perms "Keep alive"; tap_text "Keep alive"; sleep 3; shot perm-09-battery-dialog
-adb shell cmd deviceidle whitelist +$PKG >/dev/null; adb shell input keyevent KEYCODE_BACK; relaunch; shot perm-10-battery-on
+# everything on
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
+relaunch; to_perms "Allow notifications"
+expect "[ON]  NOTIFICATIONS ALLOWED" "notifications granted shows ON"
+expect "[ON]  DISPLAY OVER APPS ALLOWED" "overlay granted shows ON"
 expect "[ON]  BATTERY OPTIMISATION OFF" "battery whitelisted shows ON"
-# usage access
-adb shell appops set $PKG GET_USAGE_STATS deny; relaunch; shot perm-11-usage-off
+expect "[ON]  USAGE ACCESS ALLOWED" "usage granted shows ON"
+# one off at a time, and back on
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1; relaunch
+expect "[OFF] ALLOW DISPLAY OVER APPS" "overlay denied shows OFF"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1; relaunch
+adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1; relaunch
 expect "[OFF] ALLOW USAGE ACCESS" "usage denied shows OFF"
-to_perms "Allow usage access"; tap_text "Allow usage access"; sleep 3; shot perm-12-usage-settings
-adb shell appops set $PKG GET_USAGE_STATS allow; adb shell am force-stop com.android.settings; relaunch; shot perm-13-usage-on
-expect "[ON]  USAGE ACCESS ALLOWED" "usage allowed shows ON"
-# ---- every other permission row: present, shows OFF, runtime ones open the real Android dialog, special ones open Settings ----
-adb shell pm clear $PKG >/dev/null; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; tap_id permission_deny_button; sleep 1
-for row in "notification access" "all files access" "photos, videos and audio" "camera" "microphone" "location" "contacts" "calendar" "phone state" "SMS" "nearby Bluetooth" "nearby Wi-Fi" "modify system settings" "Do Not Disturb access" "exact alarms" "install unknown apps" "default home app"; do
-  to_perms "$row"; shot perm-row-$(echo $row | tr ' ,' '__'); dump
-  if grep -qiF -- "$row" $OUT/ui.xml; then echo "PASS row present: $row" >> $PERMLOG; else echo "FAIL row missing: $row" >> $PERMLOG; echo "perm-row:$row" >> $OUT/problems.txt; fi
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1; relaunch
+adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; relaunch
+expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1; relaunch
+# the rows the app no longer has must not come back
+for row in "camera" "microphone" "location" "contacts" "calendar" "all files access" "install unknown apps" "notification access"; do
+  to_perms "$row"; dump
+  if grep -qiF -- "$row" $OUT/ui.xml; then echo "FAIL row came back: $row" >> $PERMLOG; echo "perm-row-back:$row" >> $OUT/problems.txt; else echo "PASS row gone: $row" >> $PERMLOG; fi
 done
-for row in "Allow camera" "Allow microphone" "Allow location" "Allow contacts" "Allow calendar"; do
-  to_perms "$row"; tap_text "$row"; sleep 2; shot perm-dialog-$(echo $row | tr ' ' '_'); dump
-  if grep -q "permission_deny_button" $OUT/ui.xml; then echo "PASS dialog opens: $row" >> $PERMLOG; tap_id permission_deny_button; sleep 1; else echo "FAIL no dialog: $row" >> $PERMLOG; echo "perm-dialog:$row" >> $OUT/problems.txt; fi
-done
-adb shell pm grant $PKG android.permission.CAMERA; relaunch; to_perms "camera allowed"; dump
-if grep -qiF "[ON]  CAMERA ALLOWED" $OUT/ui.xml; then echo "PASS camera granted shows ON" >> $PERMLOG; else echo "FAIL camera granted shows ON" >> $PERMLOG; echo "perm:cameraON" >> $OUT/problems.txt; fi
-to_perms "Allow all files access"; tap_text "Allow all files access"; sleep 3; shot perm-allfiles-settings
-adb shell dumpsys window | grep -ciE "Settings" > $OUT/allfiles-settings-open.txt; adb shell input keyevent KEYCODE_BACK; sleep 1
 to_perms "default home app"; tap_text "default home app"; sleep 3; shot perm-home-role; adb shell input keyevent KEYCODE_BACK; sleep 1
 cat $PERMLOG
-adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 
 # launcher icon check: home screen and app drawer
 adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell input swipe 540 1900 540 400 300; sleep 2; shot launcher-drawer

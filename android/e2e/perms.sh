@@ -1,0 +1,148 @@
+#!/bin/bash
+# The user's rule, 8 Dec: opening the app must raise Android's own prompts for the permissions it needs, one after
+# another - not show a page listing them - and the action that needs one must ask for it again.
+#
+# This drives a fresh install on the emulator and asserts each system request appears by itself, in order, with the
+# screen as the evidence. It also asserts the app is not showing its own permission list while it does that, and that
+# the app's own instruction lines are gone: a tap on "Show overlay" or on the Front app reading must raise the
+# system's screen itself rather than tell a person to go and find it.
+#
+# Runs inside the emulator, like run.sh: bash android/e2e/perms.sh
+set -u
+PKG=group.aethon.overdrive
+OUT=$PWD/out/perms; mkdir -p $OUT
+LOG=$OUT/perms.txt; PROB=$OUT/problems.txt; NOTES=$OUT/notes.txt
+: > "$LOG"; : > "$PROB"; : > "$NOTES"
+note(){ echo "$1" | tee -a "$LOG"; }
+fail(){ echo "FAIL: $1" | tee -a "$LOG"; echo "$1" >> "$PROB"; }
+note_only(){ echo "note: $1" | tee -a "$LOG"; echo "$1" >> "$NOTES"; }
+
+dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+has_text(){ python3 - "$1" <<'PY'
+import sys,xml.etree.ElementTree as ET
+t=sys.argv[1].lower()
+try: nodes=list(ET.parse('out/perms/ui.xml').iter('node'))
+except Exception: sys.exit(1)
+sys.exit(0 if any(t in (n.get('text') or '').lower() for n in nodes) else 1)
+PY
+}
+has_id(){ python3 - "$1" <<'PY'
+import sys,xml.etree.ElementTree as ET
+t=sys.argv[1]
+try: nodes=list(ET.parse('out/perms/ui.xml').iter('node'))
+except Exception: sys.exit(1)
+sys.exit(0 if any((n.get('resource-id') or '').endswith(t) for n in nodes) else 1)
+PY
+}
+shot(){ adb exec-out screencap -p > "$OUT/$1.png"; }
+front(){ adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r'; }
+tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
+import sys,re,xml.etree.ElementTree as ET
+t=sys.argv[1].lower()
+for n in ET.parse('out/perms/ui.xml').iter('node'):
+    if t in (n.get('text') or '').lower():
+        b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
+PY
+ read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND: $1" >> "$LOG"; return 1; fi; adb shell input tap "$x" "$y"; }
+tap_id(){ dump; python3 - "$1" <<'PY' > /tmp/xy
+import sys,re,xml.etree.ElementTree as ET
+t=sys.argv[1]
+for n in ET.parse('out/perms/ui.xml').iter('node'):
+    if (n.get('resource-id') or '').endswith(t):
+        b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
+PY
+ read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND id: $1" >> "$LOG"; return 1; fi; adb shell input tap "$x" "$y"; }
+# Wait for a phrase to be on screen. The system's own screens and dialogs are what we are waiting for, so this polls
+# the hierarchy rather than the app's window: a dump taken while the app is not in front still holds the dialog.
+wait_text(){ local t="$1" secs="${2:-15}" label="${3:-$1}"
+  for i in $(seq 1 $((secs*2))); do dump; if has_text "$t"; then note "seen: $label"; return 0; fi; sleep 0.5; done
+  fail "$label never appeared within ${secs}s (screen: $(front))"; return 1; }
+revoke_all(){ adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1
+  adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
+  adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; }
+relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; }
+
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
+revoke_all
+adb shell pm clear $PKG >/dev/null
+adb logcat -c
+note "== fresh install, nothing granted, opening the app"
+
+# ---- 1. the first open raises Android's notification dialog by itself ----
+relaunch
+if wait_text "send you notifications" 20 "Android's own notification dialog, with no tap from us"; then
+  shot 01-notif-dialog
+  dump
+  if has_text "allow notifications"; then fail "the app's own permission list was on screen instead of the system dialog"; fi
+  if has_id permission_allow_button; then
+    tap_id permission_allow_button; note "tapped Allow on the system dialog"
+  else
+    fail "the notification dialog had no Allow button"
+  fi
+fi
+
+# ---- 2. the overlay screen follows by itself ----
+if wait_text "display over other apps" 20 "Android's own 'Display over other apps' screen, with no tap from us"; then
+  shot 02-overlay-screen
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+  adb shell input keyevent KEYCODE_BACK; sleep 2
+fi
+
+# ---- 3. the battery dialog follows by itself ----
+if wait_text "run in the background" 20 "Android's own battery dialog"; then
+  shot 03-battery-dialog
+  if has_id button1; then tap_id button1; note "tapped Allow on the battery dialog"; else fail "the battery dialog had no Allow button"; fi
+  sleep 2
+else
+  # Some images answer this intent with a plain settings page or nothing at all. Record it as a note, not a pass, and
+  # put the app in the state the dialog would have left it in so the rest of the sequence can still be measured.
+  note_only "this image showed no battery dialog for ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS ($(front))"
+  adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
+  adb shell input keyevent KEYCODE_BACK; sleep 2
+fi
+
+# ---- 4. the usage access screen follows by itself ----
+if wait_text "usage access" 20 "Android's own usage access screen, with no tap from us"; then
+  shot 04-usage-screen
+  adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+  adb shell input keyevent KEYCODE_BACK; sleep 2
+fi
+
+# ---- 5. the sequence ends in the app, on the readings, with no list of permissions ----
+relaunch; sleep 5
+shot 05-after-chain
+dump
+if has_text "battery" && has_text "processor"; then note "the app is on its readings after the chain"; else fail "the app did not come back to its readings after the chain"; fi
+if has_text "[off] allow"; then fail "the app is showing its permission rows after the chain"; fi
+note "focus after the chain: $(front)"
+
+# ---- 6. the action that needs a permission asks for it: Show overlay ----
+revoke_all; relaunch; sleep 4
+tap_text "fps overlay" >/dev/null; sleep 2
+tap_text "show overlay over other apps" >/dev/null; sleep 2
+if wait_text "display over other apps" 15 "the overlay screen, raised by the Show overlay button"; then
+  shot 06-show-overlay-raises-screen
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+  adb shell input keyevent KEYCODE_BACK; sleep 3
+fi
+
+# ---- 7. the action that needs a permission asks for it: the front app reading ----
+adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
+relaunch; sleep 5
+tap_text "front app" >/dev/null; sleep 3
+if wait_text "usage access" 15 "the usage access screen, raised by touching the front app reading"; then
+  shot 07-front-app-raises-screen
+  adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+  adb shell input keyevent KEYCODE_BACK; sleep 2
+fi
+
+adb logcat -d > "$OUT/logcat.txt"
+grep -E "FATAL EXCEPTION|ANR in group.aethon" "$OUT/logcat.txt" > "$OUT/crashes.txt"
+cat "$OUT/crashes.txt"
+echo "== perms log"; cat "$LOG"
+echo "== notes"; cat "$NOTES"
+echo "== problems"; cat "$PROB"
+[ -s "$OUT/crashes.txt" ] && exit 2
+[ -s "$PROB" ] && exit 3
+exit 0

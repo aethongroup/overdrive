@@ -1,0 +1,48 @@
+package group.aethon.overdrive
+
+/**
+ * Every permission REDLINE asks a person for, in the order the first open asks them, and the manifest entry each one
+ * needs. This is the one place the two lists meet.
+ *
+ * Why it exists: the app used to ask for these only from a page of rows inside the app, which is a list of what it
+ * needs rather than a request. The user's rule (8 Dec) is that opening the app raises Android's own prompt for each
+ * permission, one after another, and that the action which needs one asks for it again. A permission that is declared
+ * in the manifest and never asked for is the bug behind that, so `tools/release/permission-requests.py` reads this
+ * file and the manifest together and fails the build when the two disagree in either direction.
+ *
+ * `prompt` says what Android actually offers, because it is not the same for all of them:
+ *   DIALOG  Android shows its own dialog. Nothing of ours appears on screen.
+ *   SCREEN  Android has no in-app dialog for this; the only system UI is its own screen for that permission, which
+ *           this app opens directly. The screen is the system's, not a card of ours, and it is the same screen
+ *           Settings would take a person to - it is just reached in one tap instead of five.
+ *   NONE    Granted at install. Nothing to ask.
+ */
+object Perms {
+    enum class Prompt { DIALOG, SCREEN, NONE }
+
+    class Ask(
+        val key: String,
+        /** The manifest name this row is about, spelled exactly as Android spells it. */
+        val permission: String,
+        val prompt: Prompt,
+        /** Row label when it is on, then when it is off. Already translated: both are strings the tables carry. */
+        val on: String,
+        val off: String
+    )
+
+    /**
+     * Order matters. Notifications first, because the overlay's only way to be turned off lives in its notification;
+     * then the overlay, which is what the program is for; then staying alive; then the front-app reading, which is
+     * the last thing anyone misses.
+     */
+    val ORDER: List<Ask> = listOf(
+        Ask("notif", "android.permission.POST_NOTIFICATIONS", Prompt.DIALOG,
+            "Notifications allowed", "Allow notifications"),
+        Ask("overlay", "android.permission.SYSTEM_ALERT_WINDOW", Prompt.SCREEN,
+            "Display over apps allowed", "Allow display over apps"),
+        Ask("battery", "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", Prompt.DIALOG,
+            "Battery optimisation off", "Keep alive: ignore battery limits"),
+        Ask("usage", "android.permission.PACKAGE_USAGE_STATS", Prompt.SCREEN,
+            "Usage access allowed (shows front app)", "Allow usage access (shows front app)")
+    )
+}

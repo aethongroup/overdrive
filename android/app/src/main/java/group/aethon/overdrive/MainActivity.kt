@@ -114,6 +114,12 @@ class MainActivity : Activity() {
     private fun prefs() = getSharedPreferences("od", MODE_PRIVATE)
 
     // ---- permissions -------------------------------------------------------------------------------------------
+    // The user's rule, 8 Dec: opening the app must not present a page of the permissions it needs. It must raise
+    // Android's own prompt for each one, one after another, and the action that needs one must ask for it again.
+    // So the list in Perms.kt is a queue, not a screen: each entry fires the system's own request (its dialog where
+    // Android has one, its own screen where it does not), and the next follows when that answer comes back. Nothing
+    // in here writes instructions telling a person to go and turn something on; the one line the app adds is on a
+    // permission Android has permanently refused, where no prompt can appear again and App info is the only road.
     private fun notifGranted() = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
     private fun overlayGranted() = Settings.canDrawOverlays(this)
     private fun batteryGranted() = (getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(packageName)
@@ -121,48 +127,101 @@ class MainActivity : Activity() {
     private fun usageGranted() = (getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager)
         .checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), packageName) == AppOpsManager.MODE_ALLOWED
 
-    private fun openAppSettings() = startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+    private fun openAppInfo() = startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
 
-    private fun askNotifications() {
-        if (notifGranted()) { toast(tr("Notifications are already allowed")); return }
-        val asked = prefs().getBoolean("askedNotif", false)
-        if (asked && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
-            toast(tr("Android will not ask again. Open Settings, then Notifications, and turn them on.")); openAppSettings(); return
-        }
-        prefs().edit().putBoolean("askedNotif", true).apply()
-        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+    private fun keyGranted(key: String): Boolean = when (key) {
+        "notif" -> notifGranted()
+        "overlay" -> overlayGranted()
+        "battery" -> batteryGranted()
+        "usage" -> usageGranted()
+        "home" -> homeGranted()
+        else -> false
     }
+
+    /** True while Android will still show its own dialog. False only after a permanent refusal, where it will not. */
+    private fun canStillAsk(key: String): Boolean {
+        if (key != "notif" || Build.VERSION.SDK_INT < 33 || notifGranted()) return true
+        return !prefs().getBoolean("asked_notif", false) ||
+                shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    /** The system's own request for one permission. No preamble of ours: the dialog and the screen say what it is. */
+    private fun ask(key: String) {
+        if (keyGranted(key)) return
+        when (key) {
+            "notif" -> {
+                if (!canStillAsk("notif")) return
+                prefs().edit().putBoolean("asked_notif", true).apply()
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+            }
+            "overlay" -> try {
+                startActivityForResult(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")), 301)
+            } catch (e: Exception) {
+                try { startActivityForResult(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION), 301) }
+                catch (e2: Exception) { openAppInfo() }
+            }
+            "battery" -> try {
+                // A real system dialog, not a settings page: Android asks "Allow REDLINE to run in the background?".
+                startActivityForResult(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")), 302)
+            } catch (e: Exception) {
+                try { startActivityForResult(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS), 302) }
+                catch (e2: Exception) { openAppInfo() }
+            }
+            "usage" -> try {
+                startActivityForResult(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName")), 303)
+            } catch (e: Exception) {
+                try { startActivityForResult(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), 303) }
+                catch (e2: Exception) { openAppInfo() }
+            }
+        }
+    }
+
+    // The first-open queue: one request in flight at a time, and the answer to it releases the next.
+    private val chain = ArrayDeque<String>()
+    private var chainWaiting = false
+    private var chainKind = Perms.Prompt.NONE
+    private var chainPaused = false
+
+    /** First open of an install: ask for everything still missing, in Perms order, with Android's own prompts. */
+    private fun startPermChain() {
+        val p = prefs()
+        if (p.getBoolean("permChainDone", false)) return
+        p.edit().putBoolean("permChainDone", true).apply()
+        buildRows()
+        chain.clear()
+        for (a in Perms.ORDER) if (!keyGranted(a.key) && canStillAsk(a.key)) chain.addLast(a.key)
+        nextPerm()
+    }
+
+    private fun nextPerm() {
+        chainWaiting = false
+        var k = chain.removeFirstOrNull()
+        while (k != null && (keyGranted(k) || !canStillAsk(k))) k = chain.removeFirstOrNull()
+        if (k == null) { refreshPerms(); return }
+        val a = Perms.ORDER.firstOrNull { it.key == k } ?: return
+        chainKind = a.prompt; chainPaused = false; chainWaiting = true
+        ask(k)
+        // A step Android answers on the spot (already granted, or a screen that would not open) must not hold the
+        // queue: move to the next one in the same breath.
+        if (keyGranted(k)) { chainWaiting = false; nextPerm() }
+    }
+
+    /** The answer to the request in flight has come back: ask for the next one. */
+    private fun chainAdvance() { if (chainWaiting) h.postDelayed({ nextPerm() }, 200) }
 
     override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
         super.onRequestPermissionsResult(code, perms, res)
-        if (code >= 100) { refreshPerms(); toast(if (res.isNotEmpty() && res.all { it == PackageManager.PERMISSION_GRANTED }) tr("Allowed") else tr("Not allowed. Tap the button again to retry, or open Settings.")); return }
-        if (code == 1) {
-            if (res.isNotEmpty() && res[0] == PackageManager.PERMISSION_GRANTED) toast(tr("Notifications allowed"))
-            else toast(tr("Notifications are off. The overlay still runs, but its Turn off button is hidden. Tap the button again to retry."))
-            refreshPerms()
-        }
+        if (code != 1) return
+        refreshPerms()
+        if (chainWaiting && chainKind == Perms.Prompt.DIALOG) chainAdvance()
     }
 
-    private fun askOverlay() {
-        if (overlayGranted()) { toast(tr("Display over other apps is already allowed")); return }
-        toast(tr("Turn on 'Allow display over other apps' for REDLINE, then come back"))
-        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-    }
-
-    private fun askBattery() {
-        if (batteryGranted()) { toast(tr("Battery optimisation is already off for REDLINE")); return }
-        try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) }
-        catch (e: Exception) {
-            try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (e2: Exception) { openAppSettings() }
-        }
-    }
-
-    private fun askUsage() {
-        if (usageGranted()) { toast(tr("Usage access is already allowed")); return }
-        toast(tr("Find REDLINE in the list and turn on 'Permit usage access'"))
-        try { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))) }
-        catch (e: Exception) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+    /** The system's own permission screens are started for a result, so the queue knows when one has closed. */
+    @Deprecated("startActivityForResult is deprecated, and it is still the only way to learn that a Settings screen closed")
+    override fun onActivityResult(req: Int, code: Int, data: Intent?) {
+        super.onActivityResult(req, code, data)
+        if (req in 301..303) { refreshPerms(); if (chainWaiting && chainKind == Perms.Prompt.SCREEN) chainAdvance() }
     }
 
     private fun permButton(key: String, f: () -> Unit): Button {
@@ -174,23 +233,7 @@ class MainActivity : Activity() {
 
     private class Row(val key: String, val on: String, val off: String, val check: () -> Boolean, val ask: () -> Unit)
     private val rows = ArrayList<Row>()
-    private val rtCodes = HashMap<Int, String>()
 
-    private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
-    private fun runtimeRow(key: String, perms: Array<String>, on: String, off: String) {
-        if (perms.isEmpty()) return
-        val idx = 100 + rows.size
-        rtCodes[idx] = on
-        rows.add(Row(key, on, off, { perms.all { granted(it) } }) {
-            if (perms.all { granted(it) }) { toast(tr("This is already on.")); return@Row }
-            val asked = prefs().getBoolean("asked_$key", false)
-            if (asked && perms.none { shouldShowRequestPermissionRationale(it) }) {
-                toast(tr("Android will not ask again. Open Settings, then Permissions, and turn it on.")); openAppSettings(); return@Row
-            }
-            prefs().edit().putBoolean("asked_$key", true).apply()
-            requestPermissions(perms.filter { !granted(it) }.toTypedArray(), idx)
-        })
-    }
     private fun homeGranted(): Boolean {
         val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
@@ -200,23 +243,29 @@ class MainActivity : Activity() {
         try {
             if (Build.VERSION.SDK_INT >= 29) startActivityForResult((getSystemService(RoleManager::class.java)).createRequestRoleIntent(RoleManager.ROLE_HOME), 200)
             else startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-        } catch (e: Exception) { try { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) } catch (e2: Exception) { openAppSettings() } }
+        } catch (e: Exception) { try { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) } catch (e2: Exception) { openAppInfo() } }
     }
 
     private fun buildRows() {
         rows.clear()
-        rows.add(Row("notif", "Notifications allowed", "Allow notifications", { notifGranted() }) { askNotifications() })
-        rows.add(Row("overlay", "Display over apps allowed", "Allow display over apps", { overlayGranted() }) { askOverlay() })
-        rows.add(Row("battery", "Battery optimisation off", "Keep alive: ignore battery limits", { batteryGranted() }) { askBattery() })
-        rows.add(Row("usage", "Usage access allowed (shows front app)", "Allow usage access (shows front app)", { usageGranted() }) { askUsage() })
-
+        for (a in Perms.ORDER) rows.add(Row(a.key, a.on, a.off, { keyGranted(a.key) }) {
+            if (keyGranted(a.key)) { toast(tr("This is already on.")); return@Row }
+            // Permanently refused: no prompt can appear again, so this is the one place the app points at App info.
+            if (!canStillAsk(a.key)) { openAppInfo(); return@Row }
+            ask(a.key)
+        })
         rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }
 
     private fun refreshPerms() {
         for (r in rows) permButtons[r.key]?.let { b ->
-            val ok = r.check()
-            b.text = (if (ok) "[ON]  ${tr(r.on)}" else "[OFF] ${tr(r.off)}").uppercase()
+            val ok = keyGranted(r.key)
+            val refused = !ok && !canStillAsk(r.key)
+            b.text = when {
+                ok -> "[ON]  " + tr(r.on)
+                refused -> tr("Android will not ask again. Open Settings, then Permissions, and turn it on.")
+                else -> "[OFF] " + tr(r.off)
+            }.uppercase()
             val bg = GradientDrawable(); bg.setColor(CARD); bg.setStroke(dp(2), if (ok) Color.parseColor("#34C759") else RED)
             b.background = bg; b.setTextColor(if (ok) Color.parseColor("#C8F5D4") else HOT); b.textSize = 12f
         }
@@ -354,9 +403,9 @@ class MainActivity : Activity() {
             insets
         }
         refreshPerms()
-        // Ask only when the permission is actually missing. A fresh install can arrive with notifications already
-        // allowed, and asking then answers with a system toast over the opening screen on every single launch.
-        if (Build.VERSION.SDK_INT >= 33 && !notifGranted() && !prefs().getBoolean("askedNotif", false)) askNotifications()
+        // First open of an install: Android's own prompt for each permission the app still needs, one after another.
+        // Not a screen of ours and not a list of what it wants: the queue in Perms order, fired from here.
+        startPermChain()
     }
 
     private var tabBar: LinearLayout? = null
@@ -397,6 +446,9 @@ class MainActivity : Activity() {
             root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
             root.addView(card("Display", "Refresh rate", "Resolution"))
             root.addView(card("Foreground app", "Front app"))
+            // The moment of need for usage access: the row that needs the permission asks for it when it is touched,
+            // with Android's own screen, instead of printing that it needs something.
+            vals["Front app"]?.setOnClickListener { if (!usageGranted()) ask("usage") }
         }
         "ctl" -> tabScroll { root ->
             val c = panel(); title(c, "What this phone reports"); root.addView(c)
@@ -568,9 +620,17 @@ class MainActivity : Activity() {
 
     private fun startOverlay() {
         if (!overlayGranted()) {
-            // Android needs the user to flip this switch in Settings. Remember we asked, and start the overlay when they come back.
+            // The action that needs it asks for it: Android's own screen for "Display over other apps", opened from
+            // here, and the overlay starts by itself once the person comes back having allowed it.
             prefs().edit().putBoolean("pendingOverlay", true).apply()
-            askOverlay(); return
+            ask("overlay"); return
+        }
+        // The moment of need for the other two: the overlay is what they exist for. Its Turn off button lives in its
+        // notification, and a monitor that Android puts to sleep is not a monitor, so anything still off is asked for
+        // here - one at a time, never two system requests at once.
+        if (!chainWaiting) {
+            if (!notifGranted() && canStillAsk("notif")) ask("notif")
+            else if (!batteryGranted()) ask("battery")
         }
         startForegroundService(Intent(this, OverlayService::class.java))
     }
@@ -605,6 +665,9 @@ class MainActivity : Activity() {
             p.edit().putBoolean("pendingOverlay", false).apply()
             if (overlayGranted()) startOverlay()
         }
+        // Back from one of the system's own permission screens. A Settings screen can close without a result, so the
+        // pause and resume pair is the reliable signal that the person has answered it and the queue may move on.
+        if (chainWaiting && chainKind == Perms.Prompt.SCREEN && chainPaused) { chainPaused = false; chainAdvance() }
     }
-    override fun onPause() { super.onPause(); Monitor.unsubscribe(onReading) }
+    override fun onPause() { super.onPause(); Monitor.unsubscribe(onReading); if (chainWaiting) chainPaused = true }
 }

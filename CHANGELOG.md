@@ -1,3 +1,19 @@
+## 0.8.39 - the app asks Android instead of telling you where to go
+
+### Fixed
+- **Opening the app now raises Android's own prompts, one after another, instead of showing a page of the permissions
+  it needs.** On a fresh install the first open asks for notifications with Android's dialog, then opens the system's
+  own screen for "Display over other apps", then Android's battery dialog, then the system's usage access screen. The
+  next one comes when the answer to the one before it comes back, and the app never writes instructions telling you to
+  go and turn something on.
+- **The action that needs a permission asks for it again.** Tapping "Show overlay" raises the overlay screen itself,
+  and touching the Front app reading raises the usage access screen. The one line the app may add is on a permission
+  Android has permanently refused, where no prompt can appear again: that one points at App info.
+- **A build check that fails when a permission is declared and never asked for.** `tools/release/permission-requests.py`
+  reads the manifest and the request list together: a declared permission nothing asks for fails the build, a request
+  with no declaration behind it fails the build, and a wrong claim about whether Android shows a dialog or a screen
+  fails too. It was proved to fail on all three before it was trusted.
+
 # Changelog
 
 ## 0.8.38 - the phone catches up, and every language is checked inside the file you download
