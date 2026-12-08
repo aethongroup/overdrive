@@ -76,7 +76,16 @@ def main():
     else:
         start = json.load(open(STARTED, encoding="utf-8"))["started"]
 
-    used, per_os, runs = minutes_since(start)
+    try:
+        used, per_os, runs = minutes_since(start)
+    except SystemExit as e:
+        # Not being able to read the number is itself information: a release refuses to run blind, an ordinary
+        # iteration build says so out loud and carries on, because it is not the build that spends the month.
+        if args.check:
+            print("::error::cannot read the Actions minutes (%s), so this release is refused rather than run blind" % e)
+            return 1
+        print("::warning::cannot read the Actions minutes (%s); this is an iteration build, so it continues" % e)
+        return 0
     remaining = ALLOWANCE - used
     print("actions minutes: %.1f used across %d run(s) since %s, %.1f of %d left"
           % (used, runs, start, remaining, ALLOWANCE))

@@ -14,6 +14,7 @@ jobs:
     # Refuses a release build before it spends the rest of the month's minutes. On a plain push it only reports.
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: { actions: read, contents: read }   # reading the run list needs actions: read
     steps:
       - uses: actions/checkout@v4
       - name: Actions minutes left
