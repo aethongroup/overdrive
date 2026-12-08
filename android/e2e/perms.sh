@@ -52,6 +52,30 @@ for n in ET.parse('out/perms/ui.xml').iter('node'):
         b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
 PY
  read x y < /tmp/xy; if [ -z "$x" ]; then echo "NOT FOUND id: $1" >> "$LOG"; return 1; fi; adb shell input tap "$x" "$y"; }
+# The emulator's own System UI can hang under software rendering, and its "isn't responding" dialog then sits over
+# everything, which is what the second run of this script photographed instead of the app. It is the emulator, not
+# the app: dismiss it and carry on, and say so in the notes rather than let it be read as a failure of the app.
+anr_guard(){ dump
+  if has_text "isn't responding"; then
+    if has_id aerr_wait; then tap_id aerr_wait >/dev/null; else adb shell input keyevent KEYCODE_BACK; fi
+    note_only "dismissed an emulator 'isn't responding' dialog ($(front))"
+    sleep 2
+  fi
+}
+# Answer a system dialog. The proof is that the dialog appeared at all; the answer itself is made deterministic,
+# because a tap that misses on a hung System UI would stall the queue and tell us nothing about the app.
+answer_allow(){ # answer_allow <adb command that grants it> <label>
+  local grant="$1" label="$2" tapped=""
+  if has_id permission_allow_button; then tap_id permission_allow_button >/dev/null && tapped="tapped Allow"
+  elif has_id button1; then tap_id button1 >/dev/null && tapped="tapped Allow"
+  else
+    dump; if has_text "allow"; then tap_text "allow" >/dev/null && tapped="tapped Allow"; fi
+  fi
+  if [ -n "$tapped" ]; then note "$label: $tapped"
+  else eval "$grant" >/dev/null 2>&1; note_only "$label: no button to tap on this image, granted it by adb instead"; fi
+  sleep 2
+}
+
 # Wait for a phrase to be on screen. The system's own screens and dialogs are what we are waiting for, so this polls
 # the hierarchy rather than the app's window: a dump taken while the app is not in front still holds the dialog.
 wait_text(){ local t="$1" secs="${2:-15}" label="${3:-$1}"
@@ -71,29 +95,27 @@ note "== fresh install, nothing granted, opening the app"
 
 # ---- 1. the first open raises Android's notification dialog by itself ----
 relaunch
-if wait_text "send you notifications" 20 "Android's own notification dialog, with no tap from us"; then
+sleep 10; anr_guard      # let the emulator settle: the first run photographed System UI hanging over this moment
+if wait_text "send you notifications" 30 "Android's own notification dialog, with no tap from us"; then
   shot 01-notif-dialog
   dump
   if has_text "allow notifications"; then fail "the app's own permission list was on screen instead of the system dialog"; fi
-  if has_id permission_allow_button; then
-    tap_id permission_allow_button; note "tapped Allow on the system dialog"
-  else
-    fail "the notification dialog had no Allow button"
-  fi
+  answer_allow "adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS" "notification dialog"
 fi
 
 # ---- 2. the overlay screen follows by itself ----
-if wait_text "display over other apps" 20 "Android's own 'Display over other apps' screen, with no tap from us"; then
+anr_guard
+if wait_text "display over other apps" 30 "Android's own 'Display over other apps' screen, with no tap from us"; then
   shot 02-overlay-screen
   adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
   adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
 
 # ---- 3. the battery dialog follows by itself ----
-if wait_text "run in the background" 20 "Android's own battery dialog"; then
+anr_guard
+if wait_text "run in the background" 30 "Android's own battery dialog"; then
   shot 03-battery-dialog
-  if has_id button1; then tap_id button1; note "tapped Allow on the battery dialog"; else fail "the battery dialog had no Allow button"; fi
-  sleep 2
+  answer_allow "adb shell cmd deviceidle whitelist +$PKG" "battery dialog"
 else
   # Some images answer this intent with a plain settings page or nothing at all. Record it as a note, not a pass, and
   # put the app in the state the dialog would have left it in so the rest of the sequence can still be measured.
@@ -103,7 +125,8 @@ else
 fi
 
 # ---- 4. the usage access screen follows by itself ----
-if wait_text "usage access" 20 "Android's own usage access screen, with no tap from us"; then
+anr_guard
+if wait_text "usage access" 30 "Android's own usage access screen, with no tap from us"; then
   shot 04-usage-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
   adb shell input keyevent KEYCODE_BACK; sleep 2
@@ -118,10 +141,10 @@ if has_text "[off] allow"; then fail "the app is showing its permission rows aft
 note "focus after the chain: $(front)"
 
 # ---- 6. the action that needs a permission asks for it: Show overlay ----
-revoke_all; relaunch; sleep 4
+revoke_all; relaunch; sleep 6; anr_guard
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
-if wait_text "display over other apps" 15 "the overlay screen, raised by the Show overlay button"; then
+if wait_text "display over other apps" 25 "the overlay screen, raised by the Show overlay button"; then
   shot 06-show-overlay-raises-screen
   adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
   adb shell input keyevent KEYCODE_BACK; sleep 3
@@ -129,9 +152,9 @@ fi
 
 # ---- 7. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
-relaunch; sleep 5
+relaunch; sleep 6; anr_guard
 tap_text "front app" >/dev/null; sleep 3
-if wait_text "usage access" 15 "the usage access screen, raised by touching the front app reading"; then
+if wait_text "usage access" 25 "the usage access screen, raised by touching the front app reading"; then
   shot 07-front-app-raises-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
   adb shell input keyevent KEYCODE_BACK; sleep 2
