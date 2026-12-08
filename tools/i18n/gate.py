@@ -136,6 +136,13 @@ def main():
         for L in extra:
             failures.append(f"{surface}: language {L} has a table but is not in the picker")
 
+    # The list may only shrink. A ceiling on the number of live entries turns "one more exception" from a quiet
+    # edit into a decision, and it is the only thing that stops the file growing back after it is cleaned.
+    ceiling = base.get("exceptions_total")
+    if ceiling is not None and len(used) > ceiling:
+        failures.append(f"the exception list grew to {len(used)} live entries, ceiling is {ceiling}: the list may "
+                        f"only shrink, so translate the pair or drop the entry")
+
     total_ident = sum(identical.values())
     grew = []
     for k, ceiling in base.get("identical", {}).items():
