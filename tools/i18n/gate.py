@@ -64,7 +64,10 @@ def kotlin_shape_gaps(path=None):
             bad.append("%s: a doubled comma" % name)
         rows = [ln.strip() for ln in body.split("\n") if ln.strip() and not ln.strip().startswith("//")]
         for ln in rows[:-1]:
-            if not ln.endswith(","):
+            # only a real entry can be missing its comma, and the last entry legitimately has none: flagging the
+            # closing paren or a nested mapOf made the guard fail a clean file, which is how a guard stops being
+            # believed.
+            if re.match(r'"[^"]*"\s+to\s+"', ln) and not ln.endswith(","):
                 bad.append("%s: a line with no comma after it: %s" % (name, ln[:50]))
     return bad
 
