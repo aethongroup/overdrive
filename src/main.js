@@ -243,6 +243,12 @@ function createWindow() {
   win.webContents.on('dom-ready', () => trace('dom-ready'));
   win.webContents.once('did-finish-load', () => trace('load-done'));
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
+  // The window-control gate measures the packaged app it is built into: REDLINE_DOTS_PROBE=1 makes the app
+  // report its own dots and press them (tools/release/dots-audit.sh, dots-audit.py). Nothing runs unless
+  // that variable is set, and the file it loads only measures.
+  if (process.env.REDLINE_DOTS_PROBE) {
+    require('./probe-dots')({ app, win, showWin, openWindow });
+  }
   win.on('closed', () => { win = null; if (overlay) overlay.close(); });
   win.on('resize', () => { if (!fitting) fittedByUser = true; });
   win.on('maximize', () => send('win-state', true));

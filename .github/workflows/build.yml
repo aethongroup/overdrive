@@ -67,6 +67,21 @@ jobs:
       # The desktop's own dictionary, read out of the packaged app rather than out of the repository.
       - name: Every language the desktop asks for is in the packaged app
         run: python3 tools/i18n/release-gate.py --surface desktop --asar dist/linux-unpacked/resources/app.asar
+      # The window controls, measured in the packaged build rather than read out of the markup: three plain round
+      # dots, close outermost, physically on the left even in Arabic, and every one of them doing its job. The gate
+      # starts its own display and window manager; a window manager is required, because without one a correct build
+      # looks broken (maximise and minimise are the window manager's to honour).
+      - name: Window dots are three, round, in order, physically left in Arabic, and all three work
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xfwm4 wmctrl x11-utils
+          BIN=$(find dist/linux-unpacked -maxdepth 1 -type f -executable -name 'redline*' | head -1)
+          if [ -z "$BIN" ]; then echo "::error::the packaged Linux build has no executable to measure"; exit 1; fi
+          REDLINE_DOTS_SHOT_DIR="$RUNNER_TEMP/dots" bash tools/release/dots-audit.sh "$BIN"
+      - name: Keep the window-control screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: dots-shots, path: '${{ runner.temp }}/dots', if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         with:
           name: linux
