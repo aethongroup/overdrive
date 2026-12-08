@@ -247,7 +247,15 @@ adb shell input keyevent KEYCODE_BACK; sleep 2
 # ---- 7. the two tabs that used to say "not built on the phone yet" now do something ----
 # This is the same failure the user found by putting the site next to the app: a screen that apologises. The check is
 # that the apology is gone and the tab has its own controls, not that the pixels are pretty.
-adb shell input keyevent KEYCODE_BACK; sleep 1
+# Backing out of the app once more landed on the launcher and Android's "Select a Home app" chooser (REDLINE also
+# registers a home activity), so both tab taps went to a dialog and this step failed on 8 Dec while the app itself was
+# fine. Put the app in front by name instead of pressing back and hoping.
+focus_app || fail "the app was not in front for the tabs step ($(front) / $(screen_texts))"
+if has_text "select a home app"; then
+  adb shell input keyevent KEYCODE_BACK; sleep 1
+  focus_app || fail "the app was not in front after the home-app chooser ($(front) / $(screen_texts))"
+fi
+sleep 2
 if tap_text "profiles" >/dev/null; then
   sleep 2; dump
   if has_text "not built on the phone yet"; then fail "the Profiles tab still says it is not built: $(screen_texts)"; fi
@@ -256,6 +264,7 @@ if tap_text "profiles" >/dev/null; then
 else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
 if tap_text "games" >/dev/null; then
   sleep 2; dump
+  front_has "group.aethon.overdrive" || fail "the Games tab tap did not stay in the app ($(front) / $(screen_texts))"
   if has_text "not built on the phone yet"; then fail "the Games tab still says it is not built: $(screen_texts)"; fi
   if has_text "add game"; then note "the Games tab lists this phone's games and can add one by hand"
   else fail "the Games tab has no add-game control: $(screen_texts)"; fi
