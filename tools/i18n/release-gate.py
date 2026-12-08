@@ -81,6 +81,30 @@ def packs_web_base(base):
     return out
 
 
+def assert_missing_paths_404(base):
+    """A path that does not exist must not answer 200.
+
+    redline-monitor.pages.dev answered 200 with the HTML page for any unknown path on 8 Dec 2026, including
+    /i18n/he.js - the exact URL a language loader guesses when it expects a script. Nothing asks for that today, so
+    the site looked fine, but one cache warmer or one future loader would get a 200, parse the page as a dictionary,
+    and fall back to English without a word. The pack path is .json and nothing else; every other path is a 404.
+    """
+    base = base.rstrip("/")
+    bad = []
+    for path in ("/i18n/he.js", "/nope-does-not-exist"):
+        url = base + path
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                code, ctype = r.status, r.headers.get("content-type", "")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                continue
+            bad.append("%s answered %d, not 404" % (url, e.code))
+            continue
+        bad.append("%s answered %d (%s) for a path that does not exist" % (url, code, ctype or "no type"))
+    return bad
+
+
 def packs_android(apk):
     with zipfile.ZipFile(apk) as z:
         names = [n for n in z.namelist() if n.endswith("assets/i18n.json")]
@@ -186,6 +210,12 @@ def main():
     if args.surface == "web":
         asked = asked_web()
         if args.base:
+            soft = assert_missing_paths_404(args.base)
+            if soft:
+                print("\n".join("FAIL " + m for m in soft))
+                raise SystemExit("FAIL: the deployed site answers 200 for paths that do not exist, so a language "
+                                 "loader can get a page where it expects a pack. Set the Pages project's "
+                                 "not_found_handling to 404-page (with a 404.html) or none.")
             packs = packs_web_base(args.base)
             where = args.base
         elif args.dir:
