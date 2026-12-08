@@ -49,7 +49,7 @@ seen=[]
 for n in nodes:
     t=(n.get('text') or '').strip()
     if t and t not in seen: seen.append(t)
-print(' | '.join(seen[:10]))
+print(' | '.join(seen[:16]))
 PY
 }
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
@@ -99,6 +99,16 @@ settle(){ anr_guard; dump
     answer_allow "adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS" "notification dialog, raised again by a later step"
   fi
 }
+
+# The monitor tab is a scrolling column and the Foreground app card is the last one on it, below the fold: a dump
+# taken without scrolling does not hold it, which is why the Front app step reported a missing row while the app was
+# in front and healthy. Swipe up until the text is in the hierarchy.
+scroll_to(){ local t="$1" n="${2:-8}"
+  for i in $(seq 1 $n); do
+    dump; if has_text "$t"; then note "found \"$t\" after $((i-1)) swipe(s)"; return 0; fi
+    adb shell input swipe 540 1700 540 700 300; sleep 1
+  done
+  dump; has_text "$t" || { note "\"$t\" is not on this screen after $n swipes"; return 1; } }
 
 # Wait for one of the system's own screens. Two ways to recognise it, because the emulator image does not always put
 # the screen's title in the view hierarchy: the focused window's activity name, or a phrase on it. A screen that did
@@ -199,10 +209,13 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 # ---- 6. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
 relaunch; sleep 6; settle; focus_app || fail "the app was not in front for the front-app step ($(front) / $(screen_texts))"
-if ! tap_text "front app" >/dev/null; then
-  note "the Front app row was not on screen: $(front) / $(screen_texts)"
-  anr_guard; focus_app >/dev/null; sleep 2; tap_text "front app" >/dev/null || fail "the Front app row could not be found on the monitor"
+if ! scroll_to "front app" 8; then
+  fail "the Front app reading is not on the monitor even after scrolling: $(screen_texts)"
 fi
+if has_text "needs usage access"; then
+  note "the Front app reading says it needs usage access before anything is touched"
+fi
+tap_text "front app" >/dev/null || { anr_guard; scroll_to "front app" 4 >/dev/null; tap_text "front app" >/dev/null || fail "the Front app row could not be tapped"; }
 sleep 3
 if wait_screen "UsageAccess" "usage access" 25 "the usage access screen, raised by touching the front app reading"; then
   shot 07-front-app-raises-screen

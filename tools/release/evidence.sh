@@ -29,6 +29,10 @@ kept=0
 for d in "$@"; do
   for f in "$d"/*.png "$d"/*.txt "$d"/*.log; do
     [ -f "$f" ] || continue
+    if [ ! -s "$f" ]; then
+      echo "evidence: $(basename "$f") is empty, so there is nothing to keep (an empty crashes file means no crash)"
+      continue
+    fi
     cp "$f" "$stage/${LABEL}-$(basename "$f")"
     kept=$((kept+1))
   done

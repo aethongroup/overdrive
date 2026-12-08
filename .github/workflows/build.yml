@@ -213,8 +213,11 @@ jobs:
           for s in "v1 scheme (JAR signing): true" "v2 scheme (APK Signature Scheme v2): true" "v3 scheme (APK Signature Scheme v3): true"; do
             grep -qF "$s" /tmp/sig23.txt || { echo "::error::the APK is missing the $s"; exit 1; }
           done
-          signers=$(grep -o 'Signer #[0-9]*' /tmp/sig23.txt | sort -u | wc -l)
-          test "$signers" -eq 1 || { echo "::error::the APK has $signers signers, expected one"; exit 1; }
+          # apksigner 0.9 names signers by scheme ("V3.0 Signer: certificate DN"), so counting "Signer #N" found
+          # nothing and the step failed on its own pattern while the file was correct. Read the count it prints.
+          grep -qxF "Number of signers: 1" /tmp/sig23.txt || {
+            echo "::error::the APK must verify with exactly one signer, apksigner says: $(grep 'Number of signers' /tmp/sig23.txt || echo none)"
+            exit 1; }
           grep -qi 'CN=OVERDRIVE' /tmp/sig23.txt || { echo "::error::the signing certificate is not the one already installed"; exit 1; }
       - name: Every language the app asks for is in the APK
         run: python3 tools/i18n/release-gate.py --surface android --apk REDLINE-android.apk
