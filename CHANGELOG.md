@@ -1,4 +1,4 @@
-## 0.8.40 - fewer permissions, the same signature, one fewer warning
+## 0.8.41 - fewer permissions, the same signature, one fewer warning
 
 ### Added
 - **Profiles and Games are real tabs on the phone.** Profiles saves the things a phone can actually change under a
@@ -25,6 +25,10 @@
 ### Fixed
 - **The APK is signed with the v1, v2 and v3 schemes instead of v2 alone**, so older verifiers and some installers
   read the signature cleanly. The signing key is unchanged, so this installs as an ordinary update over 0.8.39.
+- **The Windows installer is in the release again.** The job that publishes a release fetched every file the build
+  handed it except the last one in its list, so the installer was built, handed over, and then left behind, and the
+  release stopped rather than publish without it. The publish step now fetches every file on the list and names any
+  one it did not write before the release goes out.
 
 ## 0.8.39 - the app asks Android instead of telling you where to go
 
