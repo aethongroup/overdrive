@@ -154,11 +154,10 @@ adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; relaunch
 expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
 adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1; relaunch
 # the rows the app no longer has must not come back
-for row in "camera" "microphone" "location" "contacts" "calendar" "all files access" "install unknown apps" "notification access"; do
+for row in "camera" "microphone" "location" "contacts" "calendar" "all files access" "install unknown apps" "notification access" "default home app"; do
   to_perms "$row"; dump
   if grep -qiF -- "$row" $OUT/ui.xml; then echo "FAIL row came back: $row" >> $PERMLOG; echo "perm-row-back:$row" >> $OUT/problems.txt; else echo "PASS row gone: $row" >> $PERMLOG; fi
 done
-to_perms "default home app"; tap_text "default home app"; sleep 3; shot perm-home-role; adb shell input keyevent KEYCODE_BACK; sleep 1
 cat $PERMLOG
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 
@@ -177,7 +176,7 @@ for mode in "small:480x854:240" "landscape:0:0"; do
 import sys,re,xml.etree.ElementTree as ET
 nodes=[n for n in ET.parse('out/ui.xml').iter('node')]
 txt=[(n.get('text') or '') for n in nodes]
-last=[n for n in nodes if 'default home app' in (n.get('text') or '').lower()]
+last=[n for n in nodes if 'usage access allowed' in (n.get('text') or '').lower()]
 scr=[n for n in nodes if n.get('scrollable')=='true']
 print(sys.argv[1],'last button visible:',bool(last),'bounds:',last[0].get('bounds') if last else None)
 PY
