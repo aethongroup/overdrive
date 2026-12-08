@@ -178,8 +178,16 @@ def main():
         print("from growing; the exceptions file is where a deliberate gap is written down.")
         return 1
 
+    # A gate that honours exceptions has to say how many it swallowed, or the exceptions quietly become the whole
+    # check. The count and the surfaces are printed on every run, not only with --verbose.
+    by_surface = {}
+    for e in exc:
+        if id(e) in used:
+            by_surface[e["surface"]] = by_surface.get(e["surface"], 0) + 1
+    where = ", ".join(f"{k} {v}" for k, v in sorted(by_surface.items())) or "none"
     print(f"i18n gate: every shipped language carries every English string "
-          f"({total_ident} identical to English, within the recorded ceiling)")
+          f"({total_ident} identical to English, within the recorded ceiling; "
+          f"{len(used)} recorded exception(s) honoured: {where})")
     return 0
 
 
