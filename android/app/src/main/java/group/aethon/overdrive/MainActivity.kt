@@ -425,7 +425,6 @@ class MainActivity : Activity() {
         val contentArea = android.widget.FrameLayout(this)
         content = contentArea
         shell.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
-        for ((id, label) in Tabs.ORDER) {
         showTab("mon")
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
         // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
