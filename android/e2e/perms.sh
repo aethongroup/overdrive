@@ -99,6 +99,10 @@ revoke_all(){ adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/d
   adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
   adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; }
 relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; }
+# Something on this image keeps taking the focus - a chooser, a store page, its own hung System UI - so every step
+# that is about the app starts by putting the app in front and waiting until it really is.
+focus_app(){ adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; for i in $(seq 1 20); do front_has "group.aethon.overdrive" && { sleep 1; return 0; }; sleep 0.5; done; return 1; }
+battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi "$PKG"; }
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || { fail "the debug APK would not install"; exit 3; }
 revoke_all
@@ -130,7 +134,9 @@ adb shell input keyevent KEYCODE_BACK; sleep 2
 
 # ---- 3. the battery dialog follows by itself ----
 anr_guard
-if wait_text "run in the background" 30 "Android's own battery dialog"; then
+if battery_exempt; then
+  note_only "this image already exempts the app from battery optimisation, so there was no dialog to raise"
+elif wait_text "run in the background" 30 "Android's own battery dialog"; then
   shot 03-battery-dialog
   answer_allow "adb shell cmd deviceidle whitelist +$PKG" "battery dialog"
 else
@@ -150,17 +156,15 @@ fi
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
 # ---- 5. the sequence ends in the app, on the readings, with no list of permissions ----
-relaunch; sleep 5; anr_guard
-# Android's fullscreen hint and anything else transient is dismissed before the app is judged to be in front.
-adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
-shot 05-after-chain
+anr_guard; focus_app || fail "the app would not come back to the front after the chain"
+sleep 3; shot 05-after-chain
 dump
 if has_text "battery" && has_text "processor"; then note "the app is on its readings after the chain"; else fail "the app did not come back to its readings after the chain"; fi
 if has_text "[off] allow"; then fail "the app is showing its permission rows after the chain"; fi
 note "focus after the chain: $(front)"
 
 # ---- 6. the action that needs a permission asks for it: Show overlay ----
-revoke_all; relaunch; sleep 6; anr_guard
+revoke_all; relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the overlay step"
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
 if wait_screen "OverlaySettingsActivity" "display over other apps" 25 "the display-over-apps screen, raised by the Show overlay button"; then
@@ -171,8 +175,11 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # ---- 7. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
-relaunch; sleep 6; anr_guard
-tap_text "front app" >/dev/null; sleep 3
+relaunch; sleep 6; anr_guard; focus_app || fail "the app was not in front for the front-app step"
+if ! tap_text "front app" >/dev/null; then
+  anr_guard; focus_app >/dev/null; sleep 2; tap_text "front app" >/dev/null || fail "the Front app row could not be found on the monitor"
+fi
+sleep 3
 if wait_screen "UsageAccess" "usage access" 25 "the usage access screen, raised by touching the front app reading"; then
   shot 07-front-app-raises-screen
   adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
