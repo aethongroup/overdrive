@@ -39,6 +39,10 @@ jobs:
       # no language on the picker shares, inside strings that are not simply the English source.
       - name: No English words left inside a translated string
         run: python3 tools/i18n/english-words.py
+      # The same blind spot in a different script: a pack can be written in its own letters and still carry an
+      # English phrase inside it. This reads the shared exemptions list and this product's own always-Latin list.
+      - name: No English run left inside a pack that is not written in Latin letters
+        run: python3 tools/i18n/latin-runs.py
       # The pack that actually serves the site, measured against the strings the page asks for. A locale
       # short of one of them fails here, by name, instead of falling back to English in silence.
       - name: The served site carries every string the page asks for

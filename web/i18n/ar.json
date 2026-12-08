@@ -5,7 +5,7 @@
  ".dmg": ".dmg",
  ".dmg package": "حزمة .dmg",
  "58 overlay styles": "58 نمطًا للتراكب",
- "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "أي قيمة لا يستطيع النظام الإبلاغ عنها تظهر \"n/a\"، وليست تخمينًا أبدًا. التحكم في مروحة كرت الشاشة غير مدعوم. ملفات التثبيت غير موقّعة رقميًا: قد يحذّرك Windows SmartScreen (اضغط \"More info\" ثم \"Run anyway\"). على ماك أو إس، اضغط بزر الفأرة الأيمن على التطبيق واختر Open أول مرة. لم يُختبر FPS لكل لعبة على كل كروت الشاشة.",
+ "A value a system cannot report shows \"n/a\", never a guess. GPU fan control is not supported. Installers are not code-signed: Windows SmartScreen may warn (\"More info\", then \"Run anyway\"). On macOS, right-click the app and choose Open the first time. Per-game FPS has not been tested on every GPU.": "أي قيمة لا يستطيع النظام الإبلاغ عنها تظهر \"n/a\"، وليست تخمينًا أبدًا. التحكم في مروحة كرت الشاشة غير مدعوم. ملفات التثبيت غير موقّعة رقميًا: قد يحذّرك Windows SmartScreen (اضغط \"مزيد من المعلومات\" ثم \"التشغيل على أي حال\"). على ماك أو إس، اضغط بزر الفأرة الأيمن على التطبيق واختر Open أول مرة. لم يُختبر FPS لكل لعبة على كل كروت الشاشة.",
  "APK package": "حزمة APK",
  "All releases": "كل الإصدارات",
  "Android": "أندرويد",
@@ -44,6 +44,7 @@
  "Neon, glass, retro, esports, streamer and more. Pick one and it is on screen.": "نيون، زجاجي، كلاسيكي، رياضات إلكترونية، ستريمر وغيرها. اختر واحدًا وسيظهر على الشاشة.",
  "No": "لا",
  "Not available": "غير متاح",
+ "Not offered yet": "غير متاح بعد",
  "One-click presets": "إعدادات جاهزة بنقرة واحدة",
  "Overlay": "التراكب",
  "Per-game profiles": "ملفات لكل لعبة",
@@ -74,6 +75,5 @@
  "macOS (Apple silicon)": "ماك أو إس (معالجات Apple)",
  "macOS (Intel)": "ماك أو إس (إنتل)",
  "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "نسخ macOS موجودة والرابط يؤدي إلى الإصدار الحالي، لكن ملف .dmg غير موقّع، لذا يرفضه Gatekeeper عند النقر المزدوج حتى يفتحه أحد على جهاز Mac حقيقي ويتأكد أنه يعمل. لم يحدث ذلك بعد.",
- "Not offered yet": "غير متاح بعد",
  "macOS is built, but the .dmg is unsigned and Gatekeeper refuses an unsigned app on a double-click. It goes up the first time one has been opened on a real Mac. The last one published was 0.8.7 and it is not current.": "نسخة macOS مبنية، لكن ملف .dmg غير موقّع، وGatekeeper يرفض تطبيقًا غير موقّع عند النقر المزدوج. سيُنشر أول مرة يُفتح على جهاز Mac حقيقي. آخر نسخة نُشرت كانت 0.8.7 وهي ليست الحالية."
 }

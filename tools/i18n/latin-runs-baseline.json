@@ -1,0 +1,114 @@
+{
+ "accepted": [
+  {
+   "key": "CPU single and multi thread, memory and disk speed in about 25 seconds.",
+   "lang": "el",
+   "runs": [
+    "multi thread"
+   ],
+   "surface": "web"
+  },
+  {
+   "key": "Competitive, Streaming, Benchmarking, Find stutter, Laptop battery, Everyday.",
+   "lang": "el",
+   "runs": [
+    "Find stutter"
+   ],
+   "surface": "web"
+  },
+  {
+   "key": "CPU single and multi thread, memory and disk speed in about 25 seconds.",
+   "lang": "my",
+   "runs": [
+    "disk speed",
+    "multi thread"
+   ],
+   "surface": "web"
+  },
+  {
+   "key": "Hotkeys: Ctrl+Shift+F show/hide overlay · Ctrl+Shift+T next style · Ctrl+Shift+M move mode · Ctrl+Shift+L start/stop log. FPS, lows and the frame-time graph need PresentMon and a running game; without it they show n/a.",
+   "lang": "am",
+   "runs": [
+    "L start",
+    "M move mode",
+    "T next style",
+    "stop log"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.",
+   "lang": "el",
+   "runs": [
+    "multi thread"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.",
+   "lang": "hy",
+   "runs": [
+    "Not report"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.",
+   "lang": "km",
+   "runs": [
+    "Not report"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Read speed can be inflated by the OS cache.",
+   "lang": "lo",
+   "runs": [
+    "OS cache"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.",
+   "lang": "my",
+   "runs": [
+    "multi thread"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Hotkeys: Ctrl+Shift+F show/hide overlay · Ctrl+Shift+T next style · Ctrl+Shift+M move mode · Ctrl+Shift+L start/stop log. FPS, lows and the frame-time graph need PresentMon and a running game; without it they show n/a.",
+   "lang": "my",
+   "runs": [
+    "frame-time graph"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Windows controls these in its own Settings. REDLINE cannot switch them itself. Open the setting, change it, then press Refresh. Allowed or Denied is shown only where Windows reports it; otherwise it says Not reported.",
+   "lang": "my",
+   "runs": [
+    "Not Report"
+   ],
+   "surface": "desktop"
+  },
+  {
+   "key": "Turn on 'Allow display over other apps' for REDLINE, then come back",
+   "lang": "fa",
+   "runs": [
+    "Allow display over other apps"
+   ],
+   "surface": "android"
+  },
+  {
+   "key": "Nearby Bluetooth allowed",
+   "lang": "ky",
+   "runs": [
+    "Nearby Bluetooth'"
+   ],
+   "surface": "android"
+  }
+ ],
+ "note": "Runs of English words inside a pack that is not written in Latin letters, recorded when the check was written. Fix the string, or add it here with --accept; never by editing a count.",
+ "recorded": "2026-12-08"
+}
