@@ -146,8 +146,12 @@ jobs:
           # The repo manifest can fall behind the APK people already have, and
           # Android installs a permission-reducing update without complaint.
           BASE="$RUNNER_TEMP/baseline.apk"
-          curl -sSL -o "$BASE" https://aethon-dl.aethongroup.workers.dev/dl/redline/android
+          # The baseline is the APK people already have: the newest published file in the public downloads repository,
+          # which is where the site's cards point too. The source repository is private, so nothing here may read it.
+          curl -sSL -o "$BASE" https://github.com/aethongroup/redline-downloads/releases/latest/download/REDLINE-android.apk
           test -s "$BASE" || { echo "FAIL: the download route served no baseline APK"; exit 1; }
+          python3 -c "import zipfile,sys; sys.exit(0 if zipfile.is_zipfile(sys.argv[1]) else 1)" "$BASE" || \
+            { echo "FAIL: the download route served something that is not an APK"; exit 1; }
           echo "baseline: $(stat -c%s "$BASE") bytes, sha256 $(sha256sum "$BASE" | cut -d' ' -f1)"
           python3 tools/release/manifest-drift.py --new REDLINE-android.apk --baseline "$BASE" \
             --label "REDLINE ${GITHUB_REF_NAME}"
