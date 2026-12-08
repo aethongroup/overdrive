@@ -13,7 +13,7 @@ would notice. Additions are printed and never fail.
 Two things to know before writing any check against an APK.
 
 **Never grep the APK as text.** The binary `AndroidManifest.xml` keeps its strings in a pool that is UTF-16LE, so a
-search for `HomeAlias` in the raw bytes comes back empty for a manifest that declares it. This happened: a check
+search for a component name in the raw bytes comes back empty for a manifest that declares it. This happened: a check
 reported the home-screen alias missing from a shipped build that had it, and the only reason it was caught is that the
 same manifest was then parsed properly. A text search also cannot tell a declared component from a string that happens
 to appear somewhere else in the file.

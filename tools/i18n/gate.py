@@ -75,6 +75,10 @@ def kotlin_shape_gaps(path=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
+    # The ceilings may fall, never rise. Without a way to record a fall they only ever get lowered by hand, and a
+    # ceiling that sits above the real count is slack nobody is watching. This writes the actual counts back, and it
+    # refuses to write anything that would loosen a ceiling.
+    ap.add_argument("--tighten-baseline", action="store_true")
     args = ap.parse_args()
 
     exc = load_json(EXCEPTIONS, {"exceptions": []})["exceptions"]
@@ -144,6 +148,17 @@ def main():
                         f"only shrink, so translate the pair or drop the entry")
 
     total_ident = sum(identical.values())
+    if args.tighten_baseline:
+        for k, old in base.get("identical", {}).items():
+            if identical.get(k, 0) > old:
+                raise SystemExit(f"refusing to write: {k} would rise from {old} to {identical[k]}")
+        if total_ident > base.get("identical_total", total_ident):
+            raise SystemExit(f"refusing to write: the total would rise to {total_ident}")
+        base["identical"] = {k: identical.get(k, 0) for k in base.get("identical", {})}
+        base["identical_total"] = total_ident
+        json.dump(base, open(BASELINE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        open(BASELINE, "a", encoding="utf-8").write("\n")
+        print(f"baseline tightened: identical total now {total_ident}")
     grew = []
     for k, ceiling in base.get("identical", {}).items():
         if identical.get(k, 0) > ceiling:

@@ -76,7 +76,6 @@ object Tr {
         "Do Not Disturb access allowed" to "الوصول لعدم الإزعاج مسموح", "Allow Do Not Disturb access" to "السماح بالوصول لعدم الإزعاج",
         "Exact alarms allowed" to "التنبيهات الدقيقة مسموحة", "Allow exact alarms" to "السماح بالتنبيهات الدقيقة",
         "Install unknown apps allowed" to "تثبيت التطبيقات المجهولة مسموح", "Allow install unknown apps" to "السماح بتثبيت التطبيقات المجهولة",
-        "Default home app: REDLINE" to "تطبيق الشاشة الرئيسية: REDLINE", "Set as default home app" to "تعيين كشاشة رئيسية افتراضية",
         // toasts
         "Notifications are already allowed" to "الإشعارات مسموحة بالفعل",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "لن يسأل أندرويد مجددًا. افتح الإعدادات ثم الإشعارات وفعّلها.",
@@ -91,7 +90,6 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ابحث عن REDLINE في القائمة وفعّل 'السماح بالوصول للاستخدام'",
         "Find REDLINE in the list and turn it on, then come back" to "ابحث عن REDLINE في القائمة وفعّله ثم عد",
         "Open Settings and look for REDLINE" to "افتح الإعدادات وابحث عن REDLINE",
-        "REDLINE is already the home app" to "REDLINE هو تطبيق الشاشة الرئيسية بالفعل",
         "This is already on." to "هذا مفعّل بالفعل.",
         // note
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "يخفي أندرويد حمل المعالج وترددات الأنوية وبيانات كرت الشاشة عن التطبيقات على معظم الهواتف، لذا تظهر كـ محجوب من أندرويد. لا شيء هنا مقدَّر. سرعة الرابط هي الرقم الذي تبلّغ عنه الشبكة وليست اختبار سرعة. قراءات التخزين لا تحتاج إذنًا. FPS للتطبيقات الأخرى غير متاح على أندرويد.",
@@ -175,8 +173,7 @@ object Tr {
         "Allow modify system settings" to "Permitir modificar la configuración del sistema", "Do Not Disturb access allowed" to "Acceso No Molestar permitido",
         "Allow Do Not Disturb access" to "Permitir el acceso a No molestar", "Exact alarms allowed" to "Alarmas exactas permitidas",
         "Allow exact alarms" to "Permitir alarmas exactas", "Install unknown apps allowed" to "Instalar aplicaciones desconocidas permitidas",
-        "Allow install unknown apps" to "Permitir instalar aplicaciones desconocidas", "Default home app: REDLINE" to "Aplicación de inicio predeterminada: REDLINE",
-        "Set as default home app" to "Establecer como aplicación de inicio predeterminada", "Notifications are already allowed" to "Ya se permiten notificaciones",
+        "Allow install unknown apps" to "Permitir instalar aplicaciones desconocidas", "Notifications are already allowed" to "Ya se permiten notificaciones",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android no volverá a preguntar. Abra Configuración, luego Notificaciones y actívelas.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android no volverá a preguntar. Abra Configuración, luego Permisos y actívelo.",
         "Allowed" to "Permitido",
@@ -188,8 +185,7 @@ object Tr {
         "Usage access is already allowed" to "El acceso de uso ya está permitido",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Busque REDLINE en la lista y active 'Permitir acceso de uso'",
         "Find REDLINE in the list and turn it on, then come back" to "Busque REDLINE en la lista, actívelo y luego regrese",
-        "Open Settings and look for REDLINE" to "Abra Configuración y busque REDLINE", "REDLINE is already the home app" to "REDLINE ya es la aplicación de inicio",
-        "This is already on." to "Esto ya está en marcha.",
+        "Open Settings and look for REDLINE" to "Abra Configuración y busque REDLINE", "This is already on." to "Esto ya está en marcha.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android oculta la carga de la CPU, los relojes por núcleo y los datos de la GPU de las aplicaciones en la mayoría de los teléfonos, por lo que dicen Oculto por Android. Aquí no se estima nada. La velocidad del enlace es la cifra que informa la red, no una prueba de velocidad. Las lecturas de almacenamiento no necesitan permiso. FPS de otras aplicaciones no está disponible en Android.",
         "Cold" to "frio", "Dead" to "muerto", "Emergency" to "Emergencia", "Good" to "bueno", "Normal" to "normales", "Offline" to "Sin conexión",
         "Over voltage" to "Sobre voltaje", "Overheating" to "sobrecalentamiento", "Shutdown" to "Apagar", "Connected" to "Conectado", "Ethernet" to "Ethernet",
@@ -215,7 +211,7 @@ object Tr {
         "No games found" to "No se encontraron juegos",
         "Installed apps" to "Aplicaciones instaladas",
         "Cancel" to "Cancelar"
-    
+
     ) }
 
     private val FR by lazy { mapOf(
@@ -266,7 +262,6 @@ object Tr {
         "Allow Do Not Disturb access" to "Autoriser l'accès Ne pas déranger", "Exact alarms allowed" to "Alarmes exactes autorisées",
         "Allow exact alarms" to "Autoriser les alarmes exactes", "Install unknown apps allowed" to "Installer des applications inconnues autorisées",
         "Allow install unknown apps" to "Autoriser l'installation d'applications inconnues",
-        "Default home app: REDLINE" to "Application domestique par défaut : REDLINE", "Set as default home app" to "Définir comme application domestique par défaut",
         "Notifications are already allowed" to "Les notifications sont déjà autorisées",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ne demandera plus. Ouvrez Paramètres, puis Notifications et activez-les.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ne demandera plus. Ouvrez Paramètres, puis Autorisations et activez-le.",
@@ -280,7 +275,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Recherchez REDLINE dans la liste et activez « Autoriser l'accès à l'utilisation »",
         "Find REDLINE in the list and turn it on, then come back" to "Recherchez REDLINE dans la liste et activez-le, puis revenez",
         "Open Settings and look for REDLINE" to "Ouvrez les paramètres et recherchez REDLINE",
-        "REDLINE is already the home app" to "REDLINE est déjà l'application pour la maison", "This is already on." to "C'est déjà le cas.",
+        "This is already on." to "C'est déjà le cas.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android masque la charge du processeur, les horloges par cœur et les données GPU des applications sur la plupart des téléphones, donc ceux-ci disent Caché par Android. Rien ici n'est estimé. La vitesse de la liaison est le chiffre rapporté par le réseau, et non un test de vitesse. Les lectures de stockage ne nécessitent aucune autorisation. Les FPS d'autres applications ne sont pas disponibles sur Android.",
         "Cold" to "Froid", "Dead" to "Mort", "Emergency" to "Urgence", "Good" to "Bien", "Normal" to "Normale", "Offline" to "Hors ligne",
         "Over voltage" to "Surtension", "Overheating" to "Surchauffe", "Shutdown" to "Arrêt", "Connected" to "Connecté", "Ethernet" to "Ethernet",
@@ -306,7 +301,7 @@ object Tr {
         "No games found" to "Aucun jeu trouvé",
         "Installed apps" to "Applications installées",
         "Cancel" to "Annuler"
-    
+
     ) }
 
     private val DE by lazy { mapOf(
@@ -354,7 +349,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Stummschaltung zugelassen", "Allow Do Not Disturb access" to "Zugang zu Nicht stören erlauben",
         "Exact alarms allowed" to "Genauere Weckzeiten erlaubt", "Allow exact alarms" to "Genaues Wecken zulassen",
         "Install unknown apps allowed" to "Unbekannte Apps installieren erlaubt", "Allow install unknown apps" to "Unbekannte Apps installieren",
-        "Default home app: REDLINE" to "Standard-Startprogramm: REDLINE", "Set as default home app" to "Standard-Home-App",
         "Notifications are already allowed" to "Benachrichtigungen sind bereits erlaubt",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android fragt nicht noch einmal. Öffne Einstellungen, dann Benachrichtigungen und schalte sie ein.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android fragt nicht noch einmal. Öffne Einstellungen, dann Berechtigungen, und schalte es ein.",
@@ -368,7 +362,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "REDLINE in der Liste finden und 'Nutzungszugriff erlauben' aktivieren",
         "Find REDLINE in the list and turn it on, then come back" to "Finde REDLINE in der Liste und schalte es ein, dann kehre zurück",
         "Open Settings and look for REDLINE" to "Öffnen Sie Einstellungen und suchen Sie nach REDLINE",
-        "REDLINE is already the home app" to "REDLINE ist bereits die Startseite", "This is already on." to "Das ist bereits aktiviert.",
+        "This is already on." to "Das ist bereits aktiviert.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android verbirgt die CPU-Auslastung, die Taktfrequenz pro Kern und GPU-Daten vor Apps auf den meisten Handys, sodass diese \"Von Android ausgeblendet\" anzeigen. Hier wird nichts geschätzt. Die Linkgeschwindigkeit ist die vom Netzwerk gemeldete Zahl, kein Speedtest. Für die Speicherlesungen sind keine Berechtigungen erforderlich. Die FPS anderer Apps sind auf Android nicht verfügbar.",
         "Cold" to "Kalt", "Dead" to "Tot", "Emergency" to "Notfall", "Good" to "Gut", "Normal" to "Normal", "Offline" to "Offline", "Over voltage" to "Überspannung",
         "Overheating" to "Überhitzung", "Shutdown" to "Herunterfahren", "Connected" to "Verbunden", "Ethernet" to "Ethernet", "Mobile data" to "Mobilfunkdaten",
@@ -393,7 +387,7 @@ object Tr {
         "No games found" to "Keine Spiele gefunden",
         "Installed apps" to "Installierte Apps",
         "Cancel" to "Abbrechen"
-    
+
     ) }
 
     private val PT by lazy { mapOf(
@@ -441,8 +435,7 @@ object Tr {
         "Allow modify system settings" to "Permitir modificar as configurações do sistema", "Do Not Disturb access allowed" to "Acesso Não perturbe permitido",
         "Allow Do Not Disturb access" to "Permitir acesso Não perturbe", "Exact alarms allowed" to "Alarmes exatos permitidos",
         "Allow exact alarms" to "Permitir alarmes exatos", "Install unknown apps allowed" to "Instalar aplicativos desconhecidos permitidos",
-        "Allow install unknown apps" to "Permitir instalação de aplicativos desconhecidos", "Default home app: REDLINE" to "Aplicativo inicial padrão: REDLINE",
-        "Set as default home app" to "Definir como aplicativo inicial padrão", "Notifications are already allowed" to "Notificações já são permitidas",
+        "Allow install unknown apps" to "Permitir instalação de aplicativos desconhecidos", "Notifications are already allowed" to "Notificações já são permitidas",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android não perguntará novamente. Abra Configurações, depois Notificações e ative-as.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android não perguntará novamente. Abra Configurações, Permissões e ative-o.",
         "Allowed" to "Permitido",
@@ -454,8 +447,7 @@ object Tr {
         "Usage access is already allowed" to "O acesso de uso já está permitido",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Encontre REDLINE na lista e ative 'Permitir acesso de uso'",
         "Find REDLINE in the list and turn it on, then come back" to "Encontre REDLINE na lista, ligue-o e volte",
-        "Open Settings and look for REDLINE" to "Abra Configurações e procure REDLINE", "REDLINE is already the home app" to "REDLINE já é o aplicativo doméstico",
-        "This is already on." to "Isso já está ativado.",
+        "Open Settings and look for REDLINE" to "Abra Configurações e procure REDLINE", "This is already on." to "Isso já está ativado.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "O Android oculta a carga da CPU, os relógios por núcleo e os dados da GPU dos aplicativos na maioria dos telefones, então aqueles dizem Oculto pelo Android. Nada aqui é estimado. A velocidade do link é o valor relatado pela rede, não um teste de velocidade. As leituras de armazenamento não precisam de permissão. O FPS de outros aplicativos não está disponível no Android.",
         "Cold" to "Frio", "Dead" to "Morto", "Emergency" to "Emergência", "Good" to "Bom", "Normal" to "Normais", "Offline" to "Off-line",
         "Over voltage" to "Sobretensão", "Overheating" to "Superaquecimento", "Shutdown" to "Desligamento", "Connected" to "Conectado", "Ethernet" to "Ethernet",
@@ -481,7 +473,7 @@ object Tr {
         "No games found" to "Nenhum jogo encontrado",
         "Installed apps" to "Aplicativos instalados",
         "Cancel" to "Cancelar"
-    
+
     ) }
 
     private val IT by lazy { mapOf(
@@ -531,8 +523,7 @@ object Tr {
         "Allow modify system settings" to "Consenti la modifica delle impostazioni di sistema", "Do Not Disturb access allowed" to "Accesso Non disturbare consentito",
         "Allow Do Not Disturb access" to "Consenti l'accesso Non disturbare", "Exact alarms allowed" to "Sono ammessi allarmi esatti",
         "Allow exact alarms" to "Consenti allarmi esatti", "Install unknown apps allowed" to "È consentita l'installazione di app sconosciute",
-        "Allow install unknown apps" to "Consenti l'installazione di app sconosciute", "Default home app: REDLINE" to "App domestica predefinita: REDLINE",
-        "Set as default home app" to "Imposta come app domestica predefinita", "Notifications are already allowed" to "Le notifiche sono già consentite",
+        "Allow install unknown apps" to "Consenti l'installazione di app sconosciute", "Notifications are already allowed" to "Le notifiche sono già consentite",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android non te lo chiederà più. Apri Impostazioni, quindi Notifiche e attivale.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android non te lo chiederà più. Apri Impostazioni, quindi Autorizzazioni e attivalo.",
         "Allowed" to "Consentito",
@@ -544,8 +535,7 @@ object Tr {
         "Usage access is already allowed" to "L'accesso all'utilizzo è già consentito",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Trova REDLINE nell'elenco e attiva \"Consenti accesso all'utilizzo\"",
         "Find REDLINE in the list and turn it on, then come back" to "Trova REDLINE nell'elenco e attivalo, quindi torna indietro",
-        "Open Settings and look for REDLINE" to "Apri Impostazioni e cerca REDLINE", "REDLINE is already the home app" to "REDLINE è già l'app per la casa",
-        "This is already on." to "Questo è già attivo.",
+        "Open Settings and look for REDLINE" to "Apri Impostazioni e cerca REDLINE", "This is already on." to "Questo è già attivo.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android nasconde il carico della CPU, gli orologi per core e i dati della GPU dalle app sulla maggior parte dei telefoni, quindi quelli dicono Nascosto da Android. Niente qui è stimato. La velocità del collegamento è il valore riportato dalla rete, non un test di velocità. Le letture della memoria non necessitano di autorizzazione. Gli FPS di altre app non sono disponibili su Android.",
         "Cold" to "Freddo", "Dead" to "Morto", "Emergency" to "Emergenza", "Good" to "Bene", "Normal" to "Normale", "Offline" to "Non in linea",
         "Over voltage" to "Sovratensione", "Overheating" to "Surriscaldamento", "Shutdown" to "Spegnimento", "Connected" to "Connesso", "Ethernet" to "Ethernet",
@@ -571,7 +561,7 @@ object Tr {
         "No games found" to "Nessun gioco trovato",
         "Installed apps" to "App installate",
         "Cancel" to "Annulla"
-    
+
     ) }
 
     private val NL by lazy { mapOf(
@@ -619,8 +609,7 @@ object Tr {
         "Allow modify system settings" to "Sta wijziging van systeeminstellingen toe", "Do Not Disturb access allowed" to "Toegang niet storen toegestaan",
         "Allow Do Not Disturb access" to "Sta 'Niet storen'-toegang toe", "Exact alarms allowed" to "Exacte alarmen toegestaan",
         "Allow exact alarms" to "Sta exacte alarmen toe", "Install unknown apps allowed" to "Installeer onbekende apps toegestaan",
-        "Allow install unknown apps" to "Sta installatie van onbekende apps toe", "Default home app: REDLINE" to "Standaard thuis-app: REDLINE",
-        "Set as default home app" to "Instellen als standaard thuis-app", "Notifications are already allowed" to "Meldingen zijn al toegestaan",
+        "Allow install unknown apps" to "Sta installatie van onbekende apps toe", "Notifications are already allowed" to "Meldingen zijn al toegestaan",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android zal het niet nog een keer vragen. Open Instellingen, vervolgens Meldingen en schakel ze in.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android zal het niet nog een keer vragen. Open Instellingen, vervolgens Machtigingen en schakel het in.",
         "Allowed" to "Toegestaan",
@@ -632,8 +621,7 @@ object Tr {
         "Usage access is already allowed" to "Gebruikstoegang is al toegestaan",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Zoek REDLINE in de lijst en schakel 'Gebruikstoegang toestaan' in",
         "Find REDLINE in the list and turn it on, then come back" to "Zoek REDLINE in de lijst, schakel het in en kom dan terug",
-        "Open Settings and look for REDLINE" to "Open Instellingen en zoek naar REDLINE", "REDLINE is already the home app" to "REDLINE is al de thuis-app",
-        "This is already on." to "Dit is al aan de gang.",
+        "Open Settings and look for REDLINE" to "Open Instellingen en zoek naar REDLINE", "This is already on." to "Dit is al aan de gang.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android verbergt CPU-belasting, kloksnelheden per core en GPU-gegevens van apps op de meeste telefoons, dus die zeggen Hidden by Android. Hier wordt niets geschat. De verbindingssnelheid is het cijfer dat het netwerk rapporteert, geen snelheidstest. Voor opslagmetingen is geen toestemming vereist. FPS van andere apps is niet beschikbaar op Android.",
         "Cold" to "Koud", "Dead" to "Dood", "Emergency" to "Noodsituatie", "Good" to "Goed", "Normal" to "Normaal", "Offline" to "Offline",
         "Over voltage" to "Overspanning", "Overheating" to "Oververhitting", "Shutdown" to "Afsluiten", "Connected" to "Verbonden", "Ethernet" to "Ethernet",
@@ -659,7 +647,7 @@ object Tr {
         "No games found" to "Geen spellen gevonden",
         "Installed apps" to "Geïnstalleerde apps",
         "Cancel" to "Annuleer"
-    
+
     ) }
 
     private val SV by lazy { mapOf(
@@ -706,7 +694,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Stör ej-åtkomst tillåten", "Allow Do Not Disturb access" to "Tillåt Stör ej-åtkomst",
         "Exact alarms allowed" to "Exakta larm tillåtna", "Allow exact alarms" to "Tillåt exakta larm",
         "Install unknown apps allowed" to "Installera okända appar tillåtna", "Allow install unknown apps" to "Tillåt installation av okända appar",
-        "Default home app: REDLINE" to "Standard hemapp: REDLINE", "Set as default home app" to "Ställ in som standardapp för hemmet",
         "Notifications are already allowed" to "Aviseringar är redan tillåtna",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android kommer inte att fråga igen. Öppna Inställningar, sedan Aviseringar och aktivera dem.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android kommer inte att fråga igen. Öppna Inställningar, sedan Behörigheter och aktivera den.",
@@ -719,8 +706,7 @@ object Tr {
         "Usage access is already allowed" to "Användningsåtkomst är redan tillåten",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Hitta REDLINE i listan och aktivera \"Tillåt användningsåtkomst\"",
         "Find REDLINE in the list and turn it on, then come back" to "Hitta REDLINE i listan och slå på den och kom sedan tillbaka",
-        "Open Settings and look for REDLINE" to "Öppna Inställningar och leta efter REDLINE", "REDLINE is already the home app" to "REDLINE är redan hemappen",
-        "This is already on." to "Det här är redan igång.",
+        "Open Settings and look for REDLINE" to "Öppna Inställningar och leta efter REDLINE", "This is already on." to "Det här är redan igång.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android döljer CPU-belastning, klockor per kärna och GPU-data från appar på de flesta telefoner, så de säger Hidden by Android. Inget här är uppskattat. Länkhastighet är den siffra som nätverket rapporterar, inte ett hastighetstest. Lagringsavläsningar behöver inget tillstånd. FPS för andra appar är inte tillgängligt på Android.",
         "Cold" to "Kallt", "Dead" to "Död", "Emergency" to "Nödsituation", "Good" to "Bra", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Överspänning", "Overheating" to "Överhettning", "Shutdown" to "Avstängning", "Connected" to "Ansluten", "Ethernet" to "Ethernet",
@@ -745,7 +731,7 @@ object Tr {
         "No games found" to "Inga spel hittades",
         "Installed apps" to "Installerade appar",
         "Cancel" to "Avbryt"
-    
+
     ) }
 
     private val DA by lazy { mapOf(
@@ -793,7 +779,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Forstyr ikke-adgang tilladt", "Allow Do Not Disturb access" to "Tillad Forstyr ikke-adgang",
         "Exact alarms allowed" to "Præcise alarmer tilladt", "Allow exact alarms" to "Tillad nøjagtige alarmer",
         "Install unknown apps allowed" to "Installer ukendte apps tilladt", "Allow install unknown apps" to "Tillad installation af ukendte apps",
-        "Default home app: REDLINE" to "Standard hjemmeapp: REDLINE", "Set as default home app" to "Indstil som standard hjemmeapp",
         "Notifications are already allowed" to "Notifikationer er allerede tilladt",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android vil ikke spørge igen. Åbn Indstillinger, derefter Notifikationer, og slå dem til.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android vil ikke spørge igen. Åbn Indstillinger, derefter Tilladelser, og slå det til.",
@@ -806,8 +791,7 @@ object Tr {
         "Usage access is already allowed" to "Brugsadgang er allerede tilladt",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Find REDLINE på listen, og slå 'Tillad brugsadgang' til",
         "Find REDLINE in the list and turn it on, then come back" to "Find REDLINE på listen og tænd den, og vend derefter tilbage",
-        "Open Settings and look for REDLINE" to "Åbn Indstillinger og se efter REDLINE", "REDLINE is already the home app" to "REDLINE er allerede hjemme-appen",
-        "This is already on." to "Dette er allerede tændt.",
+        "Open Settings and look for REDLINE" to "Åbn Indstillinger og se efter REDLINE", "This is already on." to "Dette er allerede tændt.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skjuler CPU-belastning, per-core ure og GPU-data fra apps på de fleste telefoner, så de siger Hidden by Android. Intet her er estimeret. Linkhastighed er det tal, netværket rapporterer, ikke en hastighedstest. Lageraflæsninger kræver ingen tilladelse. FPS for andre apps er ikke tilgængelig på Android.",
         "Cold" to "Kold", "Dead" to "Død", "Emergency" to "Nødsituation", "Good" to "Godt", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Overspænding", "Overheating" to "Overophedning", "Shutdown" to "Nedlukning", "Connected" to "Forbundet", "Ethernet" to "Ethernet",
@@ -832,7 +816,7 @@ object Tr {
         "No games found" to "Ingen spil fundet",
         "Installed apps" to "Installerede apps",
         "Cancel" to "Annuller"
-    
+
     ) }
 
     private val NO by lazy { mapOf(
@@ -878,7 +862,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Ikke forstyrr-tilgang tillatt", "Allow Do Not Disturb access" to "Tillat Ikke forstyrr-tilgang",
         "Exact alarms allowed" to "Nøyaktige alarmer tillatt", "Allow exact alarms" to "Tillat eksakte alarmer",
         "Install unknown apps allowed" to "Installer ukjente apper tillatt", "Allow install unknown apps" to "Tillat installering av ukjente apper",
-        "Default home app: REDLINE" to "Standard hjemmeapp: REDLINE", "Set as default home app" to "Angi som standard hjemmeapp",
         "Notifications are already allowed" to "Varsler er allerede tillatt",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android vil ikke spørre igjen. Åpne Innstillinger, deretter Varsler, og slå dem på.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android vil ikke spørre igjen. Åpne Innstillinger, deretter Tillatelser, og slå den på.",
@@ -891,8 +874,7 @@ object Tr {
         "Usage access is already allowed" to "Brukstilgang er allerede tillatt",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Finn REDLINE i listen og slå på 'Tillat brukstilgang'",
         "Find REDLINE in the list and turn it on, then come back" to "Finn REDLINE i listen og slå den på, og kom så tilbake",
-        "Open Settings and look for REDLINE" to "Åpne Innstillinger og se etter REDLINE", "REDLINE is already the home app" to "REDLINE er allerede hjemmeappen",
-        "This is already on." to "Dette er allerede på.",
+        "Open Settings and look for REDLINE" to "Åpne Innstillinger og se etter REDLINE", "This is already on." to "Dette er allerede på.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skjuler CPU-belastning, per-kjerne-klokker og GPU-data fra apper på de fleste telefoner, så de sier Hidden by Android. Ingenting her er estimert. Linkhastighet er tallet nettverket rapporterer, ikke en hastighetstest. Lagringsavlesninger trenger ingen tillatelse. FPS for andre apper er ikke tilgjengelig på Android.",
         "Cold" to "Kaldt", "Dead" to "Død", "Emergency" to "Nødsituasjon", "Good" to "Bra", "Normal" to "Normal", "Offline" to "Frakoblet",
         "Over voltage" to "Overspenning", "Overheating" to "Overoppheting", "Shutdown" to "Avslutning", "Connected" to "Tilkoblet", "Ethernet" to "Ethernet",
@@ -917,7 +899,7 @@ object Tr {
         "No games found" to "Ingen spill funnet",
         "Installed apps" to "Installerte apper",
         "Cancel" to "Avbryt"
-    
+
     ) }
 
     private val FI by lazy { mapOf(
@@ -965,8 +947,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Älä häiritse -käyttö sallittu", "Allow Do Not Disturb access" to "Salli Älä häiritse -käyttö",
         "Exact alarms allowed" to "Tarkat hälytykset sallittu", "Allow exact alarms" to "Salli tarkat hälytykset",
         "Install unknown apps allowed" to "Tuntemattomien sovellusten asentaminen sallittu",
-        "Allow install unknown apps" to "Salli tuntemattomien sovellusten asentaminen", "Default home app: REDLINE" to "Oletuskotisovellus: REDLINE",
-        "Set as default home app" to "Aseta oletuskotisovellukseksi", "Notifications are already allowed" to "Ilmoitukset ovat jo sallittuja",
+        "Allow install unknown apps" to "Salli tuntemattomien sovellusten asentaminen", "Notifications are already allowed" to "Ilmoitukset ovat jo sallittuja",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ei kysy uudelleen. Avaa Asetukset, sitten Ilmoitukset ja ota ne käyttöön.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ei kysy uudelleen. Avaa Asetukset, sitten Käyttöoikeudet ja ota se käyttöön.",
         "Allowed" to "Sallittu",
@@ -978,8 +959,7 @@ object Tr {
         "Usage access is already allowed" to "Käyttöoikeus on jo sallittu",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Etsi luettelosta REDLINE ja ota käyttöön \"Salli käyttöoikeus\"",
         "Find REDLINE in the list and turn it on, then come back" to "Etsi luettelosta REDLINE ja kytke se päälle ja palaa sitten",
-        "Open Settings and look for REDLINE" to "Avaa Asetukset ja etsi REDLINE", "REDLINE is already the home app" to "REDLINE on jo kotisovellus",
-        "This is already on." to "Tämä on jo päällä.",
+        "Open Settings and look for REDLINE" to "Avaa Asetukset ja etsi REDLINE", "This is already on." to "Tämä on jo päällä.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android piilottaa suorittimen kuormituksen, ydinkohtaiset kellot ja grafiikkasuorittimen tiedot useimpien puhelimien sovelluksista, joten niissä sanotaan Hidden by Android. Tässä ei ole arvioitu mitään. Linkin nopeus on verkon raportoima luku, ei nopeustesti. Tallennuslukemat eivät vaadi lupaa. Muiden sovellusten FPS ei ole käytettävissä Androidissa.",
         "Cold" to "Kylmä", "Dead" to "Kuollut", "Emergency" to "Hätä", "Good" to "Hyvä", "Normal" to "Normaali", "Offline" to "Offline-tilassa",
         "Over voltage" to "Ylijännite", "Overheating" to "Ylikuumeneminen", "Shutdown" to "Sammutus", "Connected" to "Yhdistetty", "Ethernet" to "Ethernet",
@@ -1005,7 +985,7 @@ object Tr {
         "No games found" to "Pelejä ei löytynyt",
         "Installed apps" to "Asennetut sovellukset",
         "Cancel" to "Peruuta"
-    
+
     ) }
 
     private val PL by lazy { mapOf(
@@ -1055,8 +1035,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Dostęp w trybie „Nie przeszkadzać” jest dozwolony",
         "Allow Do Not Disturb access" to "Zezwól na dostęp w trybie „Nie przeszkadzać”.", "Exact alarms allowed" to "Dokładne alarmy dozwolone",
         "Allow exact alarms" to "Zezwalaj na dokładne alarmy", "Install unknown apps allowed" to "Instalowanie nieznanych aplikacji jest dozwolone",
-        "Allow install unknown apps" to "Zezwalaj na instalowanie nieznanych aplikacji", "Default home app: REDLINE" to "Domyślna aplikacja domowa: REDLINE",
-        "Set as default home app" to "Ustaw jako domyślną aplikację domową", "Notifications are already allowed" to "Powiadomienia są już dozwolone",
+        "Allow install unknown apps" to "Zezwalaj na instalowanie nieznanych aplikacji", "Notifications are already allowed" to "Powiadomienia są już dozwolone",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android nie będzie pytać ponownie. Otwórz Ustawienia, następnie Powiadomienia i włącz je.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android nie będzie pytać ponownie. Otwórz Ustawienia, następnie Uprawnienia i włącz je.",
         "Allowed" to "Dozwolone",
@@ -1068,8 +1047,7 @@ object Tr {
         "Usage access is already allowed" to "Dostęp do wykorzystania jest już dozwolony",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Znajdź REDLINE na liście i włącz opcję „Zezwalaj na dostęp do użytkowania”",
         "Find REDLINE in the list and turn it on, then come back" to "Znajdź REDLINE na liście i włącz go, a następnie wróć",
-        "Open Settings and look for REDLINE" to "Otwórz Ustawienia i poszukaj REDLINE", "REDLINE is already the home app" to "REDLINE jest już aplikacją domową",
-        "This is already on." to "To już trwa.",
+        "Open Settings and look for REDLINE" to "Otwórz Ustawienia i poszukaj REDLINE", "This is already on." to "To już trwa.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ukrywa obciążenie procesora, zegary na rdzeń i dane GPU przed aplikacjami na większości telefonów, więc te mówią „Ukryte przez Androida”. Nic tutaj nie jest szacunkowe. Szybkość łącza to wartość raportowana przez sieć, a nie test szybkości. Odczyty pamięci nie wymagają pozwolenia. Liczba klatek na sekundę w innych aplikacjach nie jest dostępna na Androidzie.",
         "Cold" to "Zimno", "Dead" to "Martwy", "Emergency" to "Awaryjne", "Good" to "Dobrze", "Normal" to "Normalne", "Offline" to "Nieaktywny",
         "Over voltage" to "Nadmierne napięcie", "Overheating" to "Przegrzanie", "Shutdown" to "Wyłączenie", "Connected" to "Połączono", "Ethernet" to "Ethernetu",
@@ -1095,7 +1073,7 @@ object Tr {
         "No games found" to "Nie znaleziono żadnych gier",
         "Installed apps" to "Zainstalowane aplikacje",
         "Cancel" to "Anuluj"
-    
+
     ) }
 
     private val CS by lazy { mapOf(
@@ -1142,7 +1120,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Přístup k režimu Nerušit je povolen", "Allow Do Not Disturb access" to "Povolit přístup k režimu Nerušit",
         "Exact alarms allowed" to "Přesné alarmy povoleny", "Allow exact alarms" to "Povolit přesné alarmy",
         "Install unknown apps allowed" to "Povolená instalace neznámých aplikací", "Allow install unknown apps" to "Povolit instalaci neznámých aplikací",
-        "Default home app: REDLINE" to "Výchozí domácí aplikace: REDLINE", "Set as default home app" to "Nastavit jako výchozí domácí aplikaci",
         "Notifications are already allowed" to "Oznámení jsou již povolena",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android se již nebude ptát. Otevřete Nastavení, poté Oznámení a zapněte je.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android se již nebude ptát. Otevřete Nastavení, poté Oprávnění a zapněte jej.",
@@ -1155,8 +1132,7 @@ object Tr {
         "Usage access is already allowed" to "Přístup k používání je již povolen",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Najděte REDLINE v seznamu a zapněte 'Povolit přístup k použití'",
         "Find REDLINE in the list and turn it on, then come back" to "Najděte REDLINE v seznamu a zapněte jej, pak se vraťte",
-        "Open Settings and look for REDLINE" to "Otevřete Nastavení a vyhledejte REDLINE", "REDLINE is already the home app" to "REDLINE je již domácí aplikace",
-        "This is already on." to "Toto je již zapnuto.",
+        "Open Settings and look for REDLINE" to "Otevřete Nastavení a vyhledejte REDLINE", "This is already on." to "Toto je již zapnuto.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skrývá zatížení procesoru, takty jednotlivých jader a data GPU z aplikací na většině telefonů, takže se říká, že je to Hidden by Android. Nic se zde neodhaduje. Rychlost připojení je údaj o síti, nikoli test rychlosti. Údaje z úložiště nevyžadují žádné oprávnění. FPS jiných aplikací není na Androidu k dispozici.",
         "Cold" to "Studená", "Dead" to "Mrtvý", "Emergency" to "Pohotovost", "Good" to "Dobře", "Normal" to "Normální", "Offline" to "Offline",
         "Over voltage" to "Přepětí", "Overheating" to "Přehřívání", "Shutdown" to "Vypnutí", "Connected" to "Připojeno", "Ethernet" to "Ethernet",
@@ -1181,7 +1157,7 @@ object Tr {
         "No games found" to "Nebyly nalezeny žádné hry",
         "Installed apps" to "Nainstalované aplikace",
         "Cancel" to "Zrušit"
-    
+
     ) }
 
     private val SK by lazy { mapOf(
@@ -1229,8 +1205,7 @@ object Tr {
         "Allow modify system settings" to "Povoliť úpravu systémových nastavení", "Do Not Disturb access allowed" to "Prístup k režimu Nerušiť je povolený",
         "Allow Do Not Disturb access" to "Povoliť prístup k režimu Nerušiť", "Exact alarms allowed" to "Povolené presné alarmy",
         "Allow exact alarms" to "Povoliť presné alarmy", "Install unknown apps allowed" to "Povolená inštalácia neznámych aplikácií",
-        "Allow install unknown apps" to "Povoliť inštaláciu neznámych aplikácií", "Default home app: REDLINE" to "Predvolená domáca aplikácia: REDLINE",
-        "Set as default home app" to "Nastaviť ako predvolenú domácu aplikáciu", "Notifications are already allowed" to "Upozornenia sú už povolené",
+        "Allow install unknown apps" to "Povoliť inštaláciu neznámych aplikácií", "Notifications are already allowed" to "Upozornenia sú už povolené",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android sa už nebude pýtať. Otvorte Nastavenia, potom Upozornenia a zapnite ich.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android sa už nebude pýtať. Otvorte Nastavenia, potom Povolenia a zapnite ho.",
         "Allowed" to "Povolené",
@@ -1242,8 +1217,7 @@ object Tr {
         "Usage access is already allowed" to "Prístup na používanie je už povolený",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Nájdite REDLINE v zozname a zapnite 'Povoliť prístup na použitie'",
         "Find REDLINE in the list and turn it on, then come back" to "Nájdite REDLINE v zozname a zapnite ho, potom sa vráťte",
-        "Open Settings and look for REDLINE" to "Otvorte Nastavenia a vyhľadajte REDLINE", "REDLINE is already the home app" to "REDLINE je už domáca aplikácia",
-        "This is already on." to "Toto je už zapnuté.",
+        "Open Settings and look for REDLINE" to "Otvorte Nastavenia a vyhľadajte REDLINE", "This is already on." to "Toto je už zapnuté.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skrýva zaťaženie procesora, takty jednotlivých jadier a údaje GPU z aplikácií na väčšine telefónov, takže sa hovorí, že Android je skrytý. Nič sa tu neodhaduje. Rýchlosť pripojenia je údaj, ktorý sieť uvádza, nie test rýchlosti. Úložné údaje nepotrebujú žiadne povolenie. FPS iných aplikácií nie je v systéme Android k dispozícii.",
         "Cold" to "Studená", "Dead" to "Mŕtvy", "Emergency" to "Pohotovosť", "Good" to "Dobre", "Normal" to "Normálne", "Offline" to "Offline",
         "Over voltage" to "Prepätie", "Overheating" to "Prehrievanie", "Shutdown" to "Vypnutie", "Connected" to "Pripojené", "Ethernet" to "Ethernet",
@@ -1269,7 +1243,7 @@ object Tr {
         "No games found" to "Nenašli sa žiadne hry",
         "Installed apps" to "Nainštalované aplikácie",
         "Cancel" to "Zrušiť"
-    
+
     ) }
 
     private val HU by lazy { mapOf(
@@ -1321,7 +1295,6 @@ object Tr {
         "Exact alarms allowed" to "Pontos riasztás megengedett", "Allow exact alarms" to "Pontos riasztások engedélyezése",
         "Install unknown apps allowed" to "Ismeretlen alkalmazások telepítése engedélyezett",
         "Allow install unknown apps" to "Ismeretlen alkalmazások telepítésének engedélyezése",
-        "Default home app: REDLINE" to "Alapértelmezett otthoni alkalmazás: REDLINE", "Set as default home app" to "Beállítás alapértelmezett otthoni alkalmazásként",
         "Notifications are already allowed" to "Az értesítések már engedélyezettek",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android nem kérdez többé. Nyissa meg a Beállítások, majd az Értesítések menüpontot, és kapcsolja be őket.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android nem kérdez többé. Nyissa meg a Beállítások, majd az Engedélyek menüpontot, és kapcsolja be.",
@@ -1335,7 +1308,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Keresse meg a REDLINE címet a listában, és kapcsolja be a „Használati hozzáférés engedélyezése” lehetőséget.",
         "Find REDLINE in the list and turn it on, then come back" to "Keresse meg a listában REDLINE, kapcsolja be, majd térjen vissza",
         "Open Settings and look for REDLINE" to "Nyissa meg a Beállításokat, és keresse meg a REDLINE",
-        "REDLINE is already the home app" to "A REDLINE már az otthoni alkalmazás", "This is already on." to "Ez már be van kapcsolva.",
+        "This is already on." to "Ez már be van kapcsolva.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Az Android elrejti a CPU-terhelést, a magonkénti órajeleket és a GPU-adatokat a legtöbb telefonon lévő alkalmazások elől, így ezek azt mondják, hogy Hidden by Android. Itt nincs becslés. A kapcsolati sebesség a hálózat által közölt adat, nem pedig sebességteszt. A tárolási leolvasásokhoz nincs szükség engedélyre. Más alkalmazások FPS-e nem érhető el Androidon.",
         "Cold" to "Hideg", "Dead" to "Halott", "Emergency" to "Vészhelyzet", "Good" to "Jó", "Normal" to "Normális", "Offline" to "Offline",
         "Over voltage" to "Túlfeszültség", "Overheating" to "Túlmelegedés", "Shutdown" to "Leállítás", "Connected" to "Csatlakozva", "Ethernet" to "Ethernet",
@@ -1361,7 +1334,7 @@ object Tr {
         "No games found" to "Nem található játék",
         "Installed apps" to "Telepített alkalmazások",
         "Cancel" to "Mégse"
-    
+
     ) }
 
     private val RO by lazy { mapOf(
@@ -1411,7 +1384,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Accesul Nu deranjați este permis", "Allow Do Not Disturb access" to "Permite accesul Nu deranja",
         "Exact alarms allowed" to "Alarme exacte permise", "Allow exact alarms" to "Permite alarme exacte",
         "Install unknown apps allowed" to "Instalați aplicații necunoscute permise", "Allow install unknown apps" to "Permite instalarea de aplicații necunoscute",
-        "Default home app: REDLINE" to "Aplicație de acasă implicită: REDLINE", "Set as default home app" to "Setați ca aplicație de acasă implicită",
         "Notifications are already allowed" to "Notificările sunt deja permise",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android nu va mai întreba. Deschide Setări, apoi Notificări și activează-le.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android nu va mai întreba. Deschide Setări, apoi Permisiuni și pornește-l.",
@@ -1424,8 +1396,7 @@ object Tr {
         "Usage access is already allowed" to "Accesul de utilizare este deja permis",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Găsiți REDLINE în listă și activați „Permiteți accesul utilizării”",
         "Find REDLINE in the list and turn it on, then come back" to "Găsiți REDLINE în listă și porniți-o, apoi reveniți",
-        "Open Settings and look for REDLINE" to "Deschide Setări și caută REDLINE", "REDLINE is already the home app" to "REDLINE este deja aplicația de acasă",
-        "This is already on." to "Aceasta este deja activată.",
+        "Open Settings and look for REDLINE" to "Deschide Setări și caută REDLINE", "This is already on." to "Aceasta este deja activată.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ascunde încărcarea procesorului, ceasurile pe nucleu și datele GPU din aplicațiile de pe majoritatea telefoanelor, așa că acestea spun Ascuns de Android. Nimic aici nu este estimat. Viteza conexiunii este cifra pe care o raportează rețeaua, nu un test de viteză. Citirile de stocare nu au nevoie de permisiune. FPS-ul altor aplicații nu este disponibil pe Android.",
         "Cold" to "Frig", "Dead" to "Moartă", "Emergency" to "Urgență", "Good" to "Bun", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Supratensiune", "Overheating" to "Supraîncălzire", "Shutdown" to "Închidere", "Connected" to "Conectat", "Ethernet" to "Ethernet",
@@ -1451,7 +1422,7 @@ object Tr {
         "No games found" to "Nu s-au găsit jocuri",
         "Installed apps" to "Aplicații instalate",
         "Cancel" to "Anulează"
-    
+
     ) }
 
     private val BG by lazy { mapOf(
@@ -1503,7 +1474,6 @@ object Tr {
         "Allow Do Not Disturb access" to "Разрешаване на достъп до „Не безпокойте“.", "Exact alarms allowed" to "Разрешени са точни аларми",
         "Allow exact alarms" to "Разрешаване на точни аларми", "Install unknown apps allowed" to "Позволено е инсталирането на неизвестни приложения",
         "Allow install unknown apps" to "Разрешете инсталирането на неизвестни приложения",
-        "Default home app: REDLINE" to "Домашно приложение по подразбиране: REDLINE", "Set as default home app" to "Задайте като домашно приложение по подразбиране",
         "Notifications are already allowed" to "Известията вече са разрешени",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android няма да пита отново. Отворете Настройки, след това Известия и ги включете.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android няма да пита отново. Отворете Настройки, след това Разрешения и го включете.",
@@ -1516,8 +1486,7 @@ object Tr {
         "Usage access is already allowed" to "Достъпът за използване вече е разрешен",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Намерете REDLINE в списъка и включете „Разрешаване на достъп до използването“",
         "Find REDLINE in the list and turn it on, then come back" to "Намерете REDLINE в списъка и го включете, след което се върнете",
-        "Open Settings and look for REDLINE" to "Отворете Настройки и потърсете REDLINE", "REDLINE is already the home app" to "REDLINE вече е домашното приложение",
-        "This is already on." to "Това вече е включено.",
+        "Open Settings and look for REDLINE" to "Отворете Настройки и потърсете REDLINE", "This is already on." to "Това вече е включено.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android скрива натоварването на процесора, честотите на ядрото и GPU данните от приложенията на повечето телефони, така че те казват Скрити от Android. Тук нищо не се оценява. Скоростта на връзката е цифрата, която мрежата отчита, а не тест за скорост. Отчитанията за съхранение не се нуждаят от разрешение. FPS на други приложения не е наличен на Android.",
         "Cold" to "Студено", "Dead" to "Мъртъв", "Emergency" to "Спешен случай", "Good" to "добре", "Normal" to "нормално", "Offline" to "Офлайн",
         "Over voltage" to "Пренапрежение", "Overheating" to "Прегряване", "Shutdown" to "Изключване", "Connected" to "Свързан", "Ethernet" to "Ethernet",
@@ -1543,7 +1512,7 @@ object Tr {
         "No games found" to "Няма намерени игри",
         "Installed apps" to "Инсталирани приложения",
         "Cancel" to "Отказ"
-    
+
     ) }
 
     private val EL by lazy { mapOf(
@@ -1595,7 +1564,6 @@ object Tr {
         "Exact alarms allowed" to "Επιτρέπονται ακριβείς συναγερμοί", "Allow exact alarms" to "Επιτρέψτε τους ακριβείς συναγερμούς",
         "Install unknown apps allowed" to "Επιτρέπεται η εγκατάσταση άγνωστων εφαρμογών",
         "Allow install unknown apps" to "Να επιτρέπεται η εγκατάσταση άγνωστων εφαρμογών",
-        "Default home app: REDLINE" to "Προεπιλεγμένη εφαρμογή για το σπίτι: REDLINE", "Set as default home app" to "Ορισμός ως προεπιλεγμένη αρχική εφαρμογή",
         "Notifications are already allowed" to "Οι ειδοποιήσεις επιτρέπονται ήδη",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Ο Android δεν θα ξαναρωτήσει. Ανοίξτε τις Ρυθμίσεις, μετά τις Ειδοποιήσεις και ενεργοποιήστε τις.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Ο Android δεν θα ξαναρωτήσει. Ανοίξτε τις Ρυθμίσεις, μετά τα δικαιώματα και ενεργοποιήστε το.",
@@ -1609,7 +1577,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Βρείτε το REDLINE στη λίστα και ενεργοποιήστε το \"Άδεια πρόσβασης χρήσης\"",
         "Find REDLINE in the list and turn it on, then come back" to "Βρείτε το REDLINE στη λίστα και ενεργοποιήστε το και μετά επιστρέψτε",
         "Open Settings and look for REDLINE" to "Ανοίξτε τις Ρυθμίσεις και αναζητήστε REDLINE",
-        "REDLINE is already the home app" to "Το REDLINE είναι ήδη η εφαρμογή για το σπίτι", "This is already on." to "Αυτό είναι ήδη ενεργοποιημένο.",
+        "This is already on." to "Αυτό είναι ήδη ενεργοποιημένο.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Το Android αποκρύπτει το φορτίο CPU, τα ρολόγια ανά πυρήνα και τα δεδομένα GPU από τις εφαρμογές στα περισσότερα τηλέφωνα, έτσι ώστε να λένε Απόκρυψη από Android. Τίποτα εδώ δεν υπολογίζεται. Η ταχύτητα σύνδεσης είναι ο αριθμός που αναφέρει το δίκτυο, όχι μια δοκιμή ταχύτητας. Οι ενδείξεις αποθήκευσης δεν χρειάζονται άδεια. Τα FPS άλλων εφαρμογών δεν είναι διαθέσιμα στο Android.",
         "Cold" to "Κρύο", "Dead" to "Νεκρός", "Emergency" to "Έκτακτη ανάγκη", "Good" to "Καλό", "Normal" to "Κανονικό", "Offline" to "Εκτός σύνδεσης",
         "Over voltage" to "Υπερβολική τάση", "Overheating" to "Υπερθέρμανση", "Shutdown" to "Διακοπή λειτουργίας", "Connected" to "Συνδεδεμένος",
@@ -1635,7 +1603,7 @@ object Tr {
         "No games found" to "Δεν βρέθηκαν παιχνίδια",
         "Installed apps" to "Εγκατεστημένες εφαρμογές",
         "Cancel" to "Ακύρωση"
-    
+
     ) }
 
     private val HR by lazy { mapOf(
@@ -1683,8 +1651,7 @@ object Tr {
         "Allow modify system settings" to "Dopusti izmjenu postavki sustava", "Do Not Disturb access allowed" to "Dopušten pristup načinu Ne uznemiravaj",
         "Allow Do Not Disturb access" to "Dopusti pristup Ne uznemiravaj", "Exact alarms allowed" to "Dopušteni točni alarmi",
         "Allow exact alarms" to "Omogući točne alarme", "Install unknown apps allowed" to "Dopušteno instaliranje nepoznatih aplikacija",
-        "Allow install unknown apps" to "Dopusti instalaciju nepoznatih aplikacija", "Default home app: REDLINE" to "Zadana početna aplikacija: REDLINE",
-        "Set as default home app" to "Postavi kao zadanu početnu aplikaciju", "Notifications are already allowed" to "Obavijesti su već dopuštene",
+        "Allow install unknown apps" to "Dopusti instalaciju nepoznatih aplikacija", "Notifications are already allowed" to "Obavijesti su već dopuštene",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android neće više pitati. Otvorite Postavke, zatim Obavijesti i uključite ih.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android neće više pitati. Otvorite Postavke, zatim Dopuštenja i uključite ih.",
         "Allowed" to "Dopušteno",
@@ -1696,8 +1663,7 @@ object Tr {
         "Usage access is already allowed" to "Pristup korištenju već je dopušten",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Pronađite REDLINE na popisu i uključite \"Dopusti pristup korištenju\"",
         "Find REDLINE in the list and turn it on, then come back" to "Pronađite REDLINE na popisu i uključite ga, a zatim se vratite",
-        "Open Settings and look for REDLINE" to "Otvorite Postavke i potražite REDLINE", "REDLINE is already the home app" to "REDLINE već je početna aplikacija",
-        "This is already on." to "Ovo je već uključeno.",
+        "Open Settings and look for REDLINE" to "Otvorite Postavke i potražite REDLINE", "This is already on." to "Ovo je već uključeno.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skriva CPU opterećenje, taktove po jezgri i GPU podatke iz aplikacija na većini telefona, pa one kažu Hidden by Android. Ovdje ništa nije procijenjeno. Brzina veze brojka je koju mreža prijavljuje, a ne test brzine. Očitavanja pohrane ne trebaju dopuštenje. FPS drugih aplikacija nije dostupan na Androidu.",
         "Cold" to "hladno", "Dead" to "mrtav", "Emergency" to "Hitna pomoć", "Good" to "dobro", "Normal" to "normalno", "Offline" to "Izvan mreže",
         "Over voltage" to "Prenaponski", "Overheating" to "Pregrijavanje", "Shutdown" to "Isključivanje", "Connected" to "Povezan", "Ethernet" to "Ethernet",
@@ -1723,7 +1689,7 @@ object Tr {
         "No games found" to "Nije pronađena nijedna igra",
         "Installed apps" to "Instalirane aplikacije",
         "Cancel" to "Odustani"
-    
+
     ) }
 
     private val SR by lazy { mapOf(
@@ -1772,8 +1738,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Приступ режиму Не узнемиравај је дозвољен", "Allow Do Not Disturb access" to "Дозволите приступ режиму Не узнемиравај",
         "Exact alarms allowed" to "Дозвољени су тачни аларми", "Allow exact alarms" to "Дозволите тачне аларме",
         "Install unknown apps allowed" to "Дозвољено је инсталирање непознатих апликација",
-        "Allow install unknown apps" to "Дозволите инсталирање непознатих апликација", "Default home app: REDLINE" to "Подразумевана кућна апликација: ЗКС0КЗ",
-        "Set as default home app" to "Постави као подразумевану кућну апликацију", "Notifications are already allowed" to "Обавештења су већ дозвољена",
+        "Allow install unknown apps" to "Дозволите инсталирање непознатих апликација", "Notifications are already allowed" to "Обавештења су већ дозвољена",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Андроид неће поново питати. Отворите Подешавања, затим Обавештења и укључите их.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Андроид неће поново питати. Отворите Подешавања, затим Дозволе и укључите га.",
         "Allowed" to "Дозвољено",
@@ -1785,8 +1750,7 @@ object Tr {
         "Usage access is already allowed" to "Приступ коришћењу је већ дозвољен",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Пронађите ЗКС0КЗ на листи и укључите „Дозволи приступ коришћењу“",
         "Find REDLINE in the list and turn it on, then come back" to "Пронађите ЗКС0КЗ на листи и укључите га, а затим се вратите",
-        "Open Settings and look for REDLINE" to "Отворите Подешавања и потражите ЗКС0КЗ", "REDLINE is already the home app" to "ЗКС0КЗ је већ кућна апликација",
-        "This is already on." to "Ово је већ укључено.",
+        "Open Settings and look for REDLINE" to "Отворите Подешавања и потражите ЗКС0КЗ", "This is already on." to "Ово је већ укључено.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Андроид сакрива оптерећење ЦПУ-а, тактове по језгру и податке ГПУ-а из апликација на већини телефона, тако да оне кажу Хидден би Андроид. Овде се ништа не процењује. Брзина везе је цифра коју мрежа извештава, а не тест брзине. За очитавања за складиштење није потребна дозвола. ФПС других апликација није доступан на Андроид-у.",
         "Cold" to "Хладно", "Dead" to "Мртав", "Emergency" to "Хитно", "Good" to "Добро", "Normal" to "Нормално", "Offline" to "Оффлине",
         "Over voltage" to "Прекомерни напон", "Overheating" to "Прегревање", "Shutdown" to "Схутдовн", "Connected" to "Повезано", "Ethernet" to "Етхернет",
@@ -1812,7 +1776,7 @@ object Tr {
         "No games found" to "Нема пронађених игара",
         "Installed apps" to "Инсталиране апликације",
         "Cancel" to "Откажи"
-    
+
     ) }
 
     private val SL by lazy { mapOf(
@@ -1860,8 +1824,7 @@ object Tr {
         "Allow modify system settings" to "Dovoli spreminjanje sistemskih nastavitev", "Do Not Disturb access allowed" to "Dostop do načina Ne moti je dovoljen",
         "Allow Do Not Disturb access" to "Dovoli dostop do načina Ne moti", "Exact alarms allowed" to "Dovoljeni natančni alarmi",
         "Allow exact alarms" to "Dovoli točne alarme", "Install unknown apps allowed" to "Namestitev neznanih aplikacij je dovoljena",
-        "Allow install unknown apps" to "Dovoli namestitev neznanih aplikacij", "Default home app: REDLINE" to "Privzeta domača aplikacija: REDLINE",
-        "Set as default home app" to "Nastavi kot privzeto domačo aplikacijo", "Notifications are already allowed" to "Obvestila so že dovoljena",
+        "Allow install unknown apps" to "Dovoli namestitev neznanih aplikacij", "Notifications are already allowed" to "Obvestila so že dovoljena",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ne bo več vprašal. Odprite Nastavitve, nato Obvestila in jih vklopite.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ne bo več vprašal. Odprite Nastavitve, nato Dovoljenja in ga vklopite.",
         "Allowed" to "Dovoljeno",
@@ -1873,8 +1836,7 @@ object Tr {
         "Usage access is already allowed" to "Dostop do uporabe je že dovoljen",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Na seznamu poiščite REDLINE in vklopite »Dovoli dostop do uporabe«.",
         "Find REDLINE in the list and turn it on, then come back" to "Poiščite REDLINE na seznamu in ga vklopite, nato se vrnite",
-        "Open Settings and look for REDLINE" to "Odprite nastavitve in poiščite REDLINE", "REDLINE is already the home app" to "REDLINE je že domača aplikacija",
-        "This is already on." to "To je že vklopljeno.",
+        "Open Settings and look for REDLINE" to "Odprite nastavitve in poiščite REDLINE", "This is already on." to "To je že vklopljeno.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android skrije obremenitev procesorja, ure na jedro in podatke grafičnega procesorja pred aplikacijami na večini telefonov, zato se na njih piše Hidden by Android. Nič tukaj ni ocenjeno. Hitrost povezave je podatek, ki ga sporoča omrežje, in ne test hitrosti. Odčitki za shranjevanje ne potrebujejo dovoljenja. FPS drugih aplikacij ni na voljo v sistemu Android.",
         "Cold" to "hladno", "Dead" to "Mrtev", "Emergency" to "Nujna pomoč", "Good" to "Dobro", "Normal" to "normalno", "Offline" to "Brez povezave",
         "Over voltage" to "Prenapetost", "Overheating" to "Pregrevanje", "Shutdown" to "Izklop", "Connected" to "Povezan", "Ethernet" to "Ethernet",
@@ -1900,7 +1862,7 @@ object Tr {
         "No games found" to "Ni najdenih iger",
         "Installed apps" to "Nameščene aplikacije",
         "Cancel" to "Prekliči"
-    
+
     ) }
 
     private val UK by lazy { mapOf(
@@ -1950,8 +1912,7 @@ object Tr {
         "Allow modify system settings" to "Дозволити змінювати налаштування системи", "Do Not Disturb access allowed" to "Доступ до режиму «Не турбувати» дозволено",
         "Allow Do Not Disturb access" to "Дозволити доступ режиму «Не турбувати».", "Exact alarms allowed" to "Допускається точна сигналізація",
         "Allow exact alarms" to "Дозволити точні будильники", "Install unknown apps allowed" to "Дозволено встановлення невідомих програм",
-        "Allow install unknown apps" to "Дозволити встановлення невідомих програм", "Default home app: REDLINE" to "Домашня програма за умовчанням: REDLINE",
-        "Set as default home app" to "Встановити як домашню програму за умовчанням", "Notifications are already allowed" to "Сповіщення вже дозволено",
+        "Allow install unknown apps" to "Дозволити встановлення невідомих програм", "Notifications are already allowed" to "Сповіщення вже дозволено",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android більше не питатиме. Відкрийте «Налаштування», потім «Сповіщення» та ввімкніть їх.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android більше не питатиме. Відкрийте «Налаштування», потім «Дозволи» та ввімкніть його.",
         "Allowed" to "Дозволено",
@@ -1963,8 +1924,7 @@ object Tr {
         "Usage access is already allowed" to "Доступ до використання вже дозволено",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Знайдіть REDLINE у списку та ввімкніть «Дозволити доступ до використання»",
         "Find REDLINE in the list and turn it on, then come back" to "Знайдіть REDLINE у списку та ввімкніть його, а потім поверніться",
-        "Open Settings and look for REDLINE" to "Відкрийте налаштування та знайдіть REDLINE", "REDLINE is already the home app" to "REDLINE вже є домашнім додатком",
-        "This is already on." to "Це вже включено.",
+        "Open Settings and look for REDLINE" to "Відкрийте налаштування та знайдіть REDLINE", "This is already on." to "Це вже включено.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android приховує навантаження ЦП, тактову частоту кожного ядра та дані графічного процесора від додатків на більшості телефонів, тому вони кажуть «Приховано Android». Тут нічого не оцінюється. Швидкість з’єднання – це цифра, яку повідомляє мережа, а не тест швидкості. Зчитування пам’яті не потребує дозволу. FPS інших програм недоступний на Android.",
         "Cold" to "Холодний", "Dead" to "Мертвий", "Emergency" to "Надзвичайна ситуація", "Good" to "добре", "Normal" to "нормальний", "Offline" to "Офлайн",
         "Over voltage" to "Перевищення напруги", "Overheating" to "Перегрів", "Shutdown" to "Вимкнення", "Connected" to "Підключено", "Ethernet" to "Ethernet",
@@ -1990,7 +1950,7 @@ object Tr {
         "No games found" to "Ігор не знайдено",
         "Installed apps" to "Встановлені програми",
         "Cancel" to "Скасувати"
-    
+
     ) }
 
     private val RU by lazy { mapOf(
@@ -2039,8 +1999,7 @@ object Tr {
         "Allow modify system settings" to "Разрешить изменение настроек системы", "Do Not Disturb access allowed" to "Доступ к режиму «Не беспокоить» разрешен",
         "Allow Do Not Disturb access" to "Разрешить доступ к режиму «Не беспокоить»", "Exact alarms allowed" to "Разрешены точные сигналы тревоги",
         "Allow exact alarms" to "Разрешить точные сигналы тревоги", "Install unknown apps allowed" to "Установка неизвестных приложений разрешена",
-        "Allow install unknown apps" to "Разрешить установку неизвестных приложений", "Default home app: REDLINE" to "Домашнее приложение по умолчанию: REDLINE",
-        "Set as default home app" to "Установить как домашнее приложение по умолчанию", "Notifications are already allowed" to "Уведомления уже разрешены",
+        "Allow install unknown apps" to "Разрешить установку неизвестных приложений", "Notifications are already allowed" to "Уведомления уже разрешены",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android больше не будет спрашивать. Откройте «Настройки», затем «Уведомления» и включите их.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android больше не будет спрашивать. Откройте «Настройки», затем «Разрешения» и включите его.",
         "Allowed" to "Разрешено",
@@ -2053,7 +2012,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Найдите REDLINE в списке и включите «Разрешить доступ к использованию».",
         "Find REDLINE in the list and turn it on, then come back" to "Найдите REDLINE в списке и включите его, затем вернитесь",
         "Open Settings and look for REDLINE" to "Откройте «Настройки» и найдите REDLINE.",
-        "REDLINE is already the home app" to "REDLINE уже является домашним приложением", "This is already on." to "Это уже включено.",
+        "This is already on." to "Это уже включено.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android скрывает загрузку процессора, частоту каждого ядра и данные графического процессора из приложений на большинстве телефонов, поэтому в них говорится «Скрыто Android». Здесь ничего не оценивается. Скорость соединения — это показатель, который сообщает сеть, а не результат теста скорости. Показания хранилища не требуют разрешения. FPS других приложений недоступен на Android.",
         "Cold" to "Холодный", "Dead" to "Мертвый", "Emergency" to "Чрезвычайная ситуация", "Good" to "Хорошо", "Normal" to "Нормальный", "Offline" to "Оффлайн",
         "Over voltage" to "Перенапряжение", "Overheating" to "Перегрев", "Shutdown" to "Выключение", "Connected" to "Подключено", "Ethernet" to "Ethernet",
@@ -2079,7 +2038,7 @@ object Tr {
         "No games found" to "Игры не найдены",
         "Installed apps" to "Установленные приложения",
         "Cancel" to "Отмена"
-    
+
     ) }
 
     private val BE by lazy { mapOf(
@@ -2128,8 +2087,7 @@ object Tr {
         "Allow modify system settings" to "Дазволіць змяняць налады сістэмы", "Do Not Disturb access allowed" to "Доступ у рэжым \"Не турбаваць\" дазволены",
         "Allow Do Not Disturb access" to "Дазволіць доступ рэжыму \"Не турбаваць\".", "Exact alarms allowed" to "Дазволены дакладныя будзільнікі",
         "Allow exact alarms" to "Дазволіць дакладныя будзільнікі", "Install unknown apps allowed" to "Дазволена ўстаноўка невядомых праграм",
-        "Allow install unknown apps" to "Дазволіць усталёўваць невядомыя праграмы", "Default home app: REDLINE" to "Галоўная праграма па змаўчанні: REDLINE",
-        "Set as default home app" to "Усталяваць у якасці хатняй праграмы па змаўчанні", "Notifications are already allowed" to "Апавяшчэнні ўжо дазволены",
+        "Allow install unknown apps" to "Дазволіць усталёўваць невядомыя праграмы", "Notifications are already allowed" to "Апавяшчэнні ўжо дазволены",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android не будзе пытацца зноў. Адкрыйце «Настройкі», затым «Апавяшчэнні» і ўключыце іх.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android не будзе пытацца зноў. Адкрыйце «Настройкі», затым «Дазволы» і ўключыце іх.",
         "Allowed" to "Дазволена",
@@ -2141,8 +2099,7 @@ object Tr {
         "Usage access is already allowed" to "Доступ да выкарыстання ўжо дазволены",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Знайдзіце REDLINE у спісе і ўключыце «Дазволіць доступ да выкарыстання»",
         "Find REDLINE in the list and turn it on, then come back" to "Знайдзіце REDLINE у спісе і ўключыце яго, потым вярніцеся",
-        "Open Settings and look for REDLINE" to "Адкрыйце Налады і знайдзіце REDLINE", "REDLINE is already the home app" to "REDLINE ужо з'яўляецца хатняй праграмай",
-        "This is already on." to "Гэта ўжо ўключана.",
+        "Open Settings and look for REDLINE" to "Адкрыйце Налады і знайдзіце REDLINE", "This is already on." to "Гэта ўжо ўключана.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android хавае нагрузку на працэсар, тактавую частату кожнага ядра і дадзеныя графічнага працэсара ад праграм на большасці тэлефонаў, таму яны кажуць \"Схавана Android\". Тут нічога не ацэньваецца. Хуткасць спасылкі - гэта лічба, якую паведамляе сетка, а не тэст хуткасці. Сховішча паказанняў не патрабуе дазволу. FPS іншых праграм недаступны на Android.",
         "Cold" to "Халодны", "Dead" to "Мёртвы", "Emergency" to "Надзвычайная сітуацыя", "Good" to "Добра", "Normal" to "Нармальны", "Offline" to "У аўтаномным рэжыме",
         "Over voltage" to "Перанапружанне", "Overheating" to "Перагрэў", "Shutdown" to "Адключэнне", "Connected" to "Падключана", "Ethernet" to "Ethernet",
@@ -2168,7 +2125,7 @@ object Tr {
         "No games found" to "Гульні не знойдзены",
         "Installed apps" to "Усталяваныя праграмы",
         "Cancel" to "Адмяніць"
-    
+
     ) }
 
     private val LT by lazy { mapOf(
@@ -2218,8 +2175,7 @@ object Tr {
         "Allow modify system settings" to "Leisti keisti sistemos nustatymus", "Do Not Disturb access allowed" to "Prieiga prie režimo Netrukdyti leidžiama",
         "Allow Do Not Disturb access" to "Suteikite prieigą prie netrukdymo režimo", "Exact alarms allowed" to "Leidžiami tikslūs signalai",
         "Allow exact alarms" to "Leisti tikslius pavojaus signalus", "Install unknown apps allowed" to "Leidžiama įdiegti nežinomas programas",
-        "Allow install unknown apps" to "Leisti įdiegti nežinomas programas", "Default home app: REDLINE" to "Numatytoji namų programa: REDLINE",
-        "Set as default home app" to "Nustatyti kaip numatytąją namų programą", "Notifications are already allowed" to "Pranešimai jau leidžiami",
+        "Allow install unknown apps" to "Leisti įdiegti nežinomas programas", "Notifications are already allowed" to "Pranešimai jau leidžiami",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android daugiau neprašys. Atidarykite Nustatymai, tada Pranešimai ir įjunkite juos.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android daugiau neprašys. Atidarykite Nustatymai, tada Leidimai ir įjunkite.",
         "Allowed" to "Leidžiama",
@@ -2231,8 +2187,7 @@ object Tr {
         "Usage access is already allowed" to "Naudojimo prieiga jau leidžiama",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Sąraše raskite REDLINE ir įjunkite „Leisti prieigą“",
         "Find REDLINE in the list and turn it on, then come back" to "Sąraše raskite REDLINE ir įjunkite, tada grįžkite",
-        "Open Settings and look for REDLINE" to "Atidarykite nustatymus ir ieškokite REDLINE", "REDLINE is already the home app" to "REDLINE jau yra namų programa",
-        "This is already on." to "Tai jau įjungta.",
+        "Open Settings and look for REDLINE" to "Atidarykite nustatymus ir ieškokite REDLINE", "This is already on." to "Tai jau įjungta.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "„Android“ slepia procesoriaus apkrovą, kiekvieno branduolio laikrodžius ir GPU duomenis iš daugelio telefonų programų, todėl sakoma, kad „Hidden by Android“. Čia nieko neįvertinta. Ryšio greitis yra tinklo ataskaitose nurodytas skaičius, o ne greičio testas. Saugojimo rodmenims leidimo nereikia. Kitų programų FPS negalima naudoti „Android“.",
         "Cold" to "Šalta", "Dead" to "Negyvas", "Emergency" to "Avarinė padėtis", "Good" to "Gerai", "Normal" to "Normalus", "Offline" to "Neprisijungus",
         "Over voltage" to "Virš įtampa", "Overheating" to "Perkaitimas", "Shutdown" to "Išjungimas", "Connected" to "Prisijungta", "Ethernet" to "Ethernet",
@@ -2258,7 +2213,7 @@ object Tr {
         "No games found" to "Žaidimų nerasta",
         "Installed apps" to "Įdiegtos programėlės",
         "Cancel" to "Atšaukti"
-    
+
     ) }
 
     private val LV by lazy { mapOf(
@@ -2307,8 +2262,7 @@ object Tr {
         "Allow modify system settings" to "Atļaut mainīt sistēmas iestatījumus", "Do Not Disturb access allowed" to "Atļauta piekļuve režīmam Netraucēt",
         "Allow Do Not Disturb access" to "Atļaujiet piekļuvi režīmam Netraucēt", "Exact alarms allowed" to "Atļauta precīza trauksme",
         "Allow exact alarms" to "Atļaut precīzus trauksmes signālus", "Install unknown apps allowed" to "Atļauts instalēt nezināmas programmas",
-        "Allow install unknown apps" to "Atļaut instalēt nezināmas programmas", "Default home app: REDLINE" to "Noklusējuma mājas lietotne: REDLINE",
-        "Set as default home app" to "Iestatīt kā noklusējuma mājas lietotni", "Notifications are already allowed" to "Paziņojumi jau ir atļauti",
+        "Allow install unknown apps" to "Atļaut instalēt nezināmas programmas", "Notifications are already allowed" to "Paziņojumi jau ir atļauti",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android vairs nejautās. Atveriet Iestatījumi, pēc tam Paziņojumi un ieslēdziet tos.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android vairs nejautās. Atveriet Iestatījumi, pēc tam Atļaujas un ieslēdziet to.",
         "Allowed" to "Atļauts",
@@ -2320,8 +2274,7 @@ object Tr {
         "Usage access is already allowed" to "Lietošanas piekļuve jau ir atļauta",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Sarakstā atrodiet REDLINE un ieslēdziet “Atļaut lietošanas piekļuvi”",
         "Find REDLINE in the list and turn it on, then come back" to "Sarakstā atrodiet REDLINE un ieslēdziet to, pēc tam atgriezieties",
-        "Open Settings and look for REDLINE" to "Atveriet iestatījumus un meklējiet REDLINE", "REDLINE is already the home app" to "REDLINE jau ir mājas lietotne",
-        "This is already on." to "Tas jau ir ieslēgts.",
+        "Open Settings and look for REDLINE" to "Atveriet iestatījumus un meklējiet REDLINE", "This is already on." to "Tas jau ir ieslēgts.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android paslēpj CPU slodzi, katra kodola pulksteņus un GPU datus no lietotnēm lielākajā daļā tālruņu, tāpēc tie saka, ka Android paslēpts. Šeit nekas nav novērtēts. Saites ātrums ir tīkla ziņojumos norādītais skaitlis, nevis ātruma pārbaude. Glabāšanas rādījumiem nav nepieciešama atļauja. Citu lietotņu FPS nav pieejama operētājsistēmā Android.",
         "Cold" to "Auksts", "Dead" to "Miris", "Emergency" to "Ārkārtas situācija", "Good" to "Labi", "Normal" to "Normāls", "Offline" to "Bezsaistē",
         "Over voltage" to "Pārspriegums", "Overheating" to "Pārkaršana", "Shutdown" to "Izslēgšana", "Connected" to "Savienots", "Ethernet" to "Ethernet",
@@ -2347,7 +2300,7 @@ object Tr {
         "No games found" to "Nav atrasta neviena spēle",
         "Installed apps" to "Instalētās lietotnes",
         "Cancel" to "Atcelt"
-    
+
     ) }
 
     private val ET by lazy { mapOf(
@@ -2394,7 +2347,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Režiimi Mitte segada juurdepääs on lubatud", "Allow Do Not Disturb access" to "Lubage juurdepääs režiimile Mitte segada",
         "Exact alarms allowed" to "Lubatud täpsed alarmid", "Allow exact alarms" to "Luba täpsed alarmid",
         "Install unknown apps allowed" to "Tundmatute rakenduste installimine on lubatud", "Allow install unknown apps" to "Luba installida tundmatuid rakendusi",
-        "Default home app: REDLINE" to "Vaikekodurakendus: REDLINE", "Set as default home app" to "Määra kodu vaikerakenduseks",
         "Notifications are already allowed" to "Märguanded on juba lubatud",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ei küsi enam. Avage Seaded, seejärel Teavitused ja lülitage need sisse.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ei küsi enam. Avage Seaded, seejärel Load ja lülitage see sisse.",
@@ -2407,8 +2359,7 @@ object Tr {
         "Usage access is already allowed" to "Kasutusjuurdepääs on juba lubatud",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Otsige loendist üles REDLINE ja lülitage sisse \"Luba kasutusjuurdepääs\"",
         "Find REDLINE in the list and turn it on, then come back" to "Otsige loendist üles REDLINE ja lülitage see sisse, seejärel tulge tagasi",
-        "Open Settings and look for REDLINE" to "Avage Seaded ja otsige REDLINE", "REDLINE is already the home app" to "REDLINE on juba kodurakendus",
-        "This is already on." to "See on juba sisse lülitatud.",
+        "Open Settings and look for REDLINE" to "Avage Seaded ja otsige REDLINE", "This is already on." to "See on juba sisse lülitatud.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android peidab enamiku telefonide rakendustest protsessori koormuse, tuumade kellad ja GPU-andmed, seega öeldakse Androidi poolt Peidetud. Siin pole midagi hinnatud. Ühenduse kiirus on näitaja, mida võrk teatab, mitte kiirustest. Salvestusnäidud ei vaja luba. Teiste rakenduste FPS pole Androidis saadaval.",
         "Cold" to "Külm", "Dead" to "Surnud", "Emergency" to "Hädaolukord", "Good" to "Hea", "Normal" to "Tavaline", "Offline" to "Võrguühenduseta",
         "Over voltage" to "Ülepinge", "Overheating" to "Ülekuumenemine", "Shutdown" to "Väljalülitamine", "Connected" to "Ühendatud", "Ethernet" to "Ethernet",
@@ -2434,7 +2385,7 @@ object Tr {
         "No games found" to "Ühtegi mängu ei leitud",
         "Installed apps" to "Installitud rakendused",
         "Cancel" to "Tühista"
-    
+
     ) }
 
     private val TR by lazy { mapOf(
@@ -2483,8 +2434,7 @@ object Tr {
         "Allow modify system settings" to "Sistem ayarlarını değiştirmeye izin ver", "Do Not Disturb access allowed" to "Rahatsız Etmeyin erişimine izin verildi",
         "Allow Do Not Disturb access" to "Rahatsız Etmeyin erişimine izin ver", "Exact alarms allowed" to "Tam alarmlara izin veriliyor",
         "Allow exact alarms" to "Kesin alarmlara izin ver", "Install unknown apps allowed" to "Bilinmeyen uygulamaların yüklenmesine izin veriliyor",
-        "Allow install unknown apps" to "Bilinmeyen uygulamaların yüklenmesine izin ver", "Default home app: REDLINE" to "Varsayılan ev uygulaması: REDLINE",
-        "Set as default home app" to "Varsayılan ev uygulaması olarak ayarla", "Notifications are already allowed" to "Bildirimlere zaten izin veriliyor",
+        "Allow install unknown apps" to "Bilinmeyen uygulamaların yüklenmesine izin ver", "Notifications are already allowed" to "Bildirimlere zaten izin veriliyor",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android bir daha sormayacak. Ayarlar'ı ve ardından Bildirimler'i açın ve bunları açın.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android bir daha sormayacak. Ayarlar'ı ve ardından İzinler'i açın ve açın.",
         "Allowed" to "İzin verildi",
@@ -2496,8 +2446,7 @@ object Tr {
         "Usage access is already allowed" to "Kullanım erişimine zaten izin verildi",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Listede REDLINE'yi bulun ve 'Kullanım erişimine izin ver' seçeneğini açın",
         "Find REDLINE in the list and turn it on, then come back" to "Listede REDLINE'yi bulun ve açın, ardından geri gelin",
-        "Open Settings and look for REDLINE" to "Ayarlar'ı açın ve REDLINE'yi arayın", "REDLINE is already the home app" to "REDLINE zaten ev uygulamasıdır",
-        "This is already on." to "Bu zaten açık.",
+        "Open Settings and look for REDLINE" to "Ayarlar'ı açın ve REDLINE'yi arayın", "This is already on." to "Bu zaten açık.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android, çoğu telefondaki uygulamalardan CPU yükünü, çekirdek başına saatleri ve GPU verilerini gizler; bu nedenle, Android tarafından Gizli olduğu söylenir. Burada hiçbir şey tahmin edilmemektedir. Bağlantı hızı, bir hız testi değil, ağın rapor ettiği rakamdır. Depolama okumalarının izne ihtiyacı yoktur. Diğer uygulamaların FPS'si Android'de mevcut değildir.",
         "Cold" to "Soğuk", "Dead" to "Ölü", "Emergency" to "Acil Durum", "Good" to "iyi", "Normal" to "normal", "Offline" to "Çevrimdışı",
         "Over voltage" to "Aşırı gerilim", "Overheating" to "Aşırı ısınma", "Shutdown" to "Kapatma", "Connected" to "Bağlı", "Ethernet" to "ethernet",
@@ -2522,7 +2471,7 @@ object Tr {
         "No games found" to "Oyun bulunamadı",
         "Installed apps" to "Yüklü uygulamalar",
         "Cancel" to "İptal"
-    
+
     ) }
 
     private val AZ by lazy { mapOf(
@@ -2572,8 +2521,7 @@ object Tr {
         "Do Not Disturb access allowed" to "\"Narahat Etməyin\" rejiminə girişə icazə verilir",
         "Allow Do Not Disturb access" to "Narahat Etməyin rejiminə girişə icazə verin", "Exact alarms allowed" to "Dəqiq həyəcan siqnallarına icazə verilir",
         "Allow exact alarms" to "Dəqiq həyəcan siqnallarına icazə verin", "Install unknown apps allowed" to "Naməlum proqramların quraşdırılmasına icazə verilir",
-        "Allow install unknown apps" to "Naməlum proqramların quraşdırılmasına icazə verin", "Default home app: REDLINE" to "Defolt ev tətbiqi: REDLINE",
-        "Set as default home app" to "Defolt ev proqramı olaraq təyin edin", "Notifications are already allowed" to "Bildirişlərə artıq icazə verilir",
+        "Allow install unknown apps" to "Naməlum proqramların quraşdırılmasına icazə verin", "Notifications are already allowed" to "Bildirişlərə artıq icazə verilir",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android bir daha soruşmayacaq. Parametrləri, sonra Bildirişləri açın və onları yandırın.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android bir daha soruşmayacaq. Parametrləri, sonra İcazələri açın və onu yandırın.",
         "Allowed" to "İcazə verilir",
@@ -2585,8 +2533,7 @@ object Tr {
         "Usage access is already allowed" to "İstifadəyə girişə artıq icazə verilib",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Siyahıda REDLINE tapın və \"İstifadəyə girişə icazə verin\"i aktiv edin",
         "Find REDLINE in the list and turn it on, then come back" to "Siyahıda REDLINE tapın və onu yandırın, sonra geri qayıdın",
-        "Open Settings and look for REDLINE" to "Parametrləri açın və REDLINE axtarın", "REDLINE is already the home app" to "REDLINE artıq ev proqramıdır",
-        "This is already on." to "Bu artıq aktivdir.",
+        "Open Settings and look for REDLINE" to "Parametrləri açın və REDLINE axtarın", "This is already on." to "Bu artıq aktivdir.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android əksər telefonlardakı proqramlardan CPU yükünü, hər nüvəli saatları və GPU məlumatlarını gizlədir, buna görə də Android tərəfindən Gizli deyirlər. Burada heç nə təxmin edilmir. Bağlantı sürəti sürət testi deyil, şəbəkənin bildirdiyi rəqəmdir. Saxlama oxunuşları icazə tələb etmir. Digər proqramların FPS-i Android-də mövcud deyil.",
         "Cold" to "Soyuq", "Dead" to "Ölü", "Emergency" to "Təcili", "Good" to "yaxşı", "Normal" to "Normal", "Offline" to "Oflayn",
         "Over voltage" to "Həddindən artıq gərginlik", "Overheating" to "Həddindən artıq istiləşmə", "Shutdown" to "Söndürmə", "Connected" to "Qoşuldu",
@@ -2612,7 +2559,7 @@ object Tr {
         "No games found" to "Heç bir oyun tapılmadı",
         "Installed apps" to "Quraşdırılmış proqramlar",
         "Cancel" to "Ləğv et"
-    
+
     ) }
 
     private val KA by lazy { mapOf(
@@ -2660,8 +2607,7 @@ object Tr {
         "Allow modify system settings" to "სისტემის პარამეტრების შეცვლის დაშვება", "Do Not Disturb access allowed" to "„არ შემაწუხო“ წვდომა დაშვებულია",
         "Allow Do Not Disturb access" to "დაუშვით „არ შემაწუხოთ“ წვდომა", "Exact alarms allowed" to "ზუსტი სიგნალიზაცია დაშვებულია",
         "Allow exact alarms" to "ზუსტი სიგნალიზაციის დაშვება", "Install unknown apps allowed" to "ნებადართულია უცნობი აპების ინსტალაცია",
-        "Allow install unknown apps" to "უცნობი აპების დაყენების ნება", "Default home app: REDLINE" to "სახლის ნაგულისხმევი აპლიკაცია: REDLINE",
-        "Set as default home app" to "დააყენეთ ნაგულისხმევი სახლის აპი", "Notifications are already allowed" to "შეტყობინებები უკვე დაშვებულია",
+        "Allow install unknown apps" to "უცნობი აპების დაყენების ნება", "Notifications are already allowed" to "შეტყობინებები უკვე დაშვებულია",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android აღარ გკითხავს. გახსენით პარამეტრები, შემდეგ შეტყობინებები და ჩართეთ ისინი.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android აღარ მოგთხოვს. გახსენით პარამეტრები, შემდეგ ნებართვები და ჩართეთ.",
         "Allowed" to "ნებადართულია",
@@ -2673,8 +2619,7 @@ object Tr {
         "Usage access is already allowed" to "გამოყენებაზე წვდომა უკვე დაშვებულია",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "იპოვეთ REDLINE სიაში და ჩართეთ „გამოყენების წვდომის ნებართვა“",
         "Find REDLINE in the list and turn it on, then come back" to "იპოვეთ REDLINE სიაში და ჩართეთ, შემდეგ დაბრუნდით",
-        "Open Settings and look for REDLINE" to "გახსენით პარამეტრები და მოძებნეთ REDLINE", "REDLINE is already the home app" to "REDLINE უკვე სახლის აპლიკაციაა",
-        "This is already on." to "ეს უკვე ჩართულია.",
+        "Open Settings and look for REDLINE" to "გახსენით პარამეტრები და მოძებნეთ REDLINE", "This is already on." to "ეს უკვე ჩართულია.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android მალავს CPU დატვირთვას, თითო ბირთვის საათებს და GPU მონაცემებს უმეტეს ტელეფონების აპებიდან, ასე რომ, ისინი ამბობენ, რომ დამალულია Android-ით. აქ არაფერია შეფასებული. ბმულის სიჩქარე არის ფიგურა, რომელსაც ქსელი აცნობებს და არა სიჩქარის ტესტი. შენახვის კითხვებს ნებართვა არ სჭირდება. სხვა აპების FPS არ არის ხელმისაწვდომი Android-ზე.",
         "Cold" to "ცივი", "Dead" to "მკვდარი", "Emergency" to "გადაუდებელი", "Good" to "კარგი", "Normal" to "ნორმალური", "Offline" to "ხაზგარეშე",
         "Over voltage" to "ზედმეტი ძაბვა", "Overheating" to "გადახურება", "Shutdown" to "გამორთვა", "Connected" to "დაკავშირებულია", "Ethernet" to "Ethernet",
@@ -2700,7 +2645,7 @@ object Tr {
         "No games found" to "თამაშები ვერ მოიძებნა",
         "Installed apps" to "დაინსტალირებული აპლიკაციები",
         "Cancel" to "გაუქმება"
-    
+
     ) }
 
     private val HY by lazy { mapOf(
@@ -2750,8 +2695,7 @@ object Tr {
         "Allow modify system settings" to "Թույլատրել փոփոխել համակարգի կարգավորումները", "Do Not Disturb access allowed" to "Թույլատրվում է «Չանհանգստացնել» մուտքը",
         "Allow Do Not Disturb access" to "Թույլատրել «Չանհանգստացնել» գործառույթը", "Exact alarms allowed" to "Թույլատրվում են ճշգրիտ ահազանգեր",
         "Allow exact alarms" to "Թույլատրել ճշգրիտ ահազանգերը", "Install unknown apps allowed" to "Թույլատրվում է տեղադրել անհայտ հավելվածներ",
-        "Allow install unknown apps" to "Թույլատրել անհայտ հավելվածների տեղադրումը", "Default home app: REDLINE" to "Կանխադրված տնային հավելված՝ REDLINE",
-        "Set as default home app" to "Սահմանել որպես լռելյայն տնային հավելված", "Notifications are already allowed" to "Ծանուցումներն արդեն թույլատրված են",
+        "Allow install unknown apps" to "Թույլատրել անհայտ հավելվածների տեղադրումը", "Notifications are already allowed" to "Ծանուցումներն արդեն թույլատրված են",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android այլևս չի հարցնի: Բացեք Կարգավորումները, այնուհետև Ծանուցումները և միացրեք դրանք:",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android այլևս չի հարցնի: Բացեք «Կարգավորումներ», ապա «Թույլտվություններ» և միացրեք այն:",
         "Allowed" to "Թույլատրված է",
@@ -2763,8 +2707,7 @@ object Tr {
         "Usage access is already allowed" to "Օգտագործման հասանելիությունն արդեն թույլատրված է",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Ցանկում գտեք REDLINE-ը և միացրեք «Թույլտվեք օգտագործման հասանելիությունը»",
         "Find REDLINE in the list and turn it on, then come back" to "Գտեք REDLINE-ը ցանկում և միացրեք այն, այնուհետև վերադարձեք",
-        "Open Settings and look for REDLINE" to "Բացեք Կարգավորումները և փնտրեք REDLINE", "REDLINE is already the home app" to "REDLINE-ն արդեն տան հավելվածն է",
-        "This is already on." to "Սա արդեն միացված է:",
+        "Open Settings and look for REDLINE" to "Բացեք Կարգավորումները և փնտրեք REDLINE", "This is already on." to "Սա արդեն միացված է:",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android-ը թաքցնում է պրոցեսորի բեռնվածությունը, մեկ միջուկային ժամացույցները և GPU-ի տվյալները հեռախոսների մեծ մասի հավելվածներից, այնպես որ նրանք ասում են՝ Թաքնված է Android-ի կողմից-ը: Այստեղ ոչինչ գնահատված չէ։ Կապի արագությունը այն ցուցանիշն է, որը հաղորդում է ցանցը, այլ ոչ թե արագության թեստ: Պահպանման ընթերցումները թույլտվություն չեն պահանջում: Այլ հավելվածների FPS-ը հասանելի չէ Android-ում:",
         "Cold" to "Սառը", "Dead" to "Մահացած", "Emergency" to "Արտակարգ իրավիճակ", "Good" to "Լավ", "Normal" to "Նորմալ", "Offline" to "Անցանց",
         "Over voltage" to "Լարման գերազանցում", "Overheating" to "Գերտաքացում", "Shutdown" to "Անջատում", "Connected" to "Միացված է", "Ethernet" to "Ethernet",
@@ -2790,7 +2733,7 @@ object Tr {
         "No games found" to "Խաղեր չեն գտնվել",
         "Installed apps" to "Տեղադրված հավելվածներ",
         "Cancel" to "Չեղարկել"
-    
+
     ) }
 
     private val HE by lazy { mapOf(
@@ -2835,7 +2778,6 @@ object Tr {
         "Do Not Disturb access allowed" to "מותרת גישה אל 'נא לא להפריע'", "Allow Do Not Disturb access" to "אפשר גישה אל 'נא לא להפריע'",
         "Exact alarms allowed" to "אזעקות מדויקות מותרות", "Allow exact alarms" to "אפשר אזעקות מדויקות",
         "Install unknown apps allowed" to "מותר להתקין אפליקציות לא ידועות", "Allow install unknown apps" to "אפשר להתקין אפליקציות לא ידועות",
-        "Default home app: REDLINE" to "אפליקציית בית ברירת מחדל: REDLINE", "Set as default home app" to "הגדר כברירת מחדל לאפליקציית הבית",
         "Notifications are already allowed" to "הודעות כבר מותרות",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android לא ישאל שוב. פתח את 'הגדרות' ולאחר מכן 'התראות' והפעל אותן.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android לא ישאל שוב. פתח את ההגדרות ולאחר מכן הרשאות והפעל אותו.",
@@ -2846,8 +2788,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "אופטימיזציית הסוללה כבר כבויה עבור REDLINE", "Usage access is already allowed" to "גישת שימוש כבר מותרת",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "מצא את REDLINE ברשימה והפעל את 'אפשר גישה לשימוש'",
         "Find REDLINE in the list and turn it on, then come back" to "מצא את REDLINE ברשימה והפעל אותה, ואז חזור",
-        "Open Settings and look for REDLINE" to "פתח את ההגדרות וחפש את REDLINE", "REDLINE is already the home app" to "REDLINE היא כבר אפליקציית הבית",
-        "This is already on." to "זה כבר פועל.",
+        "Open Settings and look for REDLINE" to "פתח את ההגדרות וחפש את REDLINE", "This is already on." to "זה כבר פועל.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "אנדרואיד מסתיר עומס מעבד, שעונים לכל ליבה ונתוני GPU מאפליקציות ברוב הטלפונים, אז אלה אומרים מוסתר על ידי Android. שום דבר כאן לא מוערך. מהירות קישור היא הנתון שהרשת מדווחת, לא בדיקת מהירות. קריאות אחסון אינן זקוקות להרשאה. FPS של אפליקציות אחרות אינו זמין באנדרואיד.",
         "Cold" to "קר", "Dead" to "מת", "Emergency" to "חירום", "Good" to "טוב", "Normal" to "רגיל", "Offline" to "לא מקוון", "Over voltage" to "מתח יתר",
         "Overheating" to "התחממות יתר", "Shutdown" to "כיבוי", "Connected" to "מחובר", "Ethernet" to "אתרנט", "Mobile data" to "נתונים ניידים", "Wi-Fi" to "Wi-Fi",
@@ -2872,7 +2813,7 @@ object Tr {
         "No games found" to "לא נמצאו משחקים",
         "Installed apps" to "אפליקציות מותקנות",
         "Cancel" to "בטל"
-    
+
     ) }
 
     private val FA by lazy { mapOf(
@@ -2920,7 +2861,6 @@ object Tr {
         "Do Not Disturb access allowed" to "دسترسی مزاحم نشوید مجاز است", "Allow Do Not Disturb access" to "اجازه دسترسی مزاحم نشوید",
         "Exact alarms allowed" to "هشدار دقیق مجاز است", "Allow exact alarms" to "هشدارهای دقیق را مجاز کنید",
         "Install unknown apps allowed" to "نصب برنامه های ناشناخته مجاز است", "Allow install unknown apps" to "اجازه نصب برنامه های ناشناخته",
-        "Default home app: REDLINE" to "برنامه پیش فرض خانه: REDLINE", "Set as default home app" to "به عنوان برنامه خانه پیش فرض تنظیم کنید",
         "Notifications are already allowed" to "اعلان ها از قبل مجاز هستند",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "اندروید دوباره سوال نخواهد کرد. Settings و سپس Notifications را باز کرده و آنها را روشن کنید.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "اندروید دوباره سوال نخواهد کرد. Settings و سپس Permissions را باز کرده و آن را روشن کنید.",
@@ -2934,7 +2874,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "REDLINE را در لیست پیدا کنید و «مجاز دسترسی به استفاده» را روشن کنید",
         "Find REDLINE in the list and turn it on, then come back" to "REDLINE را در لیست پیدا کنید و آن را روشن کنید، سپس برگردید",
         "Open Settings and look for REDLINE" to "تنظیمات را باز کنید و REDLINE را جستجو کنید",
-        "REDLINE is already the home app" to "REDLINE در حال حاضر برنامه خانگی است", "This is already on." to "این در حال حاضر روشن است.",
+        "This is already on." to "این در حال حاضر روشن است.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android بار CPU، ساعت‌های هسته‌ای و داده‌های GPU را از برنامه‌های اکثر گوشی‌ها پنهان می‌کند، بنابراین آن‌ها می‌گویند پنهان شده توسط اندروید. هیچ چیزی در اینجا تخمین زده نمی شود. سرعت پیوند رقمی است که شبکه گزارش می دهد، نه یک آزمایش سرعت. خوانش های ذخیره سازی نیازی به مجوز ندارند. FPS سایر برنامه ها در Android در دسترس نیست.",
         "Cold" to "سرد", "Dead" to "مرده", "Emergency" to "اورژانس", "Good" to "خوب", "Normal" to "عادی", "Offline" to "آفلاین", "Over voltage" to "ولتاژ بیش از حد",
         "Overheating" to "گرم شدن بیش از حد", "Shutdown" to "خاموش شدن", "Connected" to "متصل شد", "Ethernet" to "اترنت", "Mobile data" to "داده های تلفن همراه",
@@ -2959,7 +2899,7 @@ object Tr {
         "No games found" to "هیچ بازی پیدا نشد",
         "Installed apps" to "برنامه های نصب شده",
         "Cancel" to "لغو کنید"
-    
+
     ) }
 
     private val UR by lazy { mapOf(
@@ -3006,7 +2946,6 @@ object Tr {
         "Do Not Disturb access allowed" to "ڈسٹرب نہ کریں رسائی کی اجازت ہے۔", "Allow Do Not Disturb access" to "ڈسٹرب نہ کریں رسائی کی اجازت دیں۔",
         "Exact alarms allowed" to "عین الارم کی اجازت ہے۔", "Allow exact alarms" to "عین مطابق الارم کی اجازت دیں۔",
         "Install unknown apps allowed" to "نامعلوم ایپس کو انسٹال کرنے کی اجازت ہے۔", "Allow install unknown apps" to "نامعلوم ایپس کو انسٹال کرنے کی اجازت دیں۔",
-        "Default home app: REDLINE" to "ڈیفالٹ ہوم ایپ: REDLINE", "Set as default home app" to "ڈیفالٹ ہوم ایپ کے بطور سیٹ کریں۔",
         "Notifications are already allowed" to "اطلاعات کی پہلے ہی اجازت ہے۔",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "اینڈرائیڈ دوبارہ نہیں پوچھے گا۔ ترتیبات کھولیں، پھر اطلاعات، اور انہیں آن کریں۔",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "اینڈرائیڈ دوبارہ نہیں پوچھے گا۔ ترتیبات کھولیں، پھر اجازتیں، اور اسے آن کریں۔",
@@ -3019,8 +2958,7 @@ object Tr {
         "Usage access is already allowed" to "استعمال تک رسائی کی پہلے ہی اجازت ہے۔",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "فہرست میں REDLINE تلاش کریں اور 'استعمال تک رسائی کی اجازت' کو آن کریں۔",
         "Find REDLINE in the list and turn it on, then come back" to "فہرست میں REDLINE تلاش کریں اور اسے آن کریں، پھر واپس آئیں",
-        "Open Settings and look for REDLINE" to "ترتیبات کھولیں اور REDLINE تلاش کریں۔", "REDLINE is already the home app" to "REDLINE پہلے سے ہی ہوم ایپ ہے۔",
-        "This is already on." to "یہ پہلے سے ہی جاری ہے۔",
+        "Open Settings and look for REDLINE" to "ترتیبات کھولیں اور REDLINE تلاش کریں۔", "This is already on." to "یہ پہلے سے ہی جاری ہے۔",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "اینڈرائیڈ زیادہ تر فونز پر ایپس سے سی پی یو لوڈ، فی کور کلاک اور جی پی یو ڈیٹا کو چھپاتا ہے، اس لیے وہ کہتے ہیں کہ Android کے ذریعے پوشیدہ ہے۔ یہاں کسی چیز کا اندازہ نہیں ہے۔ لنک کی رفتار وہ اعداد و شمار ہے جو نیٹ ورک کی رپورٹ کرتا ہے، رفتار کا ٹیسٹ نہیں۔ اسٹوریج ریڈنگ کو اجازت کی ضرورت نہیں ہے۔ دیگر ایپس کا FPS اینڈرائیڈ پر دستیاب نہیں ہے۔",
         "Cold" to "ٹھنڈا۔", "Dead" to "مردہ", "Emergency" to "ایمرجنسی", "Good" to "اچھا", "Normal" to "نارمل", "Offline" to "آف لائن", "Over voltage" to "اوور وولٹیج",
         "Overheating" to "زیادہ گرم ہونا", "Shutdown" to "شٹ ڈاؤن", "Connected" to "جڑا ہوا", "Ethernet" to "ایتھرنیٹ", "Mobile data" to "موبائل ڈیٹا",
@@ -3045,7 +2983,7 @@ object Tr {
         "No games found" to "کوئی گیمز نہیں ملے",
         "Installed apps" to "انسٹال کردہ ایپس",
         "Cancel" to "منسوخ کریں۔"
-    
+
     ) }
 
     private val PS by lazy { mapOf(
@@ -3092,7 +3030,6 @@ object Tr {
         "Do Not Disturb access allowed" to "ګډوډ مه کوئ لاسرسی اجازه لري", "Allow Do Not Disturb access" to "اجازه مه ورکوئ چې لاسرسۍ ګډوډ نه کړئ",
         "Exact alarms allowed" to "دقیق الارمونه اجازه لري", "Allow exact alarms" to "دقیق الارمونو ته اجازه ورکړئ",
         "Install unknown apps allowed" to "اجازه ورکړل شوي نامعلوم ایپسونه نصب کړئ", "Allow install unknown apps" to "د نامعلومو ایپسونو نصبولو ته اجازه ورکړئ",
-        "Default home app: REDLINE" to "د کور ډیفالټ اپلیکیشن: REDLINE", "Set as default home app" to "د ډیفالټ کور ایپ په توګه تنظیم کړئ",
         "Notifications are already allowed" to "خبرتیاوې لا دمخه اجازه لري",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android به بیا پوښتنه ونه کړي. تنظیمات خلاص کړئ ، بیا خبرتیاوې ، او دوی یې چالان کړئ.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android به بیا پوښتنه ونه کړي. تنظیمات خلاص کړئ ، بیا اجازې ، او چالان کړئ.",
@@ -3105,8 +3042,7 @@ object Tr {
         "Usage access is already allowed" to "د کارولو لاسرسی لا دمخه اجازه لري",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "په لیست کې REDLINE ومومئ او د 'استعمال لاسرسي اجازه' فعال کړئ",
         "Find REDLINE in the list and turn it on, then come back" to "په لیست کې REDLINE ومومئ او دا یې وګرځوئ، بیا بیرته راشئ",
-        "Open Settings and look for REDLINE" to "تنظیمات خلاص کړئ او د REDLINE لټون وکړئ", "REDLINE is already the home app" to "REDLINE دمخه د کور ایپ دی",
-        "This is already on." to "دا لا دمخه روان دی.",
+        "Open Settings and look for REDLINE" to "تنظیمات خلاص کړئ او د REDLINE لټون وکړئ", "This is already on." to "دا لا دمخه روان دی.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android په ډیرو تلیفونونو کې د ایپسونو څخه د CPU بار، پر کور ساعتونه او د GPU ډیټا پټوي، نو دا وايي چې د Android لخوا پټ شوي. دلته هیڅ شی اټکل شوی نه دی. د لینک سرعت هغه شمیره ده چې د شبکې راپور ورکوي، نه د سرعت ازموینه. د ذخیره کولو لوستل اجازه ته اړتیا نلري. د نورو ایپسونو FPS په Android کې شتون نلري.",
         "Cold" to "سړه", "Dead" to "مړ", "Emergency" to "بیړنی حالت", "Good" to "ښه", "Normal" to "نورمال", "Offline" to "آفلاین", "Over voltage" to "ډیر ولتاژ",
         "Overheating" to "ډیر ګرم کول", "Shutdown" to "بندول", "Connected" to "نښلول شوی", "Ethernet" to "ایترنیټ", "Mobile data" to "د موبایل ډاټا",
@@ -3131,7 +3067,7 @@ object Tr {
         "No games found" to "هیڅ لوبه ونه موندل شوه",
         "Installed apps" to "نصب شوي ایپسونه",
         "Cancel" to "لغوه کړئ"
-    
+
     ) }
 
     private val KU by lazy { mapOf(
@@ -3179,8 +3115,7 @@ object Tr {
         "Allow modify system settings" to "Destûrê bide guheztina mîhengên pergalê", "Do Not Disturb access allowed" to "Gihîştina Destûr Nedin Destûr e",
         "Allow Do Not Disturb access" to "Destûrê bide gihîştina Nexebitîne", "Exact alarms allowed" to "Alarmên rastîn destûr didin",
         "Allow exact alarms" to "Destûrê bide alarmên tam", "Install unknown apps allowed" to "Sazkirina sepanên nenas destûr",
-        "Allow install unknown apps" to "Destûrê bide sazkirina sepanên nenas", "Default home app: REDLINE" to "Serlêdana malê ya xwerû: REDLINE",
-        "Set as default home app" to "Wekî serîlêdana malê ya xwerû destnîşan bikin", "Notifications are already allowed" to "Agahdarî jixwe destûr in",
+        "Allow install unknown apps" to "Destûrê bide sazkirina sepanên nenas", "Notifications are already allowed" to "Agahdarî jixwe destûr in",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android dê dîsa nepirse. Settings vekin, paşê Notifications, û wan vekin.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android dê dîsa nepirse. Settings vekin, paşê Destûran, û wê vekin.",
         "Allowed" to "Destûr kirin",
@@ -3192,8 +3127,7 @@ object Tr {
         "Usage access is already allowed" to "Gihîştina karanîna jixwe destûr e",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "REDLINE di navnîşê de bibînin û 'Destûra gihîştina karanîna bikar bînin' vekin",
         "Find REDLINE in the list and turn it on, then come back" to "REDLINE di navnîşê de bibînin û vekin, paşê vegerin",
-        "Open Settings and look for REDLINE" to "Mîhengan vekin û li REDLINE bigerin", "REDLINE is already the home app" to "REDLINE jixwe sepana malê ye",
-        "This is already on." to "Ev jixwe li ser e.",
+        "Open Settings and look for REDLINE" to "Mîhengan vekin û li REDLINE bigerin", "This is already on." to "Ev jixwe li ser e.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android barkirina CPU, demjimêrên per-core û daneyên GPU ji sepanên li ser pir têlefonan vedişêre, ji ber vê yekê yên dibêjin ji hêla Android ve veşartî ye. Li vir tiştek nayê texmîn kirin. Leza girêdanê jimareya ku torê radigihîne ye, ne ceribandinek bilez e. Xwendinên hilanînê ne hewceyê destûrê ne. FPS yên serîlêdanên din li ser Android-ê tune.",
         "Cold" to "Sarma", "Dead" to "Mirî", "Emergency" to "Acîlîyet", "Good" to "Baş", "Normal" to "ئاسایی", "Offline" to "دەرهێڵ",
         "Over voltage" to "Li ser voltaja", "Overheating" to "Germkirina zêde", "Shutdown" to "Temirandin", "Connected" to "Girêdayî", "Ethernet" to "Ethernet",
@@ -3218,7 +3152,7 @@ object Tr {
         "No games found" to "هیچ یارییەک نەدۆزراوەتەوە",
         "Installed apps" to "ئەپەکانی دامەزراو",
         "Cancel" to "هەڵوەشاندنەوە"
-    
+
     ) }
 
     private val HI by lazy { mapOf(
@@ -3266,8 +3200,7 @@ object Tr {
         "Allow modify system settings" to "सिस्टम सेटिंग्स संशोधित करने की अनुमति दें", "Do Not Disturb access allowed" to "परेशान न करें पहुंच की अनुमति है",
         "Allow Do Not Disturb access" to "परेशान न करें पहुंच की अनुमति दें", "Exact alarms allowed" to "सटीक अलार्म की अनुमति है",
         "Allow exact alarms" to "सटीक अलार्म की अनुमति दें", "Install unknown apps allowed" to "अज्ञात ऐप्स इंस्टॉल करने की अनुमति है",
-        "Allow install unknown apps" to "अज्ञात ऐप्स इंस्टॉल करने की अनुमति दें", "Default home app: REDLINE" to "डिफ़ॉल्ट होम ऐप: REDLINE",
-        "Set as default home app" to "डिफ़ॉल्ट होम ऐप के रूप में सेट करें", "Notifications are already allowed" to "अधिसूचनाओं की अनुमति पहले से ही है",
+        "Allow install unknown apps" to "अज्ञात ऐप्स इंस्टॉल करने की अनुमति दें", "Notifications are already allowed" to "अधिसूचनाओं की अनुमति पहले से ही है",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "एंड्रॉइड दोबारा नहीं पूछेगा. सेटिंग्स खोलें, फिर सूचनाएं, और उन्हें चालू करें।",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "एंड्रॉइड दोबारा नहीं पूछेगा. सेटिंग्स खोलें, फिर अनुमतियाँ, और इसे चालू करें।",
         "Allowed" to "अनुमत",
@@ -3279,8 +3212,7 @@ object Tr {
         "Usage access is already allowed" to "उपयोग पहुंच की अनुमति पहले से ही है",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "सूची में REDLINE ढूंढें और 'परमिट उपयोग एक्सेस' चालू करें",
         "Find REDLINE in the list and turn it on, then come back" to "सूची में REDLINE ढूंढें और इसे चालू करें, फिर वापस आएं",
-        "Open Settings and look for REDLINE" to "सेटिंग्स खोलें और REDLINE देखें", "REDLINE is already the home app" to "REDLINE पहले से ही होम ऐप है",
-        "This is already on." to "यह पहले से ही चालू है.",
+        "Open Settings and look for REDLINE" to "सेटिंग्स खोलें और REDLINE देखें", "This is already on." to "यह पहले से ही चालू है.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "एंड्रॉइड अधिकांश फोन पर ऐप्स से सीपीयू लोड, प्रति-कोर क्लॉक और जीपीयू डेटा छुपाता है, इसलिए वे हिडन बाय एंड्रॉइड कहते हैं। यहां कुछ भी अनुमानित नहीं है. लिंक गति वह आंकड़ा है जो नेटवर्क रिपोर्ट करता है, गति परीक्षण नहीं। संग्रहण रीडिंग के लिए किसी अनुमति की आवश्यकता नहीं है. अन्य ऐप्स का FPS Android पर उपलब्ध नहीं है.",
         "Cold" to "ठंडा", "Dead" to "मृत", "Emergency" to "आपातकाल", "Good" to "अच्छा", "Normal" to "सामान्य", "Offline" to "ऑफलाइन", "Over voltage" to "ओवर वोल्टेज",
         "Overheating" to "overheating", "Shutdown" to "शट डाउन", "Connected" to "जुड़े हुए", "Ethernet" to "ईथरनेट", "Mobile data" to "मोबाइल सामग्री",
@@ -3305,7 +3237,7 @@ object Tr {
         "No games found" to "कोई गेम नहीं मिला",
         "Installed apps" to "इंस्टॉल किए गए ऐप्स",
         "Cancel" to "रद्द करें"
-    
+
     ) }
 
     private val BN by lazy { mapOf(
@@ -3352,8 +3284,7 @@ object Tr {
         "Allow modify system settings" to "সিস্টেম সেটিংস পরিবর্তন করার অনুমতি দিন", "Do Not Disturb access allowed" to "বিরক্ত করবেন না অ্যাক্সেস অনুমোদিত",
         "Allow Do Not Disturb access" to "বিরক্ত করবেন না অ্যাক্সেসের অনুমতি দিন", "Exact alarms allowed" to "সঠিক অ্যালার্ম অনুমোদিত",
         "Allow exact alarms" to "সঠিক অ্যালার্মের অনুমতি দিন", "Install unknown apps allowed" to "অনুমতিপ্রাপ্ত অজানা অ্যাপ্লিকেশন ইনস্টল করুন",
-        "Allow install unknown apps" to "অজানা অ্যাপ ইনস্টল করার অনুমতি দিন", "Default home app: REDLINE" to "ডিফল্ট হোম অ্যাপ: REDLINE",
-        "Set as default home app" to "ডিফল্ট হোম অ্যাপ হিসেবে সেট করুন", "Notifications are already allowed" to "বিজ্ঞপ্তি ইতিমধ্যে অনুমোদিত",
+        "Allow install unknown apps" to "অজানা অ্যাপ ইনস্টল করার অনুমতি দিন", "Notifications are already allowed" to "বিজ্ঞপ্তি ইতিমধ্যে অনুমোদিত",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android আর জিজ্ঞাসা করবে না। সেটিংস খুলুন, তারপরে বিজ্ঞপ্তিগুলি, এবং সেগুলি চালু করুন৷",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android আর জিজ্ঞাসা করবে না। সেটিংস খুলুন, তারপরে অনুমতি, এবং এটি চালু করুন।",
         "Allowed" to "অনুমোদিত",
@@ -3365,8 +3296,7 @@ object Tr {
         "Usage access is already allowed" to "ব্যবহার অ্যাক্সেস ইতিমধ্যে অনুমোদিত",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "তালিকায় REDLINE খুঁজুন এবং 'পারমিট ইউসেজ অ্যাক্সেস' চালু করুন",
         "Find REDLINE in the list and turn it on, then come back" to "তালিকায় REDLINE খুঁজুন এবং এটি চালু করুন, তারপরে ফিরে আসুন",
-        "Open Settings and look for REDLINE" to "সেটিংস খুলুন এবং REDLINE দেখুন", "REDLINE is already the home app" to "REDLINE ইতিমধ্যেই হোম অ্যাপ",
-        "This is already on." to "এই ইতিমধ্যে চালু আছে.",
+        "Open Settings and look for REDLINE" to "সেটিংস খুলুন এবং REDLINE দেখুন", "This is already on." to "এই ইতিমধ্যে চালু আছে.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "অ্যান্ড্রয়েড বেশিরভাগ ফোনে অ্যাপ থেকে সিপিইউ লোড, প্রতি-কোর ঘড়ি এবং জিপিইউ ডেটা লুকিয়ে রাখে, তাই তারা বলে Android দ্বারা গোপন। এখানে কিছুই অনুমান করা হয় না. লিঙ্কের গতি হল নেটওয়ার্ক রিপোর্ট করা চিত্র, গতি পরীক্ষা নয়। স্টোরেজ রিডিং কোন অনুমতি প্রয়োজন. অন্যান্য অ্যাপের এফপিএস অ্যান্ড্রয়েডে উপলব্ধ নয়।",
         "Cold" to "ঠান্ডা", "Dead" to "মৃত", "Emergency" to "জরুরী অবস্থা", "Good" to "ভাল", "Normal" to "স্বাভাবিক", "Offline" to "অফলাইন",
         "Over voltage" to "ওভার ভোল্টেজ", "Overheating" to "অতিরিক্ত উত্তাপ", "Shutdown" to "শাটডাউন", "Connected" to "সংযুক্ত", "Ethernet" to "ইথারনেট",
@@ -3392,7 +3322,7 @@ object Tr {
         "No games found" to "কোনো গেম পাওয়া যায়নি",
         "Installed apps" to "ইনস্টল করা অ্যাপস",
         "Cancel" to "বাতিল করুন"
-    
+
     ) }
 
     private val PA by lazy { mapOf(
@@ -3439,8 +3369,7 @@ object Tr {
         "Allow modify system settings" to "ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਨੂੰ ਸੋਧਣ ਦਿਓ", "Do Not Disturb access allowed" to "'ਪਰੇਸ਼ਾਨ ਨਾ ਕਰੋ' ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਹੈ",
         "Allow Do Not Disturb access" to "'ਪਰੇਸ਼ਾਨ ਨਾ ਕਰੋ' ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ", "Exact alarms allowed" to "ਸਟੀਕ ਅਲਾਰਮ ਦੀ ਇਜਾਜ਼ਤ ਹੈ",
         "Allow exact alarms" to "ਸਟੀਕ ਅਲਾਰਮ ਦੀ ਆਗਿਆ ਦਿਓ", "Install unknown apps allowed" to "ਅਣਜਾਣ ਐਪਸ ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਹੈ",
-        "Allow install unknown apps" to "ਅਗਿਆਤ ਐਪਾਂ ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਦਿਓ", "Default home app: REDLINE" to "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਹੋਮ ਐਪ: REDLINE",
-        "Set as default home app" to "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਹੋਮ ਐਪ ਵਜੋਂ ਸੈੱਟ ਕਰੋ", "Notifications are already allowed" to "ਸੂਚਨਾਵਾਂ ਪਹਿਲਾਂ ਹੀ ਮਨਜ਼ੂਰ ਹਨ",
+        "Allow install unknown apps" to "ਅਗਿਆਤ ਐਪਾਂ ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਦਿਓ", "Notifications are already allowed" to "ਸੂਚਨਾਵਾਂ ਪਹਿਲਾਂ ਹੀ ਮਨਜ਼ੂਰ ਹਨ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ਦੁਬਾਰਾ ਨਹੀਂ ਪੁੱਛੇਗਾ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਸੂਚਨਾਵਾਂ, ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਚਾਲੂ ਕਰੋ।",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ਦੁਬਾਰਾ ਨਹੀਂ ਪੁੱਛੇਗਾ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।",
         "Allowed" to "ਦੀ ਇਜਾਜ਼ਤ ਹੈ",
@@ -3452,8 +3381,7 @@ object Tr {
         "Usage access is already allowed" to "ਵਰਤੋਂ ਦੀ ਪਹੁੰਚ ਪਹਿਲਾਂ ਹੀ ਮਨਜ਼ੂਰ ਹੈ",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ਸੂਚੀ ਵਿੱਚ REDLINE ਲੱਭੋ ਅਤੇ 'ਪਰਮਿਟ ਵਰਤੋਂ ਪਹੁੰਚ' ਨੂੰ ਚਾਲੂ ਕਰੋ",
         "Find REDLINE in the list and turn it on, then come back" to "ਸੂਚੀ ਵਿੱਚ REDLINE ਲੱਭੋ ਅਤੇ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਵਾਪਸ ਆਓ",
-        "Open Settings and look for REDLINE" to "ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ REDLINE ਦੀ ਭਾਲ ਕਰੋ", "REDLINE is already the home app" to "REDLINE ਪਹਿਲਾਂ ਹੀ ਹੋਮ ਐਪ ਹੈ",
-        "This is already on." to "ਇਹ ਪਹਿਲਾਂ ਹੀ ਚਾਲੂ ਹੈ।",
+        "Open Settings and look for REDLINE" to "ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ REDLINE ਦੀ ਭਾਲ ਕਰੋ", "This is already on." to "ਇਹ ਪਹਿਲਾਂ ਹੀ ਚਾਲੂ ਹੈ।",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ਜ਼ਿਆਦਾਤਰ ਫ਼ੋਨਾਂ 'ਤੇ ਐਪਾਂ ਤੋਂ CPU ਲੋਡ, ਪ੍ਰਤੀ-ਕੋਰ ਘੜੀਆਂ ਅਤੇ GPU ਡੇਟਾ ਨੂੰ ਲੁਕਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਉਹ ਕਹਿੰਦੇ ਹਨ ਕਿ Android ਦੁਆਰਾ ਲੁਕਿਆ ਹੋਇਆ ਹੈ। ਇੱਥੇ ਕੁਝ ਵੀ ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਹੈ। ਲਿੰਕ ਸਪੀਡ ਉਹ ਅੰਕੜਾ ਹੈ ਜੋ ਨੈੱਟਵਰਕ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ, ਨਾ ਕਿ ਸਪੀਡ ਟੈਸਟ। ਸਟੋਰੇਜ਼ ਰੀਡਿੰਗ ਲਈ ਕਿਸੇ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਹੋਰ ਐਪਸ ਦਾ FPS ਐਂਡਰਾਇਡ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
         "Cold" to "ਠੰਡਾ", "Dead" to "ਮਰ ਗਿਆ", "Emergency" to "ਐਮਰਜੈਂਸੀ", "Good" to "ਚੰਗਾ", "Normal" to "ਸਧਾਰਣ", "Offline" to "ਔਫਲਾਈਨ", "Over voltage" to "ਵੱਧ ਵੋਲਟੇਜ",
         "Overheating" to "ਓਵਰਹੀਟਿੰਗ", "Shutdown" to "ਸ਼ਟ ਡਾਉਨ", "Connected" to "ਜੁੜਿਆ", "Ethernet" to "ਈਥਰਨੈੱਟ", "Mobile data" to "ਮੋਬਾਈਲ ਡਾਟਾ", "Wi-Fi" to "ਵਾਈ-ਫਾਈ",
@@ -3478,7 +3406,7 @@ object Tr {
         "No games found" to "ਕੋਈ ਗੇਮ ਨਹੀਂ ਮਿਲੀ",
         "Installed apps" to "ਸਥਾਪਤ ਕੀਤੀਆਂ ਐਪਾਂ",
         "Cancel" to "ਰੱਦ ਕਰੋ"
-    
+
     ) }
 
     private val GU by lazy { mapOf(
@@ -3525,7 +3453,6 @@ object Tr {
         "Do Not Disturb access allowed" to "ખલેલ પાડશો નહીં ઍક્સેસની મંજૂરી છે", "Allow Do Not Disturb access" to "ખલેલ પાડશો નહીં ઍક્સેસની મંજૂરી આપો",
         "Exact alarms allowed" to "ચોક્કસ એલાર્મની મંજૂરી છે", "Allow exact alarms" to "ચોક્કસ એલાર્મ્સને મંજૂરી આપો",
         "Install unknown apps allowed" to "અજ્ઞાત એપ્લિકેશન ઇન્સ્ટોલ કરવાની મંજૂરી છે", "Allow install unknown apps" to "અજાણી એપ્સ ઇન્સ્ટોલ કરવાની મંજૂરી આપો",
-        "Default home app: REDLINE" to "ડિફૉલ્ટ હોમ એપ્લિકેશન: REDLINE", "Set as default home app" to "ડિફોલ્ટ હોમ એપ્લિકેશન તરીકે સેટ કરો",
         "Notifications are already allowed" to "સૂચનાઓને પહેલેથી જ મંજૂરી છે",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ફરી પૂછશે નહીં. સેટિંગ્સ ખોલો, પછી સૂચનાઓ, અને તેમને ચાલુ કરો.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ફરી પૂછશે નહીં. સેટિંગ્સ ખોલો, પછી પરવાનગીઓ, અને તેને ચાલુ કરો.",
@@ -3538,8 +3465,7 @@ object Tr {
         "Usage access is already allowed" to "વપરાશ ઍક્સેસ પહેલેથી જ માન્ય છે",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "સૂચિમાં REDLINE શોધો અને 'પરમિટ વપરાશ ઍક્સેસ' ચાલુ કરો",
         "Find REDLINE in the list and turn it on, then come back" to "સૂચિમાં REDLINE શોધો અને તેને ચાલુ કરો, પછી પાછા આવો",
-        "Open Settings and look for REDLINE" to "સેટિંગ્સ ખોલો અને REDLINE માટે જુઓ", "REDLINE is already the home app" to "REDLINE એ પહેલેથી જ હોમ એપ છે",
-        "This is already on." to "આ પહેલેથી જ ચાલુ છે.",
+        "Open Settings and look for REDLINE" to "સેટિંગ્સ ખોલો અને REDLINE માટે જુઓ", "This is already on." to "આ પહેલેથી જ ચાલુ છે.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "એન્ડ્રોઇડ મોટાભાગના ફોન પરની એપ્સમાંથી CPU લોડ, પ્રતિ-કોર ઘડિયાળો અને GPU ડેટા છુપાવે છે, તેથી તે Android દ્વારા છુપાવેલ કહે છે. અહીં કંઈપણ અંદાજ નથી. લિંક સ્પીડ એ આકૃતિ છે જે નેટવર્ક રિપોર્ટ કરે છે, સ્પીડ ટેસ્ટ નથી. સ્ટોરેજ રીડિંગને કોઈ પરવાનગીની જરૂર નથી. Android પર અન્ય એપ્સની FPS ઉપલબ્ધ નથી.",
         "Cold" to "ઠંડી", "Dead" to "મૃત", "Emergency" to "કટોકટી", "Good" to "સારું", "Normal" to "સામાન્ય", "Offline" to "ઑફલાઇન", "Over voltage" to "ઓવરવોલ્ટેજ",
         "Overheating" to "ઓવરહિટીંગ", "Shutdown" to "શટડાઉન", "Connected" to "કનેક્ટેડ", "Ethernet" to "ઈથરનેટ", "Mobile data" to "મોબાઇલ ડેટા", "Wi-Fi" to "Wi-Fi",
@@ -3564,7 +3490,7 @@ object Tr {
         "No games found" to "કોઈ રમતો મળી નથી",
         "Installed apps" to "ઇન્સ્ટોલ કરેલ એપ્લિકેશન્સ",
         "Cancel" to "રદ કરો"
-    
+
     ) }
 
     private val MR by lazy { mapOf(
@@ -3611,8 +3537,7 @@ object Tr {
         "Allow modify system settings" to "सिस्टम सेटिंग्जमध्ये सुधारणा करण्यास अनुमती द्या", "Do Not Disturb access allowed" to "व्यत्यय आणू नका प्रवेशास अनुमती आहे",
         "Allow Do Not Disturb access" to "व्यत्यय आणू नका प्रवेशास अनुमती द्या", "Exact alarms allowed" to "अचूक अलार्मला परवानगी आहे",
         "Allow exact alarms" to "अचूक अलार्मला अनुमती द्या", "Install unknown apps allowed" to "अनुमत अज्ञात ॲप्स स्थापित करा",
-        "Allow install unknown apps" to "अज्ञात ॲप्स स्थापित करण्यास अनुमती द्या", "Default home app: REDLINE" to "डीफॉल्ट होम ॲप: REDLINE",
-        "Set as default home app" to "डीफॉल्ट होम ॲप म्हणून सेट करा", "Notifications are already allowed" to "सूचनांना आधीच परवानगी आहे",
+        "Allow install unknown apps" to "अज्ञात ॲप्स स्थापित करण्यास अनुमती द्या", "Notifications are already allowed" to "सूचनांना आधीच परवानगी आहे",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android पुन्हा विचारणार नाही. सेटिंग्ज उघडा, नंतर सूचना आणि त्या चालू करा.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android पुन्हा विचारणार नाही. सेटिंग्ज, नंतर परवानग्या उघडा आणि ते चालू करा.",
         "Allowed" to "परवानगी दिली",
@@ -3624,8 +3549,7 @@ object Tr {
         "Usage access is already allowed" to "वापर प्रवेश आधीच परवानगी आहे",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "सूचीमध्ये REDLINE शोधा आणि 'परमिट वापर प्रवेश' चालू करा",
         "Find REDLINE in the list and turn it on, then come back" to "सूचीमध्ये REDLINE शोधा आणि ते चालू करा, नंतर परत या",
-        "Open Settings and look for REDLINE" to "सेटिंग्ज उघडा आणि REDLINE शोधा", "REDLINE is already the home app" to "REDLINE हे आधीच होम ॲप आहे",
-        "This is already on." to "हे आधीच चालू आहे.",
+        "Open Settings and look for REDLINE" to "सेटिंग्ज उघडा आणि REDLINE शोधा", "This is already on." to "हे आधीच चालू आहे.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android बहुतेक फोनवरील ॲप्समधील CPU लोड, प्रति-कोर घड्याळे आणि GPU डेटा लपवते, म्हणून ते Android द्वारे लपवलेले म्हणतात. येथे काहीही अंदाज नाही. लिंक स्पीड ही नेटवर्क रिपोर्ट करत असलेली आकृती आहे, स्पीड टेस्ट नाही. स्टोरेज रीडिंगला परवानगीची आवश्यकता नाही. इतर ॲप्सची FPS Android वर उपलब्ध नाही.",
         "Cold" to "थंड", "Dead" to "मृत", "Emergency" to "आणीबाणी", "Good" to "चांगले", "Normal" to "सामान्य", "Offline" to "ऑफलाइन",
         "Over voltage" to "ओव्हरव्होल्टेज", "Overheating" to "जास्त गरम होणे", "Shutdown" to "बंद", "Connected" to "जोडलेले", "Ethernet" to "इथरनेट",
@@ -3650,7 +3574,7 @@ object Tr {
         "No games found" to "कोणतेही गेम आढळले नाहीत",
         "Installed apps" to "इंस्टॉल केलेले ॲप्स",
         "Cancel" to "रद्द करा"
-    
+
     ) }
 
     private val TA by lazy { mapOf(
@@ -3702,8 +3626,7 @@ object Tr {
         "Do Not Disturb access allowed" to "தொந்தரவு செய்யாதே அணுகல் அனுமதிக்கப்படுகிறது", "Allow Do Not Disturb access" to "தொந்தரவு செய்யாதே அணுகலை அனுமதிக்கவும்",
         "Exact alarms allowed" to "சரியான அலாரங்கள் அனுமதிக்கப்படுகின்றன", "Allow exact alarms" to "சரியான அலாரங்களை அனுமதிக்கவும்",
         "Install unknown apps allowed" to "அறியப்படாத பயன்பாடுகளை நிறுவ அனுமதிக்கப்படுகிறது",
-        "Allow install unknown apps" to "அறியப்படாத பயன்பாடுகளை நிறுவ அனுமதிக்கவும்", "Default home app: REDLINE" to "இயல்புநிலை முகப்பு பயன்பாடு: REDLINE",
-        "Set as default home app" to "இயல்புநிலை முகப்பு பயன்பாடாக அமைக்கவும்", "Notifications are already allowed" to "அறிவிப்புகள் ஏற்கனவே அனுமதிக்கப்பட்டுள்ளன",
+        "Allow install unknown apps" to "அறியப்படாத பயன்பாடுகளை நிறுவ அனுமதிக்கவும்", "Notifications are already allowed" to "அறிவிப்புகள் ஏற்கனவே அனுமதிக்கப்பட்டுள்ளன",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android மீண்டும் கேட்காது. அமைப்புகளைத் திறந்து, அறிவிப்புகளைத் திறந்து, அவற்றை இயக்கவும்.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android மீண்டும் கேட்காது. அமைப்புகளைத் திறந்து, பின்னர் அனுமதிகள் மற்றும் அதை இயக்கவும்.",
         "Allowed" to "அனுமதிக்கப்பட்டது",
@@ -3716,7 +3639,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "பட்டியலில் REDLINE ஐக் கண்டறிந்து 'பயன்பாட்டு அணுகலை அனுமதி' என்பதை இயக்கவும்",
         "Find REDLINE in the list and turn it on, then come back" to "பட்டியலில் REDLINE ஐக் கண்டுபிடித்து அதை இயக்கவும், பின்னர் மீண்டும் வரவும்",
         "Open Settings and look for REDLINE" to "அமைப்புகளைத் திறந்து REDLINE ஐப் பார்க்கவும்",
-        "REDLINE is already the home app" to "REDLINE ஏற்கனவே முகப்பு பயன்பாடாகும்", "This is already on." to "இது ஏற்கனவே இயக்கத்தில் உள்ளது.",
+        "This is already on." to "இது ஏற்கனவே இயக்கத்தில் உள்ளது.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "பெரும்பாலான ஃபோன்களில் உள்ள ஆப்ஸிலிருந்து CPU லோட், பெர்-கோர் கடிகாரங்கள் மற்றும் GPU டேட்டாவை Android மறைக்கிறது. இங்கு எதுவும் மதிப்பிடப்படவில்லை. இணைப்பு வேகம் என்பது நெட்வொர்க் அறிக்கையின் எண்ணிக்கை, வேக சோதனை அல்ல. சேமிப்பக அளவீடுகளுக்கு அனுமதி தேவையில்லை. பிற பயன்பாடுகளின் FPS ஆனது Android இல் இல்லை.",
         "Cold" to "குளிர்", "Dead" to "இறந்து போனது", "Emergency" to "அவசரநிலை", "Good" to "நல்லது", "Normal" to "இயல்பானது", "Offline" to "ஆஃப்லைன்",
         "Over voltage" to "அதிக மின்னழுத்தம்", "Overheating" to "அதிக வெப்பம்", "Shutdown" to "பணிநிறுத்தம்", "Connected" to "இணைக்கப்பட்டது", "Ethernet" to "ஈதர்நெட்",
@@ -3742,7 +3665,7 @@ object Tr {
         "No games found" to "கேம்கள் எதுவும் இல்லை",
         "Installed apps" to "நிறுவப்பட்ட பயன்பாடுகள்",
         "Cancel" to "ரத்து செய்"
-    
+
     ) }
 
     private val TE by lazy { mapOf(
@@ -3792,8 +3715,7 @@ object Tr {
         "Do Not Disturb access allowed" to "అంతరాయం కలిగించవద్దు యాక్సెస్ అనుమతించబడుతుంది",
         "Allow Do Not Disturb access" to "అంతరాయం కలిగించవద్దు యాక్సెస్‌ను అనుమతించండి", "Exact alarms allowed" to "ఖచ్చితమైన అలారాలు అనుమతించబడ్డాయి",
         "Allow exact alarms" to "ఖచ్చితమైన అలారాలను అనుమతించండి", "Install unknown apps allowed" to "తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయడం అనుమతించబడుతుంది",
-        "Allow install unknown apps" to "తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతించండి", "Default home app: REDLINE" to "డిఫాల్ట్ హోమ్ యాప్: REDLINE",
-        "Set as default home app" to "డిఫాల్ట్ హోమ్ యాప్‌గా సెట్ చేయండి", "Notifications are already allowed" to "నోటిఫికేషన్‌లు ఇప్పటికే అనుమతించబడ్డాయి",
+        "Allow install unknown apps" to "తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతించండి", "Notifications are already allowed" to "నోటిఫికేషన్‌లు ఇప్పటికే అనుమతించబడ్డాయి",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "ఆండ్రాయిడ్ మళ్లీ అడగదు. సెట్టింగ్‌లు, ఆపై నోటిఫికేషన్‌లను తెరిచి, వాటిని ఆన్ చేయండి.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "ఆండ్రాయిడ్ మళ్లీ అడగదు. సెట్టింగ్‌లు, ఆపై అనుమతులు తెరిచి, దాన్ని ఆన్ చేయండి.",
         "Allowed" to "అనుమతించబడింది",
@@ -3805,8 +3727,7 @@ object Tr {
         "Usage access is already allowed" to "వినియోగ యాక్సెస్ ఇప్పటికే అనుమతించబడింది",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "జాబితాలో REDLINEని కనుగొని, 'వినియోగ ప్రాప్యతను అనుమతించు'ని ఆన్ చేయండి",
         "Find REDLINE in the list and turn it on, then come back" to "జాబితాలో REDLINEని కనుగొని, దాన్ని ఆన్ చేసి, ఆపై తిరిగి రండి",
-        "Open Settings and look for REDLINE" to "సెట్టింగ్‌లను తెరిచి REDLINE కోసం చూడండి", "REDLINE is already the home app" to "REDLINE ఇప్పటికే హోమ్ యాప్",
-        "This is already on." to "ఇది ఇప్పటికే ఆన్‌లో ఉంది.",
+        "Open Settings and look for REDLINE" to "సెట్టింగ్‌లను తెరిచి REDLINE కోసం చూడండి", "This is already on." to "ఇది ఇప్పటికే ఆన్‌లో ఉంది.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "ఆండ్రాయిడ్ చాలా ఫోన్‌లలోని యాప్‌ల నుండి CPU లోడ్, పర్-కోర్ క్లాక్‌లు మరియు GPU డేటాను దాచిపెడుతుంది, కనుక ఆండ్రాయిడ్ ద్వారా హిడెన్ అని చెబుతారు. ఇక్కడ ఏమీ అంచనా వేయబడలేదు. లింక్ వేగం అనేది నెట్‌వర్క్ నివేదించే సంఖ్య, వేగ పరీక్ష కాదు. నిల్వ రీడింగ్‌లకు అనుమతి అవసరం లేదు. ఇతర యాప్‌ల FPS Androidలో అందుబాటులో లేదు.",
         "Cold" to "చలి", "Dead" to "చనిపోయింది", "Emergency" to "ఎమర్జెన్సీ", "Good" to "బాగుంది", "Normal" to "సాధారణ", "Offline" to "ఆఫ్‌లైన్",
         "Over voltage" to "ఓవర్ వోల్టేజ్", "Overheating" to "వేడెక్కడం", "Shutdown" to "షట్డౌన్", "Connected" to "కనెక్ట్ చేయబడింది", "Ethernet" to "ఈథర్నెట్",
@@ -3831,7 +3752,7 @@ object Tr {
         "No games found" to "గేమ్‌లు ఏవీ కనుగొనబడలేదు",
         "Installed apps" to "ఇన్‌స్టాల్ చేసిన యాప్‌లు",
         "Cancel" to "రద్దు చేయి"
-    
+
     ) }
 
     private val KN by lazy { mapOf(
@@ -3880,8 +3801,7 @@ object Tr {
         "Allow modify system settings" to "ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮಾರ್ಪಡಿಸಲು ಅನುಮತಿಸಿ", "Do Not Disturb access allowed" to "ಅಡಚಣೆ ಮಾಡಬೇಡಿ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಲಾಗಿದೆ",
         "Allow Do Not Disturb access" to "ಅಡಚಣೆ ಮಾಡಬೇಡಿ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ", "Exact alarms allowed" to "ನಿಖರವಾದ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಅನುಮತಿಸಲಾಗಿದೆ",
         "Allow exact alarms" to "ನಿಖರವಾದ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಅನುಮತಿಸಿ", "Install unknown apps allowed" to "ಅಜ್ಞಾತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಲು ಅನುಮತಿಸಲಾಗಿದೆ",
-        "Allow install unknown apps" to "ಅಜ್ಞಾತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಲು ಅನುಮತಿಸಿ", "Default home app: REDLINE" to "ಡೀಫಾಲ್ಟ್ ಹೋಮ್ ಅಪ್ಲಿಕೇಶನ್: REDLINE",
-        "Set as default home app" to "ಡೀಫಾಲ್ಟ್ ಹೋಮ್ ಅಪ್ಲಿಕೇಶನ್ ಆಗಿ ಹೊಂದಿಸಿ", "Notifications are already allowed" to "ಅಧಿಸೂಚನೆಗಳನ್ನು ಈಗಾಗಲೇ ಅನುಮತಿಸಲಾಗಿದೆ",
+        "Allow install unknown apps" to "ಅಜ್ಞಾತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಲು ಅನುಮತಿಸಿ", "Notifications are already allowed" to "ಅಧಿಸೂಚನೆಗಳನ್ನು ಈಗಾಗಲೇ ಅನುಮತಿಸಲಾಗಿದೆ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ಮತ್ತೆ ಕೇಳುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ನಂತರ ಅಧಿಸೂಚನೆಗಳನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು ಅವುಗಳನ್ನು ಆನ್ ಮಾಡಿ.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ಮತ್ತೆ ಕೇಳುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ನಂತರ ಅನುಮತಿಗಳನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು ಅದನ್ನು ಆನ್ ಮಾಡಿ.",
         "Allowed" to "ಅನುಮತಿಸಲಾಗಿದೆ",
@@ -3894,7 +3814,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ಪಟ್ಟಿಯಲ್ಲಿ REDLINE ಅನ್ನು ಹುಡುಕಿ ಮತ್ತು 'ಬಳಕೆಯ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ' ಆನ್ ಮಾಡಿ",
         "Find REDLINE in the list and turn it on, then come back" to "ಪಟ್ಟಿಯಲ್ಲಿ REDLINE ಅನ್ನು ಹುಡುಕಿ ಮತ್ತು ಅದನ್ನು ಆನ್ ಮಾಡಿ, ನಂತರ ಹಿಂತಿರುಗಿ",
         "Open Settings and look for REDLINE" to "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು REDLINE ಅನ್ನು ನೋಡಿ",
-        "REDLINE is already the home app" to "REDLINE ಈಗಾಗಲೇ ಹೋಮ್ ಅಪ್ಲಿಕೇಶನ್ ಆಗಿದೆ", "This is already on." to "ಇದು ಈಗಾಗಲೇ ಆನ್ ಆಗಿದೆ.",
+        "This is already on." to "ಇದು ಈಗಾಗಲೇ ಆನ್ ಆಗಿದೆ.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "ಹೆಚ್ಚಿನ ಫೋನ್‌ಗಳಲ್ಲಿನ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಂದ CPU ಲೋಡ್, ಪ್ರತಿ-ಕೋರ್ ಗಡಿಯಾರಗಳು ಮತ್ತು GPU ಡೇಟಾವನ್ನು Android ಮರೆಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವುಗಳು Android ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ ಎಂದು ಹೇಳುತ್ತವೆ. ಇಲ್ಲಿ ಯಾವುದನ್ನೂ ಅಂದಾಜಿಸಲಾಗಿಲ್ಲ. ಲಿಂಕ್ ವೇಗವು ನೆಟ್‌ವರ್ಕ್ ವರದಿ ಮಾಡುವ ಅಂಕಿ ಅಂಶವಾಗಿದೆ, ವೇಗ ಪರೀಕ್ಷೆಯಲ್ಲ. ಶೇಖರಣಾ ರೀಡಿಂಗ್‌ಗಳಿಗೆ ಯಾವುದೇ ಅನುಮತಿ ಅಗತ್ಯವಿಲ್ಲ. ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ FPS Android ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ.",
         "Cold" to "ಚಳಿ", "Dead" to "ಸತ್ತ", "Emergency" to "ತುರ್ತು ಪರಿಸ್ಥಿತಿ", "Good" to "ಒಳ್ಳೆಯದು", "Normal" to "ಸಾಮಾನ್ಯ", "Offline" to "ಆಫ್‌ಲೈನ್",
         "Over voltage" to "ಓವರ್ ವೋಲ್ಟೇಜ್", "Overheating" to "ಮಿತಿಮೀರಿದ", "Shutdown" to "ಸ್ಥಗಿತಗೊಳಿಸುವಿಕೆ", "Connected" to "ಸಂಪರ್ಕಗೊಂಡಿದೆ", "Ethernet" to "ಎತರ್ನೆಟ್",
@@ -3920,7 +3840,7 @@ object Tr {
         "No games found" to "ಯಾವುದೇ ಆಟಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
         "Installed apps" to "ಸ್ಥಾಪಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
         "Cancel" to "ರದ್ದುಮಾಡು"
-    
+
     ) }
 
     private val ML by lazy { mapOf(
@@ -3970,8 +3890,7 @@ object Tr {
         "Do Not Disturb access allowed" to "ശല്യപ്പെടുത്തരുത് ആക്സസ് അനുവദിച്ചിരിക്കുന്നു", "Allow Do Not Disturb access" to "ശല്യപ്പെടുത്തരുത് ആക്സസ് അനുവദിക്കുക",
         "Exact alarms allowed" to "കൃത്യമായ അലാറങ്ങൾ അനുവദിച്ചിരിക്കുന്നു", "Allow exact alarms" to "കൃത്യമായ അലാറങ്ങൾ അനുവദിക്കുക",
         "Install unknown apps allowed" to "അജ്ഞാത ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിച്ചിരിക്കുന്നു",
-        "Allow install unknown apps" to "അറിയാത്ത ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക", "Default home app: REDLINE" to "ഡിഫോൾട്ട് ഹോം ആപ്പ്: REDLINE",
-        "Set as default home app" to "ഡിഫോൾട്ട് ഹോം ആപ്പായി സജ്ജീകരിക്കുക", "Notifications are already allowed" to "അറിയിപ്പുകൾ ഇതിനകം അനുവദിച്ചിട്ടുണ്ട്",
+        "Allow install unknown apps" to "അറിയാത്ത ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക", "Notifications are already allowed" to "അറിയിപ്പുകൾ ഇതിനകം അനുവദിച്ചിട്ടുണ്ട്",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "ആൻഡ്രോയിഡ് വീണ്ടും ചോദിക്കില്ല. ക്രമീകരണങ്ങൾ തുറക്കുക, തുടർന്ന് അറിയിപ്പുകൾ, അവ ഓണാക്കുക.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "ആൻഡ്രോയിഡ് വീണ്ടും ചോദിക്കില്ല. ക്രമീകരണങ്ങൾ തുറക്കുക, തുടർന്ന് അനുമതികൾ, അത് ഓണാക്കുക.",
         "Allowed" to "അനുവദിച്ചു",
@@ -3983,8 +3902,7 @@ object Tr {
         "Usage access is already allowed" to "ഉപയോഗ ആക്‌സസ് ഇതിനകം അനുവദനീയമാണ്",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "പട്ടികയിൽ REDLINE കണ്ടെത്തി 'ഉപയോഗ ആക്‌സസ് അനുവദിക്കുക' ഓണാക്കുക",
         "Find REDLINE in the list and turn it on, then come back" to "പട്ടികയിൽ REDLINE കണ്ടെത്തി അത് ഓണാക്കുക, തുടർന്ന് തിരികെ വരിക",
-        "Open Settings and look for REDLINE" to "ക്രമീകരണങ്ങൾ തുറന്ന് REDLINE നോക്കുക", "REDLINE is already the home app" to "REDLINE ഇതിനകം തന്നെ ഹോം ആപ്പാണ്",
-        "This is already on." to "ഇത് ഇതിനകം ഓണാണ്.",
+        "Open Settings and look for REDLINE" to "ക്രമീകരണങ്ങൾ തുറന്ന് REDLINE നോക്കുക", "This is already on." to "ഇത് ഇതിനകം ഓണാണ്.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "മിക്ക ഫോണുകളിലെയും ആപ്പുകളിൽ നിന്ന് സിപിയു ലോഡ്, പെർ-കോർ ക്ലോക്കുകൾ, ജിപിയു ഡാറ്റ എന്നിവ ആൻഡ്രോയിഡ് മറയ്ക്കുന്നു, അതിനാൽ അവ ഹിഡൻ ബൈ ആൻഡ്രോയിഡ് എന്ന് പറയുന്നു. ഇവിടെ ഒന്നും കണക്കാക്കിയിട്ടില്ല. നെറ്റ്‌വർക്ക് റിപ്പോർട്ട് ചെയ്യുന്ന കണക്കാണ് ലിങ്ക് വേഗത, സ്പീഡ് ടെസ്റ്റ് അല്ല. സ്റ്റോറേജ് റീഡിംഗുകൾക്ക് അനുമതി ആവശ്യമില്ല. മറ്റ് ആപ്പുകളുടെ FPS ആൻഡ്രോയിഡിൽ ലഭ്യമല്ല.",
         "Cold" to "തണുപ്പ്", "Dead" to "മരിച്ചു", "Emergency" to "അടിയന്തരാവസ്ഥ", "Good" to "നല്ലത്", "Normal" to "സാധാരണ", "Offline" to "ഓഫ്‌ലൈൻ",
         "Over voltage" to "ഓവർ വോൾട്ടേജ്", "Overheating" to "അമിത ചൂടാക്കൽ", "Shutdown" to "ഷട്ട് ഡൗൺ", "Connected" to "ബന്ധിപ്പിച്ചു", "Ethernet" to "ഇഥർനെറ്റ്",
@@ -4009,7 +3927,7 @@ object Tr {
         "No games found" to "ഗെയിമുകളൊന്നും കണ്ടെത്തിയില്ല",
         "Installed apps" to "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ",
         "Cancel" to "റദ്ദാക്കുക"
-    
+
     ) }
 
     private val SI by lazy { mapOf(
@@ -4056,7 +3974,6 @@ object Tr {
         "Do Not Disturb access allowed" to "බාධා නොකරන්න ප්‍රවේශයට අවසර ඇත", "Allow Do Not Disturb access" to "බාධා නොකරන්න ප්‍රවේශයට ඉඩ දෙන්න",
         "Exact alarms allowed" to "නියම එලාම් ඉඩ දී ඇත", "Allow exact alarms" to "නිශ්චිත එලාම් ඉඩ දෙන්න",
         "Install unknown apps allowed" to "නොදන්නා යෙදුම් ස්ථාපනය කිරීමට අවසර ඇත", "Allow install unknown apps" to "නොදන්නා යෙදුම් ස්ථාපනය කිරීමට ඉඩ දෙන්න",
-        "Default home app: REDLINE" to "පෙරනිමි මුල් පිටුව යෙදුම: REDLINE", "Set as default home app" to "පෙරනිමි ගෘහ යෙදුම ලෙස සකසන්න",
         "Notifications are already allowed" to "දැනුම්දීම් දැනටමත් අවසර දී ඇත",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android නැවත අසන්නේ නැත. සැකසීම් විවෘත කරන්න, පසුව දැනුම්දීම්, සහ ඒවා සක්රිය කරන්න.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android නැවත අසන්නේ නැත. සැකසීම්, පසුව අවසර විවෘත කර එය ක්‍රියාත්මක කරන්න.",
@@ -4069,8 +3986,7 @@ object Tr {
         "Usage access is already allowed" to "භාවිත ප්‍රවේශය දැනටමත් අවසර දී ඇත",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ලැයිස්තුවේ REDLINE සොයාගෙන 'භාවිත ප්‍රවේශ අවසරය' ක්‍රියාත්මක කරන්න",
         "Find REDLINE in the list and turn it on, then come back" to "ලැයිස්තුවේ REDLINE සොයාගෙන එය ක්‍රියාත්මක කරන්න, පසුව ආපසු එන්න",
-        "Open Settings and look for REDLINE" to "සැකසුම් විවෘත කර REDLINE සොයන්න", "REDLINE is already the home app" to "REDLINE දැනටමත් මුල් පිටුව යෙදුම වේ",
-        "This is already on." to "මෙය දැනටමත් ක්‍රියාත්මකයි.",
+        "Open Settings and look for REDLINE" to "සැකසුම් විවෘත කර REDLINE සොයන්න", "This is already on." to "මෙය දැනටමත් ක්‍රියාත්මකයි.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "ඇන්ඩ්‍රොයිඩ් බොහෝ දුරකථනවල යෙදුම්වලින් CPU load, per-core ඔරලෝසු සහ GPU දත්ත සඟවයි, එබැවින් ඒවා Android විසින් Android මගින් සඟවා ඇත කියයි. මෙහි කිසිවක් ඇස්තමේන්තු කර නැත. සබැඳි වේගය යනු ජාලය වාර්තා කරන රූපය මිස වේග පරීක්ෂණයක් නොවේ. ගබඩා කියවීම්වලට අවසරයක් අවශ්‍ය නොවේ. වෙනත් යෙදුම්වල FPS Android මත නොමැත.",
         "Cold" to "සීතලයි", "Dead" to "මරු", "Emergency" to "හදිසි", "Good" to "හොඳයි", "Normal" to "සාමාන්යයි", "Offline" to "නොබැඳි",
         "Over voltage" to "අධි වෝල්ටීයතාව", "Overheating" to "අධික උනුසුම් වීම", "Shutdown" to "වසා දැමීම", "Connected" to "සම්බන්ධයි", "Ethernet" to "ඊතර්නෙට්",
@@ -4095,7 +4011,7 @@ object Tr {
         "No games found" to "ක්‍රීඩා කිසිවක් හමු නොවීය",
         "Installed apps" to "ස්ථාපිත යෙදුම්",
         "Cancel" to "අවලංගු කරන්න"
-    
+
     ) }
 
     private val NE by lazy { mapOf(
@@ -4144,8 +4060,7 @@ object Tr {
         "Do Not Disturb access allowed" to "बाधा नपुऱ्याउनुहोस् पहुँचलाई अनुमति दिइएको छ",
         "Allow Do Not Disturb access" to "बाधा नपुऱ्याउनुहोस् पहुँचलाई अनुमति दिनुहोस्", "Exact alarms allowed" to "सटीक अलार्महरूलाई अनुमति दिइएको छ",
         "Allow exact alarms" to "सटीक अलार्महरूलाई अनुमति दिनुहोस्", "Install unknown apps allowed" to "अनुमति दिइएको अज्ञात अनुप्रयोगहरू स्थापना गर्नुहोस्",
-        "Allow install unknown apps" to "अज्ञात एपहरू स्थापना गर्न अनुमति दिनुहोस्", "Default home app: REDLINE" to "पूर्वनिर्धारित गृह एप: REDLINE",
-        "Set as default home app" to "पूर्वनिर्धारित गृह एपको रूपमा सेट गर्नुहोस्", "Notifications are already allowed" to "सूचनाहरूलाई पहिले नै अनुमति दिइएको छ",
+        "Allow install unknown apps" to "अज्ञात एपहरू स्थापना गर्न अनुमति दिनुहोस्", "Notifications are already allowed" to "सूचनाहरूलाई पहिले नै अनुमति दिइएको छ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "एन्ड्रोइडले फेरि सोध्ने छैन। सेटिङ्हरू खोल्नुहोस्, त्यसपछि सूचनाहरू, र तिनीहरूलाई खोल्नुहोस्।",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "एन्ड्रोइडले फेरि सोध्ने छैन। सेटिङ्हरू खोल्नुहोस्, त्यसपछि अनुमतिहरू, र यसलाई खोल्नुहोस्।",
         "Allowed" to "अनुमति दिइयो",
@@ -4157,8 +4072,7 @@ object Tr {
         "Usage access is already allowed" to "उपयोग पहुँच पहिले नै अनुमति छ",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "सूचीमा REDLINE फेला पार्नुहोस् र 'परमिट प्रयोग पहुँच' खोल्नुहोस्",
         "Find REDLINE in the list and turn it on, then come back" to "सूचीमा REDLINE फेला पार्नुहोस् र यसलाई खोल्नुहोस्, त्यसपछि फर्कनुहोस्",
-        "Open Settings and look for REDLINE" to "सेटिङहरू खोल्नुहोस् र REDLINE खोज्नुहोस्", "REDLINE is already the home app" to "REDLINE पहिले नै गृह एप हो",
-        "This is already on." to "यो पहिले देखि नै छ।",
+        "Open Settings and look for REDLINE" to "सेटिङहरू खोल्नुहोस् र REDLINE खोज्नुहोस्", "This is already on." to "यो पहिले देखि नै छ।",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "एन्ड्रोइडले धेरैजसो फोनहरूमा एपहरूबाट सीपीयू लोड, प्रति-कोर घडीहरू र GPU डेटा लुकाउँछ, त्यसैले ती एन्ड्रोइडद्वारा हिडन भन्छन्। यहाँ केहि पनि अनुमान गरिएको छैन। लिंक स्पीड भनेको नेटवर्क रिपोर्ट गर्ने फिगर हो, स्पीड टेस्ट होइन। भण्डारण पठनहरू कुनै अनुमति आवश्यक पर्दैन। अन्य एपहरूको FPS एन्ड्रोइडमा उपलब्ध छैन।",
         "Cold" to "चिसो", "Dead" to "मृत", "Emergency" to "आपतकालीन", "Good" to "राम्रो", "Normal" to "सामान्य", "Offline" to "अफलाइन", "Over voltage" to "ओभर भोल्टेज",
         "Overheating" to "अति तताउने", "Shutdown" to "बन्द", "Connected" to "जडान भयो", "Ethernet" to "इथरनेट", "Mobile data" to "मोबाइल डाटा", "Wi-Fi" to "Wi-Fi",
@@ -4183,7 +4097,7 @@ object Tr {
         "No games found" to "कुनै खेल भेटिएन",
         "Installed apps" to "स्थापना गरिएका एपहरू",
         "Cancel" to "रद्द गर्नुहोस्"
-    
+
     ) }
 
     private val ZH_CN by lazy { mapOf(
@@ -4221,7 +4135,7 @@ object Tr {
         "Allow nearby Wi-Fi" to "允许附近的 Wi-Fi", "Modify system settings allowed" to "允许修改系统设置", "Allow modify system settings" to "允许修改系统设置",
         "Do Not Disturb access allowed" to "允许请勿打扰访问", "Allow Do Not Disturb access" to "允许“请勿打扰”访问", "Exact alarms allowed" to "允许精确警报",
         "Allow exact alarms" to "允许准确的警报", "Install unknown apps allowed" to "允许安装未知应用程序", "Allow install unknown apps" to "允许安装未知应用程序",
-        "Default home app: REDLINE" to "默认家庭应用程序：REDLINE", "Set as default home app" to "设置为默认家庭应用程序", "Notifications are already allowed" to "已允许通知",
+        "Notifications are already allowed" to "已允许通知",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android不会再问了。打开“设置”，然后打开“通知”，然后将其打开。",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android不会再问了。打开“设置”，然后打开“权限”，然后将其打开。", "Allowed" to "允许",
         "Not allowed. Tap the button again to retry, or open Settings." to "不允许。再次点击该按钮重试，或打开“设置”。",
@@ -4231,7 +4145,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "REDLINE 的电池优化已关闭", "Usage access is already allowed" to "已允许使用访问",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "在列表中找到REDLINE并打开“允许使用访问”",
         "Find REDLINE in the list and turn it on, then come back" to "在列表中找到REDLINE并将其打开，然后返回", "Open Settings and look for REDLINE" to "打开“设置”并查找REDLINE",
-        "REDLINE is already the home app" to "REDLINE 已经是家庭应用程序", "This is already on." to "这个已经开启了",
+        "This is already on." to "这个已经开启了",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android 会隐藏大多数手机上应用程序的 CPU 负载、每核时钟和 GPU 数据，因此被称为“被Android隐藏”。这里没有什么是估计的。链接速度是网络报告的数字，而不是速度测试。存储读取无需许可。其他应用程序的 FPS 在 Android 上不可用。",
         "Cold" to "寒冷", "Dead" to "死了", "Emergency" to "紧急情况", "Good" to "好", "Normal" to "正常", "Offline" to "离线", "Over voltage" to "过电压", "Overheating" to "过热",
         "Shutdown" to "关机", "Connected" to "已连接", "Ethernet" to "以太网", "Mobile data" to "移动数据", "Wi-Fi" to "无线上网", "Critical" to "关键", "Light throttling" to "轻节流",
@@ -4255,7 +4169,7 @@ object Tr {
         "No games found" to "没有找到游戏",
         "Installed apps" to "已安装的应用程序",
         "Cancel" to "取消"
-    
+
     ) }
 
     private val ZH_TW by lazy { mapOf(
@@ -4293,7 +4207,7 @@ object Tr {
         "Allow nearby Wi-Fi" to "允許附近的 Wi-Fi", "Modify system settings allowed" to "允許修改系統設定", "Allow modify system settings" to "允許修改系統設定",
         "Do Not Disturb access allowed" to "允許請勿打擾訪問", "Allow Do Not Disturb access" to "允許“請勿打擾”訪問", "Exact alarms allowed" to "允許精確警報",
         "Allow exact alarms" to "允許準確的警報", "Install unknown apps allowed" to "允許安裝未知應用程式", "Allow install unknown apps" to "允許安裝未知應用程式",
-        "Default home app: REDLINE" to "預設家庭應用程式：REDLINE", "Set as default home app" to "設定為預設家庭應用程式", "Notifications are already allowed" to "已允許通知",
+        "Notifications are already allowed" to "已允許通知",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android不會再問了。打開“設定”，然後打開“通知”，然後將其打開。",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android不會再問了。打開“設定”，然後開啟“權限”，然後將其開啟。", "Allowed" to "允許",
         "Not allowed. Tap the button again to retry, or open Settings." to "不允許。再次點擊該按鈕重試，或開啟「設定」。",
@@ -4303,7 +4217,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "REDLINE 的電池優化已關閉", "Usage access is already allowed" to "已允許使用存取",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "在清單中找到REDLINE並開啟“允許使用存取”",
         "Find REDLINE in the list and turn it on, then come back" to "在列表中找到REDLINE並將其打開，然後返回", "Open Settings and look for REDLINE" to "打開“設定”並尋找REDLINE",
-        "REDLINE is already the home app" to "REDLINE 已經是家庭應用程式", "This is already on." to "這個已經開啟了",
+        "This is already on." to "這個已經開啟了",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android 会隐藏大多数手机上应用程序的 CPU 负载、每核时钟和 GPU 数据，因此被称为“被Android隱藏”。這裡沒有什麼是估計的。連結速度是網路報告的數字，而不是速度測試。儲存讀取無需許可。其他应用程序的 FPS 在 Android 上不可用。",
         "Cold" to "寒冷", "Dead" to "死了", "Emergency" to "緊急狀況", "Good" to "好", "Normal" to "正常", "Offline" to "離線", "Over voltage" to "過電壓", "Overheating" to "過熱",
         "Shutdown" to "關機", "Connected" to "已連接", "Ethernet" to "乙太網路", "Mobile data" to "行動數據", "Wi-Fi" to "無線上網", "Critical" to "關鍵", "Light throttling" to "輕節流",
@@ -4327,7 +4241,7 @@ object Tr {
         "No games found" to "沒有找到遊戲",
         "Installed apps" to "已安裝的應用程式",
         "Cancel" to "取消"
-    
+
     ) }
 
     private val JA by lazy { mapOf(
@@ -4368,7 +4282,6 @@ object Tr {
         "Modify system settings allowed" to "システム設定の変更が許可される", "Allow modify system settings" to "システム設定の変更を許可する",
         "Do Not Disturb access allowed" to "サイレントアクセスが許可されています", "Allow Do Not Disturb access" to "「おやすみモード」アクセスを許可する", "Exact alarms allowed" to "正確なアラームが許可される",
         "Allow exact alarms" to "正確なアラームを許可する", "Install unknown apps allowed" to "不明なアプリのインストールが許可される", "Allow install unknown apps" to "不明なアプリのインストールを許可する",
-        "Default home app: REDLINE" to "デフォルトのホームアプリ: REDLINE", "Set as default home app" to "デフォルトのホームアプリとして設定",
         "Notifications are already allowed" to "通知はすでに許可されています",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android は再度尋ねることはありません。 [設定]、[通知] の順に開き、通知をオンにします。",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android は再度尋ねることはありません。 「設定」を開き、「アクセス許可」を開き、オンにします。", "Allowed" to "許可された",
@@ -4379,7 +4292,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "REDLINE ではバッテリーの最適化がすでにオフになっています", "Usage access is already allowed" to "使用アクセスはすでに許可されています",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "リストで REDLINE を見つけて、「使用アクセスを許可」をオンにします",
         "Find REDLINE in the list and turn it on, then come back" to "リストで REDLINE を見つけてオンにし、戻ってきます。", "Open Settings and look for REDLINE" to "設定を開いてREDLINEを探します",
-        "REDLINE is already the home app" to "REDLINEはすでにホームアプリになっています", "This is already on." to "これはすでにオンになっています。",
+        "This is already on." to "これはすでにオンになっています。",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android は、ほとんどの携帯電話のアプリから CPU 負荷、コアごとのクロック、GPU データを非表示にするため、「アンドロイドによって隠された」と表示されます。ここでは何も推定されていません。リンク速度はネットワークが報告する数値であり、速度テストではありません。ストレージの読み取りには許可は必要ありません。他のアプリの FPS は Android では利用できません。",
         "Cold" to "寒い", "Dead" to "死んだ", "Emergency" to "緊急", "Good" to "良い", "Normal" to "普通", "Offline" to "オフライン", "Over voltage" to "過電圧", "Overheating" to "過熱",
         "Shutdown" to "シャットダウン", "Connected" to "接続済み", "Ethernet" to "イーサネット", "Mobile data" to "モバイルデータ", "Wi-Fi" to "Wi-Fi", "Critical" to "致命的",
@@ -4403,7 +4316,7 @@ object Tr {
         "No games found" to "ゲームが見つかりません",
         "Installed apps" to "インストールされているアプリ",
         "Cancel" to "キャンセル"
-    
+
     ) }
 
     private val KO by lazy { mapOf(
@@ -4440,7 +4353,7 @@ object Tr {
         "Allow nearby Wi-Fi" to "근처 Wi-Fi 허용", "Modify system settings allowed" to "시스템 설정 수정이 허용됨", "Allow modify system settings" to "시스템 설정 수정 허용",
         "Do Not Disturb access allowed" to "방해 금지 액세스가 허용되었습니다.", "Allow Do Not Disturb access" to "방해 금지 액세스 허용", "Exact alarms allowed" to "정확한 알람이 허용됨",
         "Allow exact alarms" to "정확한 알람 허용", "Install unknown apps allowed" to "알 수 없는 앱 설치가 허용됨", "Allow install unknown apps" to "알 수 없는 앱 설치 허용",
-        "Default home app: REDLINE" to "기본 홈 앱: REDLINE", "Set as default home app" to "기본 홈 앱으로 설정", "Notifications are already allowed" to "알림은 이미 허용되었습니다.",
+        "Notifications are already allowed" to "알림은 이미 허용되었습니다.",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android는 다시 묻지 않습니다. 설정, 알림을 차례로 열고 켜세요.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android는 다시 묻지 않습니다. 설정, 권한을 차례로 열고 이를 켜세요.", "Allowed" to "허용된",
         "Not allowed. Tap the button again to retry, or open Settings." to "허용되지 않습니다. 버튼을 다시 탭하여 다시 시도하거나 설정을 엽니다.",
@@ -4450,8 +4363,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "REDLINE의 배터리 최적화는 이미 꺼져 있습니다.", "Usage access is already allowed" to "사용 액세스가 이미 허용되었습니다.",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "목록에서 REDLINE를 찾아 '사용 접근 허용'을 켜주세요.",
         "Find REDLINE in the list and turn it on, then come back" to "목록에서 REDLINE를 찾아서 켠 다음 다시 돌아오세요.",
-        "Open Settings and look for REDLINE" to "설정을 열고 REDLINE를 찾으세요.", "REDLINE is already the home app" to "REDLINE는 이미 홈 앱입니다",
-        "This is already on." to "이 기능은 이미 켜져 있습니다.",
+        "Open Settings and look for REDLINE" to "설정을 열고 REDLINE를 찾으세요.", "This is already on." to "이 기능은 이미 켜져 있습니다.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android는 대부분의 휴대폰에 있는 앱에서 CPU 로드, 코어당 클럭 및 GPU 데이터를 숨기므로 안드로이드에 의해 숨겨짐라고 합니다. 여기에는 아무것도 추정되지 않습니다. 링크 속도는 속도 테스트가 아니라 네트워크가 보고하는 수치입니다. 저장소 판독에는 권한이 필요하지 않습니다. Android에서는 다른 앱의 FPS를 사용할 수 없습니다.",
         "Cold" to "추운", "Dead" to "죽은", "Emergency" to "비상", "Good" to "좋은", "Normal" to "정상", "Offline" to "오프라인", "Over voltage" to "과전압", "Overheating" to "과열",
         "Shutdown" to "일시 휴업", "Connected" to "연결됨", "Ethernet" to "이더넷", "Mobile data" to "모바일 데이터", "Wi-Fi" to "Wi-Fi", "Critical" to "비판적인",
@@ -4475,7 +4387,7 @@ object Tr {
         "No games found" to "게임을 찾을 수 없습니다.",
         "Installed apps" to "설치된 앱",
         "Cancel" to "취소"
-    
+
     ) }
 
     private val TH by lazy { mapOf(
@@ -4522,7 +4434,6 @@ object Tr {
         "Do Not Disturb access allowed" to "อนุญาตให้เข้าถึงห้ามรบกวน", "Allow Do Not Disturb access" to "อนุญาตการเข้าถึงห้ามรบกวน",
         "Exact alarms allowed" to "อนุญาตให้มีการเตือนที่แน่นอน", "Allow exact alarms" to "อนุญาตให้มีการเตือนที่แน่นอน",
         "Install unknown apps allowed" to "อนุญาตให้ติดตั้งแอปที่ไม่รู้จัก", "Allow install unknown apps" to "อนุญาตให้ติดตั้งแอปที่ไม่รู้จัก",
-        "Default home app: REDLINE" to "แอปโฮมเริ่มต้น: REDLINE", "Set as default home app" to "ตั้งเป็นแอปโฮมเริ่มต้น",
         "Notifications are already allowed" to "การแจ้งเตือนได้รับอนุญาตแล้ว",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android จะไม่ถามอีก เปิดการตั้งค่า จากนั้นเลือกการแจ้งเตือน และเปิดใช้งาน",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android จะไม่ถามอีก เปิดการตั้งค่า จากนั้นเลือกสิทธิ์ และเปิดใช้งาน",
@@ -4534,8 +4445,7 @@ object Tr {
         "Usage access is already allowed" to "อนุญาตให้เข้าถึงการใช้งานแล้ว",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ค้นหา REDLINE ในรายการและเปิด 'อนุญาตการเข้าถึงการใช้งาน'",
         "Find REDLINE in the list and turn it on, then come back" to "ค้นหา REDLINE ในรายการแล้วเปิดใช้งาน จากนั้นกลับมา",
-        "Open Settings and look for REDLINE" to "เปิดการตั้งค่าแล้วมองหา REDLINE", "REDLINE is already the home app" to "REDLINE เป็นแอปโฮมอยู่แล้ว",
-        "This is already on." to "นี่เปิดอยู่แล้ว",
+        "Open Settings and look for REDLINE" to "เปิดการตั้งค่าแล้วมองหา REDLINE", "This is already on." to "นี่เปิดอยู่แล้ว",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ซ่อนโหลดของ CPU, นาฬิกาต่อคอร์ และข้อมูล GPU จากแอปบนโทรศัพท์ส่วนใหญ่ ดังนั้นจึงเรียกว่าถูกซ่อนโดย Android ไม่มีอะไรประมาณนี้ ความเร็วลิงก์คือตัวเลขที่เครือข่ายรายงาน ไม่ใช่การทดสอบความเร็ว การอ่านพื้นที่เก็บข้อมูลไม่จำเป็นต้องได้รับอนุญาต FPS ของแอปอื่นๆ ไม่พร้อมใช้งานบน Android",
         "Cold" to "เย็น", "Dead" to "ตาย", "Emergency" to "ภาวะฉุกเฉิน", "Good" to "ดี", "Normal" to "ปกติ", "Offline" to "ออฟไลน์",
         "Over voltage" to "แรงดันไฟฟ้าเกิน", "Overheating" to "ความร้อนสูงเกินไป", "Shutdown" to "ปิดเครื่อง", "Connected" to "เชื่อมต่อแล้ว",
@@ -4561,7 +4471,7 @@ object Tr {
         "No games found" to "ไม่พบเกม",
         "Installed apps" to "แอพที่ติดตั้ง",
         "Cancel" to "ยกเลิก"
-    
+
     ) }
 
     private val VI by lazy { mapOf(
@@ -4608,8 +4518,7 @@ object Tr {
         "Allow modify system settings" to "Cho phép sửa đổi cài đặt hệ thống", "Do Not Disturb access allowed" to "Cho phép truy cập Không làm phiền",
         "Allow Do Not Disturb access" to "Cho phép truy cập Không làm phiền", "Exact alarms allowed" to "Cho phép báo động chính xác",
         "Allow exact alarms" to "Cho phép báo động chính xác", "Install unknown apps allowed" to "Cho phép cài đặt ứng dụng không xác định",
-        "Allow install unknown apps" to "Cho phép cài đặt ứng dụng không xác định", "Default home app: REDLINE" to "Ứng dụng mặc định tại nhà: REDLINE",
-        "Set as default home app" to "Đặt làm ứng dụng gia đình mặc định", "Notifications are already allowed" to "Thông báo đã được cho phép",
+        "Allow install unknown apps" to "Cho phép cài đặt ứng dụng không xác định", "Notifications are already allowed" to "Thông báo đã được cho phép",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android sẽ không hỏi lại. Mở Cài đặt, sau đó là Thông báo và bật chúng.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android sẽ không hỏi lại. Mở Cài đặt, sau đó là Quyền và bật nó lên.",
         "Allowed" to "Được phép", "Not allowed. Tap the button again to retry, or open Settings." to "Không được phép. Nhấn lại vào nút để thử lại hoặc mở Cài đặt.",
@@ -4620,8 +4529,7 @@ object Tr {
         "Usage access is already allowed" to "Quyền truy cập sử dụng đã được cho phép",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Tìm REDLINE trong danh sách và bật 'Cho phép truy cập sử dụng'",
         "Find REDLINE in the list and turn it on, then come back" to "Tìm REDLINE trong danh sách và bật nó lên rồi quay lại",
-        "Open Settings and look for REDLINE" to "Mở Cài đặt và tìm REDLINE", "REDLINE is already the home app" to "REDLINE đã là ứng dụng gia đình",
-        "This is already on." to "Điều này đã được bật.",
+        "Open Settings and look for REDLINE" to "Mở Cài đặt và tìm REDLINE", "This is already on." to "Điều này đã được bật.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ẩn tải CPU, xung nhịp trên mỗi lõi và dữ liệu GPU khỏi các ứng dụng trên hầu hết các điện thoại, vì vậy những ứng dụng đó có tên là Bị Android ẩn. Không có gì ở đây được ước tính. Tốc độ liên kết là con số mà mạng báo cáo, không phải là bài kiểm tra tốc độ. Bài đọc lưu trữ không cần sự cho phép. FPS của các ứng dụng khác không có sẵn trên Android.",
         "Cold" to "Lạnh", "Dead" to "Chết", "Emergency" to "khẩn cấp", "Good" to "Tốt", "Normal" to "Bình thường", "Offline" to "Ngoại tuyến",
         "Over voltage" to "Quá điện áp", "Overheating" to "Quá nóng", "Shutdown" to "Tắt máy", "Connected" to "Đã kết nối", "Ethernet" to "Ethernet",
@@ -4647,7 +4555,7 @@ object Tr {
         "No games found" to "Không tìm thấy trò chơi nào",
         "Installed apps" to "Ứng dụng đã cài đặt",
         "Cancel" to "Hủy bỏ"
-    
+
     ) }
 
     private val ID by lazy { mapOf(
@@ -4695,8 +4603,7 @@ object Tr {
         "Allow modify system settings" to "Izinkan mengubah pengaturan sistem", "Do Not Disturb access allowed" to "Akses Jangan Ganggu diizinkan",
         "Allow Do Not Disturb access" to "Izinkan akses Jangan Ganggu", "Exact alarms allowed" to "Alarm yang tepat diperbolehkan",
         "Allow exact alarms" to "Izinkan alarm yang tepat", "Install unknown apps allowed" to "Instal aplikasi yang tidak dikenal diperbolehkan",
-        "Allow install unknown apps" to "Izinkan pemasangan aplikasi yang tidak dikenal", "Default home app: REDLINE" to "Aplikasi rumah bawaan: REDLINE",
-        "Set as default home app" to "Tetapkan sebagai aplikasi rumah default", "Notifications are already allowed" to "Notifikasi sudah diizinkan",
+        "Allow install unknown apps" to "Izinkan pemasangan aplikasi yang tidak dikenal", "Notifications are already allowed" to "Notifikasi sudah diizinkan",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android tidak akan bertanya lagi. Buka Pengaturan, lalu Notifikasi, dan aktifkan.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android tidak akan bertanya lagi. Buka Pengaturan, lalu Izin, dan nyalakan.",
         "Allowed" to "Diizinkan",
@@ -4708,8 +4615,7 @@ object Tr {
         "Usage access is already allowed" to "Akses penggunaan sudah diizinkan",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Temukan REDLINE dalam daftar dan aktifkan 'Izinkan akses penggunaan'",
         "Find REDLINE in the list and turn it on, then come back" to "Temukan REDLINE dalam daftar dan nyalakan, lalu kembali lagi",
-        "Open Settings and look for REDLINE" to "Buka Pengaturan dan cari REDLINE", "REDLINE is already the home app" to "REDLINE sudah menjadi aplikasi rumah",
-        "This is already on." to "Ini sudah aktif.",
+        "Open Settings and look for REDLINE" to "Buka Pengaturan dan cari REDLINE", "This is already on." to "Ini sudah aktif.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android menyembunyikan beban CPU, jam per inti, dan data GPU dari aplikasi di sebagian besar ponsel, demikian yang dikatakan Tersembunyi oleh Android. Tidak ada apa pun di sini yang diperkirakan. Kecepatan tautan adalah angka yang dilaporkan jaringan, bukan tes kecepatan. Pembacaan penyimpanan tidak memerlukan izin. FPS aplikasi lain tidak tersedia di Android.",
         "Cold" to "Dingin", "Dead" to "Mati", "Emergency" to "Darurat", "Good" to "Bagus", "Normal" to "Biasa", "Offline" to "Luring",
         "Over voltage" to "Tegangan berlebih", "Overheating" to "Terlalu panas", "Shutdown" to "Matikan", "Connected" to "Terhubung", "Ethernet" to "Ethernet",
@@ -4735,7 +4641,7 @@ object Tr {
         "No games found" to "Tidak ada permainan yang ditemukan",
         "Installed apps" to "Aplikasi yang diinstal",
         "Cancel" to "Batalkan"
-    
+
     ) }
 
     private val MS by lazy { mapOf(
@@ -4782,8 +4688,7 @@ object Tr {
         "Allow modify system settings" to "Benarkan mengubah suai tetapan sistem", "Do Not Disturb access allowed" to "Akses Jangan Ganggu dibenarkan",
         "Allow Do Not Disturb access" to "Benarkan akses Jangan Ganggu", "Exact alarms allowed" to "Penggera tepat dibenarkan",
         "Allow exact alarms" to "Benarkan penggera tepat", "Install unknown apps allowed" to "Pasang apl yang tidak diketahui dibenarkan",
-        "Allow install unknown apps" to "Benarkan memasang apl yang tidak diketahui", "Default home app: REDLINE" to "Apl rumah lalai: REDLINE",
-        "Set as default home app" to "Tetapkan sebagai apl rumah lalai", "Notifications are already allowed" to "Pemberitahuan sudah dibenarkan",
+        "Allow install unknown apps" to "Benarkan memasang apl yang tidak diketahui", "Notifications are already allowed" to "Pemberitahuan sudah dibenarkan",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android tidak akan bertanya lagi. Buka Tetapan, kemudian Pemberitahuan, dan hidupkannya.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android tidak akan bertanya lagi. Buka Tetapan, kemudian Kebenaran, dan hidupkannya.",
         "Allowed" to "dibenarkan",
@@ -4795,8 +4700,7 @@ object Tr {
         "Usage access is already allowed" to "Akses penggunaan sudah dibenarkan",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Cari REDLINE dalam senarai dan hidupkan 'Izinkan akses penggunaan'",
         "Find REDLINE in the list and turn it on, then come back" to "Cari REDLINE dalam senarai dan hidupkannya, kemudian kembali",
-        "Open Settings and look for REDLINE" to "Buka Tetapan dan cari REDLINE", "REDLINE is already the home app" to "REDLINE sudah pun menjadi apl rumah",
-        "This is already on." to "Ini sudah dihidupkan.",
+        "Open Settings and look for REDLINE" to "Buka Tetapan dan cari REDLINE", "This is already on." to "Ini sudah dihidupkan.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android menyembunyikan beban CPU, jam per-teras dan data GPU daripada apl pada kebanyakan telefon, jadi yang dikatakan Tersembunyi oleh Android. Tiada apa-apa di sini dianggarkan. Kelajuan pautan ialah angka yang dilaporkan oleh rangkaian, bukan ujian kelajuan. Bacaan storan tidak memerlukan kebenaran. FPS apl lain tidak tersedia pada Android.",
         "Cold" to "Sejuk", "Dead" to "Mati", "Emergency" to "Kecemasan", "Good" to "bagus", "Normal" to "Biasalah", "Offline" to "Luar talian",
         "Over voltage" to "Lebih voltan", "Overheating" to "Terlalu panas", "Shutdown" to "Tutup", "Connected" to "Bersambung", "Ethernet" to "Ethernet",
@@ -4822,7 +4726,7 @@ object Tr {
         "No games found" to "Tiada permainan ditemui",
         "Installed apps" to "Apl yang dipasang",
         "Cancel" to "Batal"
-    
+
     ) }
 
     private val TL by lazy { mapOf(
@@ -4871,8 +4775,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Pinapayagan ang pag-access sa Huwag Istorbohin", "Allow Do Not Disturb access" to "Payagan ang Do Not Disturb access",
         "Exact alarms allowed" to "Pinapayagan ang mga eksaktong alarma", "Allow exact alarms" to "Payagan ang mga eksaktong alarma",
         "Install unknown apps allowed" to "Pinapayagan ang pag-install ng mga hindi kilalang app",
-        "Allow install unknown apps" to "Payagan ang pag-install ng mga hindi kilalang app", "Default home app: REDLINE" to "Default na home app: REDLINE",
-        "Set as default home app" to "Itakda bilang default na home app", "Notifications are already allowed" to "Pinapayagan na ang mga notification",
+        "Allow install unknown apps" to "Payagan ang pag-install ng mga hindi kilalang app", "Notifications are already allowed" to "Pinapayagan na ang mga notification",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Hindi na muling magtatanong ang Android. Buksan ang Mga Setting, pagkatapos ay Mga Notification, at i-on ang mga ito.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Hindi na muling magtatanong ang Android. Buksan ang Mga Setting, pagkatapos ay Mga Pahintulot, at i-on ito.",
         "Allowed" to "Pinayagan",
@@ -4884,8 +4787,7 @@ object Tr {
         "Usage access is already allowed" to "Pinapayagan na ang access sa paggamit",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Hanapin ang REDLINE sa listahan at i-on ang 'Pahintulutan ang paggamit ng access'",
         "Find REDLINE in the list and turn it on, then come back" to "Hanapin ang REDLINE sa listahan at i-on ito, pagkatapos ay bumalik",
-        "Open Settings and look for REDLINE" to "Buksan ang Mga Setting at hanapin ang REDLINE", "REDLINE is already the home app" to "Ang REDLINE ay ang home app na",
-        "This is already on." to "Naka-on na ito.",
+        "Open Settings and look for REDLINE" to "Buksan ang Mga Setting at hanapin ang REDLINE", "This is already on." to "Naka-on na ito.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Itinatago ng Android ang CPU load, per-core na orasan at data ng GPU mula sa mga app sa karamihan ng mga telepono, kaya sinasabi ng mga iyon na Hidden by Android. Walang tinatantya dito. Ang bilis ng link ay ang figure na iniulat ng network, hindi isang pagsubok sa bilis. Ang mga pagbabasa ng storage ay hindi nangangailangan ng pahintulot. Ang FPS ng iba pang app ay hindi available sa Android.",
         "Cold" to "Malamig", "Dead" to "Patay", "Emergency" to "Emergency", "Good" to "Mabuti", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Sobrang boltahe", "Overheating" to "Overheating", "Shutdown" to "Pagsara", "Connected" to "Nakakonekta", "Ethernet" to "Ethernet",
@@ -4910,7 +4812,7 @@ object Tr {
         "No games found" to "Walang nahanap na laro",
         "Installed apps" to "Mga naka-install na app",
         "Cancel" to "Kanselahin"
-    
+
     ) }
 
     private val MY by lazy { mapOf(
@@ -4960,8 +4862,7 @@ object Tr {
         "Allow modify system settings" to "စနစ်ဆက်တင်များကို ပြင်ဆင်ခွင့်ပြုပါ။", "Do Not Disturb access allowed" to "'မနှောင့်ယှက်ရ' ဝင်ခွင့်ကို ခွင့်ပြုထားသည်။",
         "Allow Do Not Disturb access" to "'မနှောင့်ယှက်ရ' အသုံးပြုခွင့်ကို ခွင့်ပြုပါ။", "Exact alarms allowed" to "နှိုးစက်များ အတိအကျ ခွင့်ပြုထားသည်။",
         "Allow exact alarms" to "အတိအကျနှိုးစက်ခွင့်ပြုပါ။", "Install unknown apps allowed" to "အမည်မသိအက်ပ်များကို ထည့်သွင်းခွင့်ပြုထားသည်။",
-        "Allow install unknown apps" to "အမည်မသိအက်ပ်များကို ထည့်သွင်းခွင့်ပြုပါ။", "Default home app: REDLINE" to "မူလအိမ်အက်ပ်- REDLINE",
-        "Set as default home app" to "မူလနေအိမ်အက်ပ်အဖြစ် သတ်မှတ်ပါ။", "Notifications are already allowed" to "အကြောင်းကြားချက်များကို ခွင့်ပြုထားပြီးဖြစ်သည်။",
+        "Allow install unknown apps" to "အမည်မသိအက်ပ်များကို ထည့်သွင်းခွင့်ပြုပါ။", "Notifications are already allowed" to "အကြောင်းကြားချက်များကို ခွင့်ပြုထားပြီးဖြစ်သည်။",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ထပ်မမေးတော့ပါ။ ဆက်တင်များကိုဖွင့်ပါ၊ ထို့နောက် အကြောင်းကြားချက်များ၊ ၎င်းတို့ကို ဖွင့်ပါ။",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ထပ်မမေးတော့ပါ။ ဆက်တင်များကိုဖွင့်ပါ၊ ထို့နောက် ခွင့်ပြုချက်များ၊ ၎င်းကိုဖွင့်ပါ။",
         "Allowed" to "ခွင့်မပြု",
@@ -4974,7 +4875,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "စာရင်းထဲတွင် REDLINE ကိုရှာပြီး 'အသုံးပြုခွင့်ခွင့်ပြုပါ' ကိုဖွင့်ပါ",
         "Find REDLINE in the list and turn it on, then come back" to "စာရင်းထဲတွင် REDLINE ကိုရှာပြီးဖွင့်ပါ၊ ထို့နောက်ပြန်လာပါ။",
         "Open Settings and look for REDLINE" to "ဆက်တင်များကိုဖွင့်ပြီး REDLINE ကိုရှာပါ",
-        "REDLINE is already the home app" to "REDLINE သည် အိမ်သုံးအက်ပ်ဖြစ်နေပြီဖြစ်သည်။", "This is already on." to "ဒါက စနေပြီ။",
+        "This is already on." to "ဒါက စနေပြီ။",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android သည် ဖုန်းအများစုရှိ အက်ပ်များမှ CPU load၊ per-core နာရီများနှင့် GPU ဒေတာများကို ဝှက်ထားသောကြောင့် ၎င်းတို့က Android ဖြင့် ဝှက်ထားသည်။ ဟုဆိုကြသည်။ ဒီမှာ ဘာမှ ခန့်မှန်းလို့ မရဘူး။ လင့်ခ်အမြန်နှုန်းသည် အမြန်နှုန်းစမ်းသပ်မှုမဟုတ်ဘဲ ကွန်ရက်သတင်းပို့သည့် ကိန်းဂဏန်းဖြစ်သည်။ သိုလှောင်မှုဖတ်ခြင်းများကို ခွင့်ပြုချက်မလိုအပ်ပါ။ အခြားအက်ပ်များ၏ FPS ကို Android တွင်မရရှိနိုင်ပါ။",
         "Cold" to "အေး", "Dead" to "သေပြီ။", "Emergency" to "အရေးပေါ်", "Good" to "ကောင်းတယ်။", "Normal" to "ပုံမှန်", "Offline" to "အော့ဖ်လိုင်း",
         "Over voltage" to "ဗို့အားကျော်", "Overheating" to "အပူလွန်ကဲခြင်း။", "Shutdown" to "ပိတ်ပါ။", "Connected" to "ချိတ်ဆက်ထားသည်။", "Ethernet" to "အီသာနက်",
@@ -5000,7 +4901,7 @@ object Tr {
         "No games found" to "ဂိမ်းမတွေ့ပါ။",
         "Installed apps" to "ထည့်သွင်းထားသောအက်ပ်များ",
         "Cancel" to "မလုပ်တော့"
-    
+
     ) }
 
     private val KM by lazy { mapOf(
@@ -5048,7 +4949,6 @@ object Tr {
         "Do Not Disturb access allowed" to "ការចូលប្រើកុំរំខានត្រូវបានអនុញ្ញាត", "Allow Do Not Disturb access" to "អនុញ្ញាតឱ្យចូលប្រើកុំរំខាន",
         "Exact alarms allowed" to "ការជូនដំណឹងជាក់លាក់ត្រូវបានអនុញ្ញាត", "Allow exact alarms" to "អនុញ្ញាតឱ្យមានការជូនដំណឹងជាក់លាក់",
         "Install unknown apps allowed" to "ដំឡើងកម្មវិធីមិនស្គាល់ត្រូវបានអនុញ្ញាត", "Allow install unknown apps" to "អនុញ្ញាតឱ្យដំឡើងកម្មវិធីដែលមិនស្គាល់",
-        "Default home app: REDLINE" to "កម្មវិធីផ្ទះលំនាំដើម៖ REDLINE", "Set as default home app" to "កំណត់ជាកម្មវិធីផ្ទះលំនាំដើម",
         "Notifications are already allowed" to "ការជូនដំណឹងត្រូវបានអនុញ្ញាតរួចហើយ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android នឹងមិនសួរម្តងទៀតទេ។ បើកការកំណត់ បន្ទាប់មកការជូនដំណឹង ហើយបើកពួកវា។",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android នឹងមិនសួរម្តងទៀតទេ។ បើកការកំណត់ បន្ទាប់មកការអនុញ្ញាត ហើយបើកវា។",
@@ -5060,8 +4960,7 @@ object Tr {
         "Usage access is already allowed" to "ការចូលប្រើត្រូវបានអនុញ្ញាតរួចហើយ",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ស្វែងរក REDLINE ក្នុងបញ្ជី ហើយបើក 'អនុញ្ញាតការចូលប្រើប្រាស់'",
         "Find REDLINE in the list and turn it on, then come back" to "ស្វែងរក REDLINE នៅក្នុងបញ្ជី ហើយបើកវា បន្ទាប់មកត្រលប់មកវិញ",
-        "Open Settings and look for REDLINE" to "បើកការកំណត់ ហើយរកមើល REDLINE", "REDLINE is already the home app" to "REDLINE គឺជាកម្មវិធីផ្ទះរួចហើយ",
-        "This is already on." to "នេះ​គឺ​នៅ​លើ​រួច​ហើយ។",
+        "Open Settings and look for REDLINE" to "បើកការកំណត់ ហើយរកមើល REDLINE", "This is already on." to "នេះ​គឺ​នៅ​លើ​រួច​ហើយ។",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "ប្រព័ន្ធប្រតិបត្តិការ Android លាក់ការផ្ទុកស៊ីភីយូ នាឡិកាក្នុងមួយស្នូល និងទិន្នន័យ GPU ពីកម្មវិធីនៅលើទូរស័ព្ទភាគច្រើន ដូច្នេះអ្នកទាំងនោះនិយាយថា លាក់ដោយ Android ។ គ្មានអ្វីនៅទីនេះត្រូវបានប៉ាន់ស្មានទេ។ ល្បឿនភ្ជាប់គឺជាតួលេខដែលបណ្តាញរាយការណ៍ មិនមែនជាការធ្វើតេស្តល្បឿនទេ។ ការអានទំហំផ្ទុកមិនត្រូវការការអនុញ្ញាតទេ។ FPS នៃកម្មវិធីផ្សេងទៀតមិនមាននៅលើ Android ទេ។",
         "Cold" to "ត្រជាក់", "Dead" to "ស្លាប់", "Emergency" to "គ្រាអាសន្ន", "Good" to "ល្អ", "Normal" to "ធម្មតា។", "Offline" to "ក្រៅបណ្តាញ",
         "Over voltage" to "លើសវ៉ុល", "Overheating" to "ការឡើងកំដៅខ្លាំង", "Shutdown" to "បិទ", "Connected" to "បានភ្ជាប់", "Ethernet" to "អ៊ីសឺរណិត",
@@ -5087,7 +4986,7 @@ object Tr {
         "No games found" to "រកមិនឃើញហ្គេមទេ។",
         "Installed apps" to "កម្មវិធីដែលបានដំឡើង",
         "Cancel" to "បោះបង់"
-    
+
     ) }
 
     private val LO by lazy { mapOf(
@@ -5135,7 +5034,6 @@ object Tr {
         "Do Not Disturb access allowed" to "ອະນຸຍາດການເຂົ້າເຖິງຫ້າມລົບກວນ", "Allow Do Not Disturb access" to "ອະນຸຍາດໃຫ້ເຂົ້າເຖິງຫ້າມລົບກວນ",
         "Exact alarms allowed" to "ອະນຸຍາດໃຫ້ປຸກທີ່ແນ່ນອນ", "Allow exact alarms" to "ອະນຸຍາດໃຫ້ປຸກທີ່ແນ່ນອນ",
         "Install unknown apps allowed" to "ອະນຸຍາດໃຫ້ຕິດຕັ້ງແອັບຯທີ່ບໍ່ຮູ້ຈັກ", "Allow install unknown apps" to "ອະນຸຍາດໃຫ້ຕິດຕັ້ງແອັບຯທີ່ບໍ່ຮູ້ຈັກ",
-        "Default home app: REDLINE" to "ແອັບເຮືອນເລີ່ມຕົ້ນ: REDLINE", "Set as default home app" to "ຕັ້ງເປັນແອັບເຮືອນເລີ່ມຕົ້ນ",
         "Notifications are already allowed" to "ການແຈ້ງເຕືອນໄດ້ຖືກອະນຸຍາດແລ້ວ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ຈະບໍ່ຖາມອີກ. ເປີດການຕັ້ງຄ່າ, ຈາກນັ້ນການແຈ້ງເຕືອນ, ແລະເປີດພວກມັນ.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ຈະບໍ່ຖາມອີກ. ເປີດການຕັ້ງຄ່າ, ຈາກນັ້ນສິດອະນຸຍາດ, ແລະເປີດມັນ.",
@@ -5147,8 +5045,7 @@ object Tr {
         "Usage access is already allowed" to "ການ​ເຂົ້າ​ເຖິງ​ການ​ນໍາ​ໃຊ້​ແມ່ນ​ອະ​ນຸ​ຍາດ​ໃຫ້​ແລ້ວ​",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "ຊອກຫາ REDLINE ໃນບັນຊີລາຍຊື່ແລະເປີດ 'ການອະນຸຍາດການເຂົ້າເຖິງການນໍາໃຊ້'",
         "Find REDLINE in the list and turn it on, then come back" to "ຊອກຫາ REDLINE ໃນບັນຊີລາຍຊື່ແລະເປີດມັນ, ຫຼັງຈາກນັ້ນກັບຄືນມາ",
-        "Open Settings and look for REDLINE" to "ເປີດການຕັ້ງຄ່າແລະຊອກຫາ REDLINE", "REDLINE is already the home app" to "REDLINE ແມ່ນແອັບ home ແລ້ວ",
-        "This is already on." to "ນີ້ແມ່ນແລ້ວ.",
+        "Open Settings and look for REDLINE" to "ເປີດການຕັ້ງຄ່າແລະຊອກຫາ REDLINE", "This is already on." to "ນີ້ແມ່ນແລ້ວ.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ເຊື່ອງການໂຫຼດ CPU, ໂມງຕໍ່ຫຼັກ ແລະຂໍ້ມູນ GPU ຈາກແອັບຯໃນໂທລະສັບສ່ວນໃຫຍ່, ດັ່ງນັ້ນສິ່ງທີ່ເວົ້າວ່າ ເຊື່ອງໂດຍ Android. ບໍ່ມີຫຍັງຢູ່ບ່ອນນີ້ຖືກຄາດຄະເນ. ຄວາມໄວເຊື່ອມຕໍ່ແມ່ນຕົວເລກທີ່ເຄືອຂ່າຍລາຍງານ, ບໍ່ແມ່ນການທົດສອບຄວາມໄວ. ການອ່ານການເກັບຮັກສາບໍ່ຈໍາເປັນຕ້ອງມີການອະນຸຍາດ. FPS ຂອງແອັບຯອື່ນແມ່ນບໍ່ມີຢູ່ໃນ Android.",
         "Cold" to "ໜາວ", "Dead" to "ຕາຍ", "Emergency" to "ສຸກເສີນ", "Good" to "ດີ", "Normal" to "ປົກກະຕິ", "Offline" to "ອອບໄລນ໌", "Over voltage" to "ແຮງດັນເກີນ",
         "Overheating" to "ຮ້ອນເກີນໄປ", "Shutdown" to "ປິດລົງ", "Connected" to "ເຊື່ອມຕໍ່", "Ethernet" to "ອີເທີເນັດ", "Mobile data" to "ຂໍ້ມູນມືຖື", "Wi-Fi" to "Wi-Fi",
@@ -5173,7 +5070,7 @@ object Tr {
         "No games found" to "ບໍ່ພົບເກມ",
         "Installed apps" to "ແອັບທີ່ຕິດຕັ້ງແລ້ວ",
         "Cancel" to "ຍົກເລີກ"
-    
+
     ) }
 
     private val MN by lazy { mapOf(
@@ -5221,8 +5118,7 @@ object Tr {
         "Allow modify system settings" to "Системийн тохиргоог өөрчлөхийг зөвшөөрөх", "Do Not Disturb access allowed" to "Бүү саад бол хандалтыг зөвшөөрсөн",
         "Allow Do Not Disturb access" to "Бүү саад бол хандалтыг зөвшөөрөх", "Exact alarms allowed" to "Яг дохио өгөхийг зөвшөөрдөг",
         "Allow exact alarms" to "Яг дохиолол өгөхийг зөвшөөрөх", "Install unknown apps allowed" to "Үл мэдэгдэх програм суулгахыг зөвшөөрнө",
-        "Allow install unknown apps" to "Үл мэдэгдэх програм суулгахыг зөвшөөрөх", "Default home app: REDLINE" to "Үндсэн гэрийн програм: REDLINE",
-        "Set as default home app" to "Үндсэн гэрийн програмаар тохируулна уу", "Notifications are already allowed" to "Мэдэгдэл аль хэдийн зөвшөөрөгдсөн",
+        "Allow install unknown apps" to "Үл мэдэгдэх програм суулгахыг зөвшөөрөх", "Notifications are already allowed" to "Мэдэгдэл аль хэдийн зөвшөөрөгдсөн",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android дахин асуухгүй. Тохиргоо, дараа нь мэдэгдлийг нээгээд тэдгээрийг асаана уу.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android дахин асуухгүй. Тохиргоо, дараа нь \"Зөвшөөрөл\"-ийг нээгээд үүнийг асаана уу.",
         "Allowed" to "Зөвшөөрөгдсөн",
@@ -5234,8 +5130,7 @@ object Tr {
         "Usage access is already allowed" to "Хэрэглээний хандалтыг аль хэдийн зөвшөөрсөн",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Жагсаалтаас REDLINE-г олоод \"Ашиглалтын хандалтыг зөвшөөрөх\"-г асаана уу.",
         "Find REDLINE in the list and turn it on, then come back" to "Жагсаалтаас REDLINE-г олоод асаагаад буцаж ирээрэй",
-        "Open Settings and look for REDLINE" to "Тохиргоог нээгээд REDLINE-г олоорой", "REDLINE is already the home app" to "REDLINE аль хэдийн гэрийн програм болсон",
-        "This is already on." to "Энэ аль хэдийн асаалттай байна.",
+        "Open Settings and look for REDLINE" to "Тохиргоог нээгээд REDLINE-г олоорой", "This is already on." to "Энэ аль хэдийн асаалттай байна.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Андройд нь ихэнх утсан дээрх програмуудаас CPU-ийн ачаалал, цөм бүрийн цаг болон GPU-ийн өгөгдлийг нуудаг тул Android-д нуугдсан гэж хэлдэг. Энд юу ч тооцоогүй. Холболтын хурд нь сүлжээний мэдээлдэг үзүүлэлт бөгөөд хурдны шалгалт биш юм. Хадгалах заалтыг зөвшөөрөл авах шаардлагагүй. Бусад програмын FPS-ийг Android дээр ашиглах боломжгүй.",
         "Cold" to "Хүйтэн", "Dead" to "Үхсэн", "Emergency" to "Онцгой байдал", "Good" to "Сайн байна", "Normal" to "Ердийн", "Offline" to "Офлайн",
         "Over voltage" to "Хэт хүчдэл", "Overheating" to "Хэт халалт", "Shutdown" to "Унтраах", "Connected" to "Холбогдсон", "Ethernet" to "Ethernet",
@@ -5260,7 +5155,7 @@ object Tr {
         "No games found" to "Тоглоом олдсонгүй",
         "Installed apps" to "Суулгасан програмууд",
         "Cancel" to "Цуцлах"
-    
+
     ) }
 
     private val KK by lazy { mapOf(
@@ -5309,8 +5204,7 @@ object Tr {
         "Allow modify system settings" to "Жүйе параметрлерін өзгертуге рұқсат беріңіз", "Do Not Disturb access allowed" to "Мазаламау режиміне кіруге рұқсат етілген",
         "Allow Do Not Disturb access" to "Мазаламау режиміне кіруге рұқсат беріңіз", "Exact alarms allowed" to "Нақты дабылдарға рұқсат етілген",
         "Allow exact alarms" to "Нақты дабылдарға рұқсат беріңіз", "Install unknown apps allowed" to "Белгісіз қолданбаларды орнатуға рұқсат етіледі",
-        "Allow install unknown apps" to "Белгісіз қолданбаларды орнатуға рұқсат беріңіз", "Default home app: REDLINE" to "Әдепкі үй қолданбасы: REDLINE",
-        "Set as default home app" to "Әдепкі үй қолданбасы ретінде орнату", "Notifications are already allowed" to "Хабарландыруларға әлдеқашан рұқсат етілген",
+        "Allow install unknown apps" to "Белгісіз қолданбаларды орнатуға рұқсат беріңіз", "Notifications are already allowed" to "Хабарландыруларға әлдеқашан рұқсат етілген",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android қайта сұрамайды. Параметрлерді, содан кейін Хабарландыруларды ашып, оларды қосыңыз.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android қайта сұрамайды. Параметрлерді, содан кейін Рұқсаттарды ашып, оны қосыңыз.",
         "Allowed" to "Рұқсат етілген",
@@ -5322,8 +5216,7 @@ object Tr {
         "Usage access is already allowed" to "Пайдалану рұқсаты әлдеқашан рұқсат етілген",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Тізімнен REDLINE тауып, \"Пайдалануға рұқсат беру\" опциясын қосыңыз.",
         "Find REDLINE in the list and turn it on, then come back" to "Тізімнен REDLINE тауып, оны қосыңыз, содан кейін оралыңыз",
-        "Open Settings and look for REDLINE" to "Параметрлерді ашып, REDLINE іздеңіз", "REDLINE is already the home app" to "REDLINE қазірдің өзінде үй қолданбасы",
-        "This is already on." to "Бұл қазірдің өзінде қосулы.",
+        "Open Settings and look for REDLINE" to "Параметрлерді ашып, REDLINE іздеңіз", "This is already on." to "Бұл қазірдің өзінде қосулы.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android көптеген телефондардағы қолданбалардан процессор жүктемесін, бір ядролық сағаттарды және GPU деректерін жасырады, сондықтан олар Android арқылы жасырын дейді. Мұнда ештеңе бағаланбайды. Байланыс жылдамдығы - бұл жылдамдық сынағы емес, желі есеп беретін көрсеткіш. Сақтау көрсеткіштеріне рұқсат қажет емес. Басқа қолданбалардың FPS көрсеткіштері Android жүйесінде қол жетімді емес.",
         "Cold" to "Суық", "Dead" to "Өлген", "Emergency" to "Төтенше жағдай", "Good" to "Жақсы", "Normal" to "Қалыпты", "Offline" to "Офлайн",
         "Over voltage" to "Артық кернеу", "Overheating" to "Қызып кету", "Shutdown" to "Өшіру", "Connected" to "Қосылды", "Ethernet" to "Ethernet",
@@ -5348,7 +5241,7 @@ object Tr {
         "No games found" to "Ойындар табылмады",
         "Installed apps" to "Орнатылған қолданбалар",
         "Cancel" to "Болдырмау"
-    
+
     ) }
 
     private val UZ by lazy { mapOf(
@@ -5400,8 +5293,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Bezovta qilinmasin rejimiga ruxsat berilgan",
         "Allow Do Not Disturb access" to "Bezovta qilinmasin rejimiga kirishga ruxsat bering", "Exact alarms allowed" to "Aniq signallarga ruxsat beriladi",
         "Allow exact alarms" to "Aniq signallarga ruxsat bering", "Install unknown apps allowed" to "Noma'lum ilovalarni o'rnatishga ruxsat berilgan",
-        "Allow install unknown apps" to "Noma'lum ilovalarni o'rnatishga ruxsat bering", "Default home app: REDLINE" to "Birlamchi uy ilovasi: REDLINE",
-        "Set as default home app" to "Birlamchi uy ilovasi sifatida sozlang", "Notifications are already allowed" to "Bildirishnomalarga allaqachon ruxsat berilgan",
+        "Allow install unknown apps" to "Noma'lum ilovalarni o'rnatishga ruxsat bering", "Notifications are already allowed" to "Bildirishnomalarga allaqachon ruxsat berilgan",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android boshqa so'ramaydi. Sozlamalarni, keyin Bildirishnomalarni oching va ularni yoqing.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android boshqa so'ramaydi. Sozlamalarni, keyin Ruxsatlarni oching va uni yoqing.",
         "Allowed" to "Ruxsat berilgan",
@@ -5413,8 +5305,7 @@ object Tr {
         "Usage access is already allowed" to "Foydalanishga ruxsat allaqachon berilgan",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Roʻyxatda REDLINE ni toping va “Foydalanishga ruxsat berish”ni yoqing.",
         "Find REDLINE in the list and turn it on, then come back" to "Roʻyxatda REDLINE ni toping va uni yoqing, keyin qaytib keling",
-        "Open Settings and look for REDLINE" to "Sozlamalarni oching va REDLINE ni qidiring", "REDLINE is already the home app" to "REDLINE allaqachon uy ilovasi",
-        "This is already on." to "Bu allaqachon yoqilgan.",
+        "Open Settings and look for REDLINE" to "Sozlamalarni oching va REDLINE ni qidiring", "This is already on." to "Bu allaqachon yoqilgan.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ko'pchilik telefonlardagi ilovalardan protsessor yukini, yadro soatlari va GPU ma'lumotlarini yashiradi, shuning uchun ular Android tomonidan yashirin deb aytiladi. Bu erda hech narsa taxmin qilinmagan. Bog'lanish tezligi - bu tezlikni tekshirish emas, balki tarmoq hisoboti. Saqlash ko'rsatkichlari ruxsat talab qilmaydi. Boshqa ilovalarning FPS-si Android-da mavjud emas.",
         "Cold" to "Sovuq", "Dead" to "O'lgan", "Emergency" to "Favqulodda vaziyat", "Good" to "Yaxshi", "Normal" to "Oddiy", "Offline" to "Oflayn",
         "Over voltage" to "Haddan tashqari kuchlanish", "Overheating" to "Haddan tashqari qizib ketish", "Shutdown" to "Oʻchirish", "Connected" to "Ulangan",
@@ -5440,7 +5331,7 @@ object Tr {
         "No games found" to "Hech qanday oʻyin topilmadi",
         "Installed apps" to "O'rnatilgan ilovalar",
         "Cancel" to "Bekor qilish"
-    
+
     ) }
 
     private val KY by lazy { mapOf(
@@ -5490,8 +5381,7 @@ object Tr {
         "Do Not Disturb access allowed" to "\"Тынчымды алба\" режимине кирүүгө уруксат берилет",
         "Allow Do Not Disturb access" to "\"Тынчымды алба\" режимине кирүүгө уруксат берүү", "Exact alarms allowed" to "Так сигнализацияга уруксат берилген",
         "Allow exact alarms" to "так ойготкучтарга уруксат берүү", "Install unknown apps allowed" to "Белгисиз колдонмолорду орнотууга уруксат берилет",
-        "Allow install unknown apps" to "Белгисиз колдонмолорду орнотууга уруксат берүү", "Default home app: REDLINE" to "Демейки үй колдонмосу: REDLINE",
-        "Set as default home app" to "Демейки үй колдонмосу катары коюу", "Notifications are already allowed" to "Эскертмелерге мурунтан эле уруксат берилген",
+        "Allow install unknown apps" to "Белгисиз колдонмолорду орнотууга уруксат берүү", "Notifications are already allowed" to "Эскертмелерге мурунтан эле уруксат берилген",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android кайра сурабайт. Жөндөөлөрдү, андан соң Эскертмелерди ачып, аларды күйгүзүңүз.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android кайра сурабайт. Жөндөөлөрдү, анан Уруксаттарды ачып, аны күйгүзүңүз.",
         "Allowed" to "Уруксат берилген",
@@ -5503,8 +5393,7 @@ object Tr {
         "Usage access is already allowed" to "Колдонууга кирүү мурунтан эле уруксат берилген",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Тизмеден REDLINE таап, \"Колдонууга уруксат берүү\" дегенди күйгүзүңүз",
         "Find REDLINE in the list and turn it on, then come back" to "Тизмеден REDLINE таап, аны күйгүзүп, кайра келиңиз",
-        "Open Settings and look for REDLINE" to "Орнотууларды ачып, REDLINE издеңиз", "REDLINE is already the home app" to "REDLINE мурунтан эле үй колдонмосу",
-        "This is already on." to "Бул мурунтан эле күйүп турат.",
+        "Open Settings and look for REDLINE" to "Орнотууларды ачып, REDLINE издеңиз", "This is already on." to "Бул мурунтан эле күйүп турат.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android көпчүлүк телефондордогу колдонмолордон CPU жүгүн, ар бир ядролук сааттарды жана GPU берилиштерин жашырат, андыктан алар Android тарабынан Жашырылган деп айтышат. Бул жерде эч нерсе бааланган эмес. Шилтеменин ылдамдыгы - бул ылдамдыкты текшерүү эмес, тармак отчет берген көрсөткүч. Сактоо окууларына уруксат талап кылынбайт. Башка колдонмолордун FPSси Android'де жеткиликтүү эмес.",
         "Cold" to "Суук", "Dead" to "Өлдү", "Emergency" to "Өзгөчө кырдаал", "Good" to "Жакшы", "Normal" to "Кадимки", "Offline" to "Оффлайн",
         "Over voltage" to "Ашыкча чыңалуу", "Overheating" to "Ашыкча ысып кетүү", "Shutdown" to "Өчүрүү", "Connected" to "Туташкан", "Ethernet" to "Ethernet",
@@ -5528,7 +5417,7 @@ object Tr {
         "No games found" to "Оюндар табылган жок",
         "Installed apps" to "Орнотулган колдонмолор",
         "Cancel" to "Жокко чыгаруу"
-    
+
     ) }
 
     private val TG by lazy { mapOf(
@@ -5579,8 +5468,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Дастрасӣ ба \"Низом накунед\" иҷозат дода шудааст",
         "Allow Do Not Disturb access" to "Ба дастрасии \"Низом нашавед\" иҷозат диҳед", "Exact alarms allowed" to "Ба сигналҳои дақиқ иҷозат дода мешавад",
         "Allow exact alarms" to "Ба ҳушдорҳои дақиқ иҷозат диҳед", "Install unknown apps allowed" to "Насб кардани барномаҳои номаълум иҷозат дода шудааст",
-        "Allow install unknown apps" to "Ба насб кардани барномаҳои номаълум иҷозат диҳед", "Default home app: REDLINE" to "Барномаи хонагии пешфарз: REDLINE",
-        "Set as default home app" to "Ҳамчун барномаи пешфарзи хонагӣ таъин кунед", "Notifications are already allowed" to "Огоҳиҳо аллакай иҷозат дода шудаанд",
+        "Allow install unknown apps" to "Ба насб кардани барномаҳои номаълум иҷозат диҳед", "Notifications are already allowed" to "Огоҳиҳо аллакай иҷозат дода шудаанд",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android дигар намепурсад. Танзимотҳоро кушоед, пас Огоҳиҳо ва онҳоро фаъол созед.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android дигар намепурсад. Танзимотҳо, пас Иҷозатҳоро кушоед ва онро фаъол созед.",
         "Allowed" to "Иҷозат дода шудааст",
@@ -5593,7 +5481,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Дар рӯйхат REDLINE -ро пайдо кунед ва \"Иҷозат додан ба дастрасӣ\" -ро фаъол созед",
         "Find REDLINE in the list and turn it on, then come back" to "Дар рӯйхат REDLINE -ро ёбед ва онро фаъол кунед, пас баргардед",
         "Open Settings and look for REDLINE" to "Танзимотро кушоед ва ҷустуҷӯ кунед REDLINE",
-        "REDLINE is already the home app" to "REDLINE аллакай барномаи хонагӣ аст", "This is already on." to "Ин аллакай фаъол аст.",
+        "This is already on." to "Ин аллакай фаъол аст.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android сарбории CPU, соатҳои як ядроӣ ва маълумоти GPU-ро аз барномаҳо дар аксари телефонҳо пинҳон мекунад, бинобар ин онҳо мегӯянд, ки Пинҳон аз ҷониби Android. Дар ин ҷо ҳеҷ чиз ҳисоб карда намешавад. Суръати пайванд ин рақамест, ки шабака гузориш медиҳад, на санҷиши суръат. Хонишҳои нигоҳдорӣ ба иҷозат ниёз надоранд. FPS барномаҳои дигар дар Android дастрас нест.",
         "Cold" to "Хунук", "Dead" to "Мурда", "Emergency" to "Ҳолати фавқулодда", "Good" to "Хуб", "Normal" to "Муқаррарӣ", "Offline" to "Офлайн",
         "Over voltage" to "Шиддати аз ҳад зиёд", "Overheating" to "Аз ҳад зиёд гармшавӣ", "Shutdown" to "Хомӯш кардан", "Connected" to "пайваст",
@@ -5619,7 +5507,7 @@ object Tr {
         "No games found" to "Ягон бозиҳо ёфт нашуд",
         "Installed apps" to "Барномаҳои насбшуда",
         "Cancel" to "Бекор кардан"
-    
+
     ) }
 
     private val SW by lazy { mapOf(
@@ -5666,8 +5554,7 @@ object Tr {
         "Allow modify system settings" to "Ruhusu kurekebisha mipangilio ya mfumo", "Do Not Disturb access allowed" to "Ufikiaji wa Usinisumbue unaruhusiwa",
         "Allow Do Not Disturb access" to "Ruhusu ufikiaji wa Usinisumbue", "Exact alarms allowed" to "Kengele kamili inaruhusiwa",
         "Allow exact alarms" to "Ruhusu kengele halisi", "Install unknown apps allowed" to "Sakinisha programu zisizojulikana zinazoruhusiwa",
-        "Allow install unknown apps" to "Ruhusu kusakinisha programu zisizojulikana", "Default home app: REDLINE" to "Programu chaguomsingi ya nyumbani: REDLINE",
-        "Set as default home app" to "Weka kama programu chaguomsingi ya nyumbani", "Notifications are already allowed" to "Arifa tayari zimeruhusiwa",
+        "Allow install unknown apps" to "Ruhusu kusakinisha programu zisizojulikana", "Notifications are already allowed" to "Arifa tayari zimeruhusiwa",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android hatauliza tena. Fungua Mipangilio, kisha Arifa na uwashe.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android hatauliza tena. Fungua Mipangilio, kisha Ruhusa, na uiwashe.",
         "Allowed" to "Inaruhusiwa",
@@ -5680,7 +5567,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Tafuta REDLINE katika orodha na uwashe 'Ruhusu ufikiaji wa matumizi'",
         "Find REDLINE in the list and turn it on, then come back" to "Tafuta REDLINE katika orodha na uiwashe, kisha urudi",
         "Open Settings and look for REDLINE" to "Fungua Mipangilio na utafute REDLINE",
-        "REDLINE is already the home app" to "REDLINE tayari ndiyo programu ya nyumbani", "This is already on." to "Hii tayari imewashwa.",
+        "This is already on." to "Hii tayari imewashwa.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android huficha upakiaji wa CPU, saa za kila msingi na data ya GPU kutoka kwa programu kwenye simu nyingi, kwa hivyo hizo husema Imefichwa na Android. Hakuna kinachokadiriwa hapa. Kasi ya kiungo ni takwimu ambayo mtandao unaripoti, si jaribio la kasi. Usomaji wa hifadhi hauhitaji ruhusa. FPS ya programu zingine haipatikani kwenye Android.",
         "Cold" to "Baridi", "Dead" to "Wafu", "Emergency" to "Dharura", "Good" to "Nzuri", "Normal" to "Kawaida", "Offline" to "Nje ya mtandao",
         "Over voltage" to "Juu ya voltage", "Overheating" to "Kuzidisha joto", "Shutdown" to "Zima", "Connected" to "Imeunganishwa", "Ethernet" to "Ethaneti",
@@ -5706,7 +5593,7 @@ object Tr {
         "No games found" to "Hakuna michezo iliyopatikana",
         "Installed apps" to "Programu zilizosakinishwa",
         "Cancel" to "Ghairi"
-    
+
     ) }
 
     private val AM by lazy { mapOf(
@@ -5747,8 +5634,7 @@ object Tr {
         "Nearby Wi-Fi allowed" to "የአቅራቢያ ዋይ ፋይ ተፈቅዷል", "Allow nearby Wi-Fi" to "በአቅራቢያ Wi-Fi ፍቀድ", "Modify system settings allowed" to "የተፈቀደውን የስርዓት ቅንብሮችን ያስተካክሉ",
         "Allow modify system settings" to "የስርዓት ቅንብሮችን ቀይር", "Do Not Disturb access allowed" to "አትረብሽ መዳረሻ ተፈቅዷል", "Allow Do Not Disturb access" to "አትረብሽ መዳረሻን ፍቀድ",
         "Exact alarms allowed" to "ትክክለኛ ማንቂያዎች ተፈቅደዋል", "Allow exact alarms" to "ትክክለኛ ማንቂያዎችን ፍቀድ", "Install unknown apps allowed" to "ያልታወቁ መተግበሪያዎችን መጫን ተፈቅዷል",
-        "Allow install unknown apps" to "ያልታወቁ መተግበሪያዎችን መጫን ፍቀድ", "Default home app: REDLINE" to "ነባሪ የቤት መተግበሪያ፡ REDLINE",
-        "Set as default home app" to "እንደ ነባሪ የቤት መተግበሪያ ያዘጋጁ", "Notifications are already allowed" to "ማሳወቂያዎች አስቀድመው ተፈቅደዋል",
+        "Allow install unknown apps" to "ያልታወቁ መተግበሪያዎችን መጫን ፍቀድ", "Notifications are already allowed" to "ማሳወቂያዎች አስቀድመው ተፈቅደዋል",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "አንድሮይድ እንደገና አይጠይቅም። ቅንብሮችን ከዚያ ማሳወቂያዎችን ይክፈቱ እና ያብሩዋቸው።",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "አንድሮይድ እንደገና አይጠይቅም። ቅንብሮችን ከዚያ ፈቃዶችን ይክፈቱ እና ያብሩት።", "Allowed" to "ተፈቅዷል",
         "Not allowed. Tap the button again to retry, or open Settings." to "አይፈቀድም። እንደገና ለመሞከር ወይም ቅንብሮችን ለመክፈት ቁልፉን እንደገና ይንኩ።",
@@ -5758,8 +5644,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "የባትሪ ማትባት አስቀድሞ ለREDLINE ጠፍቷል", "Usage access is already allowed" to "የአጠቃቀም መዳረሻ አስቀድሞ ተፈቅዷል",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "በዝርዝሩ ውስጥ REDLINE ን ያግኙ እና 'የአጠቃቀም መዳረሻን ፍቀድ'ን ያብሩ",
         "Find REDLINE in the list and turn it on, then come back" to "በዝርዝሩ ውስጥ REDLINE ን ይፈልጉ እና ያብሩት እና ከዚያ ይመለሱ",
-        "Open Settings and look for REDLINE" to "ቅንብሮችን ይክፈቱ እና REDLINEን ይፈልጉ", "REDLINE is already the home app" to "REDLINE አስቀድሞ የቤት መተግበሪያ ነው።",
-        "This is already on." to "ይህ አስቀድሞ በርቷል።",
+        "Open Settings and look for REDLINE" to "ቅንብሮችን ይክፈቱ እና REDLINEን ይፈልጉ", "This is already on." to "ይህ አስቀድሞ በርቷል።",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "አንድሮይድ ሲፒዩ ሎድ ፣በኮር ሰአታት እና የጂፒዩ ዳታ በአብዛኛዎቹ ስልኮች ላይ ይደብቃል።ስለዚህ እነዚያ በአንድሮይድ Hidden ይላሉ። እዚህ ምንም አልተገመተም. የአገናኝ ፍጥነት አውታረመረብ የሚዘግበው አሃዝ እንጂ የፍጥነት ሙከራ አይደለም። የማከማቻ ንባቦች ፈቃድ አያስፈልጋቸውም። የሌሎች መተግበሪያዎች FPS በአንድሮይድ ላይ አይገኝም።",
         "Cold" to "ቀዝቃዛ", "Dead" to "የሞተ", "Emergency" to "ድንገተኛ አደጋ", "Good" to "ጥሩ", "Normal" to "መደበኛ", "Offline" to "ከመስመር ውጭ", "Over voltage" to "ከቮልቴጅ በላይ",
         "Overheating" to "ከመጠን በላይ ማሞቅ", "Shutdown" to "መዝጋት", "Connected" to "ተገናኝቷል።", "Ethernet" to "ኤተርኔት", "Mobile data" to "የተንቀሳቃሽ ስልክ ውሂብ", "Wi-Fi" to "ዋይ ፋይ",
@@ -5784,7 +5669,7 @@ object Tr {
         "No games found" to "ምንም ጨዋታዎች አልተገኙም።",
         "Installed apps" to "የተጫኑ መተግበሪያዎች",
         "Cancel" to "ሰርዝ"
-    
+
     ) }
 
     private val HA by lazy { mapOf(
@@ -5830,8 +5715,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Kar a yarda damar shiga", "Allow Do Not Disturb access" to "Bada izinin shiga",
         "Exact alarms allowed" to "An ba da izinin ƙararrawa daidai", "Allow exact alarms" to "Bada ainihin ƙararrawa",
         "Install unknown apps allowed" to "An yarda shigar da aikace-aikacen da ba a san su ba",
-        "Allow install unknown apps" to "Bada izinin shigar da kayan aikin da ba a san su ba", "Default home app: REDLINE" to "Tsohuwar aikace-aikacen gida: REDLINE",
-        "Set as default home app" to "Saita azaman tsoho app na gida", "Notifications are already allowed" to "An riga an yarda da sanarwar",
+        "Allow install unknown apps" to "Bada izinin shigar da kayan aikin da ba a san su ba", "Notifications are already allowed" to "An riga an yarda da sanarwar",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ba zai sake tambaya ba. Bude Saituna, sannan Notifications, kuma kunna su.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ba zai sake tambaya ba. Bude Saituna, sannan Izini, kuma kunna shi.",
         "Allowed" to "An halatta",
@@ -5843,8 +5727,7 @@ object Tr {
         "Usage access is already allowed" to "An riga an yarda da damar amfani",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Nemo REDLINE a cikin lissafin kuma kunna 'Izinin damar amfani''",
         "Find REDLINE in the list and turn it on, then come back" to "Nemo REDLINE a cikin lissafin kuma kunna shi, sannan dawo",
-        "Open Settings and look for REDLINE" to "Bude Saituna kuma duba REDLINE", "REDLINE is already the home app" to "REDLINE shine kayan aikin gida",
-        "This is already on." to "An riga an kunna wannan.",
+        "Open Settings and look for REDLINE" to "Bude Saituna kuma duba REDLINE", "This is already on." to "An riga an kunna wannan.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android tana ɓoye nauyin CPU, agogon kowane-core da bayanan GPU daga aikace-aikacen mafi yawan wayoyi, don haka waɗanda suka ce Hidden by Android. Babu wani abu a nan da aka kiyasta. Gudun haɗin haɗin gwiwa shine adadi na hanyar sadarwa, ba gwajin sauri ba. Karatun ajiya baya buƙatar izini. Babu FPS na wasu ƙa'idodin akan Android.",
         "Cold" to "Sanyi", "Dead" to "Matattu", "Emergency" to "Gaggawa", "Good" to "Yayi kyau", "Normal" to "Na al'ada", "Offline" to "Offline",
         "Over voltage" to "Sama da wutar lantarki", "Overheating" to "Yawan zafi", "Shutdown" to "Rufewa", "Connected" to "An haɗa", "Ethernet" to "Ethernet",
@@ -5870,7 +5753,7 @@ object Tr {
         "No games found" to "Babu wasannin da aka samu",
         "Installed apps" to "An shigar da apps",
         "Cancel" to "Soke"
-    
+
     ) }
 
     private val YO by lazy { mapOf(
@@ -5917,7 +5800,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Maṣe daamu wiwọle laaye", "Allow Do Not Disturb access" to "Gba Maṣe daamu wiwọle",
         "Exact alarms allowed" to "Awọn itaniji gangan laaye", "Allow exact alarms" to "Gba awọn itaniji gangan laaye",
         "Install unknown apps allowed" to "Fi awọn ohun elo aimọ laaye", "Allow install unknown apps" to "Gba laaye lati fi awọn ohun elo aimọ sori ẹrọ",
-        "Default home app: REDLINE" to "Ohun elo ile aiyipada: REDLINE", "Set as default home app" to "Ṣeto bi ohun elo ile aiyipada",
         "Notifications are already allowed" to "Awọn iwifunni ti gba laaye tẹlẹ",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ko ni beere lẹẹkansi. Ṣii Eto, lẹhinna Awọn iwifunni, ki o tan-an wọn.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ko ni beere lẹẹkansi. Ṣii Eto, lẹhinna Awọn igbanilaaye, ki o tan-an.",
@@ -5930,8 +5812,7 @@ object Tr {
         "Usage access is already allowed" to "Wiwọle lilo ti gba laaye tẹlẹ",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Wa REDLINE ninu atokọ naa ki o tan 'Wiwọle lilo laye'",
         "Find REDLINE in the list and turn it on, then come back" to "Wa REDLINE ninu atokọ naa ki o tan-an, lẹhinna pada wa",
-        "Open Settings and look for REDLINE" to "Ṣii Eto ki o wa REDLINE", "REDLINE is already the home app" to "REDLINE jẹ ohun elo ile tẹlẹ",
-        "This is already on." to "Eyi ti wa tẹlẹ.",
+        "Open Settings and look for REDLINE" to "Ṣii Eto ki o wa REDLINE", "This is already on." to "Eyi ti wa tẹlẹ.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android tọju fifuye Sipiyu, awọn aago fun-mojuto ati data GPU lati awọn ohun elo lori ọpọlọpọ awọn foonu, nitorinaa awọn ti o sọ Farasin nipasẹ Android. Ko si ohun nibi ti wa ni ifoju. Iyara ọna asopọ jẹ nọmba ti awọn ijabọ nẹtiwọọki, kii ṣe idanwo iyara. Awọn kika ibi ipamọ ko nilo igbanilaaye. FPS ti awọn lw miiran ko si lori Android.",
         "Cold" to "Òtútù", "Dead" to "Òkú", "Emergency" to "Pajawiri", "Good" to "O dara", "Normal" to "Deede", "Offline" to "Aisinipo",
         "Over voltage" to "Ju foliteji", "Overheating" to "Gbigbona pupọ", "Shutdown" to "Tiipa", "Connected" to "Ti sopọ", "Ethernet" to "Àjọlò",
@@ -5956,7 +5837,7 @@ object Tr {
         "No games found" to "Ko si awọn ere ti a rii",
         "Installed apps" to "Awọn ohun elo ti a fi sori ẹrọ",
         "Cancel" to "Fagilee"
-    
+
     ) }
 
     private val IG by lazy { mapOf(
@@ -6001,8 +5882,7 @@ object Tr {
         "Modify system settings allowed" to "Hazie ntọala sistemụ ekwere", "Allow modify system settings" to "Kwe ka gbanwee ntọala sistemụ",
         "Do Not Disturb access allowed" to "Ekwela ka ị nweta nsogbu", "Allow Do Not Disturb access" to "Ekwela ka ọ ghara imebi ohere",
         "Exact alarms allowed" to "Ekwere ka oti mkpu", "Allow exact alarms" to "Kwe ka oti mkpu", "Install unknown apps allowed" to "Wụnye ngwa amaghị ama",
-        "Allow install unknown apps" to "Kwe ka wụnye ngwa amaghị", "Default home app: REDLINE" to "Ngwa ụlọ mbụ: REDLINE",
-        "Set as default home app" to "Tọọ dị ka ngwa ụlọ ndabara", "Notifications are already allowed" to "Ekwelarị ọkwa ọkwa",
+        "Allow install unknown apps" to "Kwe ka wụnye ngwa amaghị", "Notifications are already allowed" to "Ekwelarị ọkwa ọkwa",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android agaghị ajụ ọzọ. Mepee Ntọala, wee Ịma Ọkwa, wee gbanye ha.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android agaghị ajụ ọzọ. Mepee Ntọala, wee Ikikere, wee gbanye ya.",
         "Allowed" to "ekwe", "Not allowed. Tap the button again to retry, or open Settings." to "Ekweghị. Kpatụ bọtịnụ ọzọ ka ịnwagharịa, ma ọ bụ mepee Ntọala.",
@@ -6013,8 +5893,7 @@ object Tr {
         "Usage access is already allowed" to "Ekwelarị ịnweta ohere ojiji",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Chọta REDLINE na ndepụta wee gbanye 'nnweta ikike iji'",
         "Find REDLINE in the list and turn it on, then come back" to "Chọta REDLINE na listi ahụ wee gbanye ya, wee laghachi azụ",
-        "Open Settings and look for REDLINE" to "Mepee Ntọala wee chọọ REDLINE", "REDLINE is already the home app" to "REDLINE abụrụlarị ngwa ụlọ",
-        "This is already on." to "Nke a abanyelarị.",
+        "Open Settings and look for REDLINE" to "Mepee Ntọala wee chọọ REDLINE", "This is already on." to "Nke a abanyelarị.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android na-ezobe ibu CPU, elekere kwa isi na data GPU site na ngwa n'ọtụtụ ekwentị, yabụ ndị ahụ na-ekwu Zoro Ezo site na gam akporo. Ọ dịghị ihe ebe a na-eme atụmatụ. Ọsọ njikọ bụ ọnụ ọgụgụ netwọkụ na-akọ, ọ bụghị ule ọsọ. Ọgụgụ nchekwa enweghị ikike. FPS nke ngwa ndị ọzọ adịghị na gam akporo.",
         "Cold" to "Oyi", "Dead" to "Nwụrụ anwụ", "Emergency" to "Ihe mberede", "Good" to "Ọ dị mma", "Normal" to "Nkịtị", "Offline" to "Na-anọghị n'ịntanetị",
         "Over voltage" to "N'elu voltaji", "Overheating" to "ekpo oke ọkụ", "Shutdown" to "Mechie", "Connected" to "Ejikọtara", "Ethernet" to "Ethernet",
@@ -6039,7 +5918,7 @@ object Tr {
         "No games found" to "Enweghị egwuregwu ahụrụ",
         "Installed apps" to "Ngwa arụnyere",
         "Cancel" to "Kagbuo"
-    
+
     ) }
 
     private val ZU by lazy { mapOf(
@@ -6091,8 +5970,7 @@ object Tr {
         "Exact alarms allowed" to "Ama-alamu aqondile avunyelwe", "Allow exact alarms" to "Vumela ama-alamu aqondile",
         "Install unknown apps allowed" to "Ukufaka izinhlelo zokusebenza ezingaziwa kuvunyelwe",
         "Allow install unknown apps" to "Vumela ukufaka izinhlelo zokusebenza ezingaziwa",
-        "Default home app: REDLINE" to "Uhlelo lokusebenza lwasekhaya oluzenzakalelayo: REDLINE",
-        "Set as default home app" to "Setha njengohlelo lokusebenza lwasekhaya oluzenzakalelayo", "Notifications are already allowed" to "Izaziso sezivele zivunyelwe",
+        "Notifications are already allowed" to "Izaziso sezivele zivunyelwe",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ngeke aphinde abuze. Vula Izilungiselelo, bese Izaziso, bese uzivula.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ngeke aphinde abuze. Vula Izilungiselelo, bese Izimvume, bese uyivula.",
         "Allowed" to "Kuvunyelwe",
@@ -6105,7 +5983,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Thola okuthi REDLINE ohlwini bese uvula 'Ukufinyelela ukusetshenziswa kwemvume'",
         "Find REDLINE in the list and turn it on, then come back" to "Thola u-REDLINE ohlwini bese uluvula, bese uyabuya",
         "Open Settings and look for REDLINE" to "Vula Izilungiselelo bese ubheka okuthi REDLINE",
-        "REDLINE is already the home app" to "I-REDLINE isivele iwuhlelo lokusebenza lwasekhaya", "This is already on." to "Lokhu sekuvuliwe vele.",
+        "This is already on." to "Lokhu sekuvuliwe vele.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "I-Android ifihla umthwalo we-CPU, amawashi anomongo ngamunye kanye nedatha ye-GPU ezinhlelweni zokusebenza ezikumafoni amaningi, ngakho lezo zithi Ifihliwe nge-Android. Akukho okulinganiselwa lapha. Isivinini sesixhumanisi siyisibalo esibikwa yinethiwekhi, hhayi ukuhlola isivinini. Ukufundwa kwesitoreji akudingi imvume. I-FPS yezinye izinhlelo zokusebenza ayitholakali ku-Android.",
         "Cold" to "Kuyabanda", "Dead" to "Ufile", "Emergency" to "Isimo esiphuthumayo", "Good" to "Kuhle", "Normal" to "Okuvamile",
         "Offline" to "Okungaxhunyiwe ku-inthanethi", "Over voltage" to "I-voltage engaphezulu", "Overheating" to "Ukushisa ngokweqile", "Shutdown" to "Vala shaqa",
@@ -6131,7 +6009,7 @@ object Tr {
         "No games found" to "Ayikho imidlalo etholiwe",
         "Installed apps" to "Izinhlelo zokusebenza ezifakiwe",
         "Cancel" to "Khansela"
-    
+
     ) }
 
     private val XH by lazy { mapOf(
@@ -6179,8 +6057,7 @@ object Tr {
         "Allow modify system settings" to "Vumela ukulungisa iisetingi zesixokelelwano", "Do Not Disturb access allowed" to "Ungaphazamisi ufikelelo luvumelekile",
         "Allow Do Not Disturb access" to "Vumela ukuba ungaphazamisi ufikelelo", "Exact alarms allowed" to "Izivusi ezichanekileyo zivumelekile",
         "Allow exact alarms" to "Vumela ii-alam ngqo", "Install unknown apps allowed" to "Faka ii-apps ezingaziwayo ezivumelekileyo",
-        "Allow install unknown apps" to "Vumela ukuhlohla usetyenziso olungaziwayo", "Default home app: REDLINE" to "Usetyenziso lwekhaya oluhlala lukhona: REDLINE",
-        "Set as default home app" to "Seta njenge-app yasekhaya ehlala ikho", "Notifications are already allowed" to "Izaziso sele zivunyelwe",
+        "Allow install unknown apps" to "Vumela ukuhlohla usetyenziso olungaziwayo", "Notifications are already allowed" to "Izaziso sele zivunyelwe",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "I-Android ayisayi kubuza kwakhona. Vula iisetingi, emva koko Izaziso, kwaye uzivule.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "I-Android ayisayi kubuza kwakhona. Vula iisetingi, emva koko iiMvume, kwaye uyilayite.",
         "Allowed" to "Ivumelekile",
@@ -6192,8 +6069,7 @@ object Tr {
         "Usage access is already allowed" to "Ukufikelela ekusebenziseni sele kuvunyelwe",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Fumana i-REDLINE kuluhlu kwaye uvule 'Ukufikelela kwimvume yokusebenzisa'",
         "Find REDLINE in the list and turn it on, then come back" to "Fumana i-REDLINE kuluhlu kwaye uyivule, emva koko ubuye",
-        "Open Settings and look for REDLINE" to "Vula iisetingi kwaye ujonge i-REDLINE", "REDLINE is already the home app" to "I-REDLINE sele iyiapp yasekhaya",
-        "This is already on." to "Le sele ivuliwe.",
+        "Open Settings and look for REDLINE" to "Vula iisetingi kwaye ujonge i-REDLINE", "This is already on." to "Le sele ivuliwe.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "I-Android ifihla umthwalo we-CPU, iiwotshi ezingundoqo kunye nedatha ye-GPU kwii-apps kwiifowuni ezininzi, ngoko ke abo bathi Ifihliweyo yi-Android. Akukho nto apha iqikelelwa. Isantya sekhonkco ngumfanekiso weengxelo zenethiwekhi, hayi uvavanyo lwesantya. Ufundo logcino aludingi mvume. I-FPS yezinye ii-apps ayifumaneki kwi-Android.",
         "Cold" to "Kuyabanda", "Dead" to "Ufile", "Emergency" to "Ixesha likaxakeka", "Good" to "Kulungile", "Normal" to "Okuqhelekileyo",
         "Offline" to "Ngaphandle kweintanethi", "Over voltage" to "Umbane ongaphezulu", "Overheating" to "Ukutshisa ngokugqithisileyo", "Shutdown" to "Cima",
@@ -6219,7 +6095,7 @@ object Tr {
         "No games found" to "Akukho midlalo ifunyenweyo",
         "Installed apps" to "Usetyenziso olufakiweyo",
         "Cancel" to "Rhoxisa"
-    
+
     ) }
 
     private val AF by lazy { mapOf(
@@ -6266,7 +6142,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Moenie Steur Nie-toegang word toegelaat", "Allow Do Not Disturb access" to "Laat Moenie Steur Nie-toegang toe",
         "Exact alarms allowed" to "Presiese alarms word toegelaat", "Allow exact alarms" to "Laat presiese alarms toe",
         "Install unknown apps allowed" to "Installeer onbekende programme toegelaat", "Allow install unknown apps" to "Laat installeer onbekende programme toe",
-        "Default home app: REDLINE" to "Verstek tuisprogram: REDLINE", "Set as default home app" to "Stel as verstek tuisprogram",
         "Notifications are already allowed" to "Kennisgewings word reeds toegelaat",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android sal nie weer vra nie. Maak Instellings oop, dan Kennisgewings, en skakel dit aan.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android sal nie weer vra nie. Maak Instellings oop, dan Toestemmings, en skakel dit aan.",
@@ -6279,8 +6154,7 @@ object Tr {
         "Usage access is already allowed" to "Gebruikstoegang word reeds toegelaat",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Soek REDLINE in die lys en skakel 'Laat gebruiktoegang toe' aan",
         "Find REDLINE in the list and turn it on, then come back" to "Soek REDLINE in die lys en skakel dit aan, kom dan terug",
-        "Open Settings and look for REDLINE" to "Maak Instellings oop en soek REDLINE", "REDLINE is already the home app" to "REDLINE is reeds die tuistoepassing",
-        "This is already on." to "Dit is reeds aan.",
+        "Open Settings and look for REDLINE" to "Maak Instellings oop en soek REDLINE", "This is already on." to "Dit is reeds aan.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android verberg SVE-lading, per-kern-horlosies en GPU-data van toepassings op die meeste fone, so dié sê Hidden by Android. Niks hier word geskat nie. Skakelspoed is die syfer wat die netwerk rapporteer, nie 'n spoedtoets nie. Bergingslesings het geen toestemming nodig nie. FPS van ander toepassings is nie op Android beskikbaar nie.",
         "Cold" to "Koud", "Dead" to "Dood", "Emergency" to "Noodgeval", "Good" to "Goed", "Normal" to "Normaal", "Offline" to "Vanlyn", "Over voltage" to "Oorspanning",
         "Overheating" to "Oorverhitting", "Shutdown" to "Afskakeling", "Connected" to "Gekoppel", "Ethernet" to "Ethernet", "Mobile data" to "Mobiele data",
@@ -6305,7 +6179,7 @@ object Tr {
         "No games found" to "Geen speletjies gevind nie",
         "Installed apps" to "Geïnstalleerde toepassings",
         "Cancel" to "Kanselleer"
-    
+
     ) }
 
     private val SO by lazy { mapOf(
@@ -6353,8 +6227,7 @@ object Tr {
         "Allow modify system settings" to "Oggolow wax ka beddelka habaynta nidaamka", "Do Not Disturb access allowed" to "Ha dhibin gelitaanka waa la oggol yahay",
         "Allow Do Not Disturb access" to "Oggolow ha dhibin gelitaanka", "Exact alarms allowed" to "Digniin sax ah waa la oggol yahay",
         "Allow exact alarms" to "Oggolow digniinta saxda ah", "Install unknown apps allowed" to "Ku rakib apps aan la garanayn waa la ogolyahay",
-        "Allow install unknown apps" to "Oggolow in la rakibo abka aan la garanayn", "Default home app: REDLINE" to "App-ka guriga ee caadiga ah: REDLINE",
-        "Set as default home app" to "U deji sidii abka guriga caadiga ah", "Notifications are already allowed" to "Ogeysiinta waa la oggolaaday",
+        "Allow install unknown apps" to "Oggolow in la rakibo abka aan la garanayn", "Notifications are already allowed" to "Ogeysiinta waa la oggolaaday",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android mar dambe ma weydiin doonto. Fur Settings, ka dibna Ogeysiisyada, oo shid.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android mar dambe ma weydiin doonto. Fur Settings, ka dibna Ogolaanshaha, oo shid.",
         "Allowed" to "La ogolyahay",
@@ -6366,8 +6239,7 @@ object Tr {
         "Usage access is already allowed" to "Gelitaanka isticmaalka mar hore waa la oggolaaday",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Ka hel REDLINE liiska oo daar 'Ogolaanshaha isticmaalka isticmaalka'",
         "Find REDLINE in the list and turn it on, then come back" to "Ka hel REDLINE liiska oo shid, ka dibna soo noqo",
-        "Open Settings and look for REDLINE" to "Fur goobaha oo raadi REDLINE", "REDLINE is already the home app" to "REDLINE waa horeba abka guriga",
-        "This is already on." to "Tani mar hore ayay daaran tahay.",
+        "Open Settings and look for REDLINE" to "Fur goobaha oo raadi REDLINE", "This is already on." to "Tani mar hore ayay daaran tahay.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android waxa ay ka qarisaa culayska CPU, saacad kasta iyo xogta GPU-ga apps ku jira inta badan telefoonada, sidaa awgeed waxa ay yidhaahdaan Qarsoon by Android. Wax halkan laguma qiyaaso. Xawaaraha isku xidhku waa jaantuska shabakadu ka warbixiso, ee maaha imtixaan xawaarood. Akhriska kaydinta uma baahna fasax FPS ee abka kale lagama heli karo Android.",
         "Cold" to "Qabow", "Dead" to "dhintay", "Emergency" to "Gurmad", "Good" to "Wacan", "Normal" to "Caadi ah", "Offline" to "offline",
         "Over voltage" to "Koronto ka badan", "Overheating" to "Kulayl xad dhaaf ah", "Shutdown" to "Xiritaanka", "Connected" to "Ku xidhan", "Ethernet" to "Ethernet",
@@ -6392,7 +6264,7 @@ object Tr {
         "No games found" to "Wax ciyaar ah lama helin",
         "Installed apps" to "Apps la rakibay",
         "Cancel" to "Jooji"
-    
+
     ) }
 
     private val SN by lazy { mapOf(
@@ -6435,7 +6307,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Usakanganisa kupinda kunobvumidzwa", "Allow Do Not Disturb access" to "Bvumira Usakanganisa kupinda",
         "Exact alarms allowed" to "Maaramu chaiwo anotenderwa", "Allow exact alarms" to "Bvumira maaramu chaiwo",
         "Install unknown apps allowed" to "Isa maapuro asingazivikanwe anotenderwa", "Allow install unknown apps" to "Bvumira kuisa maapuro asingazivikanwe",
-        "Default home app: REDLINE" to "Default yekumba app: REDLINE", "Set as default home app" to "Seta senge default app yekumba",
         "Notifications are already allowed" to "Zviziviso zvatotenderwa",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android haizobvunze zvakare. Vhura Zvirongwa, wozoti Zviziviso, wozvibatidza.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android haizobvunze zvakare. Vhura Settings, ipapo Mvumo, uye woibatidza.",
@@ -6448,8 +6319,7 @@ object Tr {
         "Usage access is already allowed" to "Kusvika kwekushandisa kwatobvumidzwa",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Tsvaga REDLINE mune rondedzero uye ubatidze 'Mvumo yekushandiswa kwekushandisa'",
         "Find REDLINE in the list and turn it on, then come back" to "Tsvaga REDLINE mune rondedzero wobatidza, wobva wadzoka",
-        "Open Settings and look for REDLINE" to "Vhura Zvirongwa uye tsvaga REDLINE", "REDLINE is already the home app" to "REDLINE yatova iyo app yekumba",
-        "This is already on." to "Izvi zvatobatidzwa.",
+        "Open Settings and look for REDLINE" to "Vhura Zvirongwa uye tsvaga REDLINE", "This is already on." to "Izvi zvatobatidzwa.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android inovanza CPU mutoro, per-core wachi uye GPU data kubva kuapps pamafoni mazhinji, saka avo vanoti Yakavanzwa neAroid. Hapana chinofungidzirwa pano. Kumhanyisa kwekubatanidza ndiyo nhamba inoshuma netiweki, kwete yekumhanyisa bvunzo. Kuverenga kwekuchengeta hakudi mvumo. FPS yemamwe maapplication haisi kuwanikwa paAndroid.",
         "Cold" to "Kutonhora", "Dead" to "Vakafa", "Emergency" to "Emergency", "Good" to "Kugona", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Over voltage", "Overheating" to "Overheating", "Shutdown" to "Vhara", "Connected" to "Yakabatanidzwa", "Ethernet" to "Ethernet",
@@ -6474,7 +6344,7 @@ object Tr {
         "No games found" to "Hapana mitambo yawanikwa",
         "Installed apps" to "Mapurogiramu akaiswa",
         "Cancel" to "Cancel"
-    
+
     ) }
 
     private val MG by lazy { mapOf(
@@ -6522,8 +6392,7 @@ object Tr {
         "Allow modify system settings" to "Avelao hanova ny firafitry ny rafitra", "Do Not Disturb access allowed" to "Azo atao ny fidirana Aza korontana",
         "Allow Do Not Disturb access" to "Avelao hiditra ny Aza korontana", "Exact alarms allowed" to "Navela ny fanairana marina",
         "Allow exact alarms" to "Avelao ny fanairana marina", "Install unknown apps allowed" to "Mametraka fampiharana tsy fantatra navela",
-        "Allow install unknown apps" to "Avelao hametraka fampiharana tsy fantatra", "Default home app: REDLINE" to "Fampiharana an-trano: REDLINE",
-        "Set as default home app" to "Ataovy ho fampiharana an-trano default", "Notifications are already allowed" to "Efa azo atao ny fampahafantarana",
+        "Allow install unknown apps" to "Avelao hametraka fampiharana tsy fantatra", "Notifications are already allowed" to "Efa azo atao ny fampahafantarana",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android tsy hanontany intsony. Sokafy ny Settings, avy eo ny Notifications, ary velomy izy ireo.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android tsy hanontany intsony. Sokafy ny Settings, avy eo ny Permissions, ary velomy izany.",
         "Allowed" to "Navela",
@@ -6535,8 +6404,7 @@ object Tr {
         "Usage access is already allowed" to "Efa azo ampiasaina ny fidirana",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Mitadiava REDLINE ao amin'ny lisitra ary velomy ny 'Fanomezana alalana hampiasa'",
         "Find REDLINE in the list and turn it on, then come back" to "Mitadiava REDLINE ao amin'ny lisitra ary velomy izany, dia miverena",
-        "Open Settings and look for REDLINE" to "Sokafy ny Settings ary tadiavo ny REDLINE", "REDLINE is already the home app" to "REDLINE dia efa app home",
-        "This is already on." to "Efa mandeha ity.",
+        "Open Settings and look for REDLINE" to "Sokafy ny Settings ary tadiavo ny REDLINE", "This is already on." to "Efa mandeha ity.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android dia manafina ny enta-mavesatra CPU, famantaranandro isaky ny fototra ary angona GPU amin'ny fampiharana amin'ny ankamaroan'ny telefaona, ka hoy ireo hoe Hidden by Android. Tsy misy tombana eto. Ny hafainganam-pandehan'ny rohy dia ny tarehimarika taterin'ny tambajotra fa tsy fitsapana hafainganam-pandeha. Tsy mila alalana ny famakiana fitahirizana. FPS amin'ny fampiharana hafa dia tsy hita amin'ny Android.",
         "Cold" to "Mangatsiaka", "Dead" to "Maty", "Emergency" to "vonjy taitra", "Good" to "Tsara", "Normal" to "Normal", "Offline" to "an-tserasera",
         "Over voltage" to "Mihoatra ny voltase", "Overheating" to "Mihoatra ny hafanana", "Shutdown" to "fanakatonana", "Connected" to "Mifandray",
@@ -6562,7 +6430,7 @@ object Tr {
         "No games found" to "Tsy misy lalao hita",
         "Installed apps" to "Apps napetraka",
         "Cancel" to "Manafoana"
-    
+
     ) }
 
     private val NY by lazy { mapOf(
@@ -6610,7 +6478,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Kulowa kwa Osasokoneza ndikololedwa", "Allow Do Not Disturb access" to "Lolani kuti musasokoneze",
         "Exact alarms allowed" to "Ma alarm enieni amaloledwa", "Allow exact alarms" to "Lolani ma alarm enieni",
         "Install unknown apps allowed" to "Ikani mapulogalamu osadziwika ololedwa", "Allow install unknown apps" to "Lolani kukhazikitsa mapulogalamu osadziwika",
-        "Default home app: REDLINE" to "Pulogalamu yakunyumba yofikira: REDLINE", "Set as default home app" to "Khazikitsani ngati pulogalamu yofikira kunyumba",
         "Notifications are already allowed" to "Zidziwitso ndizololedwa kale",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android sidzafunsanso. Tsegulani Zokonda, kenako Zidziwitso, ndikuyatsa.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android sidzafunsanso. Tsegulani Zokonda, ndiye Zilolezo, ndikuyatsa.",
@@ -6624,7 +6491,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Pezani REDLINE pamndandanda ndikuyatsa 'Chilolezo chogwiritsa ntchito'",
         "Find REDLINE in the list and turn it on, then come back" to "Pezani REDLINE pamndandanda ndikuyatsa, kenako bwererani",
         "Open Settings and look for REDLINE" to "Tsegulani Zokonda ndikuyang'ana REDLINE",
-        "REDLINE is already the home app" to "REDLINE ndi pulogalamu yakunyumba kale", "This is already on." to "Izi zayatsidwa kale.",
+        "This is already on." to "Izi zayatsidwa kale.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android imabisa katundu wa CPU, mawotchi apakati ndi deta ya GPU kuchokera ku mapulogalamu a mafoni ambiri, kotero iwo amati Obisika ndi Android. Palibe chilichonse apa. Kuthamanga kwa maulalo ndi chiwerengero chomwe netiweki ikunena, osati kuyesa liwiro. Kuwerenga kosungirako sikufuna chilolezo. FPS ya mapulogalamu ena sapezeka pa Android.",
         "Cold" to "Kuzizira", "Dead" to "Wakufa", "Emergency" to "Zadzidzidzi", "Good" to "Zabwino", "Normal" to "Wamba", "Offline" to "Zopanda intaneti",
         "Over voltage" to "Kupitilira mphamvu", "Overheating" to "Kutentha kwambiri", "Shutdown" to "Tsekani", "Connected" to "Zolumikizidwa", "Ethernet" to "Efaneti",
@@ -6649,7 +6516,7 @@ object Tr {
         "No games found" to "Palibe masewera omwe apezeka",
         "Installed apps" to "Mapulogalamu oikidwa",
         "Cancel" to "Letsani"
-    
+
     ) }
 
     private val RW by lazy { mapOf(
@@ -6694,7 +6561,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Ntugahungabanye kwinjira byemewe", "Allow Do Not Disturb access" to "Emerera Ntugahungabanye kwinjira",
         "Exact alarms allowed" to "Impuruza ziremewe", "Allow exact alarms" to "Emera gutabaza",
         "Install unknown apps allowed" to "Shyiramo porogaramu zitazwi byemewe", "Allow install unknown apps" to "Emerera kwinjiza porogaramu zitazwi",
-        "Default home app: REDLINE" to "Porogaramu isanzwe yo murugo: REDLINE", "Set as default home app" to "Shiraho nka porogaramu isanzwe yo murugo",
         "Notifications are already allowed" to "Imenyekanisha rimaze kwemerwa",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ntazongera kubaza. Fungura Igenamiterere, hanyuma Amatangazo, hanyuma ubifungure.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ntazongera kubaza. Fungura Igenamiterere, hanyuma Uruhushya, hanyuma ukingure.",
@@ -6708,7 +6574,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Shakisha REDLINE kurutonde hanyuma ufungure 'Uruhushya rwo gukoresha'",
         "Find REDLINE in the list and turn it on, then come back" to "Shakisha REDLINE kurutonde hanyuma ubifungure, hanyuma ugaruke",
         "Open Settings and look for REDLINE" to "Fungura Igenamiterere hanyuma urebe REDLINE",
-        "REDLINE is already the home app" to "REDLINE asanzwe ari porogaramu yo murugo", "This is already on." to "Ibi biramaze.",
+        "This is already on." to "Ibi biramaze.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ihisha CPU umutwaro, kumasaha yibanze hamwe namakuru ya GPU muri porogaramu kuri terefone nyinshi, bityo rero ngo Hihishwa na Android. Nta kintu na kimwe cyagereranijwe. Umuvuduko wihuza nigishushanyo urusobe rutangaza, ntabwo ari ikizamini cyihuta. Gusoma ububiko ntibikenewe. FPS yizindi porogaramu ntabwo iboneka kuri Android.",
         "Cold" to "Ubukonje", "Dead" to "Abapfuye", "Emergency" to "Ibihe byihutirwa", "Good" to "Nibyiza", "Normal" to "Bisanzwe", "Offline" to "Kurubuga",
         "Over voltage" to "Kurenza voltage", "Overheating" to "Ubushyuhe bukabije", "Shutdown" to "Hagarika", "Connected" to "Byahujwe", "Ethernet" to "Ethernet",
@@ -6733,7 +6599,7 @@ object Tr {
         "No games found" to "Nta mukino wabonetse",
         "Installed apps" to "Porogaramu zashyizweho",
         "Cancel" to "Kureka"
-    
+
     ) }
 
     private val HT by lazy { mapOf(
@@ -6778,8 +6644,7 @@ object Tr {
         "Modify system settings allowed" to "Modifye anviwònman sistèm yo pèmèt", "Allow modify system settings" to "Pèmèt modifye anviwònman sistèm yo",
         "Do Not Disturb access allowed" to "Pa Deranje aksè pèmèt", "Allow Do Not Disturb access" to "Pèmèt Pa Deranje aksè",
         "Exact alarms allowed" to "Alam egzak pèmèt", "Allow exact alarms" to "Pèmèt alam egzak", "Install unknown apps allowed" to "Enstale aplikasyon enkoni pèmèt",
-        "Allow install unknown apps" to "Pèmèt enstale aplikasyon enkoni", "Default home app: REDLINE" to "Defo aplikasyon lakay: REDLINE",
-        "Set as default home app" to "Mete kòm aplikasyon lakay default", "Notifications are already allowed" to "Notifikasyon yo deja pèmèt",
+        "Allow install unknown apps" to "Pèmèt enstale aplikasyon enkoni", "Notifications are already allowed" to "Notifikasyon yo deja pèmèt",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android pap mande ankò. Louvri Anviwònman, Lè sa a, Notifikasyon, epi limen yo.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android pap mande ankò. Louvri Anviwònman, Lè sa a, Otorizasyon, epi limen li.",
         "Allowed" to "Pèmèt",
@@ -6791,8 +6656,7 @@ object Tr {
         "Usage access is already allowed" to "Aksè itilizasyon deja pèmèt",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Jwenn REDLINE nan lis la epi vire sou 'Ou pèmi aksè pou itilizasyon'",
         "Find REDLINE in the list and turn it on, then come back" to "Jwenn REDLINE nan lis la epi limen li, epi retounen",
-        "Open Settings and look for REDLINE" to "Louvri Anviwònman epi chèche REDLINE", "REDLINE is already the home app" to "REDLINE se deja aplikasyon lakay ou",
-        "This is already on." to "Sa a deja sou.",
+        "Open Settings and look for REDLINE" to "Louvri Anviwònman epi chèche REDLINE", "This is already on." to "Sa a deja sou.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android kache CPU chaj, revèy pou chak nwayo ak done GPU ki soti nan aplikasyon yo sou pifò telefòn, se konsa moun yo di Hidden by Android. Pa gen anyen isit la estime. Vitès lyen se figi rezo a rapòte, pa yon tès vitès. Lekti depo pa bezwen pèmisyon. FPS lòt aplikasyon yo pa disponib sou Android.",
         "Cold" to "Fwad", "Dead" to "Mouri", "Emergency" to "Ijans", "Good" to "Bon", "Normal" to "Nòmal", "Offline" to "Offline", "Over voltage" to "Plis pase vòltaj",
         "Overheating" to "Surchof", "Shutdown" to "Fèmen", "Connected" to "Konekte", "Ethernet" to "Ethernet", "Mobile data" to "Done mobil", "Wi-Fi" to "Wi-Fi",
@@ -6817,7 +6681,7 @@ object Tr {
         "No games found" to "Pa gen jwèt yo te jwenn",
         "Installed apps" to "Enstale aplikasyon yo",
         "Cancel" to "Anile"
-    
+
     ) }
 
     private val CEB by lazy { mapOf(
@@ -6867,8 +6731,7 @@ object Tr {
         "Allow modify system settings" to "Tugoti nga usbon ang mga setting sa sistema", "Do Not Disturb access allowed" to "Gitugotan ang pag-access sa Ayaw Pagsamok",
         "Allow Do Not Disturb access" to "Tugoti ang Do Not Disturb access", "Exact alarms allowed" to "Gitugotan ang eksaktong mga alarma",
         "Allow exact alarms" to "Tugoti ang eksaktong mga alarma", "Install unknown apps allowed" to "Gitugotan ang pag-instalar sa wala mailhi nga mga app",
-        "Allow install unknown apps" to "Tugoti ang pag-instalar sa wala mailhi nga mga app", "Default home app: REDLINE" to "Default nga app sa balay: REDLINE",
-        "Set as default home app" to "Ibutang isip default home app", "Notifications are already allowed" to "Gitugotan na ang mga pahibalo",
+        "Allow install unknown apps" to "Tugoti ang pag-instalar sa wala mailhi nga mga app", "Notifications are already allowed" to "Gitugotan na ang mga pahibalo",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Ang Android dili na mangutana pag-usab. Ablihi ang Settings, dayon Notifications, ug i-on kini.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Ang Android dili na mangutana pag-usab. Ablihi ang Settings, dayon Permissions, ug i-on kini.",
         "Allowed" to "Gitugotan",
@@ -6881,7 +6744,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Pangitaa ang REDLINE sa lista ug i-on ang 'Permit usage access'",
         "Find REDLINE in the list and turn it on, then come back" to "Pangitaa ang REDLINE sa lista ug i-on kini, unya balik",
         "Open Settings and look for REDLINE" to "Ablihi ang Mga Setting ug pangitaa ang REDLINE",
-        "REDLINE is already the home app" to "Ang REDLINE mao na ang home app", "This is already on." to "Kini na sa.",
+        "This is already on." to "Kini na sa.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Gitago sa Android ang CPU load, per-core nga mga orasan ug data sa GPU gikan sa mga app sa kadaghanan nga mga telepono, mao nga giingon nga Gitago sa Android. Walay gibanabana dinhi. Ang katulin sa link mao ang numero nga gitaho sa network, dili usa ka pagsulay sa tulin. Ang mga pagbasa sa pagtipig wala magkinahanglan og pagtugot. Ang FPS sa ubang mga app dili magamit sa Android.",
         "Cold" to "Bugnaw", "Dead" to "Patay", "Emergency" to "Emergency", "Good" to "Maayo", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Sobra sa boltahe", "Overheating" to "Sobra nga kainit", "Shutdown" to "Pagsira", "Connected" to "Konektado", "Ethernet" to "Ethernet",
@@ -6906,7 +6769,7 @@ object Tr {
         "No games found" to "Walay dula nga nakit-an",
         "Installed apps" to "Gi-install nga mga app",
         "Cancel" to "Pagkanselar"
-    
+
     ) }
 
     private val HAW by lazy { mapOf(
@@ -6954,8 +6817,7 @@ object Tr {
         "Allow modify system settings" to "E ʻae e hoʻololi i nā hoʻonohonoho ʻōnaehana", "Do Not Disturb access allowed" to "ʻAe ʻia ke komo ʻana mai hoʻopilikia",
         "Allow Do Not Disturb access" to "E ʻae i ke komo ʻana mai hoʻopilikia", "Exact alarms allowed" to "ʻAe ʻia nā puʻupuʻu pololei",
         "Allow exact alarms" to "E ʻae i nā ʻōhua ponoʻī", "Install unknown apps allowed" to "E hoʻouka i nā polokalamu ʻike ʻole ʻia",
-        "Allow install unknown apps" to "E ʻae e hoʻokomo i nā polokalamu ʻike ʻole ʻia", "Default home app: REDLINE" to "Papahana home paʻamau: REDLINE",
-        "Set as default home app" to "E hoʻonoho ma ke ʻano he polokalamu home paʻamau", "Notifications are already allowed" to "Ua ʻae ʻia nā hoʻolaha",
+        "Allow install unknown apps" to "E ʻae e hoʻokomo i nā polokalamu ʻike ʻole ʻia", "Notifications are already allowed" to "Ua ʻae ʻia nā hoʻolaha",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android aole e ninau hou. E wehe i nā ʻōkuhi, a laila hoʻolaha, a hoʻohuli iā lākou.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android aole e ninau hou. E wehe i nā ʻōkuhi, a laila ʻae, a hoʻā.",
         "Allowed" to "ʻAe ʻia",
@@ -6967,8 +6829,7 @@ object Tr {
         "Usage access is already allowed" to "Ua ʻae ʻia ke komo ʻana",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "E ʻimi iā REDLINE ma ka papa inoa a e hoʻā i ka 'ʻae i ka hoʻohana ʻana'",
         "Find REDLINE in the list and turn it on, then come back" to "E huli i REDLINE ma ka papa inoa a e hoala, a e hoi mai",
-        "Open Settings and look for REDLINE" to "E wehe i nā ʻōkuhi a nānā iā REDLINE", "REDLINE is already the home app" to "ʻO REDLINE ka polokalamu home",
-        "This is already on." to "Aia kēia.",
+        "Open Settings and look for REDLINE" to "E wehe i nā ʻōkuhi a nānā iā REDLINE", "This is already on." to "Aia kēia.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Hūnā ʻo Android i ka ukana CPU, nā uaki per-core a me nā ʻikepili GPU mai nā polokalamu ma ka hapa nui o nā kelepona, no laila ke ʻōlelo nei nā mea huna e Android. ʻAʻohe mea i manaʻo ʻia ma ʻaneʻi. ʻO ka wikiwiki o ka loulou ka helu i hōʻike ʻia e ka pūnaewele, ʻaʻole ka hoʻāʻo wikiwiki. ʻAʻole pono ka ʻae ʻana i nā heluhelu waihona. ʻAʻole loaʻa ka FPS o nā polokalamu ʻē aʻe ma Android.",
         "Cold" to "Anu", "Dead" to "Make", "Emergency" to "ulia pōpilikia", "Good" to "Maikaʻi", "Normal" to "Maʻamau", "Offline" to "Pahemo",
         "Over voltage" to "ʻOi aku ka uila", "Overheating" to "Ka wela nui", "Shutdown" to "Paʻa", "Connected" to "Hoʻopili ʻia", "Ethernet" to "Ethernet",
@@ -6994,7 +6855,7 @@ object Tr {
         "No games found" to "ʻAʻohe pāʻani i loaʻa",
         "Installed apps" to "Nā polokalamu i hoʻokomo ʻia",
         "Cancel" to "Hoʻopau"
-    
+
     ) }
 
     private val SM by lazy { mapOf(
@@ -7042,7 +6903,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Aua le fa'alavelave fa'atagaina avanoa", "Allow Do Not Disturb access" to "Fa'ataga le avanoa aua le fa'alavelave",
         "Exact alarms allowed" to "Fa'atagaina fa'ailo sa'o", "Allow exact alarms" to "Fa'ataga fa'ailo sa'o",
         "Install unknown apps allowed" to "Fa'ae'e polokalame le iloa fa'atagaina", "Allow install unknown apps" to "Fa'ataga fa'apipi'i polokalame le iloa",
-        "Default home app: REDLINE" to "Fa'aoga masani ile fale: REDLINE", "Set as default home app" to "Seti o le app default home app",
         "Notifications are already allowed" to "Ua fa'atagaina fa'asilasilaga",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android e le toe fesili. Tatala Seti, sosoo ai ma Faasilasilaga, ma ki.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android e le toe fesili. Tatala Seti, ona fa'ataga lea, ma fa'aola.",
@@ -7055,8 +6915,7 @@ object Tr {
         "Usage access is already allowed" to "Fa'aaoga avanoa ua uma ona fa'atagaina",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Su'e REDLINE i le lisi ma ki le 'Pemita fa'aoga avanoa'",
         "Find REDLINE in the list and turn it on, then come back" to "Su'e REDLINE i le lisi ma ki, toe fo'i mai",
-        "Open Settings and look for REDLINE" to "Tatala Seti ma saili mo REDLINE", "REDLINE is already the home app" to "REDLINE ua leva ona avea ma app ile fale",
-        "This is already on." to "Ua uma nei.",
+        "Open Settings and look for REDLINE" to "Tatala Seti ma saili mo REDLINE", "This is already on." to "Ua uma nei.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "O lo'o natia e Android le uta CPU, uati ta'itasi ma fa'amaumauga GPU mai polokalame i luga o le tele o telefoni, o lea e fai mai natia e le Android. E leai se mea iinei e fuafuaina. O le saoasaoa o feso'ota'iga o le fuainumera lea o lo'o lipotia e feso'ota'iga, ae le o se su'ega saoasaoa. E le mana'omia se fa'atagaga o fa'amatalaga teuina. FPS o isi polokalame e le maua ile Android.",
         "Cold" to "Malili", "Dead" to "Maliu", "Emergency" to "Fa'alavelave fa'afuase'i", "Good" to "Lelei", "Normal" to "masani", "Offline" to "Le Initaneti",
         "Over voltage" to "Ova voltage", "Overheating" to "Ova le vevela", "Shutdown" to "Tapuni", "Connected" to "Feso'ota'i", "Ethernet" to "Ethernet",
@@ -7082,7 +6941,7 @@ object Tr {
         "No games found" to "Leai ni ta'aloga na maua",
         "Installed apps" to "Fa'apipi'i polokalame",
         "Cancel" to "Fa'aleaogaina"
-    
+
     ) }
 
     private val LA by lazy { mapOf(
@@ -7126,8 +6985,7 @@ object Tr {
         "Allow modify system settings" to "Patitur mutare ratio occasus", "Do Not Disturb access allowed" to "Noli turbare aditus permissus",
         "Allow Do Not Disturb access" to "Patitur Noli turbare accessum", "Exact alarms allowed" to "Exigito metus permisit",
         "Allow exact alarms" to "Patitur prorsus metus", "Install unknown apps allowed" to "Install ignota apps permisit",
-        "Allow install unknown apps" to "Patitur install ignotas apps", "Default home app: REDLINE" to "Default in domum suam app: REDLINE",
-        "Set as default home app" to "Set quod default in domum suam app", "Notifications are already allowed" to "Acta Vicimediorum Communium iam permissus",
+        "Allow install unknown apps" to "Patitur install ignotas apps", "Notifications are already allowed" to "Acta Vicimediorum Communium iam permissus",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android non quaeritur iterum. Aperi Occasus, tum Notificaciones, et converte.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android non quaeritur iterum. Occasus apertus, Permissionibus deinde, et vertere.",
         "Allowed" to "Licitus", "Not allowed. Tap the button again to retry, or open Settings." to "Non licet. Tap conjunctionem iterum ad retry, seu Occasus aperta.",
@@ -7137,8 +6995,7 @@ object Tr {
         "Battery optimisation is already off for REDLINE" to "Pugna ipsum iam est pro REDLINE", "Usage access is already allowed" to "Usus aditus iam permissus",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Invenies REDLINE in album et conversus 'Permitte usus accessum'",
         "Find REDLINE in the list and turn it on, then come back" to "Inveni REDLINE in indice et vertere, deinde revertere",
-        "Open Settings and look for REDLINE" to "Open Occasus et expecto REDLINE", "REDLINE is already the home app" to "REDLINE iam domum app",
-        "This is already on." to "Hoc iam ab.",
+        "Open Settings and look for REDLINE" to "Open Occasus et expecto REDLINE", "This is already on." to "Hoc iam ab.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android coria CPU onus, horologiorum per-core et GPU notitia ex apps in maxime telephoniis, ideo illi dicunt occulta ab Android. Nihil hie aestimatur. Celeritas Link est forma relationum retis, non test celeritas. Repono lectionis permissione non opus est. Etiam aliorum apps in Android praesto non est.",
         "Cold" to "Frigidi", "Dead" to "Mortuus", "Emergency" to "Subitis", "Good" to "bonum", "Normal" to "Normal", "Offline" to "Offline",
         "Over voltage" to "Per voltage", "Overheating" to "Overheating", "Shutdown" to "Shutdown", "Connected" to "Coniuncta", "Ethernet" to "Ethernet",
@@ -7163,7 +7020,7 @@ object Tr {
         "No games found" to "Non ludos invenerunt",
         "Installed apps" to "installed apps",
         "Cancel" to "Cancel"
-    
+
     ) }
 
     private val EO by lazy { mapOf(
@@ -7210,7 +7067,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Ne ĝenu aliron permesita", "Allow Do Not Disturb access" to "Permesu Ne ĝenu aliron",
         "Exact alarms allowed" to "Ĝustaj alarmoj permesitaj", "Allow exact alarms" to "Permesu precizajn alarmojn",
         "Install unknown apps allowed" to "Instali nekonatajn programojn permesite", "Allow install unknown apps" to "Permesu instali nekonatajn programojn",
-        "Default home app: REDLINE" to "Defaŭlta hejma aplikaĵo: REDLINE", "Set as default home app" to "Agordu kiel defaŭltan hejman apon",
         "Notifications are already allowed" to "Sciigoj jam estas permesitaj",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ne demandos denove. Malfermu Agordojn, tiam Sciigojn, kaj ŝaltu ilin.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ne demandos denove. Malfermu Agordojn, tiam Permesojn, kaj ŝaltu ĝin.",
@@ -7223,8 +7079,7 @@ object Tr {
         "Usage access is already allowed" to "Uza aliro jam estas permesita",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Trovu REDLINE en la listo kaj ŝaltu 'Permesu uzan aliron'",
         "Find REDLINE in the list and turn it on, then come back" to "Trovu REDLINE en la listo kaj ŝaltu ĝin, poste revenu",
-        "Open Settings and look for REDLINE" to "Malfermu Agordojn kaj serĉu REDLINE", "REDLINE is already the home app" to "REDLINE jam estas la hejma aplikaĵo",
-        "This is already on." to "Ĉi tio jam estas aktiva.",
+        "Open Settings and look for REDLINE" to "Malfermu Agordojn kaj serĉu REDLINE", "This is already on." to "Ĉi tio jam estas aktiva.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android kaŝas CPU-ŝarĝon, po-kernajn horloĝojn kaj GPU-datumojn de programoj en plej multaj telefonoj, do tiuj diras Hidden by Android. Nenio ĉi tie estas taksita. Ligrapideco estas la figuro kiun la reto raportas, ne rapidectesto. Stokaj legaĵoj ne bezonas permeson. FPS de aliaj programoj ne disponeblas en Android.",
         "Cold" to "Malvarmo", "Dead" to "Mortinta", "Emergency" to "Krizo", "Good" to "Bone", "Normal" to "Normala", "Offline" to "Senrete",
         "Over voltage" to "Supertensio", "Overheating" to "Trovarmiĝo", "Shutdown" to "Malŝalto", "Connected" to "Konektita", "Ethernet" to "Eterreto",
@@ -7250,7 +7105,7 @@ object Tr {
         "No games found" to "Neniuj ludoj trovitaj",
         "Installed apps" to "Instalitaj aplikaĵoj",
         "Cancel" to "Nuligi"
-    
+
     ) }
 
     private val IS by lazy { mapOf(
@@ -7297,7 +7152,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Aðgangur „Ónáðið ekki“ leyfður", "Allow Do Not Disturb access" to "Leyfa „Ónáðið ekki“ aðgang",
         "Exact alarms allowed" to "Nákvæmar viðvaranir leyfðar", "Allow exact alarms" to "Leyfa nákvæmar viðvaranir",
         "Install unknown apps allowed" to "Setja upp óþekkt forrit leyfð", "Allow install unknown apps" to "Leyfa uppsetningu óþekkt forrit",
-        "Default home app: REDLINE" to "Sjálfgefið heimilisforrit: REDLINE", "Set as default home app" to "Stilltu sem sjálfgefið heimilisforrit",
         "Notifications are already allowed" to "Tilkynningar eru nú þegar leyfðar",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android mun ekki spyrja aftur. Opnaðu Stillingar, síðan Tilkynningar og kveiktu á þeim.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android mun ekki spyrja aftur. Opnaðu Stillingar, síðan Heimildir og kveiktu á því.",
@@ -7310,8 +7164,7 @@ object Tr {
         "Usage access is already allowed" to "Notkunaraðgangur er þegar leyfður",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Finndu REDLINE á listanum og kveiktu á 'Leyfa notkunaraðgang'",
         "Find REDLINE in the list and turn it on, then come back" to "Finndu REDLINE á listanum og kveiktu á honum og komdu svo aftur",
-        "Open Settings and look for REDLINE" to "Opnaðu Stillingar og leitaðu að REDLINE", "REDLINE is already the home app" to "REDLINE er nú þegar heimilisappið",
-        "This is already on." to "Þetta er þegar í gangi.",
+        "Open Settings and look for REDLINE" to "Opnaðu Stillingar og leitaðu að REDLINE", "This is already on." to "Þetta er þegar í gangi.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android felur örgjörvaálag, klukkur fyrir hverja kjarna og GPU gögn frá forritum í flestum símum, svo þeir segja Hidden by Android. Hér er ekkert metið. Tengilhraði er talan sem netið gefur frá sér, ekki hraðapróf. Geymslulestur þarf ekki leyfi. FPS annarra forrita er ekki í boði á Android.",
         "Cold" to "Kalt", "Dead" to "Dáinn", "Emergency" to "Neyðartilvik", "Good" to "Gott", "Normal" to "Eðlilegt", "Offline" to "Ótengdur",
         "Over voltage" to "Yfirspenna", "Overheating" to "Ofhitnun", "Shutdown" to "Lokun", "Connected" to "Tengdur", "Ethernet" to "Ethernet",
@@ -7336,7 +7189,7 @@ object Tr {
         "No games found" to "Engir leikir fundust",
         "Installed apps" to "Uppsett forrit",
         "Cancel" to "Hætta við"
-    
+
     ) }
 
     private val GA by lazy { mapOf(
@@ -7383,7 +7236,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Ná Cuir isteach an rochtain ceadaithe", "Allow Do Not Disturb access" to "Ceadaigh Ná Cuir Isteach ar an rochtain",
         "Exact alarms allowed" to "Aláraim beachta ceadaithe", "Allow exact alarms" to "Ceadaigh aláraim chruinne",
         "Install unknown apps allowed" to "Suiteáil apps anaithnid ceadaithe", "Allow install unknown apps" to "Ceadaigh apps anaithnid a shuiteáil",
-        "Default home app: REDLINE" to "Aip baile réamhshocraithe: REDLINE", "Set as default home app" to "Socraigh mar app baile réamhshocraithe",
         "Notifications are already allowed" to "Tá fógraí ceadaithe cheana féin",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Ní fhiafróidh Android arís. Oscail Socruithe, ansin Fógraí, agus cuir ar siúl iad.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Ní fhiafróidh Android arís. Oscail Socruithe, ansin Ceadanna, agus cuir ar siúl é.",
@@ -7397,7 +7249,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Aimsigh REDLINE sa liosta agus cas ar 'Cead úsáid rochtana'",
         "Find REDLINE in the list and turn it on, then come back" to "Aimsigh REDLINE sa liosta agus cuir ar siúl é, ansin tar ar ais",
         "Open Settings and look for REDLINE" to "Oscail Socruithe agus cuardaigh REDLINE",
-        "REDLINE is already the home app" to "Is é REDLINE an aip bhaile cheana féin", "This is already on." to "Tá sé seo ar siúl cheana féin.",
+        "This is already on." to "Tá sé seo ar siúl cheana féin.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Folaíonn Android ualach LAP, cloig in aghaidh an chroí agus sonraí GPU ó aipeanna ar fhormhór na nguthán, mar sin deir na cinn sin Hidden by Android. Níl aon rud anseo measta. Is é luas an naisc an figiúr a thuairiscíonn an líonra, ní tástáil luais. Níl cead ag teastáil le haghaidh léamha stórála. Níl FPS na n-aipeanna eile ar fáil ar Android.",
         "Cold" to "Fuar", "Dead" to "Marbh", "Emergency" to "Éigeandála", "Good" to "Maith", "Normal" to "Gnáth", "Offline" to "As líne",
         "Over voltage" to "Thar voltas", "Overheating" to "Róthéamh", "Shutdown" to "Múchadh", "Connected" to "Ceangailte", "Ethernet" to "Ethernet",
@@ -7423,7 +7275,7 @@ object Tr {
         "No games found" to "Níor aimsíodh aon cluichí",
         "Installed apps" to "Aipeanna suiteáilte",
         "Cancel" to "Cealaigh"
-    
+
     ) }
 
     private val CY by lazy { mapOf(
@@ -7470,7 +7322,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Peidio ag Aflonyddu ar fynediad", "Allow Do Not Disturb access" to "Caniatáu Peidiwch ag Aflonyddu ar fynediad",
         "Exact alarms allowed" to "Caniatáu union larymau", "Allow exact alarms" to "Caniatáu union larymau",
         "Install unknown apps allowed" to "Gosod apps anhysbys a ganiateir", "Allow install unknown apps" to "Caniatáu gosod apps anhysbys",
-        "Default home app: REDLINE" to "Ap cartref diofyn: REDLINE", "Set as default home app" to "Gosod fel app cartref diofyn",
         "Notifications are already allowed" to "Caniateir hysbysiadau eisoes",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Ni fydd Android yn gofyn eto. Agorwch Gosodiadau, yna Hysbysiadau, a'u troi ymlaen.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Ni fydd Android yn gofyn eto. Agor Gosodiadau, yna Caniatâd, a'i droi ymlaen.",
@@ -7483,8 +7334,7 @@ object Tr {
         "Usage access is already allowed" to "Caniateir mynediad defnydd eisoes",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Dewch o hyd i REDLINE yn y rhestr a throi 'Permit use access' ymlaen",
         "Find REDLINE in the list and turn it on, then come back" to "Dewch o hyd i REDLINE yn y rhestr a'i throi ymlaen, yna dewch yn ôl",
-        "Open Settings and look for REDLINE" to "Agorwch y Gosodiadau a chwiliwch am REDLINE", "REDLINE is already the home app" to "REDLINE yw'r ap cartref yn barod",
-        "This is already on." to "Mae hyn ymlaen yn barod.",
+        "Open Settings and look for REDLINE" to "Agorwch y Gosodiadau a chwiliwch am REDLINE", "This is already on." to "Mae hyn ymlaen yn barod.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Mae Android yn cuddio llwyth CPU, clociau fesul craidd a data GPU o apiau ar y mwyafrif o ffonau, felly mae'r rheini'n dweud Cudd gan Android. Nid oes dim yn cael ei amcangyfrif yma. Cyflymder cyswllt yw'r ffigur y mae'r rhwydwaith yn ei adrodd, nid prawf cyflymder. Nid oes angen caniatâd ar gyfer darlleniadau storio. Nid yw FPS o apiau eraill ar gael ar Android.",
         "Cold" to "Oer", "Dead" to "Marw", "Emergency" to "Argyfwng", "Good" to "Da", "Normal" to "Arferol", "Offline" to "All-lein", "Over voltage" to "Dros foltedd",
         "Overheating" to "Gorboethi", "Shutdown" to "Cau i lawr", "Connected" to "Wedi'i gysylltu", "Ethernet" to "Ethernet", "Mobile data" to "Data symudol",
@@ -7509,7 +7359,7 @@ object Tr {
         "No games found" to "Heb ganfod gemau",
         "Installed apps" to "Apiau wedi'u gosod",
         "Cancel" to "Canslo"
-    
+
     ) }
 
     private val MT by lazy { mapOf(
@@ -7555,7 +7405,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Tfixkilx aċċess permess", "Allow Do Not Disturb access" to "Ħalli l-aċċess Tfixkilx",
         "Exact alarms allowed" to "Allarmi eżatti permessi", "Allow exact alarms" to "Ħalli allarmi eżatti",
         "Install unknown apps allowed" to "Installa apps mhux magħrufa permessi", "Allow install unknown apps" to "Ħalli tinstalla apps mhux magħrufa",
-        "Default home app: REDLINE" to "App tad-dar default: REDLINE", "Set as default home app" to "Issettja bħala app tad-dar default",
         "Notifications are already allowed" to "In-notifiki huma diġà permessi",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android mhux se jerġa’ jistaqsi. Iftaħ Settings, imbagħad Notifiki, u ixgħelhom.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android mhux se jerġa’ jistaqsi. Iftaħ Settings, imbagħad Permessi, u ixgħelha.",
@@ -7568,8 +7417,7 @@ object Tr {
         "Usage access is already allowed" to "L-aċċess għall-użu huwa diġà permess",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Sib REDLINE fil-lista u ixgħel 'Permetti aċċess għall-użu'",
         "Find REDLINE in the list and turn it on, then come back" to "Sib REDLINE fil-lista u ixgħelha, imbagħad erġa' lura",
-        "Open Settings and look for REDLINE" to "Iftaħ Settings u fittex REDLINE", "REDLINE is already the home app" to "REDLINE hija diġà l-app tad-dar",
-        "This is already on." to "Dan diġà qiegħed.",
+        "Open Settings and look for REDLINE" to "Iftaħ Settings u fittex REDLINE", "This is already on." to "Dan diġà qiegħed.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android jaħbi tagħbija tas-CPU, arloġġi għal kull qalba u data tal-GPU minn apps fuq il-biċċa l-kbira tat-telefowns, għalhekk dawk jgħidu Hidden by Android. Xejn hawn mhu stmat. Il-veloċità tal-link hija ċ-ċifra li tirrapporta n-netwerk, mhux test tal-veloċità. Il-qari tal-ħażna m'għandux bżonn permess. FPS ta' apps oħra mhux disponibbli fuq Android.",
         "Cold" to "Kesħa", "Dead" to "Mejjet", "Emergency" to "Emerġenza", "Good" to "Tajjeb", "Normal" to "Normali", "Offline" to "Offline",
         "Over voltage" to "Vultaġġ żejjed", "Overheating" to "Is-sħana żejda", "Shutdown" to "Tfigħ", "Connected" to "Konnessi", "Ethernet" to "Ethernet",
@@ -7595,7 +7443,7 @@ object Tr {
         "No games found" to "Ma nstab l-ebda logħob",
         "Installed apps" to "Apps installati",
         "Cancel" to "Ikkanċella"
-    
+
     ) }
 
     private val SQ by lazy { mapOf(
@@ -7644,8 +7492,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Lejohet qasja \"Mos shqetëso\".", "Allow Do Not Disturb access" to "Lejo qasjen \"Mos shqetëso\".",
         "Exact alarms allowed" to "Alarmet e sakta të lejuara", "Allow exact alarms" to "Lejo alarmet e sakta",
         "Install unknown apps allowed" to "Instalimi i aplikacioneve të panjohura lejohet",
-        "Allow install unknown apps" to "Lejo instalimin e aplikacioneve të panjohura", "Default home app: REDLINE" to "Aplikacioni i parazgjedhur i shtëpisë: REDLINE",
-        "Set as default home app" to "Cakto si aplikacionin e paracaktuar të shtëpisë", "Notifications are already allowed" to "Njoftimet lejohen tashmë",
+        "Allow install unknown apps" to "Lejo instalimin e aplikacioneve të panjohura", "Notifications are already allowed" to "Njoftimet lejohen tashmë",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android nuk do të pyesë më. Hapni Cilësimet, më pas Njoftimet dhe aktivizoni ato.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android nuk do të pyesë më. Hapni Cilësimet, më pas Lejet dhe aktivizojeni.",
         "Allowed" to "E lejuar",
@@ -7658,7 +7505,7 @@ object Tr {
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Gjeni REDLINE në listë dhe aktivizoni \"Lejo aksesin e përdorimit\"",
         "Find REDLINE in the list and turn it on, then come back" to "Gjeni REDLINE në listë dhe aktivizojeni, më pas kthehuni",
         "Open Settings and look for REDLINE" to "Hapni Cilësimet dhe kërkoni REDLINE",
-        "REDLINE is already the home app" to "REDLINE është tashmë aplikacioni në shtëpi", "This is already on." to "Kjo tashmë është aktive.",
+        "This is already on." to "Kjo tashmë është aktive.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android fsheh ngarkesën e CPU-së, orët për bërthama dhe të dhënat GPU nga aplikacionet në shumicën e telefonave, kështu që ato thonë \"Fshehur nga Android\". Asgjë këtu nuk vlerësohet. Shpejtësia e lidhjes është shifra që raporton rrjeti, jo një test shpejtësie. Leximet e ruajtjes nuk kanë nevojë për leje. FPS e aplikacioneve të tjera nuk disponohet në Android.",
         "Cold" to "Ftohtë", "Dead" to "I vdekur", "Emergency" to "Emergjenca", "Good" to "Mirë", "Normal" to "Normale", "Offline" to "Jashtë linje",
         "Over voltage" to "Mbi tension", "Overheating" to "Mbinxehje", "Shutdown" to "Mbyllje", "Connected" to "Lidhur", "Ethernet" to "Ethernet",
@@ -7684,7 +7531,7 @@ object Tr {
         "No games found" to "Nuk u gjet asnjë lojë",
         "Installed apps" to "Aplikacionet e instaluara",
         "Cancel" to "Anulo"
-    
+
     ) }
 
     private val MK by lazy { mapOf(
@@ -7734,8 +7581,7 @@ object Tr {
         "Allow modify system settings" to "Дозволете промена на системските поставки", "Do Not Disturb access allowed" to "Дозволен е пристап до „Не вознемирувај“.",
         "Allow Do Not Disturb access" to "Дозволи пристап „Не вознемирувај“.", "Exact alarms allowed" to "Дозволени се точни аларми",
         "Allow exact alarms" to "Дозволете точни аларми", "Install unknown apps allowed" to "Дозволено е инсталирање непознати апликации",
-        "Allow install unknown apps" to "Дозволете да инсталирате непознати апликации", "Default home app: REDLINE" to "Стандардна домашна апликација: REDLINE",
-        "Set as default home app" to "Поставете како стандардна домашна апликација", "Notifications are already allowed" to "Известувањата се веќе дозволени",
+        "Allow install unknown apps" to "Дозволете да инсталирате непознати апликации", "Notifications are already allowed" to "Известувањата се веќе дозволени",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android нема да прашува повторно. Отворете ги „Поставки“, потоа „Известувања“ и вклучете ги.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android нема да прашува повторно. Отворете Поставки, потоа Дозволи и вклучете го.",
         "Allowed" to "Дозволено",
@@ -7747,8 +7593,7 @@ object Tr {
         "Usage access is already allowed" to "Пристапот за користење е веќе дозволен",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Најдете REDLINE во списокот и вклучете „Дозволи пристап за користење“",
         "Find REDLINE in the list and turn it on, then come back" to "Најдете REDLINE во списокот и вклучете го, а потоа вратете се",
-        "Open Settings and look for REDLINE" to "Отворете ги поставките и побарајте REDLINE", "REDLINE is already the home app" to "REDLINE е веќе домашна апликација",
-        "This is already on." to "Ова е веќе вклучено.",
+        "Open Settings and look for REDLINE" to "Отворете ги поставките и побарајте REDLINE", "This is already on." to "Ова е веќе вклучено.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Андроид крие оптоварување на процесорот, часовници по јадро и податоци од графичкиот процесор од апликациите на повеќето телефони, така што тие велат Скриено од Андроид. Овде ништо не се проценува. Брзината на врската е бројката што ја известува мрежата, а не тест за брзина. Читањата за складирање не бараат дозвола. FPS на други апликации не е достапен на Android.",
         "Cold" to "Ладно", "Dead" to "Мртви", "Emergency" to "Итен случај", "Good" to "Добро", "Normal" to "Нормално", "Offline" to "Офлајн",
         "Over voltage" to "Преку напон", "Overheating" to "Прегревање", "Shutdown" to "Исклучување", "Connected" to "Поврзан", "Ethernet" to "Етернет",
@@ -7774,7 +7619,7 @@ object Tr {
         "No games found" to "Не се пронајдени игри",
         "Installed apps" to "Инсталирани апликации",
         "Cancel" to "Откажи"
-    
+
     ) }
 
     private val BS by lazy { mapOf(
@@ -7822,8 +7667,7 @@ object Tr {
         "Do Not Disturb access allowed" to "Pristup Ne ometaj je dozvoljen", "Allow Do Not Disturb access" to "Dozvolite pristup Ne ometaj",
         "Exact alarms allowed" to "Dozvoljeni su tačni alarmi", "Allow exact alarms" to "Dozvoli tačne alarme",
         "Install unknown apps allowed" to "Dozvoljeno instaliranje nepoznatih aplikacija",
-        "Allow install unknown apps" to "Dozvolite instaliranje nepoznatih aplikacija", "Default home app: REDLINE" to "Zadana početna aplikacija: REDLINE",
-        "Set as default home app" to "Postavi kao zadanu kućnu aplikaciju", "Notifications are already allowed" to "Obavještenja su već dozvoljena",
+        "Allow install unknown apps" to "Dozvolite instaliranje nepoznatih aplikacija", "Notifications are already allowed" to "Obavještenja su već dozvoljena",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android neće više pitati. Otvorite Postavke, zatim Obavještenja i uključite ih.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android neće više pitati. Otvorite Postavke, zatim Dozvole i uključite ga.",
         "Allowed" to "Dozvoljeno",
@@ -7835,8 +7679,7 @@ object Tr {
         "Usage access is already allowed" to "Pristup korištenju je već dozvoljen",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Pronađite REDLINE na listi i uključite 'Dozvoli pristup korištenju'",
         "Find REDLINE in the list and turn it on, then come back" to "Pronađite REDLINE na listi i uključite ga, a zatim se vratite",
-        "Open Settings and look for REDLINE" to "Otvorite Postavke i potražite REDLINE", "REDLINE is already the home app" to "REDLINE je već domaća aplikacija",
-        "This is already on." to "Ovo je već uključeno.",
+        "Open Settings and look for REDLINE" to "Otvorite Postavke i potražite REDLINE", "This is already on." to "Ovo je već uključeno.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android sakriva opterećenje CPU-a, taktove po jezgri i podatke GPU-a iz aplikacija na većini telefona, tako da one kažu Hidden by Android. Ovdje se ništa ne procjenjuje. Brzina veze je brojka koju mreža prijavljuje, a ne test brzine. Za očitavanja pohrane nije potrebna dozvola. FPS drugih aplikacija nije dostupan na Androidu.",
         "Cold" to "Hladno", "Dead" to "Mrtav", "Emergency" to "Hitno", "Good" to "Dobro", "Normal" to "Normalno", "Offline" to "Offline", "Over voltage" to "Prenapon",
         "Overheating" to "Pregrijavanje", "Shutdown" to "Isključi se", "Connected" to "Povezano", "Ethernet" to "Ethernet", "Mobile data" to "Mobilni podaci",
@@ -7861,7 +7704,7 @@ object Tr {
         "No games found" to "Nema pronađenih igara",
         "Installed apps" to "Instalirane aplikacije",
         "Cancel" to "Otkaži"
-    
+
     ) }
 
     private val CA by lazy { mapOf(
@@ -7911,8 +7754,7 @@ object Tr {
         "Allow modify system settings" to "Permet modificar la configuració del sistema", "Do Not Disturb access allowed" to "L'accés No Molestis es permet",
         "Allow Do Not Disturb access" to "Permet l'accés No Molestis", "Exact alarms allowed" to "Es permeten alarmes exactes",
         "Allow exact alarms" to "Permet alarmes exactes", "Install unknown apps allowed" to "Es permet instal·lar aplicacions desconegudes",
-        "Allow install unknown apps" to "Permet instal·lar aplicacions desconegudes", "Default home app: REDLINE" to "Aplicació de casa predeterminada: REDLINE",
-        "Set as default home app" to "Estableix com a aplicació de casa predeterminada", "Notifications are already allowed" to "Les notificacions ja estan permeses",
+        "Allow install unknown apps" to "Permet instal·lar aplicacions desconegudes", "Notifications are already allowed" to "Les notificacions ja estan permeses",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android no tornarà a preguntar. Obriu Configuració, després Notificacions i activeu-les.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android no tornarà a preguntar. Obriu Configuració, després Permisos i activeu-lo.",
         "Allowed" to "Permès",
@@ -7924,8 +7766,7 @@ object Tr {
         "Usage access is already allowed" to "L'accés d'ús ja està permès",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Cerqueu REDLINE a la llista i activeu \"Permet l'accés d'ús\"",
         "Find REDLINE in the list and turn it on, then come back" to "Cerqueu REDLINE a la llista i activeu-la i, a continuació, torneu",
-        "Open Settings and look for REDLINE" to "Obriu Configuració i cerqueu REDLINE", "REDLINE is already the home app" to "REDLINE ja és l'aplicació de casa",
-        "This is already on." to "Això ja està en marxa.",
+        "Open Settings and look for REDLINE" to "Obriu Configuració i cerqueu REDLINE", "This is already on." to "Això ja està en marxa.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android amaga la càrrega de la CPU, els rellotges per nucli i les dades de la GPU de les aplicacions de la majoria de telèfons, de manera que diuen Hidden by Android. Aquí no s'estima res. La velocitat de l'enllaç és la xifra que informa la xarxa, no una prova de velocitat. Les lectures d'emmagatzematge no necessiten permís. Els FPS d'altres aplicacions no estan disponibles a Android.",
         "Cold" to "Fred", "Dead" to "Mort", "Emergency" to "Emergència", "Good" to "Bé", "Normal" to "Normal", "Offline" to "Fora de línia",
         "Over voltage" to "Sobretensió", "Overheating" to "Sobreescalfament", "Shutdown" to "Tancament", "Connected" to "Connectat", "Ethernet" to "Ethernet",
@@ -7951,7 +7792,7 @@ object Tr {
         "No games found" to "No s'han trobat jocs",
         "Installed apps" to "Aplicacions instal·lades",
         "Cancel" to "Cancel·la"
-    
+
     ) }
 
     private val EU by lazy { mapOf(
@@ -8000,7 +7841,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Ez molestatu sarbidea onartzen da", "Allow Do Not Disturb access" to "Baimendu Ez molestatu sarbidea",
         "Exact alarms allowed" to "Alarma zehatzak onartzen dira", "Allow exact alarms" to "Baimendu alarma zehatzak",
         "Install unknown apps allowed" to "Baimendutako aplikazio ezezagunak instalatu", "Allow install unknown apps" to "Baimendu aplikazio ezezagunak instalatzen",
-        "Default home app: REDLINE" to "Etxeko aplikazio lehenetsia: REDLINE", "Set as default home app" to "Ezarri hasierako aplikazio lehenetsi gisa",
         "Notifications are already allowed" to "Jakinarazpenak dagoeneko onartzen dira",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android ez du berriro galdetuko. Ireki Ezarpenak, gero Jakinarazpenak eta aktibatu.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android ez du berriro galdetuko. Ireki Ezarpenak, ondoren Baimenak eta aktibatu.",
@@ -8013,8 +7853,7 @@ object Tr {
         "Usage access is already allowed" to "Erabilerarako sarbidea baimenduta dago jada",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Aurkitu REDLINE zerrendan eta aktibatu \"Baimendu erabilerarako sarbidea\"",
         "Find REDLINE in the list and turn it on, then come back" to "Aurkitu REDLINE zerrendan eta aktibatu, gero itzuli",
-        "Open Settings and look for REDLINE" to "Ireki Ezarpenak eta bilatu REDLINE", "REDLINE is already the home app" to "REDLINE etxeko aplikazioa da dagoeneko",
-        "This is already on." to "Hau dagoeneko martxan dago.",
+        "Open Settings and look for REDLINE" to "Ireki Ezarpenak eta bilatu REDLINE", "This is already on." to "Hau dagoeneko martxan dago.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android-ek PUZaren karga, nukleo bakoitzeko erlojuak eta GPU datuak ezkutatzen ditu telefono gehienetako aplikazioetatik, beraz, Androidek Ezkutatuta esaten dute. Hemen ez da ezer estimatzen. Estekaren abiadura sareak ematen duen zifra da, ez abiadura proba bat. Biltegiratzeko irakurketak ez du baimenik behar. Beste aplikazio batzuen FPS ez dago erabilgarri Android-en.",
         "Cold" to "Hotza", "Dead" to "Hildakoak", "Emergency" to "Larrialdia", "Good" to "Ona", "Normal" to "Normala", "Offline" to "Lineaz kanpo",
         "Over voltage" to "Gain-tentsioa", "Overheating" to "Gehiegi berotzea", "Shutdown" to "Itzali", "Connected" to "Konektatuta", "Ethernet" to "Ethernet",
@@ -8040,7 +7879,7 @@ object Tr {
         "No games found" to "Ez da jokorik aurkitu",
         "Installed apps" to "Instalatutako aplikazioak",
         "Cancel" to "Utzi"
-    
+
     ) }
 
     private val GL by lazy { mapOf(
@@ -8088,9 +7927,7 @@ object Tr {
         "Allow modify system settings" to "Permitir modificar a configuración do sistema", "Do Not Disturb access allowed" to "Permítese o acceso Non molestar",
         "Allow Do Not Disturb access" to "Permitir o acceso a Non molestar", "Exact alarms allowed" to "Alarmas exactas permitidas",
         "Allow exact alarms" to "Permitir alarmas exactas", "Install unknown apps allowed" to "Permítese instalar aplicacións descoñecidas",
-        "Allow install unknown apps" to "Permitir instalar aplicacións descoñecidas", "Default home app: REDLINE" to "Aplicación doméstica predeterminada: REDLINE",
-        "Set as default home app" to "Establecer como aplicación doméstica predeterminada",
-        "Notifications are already allowed" to "As notificacións xa están permitidas",
+        "Allow install unknown apps" to "Permitir instalar aplicacións descoñecidas", "Notifications are already allowed" to "As notificacións xa están permitidas",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android non volverá preguntar. Abre Configuración, logo Notificacións e actívaas.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android non volverá preguntar. Abre Configuración, despois Permisos e actívao.",
         "Allowed" to "Permitido",
@@ -8102,8 +7939,7 @@ object Tr {
         "Usage access is already allowed" to "O acceso de uso xa está permitido",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Busca REDLINE na lista e activa \"Permitir acceso de uso\"",
         "Find REDLINE in the list and turn it on, then come back" to "Busca REDLINE na lista e actívaa, despois volve",
-        "Open Settings and look for REDLINE" to "Abre Configuración e busca REDLINE", "REDLINE is already the home app" to "REDLINE xa é a aplicación de casa",
-        "This is already on." to "Isto xa está activado.",
+        "Open Settings and look for REDLINE" to "Abre Configuración e busca REDLINE", "This is already on." to "Isto xa está activado.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android oculta a carga da CPU, os reloxos por núcleo e os datos da GPU das aplicacións da maioría dos teléfonos, polo que se di que Oculto por Android. Aquí non se estima nada. A velocidade da ligazón é a cifra que informa a rede, non unha proba de velocidade. As lecturas de almacenamento non necesitan permiso. FPS doutras aplicacións non está dispoñible en Android.",
         "Cold" to "Frío", "Dead" to "Morto", "Emergency" to "Emerxencia", "Good" to "Ben", "Normal" to "Normal", "Offline" to "Sen conexión",
         "Over voltage" to "Sobretensión", "Overheating" to "Sobrequecemento", "Shutdown" to "Apagado", "Connected" to "Conectado", "Ethernet" to "Ethernet",
@@ -8129,7 +7965,7 @@ object Tr {
         "No games found" to "Non se atoparon xogos",
         "Installed apps" to "Aplicacións instaladas",
         "Cancel" to "Cancelar"
-    
+
     ) }
 
     private val LB by lazy { mapOf(
@@ -8175,7 +8011,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Net Stéieren Zougang erlaabt", "Allow Do Not Disturb access" to "Erlaabt Do Not Disturb Zougang",
         "Exact alarms allowed" to "Genau Alarm erlaabt", "Allow exact alarms" to "Erlaabt genee Alarm",
         "Install unknown apps allowed" to "Installéiert onbekannt Apps erlaabt", "Allow install unknown apps" to "Erlaabt onbekannt Apps z'installéieren",
-        "Default home app: REDLINE" to "Standard doheem App: REDLINE", "Set as default home app" to "Setzt als Standard Heem App",
         "Notifications are already allowed" to "Notifikatioune si scho erlaabt",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android wäert net erëm froen. Öffnen Astellungen, dann Notifikatiounen, a schalt se un.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android wäert net erëm froen. Öffnen Astellungen, dann Permissiounen, a schalt et un.",
@@ -8188,8 +8023,7 @@ object Tr {
         "Usage access is already allowed" to "Benotzungszougang ass scho erlaabt",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Fannt REDLINE an der Lëscht a schalt op 'Erlaabt Benotzungszougang'",
         "Find REDLINE in the list and turn it on, then come back" to "Fannt REDLINE an der Lëscht a schalt et un, da kommt zréck",
-        "Open Settings and look for REDLINE" to "Öffnen Astellungen a kuckt no REDLINE", "REDLINE is already the home app" to "REDLINE ass schonn d'Haus App",
-        "This is already on." to "Dëst ass schonn op.",
+        "Open Settings and look for REDLINE" to "Öffnen Astellungen a kuckt no REDLINE", "This is already on." to "Dëst ass schonn op.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android verstoppt d'CPU Belaaschtung, Per-Core Clocks a GPU Daten vun Apps op de meeschten Handyen, sou datt déi soen Hidden by Android. Hei gëtt näischt geschat. Linkgeschwindegkeet ass d'Figur déi d'Netzwierk bericht, net e Geschwindegkeetstest. Stockage Liesungen brauchen keng Erlaabnis. FPS vun aneren Apps ass net op Android verfügbar.",
         "Cold" to "Keelt", "Dead" to "Dout", "Emergency" to "Noutfall", "Good" to "Gutt", "Normal" to "Normal", "Offline" to "Offline", "Over voltage" to "Iwwer Volt",
         "Overheating" to "Iwwerhëtzung", "Shutdown" to "Ausschalten", "Connected" to "Ugeschloss", "Ethernet" to "Ethernet", "Mobile data" to "Mobile Daten",
@@ -8214,7 +8048,7 @@ object Tr {
         "No games found" to "Keng Spiller fonnt",
         "Installed apps" to "Installéiert Apps",
         "Cancel" to "Ofbriechen"
-    
+
     ) }
 
     private val FY by lazy { mapOf(
@@ -8261,7 +8095,6 @@ object Tr {
         "Do Not Disturb access allowed" to "Net fersteure tagong tastien", "Allow Do Not Disturb access" to "Net fersteure tagong tastean",
         "Exact alarms allowed" to "Krekte alaarms tastien", "Allow exact alarms" to "Tastean krekte alaarms",
         "Install unknown apps allowed" to "Ynstallearje ûnbekende apps tastien", "Allow install unknown apps" to "Tastean ynstallearje ûnbekende apps",
-        "Default home app: REDLINE" to "Standert thús app: REDLINE", "Set as default home app" to "Set as standert thús app",
         "Notifications are already allowed" to "Notifikaasjes binne al tastien",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android sil net wer freegje. Iepenje Ynstellings, dan Notifikaasjes, en skeakelje se yn.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android sil net wer freegje. Iepenje Ynstellings, dan tagongsrjochten, en skeakelje it yn.",
@@ -8274,8 +8107,7 @@ object Tr {
         "Usage access is already allowed" to "Gebrûk tagong is al tastien",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "Fyn REDLINE yn 'e list en skeakelje 'Gebrûk tagong talitte' yn",
         "Find REDLINE in the list and turn it on, then come back" to "Fyn REDLINE yn 'e list en skeakelje it oan, kom dan werom",
-        "Open Settings and look for REDLINE" to "Iepenje Ynstellings en sykje nei REDLINE", "REDLINE is already the home app" to "REDLINE is al de thúsapp",
-        "This is already on." to "Dit is al oan.",
+        "Open Settings and look for REDLINE" to "Iepenje Ynstellings en sykje nei REDLINE", "This is already on." to "Dit is al oan.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android ferberget CPU-lading, per-kearnklokken en GPU-gegevens fan apps op de measte tillefoans, dus dy sizze Hidden by Android. Hjir wurdt neat rûsd. Keppelingssnelheid is it figuer dat it netwurk rapporteart, gjin snelheidstest. Opslachlêzingen hawwe gjin tastimming nedich. FPS fan oare apps is net beskikber op Android.",
         "Cold" to "Kâld", "Dead" to "Dea", "Emergency" to "Emergency", "Good" to "Goed", "Normal" to "Normaal", "Offline" to "Offline",
         "Over voltage" to "Oer spanning", "Overheating" to "Oververhitting", "Shutdown" to "Ofslúte", "Connected" to "Ferbûn", "Ethernet" to "Ethernet",
@@ -8300,7 +8132,7 @@ object Tr {
         "No games found" to "Gjin spultsjes fûn",
         "Installed apps" to "Ynstallearre apps",
         "Cancel" to "Ofbrekke"
-    
+
     ) }
 
     private val YI by lazy { mapOf(
@@ -8346,7 +8178,6 @@ object Tr {
         "Do Not Disturb access allowed" to "צי ניט שטערן אַקסעס ערלויבט", "Allow Do Not Disturb access" to "לאָזן צי ניט שטערן אַקסעס",
         "Exact alarms allowed" to "פּינטלעך אַלאַרמס ערלויבט", "Allow exact alarms" to "לאָזן פּינטלעך אַלאַרמס",
         "Install unknown apps allowed" to "ינסטאַלירן אומבאַקאַנט אַפּפּס ערלויבט", "Allow install unknown apps" to "לאָזן ינסטאַלירן אומבאַקאַנט אַפּפּס",
-        "Default home app: REDLINE" to "פעליקייַט היים אַפּ: REDLINE", "Set as default home app" to "שטעלן ווי פעליקייַט היים אַפּ",
         "Notifications are already allowed" to "נאָוטאַפאַקיישאַנז זענען שוין ערלויבט",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "אַנדרויד וועט נישט פרעגן ווידער. עפֿענען סעטטינגס, דערנאָך נאָטיפיקאַטיאָנס, און קער זיי אויף.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "אַנדרויד וועט נישט פרעגן ווידער. עפֿן סעטטינגס, דעמאָלט פּערמישאַנז, און קער עס אויף.",
@@ -8359,8 +8190,7 @@ object Tr {
         "Usage access is already allowed" to "באַניץ אַקסעס איז שוין ערלויבט",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "געפֿינען REDLINE אין דער רשימה און קער אויף 'דערלויבן באַניץ אַקסעס'",
         "Find REDLINE in the list and turn it on, then come back" to "געפֿינען REDLINE אין דער רשימה און קער עס אויף, און קום צוריק",
-        "Open Settings and look for REDLINE" to "עפֿענען סעטטינגס און קוק פֿאַר REDLINE", "REDLINE is already the home app" to "REDLINE איז שוין די היים אַפּ",
-        "This is already on." to "דאס איז שוין אויף.",
+        "Open Settings and look for REDLINE" to "עפֿענען סעטטינגס און קוק פֿאַר REDLINE", "This is already on." to "דאס איז שוין אויף.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "אַנדרויד כיידז קפּו מאַסע, פּער-האַרץ קלאַקס און גפּו דאַטן פון אַפּפּס אויף רובֿ פאָנעס, אַזוי די זאָגן פאַרבאָרגן דורך אַנדרויד. גאָרנישט דאָ איז עסטימאַטעד. לינק גיכקייַט איז די פיגור די נעץ ריפּאָרץ, נישט אַ גיכקייַט פּרובירן. סטאָרידזש רידינגז דאַרפֿן קיין דערלויבעניש. FPS פון אנדערע אַפּפּס איז נישט בנימצא אויף אַנדרויד.",
         "Cold" to "קאַלט", "Dead" to "טויט", "Emergency" to "נויטפאַל", "Good" to "גוט", "Normal" to "נאָרמאַל", "Offline" to "אָפפלינע",
         "Over voltage" to "איבער וואָולטידזש", "Overheating" to "אָוווערכיטינג", "Shutdown" to "שאַטדאַון", "Connected" to "קאָננעקטעד", "Ethernet" to "עטהערנעט",
@@ -8385,7 +8215,7 @@ object Tr {
         "No games found" to "קיין שפּילערייַ געפונען",
         "Installed apps" to "אינסטאַלירן אַפּפּס",
         "Cancel" to "באָטל מאַכן"
-    
+
     ) }
 
     private val SD by lazy { mapOf(
@@ -8432,8 +8262,7 @@ object Tr {
         "Allow modify system settings" to "سسٽم سيٽنگون تبديل ڪرڻ جي اجازت ڏيو", "Do Not Disturb access allowed" to "تڪليف نه ڏيو رسائي جي اجازت آهي",
         "Allow Do Not Disturb access" to "ڊسٽرب نه ڪريو رسائي جي اجازت ڏيو", "Exact alarms allowed" to "صحيح الارم جي اجازت",
         "Allow exact alarms" to "صحيح الارم جي اجازت ڏيو", "Install unknown apps allowed" to "اڻڄاتل ائپس کي انسٽال ڪرڻ جي اجازت ڏني وئي",
-        "Allow install unknown apps" to "اڻڄاتل ائپس کي انسٽال ڪرڻ جي اجازت ڏيو", "Default home app: REDLINE" to "ڊفالٽ گهر ايپ: REDLINE",
-        "Set as default home app" to "ڊفالٽ گهر ايپ طور سيٽ ڪريو", "Notifications are already allowed" to "اطلاعن جي اڳ ۾ ئي اجازت آهي",
+        "Allow install unknown apps" to "اڻڄاتل ائپس کي انسٽال ڪرڻ جي اجازت ڏيو", "Notifications are already allowed" to "اطلاعن جي اڳ ۾ ئي اجازت آهي",
         "Android will not ask again. Open Settings, then Notifications, and turn them on." to "Android وري نه پڇندو. سيٽنگون کوليو، پوءِ نوٽيفڪيشن، ۽ انھن کي آن ڪريو.",
         "Android will not ask again. Open Settings, then Permissions, and turn it on." to "Android وري نه پڇندو. کوليو سيٽنگون، پوءِ اجازتون، ۽ ان کي آن ڪريو.",
         "Allowed" to "اجازت ڏني وئي",
@@ -8445,8 +8274,7 @@ object Tr {
         "Usage access is already allowed" to "استعمال جي رسائي اڳ ۾ ئي اجازت ڏني وئي آهي",
         "Find REDLINE in the list and turn on 'Permit usage access'" to "لسٽ ۾ REDLINE ڳولھيو ۽ 'پرمٽ استعمال جي رسائي' کي چالو ڪريو",
         "Find REDLINE in the list and turn it on, then come back" to "لسٽ ۾ REDLINE ڳولھيو ۽ ان کي آن ڪريو، پوء واپس اچو",
-        "Open Settings and look for REDLINE" to "سيٽنگون کوليو ۽ ڏسو REDLINE", "REDLINE is already the home app" to "REDLINE اڳ ۾ ئي گهر ايپ آهي",
-        "This is already on." to "هي اڳ ۾ ئي آهي.",
+        "Open Settings and look for REDLINE" to "سيٽنگون کوليو ۽ ڏسو REDLINE", "This is already on." to "هي اڳ ۾ ئي آهي.",
         "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "Android گھڻن فونن تي ايپس مان CPU لوڊ، في-ڪور گھڙين ۽ GPU ڊيٽا کي لڪائيندو آھي، تنھنڪري اھي چوندا آھن Android طرفان لڪايو ويو. هتي ڪجھ به اندازو نه آهي. لنڪ جي رفتار اها انگ اکر آهي جيڪا نيٽ ورڪ جي رپورٽ ڪري ٿي، نه اسپيڊ ٽيسٽ. اسٽوريج پڙهڻ جي اجازت جي ضرورت ناهي. ٻين ائپس جو FPS Android تي دستياب ناهي.",
         "Cold" to "ڀڌ", "Dead" to "مئل", "Emergency" to "ايمرجنسي", "Good" to "سٺو", "Normal" to "عام", "Offline" to "آف لائن", "Over voltage" to "اوور وولٽيج",
         "Overheating" to "گهڻو گرم ٿيڻ", "Shutdown" to "بند ڪريو", "Connected" to "ڳنڍيل", "Ethernet" to "ايٿرنيٽ", "Mobile data" to "موبائل ڊيٽا",
@@ -8471,7 +8299,7 @@ object Tr {
         "No games found" to "ڪابه راند نه ملي",
         "Installed apps" to "انسٽال ٿيل ائپس",
         "Cancel" to "منسوخ ڪريو"
-    
+
     ) }
 
     private val MAPS = mapOf("ar" to AR, "es" to ES, "fr" to FR, "de" to DE, "pt" to PT, "it" to IT, "nl" to NL, "sv" to SV, "da" to DA, "no" to NO, "fi" to FI, "pl" to PL, "cs" to CS, "sk" to SK, "hu" to HU, "ro" to RO, "bg" to BG, "el" to EL, "hr" to HR, "sr" to SR, "sl" to SL, "uk" to UK, "ru" to RU, "be" to BE, "lt" to LT, "lv" to LV, "et" to ET, "tr" to TR, "az" to AZ, "ka" to KA, "hy" to HY, "he" to HE, "fa" to FA, "ur" to UR, "ps" to PS, "ku" to KU, "hi" to HI, "bn" to BN, "pa" to PA, "gu" to GU, "mr" to MR, "ta" to TA, "te" to TE, "kn" to KN, "ml" to ML, "si" to SI, "ne" to NE, "zh-CN" to ZH_CN, "zh-TW" to ZH_TW, "ja" to JA, "ko" to KO, "th" to TH, "vi" to VI, "id" to ID, "ms" to MS, "tl" to TL, "my" to MY, "km" to KM, "lo" to LO, "mn" to MN, "kk" to KK, "uz" to UZ, "ky" to KY, "tg" to TG, "sw" to SW, "am" to AM, "ha" to HA, "yo" to YO, "ig" to IG, "zu" to ZU, "xh" to XH, "af" to AF, "so" to SO, "sn" to SN, "mg" to MG, "ny" to NY, "rw" to RW, "ht" to HT, "ceb" to CEB, "haw" to HAW, "sm" to SM, "la" to LA, "eo" to EO, "is" to IS, "ga" to GA, "cy" to CY, "mt" to MT, "sq" to SQ, "mk" to MK, "bs" to BS, "ca" to CA, "eu" to EU, "gl" to GL, "lb" to LB, "fy" to FY, "yi" to YI, "sd" to SD)

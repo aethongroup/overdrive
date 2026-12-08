@@ -241,7 +241,6 @@ class MainActivity : Activity() {
         "notif" -> notifGranted()
         "overlay" -> overlayGranted()
         "usage" -> usageGranted()
-        "home" -> homeGranted()
         else -> false
     }
 
@@ -335,18 +334,6 @@ class MainActivity : Activity() {
     private class Row(val key: String, val on: String, val off: String, val check: () -> Boolean, val ask: () -> Unit)
     private val rows = ArrayList<Row>()
 
-    private fun homeGranted(): Boolean {
-        val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        return packageManager.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
-    }
-    private fun askHome() {
-        if (homeGranted()) { toast(tr("REDLINE is already the home app")); return }
-        try {
-            if (Build.VERSION.SDK_INT >= 29) startActivityForResult((getSystemService(RoleManager::class.java)).createRequestRoleIntent(RoleManager.ROLE_HOME), 200)
-            else startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-        } catch (e: Exception) { try { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) } catch (e2: Exception) { openAppInfo() } }
-    }
-
     private fun buildRows() {
         rows.clear()
         for (a in Perms.ORDER) rows.add(Row(a.key, a.on, a.off, { keyGranted(a.key) }) {
@@ -355,7 +342,6 @@ class MainActivity : Activity() {
             if (!canStillAsk(a.key)) { openAppInfo(); return@Row }
             ask(a.key)
         })
-        rows.add(Row("home", "Default home app: REDLINE", "Set as default home app", { homeGranted() }) { askHome() })
     }
 
     private fun refreshPerms() {

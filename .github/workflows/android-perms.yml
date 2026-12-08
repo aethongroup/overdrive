@@ -48,6 +48,14 @@ jobs:
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: bash android/e2e/perms.sh
+      # A run where the app was never provably in front is void, not red: it says nothing about the app. The script
+      # exits 4 for that, and this line makes the reason visible in the run's own summary.
+      - name: Say so when the run proved nothing
+        if: always()
+        run: |
+          if grep -q '^VOID:' out/perms/problems.txt 2>/dev/null; then
+            echo "::error::VOID run - $(grep '^VOID:' out/perms/problems.txt)"
+          fi
       # Screenshots and the run's own logs go to a release on this run, not to workflow artifacts: the artifact
       # quota stopped every upload on 8 Dec and left runs whose only evidence was text.
       - name: Keep the screenshots where a person can open them

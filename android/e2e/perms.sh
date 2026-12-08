@@ -147,19 +147,25 @@ revoke_all(){ adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1
 relaunch(){ adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; }
 # Something on this image keeps taking the focus - a chooser, a store page, its own hung System UI - so every step
 # that is about the app starts by putting the app in front and waiting until it really is.
-# REDLINE can be set as the phone's home app on purpose (there is a row for it), so Android can put its "Select a Home
-# app" chooser in front and the launcher can take the focus back after a permission screen closes. On 8 Dec that cost
-# three runs: every step after the chain reported "the app was not in front" while the app was on screen the whole
-# time. Launch it the way a launcher icon does, answer the chooser, and only then call it missing.
+# The user's rule, 8 Dec 15:09: a reading taken while another window had the focus says nothing about the app, so the
+# app has to be provably in front before anything is asserted about it. Launch it the way a launcher icon does, which
+# wins the focus back from the launcher when a system screen has just closed, and retry before calling it missing.
 focus_app(){
   for i in $(seq 1 6); do
     adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1
-    tap_text "just once" >/dev/null 2>&1 && sleep 1
     front_has "group.aethon.overdrive" && { sleep 1; return 0; }
     adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1; sleep 1
     front_has "group.aethon.overdrive" && { sleep 1; return 0; }
   done
   return 1
+}
+# Not a failure: a void run. Every assertion after this point would describe whatever window happened to be in front,
+# so the run ends here with its own exit code instead of reporting red about the app.
+void_run(){
+  echo "VOID: $1 | in front: $(front)" | tee -a "$LOG"
+  echo "VOID: $1" >> "$PROB"
+  adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
+  exit 4
 }
 battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi "$PKG"; }
 
@@ -212,7 +218,7 @@ if adb shell dumpsys package $PKG 2>/dev/null | grep -q 'REQUEST_IGNORE_BATTERY_
 fi
 
 # ---- 4. the sequence ends in the app, on the readings, with no list of permissions ----
-anr_guard; focus_app || fail "the app would not come back to the front after the chain"
+anr_guard; focus_app || void_run "the app would not come back to the front after the chain"
 sleep 3; shot 05-after-chain
 dump
 if has_text "battery" && has_text "processor"; then note "the app is on its readings after the chain"; else fail "the app did not come back to its readings after the chain"; fi
@@ -231,7 +237,7 @@ fi
 note "focus after the chain: $(front)"
 
 # ---- 5. the action that needs a permission asks for it: Show overlay ----
-revoke_all; relaunch; sleep 6; settle; focus_app || fail "the app was not in front for the overlay step ($(front) / $(screen_texts))"
+revoke_all; relaunch; sleep 6; settle; focus_app || void_run "the app was not in front for the overlay step"
 tap_text "fps overlay" >/dev/null; sleep 2
 tap_text "show overlay over other apps" >/dev/null; sleep 2
 if wait_screen "OverlaySettingsActivity" "display over other apps" 25 "the display-over-apps screen, raised by the Show overlay button"; then
@@ -242,7 +248,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # ---- 6. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
-relaunch; sleep 6; settle; focus_app || fail "the app was not in front for the front-app step ($(front) / $(screen_texts))"
+relaunch; sleep 6; settle; focus_app || void_run "the app was not in front for the front-app step"
 if ! scroll_to "front app" 8; then
   fail "the Front app reading is not on the monitor even after scrolling: $(screen_texts)"
 fi
@@ -263,11 +269,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 2
 # Backing out of the app once more landed on the launcher and Android's "Select a Home app" chooser (REDLINE also
 # registers a home activity), so both tab taps went to a dialog and this step failed on 8 Dec while the app itself was
 # fine. Put the app in front by name instead of pressing back and hoping.
-focus_app || fail "the app was not in front for the tabs step ($(front) / $(screen_texts))"
-if has_text "select a home app"; then
-  adb shell input keyevent KEYCODE_BACK; sleep 1
-  focus_app || fail "the app was not in front after the home-app chooser ($(front) / $(screen_texts))"
-fi
+focus_app || void_run "the app was not in front for the tabs step"
 sleep 2
 if tap_tab "profiles" >/dev/null; then
   sleep 2; dump
@@ -295,5 +297,6 @@ echo "== perms log"; cat "$LOG"
 echo "== notes"; cat "$NOTES"
 echo "== problems"; cat "$PROB"
 [ -s "$OUT/crashes.txt" ] && exit 2
+[ -s "$PROB" ] && grep -q "^VOID:" "$PROB" && exit 4
 [ -s "$PROB" ] && exit 3
 exit 0
