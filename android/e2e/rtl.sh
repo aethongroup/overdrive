@@ -152,17 +152,37 @@ def at(x, y):
 def reddish(c):
     r, g, b = c
     return r > 120 and g < 90 and b < 90
-# Sampled on the first card's title row rather than at the middle of the content root: the root spans the whole
-# scroll, and its middle can land in the gap between two cards, where there is no edge to find.
+# The bar is five dp of red down the card's own leading edge, which is inset from the screen edge by the card's
+# margin - so a probe at x=4 and x=w-5 finds nothing in either language, and a check that did that would fail an
+# English frame it should have passed. The bar is located instead: on the first card's title row, find the one
+# narrow red run, then say which half of the screen its centre falls in. Sampled on the title row rather than at
+# the middle of the content root, because the root spans the whole scroll and its middle can land in the gap
+# between two cards, where there is no edge to find.
 titles = [r for r in rows if r[4].startswith("//")]
 if titles and bpp:
     y = (titles[0][0] + titles[0][3]) // 2
-    left, right = reddish(at(4, y)), reddish(at(w - 5, y))
-    print(f"{name}: edge bar red at left={left}, right={right} (sampled y={y} of {w}x{h})")
-    if script == "arabic" and not (right and not left):
-        fails.append(f"{name} is Arabic and the edge bar is not on the right edge (left={left}, right={right})")
-    if script == "latin" and not (left and not right):
-        fails.append(f"{name} is English and the edge bar is not on the left edge (left={left}, right={right})")
+    runs = []
+    for x in range(w):
+        if reddish(at(x, y)):
+            if runs and x == runs[-1][1] + 1:
+                runs[-1][1] = x
+            else:
+                runs.append([x, x])
+    # A bar, not a stray pixel: it has to be narrow and it has to still be red twenty pixels up and down.
+    bars = [r for r in runs
+            if 2 <= r[1] - r[0] + 1 <= 40
+            and y - 20 >= 0 and reddish(at(r[0], y - 20))
+            and y + 20 < h and reddish(at(r[0], y + 20))]
+    if len(bars) != 1:
+        fails.append(f"{name}: expected one red edge bar on the card title row, found {len(bars)}; red runs were {runs[:6]}")
+    else:
+        a, b = bars[0]
+        centre = (a + b) / 2
+        side = "right" if centre > w / 2 else "left"
+        want = "right" if script == "arabic" else "left"
+        print(f"{name}: edge bar x=[{a},{b}] of {w} (centre {centre:.0f}), {min(a, w - 1 - b)}px in from its edge -> {side} side; sampled y={y} of {w}x{h}")
+        if side != want:
+            fails.append(f"{name} is {script} and the edge bar is on the {side} side (x=[{a},{b}] of {w})")
 else:
     fails.append("no card title or no raw pixels, so the edge bar cannot be located")
 
@@ -177,7 +197,7 @@ if fails:
     for f in fails:
         print("::error::" + f)
     raise SystemExit(1)
-print(f"PASS {name}: layout reads the right way, edge bar on the right side, nothing clipped")
+print(f"PASS {name}: layout reads the right way, edge bar on the leading side, nothing clipped")
 PY
   say "captured $name.png ($(wc -c < "$OUT/$name.png") bytes)"
 }
