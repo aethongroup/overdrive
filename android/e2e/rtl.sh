@@ -81,31 +81,44 @@ PY
 # The picker lists every pack the app carries, so the name being looked for can sit below the fold: opened in
 # Arabic it starts at the selected language, and English is a long way down. Dump, look, scroll, look again.
 tap_text_exact() {
-  local want="$1" tries=0 xy size w h
-  while [ "$tries" -lt 6 ]; do
+  local want="$1" tries=0 box
+  while [ "$tries" -lt 8 ]; do
   dump_ui /tmp/ui-rtl.xml
-  xy=$(python3 - "$want" <<'PY'
+  # The list is a dialog, so it is neither the whole screen nor where a swipe would naturally start: a swipe at a
+  # fraction of the screen height can land on the dimmed page behind it and scroll nothing. The scroll node's own
+  # bounds are in the dump, so the swipe happens inside the list that has to move.
+  box=$(python3 - "$want" <<'PY'
 import re,sys,xml.etree.ElementTree as ET
 want=sys.argv[1]
-for n in ET.parse('/tmp/ui-rtl.xml').iter('node'):
+tree=ET.parse('/tmp/ui-rtl.xml')
+def b(n):
+    v=[int(x) for x in re.findall(r'\d+', n.get('bounds') or '')]
+    return v if len(v)==4 else None
+for n in tree.iter('node'):
     if (n.get('text') or '').strip()==want:
-        b=[int(v) for v in re.findall(r'\d+', n.get('bounds') or '')]
-        if len(b)==4:
-            print((b[0]+b[2])//2,(b[1]+b[3])//2); break
+        r=b(n)
+        if r: print('TAP %d %d' % ((r[0]+r[2])//2, (r[1]+r[3])//2)); break
+else:
+    best=None
+    for n in tree.iter('node'):
+        r=b(n)
+        if not r: continue
+        cls=n.get('class') or ''
+        if n.get('scrollable')=='true' or 'ListView' in cls or 'RecyclerView' in cls:
+            if best is None or (r[3]-r[1]) > (best[3]-best[1]): best=r
+    if best:
+        print('SWIPE %d %d %d %d' % ((best[0]+best[2])//2, best[1]+(best[3]-best[1])*3//4, (best[0]+best[2])//2, best[1]+(best[3]-best[1])//4))
 PY
 )
-  read -r x y <<< "${xy:-}"
-  if [ -n "${x:-}" ]; then
-    adb shell input tap "$x" "$y" >/dev/null 2>&1
-    return 0
-  fi
-  size=$(adb shell wm size 2>/dev/null | tr -d '\r' | awk -F': ' '{print $2}' | tail -1)
-  w=${size%x*}; h=${size#*x}
-  case "$w$h" in ''|*[!0-9]*) w=1080; h=2400;; esac
-  adb shell input swipe $((w / 2)) $((h * 7 / 10)) $((w / 2)) $((h * 3 / 10)) 200 >/dev/null 2>&1
+  case "${box:-}" in
+    TAP*) read -r _ x y <<< "$box"; adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0;;
+    SWIPE*) read -r _ x1 y1 x2 y2 <<< "$box"; adb shell input swipe "$x1" "$y1" "$x2" "$y2" 300 >/dev/null 2>&1;;
+    *) echo "::warning::nothing scrollable and no '$want' on the screen"; adb shell input swipe 540 1600 540 800 300 >/dev/null 2>&1;;
+  esac
   sleep 1
   tries=$((tries + 1))
   done
+  echo "::error::$want is not in the list after $tries dumps and swipes"
   return 1
 }
 
