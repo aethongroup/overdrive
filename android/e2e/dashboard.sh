@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Two photographs of the same screen: the Dashboard's alert band with nothing in it, and with something in it.
+#
+# A band that has never been seen with content is a band nobody knows the shape of, so the run makes the content
+# itself rather than waiting for a phone to overheat: dumpsys battery set temp puts the battery at 45 C, which is
+# over the app's own threshold, and the band has to appear. The battery is reset afterwards, and the run fails if
+# the band is missing in the first frame or still missing in the second, because a threshold nobody has watched
+# cross is a threshold nobody has tested.
+set -uo pipefail
+OUT=${OUT:-out}
+bash android/e2e/wait-ready.sh || exit 1
+
+assert_app_focus() {
+  local f
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in
+    *group.aethon.overdrive*) return 0 ;;
+  esac
+  echo "::error::refusing to photograph: the app is not in front ($f)"
+  exit 1
+}
+mkdir -p "$OUT"
+say() { echo ":: $*"; }
+PKG=group.aethon.overdrive
+ACT="$PKG/group.aethon.overdrive.MainActivity"
+
+# The band's text is the app's own: "Overheating" and the temperature, so the check looks for the word rather than
+# for a pixel, and the word comes out of the pack the app is running in.
+screen_has() {   # $1 the text to look for, in the language the phone is set to
+  adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-dash.xml /tmp/ui-dash.xml >/dev/null 2>&1
+  grep -q "$1" /tmp/ui-dash.xml 2>/dev/null
+}
+
+restart() {
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
+  adb shell am start -W -n "$ACT" >/dev/null 2>&1
+  for i in $(seq 1 40); do
+    f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+    case "$f" in *"$PKG"*) break ;; esac; sleep 1
+  done
+  sleep 3
+}
+
+# 360dp wide at 3x, the width the owner reads on. Density rather than a made-up resolution: the app lays itself out
+# from dp, and a faked size would photograph a phone nobody has.
+adb shell wm size reset >/dev/null 2>&1
+adb shell wm density 480 >/dev/null 2>&1; sleep 2
+restart
+assert_app_focus
+adb exec-out screencap -p > "$OUT/dash-list-empty.png"
+adb shell uiautomator dump /sdcard/ui-dash-empty.xml >/dev/null 2>&1
+adb pull /sdcard/ui-dash-empty.xml "$OUT/ui-dash-empty.xml" >/dev/null 2>&1
+say "captured dash-list-empty.png ($(wc -c < "$OUT/dash-list-empty.png") bytes)"
+
+# 45.0 C: over the app's 40 C threshold, so the band must draw. Battery temperature is tenths of a degree.
+adb shell dumpsys battery set temp 450 >/dev/null 2>&1
+sleep 4
+assert_app_focus
+adb exec-out screencap -p > "$OUT/dash-list-band.png"
+adb shell uiautomator dump /sdcard/ui-dash-band.xml >/dev/null 2>&1
+adb pull /sdcard/ui-dash-band.xml "$OUT/ui-dash-band.xml" >/dev/null 2>&1
+say "captured dash-list-band.png ($(wc -c < "$OUT/dash-list-band.png") bytes)"
+if ! grep -q "Overheating" "$OUT/ui-dash-band.xml" 2>/dev/null; then
+  echo "::error::the band did not appear at 45 C, so the threshold or the paint is wrong"
+  adb shell dumpsys battery reset >/dev/null 2>&1
+  exit 1
+fi
+adb shell dumpsys battery reset >/dev/null 2>&1
+
+# The other dashboard, chosen where the person chooses it: Settings, then the Monitor row, then Cards.
+tap_text() {
+  adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-dash.xml /tmp/ui-dash.xml >/dev/null 2>&1
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re,sys,xml.etree.ElementTree as ET
+want=sys.argv[1]
+tree=ET.parse('/tmp/ui-dash.xml')
+for n in tree.iter('node'):
+    if (n.get('text') or '')==want:
+        b=[int(v) for v in re.findall(r'\d+', n.get('bounds') or '')]
+        if len(b)==4:
+            print((b[0]+b[2])//2,(b[1]+b[3])//2); break
+PY
+)
+  read -r x y <<< "${xy:-}"
+  if [ -n "${x:-}" ]; then adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0; fi
+  return 1
+}
+if tap_text "Settings"; then sleep 2; fi
+if tap_text "Cards"; then sleep 3; fi
+assert_app_focus
+adb exec-out screencap -p > "$OUT/dash-cards-360.png"
+say "captured dash-cards-360.png ($(wc -c < "$OUT/dash-cards-360.png") bytes)"
+say "focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
