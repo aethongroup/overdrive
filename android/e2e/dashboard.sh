@@ -167,28 +167,33 @@ parent = {}
 for p in tree.iter():
     for c in p:
         parent[c] = p
-def inside_bar(n):
+def under(n, root):
     while n is not None:
-        if (n.get("resource-id") or "").endswith(":id/tab_set"):
+        if n is root:
             return True
         n = parent.get(n)
     return False
-bar = next((box(n) for n in tree.iter("node") if (n.get("resource-id") or "").endswith(":id/tab_set")), None)
-if bar is None:
-    print("::error::the bottom bar is not in the dump, so the check has nothing to measure against")
+# The bar is every tab item, and its top edge is the highest of them. The rows are what is inside the cards stack:
+# asking about every text on the screen counted the bar's own five labels as content, which is how this check failed
+# a good build on 48353760734 with "the last row ends at 2236 (Monitor)".
+tabs = [box(n) for n in tree.iter("node") if re.search(r":id/tab_", (n.get("resource-id") or ""))]
+root = next((n for n in tree.iter("node") if (n.get("resource-id") or "").endswith(":id/dash_cards_root")), None)
+if not tabs or root is None:
+    print("::error::no bottom bar or no cards stack in the dump, so this check has nothing to measure")
     raise SystemExit(1)
+bar_top = min(b[1] for b in tabs if b)
 deepest, where = -1, ""
 for n in tree.iter("node"):
-    if inside_bar(n) or not (n.get("text") or "").strip():
+    if not under(n, root) or not (n.get("text") or "").strip():
         continue
     b = box(n)
     if b and b[3] > deepest:
         deepest, where = b[3], n.get("text").strip()
-print(f"bar top y={bar[1]}, lowest row text bottom y={deepest} ({where!r})")
-if deepest > bar[1]:
-    print(f"::error::the last row ends at y={deepest}, behind the bar at y={bar[1]}: the scroll does not reserve the bar's height")
+print(f"bar top y={bar_top}, lowest row inside the cards stack ends at y={deepest} ({where!r})")
+if deepest > bar_top:
+    print(f"::error::the last row ends at y={deepest}, behind the bar at y={bar_top}: the scroll does not reserve the bar's height")
     raise SystemExit(1)
-print("PASS: the last row sits clear above the floating bar")
+print(f"PASS: the last row clears the bar by {bar_top - deepest}px")
 PY
 say "captured dash-cards-bottom.png ($(wc -c < "$OUT/dash-cards-bottom.png") bytes)"
 
