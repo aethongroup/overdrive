@@ -1,0 +1,8 @@
+{
+ "note": "Files that may hold their own colours, with the reason. Printed on every run so the list cannot quietly become the whole check.",
+ "files": [
+  {"file": "Styles.kt", "reason": "the floating overlay's skins: each style is its own colours by design, and a skin that followed the app theme would not be a skin"},
+  {"file": "OpenView.kt", "reason": "draws the overlay itself, in the colours of the chosen skin"},
+  {"file": "Icons.kt", "reason": "the default tint of a drawn icon before the tab sets it; not a surface colour"}
+ ]
+}

@@ -32,6 +32,10 @@ object Th {
     /** Text on an "ok" button: pale green on a dark card, deep green on a white one. */
     var okText = Color.parseColor("#C8F5D4"); private set
 
+    /** The gauge's orange-to-red fill. It is the accent scale, not a surface, which is why it is a function here rather
+     *  than a literal in the view: the view may not hold colours, and a check enforces that. */
+    fun gaugeColor(t: Float): Int = Color.rgb(255, (138 - 79 * t).toInt(), (31 + 17 * t).toInt())
+
     /** "system" follows the phone, "light" and "dark" are the person's own answer. */
     fun mode(ctx: Context): String = ctx.getSharedPreferences("od", Context.MODE_PRIVATE).getString("theme", "system") ?: "system"
 

@@ -29,7 +29,13 @@ adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
 adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb logcat -c
-shot(){ assert_app_focus; adb exec-out screencap -p > $OUT/$1.png; }
+# Every frame carries its own record: what had the focus when it was taken, and how many swipes the script had made by
+# then. Two "defects" on 9 Dec were the photograph rather than the app - a card that had scrolled off the top was read
+# as a missing card, and two frames of the same scroll were read as top and bottom - so the frame and the state it was
+# taken in are written down together from now on.
+SWIPES=0
+stamp(){ echo "$1 focus=[$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')] swipes=$SWIPES" >> "$OUT/frames.txt"; }
+shot(){ assert_app_focus; adb exec-out screencap -p > $OUT/$1.png; stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
 import sys,re,xml.etree.ElementTree as ET
@@ -68,8 +74,8 @@ sleep 2; shot 01-main-top
 echo "== dump of readings" ; dump; python3 -c "
 import xml.etree.ElementTree as ET
 print([n.get('text') for n in ET.parse('$OUT/ui.xml').iter('node') if n.get('text')])" | tee $OUT/texts-top.txt
-adb shell input swipe 540 1800 540 500 400; sleep 1; shot 02-main-scrolled
-adb shell input swipe 540 1800 540 300 400; sleep 1; shot 03-main-bottom
+SWIPES=$((SWIPES+1)); adb shell input swipe 540 1800 540 500 400; sleep 1; shot 02-main-scrolled
+SWIPES=$((SWIPES+1)); adb shell input swipe 540 1800 540 300 400; sleep 1; shot 03-main-bottom
 # style + refresh buttons
 UI=$OUT/ui.xml
 seek "Overlay style"; tap_text "Overlay style"; sleep 1; shot 04-style-next

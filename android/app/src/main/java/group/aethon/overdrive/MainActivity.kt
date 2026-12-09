@@ -50,7 +50,7 @@ class GaugeView(ctx: Context) : View(ctx) {
         val on = Math.round(frac * n)
         for (i in 0 until n) {
             val t = i / (n - 1f)
-            p.color = if (i < on) Color.rgb(255, (138 - 79 * t).toInt(), (31 + 17 * t).toInt()) else Th.track
+            p.color = if (i < on) Th.gaugeColor(t) else Th.track
             val x = i * (bw + gap); c.drawRect(x, 0f, x + bw, height.toFloat(), p)
         }
     }
