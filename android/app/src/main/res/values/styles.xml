@@ -9,6 +9,12 @@
          app paints it in its first frame, so the hand-over cannot be seen as a step or a second screen. The app
          switches to OdTheme before it draws, so this mark never sits behind the live content. -->
     <style name="SplashTheme" parent="@style/OdTheme">
+        <!-- The launch screen is fullscreen like the app that follows it. Without this the opening frame carried the
+             system status bar (the clock, the battery) and then vanished into an app that hides both bars, which is a
+             seam a person sees: one screen shows the phone's chrome and the next does not. -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@drawable/launch_background</item>
     </style>
 </resources>

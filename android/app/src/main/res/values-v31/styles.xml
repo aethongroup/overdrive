@@ -12,6 +12,12 @@
          The icon is the package's 288 dp canvas with the mark at 0.29 of it: 83 dp of ink on a 390 dp phone, the same
          size the app's own first frame draws. No icon background colour - that would mask and shrink the mark. -->
     <style name="SplashTheme" parent="@style/OdTheme">
+        <!-- The launch screen is fullscreen like the app that follows it. Without this the opening frame carried the
+             system status bar (the clock, the battery) and then vanished into an app that hides both bars, which is a
+             seam a person sees: one screen shows the phone's chrome and the next does not. -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@color/splash_bg</item>
         <item name="android:colorBackground">@color/splash_bg</item>
         <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
