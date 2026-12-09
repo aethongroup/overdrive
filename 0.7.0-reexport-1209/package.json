@@ -1,0 +1,90 @@
+{
+  "name": "overdrive",
+  "productName": "REDLINE",
+  "version": "0.7.0",
+  "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
+  "main": "src/main.js",
+  "author": {
+    "name": "AETHON Technology Group",
+    "email": "aethontechgroup@gmail.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "npm run test:offline && node test/engine.test.js",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never",
+    "dist:mac": "electron-builder --mac dmg --publish never",
+    "test:offline": "node test/engine-offline.test.js && node test/main-smoke.test.js",
+    "test:ui": "python3 test/ui-smoke.py"
+  },
+  "dependencies": {
+    "systeminformation": "^5.23.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "group.aethon.overdrive",
+    "productName": "REDLINE",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "REDLINE-Setup-${version}.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "REDLINE-${version}-mac-${arch}.dmg"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "AETHON Technology Group <aethontechgroup@gmail.com>",
+      "synopsis": "REDLINE by AETHON"
+    },
+    "appImage": {
+      "artifactName": "REDLINE-${version}-linux.AppImage"
+    },
+    "deb": {
+      "artifactName": "REDLINE-${version}-linux.deb"
+    }
+  },
+  "homepage": "https://github.com/aethongroup/overdrive"
+}

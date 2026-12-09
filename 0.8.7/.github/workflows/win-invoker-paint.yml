@@ -1,0 +1,69 @@
+name: Windows asInvoker paint test
+# Builds the same app with requestedExecutionLevel=asInvoker (no UAC prompt, no elevation) and asks one
+# question on the same runner that kills the elevated build: does the GPU process start, and does the window
+# put real pixels on the screen. Nothing is published; this is a measurement.
+on: workflow_dispatch
+jobs:
+  invoker:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Flip the manifest to asInvoker for this build only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.build.win.requestedExecutionLevel='asInvoker';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');console.log('requestedExecutionLevel='+p.build.win.requestedExecutionLevel)"
+      - name: Build the installer
+        run: npm run dist
+      - name: Install, launch, and look at the screen
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/invoker.txt -Encoding utf8 }
+          $setup = Get-ChildItem dist -Filter 'REDLINE-Setup-*.exe' | Select-Object -First 1
+          W "installer: $($setup.Name) $($setup.Length) bytes"
+          $q = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 2
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1)
+          if (-not $exe) { W 'NOT INSTALLED'; exit 1 }
+          W "installed: $($exe.FullName) version=$($exe.VersionInfo.ProductVersion)"
+          # read the manifest string out of the binary: this is the whole point of the run
+          $txt = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe.FullName))
+          W "manifest says: $(if ($txt -match 'requestedExecutionLevel level="asInvoker"') { 'asInvoker' } elseif ($txt -match 'requestedExecutionLevel level="requireAdministrator"') { 'requireAdministrator' } else { 'not found' })"
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe.FullName -PassThru -RedirectStandardOutput out/app-out.txt -RedirectStandardError out/app-err.txt
+          $died = $p.WaitForExit(20000)
+          Start-Sleep -Seconds 12
+          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+          $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          W "launch pid=$($p.Id) diedWithin20s=$died $(if($died){"code=$($p.ExitCode)"}else{''})"
+          W "after 32 s: processes=$(($procs | Measure-Object).Count) windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+          $bmp.Save('out/screen.png', [System.Drawing.Imaging.ImageFormat]::Png)
+          $mid = $bmp.GetPixel([int]($b.Width/2), [int]($b.Height/2))
+          $nonBlack = 0
+          for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $px = $bmp.GetPixel($x,$y); if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ } } }
+          $g.Dispose(); $bmp.Dispose()
+          W "screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack"
+          W '--- startup.log ---'
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") } else { W 'no startup.log' }
+          W "render-mode.json: $(if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw } else { 'absent, so no fallback was needed' })"
+          W '--- stderr tail ---'
+          if (Test-Path out/app-err.txt) { W (Get-Content out/app-err.txt -Tail 8) }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-invoker, path: out }

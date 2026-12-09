@@ -1,0 +1,157 @@
+name: Windows helper - build the caller check and plant a failure
+# Builds the native caller check for the app's Electron, then runs the helper and proves four things by
+# connecting to it: the app's own image is allowed, a different image is refused and logged, an unknown
+# operation is refused, and the helper refuses to start at all when the caller check cannot load.
+on: workflow_dispatch
+jobs:
+  helper:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the caller check against the app's Electron
+        shell: pwsh
+        run: |
+          # Keep the whole build log: the compiler's own words are the only thing that says why a build failed.
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          npm i --no-save @electron/rebuild *>&1 | Tee-Object -FilePath out/build.log | Out-Null
+          npx --no-install electron-rebuild -f -w callerid *>&1 | Tee-Object -FilePath out/build.log -Append | Out-Null
+          $rc = $LASTEXITCODE
+          $node = Get-ChildItem node_modules/callerid -Recurse -Filter 'callerid.node' -ErrorAction SilentlyContinue
+          if ($rc -ne 0 -or -not $node) {
+            Get-Content out/build.log | Select-Object -Last 80 | Write-Host
+            throw 'the native caller check did not build; a release must fail here, not ship without it'
+          }
+          "built: $($node.FullName)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Prove the addon-owned pipe carries a client's bytes both ways
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          # Two measurements already ruled out handing Node the handle (raw, and converted with _open_osfhandle):
+          # both answered "Unsupported fd type: UNKNOWN". So the addon owns the pipe. This proves that it moves bytes
+          # from an ordinary Node client and answers it.
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $server = Start-Process -FilePath $electron -ArgumentList 'test/win/probe-server.js' -PassThru -RedirectStandardOutput out/probe-server.txt -RedirectStandardError out/probe-server-err.txt
+          Start-Sleep -Seconds 2
+          $clientOut = (& $electron 'test/win/probe-client.js' 2>&1 | Out-String).Trim()
+          Start-Sleep -Seconds 2
+          $server | ForEach-Object { try { $_.Kill() } catch {} }
+          $serverOut = if (Test-Path out/probe-server.txt) { (Get-Content out/probe-server.txt -Raw).Trim() } else { '' }
+          "client: $clientOut" | Out-File -FilePath out/probe.txt -Encoding utf8
+          "server: $serverOut" | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+          Get-Content out/probe.txt
+          if ($clientOut -match 'CLIENT-GOT pong' -and $serverOut -match 'SERVER-GOT ping') {
+            'PROBE PASSED: the addon-owned pipe carried a client ping and answered with pong' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+            exit 0
+          }
+          'PROBE FAILED: the addon-owned pipe carried nothing; the design does not work yet' | Out-File -FilePath out/probe.txt -Append -Encoding utf8
+          exit 1
+      - name: Run the helper and plant a failure
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/helper.txt -Encoding utf8 }
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $dir = Join-Path $env:PROGRAMDATA 'REDLINE'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          # the allowed caller is the app's own binary; the refused one is a different image entirely
+          @{ appPath = $electron } | ConvertTo-Json | Set-Content (Join-Path $dir 'helper.json') -Encoding utf8
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $helper = Start-Process -FilePath $electron -ArgumentList 'src/helper/helper.js' -PassThru -RedirectStandardOutput out/helper-out.txt -RedirectStandardError out/helper-err.txt
+          Start-Sleep -Seconds 3
+          W "helper running: $(-not $helper.HasExited) pid=$($helper.Id)"
+          function Ask($exe, $payload) {
+            # Print whatever came back even if this client's own write is the thing that failed: a refusal the
+            # helper wrote can arrive in the same breath as a broken pipe on our side.
+            $code = "const net=require('net');let got='',done=false;const s=net.connect('\\\\.\\pipe\\redline-helper');const fin=(t)=>{if(done)return;done=true;process.stdout.write(got?got.trim():t);process.exit(0)};s.on('connect',()=>s.write(JSON.stringify($payload)+'\n'));s.on('data',d=>{got+=String(d)});s.on('error',e=>{setTimeout(()=>fin('NO-RESPONSE after '+e.message),250)});s.on('close',()=>setTimeout(()=>fin('NO-RESPONSE'),50));setTimeout(()=>fin('TIMEOUT'),8000);"
+            $out = & $exe -e $code 2>&1 | Out-String
+            return $out.Trim()
+          }
+          # 1. the app's own image: allowed past the caller check (and then refused for lack of a GPU, which is fine)
+          $a = Ask $electron '{"op":"setPowerLimit","watts":100}'
+          W "allowed image, setPowerLimit: $a"
+          # 2. a different image: must be refused by the caller check
+          $nodeExe = (Get-Command node).Source
+          $b = Ask $nodeExe '{"op":"setPowerLimit","watts":100}'
+          W "different image, setPowerLimit: $b"
+          # 3. an operation that is not one of the two: must be refused
+          $c = Ask $electron '{"op":"setClockLock","mhz":1500}'
+          W "allowed image, setClockLock (one of the two): $c"
+          $d = Ask $electron '{"op":"runArbitraryCommand","cmd":"whoami"}'
+          W "allowed image, third operation: $d"
+          $helperLog = if (Test-Path (Join-Path $dir 'helper.log')) { Get-Content (Join-Path $dir 'helper.log') } else { @() }
+          W '--- helper log ---'
+          W $helperLog
+          $helper | ForEach-Object { try { $_.Kill() } catch {} }
+          # 4. fail closed: with the caller check removed the helper must refuse to start
+          Move-Item 'node_modules/callerid/build' 'node_modules/callerid/build-moved' -ErrorAction SilentlyContinue
+          $h2 = Start-Process -FilePath $electron -ArgumentList 'src/helper/helper.js' -PassThru -Wait -RedirectStandardError out/failclosed.txt
+          W "helper without its caller check: exit code $($h2.ExitCode) (3 = refused to start)"
+          W "reason: $((Get-Content out/failclosed.txt -ErrorAction SilentlyContinue) -join ' ')"
+          $pass = $true
+          if ($a -match 'caller is not the installed app') { W 'FAIL: the app image was refused'; $pass = $false }
+          if ($b -notmatch 'caller is not the installed app') { W 'FAIL: a different image was not refused'; $pass = $false }
+          if ($d -notmatch 'unknown operation') { W 'FAIL: a third operation was not refused'; $pass = $false }
+          if (($helperLog | Select-String -SimpleMatch 'caller-is-not-the-app' | Measure-Object).Count -lt 1) { W 'FAIL: the refusal was not logged'; $pass = $false }
+          if ($h2.ExitCode -ne 3) { W 'FAIL: the helper started without its caller check'; $pass = $false }
+          # Put the module back: this step is not allowed to leave the tree broken for the steps after it.
+          Move-Item 'node_modules/callerid/build-moved' 'node_modules/callerid/build' -ErrorAction SilentlyContinue
+          W "caller check restored: $(Test-Path 'node_modules/callerid/build/Release/callerid.node')" 
+          if (-not $pass) { exit 1 }
+          W 'PASS: the caller check allows the app image, refuses and logs everything else, and the helper fails closed'
+          exit 0
+      - name: The app's own client asks the helper and names what it finds
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          # This runs the product's own entry point and the product's own client module, not a stand-in: the same
+          # flag the scheduled task will use, the same bounded waits, the same named states.
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $electron = (Resolve-Path 'node_modules/electron/dist/electron.exe').Path
+          $dir = Join-Path $env:PROGRAMDATA 'REDLINE'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          @{ appPath = $electron } | ConvertTo-Json | Set-Content (Join-Path $dir 'helper.json') -Encoding utf8
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/client.txt -Encoding utf8 }
+
+          # 1. nothing running and no task: the client must say which piece is missing, not wait.
+          $none = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "no helper, no task: $none"
+
+          # 2. the app entry point started with the flag the task will use: no window, and it serves.
+          $helper = Start-Process -FilePath $electron -ArgumentList '.', '--redline-helper' -PassThru -RedirectStandardOutput out/app-helper-out.txt -RedirectStandardError out/app-helper-err.txt
+          Start-Sleep -Seconds 4
+          $title = (Get-Process -Id $helper.Id -ErrorAction SilentlyContinue).MainWindowTitle
+          W "helper from the app entry: alive=$(-not $helper.HasExited) pid=$($helper.Id) windowTitle='$title'"
+          $power = (& $electron -e "require('./src/helperClient').setPowerLimit(100).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "power limit through the helper: $power"
+          $lock = (& $electron -e "require('./src/helperClient').setClockLock([1500,1800]).then(r=>{process.stdout.write(JSON.stringify(r));process.exit(0)})" 2>&1 | Out-String).Trim()
+          W "clock range through the helper: $lock"
+          $helper | ForEach-Object { try { $_.Kill() } catch {} }
+          $helperLog = if (Test-Path (Join-Path $dir 'helper.log')) { Get-Content (Join-Path $dir 'helper.log') } else { @() }
+          W '--- helper log ---'
+          W ($helperLog | Select-Object -Last 6)
+
+          $pass = $true
+          if ($none -notmatch '"state":"helper-missing"') { W 'FAIL: a missing helper was not named as missing'; $pass = $false }
+          if ($title) { W 'FAIL: the helper entry point opened a window'; $pass = $false }
+          if ($power -notmatch '"state":"no-driver"') { W 'FAIL: the power limit did not reach the helper driver path'; $pass = $false }
+          if ($lock -notmatch '"state":"no-driver"') { W 'FAIL: the clock range did not reach the helper driver path'; $pass = $false }
+          if (($helperLog | Select-String -SimpleMatch 'setClockLock' | Measure-Object).Count -lt 1) { W 'FAIL: the clock range never reached the helper log'; $pass = $false }
+          if (-not $pass) { exit 1 }
+          W 'PASS: the app names a missing helper, starts the real entry point without a window, and both controls reach the helper'
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-helper, path: out }

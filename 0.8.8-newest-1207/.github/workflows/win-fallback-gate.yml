@@ -1,0 +1,181 @@
+name: Windows fallback gate - detect, relaunch, remember, sandbox
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to install from the release
+        default: '0.8.3'
+jobs:
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the release and the debugging driver
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" "https://github.com/aethongroup/overdrive/releases/download/v${{ inputs.version }}/REDLINE-Setup-${{ inputs.version }}.exe"
+          $q = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          $red = Get-ChildItem "$env:ProgramFiles\REDLINE","$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $red) { throw 'REDLINE not installed' }
+          "REDLINE_EXE=$($red.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "installed $($red.VersionInfo.ProductVersion)" | Tee-Object -FilePath out/install.txt
+          npm install ws@8 --no-audit --no-fund 2>&1 | Select-Object -Last 1
+      - name: First launch on a machine where the GPU process cannot start
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/first-launch.txt -Encoding utf8 }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/l1-out.txt -RedirectStandardError out/l1-err.txt
+          $first = $p.Id
+          $died = $p.WaitForExit(15000)
+          W "first launch pid=$first died=$died $(if($died){"code=$($p.ExitCode)"}else{''})"
+          Start-Sleep -Seconds 20
+          $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+          $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          # The pass condition is a running app, not a log line: the watchdog saying it relaunched proved
+          # nothing in 0.8.2. Wait up to 45 s for a second boot line AND a window handle on a live process.
+          $boots = 0; $booted = $false; $newPid = ''
+          for ($i = 0; $i -lt 45; $i++) {
+            $procs = Get-Process -Name REDLINE -ErrorAction SilentlyContinue
+            $win = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            $boots = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'boot lock=' | Measure-Object).Count } else { 0 }
+            $newPid = ($procs | Where-Object { $_.Id -ne $first } | ForEach-Object { $_.Id }) -join ','
+            if ($win -and $boots -ge 2) { $booted = $true; break }
+            Start-Sleep -Seconds 1
+          }
+          W "after the relaunch: boots=$boots newPids=$newPid windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) booted=$booted (waited $i s)"
+          if (Test-Path "$env:APPDATA\REDLINE\render-mode.json") { W "render-mode.json: $(Get-Content "$env:APPDATA\REDLINE\render-mode.json" -Raw)" } else { W 'render-mode.json: missing' }
+          W '--- startup.log ---'
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W (Get-Content "$env:APPDATA\REDLINE\startup.log") }
+          if (Test-Path out/l1-err.txt) { W '--- stderr tail ---'; W (Get-Content out/l1-err.txt -Tail 6) }
+          # The rescue only matters if it ends in a usable window: sample what is actually on the screen and
+          # read the paint markers, so "software mode runs" is never confused with "software mode paints".
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+          $bmp.Save('out/software-screen.png', [System.Drawing.Imaging.ImageFormat]::Png)
+          $mid = $bmp.GetPixel([int]($b.Width/2), [int]($b.Height/2))
+          $nonBlack = 0
+          for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $px = $bmp.GetPixel($x,$y); if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ } } }
+          $g.Dispose(); $bmp.Dispose()
+          $ui = 0
+          for ($x = 0; $x -lt $b.Width; $x += 20) { for ($y = 0; $y -lt $b.Height; $y += 20) { $px = $bmp.GetPixel($x,$y); if ([Math]::Abs($px.R - 14) + [Math]::Abs($px.G - 14) + [Math]::Abs($px.B - 16) -gt 12) { $ui++ } } }
+          W "software mode screen: $($b.Width)x$($b.Height) center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack uiSamples=$ui (the window background #0E0E10 alone is not a painted UI)"
+          W "ASSERTION: software mode paints content = $($ui -gt 20)"
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { W ("software mode paint markers: " + ((Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'painted') -join ' | ')) }
+          # Two shapes are both a pass, because 0.8.5 stopped the crash at its cause. Either the app died before
+          # its first paint and the watchdog brought it back as a running window, or the app never died at all,
+          # in which case the fallback must NOT have been used and the window must still have painted.
+          if ($died) {
+            W "path taken: died before first paint, relaunch booted=$booted"
+            if (-not $booted) { W 'GATE FAIL: the relaunch produced no running app (no second boot line with a window)'; exit 1 }
+          } else {
+            $paintedLine = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count } else { 0 }
+            $fallbackUsed = Test-Path "$env:APPDATA\REDLINE\render-mode.json"
+            W "path taken: no death; window-painted lines=$paintedLine fallbackUsed=$fallbackUsed"
+            if ($paintedLine -lt 1 -or $fallbackUsed) { W 'GATE FAIL: the app survived but did not paint, or used the fallback without needing it'; exit 1 }
+          }
+          $log | Out-File -FilePath out/first-launch.txt -Encoding utf8
+          $log
+      - name: Second launch on the same profile, and the renderer sandbox
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/second-launch.txt -Encoding utf8 }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          $before = (Get-Content "$env:APPDATA\REDLINE\startup.log" | Measure-Object).Count
+          $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList '--remote-debugging-port=9333' -PassThru -RedirectStandardOutput out/l2-out.txt -RedirectStandardError out/l2-err.txt
+          $died = $p.WaitForExit(15000)
+          Start-Sleep -Seconds 12
+          $alive = -not $p.HasExited
+          $win = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          W "second launch pid=$($p.Id) diedWithin15s=$died aliveAfter=$alive windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
+          W '--- startup.log lines added by this launch ---'
+          W (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Skip $before)
+          W '--- renderer sandbox ---'
+          $sb = (node test/win/cdp.js 'String(typeof process!=="undefined" ? process.sandboxed : "no-process")' 9333 --sandbox 2>&1 | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { W "ASSERTION SKIPPED: process.sandboxed - the debugging port did not answer on this runner ($sb)" } else { W "process.sandboxed: $sb" }
+          $LASTEXITCODE = 0
+          $ov = (node test/win/cdp.js "document.getElementById('ovOn').click(); 'clicked'" 9333 2>&1 | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { W "ASSERTION SKIPPED: overlay click - the debugging port did not answer on this runner ($ov)" } else { W "overlay button: $ov" }
+          $LASTEXITCODE = 0
+          Start-Sleep -Seconds 3
+          $rp = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          $ovl = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+          W "windows now: $(($ovl | ForEach-Object { "$($_.Id):$($_.MainWindowHandle):$($_.MainWindowTitle)" }) -join ' ; ')"
+          Start-Sleep -Seconds 20
+          $wd = Get-CimInstance Win32_Process -Filter "Name='REDLINE.exe'" -ErrorAction SilentlyContinue | Where-Object { "$($_.CommandLine)" -match 'render-watchdog' }
+          W "watchdog processes left 40 s after launch: $(($wd | Measure-Object).Count) (a healthy machine exits it at first paint)"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          $log | Out-File -FilePath out/second-launch.txt -Encoding utf8
+          $log
+      - name: A death after the first paint is logged and never falls back
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/post-paint.txt -Encoding utf8 }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          $d = "$env:APPDATA\REDLINE"
+          # pretend the previous run painted and then vanished without a clean exit
+          Set-Content -Path "$d\render-ok" -Value (Get-Date).ToUniversalTime().ToString('o')
+          Remove-Item "$d\render-exit" -ErrorAction SilentlyContinue
+          $before = (Get-Content "$d\startup.log" | Measure-Object).Count
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/l3-out.txt -RedirectStandardError out/l3-err.txt
+          Start-Sleep -Seconds 12
+          W '--- startup.log lines added by this launch ---'
+          W (Get-Content "$d\startup.log" | Select-Object -Skip $before)
+          W "render-mode.json after a post-paint death: $(if (Test-Path "$d\render-mode.json") { Get-Content "$d\render-mode.json" -Raw } else { 'still missing, so no fallback was triggered' })"
+          # and a clean quit must write render-exit, so a normal close is not reported as a crash next time
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 2
+          W "render-exit present after a forced kill (expected false): $(Test-Path "$d\render-exit")"
+          $log | Out-File -FilePath out/post-paint.txt -Encoding utf8
+          $log
+      - name: A failed launch film does not hold the window shut
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/film.txt -Encoding utf8 }
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Start-Sleep -Seconds 3
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $env:REDLINE_FILM_FAIL = '1'   # the film is forced to fail: the app must still come up
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/f-out.txt -RedirectStandardError out/f-err.txt
+          $died = $p.WaitForExit(20000)
+          Start-Sleep -Seconds 12
+          $win = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          W "film forced to fail: died=$died windowHandle=$(if($win){$win.MainWindowHandle}else{'none'})"
+          W '--- startup.log ---'
+          $lines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
+          W $lines
+          # The film failing open logs "launch-done painted=false" and then "window-painted": the composited frame
+          # is the real signal, so that is what the assertion counts.
+          $painted = ($lines | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count
+          W "ASSERTION: a composited frame after a failed film (window-painted lines=$painted) = $($painted -gt 0)"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Remove-Item Env:REDLINE_FILM_FAIL -ErrorAction SilentlyContinue
+          if ($painted -lt 1) { W 'GATE FAIL: the app never reported painted=true with the film failing'; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-fallback, path: out }

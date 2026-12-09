@@ -1,0 +1,57 @@
+name: REDLINE Android 0.6.0 build + publish gate
+on: workflow_dispatch
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Android SDK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.9 }
+      - name: Signing key
+        run: echo "$KS_B64" | base64 -d > $RUNNER_TEMP/overdrive.jks && echo "KEYSTORE_PATH=$RUNNER_TEMP/overdrive.jks" >> $GITHUB_ENV
+        env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+      - name: Build signed release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - name: Verify signing cert matches public 0.5.7 chain
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs $APK | tee cert.txt
+          grep -q 'df32fe6ff93b40003fe7d80d8c7a49a10aa9ed71bb9ad6ad1e614ecaaa82c492' cert.txt
+          $ANDROID_HOME/build-tools/34.0.0/aapt dump badging $APK | head -2
+      - name: Stage APKs
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk redline060.apk
+          sha256sum redline060.apk | tee redline060.sha256
+          curl -sL https://github.com/aethongroup/overdrive/releases/download/android-v0.5.7/OVERDRIVE-0.5.7-android.apk -o od057.apk
+          ls -l redline060.apk od057.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash android/e2e/gate060.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: redline-apk-060-evidence, path: out }
+      - name: Draft release on gate pass
+        if: success()
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          gh release create redline-android-v0.6.0 redline060.apk#REDLINE-Android-0.6.0.apk redline060.sha256#REDLINE-Android-0.6.0.apk.sha256 --repo ${{ github.repository }} --draft --title "REDLINE 0.6.0 for Android" --notes "REDLINE 0.6.0 for Android. Installs as an update over your current OVERDRIVE/REDLINE app; your overlay style and settings are kept. Free. Tested on an Android emulator (API 34): update-over-old with install identity and overlay style kept, fully offline use, real OS permission prompts (notifications granted through the real dialog; display-over-apps, battery and usage access open their real Settings screens), overlay draws over the launcher. Emulator-tested, not on a physical phone."

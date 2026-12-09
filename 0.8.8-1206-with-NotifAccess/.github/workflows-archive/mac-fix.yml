@@ -1,0 +1,39 @@
+name: OVERDRIVE macOS build and attach to v0.5.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - name: Attach dmgs to release v0.5.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -l dist/*.dmg
+          gh release upload v0.5.0 dist/*.dmg --repo ${{ github.repository }} --clobber
+          printf '%s\n' \
+            'Multi-platform release.' \
+            '' \
+            '- Windows installer (.exe)' \
+            '- macOS .dmg (Apple Silicon and Intel)' \
+            '- Linux AppImage and .deb' \
+            '- Android phone monitor (.apk, signed)' \
+            '' \
+            'Limits: unsigned installers; FPS via PresentMon on Windows only; no GPU fan control; Android cannot read CPU/GPU data; Linux/macOS have no FPS. Untested on real hardware. Unavailable values show n/a.' \
+            '' \
+            'Web page: https://overdrive-aethon.pages.dev' \
+            > notes.md
+          gh release edit v0.5.0 --repo ${{ github.repository }} --notes-file notes.md

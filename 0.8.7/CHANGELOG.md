@@ -1,0 +1,111 @@
+# Changelog
+
+## 0.8.7 - the app stops running as administrator, and the film stops holding the window shut
+
+### Changed
+- **REDLINE no longer runs elevated.** The executable is built as `asInvoker`, so the browser process, the
+  renderer and the GPU process all run as the signed-in user. Measured cause of the launch crash on Windows
+  Server and VM images: a fully elevated token cannot host Chromium's sandboxed GPU child, so the GPU process
+  fails to launch and the whole app exits. Power limit and clock lock are the only features that need
+  administrator rights and they will move to a small separate helper in the next version; until then they
+  report that they are unavailable rather than running the whole app elevated.
+- **Nothing here guesses from an adapter name.** A machine that can paint is never pushed into software
+  rendering: measured on the same runner, the elevated build died in the GPU process while the same source
+  built `asInvoker` painted in hardware mode on an adapter called "Microsoft Hyper-V Video". The fallback stays
+  evidence-based - the GPU process died before the first paint - and nothing else.
+
+### Fixed
+- **The launch film can no longer keep the app closed.** The film had a seven second ceiling and the main window
+  waited for it, so on a machine where the film cannot render the app sat on a dark screen. The film now gets
+  1.5 seconds to put a frame on screen and is skipped if it does not, with a three second absolute limit.
+- **Uninstalling actually removes the install folder.** The previous attempt waited a guessed two seconds, and
+  the one after that launched its cleanup through the shell, which does nothing in a silent uninstall with no
+  interactive desktop - so the folder was emptied and then left standing. It now starts the cleanup process
+  directly, leaves the install folder as its working directory before it tries, and retries for half a minute.
+  A process cannot remove the directory it is standing in, which is why an empty folder survived two attempts.
+
+## 0.8.3 - the fallback actually restarts the app
+
+### Fixed
+- **The software-rendering fallback now really restarts the app.** 0.8.2 detected the crash and recorded the decision, but the relaunch ran REDLINE as plain Node: the helper inherited `ELECTRON_RUN_AS_NODE` from its own environment, so the "relaunched" app started and exited without a window. The helper now strips that variable from the child environment. Measured on Windows: the first launch dies before its first paint, a second REDLINE process starts, writes its boot line, and holds a window past 40 seconds.
+- **Uninstalling no longer leaves an empty folder behind in Programs.** The uninstaller deletes from inside its own install directory, so Windows emptied the folder and then refused to remove it. A detached shell now removes it once the uninstaller has exited.
+- Release assets ship a `.sha256` next to every file, plus the combined `SHA256SUMS.txt`.
+
+## 0.8.2 - starting on a machine where the GPU process cannot start
+
+### Fixed
+- **REDLINE no longer dies a second into launch on machines where Chromium's GPU process cannot start.** On some Windows images (Windows Server, virtual machines) that process fails to launch and the whole app exits with no window and no message: stderr says "GPU process isn't usable. Goodbye." and the exit code is 0x80000003. REDLINE now watches its own start from outside the process, and if it dies before anything paints it starts once more in software rendering and remembers that choice, so the next start goes straight to software instead of crashing again. A machine whose GPU process starts normally never enters that path, and `startup.log` records which path ran.
+- The renderer keeps its sandbox in both paths. Only the GPU process's own sandbox is dropped in software mode, because current Chromium still launches a GPU process for software rendering.
+
+### Note
+- On a machine that needs the fallback, REDLINE runs in software rendering: heavier on the CPU, and the overlay can look less smooth. Every other machine behaves exactly as before.
+
+## 0.8.1 - tray
+
+### Added
+- **The window can live in the tray.** Closing the window now hides it instead of quitting, so a monitor someone starts at login keeps running with nothing on screen; Quit in the tray menu ends it, and Show brings the window back. The first time a window is closed, a notification says the app is still running so it does not read as a crash.
+- **Start at login is a tray menu item, off by default.** Nothing is written to anyone's startup list until they tick it. When it is on, the app starts hidden in the tray: signing in does not put a monitor in the middle of the screen. A manual launch always shows the window. Windows and macOS use the system login item with a `--hidden` argument; Linux writes `~/.config/autostart/redline.desktop`.
+- The tray menu speaks the language the window is set to; its three labels are translated into all 97 languages with the product name protected.
+- **A startup trace.** Each launch appends a line per stage to `startup.log` in the app's profile folder (boot, window created, launch film, painted, shown, tray). Capped at 64 KB, and it can never stop the app from starting. It exists so "no window appeared" on a machine can be read from the file instead of guessed at.
+
+### Changed
+- A second launch while REDLINE is already running brings the existing window up, and recreates it if it had been closed to the tray.
+
+## 0.8.0 - DATUM
+
+### Changed
+- **The parent company is DATUM.** Every string a person reads now says DATUM where it used to say AETHON: the publisher name in the Windows installer and in the macOS and Linux packages, the Linux synopsis, and the installer metadata the styled workflow writes. The product is still REDLINE. Nothing else moved: the app id, the Android namespace and application id, the Windows AppUserModelId, the Kotlin package names, the GitHub organisation and the account email are untouched, so this is not a reinstall and the installer's upgrade path is unchanged.
+- A guard now fails the build if a visible string says AETHON again, and it allows exactly those identifiers. Proven by injecting the old name into the publisher field: the guard failed and named the field.
+
+### Fixed
+- **No blank flash when the app or the FPS overlay first appears.** The main window is shown only after its first frame is painted, and the overlay stays hidden and fully transparent until it has the saved theme and a reading to draw, so neither can show the platform's blank window background first. Measured frame by frame on Linux; Windows and macOS not verified.
+- **Translations no longer change things that are code.** Serbian had transliterated the product name into Cyrillic (REDLINE became ЗКС0КЗ) and PresentMon with it; Yiddish wrote the hotkeys in Hebrew letters, so the keys shown could not be pressed; Somali's hotkey line lost two of the four shortcuts; German turned the .exe extension into the word "EXE-Datei", Persian moved the dot and Yiddish transliterated it; the macOS brand was transliterated in 19 download labels. All fixed across the app's 97 language tables and the site's 98. A second guard now fails the build when a translation changes a product or tool name, a version string, a file name, a file extension, an address or a keyboard chord; it scans 19,206 translated values.
+
+## 0.7.2 - fixes
+
+Desktop, web and site. **The Android APK stays at 0.7.1**: the phone launch screen still shows the REDLINE mark on its own, because the wordmark under it could not be made to appear on a real Android video surface in the emulator. Nothing else on Android changed.
+
+
+### Fixed
+- **Profiles with non-Latin names (Arabic, Cyrillic, CJK...)** all got the id `-` and overwrote each other. Ids now keep letters of every script; a name made only of symbols gets a unique id. A profile saved without a name is rejected instead of being stored as "undefined". Profile and game names are HTML-escaped in the UI.
+- **Overlay "Size" setting** only enlarged the window; the content stayed the same size. The content now scales with it, and the overlay body no longer clips the scaled content.
+- **Benchmark:** a failure left the button disabled forever and the temp file on disk. Both fixed; a second run during a run is refused.
+- **PresentMon stopping** (for example no administrator rights) left the app claiming per-game FPS worked. The exit is now detected and the reason shown. The header row is found even when PresentMon prints banner lines first.
+- **Disk speed on Windows** could show a fake `0.0 MB/s`. It now shows real values (WMI) or `n/a`.
+- **GPU power limit:** profiles such as Quiet (70%) and Laptop battery (60%) failed on cards whose minimum is higher; the value is now clamped to the card's range. Reset no longer sends `null`. Clock lock validates its input.
+- CSV logs quote values properly (an app name with a comma no longer shifts the columns).
+- A failing optional sensor (temperature, battery, network) no longer breaks the whole sample.
+- Android: the foreground app disappeared 60 s after the last app switch; the name is now kept until a newer event and looked up once.
+
+### Added
+- Temperature alerts (CPU / GPU limits, one notification per crossing, 5 degree hysteresis, test button), a hot banner and red temperatures in the Monitor tab.
+- Disk activity chart (only when the OS reports disk data).
+- Session log streams to disk every second.
+- Single-instance lock (two copies fought over the PresentMon session).
+- Android: overlay remembers its position, battery warm marker, Arabic strings for all new text on desktop.
+- Offline test suites (`test/engine-offline.test.js`, `test/main-smoke.test.js`, `test/ui-smoke.py`) and a `web` CI job.
+
+### Performance
+- Slow OS queries (`graphics`, `cpuTemperature`: PowerShell/WMI on Windows) are cached adaptively: fast calls stay fresh every second, slow calls are reused for about twice their duration.
+- Settings are cached instead of read from disk every second.
+
+### Security
+- Windows are sandboxed, cannot open new windows or navigate away, and browser permission requests are denied.
+- Only the main window may call the backend (IPC sender check). Settings and auto-profile maps are validated (no prototype keys, unknown profile ids ignored).
+- Website: Content-Security-Policy, GitHub data inserted as text, rate-limit fallback.
+- Android: `allowBackup` off.
+- CI: least-privilege token, `npm ci`, authenticated and verified PresentMon download (hash printed in the log), SHA256SUMS published with releases, no debug-signed release APK.
+
+### Android build
+- `targetSdk` 33 -> 34 with the required foreground-service type (`specialUse`). **Not compiled or run on a device here: test on Android 14 before releasing.**
+- Sensitive permissions (SMS, contacts, all files, install packages...) were left as they are because the Permissions page uses them. Google Play may reject an app that declares them.
+
+### CI cleanup
+- One-off workflows moved to `.github/workflows-archive/` (see its README). `macos-13` is retired.
+- Artifact names OVERDRIVE -> REDLINE (the website matches by file extension, so downloads keep working).
+
+## 0.7.1 - launch film
+
+### Added
+- **Launch film on first open.** The app opens on the REDLINE mark drawing itself and taking one slow breath, with the wordmark under it. One tap anywhere, a key press or the end of the clip closes it. Shown once per device: the flag lives in the profile (`launch.json` on desktop, app preferences on Android, `localStorage` on the web), so installing an update does not bring it back. Reduced motion gets the last frame as a still and closes itself. No film file shipped means no launch screen at all. It is the launch screen only, never the app's own window chrome.
+- The film is the delivered file (`src/media/launch-512.mp4` / `launch-360.mp4`): phone width gets the 360 one, anything wider the 512 one.
