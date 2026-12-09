@@ -32,4 +32,14 @@ Android: `cd android && gradle assembleRelease` (JDK 17, Android SDK 34). Releas
 - `styled-overdrive-061.yml` builds the styled installer from a **pinned commit** (`393e8b7...`). After merging changes, update that SHA or it keeps building the old code.
 - Old one-off workflows live in `.github/workflows-archive/`.
 
+## Website
+`web/` is the site, published to the Cloudflare Pages project `redline-monitor`. From the repository root:
+
+```
+CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9 \
+  npx wrangler@3 pages deploy web --project-name redline-monitor --branch main
+```
+
+`--branch main` makes it a production deployment, which is what moves `redline-monitor.pages.dev`. The account id is an identifier, not a secret; the token is a secret and belongs in the environment, never in this repository. Wrangler is called at 3 because that is what this project has been deployed with, and `wrangler.toml` must not carry an `[assets]` block: `wrangler pages deploy` refuses a Pages configuration that has one.
+
 See `CHANGELOG.md` for what changed.
