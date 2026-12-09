@@ -78,10 +78,13 @@ PY
   adb shell input tap "$x" "$y" >/dev/null 2>&1
 }
 
+# The picker lists every pack the app carries, so the name being looked for can sit below the fold: opened in
+# Arabic it starts at the selected language, and English is a long way down. Dump, look, scroll, look again.
 tap_text_exact() {
+  local want="$1" tries=0 xy size w h
+  while [ "$tries" -lt 6 ]; do
   dump_ui /tmp/ui-rtl.xml
-  local xy
-  xy=$(python3 - "$1" <<'PY'
+  xy=$(python3 - "$want" <<'PY'
 import re,sys,xml.etree.ElementTree as ET
 want=sys.argv[1]
 for n in ET.parse('/tmp/ui-rtl.xml').iter('node'):
@@ -92,8 +95,18 @@ for n in ET.parse('/tmp/ui-rtl.xml').iter('node'):
 PY
 )
   read -r x y <<< "${xy:-}"
-  [ -n "${x:-}" ] || return 1
-  adb shell input tap "$x" "$y" >/dev/null 2>&1
+  if [ -n "${x:-}" ]; then
+    adb shell input tap "$x" "$y" >/dev/null 2>&1
+    return 0
+  fi
+  size=$(adb shell wm size 2>/dev/null | tr -d '\r' | awk -F': ' '{print $2}' | tail -1)
+  w=${size%x*}; h=${size#*x}
+  case "$w$h" in ''|*[!0-9]*) w=1080; h=2400;; esac
+  adb shell input swipe $((w / 2)) $((h * 7 / 10)) $((w / 2)) $((h * 3 / 10)) 200 >/dev/null 2>&1
+  sleep 1
+  tries=$((tries + 1))
+  done
+  return 1
 }
 
 # One frame, its dump, and the two checks. $1 the name, $2 the script the screen is expected in (latin|arabic).
