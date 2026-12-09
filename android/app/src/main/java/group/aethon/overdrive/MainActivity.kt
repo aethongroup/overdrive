@@ -112,8 +112,10 @@ class MainActivity : Activity() {
         for (panel in panels) {
             if (!notedPanels.add(panel)) continue
             val note = TextView(this); note.text = hidden
-            mono(note, 10f, MUTE); note.setPadding(0, dp(8), 0, 0)
-            panel.addView(note)
+            mono(note, 10f, MUTE); note.setPadding(0, dp(6), 0, dp(2))
+            // Above the gauge, directly under the card's title. Under the bar it sat where a value sits and read as
+            // if the gauge itself were the thing Android hides.
+            panel.addView(note, minOf(1, panel.childCount))
         }
     }
 
@@ -141,10 +143,11 @@ class MainActivity : Activity() {
             t.setPadding(0, dp(7), 0, dp(7)); head.addView(t); verdicts[k] = t
         }
         val band = TextView(this); band.visibility = View.GONE; mono(band, 12f, ORANGE, true)
+        band.id = R.id.dash_band
         band.setPadding(0, dp(6), 0, dp(10)); root.addView(band); alertBand = band
         val all = panel()
         val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
-        row.setPadding(0, dp(12), 0, dp(12)); row.isClickable = true
+        row.setPadding(0, dp(12), 0, dp(12)); row.isClickable = true; row.id = R.id.dash_cards
         val label = TextView(this); label.text = tr("Cards").uppercase(); mono(label, 12f, HOT, true)
         row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
         val chevron = TextView(this); chevron.text = "+"; mono(chevron, 14f, MUTE, true)
@@ -624,12 +627,12 @@ class MainActivity : Activity() {
         brand.text = s
         brand.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); brand.textSize = 18f; brand.letterSpacing = 0.14f
         row.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
-        row.addView(chip(langShort()) { pickLanguage() })
+        row.addView(chip(langShort()) { pickLanguage() }.apply { this.id = R.id.chip_language })
         // The theme chip names the mode the app is in, like the language chip beside it names the language it is
         // in. It used to name the mode it would switch to, so two chips in one row disagreed about what a chip
         // means: one showed the current state, the other showed the next state. The owner read the first frames
         // and asked which it should be; a status chip that lies about the status is the worse of the two.
-        row.addView(chip(if (Th.light) tr("Light") else tr("Dark")) { setTheme(if (Th.light) "dark" else "light") })
+        row.addView(chip(if (Th.light) tr("Light") else tr("Dark")) { setTheme(if (Th.light) "dark" else "light") }.apply { this.id = R.id.chip_theme })
         return row
     }
 
@@ -673,7 +676,7 @@ class MainActivity : Activity() {
             c.setPaddingRelative(dp(11), dp(6), dp(11), dp(6))
             val lp = LinearLayout.LayoutParams(-2, -2); lp.setMargins(0, 0, dp(6), 0); c.layoutParams = lp
             c.setOnClickListener { showTab(id) }
-            strip.addView(c); navItems[id] = c
+            strip.addView(c); c.id = navViewId(id); navItems[id] = c
         }
         val sc = android.widget.HorizontalScrollView(this); sc.isHorizontalScrollBarEnabled = false; sc.addView(strip)
         return sc
@@ -691,6 +694,7 @@ class MainActivity : Activity() {
             val ic = IconView(this, id); ic.tint = ORANGE; r.addView(ic, LinearLayout.LayoutParams(dp(24), dp(24)))
             val t = TextView(this); t.text = tr(label); mono(t, 15f, HOT, true); t.setPaddingRelative(dp(12), 0, dp(12), 0)
             r.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+            r.id = navViewId(id)
             r.setOnClickListener { showTab(id) }
             col.addView(r)
         }
@@ -761,7 +765,7 @@ class MainActivity : Activity() {
     private fun setLook(n: Int) { prefs().edit().putInt("look", n.coerceIn(1, 3)).apply(); recreate() }
 
     /** A labelled row of three choices, which is how both settings with three answers are drawn. */
-    private fun rowSeg(c: LinearLayout, label: String, options: List<String>, selected: Int, pick: (Int) -> Unit) {
+    private fun rowSeg(c: LinearLayout, label: String, options: List<String>, selected: Int, ids: List<Int>? = null, pick: (Int) -> Unit) {
         val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
         row.setPadding(0, dp(8), 0, dp(8))
         val l = TextView(this); l.text = tr(label); mono(l, 12f, MUTE)
@@ -774,11 +778,19 @@ class MainActivity : Activity() {
             b.setPadding(dp(10), dp(7), dp(10), dp(7))
             if (i == selected) { val on = GradientDrawable(); on.cornerRadius = dp(11).toFloat(); on.setColor(RED); b.background = on; b.setTextColor(Th.onAccent) }
             else b.setTextColor(MUTE)
+            if (ids != null && i < ids.size) b.id = ids[i]
             b.setOnClickListener { pick(i) }
             seg.addView(b)
         }
         row.addView(seg)
         c.addView(row)
+    }
+
+    /** The stable id for a destination, so a capture script presses "tab_set" in every language. */
+    private fun navViewId(id: String): Int = when (id) {
+        "mon" -> R.id.tab_mon; "ctl" -> R.id.tab_ctl; "fps" -> R.id.tab_fps
+        "prof" -> R.id.tab_prof; "set" -> R.id.tab_set
+        else -> View.NO_ID
     }
 
     /** The language named in itself, short enough to sit in a header chip. */
@@ -835,11 +847,12 @@ class MainActivity : Activity() {
             cap("GPU power limit, power plans", "NVIDIA + admin", "No", "No", "No")
         }
         "fps" -> tabScroll { root ->
-            root.addView(btn("Show overlay over other apps") { startOverlay() })
-            root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) })
+            root.addView(btn("Show overlay over other apps") { startOverlay() }.apply { this.id = R.id.overlay_show })
+            root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) }.apply { this.id = R.id.overlay_hide })
             // The gallery: every style the desktop offers, drawn here in its own colours, so the two programs
             // show one list instead of the phone quietly offering a shorter one.
             val styleLabel = TextView(this); mono(styleLabel, 11f, HOT, true); styleLabel.setPadding(0, dp(12), 0, dp(6))
+            styleLabel.id = R.id.overlay_style
             root.addView(styleLabel)
             val cells = ArrayList<Pair<Int, TextView>>()
             fun restyle() { if (prefs().getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE")) }
@@ -876,6 +889,7 @@ class MainActivity : Activity() {
             val ivs = longArrayOf(1000, 2000, 5000)
             fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
             val ivBtn = btn(ivText()) {}
+            ivBtn.id = R.id.overlay_refresh
             ivBtn.setOnClickListener {
                 val p = prefs(); val cur = p.getLong("interval", 2000L)
                 p.edit().putLong("interval", ivs[(ivs.indexOf(cur) + 1) % ivs.size]).apply(); ivBtn.text = ivText()
@@ -975,13 +989,14 @@ class MainActivity : Activity() {
         }
         "set" -> tabScroll { root ->
             val app = panel(); title(app, "Appearance"); root.addView(app)
-            rowSeg(app, "Theme", listOf("System", "Light", "Dark"), listOf("system", "light", "dark").indexOf(Th.mode(this))) {
+            rowSeg(app, "Theme", listOf("System", "Light", "Dark"), listOf("system", "light", "dark").indexOf(Th.mode(this)), null) {
                 setTheme(listOf("system", "light", "dark")[it])
             }
-            rowSeg(app, "Look", listOf("Cards", "Dashboard", "List"), look - 1) { setLook(it + 1) }
+            rowSeg(app, "Look", listOf("Cards", "Dashboard", "List"), look - 1, null) { setLook(it + 1) }
             // The two dashboards side by side, the way the looks already work: Cards is the original stack of rows,
             // List is the verdict view. He decides by comparing, so both have to be here to compare.
-            rowSeg(app, "Monitor", listOf("Cards", "List"), if (prefs().getString("dash", "list") == "cards") 0 else 1) {
+            rowSeg(app, "Monitor", listOf("Cards", "List"), if (prefs().getString("dash", "list") == "cards") 0 else 1,
+                   listOf(R.id.seg_dash_cards, R.id.seg_dash_list)) {
                 prefs().edit().putString("dash", if (it == 0) "cards" else "list").apply(); recreate()
             }
             val lang = panel(); title(lang, "Language"); root.addView(lang)

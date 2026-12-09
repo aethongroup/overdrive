@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stable ids for the things a capture script presses.
+     A script that matches English text works in exactly one of the 97 languages the app ships, and it also breaks
+     the moment a label grows a value ("OVERLAY STYLE: BAR") or a button uppercases itself. A resource id is the
+     same in every language and survives a copy change, so every control a harness needs to find carries one. -->
+<resources>
+    <item name="tab_mon" type="id" />
+    <item name="tab_ctl" type="id" />
+    <item name="tab_fps" type="id" />
+    <item name="tab_prof" type="id" />
+    <item name="tab_set" type="id" />
+    <item name="overlay_show" type="id" />
+    <item name="overlay_hide" type="id" />
+    <item name="overlay_style" type="id" />
+    <item name="overlay_refresh" type="id" />
+    <item name="dash_cards" type="id" />
+    <item name="dash_band" type="id" />
+    <item name="chip_language" type="id" />
+    <item name="chip_theme" type="id" />
+    <item name="seg_dash_cards" type="id" />
+    <item name="seg_dash_list" type="id" />
+</resources>

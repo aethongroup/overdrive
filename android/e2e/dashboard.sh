@@ -61,24 +61,36 @@ adb exec-out screencap -p > "$OUT/dash-list-band.png"
 adb shell uiautomator dump /sdcard/ui-dash-band.xml >/dev/null 2>&1
 adb pull /sdcard/ui-dash-band.xml "$OUT/ui-dash-band.xml" >/dev/null 2>&1
 say "captured dash-list-band.png ($(wc -c < "$OUT/dash-list-band.png") bytes)"
-if ! grep -q "Overheating" "$OUT/ui-dash-band.xml" 2>/dev/null; then
+# Two things, and they are different: the band is on the screen at all (its resource id is in the dump, which is
+# the same in every one of the 97 languages), and it carries the reading that tripped it. The id is the check that
+# counts; the word only means something on an English phone.
+if ! grep -q "dash_band" "$OUT/ui-dash-band.xml" 2>/dev/null; then
   echo "::error::the band did not appear at 45 C, so the threshold or the paint is wrong"
+  adb shell dumpsys battery reset >/dev/null 2>&1
+  exit 1
+fi
+if grep -q "dash_band" "$OUT/ui-dash-empty.xml" 2>/dev/null; then
+  echo "::error::the band is drawn with nothing to say, so it is on the screen when it should be gone"
   adb shell dumpsys battery reset >/dev/null 2>&1
   exit 1
 fi
 adb shell dumpsys battery reset >/dev/null 2>&1
 
 # The other dashboard, chosen where the person chooses it: Settings, then the Monitor row, then Cards.
-tap_text() {
+#
+# By resource id, not by text. The screen is in one of 97 languages, and "Cards" is also the name of the disclosure
+# row on the dashboard itself, so a text tap can press the wrong control in English and no control at all in any
+# other language. Every control a capture script presses carries a stable id for exactly this reason.
+tap_id() {   # $1 the resource id's name, without the package prefix
   adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
   adb pull /sdcard/ui-dash.xml /tmp/ui-dash.xml >/dev/null 2>&1
   local xy
   xy=$(python3 - "$1" <<'PY'
 import re,sys,xml.etree.ElementTree as ET
-want=sys.argv[1]
+want=":id/"+sys.argv[1]
 tree=ET.parse('/tmp/ui-dash.xml')
 for n in tree.iter('node'):
-    if (n.get('text') or '')==want:
+    if (n.get('resource-id') or '').endswith(want):
         b=[int(v) for v in re.findall(r'\d+', n.get('bounds') or '')]
         if len(b)==4:
             print((b[0]+b[2])//2,(b[1]+b[3])//2); break
@@ -86,10 +98,11 @@ PY
 )
   read -r x y <<< "${xy:-}"
   if [ -n "${x:-}" ]; then adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0; fi
+  echo "::warning::no control with id $1 on this screen"
   return 1
 }
-if tap_text "Settings"; then sleep 2; fi
-if tap_text "Cards"; then sleep 3; fi
+if tap_id tab_set; then sleep 2; fi
+if tap_id seg_dash_cards; then sleep 3; fi
 assert_app_focus
 adb exec-out screencap -p > "$OUT/dash-cards-360.png"
 say "captured dash-cards-360.png ($(wc -c < "$OUT/dash-cards-360.png") bytes)"
