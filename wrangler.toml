@@ -1,11 +1,9 @@
-# The web build is published to Cloudflare Pages from web/. The 404 handling is set here, in the deployment itself,
-# because the project-level setting is not reachable from this repository and an API PATCH on it reported success
-# while storing nothing. Without this, Pages answers 200 with the homepage for every path that does not exist -
-# including /i18n/<lang>.js, the URL a language loader guesses - so a missing pack parses as a page and the site
-# quietly stays English.
+# The web build is published to Cloudflare Pages from web/. A missing path answers 404 because web/404.html
+# is part of the deploy and Pages serves it for anything it cannot find - including /i18n/<lang>.json, the
+# URL a language loader guesses - so a missing pack fails as a 404 instead of parsing as a page and leaving
+# the site in English. Checked on the live site: /i18n/nope.json answers 404 with that page's body.
+# Do not add an [assets] block here. `wrangler pages deploy` refuses a Pages configuration that carries one
+# ("Configuration file for Pages projects does not support \"assets\""), which is what the deploy command in
+# the README used to hit.
 name = "redline-monitor"
 pages_build_output_dir = "web"
-
-[assets]
-directory = "web"
-not_found_handling = "404-page"
