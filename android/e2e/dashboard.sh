@@ -179,4 +179,50 @@ if deepest > bar[1]:
 print("PASS: the last row sits clear above the floating bar")
 PY
 say "captured dash-cards-bottom.png ($(wc -c < "$OUT/dash-cards-bottom.png") bytes)"
+
+# The two states he will actually open it in: light, and Arabic. Pressed the way a person presses them - the theme
+# chip and the language chip, both by id - rather than by rewriting the app's preferences behind its back, because a
+# frame of a state nobody can reach by tapping is not a frame of the app.
+tap_text_exact() {   # $1 the exact text of the thing to press
+  adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-dash.xml /tmp/ui-dash.xml >/dev/null 2>&1
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re,sys,xml.etree.ElementTree as ET
+want=sys.argv[1]
+for n in ET.parse('/tmp/ui-dash.xml').iter('node'):
+    if (n.get('text') or '').strip()==want:
+        b=[int(v) for v in re.findall(r'\d+', n.get('bounds') or '')]
+        if len(b)==4:
+            print((b[0]+b[2])//2,(b[1]+b[3])//2); break
+PY
+)
+  read -r x y <<< "${xy:-}"
+  [ -n "${x:-}" ] || return 1
+  adb shell input tap "$x" "$y" >/dev/null 2>&1
+}
+tap_id chip_theme || exit 1          # Dark -> Light; the chip names the mode the app is in, so one press is enough
+sleep 3
+tap_id chip_language || exit 1
+sleep 2
+# The list names each language in the current language's own words, and the phone is in English here, so the row is
+# the English name. If that stops being true the tap fails and the run says so rather than photographing English and
+# filing it as Arabic.
+tap_text_exact "Arabic" || { echo "::error::the language list is not on the screen, or it does not name Arabic in English"; exit 1; }
+sleep 4
+assert_app_focus
+adb exec-out screencap -p > "$OUT/dash-cards-light-ar.png"
+dump_ui "$OUT/ui-dash-cards-light-ar.xml"
+python3 - "$OUT/ui-dash-cards-light-ar.xml" <<'PY' || exit 1
+import re, sys, xml.etree.ElementTree as ET
+tree = ET.parse(sys.argv[1])
+arabic = [n.get("text").strip() for n in tree.iter("node")
+          if (n.get("text") or "").strip() and re.search(r"[\u0600-\u06FF]", n.get("text"))]
+print(f"arabic strings on the frame: {len(arabic)}; first: {arabic[0][:40] if arabic else '-'}")
+if len(arabic) < 5:
+    print("::error::the screen is not in Arabic, so this frame is not the state it is named for")
+    raise SystemExit(1)
+print("PASS: the screen is drawn in Arabic")
+PY
+say "captured dash-cards-light-ar.png ($(wc -c < "$OUT/dash-cards-light-ar.png") bytes)"
 say "focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
