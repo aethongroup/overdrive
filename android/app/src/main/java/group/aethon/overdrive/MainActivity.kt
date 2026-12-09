@@ -50,7 +50,7 @@ class GaugeView(ctx: Context) : View(ctx) {
         val on = Math.round(frac * n)
         for (i in 0 until n) {
             val t = i / (n - 1f)
-            p.color = if (i < on) Color.rgb(255, (138 - 79 * t).toInt(), (31 + 17 * t).toInt()) else Color.parseColor("#2A2A30")
+            p.color = if (i < on) Color.rgb(255, (138 - 79 * t).toInt(), (31 + 17 * t).toInt()) else Th.track
             val x = i * (bw + gap); c.drawRect(x, 0f, x + bw, height.toFloat(), p)
         }
     }
@@ -83,7 +83,7 @@ class MainActivity : Activity() {
     private fun panel(): LinearLayout {
         val c = LinearLayout(this); c.orientation = LinearLayout.VERTICAL; c.setPadding(dp(18), dp(12), dp(14), dp(12))
         val edge = GradientDrawable(); edge.setColor(RED)
-        val body = GradientDrawable(); body.setColor(CARD); body.setStroke(dp(1), Color.parseColor("#2C2C32"))
+        val body = GradientDrawable(); body.setColor(CARD); body.setStroke(dp(1), Th.line)
         val ld = LayerDrawable(arrayOf(body, edge)); ld.setLayerInset(1, 0, 0, 0, 0)
         ld.setLayerWidth(1, dp(5)); ld.setLayerGravity(1, Gravity.START)
         c.background = ld
@@ -138,7 +138,7 @@ class MainActivity : Activity() {
     }
 
     private fun styledButton(label: String, f: () -> Unit): Button {
-        val b = Button(this); b.text = label; b.setTextColor(Color.parseColor("#140604")); b.isAllCaps = false
+        val b = Button(this); b.text = label; b.setTextColor(Th.onAccent); b.isAllCaps = false
         b.typeface = Typeface.create(MONO, Typeface.BOLD); b.textSize = 12f; b.letterSpacing = 0.06f
         val bg = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(RED, ORANGE)); bg.cornerRadius = 0f; b.background = bg
         b.setOnClickListener { f() }
@@ -353,8 +353,8 @@ class MainActivity : Activity() {
                 refused -> tr("Android will not ask again. Open Settings, then Permissions, and turn it on.")
                 else -> "[OFF] " + tr(r.off)
             }.uppercase()
-            val bg = GradientDrawable(); bg.setColor(CARD); bg.setStroke(dp(2), if (ok) Color.parseColor("#34C759") else RED)
-            b.background = bg; b.setTextColor(if (ok) Color.parseColor("#C8F5D4") else HOT); b.textSize = 12f
+            val bg = GradientDrawable(); bg.setColor(CARD); bg.setStroke(dp(2), if (ok) Th.ok else RED)
+            b.background = bg; b.setTextColor(if (ok) Th.okText else HOT); b.textSize = 12f
         }
     }
 
