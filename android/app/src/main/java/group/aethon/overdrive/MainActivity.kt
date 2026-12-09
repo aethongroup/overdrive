@@ -101,17 +101,23 @@ class MainActivity : Activity() {
      *  app carries has them; nothing new is invented here. */
     private fun dropHidden(vararg names: String) {
         val hidden = tr("Hidden by Android")
-        val panels = LinkedHashSet<LinearLayout>()
+        val panels = LinkedHashMap<LinearLayout, MutableList<String>>()
         for (n in names) {
             val v = vals[n] ?: continue
             if (v.text?.toString() != hidden) continue
             val row = v.parent as? LinearLayout ?: continue
             val panel = row.parent as? LinearLayout ?: continue
-            panel.removeView(row); panels.add(panel)
+            panel.removeView(row); panels.getOrPut(panel) { ArrayList() }.add(n)
         }
-        for (panel in panels) {
+        for ((panel, dropped) in panels) {
             if (!notedPanels.add(panel)) continue
-            val note = TextView(this); note.text = hidden
+            val note = TextView(this)
+            // Name the readings. "Hidden by Android" on its own sat directly under the card's title and read as a
+            // statement about the whole card, which still shows thermal state, thermal load, chip and cores: a reader
+            // who does not already know which two readings are gone reads it as "this card is unavailable" and stops.
+            // The names are labels the app already ships in all 97 packs, so naming them costs no new translation;
+            // the sentence form ("CPU load and clock are hidden by Android") would be a new string in every pack.
+            note.text = dropped.joinToString(" · ") { tr(it) } + " · " + hidden
             mono(note, 10f, MUTE); note.setPadding(0, dp(6), 0, dp(2))
             // Above the gauge, directly under the card's title. Under the bar it sat where a value sits and read as
             // if the gauge itself were the thing Android hides.
