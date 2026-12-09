@@ -34,6 +34,11 @@ adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
 adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
 adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 
+dump_ui() {   # $1 where to keep it
+  adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-dash.xml "$1" >/dev/null 2>&1
+}
+
 restart() {
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
   adb shell am start -W -n "$ACT" >/dev/null 2>&1
@@ -100,12 +105,34 @@ PY
 )
   read -r x y <<< "${xy:-}"
   if [ -n "${x:-}" ]; then adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0; fi
-  echo "::warning::no control with id $1 on this screen"
+  # Not a warning. A script that shrugs at a missing control carries on and photographs whatever happens to be in
+  # front, then files it under a name that says otherwise; that is how a capture becomes evidence for a screen nobody
+  # asked about. The run on 11a9412 did exactly this: the bottom bar had no ids, both taps missed, and the "cards"
+  # frame was the list dashboard with a different filename.
+  echo "::error::no control with id $1 on this screen"
   return 1
 }
-if tap_id tab_set; then sleep 2; fi
-if tap_id seg_dash_cards; then sleep 3; fi
+tap_id tab_set || exit 1
+sleep 2
+dump_ui "$OUT/ui-settings.xml"
+if ! grep -q "seg_dash_cards" "$OUT/ui-settings.xml" 2>/dev/null; then
+  echo "::error::pressed Settings and the Monitor row is not on the screen, so the tap landed somewhere else"
+  exit 1
+fi
+tap_id seg_dash_cards || exit 1
+sleep 3
 assert_app_focus
 adb exec-out screencap -p > "$OUT/dash-cards-360.png"
+dump_ui "$OUT/ui-dash-cards.xml"
+# The frame has to be the other dashboard, not the same one under a second filename. dash_cards_root is drawn only by
+# the Cards stack, and the list frames must not have it.
+if ! grep -q "dash_cards_root" "$OUT/ui-dash-cards.xml" 2>/dev/null; then
+  echo "::error::pressed Cards and the Cards dashboard is not on the screen, so the frame is not the comparison"
+  exit 1
+fi
+if grep -q "dash_cards_root" "$OUT/ui-dash-empty.xml" 2>/dev/null; then
+  echo "::error::the list frame is drawing the Cards dashboard, so the two frames are the same screen"
+  exit 1
+fi
 say "captured dash-cards-360.png ($(wc -c < "$OUT/dash-cards-360.png") bytes)"
 say "focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"

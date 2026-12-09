@@ -660,6 +660,7 @@ class MainActivity : Activity() {
             lbl.gravity = Gravity.CENTER; lbl.setPadding(0, dp(3), 0, 0); lbl.isSingleLine = true
             lbl.setAutoSizeTextTypeUniformWithConfiguration(8, 10, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
             item.addView(lbl)
+            item.id = navViewId(id)
             item.setOnClickListener { showTab(id) }
             bar.addView(item, LinearLayout.LayoutParams(0, -1, 1f))
             navItems[id] = item
@@ -790,6 +791,7 @@ class MainActivity : Activity() {
     private fun navViewId(id: String): Int = when (id) {
         "mon" -> R.id.tab_mon; "ctl" -> R.id.tab_ctl; "fps" -> R.id.tab_fps
         "prof" -> R.id.tab_prof; "set" -> R.id.tab_set
+        "bench" -> R.id.tab_bench; "games" -> R.id.tab_games; "perms" -> R.id.tab_perms
         else -> View.NO_ID
     }
 
@@ -815,7 +817,10 @@ class MainActivity : Activity() {
             // view: four things worth knowing, a band that is empty when nothing is wrong, and every reading one tap
             // deeper with the cards unchanged. Cards is the original stack, untouched, because he decides by
             // comparing and a comparison needs both sides to exist.
-            if (prefs().getString("dash", "list") == "cards") dashboardCards(root) else dashboardList(root)
+            // The cards root carries its own id: the two dashboards draw the same disclosure row, so a capture that
+            // wants to prove it is looking at Cards has nothing else on the screen to ask about.
+            if (prefs().getString("dash", "list") == "cards") { root.id = R.id.dash_cards_root; dashboardCards(root) }
+            else dashboardList(root)
         }
         "ctl" -> tabScroll { root ->
             val c = panel(); title(c, "What this phone reports"); root.addView(c)
