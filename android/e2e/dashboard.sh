@@ -39,21 +39,33 @@ dump_ui() {   # $1 where to keep it
   adb pull /sdcard/ui-dash.xml "$1" >/dev/null 2>&1
 }
 
+# Launching is not the same as arriving. Run 48352458890 failed at the first photograph because the launcher still
+# held the focus after one am start and forty seconds of waiting, and the only thing the log said was "refusing to
+# photograph". The app can be slow to come up on a cold emulator, or it can die on launch, and those want different
+# answers: retry the start, and if it still does not arrive say what logcat says about why.
 restart() {
-  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
-  adb shell am start -W -n "$ACT" >/dev/null 2>&1
-  for i in $(seq 1 40); do
-    f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
-    case "$f" in *"$PKG"*) break ;; esac; sleep 1
+  local attempt
+  for attempt in 1 2 3; do
+    adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
+    adb shell am start -W -n "$ACT" >/dev/null 2>&1
+    for i in $(seq 1 20); do
+      f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+      case "$f" in *"$PKG"*) sleep 3; return 0 ;; esac
+      sleep 1
+    done
+    echo "launch attempt $attempt: the app did not take the focus ($f)"
   done
-  sleep 3
+  echo "::error::the app never came to the front in three launches, so there is nothing to photograph"
+  adb logcat -d -s AndroidRuntime:E 2>/dev/null | tail -20
+  adb shell ps -A 2>/dev/null | grep -c "$PKG" | sed 's/^/app processes: /'
+  return 1
 }
 
 # 360dp wide at 3x, the width the owner reads on. Density rather than a made-up resolution: the app lays itself out
 # from dp, and a faked size would photograph a phone nobody has.
 adb shell wm size reset >/dev/null 2>&1
 adb shell wm density 480 >/dev/null 2>&1; sleep 2
-restart
+restart || exit 1
 assert_app_focus
 adb exec-out screencap -p > "$OUT/dash-list-empty.png"
 adb shell uiautomator dump /sdcard/ui-dash-empty.xml >/dev/null 2>&1
