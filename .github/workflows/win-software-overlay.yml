@@ -7,6 +7,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: ws for the CDP driver
+        shell: pwsh
+        run: npm install ws@8 --no-audit --no-fund
       - name: Install 0.8.1
         shell: pwsh
         run: |
