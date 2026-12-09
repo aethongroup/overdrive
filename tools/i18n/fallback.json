@@ -1,5 +1,6 @@
 {
  "allow_english_fallback": false,
  "note": "One switch for both i18n gates. False: a shipped language that is short of a string fails the build, so nothing publishes (today's state). True: that string shows English on that language, and the gates print how many strings that is and which languages, then pass, so the build publishes. It changes no translation and hides nothing: the count is printed in every run that uses it.",
- "set_by": "the owner of the product, not an agent"
+ "set_by": "the owner of the product, not an agent",
+ "precondition": "Do not set this to true until the release gate has printed its phone message against a real APK (python3 tools/i18n/release-gate.py --surface android --apk <file> with the switch on, output naming the short locales and their counts). The repository gate and the desktop pack path have both been seen in the on position; the APK path has not, and the switch must not be able to open the release on a path nobody has watched work."
 }
