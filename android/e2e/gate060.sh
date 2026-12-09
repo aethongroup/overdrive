@@ -1,4 +1,6 @@
 #!/bin/bash
+# capture-ids: android-ui - the ids this script presses here belong to Android's own permission dialogs
+# (permission_allow_button, button1, aerr_wait), so they are not declared in the app's ids.xml.
 # REDLINE Android 0.6.0 publish gate. Runs inside the emulator (invoked as one
 # line: bash android/e2e/gate060.sh - the runner gives each script LINE its own
 # shell, so everything lives in this file where variables persist).

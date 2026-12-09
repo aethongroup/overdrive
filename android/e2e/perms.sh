@@ -1,4 +1,6 @@
 #!/bin/bash
+# capture-ids: android-ui - the ids this script presses here belong to Android's own permission dialogs
+# (permission_allow_button, button1, aerr_wait), so they are not declared in the app's ids.xml.
 # The user's rule, 8 Dec: opening the app must raise Android's own prompts for the permissions it needs, one after
 # another - not show a page listing them - and the action that needs one must ask for it again.
 #

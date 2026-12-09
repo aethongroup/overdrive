@@ -46,3 +46,18 @@ val paletteOnly by tasks.registering(Exec::class) {
 }
 tasks.named("preBuild") { dependsOn(paletteOnly) }
 tasks.named("check") { dependsOn(paletteOnly) }
+
+// The other half of the same idea, for the capture scripts. A script presses a control by id because a label is
+// translated into 97 languages and a value-carrying label breaks a text target; so every id a script presses has to
+// be on a view, and every place the app draws a destination has to give that view its id. On 11a9412 the ids went on
+// two of the four destination builders and not on the bottom bar, which is the one a phone at 360dp opens on, and
+// the only thing that noticed was a person looking at a frame filed under the wrong name. This is a text search, so
+// it answers in a second, before the build rather than after a four-minute emulator run.
+val captureIds by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Fail when a capture script presses an id that is on no view, or a destination builder forgets its ids"
+    workingDir = rootProject.projectDir.parentFile
+    commandLine("python3", "test/capture-ids.py")
+}
+tasks.named("preBuild") { dependsOn(captureIds) }
+tasks.named("check") { dependsOn(captureIds) }

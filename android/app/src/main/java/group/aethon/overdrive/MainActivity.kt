@@ -1019,6 +1019,7 @@ class MainActivity : Activity() {
                 val t = TextView(this); t.text = tr(Tabs.label(id)); mono(t, 13f, HOT, true)
                 r.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
                 val ic = IconView(this, id); ic.tint = MUTE; r.addView(ic, LinearLayout.LayoutParams(dp(20), dp(20)))
+                r.id = navViewId(id)
                 r.setOnClickListener { showTab(id) }
                 tools.addView(r)
             }
