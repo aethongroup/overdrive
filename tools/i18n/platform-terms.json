@@ -1,0 +1,33 @@
+{
+ "note": "Where the Settings-screen labels in Tr.kt came from. Platform and project translations, not a model.",
+ "retrieved": "2026-12-09",
+ "keys": {
+  "Appearance": "category_name_appearance",
+  "Change": "change",
+  "Close": "suggestion_button_close",
+  "Settings": "settings_label",
+  "System": "header_category_system",
+  "Tools": "input_assistance"
+ },
+ "aosp": {
+  "source": "Android Open Source Project, Settings app string resources (Apache-2.0)",
+  "url": "https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/res/values-<code>/strings.xml?format=TEXT",
+  "languages": "af ar az be da de hr hy id is it ka kn ky lo lv mk mn ms my nl no ru si sv sw zu"
+ },
+ "projects": {
+  "LibreOffice": {
+   "url": "https://raw.githubusercontent.com/LibreOffice/translations/master/source/<lang>/cui/messages.po",
+   "gave": "ga Appearance/Close/Dark/Light/Settings/System; fy, lb, sd, tg, xh Close/Settings/System"
+  },
+  "GNOME GTK": {
+   "url": "https://gitlab.gnome.org/GNOME/gtk/-/raw/main/po/<lang>.po",
+   "gave": "tg Theme (Мавзӯъ)"
+  }
+ },
+ "rejected": [
+  "GTK xh 'System' = Isixokelelwano seefayili, which is 'file system', not System",
+  "GTK yi 'System' = the word for 'files'",
+  "LibreOffice xh 'Close' = 'Va~la', which carries a stray accelerator marker"
+ ],
+ "not_found": "No professional source located for ceb haw ht ig ku mg mt ny ps sm sn so yi; Mozilla carries ku and ny but its 153 FTL files for them contain no one-word equivalents of these labels. KDE not checked: no machine-readable translation tree found at its GitLab."
+}

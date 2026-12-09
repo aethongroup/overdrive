@@ -536,6 +536,7 @@ object Tr {
     ) }
 
     private val IT by lazy { mapOf(
+        "Appearance" to "Aspetto",
         "Change" to "Ändern",
         "Light" to "Ljus",
         "Cards" to "Karten",
@@ -2346,6 +2347,10 @@ object Tr {
     ) }
 
     private val BE by lazy { mapOf(
+        "System" to "Сістэма",
+        "Change" to "Змяніць",
+        "Appearance" to "Выгляд",
+        "Close" to "Закрыць",
         "Cards" to "карткі",
         "Look" to "смотры",
         "Tools" to "Инструменты",
@@ -2937,6 +2942,11 @@ object Tr {
     ) }
 
     private val KA by lazy { mapOf(
+        "Change" to "შეცვლა",
+        "System" to "სისტემა",
+        "Close" to "დახურვა",
+        "Appearance" to "იერსახე",
+        "Tools" to "ხელსაწყოები",
         "Benchmark failed:" to "საორიენტაციო ნიშანი ვერ მოხერხდა:",
         "Clock lock" to "საათის საკეტი",
         "Done moving" to "გადაადგილება დასრულდა",
@@ -3023,6 +3033,11 @@ object Tr {
     ) }
 
     private val HY by lazy { mapOf(
+        "Change" to "Փոխել",
+        "System" to "Համակարգ",
+        "Close" to "Փակել",
+        "Appearance" to "Տեսք",
+        "Tools" to "Գործիքներ",
         "Benchmark failed:" to "Հենանիշը ձախողվեց.",
         "Clock lock" to "Ժամացույցի կողպեք",
         "Done moving" to "Շարժումն ավարտված է",
@@ -4266,6 +4281,11 @@ object Tr {
     ) }
 
     private val KN by lazy { mapOf(
+        "Change" to "ಬದಲಾಯಿಸು",
+        "System" to "ಸಿಸ್ಟಂ",
+        "Close" to "ಮುಚ್ಚಿರಿ",
+        "Appearance" to "ನೋಟ",
+        "Tools" to "ಟೂಲ್‌ಗಳು",
         "Benchmark failed:" to "ಬೆಂಚ್ಮಾರ್ಕ್ ವಿಫಲವಾಗಿದೆ:",
         "Clock lock" to "ಗಡಿಯಾರ ಲಾಕ್",
         "Done moving" to "ಚಲಿಸುವುದು ಮುಗಿದಿದೆ",
@@ -4454,6 +4474,7 @@ object Tr {
     ) }
 
     private val SI by lazy { mapOf(
+        "Appearance" to "පෙනුම",
         "Change" to "බෙදහපු",
         "Light" to "පහල",
         "Cards" to "කට්ටලු",
@@ -5190,6 +5211,7 @@ object Tr {
     ) }
 
     private val ID by lazy { mapOf(
+        "Appearance" to "Tampilan",
         "Change" to "Ubah",
         "Light" to "Terang",
         "Cards" to "Kartu",
@@ -5688,6 +5710,11 @@ object Tr {
     ) }
 
     private val LO by lazy { mapOf(
+        "Change" to "ປ່ຽນແປງ",
+        "System" to "ລະບົບ",
+        "Close" to "ປິດ",
+        "Appearance" to "ຮູບແບບໜ້າຕາ",
+        "Tools" to "ເຄື່ອງມື",
         "Benchmark failed:" to "Benchmark ລົ້ມເຫລວ:",
         "Clock lock" to "ລັອກໂມງ",
         "Done moving" to "ສຳເລັດການເຄື່ອນຍ້າຍ",
@@ -5772,6 +5799,7 @@ object Tr {
     ) }
 
     private val MN by lazy { mapOf(
+        "Close" to "Хаах",
         "Change" to "Өөрчлөлт",
         "Light" to "Гар",
         "Cards" to "Тоолууд",
@@ -6073,6 +6101,11 @@ object Tr {
     ) }
 
     private val KY by lazy { mapOf(
+        "Change" to "Өзгөртүү",
+        "System" to "Система",
+        "Close" to "Жабуу",
+        "Appearance" to "Тышкы көрүнүшү",
+        "Tools" to "Куралдар",
         "Benchmark failed:" to "Бенчмарк ишке ашкан жок:",
         "Clock lock" to "Саат кулпу",
         "Done moving" to "Кыймылдап бүттү",
@@ -6261,6 +6294,7 @@ object Tr {
     ) }
 
     private val SW by lazy { mapOf(
+        "System" to "Mfumo",
         "Change" to "Ändra",
         "Light" to "Ljus",
         "Cards" to "Kort",
@@ -6939,6 +6973,7 @@ object Tr {
     ) }
 
     private val AF by lazy { mapOf(
+        "Tools" to "Nutsgoed",
         "Change" to "Verander",
         "Light" to "Lig",
         "Cards" to "Kaarte",
@@ -8104,6 +8139,9 @@ object Tr {
     ) }
 
     private val IS by lazy { mapOf(
+        "Tools" to "Verkfæri",
+        "Change" to "Breyta",
+        "Appearance" to "Útlit",
         "Light" to "Bjāka",
         "Close" to "Pīḍana",
         "System" to "Sustema",
@@ -9369,6 +9407,8 @@ object Tr {
     ) }
 
     private val SD by lazy { mapOf(
+        "Close" to "بند ڪريو",
+        "System" to "سرشتو",
         "Benchmark failed:" to "بينچ مارڪ ناڪام ٿيو:",
         "Clock lock" to "گھڙيءَ جو تالا",
         "Done moving" to "هليو ويو",
