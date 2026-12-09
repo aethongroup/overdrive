@@ -40,3 +40,19 @@ python3 tools/i18n/back-translation.py --langs ku sm
 It prints every pair whose back-translation does not contain the English word, which is where to look. It
 is a filter, not a verdict: a synonym is not a defect, and the list above is what a person concluded after
 reading the output.
+
+## Machine passes attempted and discarded
+
+The rule for a machine fill is that the worker's own language guess must agree with the target, and the
+back-translation must then match. A batch that fails either is discarded whole, because a string that
+happens to look right is how a wrong word gets in.
+
+| date | language | batch | what happened |
+| --- | --- | --- | --- |
+| 2026-12-09 | sn (Shona) | 40 identical strings | 37 translated, but 14 carried a language guess that was not Shona (Hausa 0.38 against Shona 0.25, Nyanja 0.63 against 0.50, Rwandan 0.67 against 0.44) and 24 failed the back-translation ("Cancel" came back as "Chancellor", "Display" as "Tyre"). Discarded whole. |
+| 2026-12-09 | la (Latin) | 40 identical strings | the same shape: guesses of English, Galician, Haitian and Croatian on short labels, and back-translations like "Ring" for Cancel and "Tank" for Shutdown. Discarded whole. |
+
+What this shows: on one- and two-word labels there is nothing for a language guess to hold on to, so the
+guess rule as written discards nearly every batch. Sentences would pass it; labels will not. The next
+attempt should either translate the labels inside a sentence that carries them ("the Cancel button") and
+cut the label back out, or accept a second independent source agreeing before a short string is kept.
