@@ -103,3 +103,54 @@ for f in sorted(glob.glob(os.path.join(out, 'ui-*.xml'))):
     print('   language control reads the Arabic name:', any('\u0627\u0644\u0639\u0631\u0628\u064a\u0629' in t for t in texts))
     print('   latin left:', [t for t in texts if re.search(r'[A-Za-z]{3,}', t)][:6])
 PY
+
+# ---- the light theme, at the two widths the owner asked for, with the labels Arabic ----
+# The header chip shows the mode it switches to, which is why the frames above are dark while the chip reads "فاتح"
+# (light). Tap it once and the app is in the light theme; then change the width with wm density and photograph again.
+# Density rather than wm size: 1080 px / (density / 160) is the width in dp, so 480 gives 360dp and 443 gives 390dp.
+tap_text(){
+  adb shell uiautomator dump /sdcard/ui-tap.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-tap.xml /tmp/ui-tap.xml >/dev/null 2>&1
+  python3 - "$1" > /tmp/tap-xy <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+want = sys.argv[1]
+try:
+    tree = ET.parse('/tmp/ui-tap.xml')
+except Exception:
+    raise SystemExit(0)
+for n in tree.iter('node'):
+    if (n.get('text') or '') == want:
+        b = [int(v) for v in re.findall(r'\d+', n.get('bounds') or '')]
+        if len(b) == 4:
+            print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+            break
+PY
+  read -r x y < /tmp/tap-xy || true
+  if [ -n "${x:-}" ]; then adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0; fi
+  return 1
+}
+light_at(){ # $1 density, $2 name for the file
+  adb shell wm density "$1" >/dev/null 2>&1; sleep 3
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
+  adb shell am start -W -n "$ACT" >/dev/null 2>&1
+  for i in $(seq 1 40); do
+    f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+    case "$f" in *"$PKG"*) break ;; esac; sleep 1
+  done
+  sleep 3
+  assert_app_focus
+  adb exec-out screencap -p > "$OUT/light-$2.png"
+  adb shell uiautomator dump /sdcard/ui-light-$2.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-light-$2.xml "$OUT/ui-light-$2.xml" >/dev/null 2>&1
+  say "captured light-$2.png at ${1}dpi ($(wc -c < "$OUT/light-$2.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
+}
+if tap_text "فاتح"; then
+  say "tapped the light chip"
+  sleep 2
+  light_at 480 360
+  light_at 443 390
+  adb shell wm density reset >/dev/null 2>&1 || true
+else
+  say "could not find the light chip, so there is no light-theme frame in this run"
+  echo "light: the light chip was not found in the dump" >> "$OUT/problems.txt"
+fi

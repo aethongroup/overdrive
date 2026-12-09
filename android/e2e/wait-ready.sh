@@ -27,4 +27,10 @@ adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adb shell settings put global window_animation_scale 0.0 >/dev/null 2>&1
 adb shell settings put global transition_animation_scale 0.0 >/dev/null 2>&1
 adb shell settings put global animator_duration_scale 0.0 >/dev/null 2>&1
+# The emulator image ships Chrome, and it opens its own first-run screen when it feels like it: on 9 Dec that screen
+# held the focus and the app was never in front, so the run refused to photograph. Nobody opened that browser, so it is
+# taken out of the picture rather than dismissed each time.
+for pkg in com.android.chrome com.google.android.setupwizard; do
+  adb shell pm disable-user --user 0 "$pkg" >/dev/null 2>&1 && echo "ready: disabled $pkg"
+done
 echo "ready: immersive-mode confirmation off, system error dialogs off, animations at 0"
