@@ -152,6 +152,7 @@ window.I18N_DATA = {
  "threads": "خيوط معالجة"
 },
 "es": {
+ "Settings": "Configuración",
  "Benchmark failed:": "El punto de referencia falló:",
  "Clock lock": "Bloqueo del reloj",
  "Done moving": "Listo para moverse",
@@ -302,6 +303,7 @@ window.I18N_DATA = {
 
 },
 "fr": {
+ "Settings": "Paramètres",
  "Benchmark failed:": "Échec du test :",
  "Clock lock": "Verrouillage de l'horloge",
  "Done moving": "Fini le déménagement",
@@ -452,6 +454,7 @@ window.I18N_DATA = {
 
 },
 "de": {
+ "Settings": "Einstellungen",
  "Benchmark failed:": "Benchmark fehlgeschlagen:",
  "Clock lock": "Uhrenschloss",
  "Done moving": "Fertig mit dem Umzug",
@@ -602,6 +605,7 @@ window.I18N_DATA = {
 
 },
 "pt": {
+ "Settings": "Configurações",
  "Benchmark failed:": "Comparativo de mercado falhou:",
  "Clock lock": "Bloqueio de relógio",
  "Done moving": "Terminada a mudança",
@@ -752,6 +756,7 @@ window.I18N_DATA = {
 
 },
 "it": {
+ "Settings": "Impostazioni",
  "Benchmark failed:": "Benchmark fallito:",
  "Clock lock": "Blocco dell'orologio",
  "Done moving": "Trasloco finito",
@@ -902,6 +907,7 @@ window.I18N_DATA = {
 
 },
 "nl": {
+ "Settings": "Instellingen",
  "Benchmark failed:": "Benchmark mislukt:",
  "Clock lock": "Klok slot",
  "Done moving": "Klaar met verhuizen",
@@ -1052,6 +1058,7 @@ window.I18N_DATA = {
 
 },
 "sv": {
+ "Settings": "Inställningar",
  "Benchmark failed:": "Benchmark misslyckades:",
  "Clock lock": "Klocklås",
  "Done moving": "Har flyttat färdigt",
@@ -1202,6 +1209,7 @@ window.I18N_DATA = {
 
 },
 "da": {
+ "Settings": "Indstillinger",
  "Benchmark failed:": "Benchmark mislykkedes:",
  "Clock lock": "Urlås",
  "Done moving": "Færdig med at flytte",
@@ -1352,6 +1360,7 @@ window.I18N_DATA = {
 
 },
 "no": {
+ "Settings": "Innstillinger",
  "Benchmark failed:": "Benchmark mislyktes:",
  "Clock lock": "Klokkelås",
  "Done moving": "Ferdig med flytting",
@@ -1501,6 +1510,7 @@ window.I18N_DATA = {
 
 },
 "fi": {
+ "Settings": "Asetukset",
  "Benchmark failed:": "Vertailu epäonnistui:",
  "Clock lock": "Kellon lukko",
  "Done moving": "Muutto tehty",
@@ -1651,6 +1661,7 @@ window.I18N_DATA = {
 
 },
 "pl": {
+ "Settings": "Ustawienia",
  "Benchmark failed:": "Test porównawczy nie powiódł się:",
  "Clock lock": "Blokada zegara",
  "Done moving": "Koniec z przeprowadzką",
@@ -1801,6 +1812,7 @@ window.I18N_DATA = {
 
 },
 "cs": {
+ "Settings": "Nastavení",
  "Benchmark failed:": "Srovnání se nezdařilo:",
  "Clock lock": "Zámek hodin",
  "Done moving": "Hotovo stěhování",
@@ -1951,6 +1963,7 @@ window.I18N_DATA = {
 
 },
 "sk": {
+ "Settings": "Nastavenia",
  "Benchmark failed:": "Porovnávanie zlyhalo:",
  "Clock lock": "Zámok hodín",
  "Done moving": "Hotové sťahovanie",
@@ -2101,6 +2114,7 @@ window.I18N_DATA = {
 
 },
 "hu": {
+ "Settings": "Beállítások",
  "Benchmark failed:": "Az összehasonlítás sikertelen:",
  "Clock lock": "Órazár",
  "Done moving": "Költözés kész",
@@ -2251,6 +2265,7 @@ window.I18N_DATA = {
 
 },
 "ro": {
+ "Settings": "Setări",
  "Benchmark failed:": "Benchmark eșuat:",
  "Clock lock": "Blocare ceas",
  "Done moving": "Mișcarea gata",
@@ -2401,6 +2416,7 @@ window.I18N_DATA = {
 
 },
 "bg": {
+ "Settings": "Настройки",
  "Benchmark failed:": "Неуспешен бенчмарк:",
  "Clock lock": "Заключване на часовник",
  "Done moving": "Приключих с движението",
@@ -2551,6 +2567,7 @@ window.I18N_DATA = {
 
 },
 "el": {
+ "Settings": "Ρυθμίσεις",
  "Benchmark failed:": "Αποτυχία συγκριτικής αξιολόγησης:",
  "Clock lock": "Κλειδαριά ρολογιού",
  "Done moving": "Ολοκληρώθηκε η μετακίνηση",
@@ -2701,6 +2718,7 @@ window.I18N_DATA = {
 
 },
 "hr": {
+ "Settings": "Postavke",
  "Benchmark failed:": "Benchmark nije uspio:",
  "Clock lock": "Zaključavanje sata",
  "Done moving": "Gotovo s kretanjem",
@@ -2851,6 +2869,7 @@ window.I18N_DATA = {
 
 },
 "sr": {
+ "Settings": "Поставке",
  "Benchmark failed:": "Бенцхмарк није успео:",
  "Clock lock": "Сат брава",
  "Done moving": "Пресељење је завршено",
@@ -3001,6 +3020,7 @@ window.I18N_DATA = {
 
 },
 "sl": {
+ "Settings": "Nastavitve",
  "Benchmark failed:": "Primerjava ni uspela:",
  "Clock lock": "Zaklepanje ure",
  "Done moving": "Konec premikanja",
@@ -3151,6 +3171,7 @@ window.I18N_DATA = {
 
 },
 "uk": {
+ "Settings": "Налаштування",
  "Benchmark failed:": "Помилка тестування:",
  "Clock lock": "Замок годинника",
  "Done moving": "Закінчив рух",
@@ -3301,6 +3322,7 @@ window.I18N_DATA = {
 
 },
 "ru": {
+ "Settings": "Настройки",
  "Benchmark failed:": "Тест не удался:",
  "Clock lock": "Замок часов",
  "Done moving": "Готово переезд",
@@ -3451,6 +3473,7 @@ window.I18N_DATA = {
 
 },
 "be": {
+ "Settings": "Налады",
  "Benchmark failed:": "Тэст не ўдаўся:",
  "Clock lock": "Гадзіннікавы замак",
  "Done moving": "Скончана рухацца",
@@ -3601,6 +3624,7 @@ window.I18N_DATA = {
 
 },
 "lt": {
+ "Settings": "Nustatymai",
  "Benchmark failed:": "Palyginimas nepavyko:",
  "Clock lock": "Laikrodžio užraktas",
  "Done moving": "Perkraustymas baigtas",
@@ -3751,6 +3775,7 @@ window.I18N_DATA = {
 
 },
 "lv": {
+ "Settings": "Iestatījumi",
  "Benchmark failed:": "Neizdevās etalons:",
  "Clock lock": "Pulksteņa slēdzene",
  "Done moving": "Pārvietošanās pabeigta",
@@ -3901,6 +3926,7 @@ window.I18N_DATA = {
 
 },
 "et": {
+ "Settings": "Seaded",
  "Benchmark failed:": "Võrdlusanalüüs ebaõnnestus:",
  "Clock lock": "Kella lukk",
  "Done moving": "Kolimine tehtud",
@@ -4051,6 +4077,7 @@ window.I18N_DATA = {
 
 },
 "tr": {
+ "Settings": "Ayarlar",
  "Benchmark failed:": "Karşılaştırma başarısız oldu:",
  "Clock lock": "Saat kilidi",
  "Done moving": "Taşıma işlemi tamamlandı",
@@ -4201,6 +4228,7 @@ window.I18N_DATA = {
 
 },
 "az": {
+ "Settings": "Tənzimləmələr",
  "Benchmark failed:": "Benchmark uğursuz oldu:",
  "Clock lock": "Saat kilidi",
  "Done moving": "Hərəkət bitdi",
@@ -4351,6 +4379,7 @@ window.I18N_DATA = {
 
 },
 "ka": {
+ "Settings": "პარამეტრები",
  "Benchmark failed:": "საორიენტაციო ნიშანი ვერ მოხერხდა:",
  "Clock lock": "საათის საკეტი",
  "Done moving": "გადაადგილება დასრულდა",
@@ -4501,6 +4530,7 @@ window.I18N_DATA = {
 
 },
 "hy": {
+ "Settings": "Կարգավորումներ",
  "Benchmark failed:": "Հենանիշը ձախողվեց.",
  "Clock lock": "Ժամացույցի կողպեք",
  "Done moving": "Շարժումն ավարտված է",
@@ -4651,6 +4681,7 @@ window.I18N_DATA = {
 
 },
 "he": {
+ "Settings": "הגדרות",
  "Benchmark failed:": "בנצ'מרק נכשל:",
  "Clock lock": "נעילת שעון",
  "Done moving": "סיימתי להעביר",
@@ -4801,6 +4832,7 @@ window.I18N_DATA = {
 
 },
 "fa": {
+ "Settings": "تنظیمات",
  "Benchmark failed:": "معیار شکست خورد:",
  "Clock lock": "قفل ساعت",
  "Done moving": "حرکت انجام شد",
@@ -4951,6 +4983,7 @@ window.I18N_DATA = {
 
 },
 "ur": {
+ "Settings": "تنظیمات",
  "Benchmark failed:": "بینچ مارک ناکام ہو گیا:",
  "Clock lock": "گھڑی کا تالا",
  "Done moving": "حرکت ہو گئی۔",
@@ -5101,6 +5134,7 @@ window.I18N_DATA = {
 
 },
 "ps": {
+ "Settings": "إعدادات",
  "Benchmark failed:": "بنچمارک ناکام شو:",
  "Clock lock": "د ساعت قلف",
  "Done moving": "حرکت وکړ",
@@ -5251,6 +5285,7 @@ window.I18N_DATA = {
 
 },
 "ku": {
+ "Settings": "ڕێکخستنەکان",
  "Benchmark failed:": "بنچمارک شکستی هێنا:",
  "Clock lock": "قوفڵی کاتژمێر",
  "Done moving": "جووڵە تەواو بوو",
@@ -5401,6 +5436,7 @@ window.I18N_DATA = {
 
 },
 "hi": {
+ "Settings": "सेटिंग्स",
  "Benchmark failed:": "बेंचमार्क विफल:",
  "Clock lock": "घड़ी का ताला",
  "Done moving": "चलन पूरा हुआ",
@@ -5551,6 +5587,7 @@ window.I18N_DATA = {
 
 },
 "bn": {
+ "Settings": "সেটিংস",
  "Benchmark failed:": "বেঞ্চমার্ক ব্যর্থ হয়েছে:",
  "Clock lock": "ঘড়ির তালা",
  "Done moving": "চলন্ত সম্পন্ন",
@@ -5701,6 +5738,7 @@ window.I18N_DATA = {
 
 },
 "pa": {
+ "Settings": "ਸੈਟਿੰਗਜ਼",
  "Benchmark failed:": "ਬੈਂਚਮਾਰਕ ਅਸਫਲ:",
  "Clock lock": "ਘੜੀ ਦਾ ਤਾਲਾ",
  "Done moving": "ਚਲਦਾ ਹੋਇਆ",
@@ -5851,6 +5889,7 @@ window.I18N_DATA = {
 
 },
 "gu": {
+ "Settings": "સેટિંગ્સ",
  "Benchmark failed:": "બેન્ચમાર્ક નિષ્ફળ:",
  "Clock lock": "ઘડિયાળનું તાળું",
  "Done moving": "હલનચલન થયું",
@@ -6001,6 +6040,7 @@ window.I18N_DATA = {
 
 },
 "mr": {
+ "Settings": "सेटिंग्स",
  "Benchmark failed:": "बेंचमार्क अयशस्वी:",
  "Clock lock": "घड्याळाचे कुलूप",
  "Done moving": "हलवून झाले",
@@ -6151,6 +6191,7 @@ window.I18N_DATA = {
 
 },
 "ta": {
+ "Settings": "செட்டிங்ஸ்",
  "Benchmark failed:": "பெஞ்ச்மார்க் தோல்வி:",
  "Clock lock": "கடிகார பூட்டு",
  "Done moving": "நகர்த்த முடிந்தது",
@@ -6301,6 +6342,7 @@ window.I18N_DATA = {
 
 },
 "te": {
+ "Settings": "సెట్టింగ్స్",
  "Benchmark failed:": "బెంచ్‌మార్క్ విఫలమైంది:",
  "Clock lock": "గడియారం తాళం",
  "Done moving": "కదలడం పూర్తయింది",
@@ -6451,6 +6493,7 @@ window.I18N_DATA = {
 
 },
 "kn": {
+ "Settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
  "Benchmark failed:": "ಬೆಂಚ್ಮಾರ್ಕ್ ವಿಫಲವಾಗಿದೆ:",
  "Clock lock": "ಗಡಿಯಾರ ಲಾಕ್",
  "Done moving": "ಚಲಿಸುವುದು ಮುಗಿದಿದೆ",
@@ -6601,6 +6644,7 @@ window.I18N_DATA = {
 
 },
 "ml": {
+ "Settings": "അയ്യപ്പം",
  "Benchmark failed:": "ബെഞ്ച്മാർക്ക് പരാജയപ്പെട്ടു:",
  "Clock lock": "ക്ലോക്ക് ലോക്ക്",
  "Done moving": "നീങ്ങി കഴിഞ്ഞു",
@@ -6751,6 +6795,7 @@ window.I18N_DATA = {
 
 },
 "si": {
+ "Settings": "සැත්තිය",
  "Benchmark failed:": "මිණුම් ලකුණ අසාර්ථක විය:",
  "Clock lock": "ඔරලෝසු අගුල",
  "Done moving": "චලනය කර අවසන්",
@@ -6901,6 +6946,7 @@ window.I18N_DATA = {
 
 },
 "ne": {
+ "Settings": "सेटिङ्ग्स",
  "Benchmark failed:": "बेन्चमार्क असफल भयो:",
  "Clock lock": "घडी ताला",
  "Done moving": "सार्न सकियो",
@@ -7051,6 +7097,7 @@ window.I18N_DATA = {
 
 },
 "zh-CN": {
+ "Settings": "设置",
  "Benchmark failed:": "基准测试失败：",
  "Clock lock": "时钟锁",
  "Done moving": "搬家完毕",
@@ -7201,6 +7248,7 @@ window.I18N_DATA = {
 
 },
 "zh-TW": {
+ "Settings": "設定",
  "Benchmark failed:": "基準測試失敗：",
  "Clock lock": "時鐘鎖",
  "Done moving": "搬家完畢",
@@ -7351,6 +7399,7 @@ window.I18N_DATA = {
 
 },
 "ja": {
+ "Settings": "設定",
  "Benchmark failed:": "ベンチマークが失敗しました:",
  "Clock lock": "時計ロック",
  "Done moving": "移動完了",
@@ -7501,6 +7550,7 @@ window.I18N_DATA = {
 
 },
 "ko": {
+ "Settings": "설정",
  "Benchmark failed:": "벤치마크 실패:",
  "Clock lock": "시계 잠금",
  "Done moving": "이사 완료",
@@ -7649,6 +7699,7 @@ window.I18N_DATA = {
 
 },
 "th": {
+ "Settings": "ตั้งค่า",
  "Benchmark failed:": "เกณฑ์มาตรฐานล้มเหลว:",
  "Clock lock": "ล็อคนาฬิกา",
  "Done moving": "ย้ายเรียบร้อยแล้ว",
@@ -7799,6 +7850,7 @@ window.I18N_DATA = {
 
 },
 "vi": {
+ "Settings": "Cài đặt",
  "Benchmark failed:": "Điểm chuẩn không thành công:",
  "Clock lock": "Khóa đồng hồ",
  "Done moving": "Di chuyển xong",
@@ -7949,6 +8001,7 @@ window.I18N_DATA = {
 
 },
 "id": {
+ "Settings": "Pengaturan",
  "Benchmark failed:": "Tolok ukur gagal:",
  "Clock lock": "Kunci jam",
  "Done moving": "Selesai bergerak",
@@ -8099,6 +8152,7 @@ window.I18N_DATA = {
 
 },
 "ms": {
+ "Settings": "Tetapan",
  "Benchmark failed:": "Penanda aras gagal:",
  "Clock lock": "Kunci jam",
  "Done moving": "Selesai bergerak",
@@ -8249,6 +8303,7 @@ window.I18N_DATA = {
 
 },
 "tl": {
+ "Settings": "Mga Pagkakayari",
  "Benchmark failed:": "Nabigo ang benchmark:",
  "Clock lock": "Lock ng orasan",
  "Done moving": "Tapos na gumalaw",
@@ -8397,6 +8452,7 @@ window.I18N_DATA = {
 
 },
 "my": {
+ "Settings": "မှတ်တမ်းများ",
  "Benchmark failed:": "စံသတ်မှတ်ချက် မအောင်မြင်ပါ-",
  "Clock lock": "နာရီလော့ခ်",
  "Done moving": "ရွှေ့ပြီးပြီ။",
@@ -8547,6 +8603,7 @@ window.I18N_DATA = {
 
 },
 "km": {
+ "Settings": "ការកំណត់",
  "Benchmark failed:": "Benchmark បរាជ័យ៖",
  "Clock lock": "ចាក់សោនាឡិកា",
  "Done moving": "ធ្វើចលនា",
@@ -8697,6 +8754,7 @@ window.I18N_DATA = {
 
 },
 "lo": {
+ "Settings": "ການຕັ້ງຄ່າ",
  "Benchmark failed:": "Benchmark ລົ້ມເຫລວ:",
  "Clock lock": "ລັອກໂມງ",
  "Done moving": "ສຳເລັດການເຄື່ອນຍ້າຍ",
@@ -8847,6 +8905,7 @@ window.I18N_DATA = {
 
 },
 "mn": {
+ "Settings": "Тохирлуулга",
  "Benchmark failed:": "Жишиг амжилтгүй болсон:",
  "Clock lock": "Цагны түгжээ",
  "Done moving": "Хөдөлж дууслаа",
@@ -8997,6 +9056,7 @@ window.I18N_DATA = {
 
 },
 "kk": {
+ "Settings": "Параметрлер",
  "Benchmark failed:": "Бенчмарк сәтсіз аяқталды:",
  "Clock lock": "Сағат құлпы",
  "Done moving": "Қозғалыс аяқталды",
@@ -9147,6 +9207,7 @@ window.I18N_DATA = {
 
 },
 "uz": {
+ "Settings": "Sozlamalar",
  "Benchmark failed:": "Benchmark bajarilmadi:",
  "Clock lock": "Soat qulfi",
  "Done moving": "Harakat tugadi",
@@ -9297,6 +9358,7 @@ window.I18N_DATA = {
 
 },
 "ky": {
+ "Settings": "Орнотуулар",
  "Benchmark failed:": "Бенчмарк ишке ашкан жок:",
  "Clock lock": "Саат кулпу",
  "Done moving": "Кыймылдап бүттү",
@@ -9447,6 +9509,7 @@ window.I18N_DATA = {
 
 },
 "tg": {
+ "Settings": "Созлаҳот",
  "Benchmark failed:": "Нишондиҳанда ноком шуд:",
  "Clock lock": "Қулфи соат",
  "Done moving": "Ҳаракат кард",
@@ -9597,6 +9660,7 @@ window.I18N_DATA = {
 
 },
 "sw": {
+ "Settings": "Mipangilio",
  "Benchmark failed:": "Benchmark imeshindwa:",
  "Clock lock": "Saa ya kufuli",
  "Done moving": "Imemaliza kusonga",
@@ -9747,6 +9811,7 @@ window.I18N_DATA = {
 
 },
 "am": {
+ "Settings": "ማስተባበር",
  "Benchmark failed:": "ቤንችማርክ አልተሳካም፦",
  "Clock lock": "የሰዓት መቆለፊያ",
  "Done moving": "መንቀሳቀስ ተጠናቀቀ",
@@ -9897,6 +9962,7 @@ window.I18N_DATA = {
 
 },
 "ha": {
+ "Settings": "Sèttings",
  "Benchmark failed:": "Benchmark ya kasa:",
  "Clock lock": "Kulle agogo",
  "Done moving": "Anyi motsi",
@@ -10047,6 +10113,7 @@ window.I18N_DATA = {
 
 },
 "yo": {
+ "Settings": "Kɔ̀rɔ̀",
  "Benchmark failed:": "Aṣepari kuna:",
  "Clock lock": "Titiipa aago",
  "Done moving": "Ti pari gbigbe",
@@ -10196,6 +10263,7 @@ window.I18N_DATA = {
 
 },
 "ig": {
+ "Settings": "Ntọala",
  "Benchmark failed:": "Benchmark dara:",
  "Clock lock": "Mkpọchi elekere",
  "Done moving": "Emechaala ịkwaga",
@@ -10346,6 +10414,7 @@ window.I18N_DATA = {
 
 },
 "zu": {
+ "Settings": "Ibali",
  "Benchmark failed:": "Ibhentshimakhi yehlulekile:",
  "Clock lock": "Ilokhi yewashi",
  "Done moving": "Iqedile ukuhambisa",
@@ -10496,6 +10565,7 @@ window.I18N_DATA = {
 
 },
 "xh": {
+ "Settings": "Iintlankelo",
  "Benchmark failed:": "Umlinganiselo awuphumelelanga:",
  "Clock lock": "Isitshixo sewotshi",
  "Done moving": "Ugqibile ukuhambisa",
@@ -10645,6 +10715,7 @@ window.I18N_DATA = {
 
 },
 "af": {
+ "Settings": "Instellings",
  "Benchmark failed:": "Norm het misluk:",
  "Clock lock": "Horlosie slot",
  "Done moving": "Klaar geskuif",
@@ -10795,6 +10866,7 @@ window.I18N_DATA = {
 
 },
 "so": {
+ "Settings": "Dejinta",
  "Benchmark failed:": "Benchmark wuu fashilmay:",
  "Clock lock": "Quful saacad",
  "Done moving": "Dhaqdhaqaaq la dhameeyay",
@@ -10945,6 +11017,7 @@ window.I18N_DATA = {
 
 },
 "sn": {
+ "Settings": "Makwerekwere",
  "Benchmark failed:": "Benchmark yakundikana:",
  "Done moving": "Ndapedza kufamba",
  "NVIDIA GPU control": "NVIDIA GPU kutonga",
@@ -11089,6 +11162,7 @@ window.I18N_DATA = {
 
 },
 "mg": {
+ "Settings": "Vyavazano",
  "Benchmark failed:": "Tsy nahomby ny benchmark:",
  "Clock lock": "Hidin'ny famantaranandro",
  "Done moving": "Vita mihetsika",
@@ -11238,6 +11312,7 @@ window.I18N_DATA = {
 
 },
 "ny": {
+ "Settings": "Kɔ̀ndɔ̀",
  "Benchmark failed:": "Benchmark yalephera:",
  "Clock lock": "Koloko",
  "Done moving": "Ndasuntha",
@@ -11387,6 +11462,7 @@ window.I18N_DATA = {
 
 },
 "rw": {
+ "Settings": "Ibikorere",
  "Benchmark failed:": "Ibipimo byatsinzwe:",
  "Clock lock": "Gufunga isaha",
  "Done moving": "Byakozwe",
@@ -11535,6 +11611,7 @@ window.I18N_DATA = {
 
 },
 "ht": {
+ "Settings": "Anviwònman",
  "Benchmark failed:": "Benchmark echwe:",
  "Clock lock": "Revèy fèmen",
  "Done moving": "Fè mouvman",
@@ -11685,6 +11762,7 @@ window.I18N_DATA = {
 
 },
 "ceb": {
+ "Settings": "Mga Setting",
  "Benchmark failed:": "Napakyas ang benchmark:",
  "Clock lock": "Kandado sa orasan",
  "Done moving": "Nahuman na sa paglihok",
@@ -11835,6 +11913,7 @@ window.I18N_DATA = {
 
 },
 "haw": {
+ "Settings": "Kwɛ̀",
  "Benchmark failed:": "ʻAʻole i hāʻule ka hōʻailona:",
  "Clock lock": "Laka uaki",
  "Done moving": "Pau ka neʻe ʻana",
@@ -11985,6 +12064,7 @@ window.I18N_DATA = {
 
 },
 "sm": {
+ "Settings": "Fa'atonuga",
  "Benchmark failed:": "Ua le manuia le fa'ailoga:",
  "Clock lock": "Loka uati",
  "Done moving": "Ua uma ona gaoioi",
@@ -12135,6 +12215,7 @@ window.I18N_DATA = {
 
 },
 "la": {
+ "Settings": "Occasus",
  "Benchmark failed:": "Probatio defecit:",
  "Clock lock": "horologium cincinno",
  "Done moving": "factum movens",
@@ -12282,6 +12363,7 @@ window.I18N_DATA = {
 
 },
 "eo": {
+ "Settings": "Agordoj",
  "Benchmark failed:": "Komparmarko malsukcesis:",
  "Clock lock": "Horloĝa seruro",
  "Done moving": "Farita moviĝado",
@@ -12432,6 +12514,7 @@ window.I18N_DATA = {
 
 },
 "is": {
+ "Settings": "Settingu",
  "Benchmark failed:": "Viðmið mistókst:",
  "Clock lock": "Klukkulás",
  "Done moving": "Búinn að flytja",
@@ -12582,6 +12665,7 @@ window.I18N_DATA = {
 
 },
 "ga": {
+ "Settings": "Roghannaí",
  "Benchmark failed:": "Theip ar an tagarmharc:",
  "Clock lock": "Clog glas",
  "Done moving": "Críochnaithe ag bogadh",
@@ -12731,6 +12815,7 @@ window.I18N_DATA = {
 
 },
 "cy": {
+ "Settings": "Gosodiadau",
  "Benchmark failed:": "Meincnod wedi methu:",
  "Clock lock": "Clo cloc",
  "Done moving": "Wedi gorffen symud",
@@ -13031,6 +13116,7 @@ window.I18N_DATA = {
 
 },
 "sq": {
+ "Settings": "Rregullimet",
  "Benchmark failed:": "Standardi dështoi:",
  "Clock lock": "Kyçi i orës",
  "Done moving": "Lëvizja e mbaruar",
@@ -13181,6 +13267,7 @@ window.I18N_DATA = {
 
 },
 "mk": {
+ "Settings": "Налад",
  "Benchmark failed:": "Репер не успеа:",
  "Clock lock": "Заклучување на часовникот",
  "Done moving": "Завршено движење",
@@ -13331,6 +13418,7 @@ window.I18N_DATA = {
 
 },
 "bs": {
+ "Settings": "Postavke",
  "Benchmark failed:": "Benchmark nije uspio:",
  "Clock lock": "Sat brava",
  "Done moving": "Preseljenje je završeno",
@@ -13480,6 +13568,7 @@ window.I18N_DATA = {
 
 },
 "ca": {
+ "Settings": "Configuració",
  "Benchmark failed:": "El benchmark ha fallat:",
  "Clock lock": "Bloqueig del rellotge",
  "Done moving": "S'ha fet el moviment",
@@ -13630,6 +13719,7 @@ window.I18N_DATA = {
 
 },
 "eu": {
+ "Settings": "Ezarpenak",
  "Benchmark failed:": "Erreferentziak huts egin du:",
  "Clock lock": "Erlojuaren blokeoa",
  "Done moving": "Mugitzen amaitu",
@@ -13780,6 +13870,7 @@ window.I18N_DATA = {
 
 },
 "gl": {
+ "Settings": "Axustamentos",
  "Benchmark failed:": "Error de referencia:",
  "Clock lock": "Bloqueo do reloxo",
  "Done moving": "Feito o movemento",
@@ -13930,6 +14021,7 @@ window.I18N_DATA = {
 
 },
 "lb": {
+ "Settings": "Astellungen",
  "Benchmark failed:": "Benchmark gescheitert:",
  "Clock lock": "Auer Spär",
  "Done moving": "Beweegt fäerdeg",
@@ -14079,6 +14171,7 @@ window.I18N_DATA = {
 
 },
 "fy": {
+ "Settings": "Instellinge",
  "Benchmark failed:": "Benchmark mislearre:",
  "Clock lock": "Klok slot",
  "Done moving": "Ferhúzje klear",
@@ -14229,6 +14322,7 @@ window.I18N_DATA = {
 
 },
 "yi": {
+ "Settings": "סעטטינגס",
  "Benchmark failed:": "בענטשמאַרק דורכפאַל:",
  "Clock lock": "זייגער שלאָס",
  "Done moving": "געטאן מאָווינג",
@@ -14379,6 +14473,7 @@ window.I18N_DATA = {
 
 },
 "sd": {
+ "Settings": "سيٽنگون",
  "Benchmark failed:": "بينچ مارڪ ناڪام ٿيو:",
  "Clock lock": "گھڙيءَ جو تالا",
  "Done moving": "هليو ويو",

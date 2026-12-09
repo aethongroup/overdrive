@@ -63,8 +63,8 @@ class MainActivity : Activity() {
     private val rowViews = LinkedHashMap<String, View>()
     private val notedPanels = HashSet<LinearLayout>()
     private val gauges = HashMap<String, GaugeView>()
-    private val BG = Color.parseColor("#0E0E10"); private val CARD = Color.parseColor("#17171A"); private val RED = Color.parseColor("#FF3B30")
-    private val ORANGE = Color.parseColor("#FF8A1F"); private val MUTE = Color.parseColor("#A39A94"); private val HOT = Color.parseColor("#FFE9DC")
+    private val BG get() = Th.bg; private val CARD get() = Th.card; private val RED get() = Th.red
+    private val ORANGE get() = Th.orange; private val MUTE get() = Th.mute; private val HOT get() = Th.tx
     private val MONO = Typeface.MONOSPACE
     private val permButtons = HashMap<String, Button>()
     /** Rows that do something when they are touched, keyed by the row's own label. */
@@ -375,57 +375,17 @@ class MainActivity : Activity() {
         // A language chosen in the app wins over the device's, and is applied before anything is built so the whole
         // screen comes up in it rather than half in one language and half in the other.
         prefs().getString("lang", "")?.takeIf { it.isNotEmpty() }?.let { Tr.override(it) }
+        Th.resolve(this)   // both palettes live in Th; the theme is the person's choice, not the app's
         Monitor.attach(this)   // one sampler for the whole app; a screen subscribes to it instead of owning it
         // The moment of need for usage access, set before the monitor is built so the row arrives clickable: touching
         // the Front app reading raises Android's own screen for the permission that reading needs.
         rowClicks["Front app"] = { if (!usageGranted()) ask("usage") }
         window.statusBarColor = BG; window.navigationBarColor = BG
-        // The shell: a header, the tab bar, and one content area that swaps destinations. The order comes from
-        // Tabs.ORDER and nowhere else, so the phone and the desktop cannot drift apart: test/tab-order.py fails the
-        // build when src/ui/index.html and Tabs.kt disagree.
-        val shell = LinearLayout(this); shell.orientation = LinearLayout.VERTICAL
-        val head = LinearLayout(this); head.orientation = LinearLayout.VERTICAL
-        head.setPadding(dp(14), dp(20), dp(14), dp(6))
-        val title = TextView(this); title.text = "REDLINE"; mono(title, 26f, RED, true); title.letterSpacing = 0.08f
-        head.addView(title)
-        // The version this build actually is, read from the installed package rather than typed in anywhere, so a
-        // screenshot of the app says which build it is and nobody has to guess whether the phone has the new one.
-        run {
-            @Suppress("DEPRECATION")
-            val info = packageManager.getPackageInfo(packageName, 0)
-            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
-            val v = TextView(this); v.text = "v" + (info.versionName ?: "?") + "  build " + code
-            mono(v, 10f, MUTE); v.letterSpacing = 0.1f; head.addView(v)
-        }
-        head.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
-        // Seven tabs, all of them on screen, no swipe. The bar used to scroll and the last two sat past the right
-        // edge, where uiautomator could not even find them: a destination behind an unmarked swipe is a destination
-        // the user does not have. Two weighted rows fit any language; the labels shrink to fit instead of being cut.
-        tabBar = LinearLayout(this); tabBar!!.orientation = LinearLayout.VERTICAL
-        for (row in Tabs.ORDER.chunked(4)) {
-            val r = LinearLayout(this); r.orientation = LinearLayout.HORIZONTAL
-            for ((id, label) in row) {
-                val b = Button(this); b.text = tr(label).uppercase(); b.isAllCaps = false
-                b.minWidth = 0; b.minimumWidth = 0
-                b.typeface = Typeface.create(MONO, Typeface.BOLD)
-                b.letterSpacing = 0.04f
-                b.isSingleLine = true
-                b.setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
-                b.setPadding(dp(4), 0, dp(4), 0)
-                val lp = LinearLayout.LayoutParams(0, dp(32), 1f); lp.setMargins(0, 0, dp(6), dp(4)); b.layoutParams = lp
-                b.setOnClickListener { showTab(id) }
-                r.addView(b); tabButtons[id] = b
-            }
-            // an empty cell keeps the second row's columns under the first row's
-            while (r.childCount < 4) r.addView(View(this), LinearLayout.LayoutParams(0, dp(32), 1f))
-            tabBar!!.addView(r)
-        }
-        head.addView(tabBar)
-        shell.addView(head)
-        val contentArea = android.widget.FrameLayout(this)
-        content = contentArea
-        shell.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
-        showTab("mon")
+        // The shell: the header, one content area that swaps destinations, and the chrome the chosen look puts around
+        // them. The destinations and their order come from Tabs.ORDER and nowhere else, so the phone and the desktop
+        // cannot drift apart: test/tab-order.py fails the build when src/ui/index.html and Tabs.kt disagree.
+        val shell = buildChrome()
+        if (look != 3) showTab("mon")
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
         // the starting window's own size on #0E0E10, one motion, then it hands over once this content has painted.
         // Always gone by 2.5 s.
@@ -534,25 +494,220 @@ class MainActivity : Activity() {
         if (hasFocus) hideBars()
     }
 
-    private var tabBar: LinearLayout? = null
     private var content: android.widget.FrameLayout? = null
     private var current = "mon"
     private val tabViews = HashMap<String, View>()
-    private val tabButtons = HashMap<String, Button>()
+    /** The nav items of whichever chrome is on, keyed by destination, so one paint pass can mark the one that is on. */
+    private val navItems = LinkedHashMap<String, View>()
     private var padL = 0; private var padT = 0; private var padR = 0; private var padB = 0
+
+    /** Which of the three looks the person chose. 1 = bottom bar, 2 = chips, 3 = list with a sheet. */
+    private var look = 1
+    private var chromeRoot: LinearLayout? = null
+    private var sheet: View? = null
+    private var sheetBody: android.widget.FrameLayout? = null
+    private var sheetTitle: TextView? = null
 
     /** One destination on screen at a time. The tab is built the first time it is opened, then kept. */
     private fun showTab(id: String) {
         val view = tabViews.getOrPut(id) { buildTab(id) }
-        content?.removeAllViews(); content?.addView(view)
         current = id
-        for ((key, b) in tabButtons) {
-            val on = key == id
-            val bg = GradientDrawable(); bg.setColor(if (on) RED else CARD)
-            bg.setStroke(dp(1), if (on) RED else Color.parseColor("#2C2C32")); b.background = bg
-            b.setTextColor(if (on) Color.parseColor("#140604") else MUTE)
-        }
+        if (look == 3) { openSheet(id, view); return }
+        content?.removeAllViews(); content?.addView(view)
+        paintNav()
         if (id == "perms") { buildRows(); refreshPerms() }
+    }
+
+    // ---- the chrome: three looks over the same destinations ------------------------------------------------------
+    /**
+     * The three looks he was shown, as one shell with three ways of moving between the same destinations. Look 1 (the
+     * bottom bar with icons) is the default because it is the one that reads at phone width: five labels under five
+     * icons, a thumb's reach, and the same order as the desktop. The other two are a setting, not a different app.
+     */
+    private fun buildChrome(): LinearLayout {
+        look = prefs().getInt("look", 1).coerceIn(1, 3)
+        navItems.clear()
+        val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL
+        root.setBackgroundColor(BG)
+        root.addView(header())
+        content = android.widget.FrameLayout(this)
+        when (look) {
+            2 -> { root.addView(chipStrip()); root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f)) }
+            3 -> { root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f)); content!!.addView(destinationList()) }
+            else -> { root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f)); root.addView(bottomBar()) }
+        }
+        chromeRoot = root
+        return root
+    }
+
+    /** Brand and the two chips every look carries: the language, and light or dark. */
+    private fun header(): View {
+        val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
+        row.setPaddingRelative(dp(16), dp(16), dp(14), dp(8))
+        val brand = TextView(this)
+        val s = android.text.SpannableString("REDLINE")
+        s.setSpan(android.text.style.ForegroundColorSpan(RED), 0, 3, android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        s.setSpan(android.text.style.ForegroundColorSpan(HOT), 3, 7, android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        brand.text = s
+        brand.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); brand.textSize = 18f; brand.letterSpacing = 0.14f
+        row.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
+        row.addView(chip(langShort()) { pickLanguage() })
+        row.addView(chip(if (Th.light) tr("Dark") else tr("Light")) { setTheme(if (Th.light) "dark" else "light") })
+        return row
+    }
+
+    private fun chip(text: String, f: () -> Unit): TextView {
+        val t = TextView(this); t.text = text; t.textSize = 12f; t.setTextColor(HOT)
+        t.setPaddingRelative(dp(11), dp(6), dp(11), dp(6))
+        val bg = GradientDrawable(); bg.cornerRadius = dp(20).toFloat(); bg.setColor(Th.card2); bg.setStroke(dp(1), Th.line)
+        t.background = bg; t.isClickable = true; t.setOnClickListener { f() }
+        val lp = LinearLayout.LayoutParams(-2, -2); lp.setMargins(dp(6), 0, 0, 0); t.layoutParams = lp
+        return t
+    }
+
+    /** Look 1: the five primary destinations along the bottom, icons over labels. */
+    private fun bottomBar(): View {
+        val bar = LinearLayout(this); bar.orientation = LinearLayout.HORIZONTAL
+        val bg = GradientDrawable(); bg.cornerRadius = dp(20).toFloat(); bg.setColor(CARD); bg.setStroke(dp(1), Th.line)
+        bar.background = bg
+        val lp = LinearLayout.LayoutParams(-1, dp(64)); lp.setMargins(dp(10), dp(6), dp(10), dp(10)); bar.layoutParams = lp
+        for (id in Tabs.PRIMARY) {
+            val item = LinearLayout(this); item.orientation = LinearLayout.VERTICAL; item.gravity = Gravity.CENTER
+            item.isClickable = true
+            val icon = IconView(this, id); icon.tint = MUTE
+            val ic = LinearLayout.LayoutParams(dp(22), dp(22)); ic.gravity = Gravity.CENTER_HORIZONTAL; item.addView(icon, ic)
+            val lbl = TextView(this); lbl.text = tr(Tabs.label(id)); lbl.textSize = 10f; lbl.setTextColor(MUTE)
+            lbl.gravity = Gravity.CENTER; lbl.setPadding(0, dp(3), 0, 0); lbl.isSingleLine = true
+            lbl.setAutoSizeTextTypeUniformWithConfiguration(8, 10, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+            item.addView(lbl)
+            item.setOnClickListener { showTab(id) }
+            bar.addView(item, LinearLayout.LayoutParams(0, -1, 1f))
+            navItems[id] = item
+        }
+        return bar
+    }
+
+    /** Look 2: every destination as a chip across the top, one scrolling dashboard under it. */
+    private fun chipStrip(): View {
+        val strip = LinearLayout(this); strip.orientation = LinearLayout.HORIZONTAL
+        strip.setPaddingRelative(dp(14), 0, dp(14), dp(8))
+        for ((id, label) in Tabs.ORDER) {
+            val c = TextView(this); c.text = tr(label); c.textSize = 12f; c.isClickable = true
+            c.setPaddingRelative(dp(11), dp(6), dp(11), dp(6))
+            val lp = LinearLayout.LayoutParams(-2, -2); lp.setMargins(0, 0, dp(6), 0); c.layoutParams = lp
+            c.setOnClickListener { showTab(id) }
+            strip.addView(c); navItems[id] = c
+        }
+        val sc = android.widget.HorizontalScrollView(this); sc.isHorizontalScrollBarEnabled = false; sc.addView(strip)
+        return sc
+    }
+
+    /** Look 3: the destinations as a list, and each one opens in a sheet over it. */
+    private fun destinationList(): View {
+        val col = LinearLayout(this); col.orientation = LinearLayout.VERTICAL
+        col.setPaddingRelative(dp(14), dp(6), dp(14), dp(24))
+        for ((id, label) in Tabs.ORDER) {
+            val r = LinearLayout(this); r.orientation = LinearLayout.HORIZONTAL; r.gravity = Gravity.CENTER_VERTICAL
+            r.setPaddingRelative(dp(14), dp(14), dp(14), dp(14)); r.isClickable = true
+            val bg = GradientDrawable(); bg.cornerRadius = dp(16).toFloat(); bg.setColor(CARD); bg.setStroke(dp(1), Th.line); r.background = bg
+            val lp = LinearLayout.LayoutParams(-1, -2); lp.setMargins(0, 0, 0, dp(9)); r.layoutParams = lp
+            val ic = IconView(this, id); ic.tint = ORANGE; r.addView(ic, LinearLayout.LayoutParams(dp(24), dp(24)))
+            val t = TextView(this); t.text = tr(label); mono(t, 15f, HOT, true); t.setPaddingRelative(dp(12), 0, dp(12), 0)
+            r.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+            r.setOnClickListener { showTab(id) }
+            col.addView(r)
+        }
+        val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(col)
+        return sc
+    }
+
+    /** One destination opens in a sheet that comes up from the bottom over the list. */
+    private fun openSheet(id: String, view: View) {
+        val root = chromeRoot ?: return
+        closeSheet()
+        val wrap = android.widget.FrameLayout(this)
+        wrap.setBackgroundColor(Color.argb(170, 0, 0, 0)); wrap.isClickable = true
+        wrap.setOnClickListener { closeSheet() }
+        val card = LinearLayout(this); card.orientation = LinearLayout.VERTICAL; card.isClickable = true
+        val bg = GradientDrawable()
+        bg.cornerRadii = floatArrayOf(dp(22).toFloat(), dp(22).toFloat(), dp(22).toFloat(), dp(22).toFloat(), 0f, 0f, 0f, 0f)
+        bg.setColor(CARD); bg.setStroke(dp(1), Th.line); card.background = bg
+        val head = LinearLayout(this); head.orientation = LinearLayout.HORIZONTAL; head.gravity = Gravity.CENTER_VERTICAL
+        head.setPaddingRelative(dp(18), dp(14), dp(14), dp(8))
+        val t = TextView(this); t.text = tr(Tabs.label(id)); mono(t, 16f, HOT, true)
+        head.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+        head.addView(chip(tr("Close")) { closeSheet() })
+        card.addView(head)
+        val body = android.widget.FrameLayout(this); sheetBody = body
+        body.addView(view)
+        card.addView(body, LinearLayout.LayoutParams(-1, 0, 1f))
+        val lp = android.widget.FrameLayout.LayoutParams(-1, (resources.displayMetrics.heightPixels * 0.78f).toInt(), Gravity.BOTTOM)
+        wrap.addView(card, lp)
+        root.addView(wrap, LinearLayout.LayoutParams(-1, -1))
+        wrap.translationY = 2400f
+        wrap.animate().translationY(0f).setDuration(220).start()
+        sheet = wrap
+        sheetTitle = t
+    }
+
+    private fun closeSheet() {
+        val s = sheet ?: return
+        sheet = null; sheetBody = null
+        s.animate().translationY(s.height.toFloat().coerceAtLeast(1200f)).setDuration(180)
+            .withEndAction { try { chromeRoot?.removeView(s) } catch (e: Exception) { } }.start()
+    }
+
+    private fun paintNav() {
+        for ((id, item) in navItems) {
+            val on = id == current
+            when (item) {
+                is LinearLayout -> {
+                    val pill = GradientDrawable(); pill.cornerRadius = dp(14).toFloat()
+                    pill.setColor(if (on) (if (Th.light) Color.argb(20, 0, 0, 0) else Color.argb(28, 255, 255, 255)) else Color.TRANSPARENT)
+                    item.background = pill
+                    for (i in 0 until item.childCount) {
+                        val c = item.getChildAt(i)
+                        if (c is IconView) c.tint = if (on) HOT else MUTE
+                        if (c is TextView) c.setTextColor(if (on) HOT else MUTE)
+                    }
+                }
+                is TextView -> {
+                    val bg = GradientDrawable(); bg.cornerRadius = dp(20).toFloat(); bg.setColor(Th.card2)
+                    bg.setStroke(dp(1), if (on) ORANGE else Th.line); item.background = bg
+                    item.setTextColor(if (on) ORANGE else MUTE)
+                }
+            }
+        }
+    }
+
+    private fun setTheme(t: String) { prefs().edit().putString("theme", t).apply(); recreate() }
+    private fun setLook(n: Int) { prefs().edit().putInt("look", n.coerceIn(1, 3)).apply(); recreate() }
+
+    /** A labelled row of three choices, which is how both settings with three answers are drawn. */
+    private fun rowSeg(c: LinearLayout, label: String, options: List<String>, selected: Int, pick: (Int) -> Unit) {
+        val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(0, dp(8), 0, dp(8))
+        val l = TextView(this); l.text = tr(label); mono(l, 12f, MUTE)
+        row.addView(l, LinearLayout.LayoutParams(0, -2, 1f))
+        val seg = LinearLayout(this); seg.orientation = LinearLayout.HORIZONTAL
+        val sbg = GradientDrawable(); sbg.cornerRadius = dp(12).toFloat(); sbg.setColor(Th.card2); sbg.setStroke(dp(1), Th.line)
+        seg.background = sbg
+        options.forEachIndexed { i, opt ->
+            val b = TextView(this); b.text = tr(opt); b.textSize = 12f; b.isClickable = true
+            b.setPadding(dp(10), dp(7), dp(10), dp(7))
+            if (i == selected) { val on = GradientDrawable(); on.cornerRadius = dp(11).toFloat(); on.setColor(RED); b.background = on; b.setTextColor(Th.onAccent) }
+            else b.setTextColor(MUTE)
+            b.setOnClickListener { pick(i) }
+            seg.addView(b)
+        }
+        row.addView(seg)
+        c.addView(row)
+    }
+
+    /** The language named in itself, short enough to sit in a header chip. */
+    private fun langShort(): String {
+        val loc = java.util.Locale.forLanguageTag(Tr.lang)
+        return loc.getDisplayName(loc).substringBefore(" (")
     }
 
     /** A tab body: a scrolling column with the app's own margins, so every destination starts in the same place. */
@@ -741,6 +896,43 @@ class MainActivity : Activity() {
             val pc = panel(); title(pc, "Permissions"); root.addView(pc)
             for (r in rows) pc.addView(permButton(r.key) { r.ask(); h.postDelayed({ refreshPerms() }, 800) })
         }
+        "set" -> tabScroll { root ->
+            val app = panel(); title(app, "Appearance"); root.addView(app)
+            rowSeg(app, "Theme", listOf("System", "Light", "Dark"), listOf("system", "light", "dark").indexOf(Th.mode(this))) {
+                setTheme(listOf("system", "light", "dark")[it])
+            }
+            rowSeg(app, "Look", listOf("Cards", "Dashboard", "List"), look - 1) { setLook(it + 1) }
+            val lang = panel(); title(lang, "Language"); root.addView(lang)
+            val lr = LinearLayout(this); lr.orientation = LinearLayout.HORIZONTAL; lr.gravity = Gravity.CENTER_VERTICAL
+            lr.setPadding(0, dp(8), 0, dp(8))
+            val lt = TextView(this); lt.text = langShort(); mono(lt, 13f, HOT, true)
+            lr.addView(lt, LinearLayout.LayoutParams(0, -2, 1f))
+            lr.addView(chip(tr("Change")) { pickLanguage() })
+            lang.addView(lr)
+            // The three the bottom bar has no room for. Same order as Tabs.ORDER, so the two apps still agree.
+            val tools = panel(); title(tools, "Tools"); root.addView(tools)
+            for (id in listOf("bench", "games", "perms")) {
+                val r = LinearLayout(this); r.orientation = LinearLayout.HORIZONTAL; r.gravity = Gravity.CENTER_VERTICAL
+                r.setPadding(0, dp(13), 0, dp(13)); r.isClickable = true
+                val t = TextView(this); t.text = tr(Tabs.label(id)); mono(t, 13f, HOT, true)
+                r.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
+                val ic = IconView(this, id); ic.tint = MUTE; r.addView(ic, LinearLayout.LayoutParams(dp(20), dp(20)))
+                r.setOnClickListener { showTab(id) }
+                tools.addView(r)
+            }
+            val about = panel(); title(about, "About"); root.addView(about)
+            @Suppress("DEPRECATION")
+            val info = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+            val v = TextView(this); v.text = "REDLINE · Android · v" + (info.versionName ?: "?") + " (" + code + ")"
+            mono(v, 11f, MUTE); v.setPadding(0, dp(8), 0, dp(6)); about.addView(v)
+            val legal = TextView(this); legal.text = tr("Privacy and terms"); mono(legal, 11f, ORANGE, true)
+            legal.setPadding(0, dp(6), 0, dp(2)); legal.isClickable = true
+            legal.setOnClickListener {
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://datum-legal.pages.dev/redline/privacy"))) } catch (e: Exception) { }
+            }
+            about.addView(legal)
+        }
         else -> tabScroll { root ->
             val c = panel(); title(c, id); root.addView(c)
         }
@@ -804,6 +996,7 @@ class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
+        if (sheet != null) { closeSheet(); return }
         if (current != "mon") { showTab("mon"); return }
         super.onBackPressed()
     }

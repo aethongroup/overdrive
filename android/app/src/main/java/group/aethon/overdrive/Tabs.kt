@@ -16,8 +16,17 @@ object Tabs {
         "bench" to "Benchmark",
         "prof" to "Profiles",
         "games" to "Games",
-        "perms" to "Permissions"
+        "perms" to "Permissions",
+        "set" to "Settings"
     )
+
+    /**
+     * The five the phone's bottom bar carries. A bar of eight is not a bar, it is a menu with tiny type; the other three
+     * destinations stay one tap away inside Settings, in the same order they hold here, so nothing is lost and the
+     * order the two apps share is still one list.
+     */
+    val PRIMARY: List<String> = listOf("mon", "ctl", "fps", "prof", "set")
+
 
     fun ids(): List<String> = ORDER.map { it.first }
 

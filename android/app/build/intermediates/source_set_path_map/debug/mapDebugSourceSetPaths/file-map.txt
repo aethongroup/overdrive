@@ -1,0 +1,7 @@
+group.aethon.overdrive.app-pngs-0 /tmp/od/android/app/build/generated/res/pngs/debug
+group.aethon.overdrive.app-resValues-1 /tmp/od/android/app/build/generated/res/resValues/debug
+group.aethon.overdrive.app-packageDebugResources-2 /tmp/od/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+group.aethon.overdrive.app-packageDebugResources-3 /tmp/od/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+group.aethon.overdrive.app-debug-4 /tmp/od/android/app/build/intermediates/merged_res/debug/mergeDebugResources
+group.aethon.overdrive.app-debug-5 /tmp/od/android/app/src/debug/res
+group.aethon.overdrive.app-main-6 /tmp/od/android/app/src/main/res

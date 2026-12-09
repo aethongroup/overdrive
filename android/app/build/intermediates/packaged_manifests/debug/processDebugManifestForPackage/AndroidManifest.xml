@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="group.aethon.overdrive"
+    android:versionCode="55"
+    android:versionName="0.8.42" >
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+    <!--
+         Only what the app does. A monitor reads battery, memory, storage, network and the foreground app: it has no
+         business with SMS, contacts, calendar, the camera, the microphone, location, the media libraries, all-files
+         access or installing packages. Those were in here and none of them was used; a manifest that asks for them
+         makes an honest monitor look like a banking trojan, and Play Protect blocked the install for exactly that.
+    -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!--
+         Seeing which apps are installed is not a permission: a <queries> entry is the declaration Android 11 and up
+         asks for, and this one names only the launcher intent, which is exactly the list the Games tab reads. No
+         QUERY_ALL_PACKAGES, and no new permission in the list above.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="REDLINE"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/OdTheme" >
+
+        <!--
+             The launcher is the app itself. There used to be a LaunchActivity playing a film first, which meant the
+             system splash, then the film, then the app: three appearances for one tap. Now the starting window
+             (SplashTheme) paints #0E0E10 with the mark at the size the app's own first frame uses, the app switches
+             to OdTheme and paints that same frame, the mark moves once, and the app is there: one screen, not two.
+        -->
+        <activity
+            android:name="group.aethon.overdrive.MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:theme="@style/SplashTheme" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!--
+             There was a NotificationListenerService here. It read nothing: the class was empty and no code
+             anywhere touched a notification. Its only effect was to make REDLINE appear in Android's
+             notification-access list so a row in the permissions screen could ask the user for access the app
+             never used. Asking for that is wrong whether or not Play Protect notices, and it is also what
+             blocks a browser install on his phone. Both the declaration and the row are gone.
+        -->
+        <service
+            android:name="group.aethon.overdrive.OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" >
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating on-screen system monitor drawn over other apps" />
+        </service>
+    </application>
+
+</manifest>
