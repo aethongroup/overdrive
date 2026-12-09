@@ -53,6 +53,23 @@ happens to look right is how a wrong word gets in.
 | 2026-12-09 | la (Latin) | 40 identical strings | the same shape: guesses of English, Galician, Haitian and Croatian on short labels, and back-translations like "Ring" for Cancel and "Tank" for Shutdown. Discarded whole. |
 
 What this shows: on one- and two-word labels there is nothing for a language guess to hold on to, so the
-guess rule as written discards nearly every batch. Sentences would pass it; labels will not. The next
-attempt should either translate the labels inside a sentence that carries them ("the Cancel button") and
-cut the label back out, or accept a second independent source agreeing before a short string is kept.
+guess rule as written discards nearly every batch.
+
+## Carrier sentences, tried and rejected (2026-12-09)
+
+The agreed next attempt was to put the label inside a sentence so a language guess has something to work
+with, then cut the label back out and require it to pass back-translation standing alone. Both shapes were
+tried on Shona and neither is trustworthy:
+
+- Bracketed carrier ("Press [Cancel] to continue."). The model treats bracketed text as a placeholder and
+  returns it unchanged: 12 labels produced 12 English answers inside the brackets, one real translation
+  ("Connection" as "Konekcini") and nothing else.
+- Nonsense diff ("Press Cancel to continue." against "Press zzqxv to continue."). The alignment works and
+  the differing token is the translated label, but the answers are not labels: "CPU cores" came back as
+  "mabhuku", which back-translates to "books", and "FPS Overlay" came back as "FPS" alone, which passed
+  the guard only because the English source also contains "FPS". That second case is the dangerous one: a
+  partial word passing a check built to look for a word from the source.
+
+The guard needs to reject a candidate that is a bare token of the source before this route can be trusted
+at all. Until a published source turns up (CLDR, a maintained dictionary) for these labels, they show
+English on that screen and this file is the record that they were tried.
