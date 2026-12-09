@@ -33,4 +33,8 @@ adb shell settings put global animator_duration_scale 0.0 >/dev/null 2>&1
 for pkg in com.android.chrome com.google.android.setupwizard; do
   adb shell pm disable-user --user 0 "$pkg" >/dev/null 2>&1 && echo "ready: disabled $pkg"
 done
+# The notification shade took the focus in the safe-area run on 9 Dec, after Chrome and the setup wizard were already
+# out of the way: a notification arrived over the app mid-run. Nothing here wants a heads-up banner in a picture.
+adb shell settings put global heads_up_notifications_enabled 0 >/dev/null 2>&1
+adb shell cmd statusbar collapse >/dev/null 2>&1
 echo "ready: immersive-mode confirmation off, system error dialogs off, animations at 0"

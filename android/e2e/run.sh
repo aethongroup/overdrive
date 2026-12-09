@@ -200,3 +200,17 @@ cat $OUT/overlay-drag.txt $OUT/overlay-window.txt $OUT/service-count.txt $OUT/se
 [ -s $OUT/crashes.txt ] && exit 2
 [ -s $OUT/problems.txt ] && exit 3
 exit 0
+
+# ---- the narrow width, in English ----
+# The owner asked for the label boxes at 360dp, not the whole bar. The Arabic set covers 360 and 390; this is the same
+# measurement for English at 360, taken the same way so the two can be compared without converting anything by hand.
+adb shell wm density 480 >/dev/null 2>&1; sleep 3
+adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
+adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1
+for i in $(seq 1 40); do f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r'); case "$f" in *group.aethon.overdrive*) break ;; esac; sleep 1; done
+sleep 3
+shot nav-360
+adb shell uiautomator dump /sdcard/ui-nav-360.xml >/dev/null 2>&1
+adb pull /sdcard/ui-nav-360.xml $OUT/ui-nav-360.xml >/dev/null 2>&1
+echo "nav at 360dp captured: $(wc -c < $OUT/nav-360.png) bytes"
+adb shell wm density reset >/dev/null 2>&1 || true
