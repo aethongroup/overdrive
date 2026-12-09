@@ -311,7 +311,8 @@
   "Add game": "Spiel hinzufügen",
   "No games found": "Keine Spiele gefunden",
   "Installed apps": "Installierte Apps",
-  "Cancel": "Abbrechen"
+  "Cancel": "Abbrechen",
+  "System": "System"
  },
  "es": {
   " s (longer saves battery)": " s (ya ahorra batería)",
@@ -1883,7 +1884,8 @@
   "Add game": "Spel toevoegen",
   "No games found": "Geen spellen gevonden",
   "Installed apps": "Geïnstalleerde apps",
-  "Cancel": "Annuleer"
+  "Cancel": "Annuleer",
+  "Dashboard": "Dashboard"
  },
  "sv": {
   " s (longer saves battery)": " s (sparar batteri längre)",
@@ -2198,7 +2200,8 @@
   "Add game": "Lägg till spel",
   "No games found": "Inga spel hittades",
   "Installed apps": "Installerade appar",
-  "Cancel": "Avbryt"
+  "Cancel": "Avbryt",
+  "System": "System"
  },
  "af": {
   " s (longer saves battery)": " s (spaar battery langer)",
@@ -3138,7 +3141,8 @@
   "Add game": "Oyun əlavə edin",
   "No games found": "Heç bir oyun tapılmadı",
   "Installed apps": "Quraşdırılmış proqramlar",
-  "Cancel": "Ləğv et"
+  "Cancel": "Ləğv et",
+  "About": "Haqqında"
  },
  "be": {
   " s (longer saves battery)": " s (даўжэй захоўвае батарэю)",
@@ -3452,7 +3456,14 @@
   "Add game": "Дадаць гульню",
   "No games found": "Гульні не знойдзены",
   "Installed apps": "Усталяваныя праграмы",
-  "Cancel": "Адмяніць"
+  "Cancel": "Адмяніць",
+  "About": "Аб",
+  "Dark": "Цёмны",
+  "Dashboard": "Прыборная панэль",
+  "Light": "Святло",
+  "List": "Спіс",
+  "Privacy and terms": "Канфідэнцыяльнасць і ўмовы",
+  "Theme": "Тэма"
  },
  "bg": {
   " s (longer saves battery)": " s (по-дълго пести батерията)",
@@ -5019,7 +5030,8 @@
   "Add game": "Idugang ang dula",
   "No games found": "Walay dula nga nakit-an",
   "Installed apps": "Gi-install nga mga app",
-  "Cancel": "Pagkanselar"
+  "Cancel": "Pagkanselar",
+  "Light": "Kahayag"
  },
  "cs": {
   " s (longer saves battery)": " s (déle šetří baterii)",
@@ -5961,7 +5973,9 @@
   "Add game": "Tilføj spil",
   "No games found": "Ingen spil fundet",
   "Installed apps": "Installerede apps",
-  "Cancel": "Annuller"
+  "Cancel": "Annuller",
+  "Dashboard": "Dashboard",
+  "System": "System"
  },
  "el": {
   " s (longer saves battery)": " s (περισσότερο εξοικονόμηση μπαταρίας)",
@@ -8159,7 +8173,8 @@
   "Add game": "Add spultsje",
   "No games found": "Gjin spultsjes fûn",
   "Installed apps": "Ynstallearre apps",
-  "Cancel": "Ofbrekke"
+  "Cancel": "Ofbrekke",
+  "Dashboard": "Dashboard"
  },
  "ga": {
   " s (longer saves battery)": " s (sábhálann sé ceallraí níos faide)",
@@ -8473,7 +8488,8 @@
   "Add game": "Cuir cluiche",
   "No games found": "Níor aimsíodh aon cluichí",
   "Installed apps": "Aipeanna suiteáilte",
-  "Cancel": "Cealaigh"
+  "Cancel": "Cealaigh",
+  "Dashboard": "Deais"
  },
  "gl": {
   " s (longer saves battery)": " s (aforra batería)",
@@ -9729,7 +9745,8 @@
   "Add game": "Pāʻani pāʻani",
   "No games found": "ʻAʻohe pāʻani i loaʻa",
   "Installed apps": "Nā polokalamu i hoʻokomo ʻia",
-  "Cancel": "Hoʻopau"
+  "Cancel": "Hoʻopau",
+  "Privacy and terms": "Pilikino a me nā ʻōlelo"
  },
  "he": {
   " s (longer saves battery)": " s (חוסך יותר בסוללה)",
@@ -10670,7 +10687,8 @@
   "Add game": "Dodaj igru",
   "No games found": "Nije pronađena nijedna igra",
   "Installed apps": "Instalirane aplikacije",
-  "Cancel": "Odustani"
+  "Cancel": "Odustani",
+  "About": "Oko"
  },
  "ht": {
   " s (longer saves battery)": " s (pi long sove batri)",
@@ -10984,7 +11002,11 @@
   "Add game": "Ajoute jwèt",
   "No games found": "Pa gen jwèt yo te jwenn",
   "Installed apps": "Enstale aplikasyon yo",
-  "Cancel": "Anile"
+  "Cancel": "Anile",
+  "Appearance": "Aparans",
+  "Dashboard": "Dach",
+  "Privacy and terms": "Konfidansyalite ak tèm",
+  "Tools": "Zouti"
  },
  "hu": {
   " s (longer saves battery)": " s (tovább kíméli az akkumulátort)",
@@ -11612,7 +11634,16 @@
   "Add game": "Ավելացնել խաղ",
   "No games found": "Խաղեր չեն գտնվել",
   "Installed apps": "Տեղադրված հավելվածներ",
-  "Cancel": "Չեղարկել"
+  "Cancel": "Չեղարկել",
+  "About": "Մոտ",
+  "Cards": "Քարտեր",
+  "Dark": "Մութ",
+  "Dashboard": "Վահանակ",
+  "Light": "Լույս",
+  "List": "Ցուցակ",
+  "Look": "Նայիր",
+  "Privacy and terms": "Գաղտնիություն և պայմաններ",
+  "Theme": "Թեմա"
  },
  "id": {
   " s (longer saves battery)": " s (lebih hemat baterai)",
@@ -12240,7 +12271,8 @@
   "Add game": "Tinye egwuregwu",
   "No games found": "Enweghị egwuregwu ahụrụ",
   "Installed apps": "Ngwa arụnyere",
-  "Cancel": "Kagbuo"
+  "Cancel": "Kagbuo",
+  "System": "Sistemu"
  },
  "is": {
   " s (longer saves battery)": " s (sparar lengur rafhlöðu)",
@@ -12554,7 +12586,10 @@
   "Add game": "Bæta við leik",
   "No games found": "Engir leikir fundust",
   "Installed apps": "Uppsett forrit",
-  "Cancel": "Hætta við"
+  "Cancel": "Hætta við",
+  "Cards": "Spil",
+  "Dark": "Myrkur",
+  "Theme": "Þema"
  },
  "ja": {
   " s (longer saves battery)": " s (長くするとバッテリーが節約されます)",
@@ -13181,7 +13216,16 @@
   "Add game": "თამაშის დამატება",
   "No games found": "თამაშები ვერ მოიძებნა",
   "Installed apps": "დაინსტალირებული აპლიკაციები",
-  "Cancel": "გაუქმება"
+  "Cancel": "გაუქმება",
+  "About": "შესახებ",
+  "Cards": "ბარათები",
+  "Dark": "ბნელი",
+  "Dashboard": "დაფა",
+  "Light": "სინათლე",
+  "List": "სია",
+  "Look": "შეხედე",
+  "Privacy and terms": "კონფიდენციალურობა და პირობები",
+  "Theme": "თემა"
  },
  "kk": {
   " s (longer saves battery)": " s (батареяны ұзағырақ үнемдейді)",
@@ -14124,7 +14168,16 @@
   "Add game": "ಆಟವನ್ನು ಸೇರಿಸಿ",
   "No games found": "ಯಾವುದೇ ಆಟಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
   "Installed apps": "ಸ್ಥಾಪಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
-  "Cancel": "ರದ್ದುಮಾಡು"
+  "Cancel": "ರದ್ದುಮಾಡು",
+  "About": "ಬಗ್ಗೆ",
+  "Cards": "ಕಾರ್ಡ್‌ಗಳು",
+  "Dark": "ಕತ್ತಲು",
+  "Dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+  "Light": "ಬೆಳಕು",
+  "List": "ಪಟ್ಟಿ",
+  "Look": "ನೋಡು",
+  "Privacy and terms": "ಗೌಪ್ಯತೆ ಮತ್ತು ನಿಯಮಗಳು",
+  "Theme": "ಥೀಮ್"
  },
  "ko": {
   " s (longer saves battery)": " s(배터리가 오래 절약됨)",
@@ -14743,7 +14796,34 @@
   "Add game": "یاری زیاد بکە",
   "No games found": "هیچ یارییەک نەدۆزراوەتەوە",
   "Installed apps": "ئەپەکانی دامەزراو",
-  "Cancel": "هەڵوەشاندنەوە"
+  "Cancel": "هەڵوەشاندنەوە",
+  "About": "دەربارەی...",
+  "Appearance": "دەرکەوتن",
+  "Benchmark failed:": "بنچمارک شکستی هێنا:",
+  "Cards": "کارتەکان",
+  "Change": "گۆڕانکاری",
+  "Clock lock": "قوفڵی کاتژمێر",
+  "Dark": "تاریک",
+  "Dashboard": "داشبۆرد",
+  "Done moving": "جووڵە تەواو بوو",
+  "GPU fan control": "کۆنترۆڵی پانکەی GPU",
+  "Light": "ڕووناکی",
+  "List": "لیستی",
+  "Look": "سەیرکە",
+  "NVIDIA GPU control": "NVIDIA کۆنترۆڵی GPU",
+  "Per-game FPS (PresentMon)": "FPS بۆ هەر یارییەک (PresentMon)",
+  "Per-game FPS stopped:": "FPS بۆ هەر یارییەک وەستا:",
+  "Power plans": "پلانەکانی دەسەڵات",
+  "Privacy and terms": "تایبەتمەندی و مەرجەکان",
+  "Stop session log": "لۆگی دانیشتنەکان بوەستێنە",
+  "Supported": "پشتگیری دەکرێت",
+  "System": "سیستەم",
+  "Testing": "تاقیکردنەوە",
+  "Theme": "تەوەر",
+  "Tools": "ئامرازەکان",
+  "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds بوونیان هەیە و بەستەرەکە دەچێتە سەر بڵاوکراوەی ئێستا، بەڵام .dmg واژۆ نەکراوە، بۆیە Gatekeeper بە دوو کلیک ڕەتیدەکاتەوە تا کەسێک یەکێکیان لەسەر ماکێکی ڕاستەقینە دەکاتەوە و پشتڕاستی دەکاتەوە کە کاردەکات. تا ئێستا کەس نەیکردووە.",
+  "thread": "تەوەرەکە",
+  "threads": "تەوەرەکان"
  },
  "ky": {
   " s (longer saves battery)": " с (батареяны көбүрөөк үнөмдөйт)",
@@ -15052,7 +15132,16 @@
   "Add game": "Оюн кошуу",
   "No games found": "Оюндар табылган жок",
   "Installed apps": "Орнотулган колдонмолор",
-  "Cancel": "Жокко чыгаруу"
+  "Cancel": "Жокко чыгаруу",
+  "About": "Жөнүндө",
+  "Cards": "Карталар",
+  "Dark": "Караңгы",
+  "Dashboard": "Куралдар тактасы",
+  "Light": "Жарык",
+  "List": "Тизме",
+  "Look": "Кара",
+  "Privacy and terms": "Купуялык жана шарттар",
+  "Theme": "Тема"
  },
  "la": {
   " s (longer saves battery)": " s (iam servat altilium)",
@@ -15679,7 +15768,10 @@
   "Add game": "Spill dobäisetzen",
   "No games found": "Keng Spiller fonnt",
   "Installed apps": "Installéiert Apps",
-  "Cancel": "Ofbriechen"
+  "Cancel": "Ofbriechen",
+  "Look": "Kuckt",
+  "System": "System",
+  "Tools": "Tools Menü"
  },
  "lo": {
   " s (longer saves battery)": " s (ປະຫຍັດແບດເຕີຣີໄດ້ດົນກວ່າ)",
@@ -15991,7 +16083,16 @@
   "Add game": "ເພີ່ມເກມ",
   "No games found": "ບໍ່ພົບເກມ",
   "Installed apps": "ແອັບທີ່ຕິດຕັ້ງແລ້ວ",
-  "Cancel": "ຍົກເລີກ"
+  "Cancel": "ຍົກເລີກ",
+  "About": "ກ່ຽວກັບ",
+  "Cards": "ບັດ",
+  "Dark": "ມືດ",
+  "Dashboard": "ແຜງໜ້າປັດ",
+  "Light": "ແສງສະຫວ່າງ",
+  "List": "ລາຍການ",
+  "Look": "ເບິ່ງ",
+  "Privacy and terms": "ຄວາມເປັນສ່ວນຕົວ ແລະເງື່ອນໄຂ",
+  "Theme": "ຫົວຂໍ້"
  },
  "lt": {
   " s (longer saves battery)": " s (ilgiau taupo akumuliatorių)",
@@ -16621,7 +16722,8 @@
   "Add game": "Pievienot spēli",
   "No games found": "Nav atrasta neviena spēle",
   "Installed apps": "Instalētās lietotnes",
-  "Cancel": "Atcelt"
+  "Cancel": "Atcelt",
+  "Cards": "Kartes"
  },
  "mg": {
   " s (longer saves battery)": " s (mitsitsy bateria lava kokoa)",
@@ -16935,7 +17037,8 @@
   "Add game": "Ampio lalao",
   "No games found": "Tsy misy lalao hita",
   "Installed apps": "Apps napetraka",
-  "Cancel": "Manafoana"
+  "Cancel": "Manafoana",
+  "Privacy and terms": "Privacy sy fepetra"
  },
  "mk": {
   " s (longer saves battery)": " s (подолго заштедува батерија)",
@@ -17249,7 +17352,8 @@
   "Add game": "Додадете игра",
   "No games found": "Не се пронајдени игри",
   "Installed apps": "Инсталирани апликации",
-  "Cancel": "Откажи"
+  "Cancel": "Откажи",
+  "Privacy and terms": "Приватност и услови"
  },
  "ml": {
   " s (longer saves battery)": " s (നീണ്ട ബാറ്ററി ലാഭിക്കുന്നു)",
@@ -17873,7 +17977,8 @@
   "Add game": "Тоглоом нэмэх",
   "No games found": "Тоглоом олдсонгүй",
   "Installed apps": "Суулгасан програмууд",
-  "Cancel": "Цуцлах"
+  "Cancel": "Цуцлах",
+  "Theme": "Сэдэв"
  },
  "mr": {
   " s (longer saves battery)": " s (बॅटरी जास्त वेळ वाचवते)",
@@ -18502,7 +18607,8 @@
   "Add game": "Tambah permainan",
   "No games found": "Tiada permainan ditemui",
   "Installed apps": "Apl yang dipasang",
-  "Cancel": "Batal"
+  "Cancel": "Batal",
+  "Privacy and terms": "Privasi dan syarat"
  },
  "mt": {
   " s (longer saves battery)": " s (itwal tiffranka l-batterija)",
@@ -18755,7 +18861,7 @@
   "Send test alert": "Ibgħat twissija tat-test",
   "Session logs": "Reġistri tas-sessjoni",
   "Set as default home app": "Issettja bħala app tad-dar default",
-  "Settings": "Settings",
+  "Settings": "Settings tal-app",
   "Settings opened. Change it, come back and press Refresh.": "Settings miftuħa. Ibdelha, erġa 'lura u agħfas Aġġorna.",
   "Severe throttling": "throttling sever",
   "Show REDLINE": "Uri REDLINE",
@@ -18817,7 +18923,9 @@
   "Add game": "Żid logħba",
   "No games found": "Ma nstab l-ebda logħob",
   "Installed apps": "Apps installati",
-  "Cancel": "Ikkanċella"
+  "Cancel": "Ikkanċella",
+  "Privacy and terms": "Privatezza u termini",
+  "Tools": "Għodda"
  },
  "my": {
   " s (longer saves battery)": " s (ဘက်ထရီ ပိုကြာကြာ သက်သာစေသည်)",
@@ -19131,7 +19239,8 @@
   "Add game": "ဂိမ်းထည့်ပါ။",
   "No games found": "ဂိမ်းမတွေ့ပါ။",
   "Installed apps": "ထည့်သွင်းထားသောအက်ပ်များ",
-  "Cancel": "မလုပ်တော့"
+  "Cancel": "မလုပ်တော့",
+  "Dashboard": "ဒိုင်ခွက်"
  },
  "ne": {
   " s (longer saves battery)": " s (लामो समयसम्म ब्याट्री बचत गर्छ)",
@@ -19757,7 +19866,8 @@
   "Add game": "Legg til spill",
   "No games found": "Ingen spill funnet",
   "Installed apps": "Installerte apper",
-  "Cancel": "Avbryt"
+  "Cancel": "Avbryt",
+  "System": "System"
  },
  "ny": {
   " s (longer saves battery)": " s (kupulumutsa batire kwa nthawi yayitali)",
@@ -20070,7 +20180,8 @@
   "Add game": "Onjezani masewera",
   "No games found": "Palibe masewera omwe apezeka",
   "Installed apps": "Mapulogalamu oikidwa",
-  "Cancel": "Letsani"
+  "Cancel": "Letsani",
+  "System": "Dongosolo"
  },
  "pa": {
   " s (longer saves battery)": " s (ਲੰਬਾ ਸਮਾਂ ਬੈਟਰੀ ਬਚਾਉਂਦਾ ਹੈ)",
@@ -21013,7 +21124,18 @@
   "Add game": "لوبه اضافه کړئ",
   "No games found": "هیڅ لوبه ونه موندل شوه",
   "Installed apps": "نصب شوي ایپسونه",
-  "Cancel": "لغوه کړئ"
+  "Cancel": "لغوه کړئ",
+  "About": "په اړه",
+  "Appearance": "بڼه",
+  "Cards": "کارتونه",
+  "Dark": "تیاره",
+  "Dashboard": "ډشبورډ",
+  "Light": "رڼا",
+  "List": "لیست",
+  "Look": "وګوره",
+  "Privacy and terms": "محرمیت او شرایط",
+  "System": "سیسټم",
+  "Theme": "موضوع"
  },
  "ro": {
   " s (longer saves battery)": " s (economisește mai mult bateria)",
@@ -21642,7 +21764,8 @@
   "Add game": "Добавить игру",
   "No games found": "Игры не найдены",
   "Installed apps": "Установленные приложения",
-  "Cancel": "Отмена"
+  "Cancel": "Отмена",
+  "About": "О"
  },
  "rw": {
   " s (longer saves battery)": " s (igihe kirekire kibika bateri)",
@@ -22271,7 +22394,19 @@
   "Add game": "راند شامل ڪريو",
   "No games found": "ڪابه راند نه ملي",
   "Installed apps": "انسٽال ٿيل ائپس",
-  "Cancel": "منسوخ ڪريو"
+  "Cancel": "منسوخ ڪريو",
+  "About": "بابت",
+  "Appearance": "ظاهر",
+  "Cards": "ڪارڊ",
+  "Change": "تبديلي",
+  "Dark": "ڳاڙهو",
+  "Dashboard": "ڊيش بورڊ",
+  "Light": "روشني",
+  "List": "فهرست",
+  "Look": "ڏس",
+  "Privacy and terms": "رازداري ۽ شرطون",
+  "Theme": "موضوع",
+  "Tools": "اوزار"
  },
  "si": {
   " s (longer saves battery)": " s (තවත් බැටරි ඉතිරි කරයි)",
@@ -22583,7 +22718,9 @@
   "Add game": "ක්රීඩාව එක් කරන්න",
   "No games found": "ක්‍රීඩා කිසිවක් හමු නොවීය",
   "Installed apps": "ස්ථාපිත යෙදුම්",
-  "Cancel": "අවලංගු කරන්න"
+  "Cancel": "අවලංගු කරන්න",
+  "Dark": "අඳුරු",
+  "Theme": "තේමාව"
  },
  "sk": {
   " s (longer saves battery)": " s (dlhšie šetrí batériu)",
@@ -23527,7 +23664,13 @@
   "Add game": "Faaopoopo taaloga",
   "No games found": "Leai ni ta'aloga na maua",
   "Installed apps": "Fa'apipi'i polokalame",
-  "Cancel": "Fa'aleaogaina"
+  "Cancel": "Fa'aleaogaina",
+  "Appearance": "Fa'aaliga",
+  "Change": "Suiga",
+  "Dashboard": "Laupapa laupapa",
+  "Privacy and terms": "Fa'alilolilo ma aiaiga",
+  "System": "Faiga",
+  "Tools": "Meafaigaluega"
  },
  "sn": {
   " s (longer saves battery)": " s (kurebesa bhatiri)",
@@ -23839,7 +23982,8 @@
   "Add game": "Wedzera mutambo",
   "No games found": "Hapana mitambo yawanikwa",
   "Installed apps": "Mapurogiramu akaiswa",
-  "Cancel": "Cancel"
+  "Cancel": "Cancel",
+  "About": "Nezve app iyi"
  },
  "so": {
   " s (longer saves battery)": " s (batterigu waqti dheer ayuu kaydiyaa)",
@@ -24153,7 +24297,9 @@
   "Add game": "Ciyaar ku dar",
   "No games found": "Wax ciyaar ah lama helin",
   "Installed apps": "Apps la rakibay",
-  "Cancel": "Jooji"
+  "Cancel": "Jooji",
+  "Change": "Beddel",
+  "Privacy and terms": "Qarsoodi iyo shuruudaha"
  },
  "sq": {
   " s (longer saves battery)": " s (kurse më gjatë baterinë)",
@@ -25096,7 +25242,8 @@
   "Add game": "Ongeza mchezo",
   "No games found": "Hakuna michezo iliyopatikana",
   "Installed apps": "Programu zilizosakinishwa",
-  "Cancel": "Ghairi"
+  "Cancel": "Ghairi",
+  "Dashboard": "Dashibodi"
  },
  "ta": {
   " s (longer saves battery)": " கள் (நீண்ட நேரம் பேட்டரியைச் சேமிக்கும்)",
@@ -26037,7 +26184,8 @@
   "Add game": "Бозӣ илова кунед",
   "No games found": "Ягон бозиҳо ёфт нашуд",
   "Installed apps": "Барномаҳои насбшуда",
-  "Cancel": "Бекор кардан"
+  "Cancel": "Бекор кардан",
+  "Privacy and terms": "Махфият ва шартҳо"
  },
  "th": {
   " s (longer saves battery)": " s (ประหยัดแบตเตอรี่อีกต่อไป)",
@@ -28547,7 +28695,10 @@
   "Add game": "Yongeza umdlalo",
   "No games found": "Akukho midlalo ifunyenweyo",
   "Installed apps": "Usetyenziso olufakiweyo",
-  "Cancel": "Rhoxisa"
+  "Cancel": "Rhoxisa",
+  "Appearance": "Imbonakalo",
+  "Cards": "Amakhadi",
+  "Tools": "Izixhobo"
  },
  "yi": {
   " s (longer saves battery)": " s (מער סאַוועס באַטאַרייע)",
@@ -28859,7 +29010,35 @@
   "Add game": "לייג שפּיל",
   "No games found": "קיין שפּילערייַ געפונען",
   "Installed apps": "אינסטאַלירן אַפּפּס",
-  "Cancel": "באָטל מאַכן"
+  "Cancel": "באָטל מאַכן",
+  ".dmg package": ".dmg פּעקל",
+  "About": "וועגן",
+  "Appearance": "אויסזען",
+  "Benchmark failed:": "בענטשמאַרק דורכפאַל:",
+  "Cards": "קאַרדס",
+  "Change": "טוישן",
+  "Clock lock": "זייגער שלאָס",
+  "Dark": "טונקל",
+  "Dashboard": "דאַשבאָרד",
+  "Done moving": "געטאן מאָווינג",
+  "GPU fan control": "גפּו פאָכער קאָנטראָל",
+  "Light": "ליכט",
+  "List": "רשימה",
+  "Look": "קוק",
+  "NVIDIA GPU control": "NVIDIA גפּו קאָנטראָל",
+  "Per-game FPS (PresentMon)": "פפּס פּער שפּיל (PresentMon)",
+  "Per-game FPS stopped:": "FPS פארשטאפט פּער שפּיל:",
+  "Power plans": "מאַכט פּלאַנז",
+  "Privacy and terms": "פּריוואַטקייט און טערמינען",
+  "Stop session log": "האַלטן סעסיע קלאָץ",
+  "Supported": "געשטיצט",
+  "System": "סיסטעם",
+  "Testing": "טעסטינג",
+  "Theme": "טעמע",
+  "Tools": "מכשירים",
+  "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS בויען עקסיסטירן און דער לינק גייט צו די איצטיקע מעלדונג, אָבער די .dmg איז אַנסיינד, אַזוי גייטקעעפּער אָפּזאָגן עס אויף אַ טאָפּל-גיט ביז עמעצער עפֿנט איינער אויף אַ פאַקטיש מעק און קאַנפערמז אַז עס לויפט. קיינער האט נאך נישט.",
+  "thread": "פאָדעם",
+  "threads": "פֿעדעם"
  },
  "yo": {
   " s (longer saves battery)": " s (fi batiri pamọ gun)",
@@ -30117,7 +30296,10 @@
   "Add game": "Engeza umdlalo",
   "No games found": "Ayikho imidlalo etholiwe",
   "Installed apps": "Izinhlelo zokusebenza ezifakiwe",
-  "Cancel": "Khansela"
+  "Cancel": "Khansela",
+  "About": "Mayelana",
+  "Dashboard": "Ideshibhodi",
+  "Privacy and terms": "Ubumfihlo nemigomo"
  },
  "new": {
   "languages": [

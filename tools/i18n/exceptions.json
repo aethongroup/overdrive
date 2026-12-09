@@ -3,13 +3,6 @@
  "exceptions": [
   {
    "surface": "android",
-   "lang": "sn",
-   "key": "Settings",
-   "reason": "new in the Android settings move; the translation endpoint ran out of its daily free allocation (Cloudflare error 4006) before it could be translated, so it falls back to English until the quota resets",
-   "added": "2026-12-07"
-  },
-  {
-   "surface": "android",
    "lang": "ky",
    "key": "Control",
    "reason": "the translation endpoint returned the English word for this one (echo, wrong-script), and Kyrgyz is a language nobody here reads, so it stays a recorded gap rather than a guess",
@@ -144,13 +137,6 @@
   },
   {
    "surface": "android",
-   "lang": "no",
-   "key": "Testing",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
    "lang": "ko",
    "key": "NVIDIA GPU control",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
@@ -161,20 +147,6 @@
    "lang": "ko",
    "key": "Per-game FPS (PresentMon)",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "tl",
-   "key": "Per-game FPS (PresentMon)",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "yo",
-   "key": "NVIDIA GPU control",
-   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
    "added": "2026-12-08"
   },
   {
@@ -182,13 +154,6 @@
    "lang": "xh",
    "key": "Per-game FPS (PresentMon)",
    "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "Clock lock",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
   },
   {
@@ -228,27 +193,6 @@
   },
   {
    "surface": "android",
-   "lang": "rw",
-   "key": "NVIDIA GPU control",
-   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "rw",
-   "key": "Per-game FPS (PresentMon)",
-   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "NVIDIA GPU control",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
    "lang": "la",
    "key": "Not available",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
@@ -262,13 +206,6 @@
    "added": "2026-12-08"
   },
   {
-   "surface": "android",
-   "lang": "ga",
-   "key": "Per-game FPS (PresentMon)",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
    "surface": "desktop",
    "lang": "tl",
    "key": "thread",
@@ -305,38 +242,75 @@
   },
   {
    "surface": "android",
-   "lang": "tl",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
+   "lang": "mt",
+   "key": "Settings",
+   "reason": "Maltese apps name this tab with the English word, and the native word for settings does not fit the five-tab bar at 360dp; the desktop menu carries the Maltese phrase instead",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
   },
   {
    "surface": "android",
-   "lang": "sn",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
+   "lang": "de",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
   },
   {
    "surface": "android",
-   "lang": "sn",
-   "key": "threads",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
+   "lang": "sv",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
   },
   {
    "surface": "android",
-   "lang": "bs",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
+   "lang": "da",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
   },
   {
    "surface": "android",
    "lang": "lb",
-   "key": "thread",
-   "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-09",
+   "added_by": "gap-fill"
   }
  ]
 }

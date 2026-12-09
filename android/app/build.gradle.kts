@@ -29,3 +29,20 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }
+
+// A screen may not name a colour. Everything a screen paints comes from Theme.kt's palette, because a literal
+// in a screen is exactly how the light theme ended up with a black meter track: the colour was chosen against
+// one background and then shipped on both. test/palette-only.py reads the screen sources and fails on any
+// literal that is not in the palette, with a named allow-list (test/palette-allow.json) and a reason per entry
+// for the files that own their own colours, such as the overlay's per-style skins.
+//
+// It runs before every build rather than in CI alone: a check nobody's build runs is a check that gets
+// skipped on the machine where it matters.
+val paletteOnly by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Fail when an Android screen names a colour instead of reading the palette"
+    workingDir = rootProject.projectDir.parentFile
+    commandLine("python3", "test/palette-only.py")
+}
+tasks.named("preBuild") { dependsOn(paletteOnly) }
+tasks.named("check") { dependsOn(paletteOnly) }

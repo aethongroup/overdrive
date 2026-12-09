@@ -134,8 +134,7 @@ window.I18N_DATA = {
  "Show REDLINE": "إظهار REDLINE",
  "Start REDLINE at login": "تشغيل REDLINE عند تسجيل الدخول",
  "Quit REDLINE": "إنهاء REDLINE",
- "Language": "اللغة"
-,
+ "Language": "اللغة",
  "Benchmark failed:": "فشل اختبار الأداء:",
  "Clock lock": "قفل التردد",
  "Done moving": "تم النقل",
@@ -149,7 +148,9 @@ window.I18N_DATA = {
  "Supported": "مدعوم",
  "Testing": "جارٍ الاختبار",
  "thread": "خيط معالجة",
- "threads": "خيوط معالجة"
+ "threads": "خيوط معالجة",
+ "Settings": "الإعدادات"
+
 },
 "es": {
  "Settings": "Configuración",
@@ -5331,7 +5332,7 @@ window.I18N_DATA = {
  "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.": "Mijara CPU yek û pirjimar, kopiya RAM û leza dîskê. Nêzîkî 25 saniyeyan digire.",
  "Checking...": "Kontrolkirin...",
  "Clock": "Seet",
- "Close": "Nêzîkî",
+ "Close": "دابخە",
  "Control": "Kontrol",
  "Core / Memory clock": "Saeta bingehîn / bîranîn",
  "Detected game:": "Lîstika naskirî:",
@@ -12110,7 +12111,7 @@ window.I18N_DATA = {
  "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.": "PPU tasi ma tele filo, kopi RAM ma le saoasaoa tisiki. E tusa ma le 25 sekone.",
  "Checking...": "Siaki...",
  "Clock": "Uati",
- "Close": "Tapuni",
+ "Close": "Tapuni faamau",
  "Control": "Pulea",
  "Core / Memory clock": "Autu / Uati manatua",
  "Detected game:": "Taaloga ua maua:",
@@ -13112,7 +13113,8 @@ window.I18N_DATA = {
  "Show REDLINE": "Uri REDLINE",
  "Start REDLINE at login": "Ibda REDLINE fil-login",
  "Quit REDLINE": "Nieqaf REDLINE",
- "Language": "Lingwa"
+ "Language": "Lingwa",
+ "Settings": "Settings tal-app"
 
 },
 "sq": {

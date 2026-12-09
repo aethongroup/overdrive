@@ -1,0 +1,31 @@
+name: palette
+# A screen may not name a colour. The light theme shipped a black meter track because a screen had chosen its
+# own grey against a dark background; the palette check fails the build on any colour literal in a screen that
+# is not in Theme.kt, with a named allow-list and a reason per entry. It also runs from the Android build
+# itself (android/app/build.gradle.kts, on preBuild); this job is the copy that runs on every push, including
+# the ones that never reach a build.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "test/palette-only.py"
+      - "test/palette-allow.json"
+      - ".github/workflows/palette.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palette:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: No screen names a colour outside the palette
+        run: python3 test/palette-only.py
