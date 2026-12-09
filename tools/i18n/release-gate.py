@@ -177,17 +177,26 @@ def check(surface, asked, packs):
                 return e
         return None
 
-    failures, gaps = 0, 0
+    failures, gaps, short = 0, 0, {}
     for locale in sorted(packs):
         table = packs[locale] or {}
         gaps += sum(1 for k in asked if not table.get(k) and recorded(locale, k))
         missing = [k for k in asked if not table.get(k) and not recorded(locale, k)]
         if missing:
             failures += 1
+            short[locale] = len(missing)
             print("FAIL %s: %s is short of %d of %d asked strings: %s"
                   % (surface, locale, len(missing), len(asked),
                      ", ".join(repr(k[:60]) for k in missing[:6]) + (" ..." if len(missing) > 6 else "")))
     if failures:
+        if i18nlib.english_fallback_allowed():
+            print("\nENGLISH FALLBACK ALLOWED (tools/i18n/fallback.json): %d of %d %s locales are short, and those "
+                  "strings will show English in the app." % (failures, len(packs), surface))
+            for locale in sorted(short):
+                print("   %s: %d of %d asked strings" % (locale, short[locale], len(asked)))
+            print("A product decision, not a pass: the packs above are incomplete and the count is the thing being "
+                  "decided. Turn the switch off in tools/i18n/fallback.json to make the build refuse again.")
+            return 0
         print("\n%d of %d %s locales are short. A release must not ship a language it cannot speak." %
               (failures, len(packs), surface))
         return 1

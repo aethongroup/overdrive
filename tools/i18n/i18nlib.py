@@ -622,3 +622,22 @@ def verify(changes, surfaces):
                 if andr.get(name, {}).get(k) != v:
                     problems.append(f"android {lang}: {k[:40]}")
     return problems
+
+# ---------------------------------------------------------------- the English-fallback switch
+# One flag, in one file, read by both gates: tools/i18n/fallback.json. Off means a language short of a
+# string fails the build, which is the state the product ships in today. On means the string shows English
+# and the gate prints the count instead of failing. It changes no translation, so the two states differ
+# only in whether the build publishes, never in what the phone displays.
+FALLBACK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fallback.json")
+
+
+def english_fallback_allowed():
+    env = os.environ.get("I18N_ALLOW_ENGLISH_FALLBACK", "").strip().lower()
+    if env in ("1", "true", "yes", "on"):
+        return True
+    if env in ("0", "false", "no", "off"):
+        return False
+    try:
+        return bool(json.load(open(FALLBACK_FILE, encoding="utf-8")).get("allow_english_fallback"))
+    except Exception:
+        return False

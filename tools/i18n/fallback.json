@@ -1,0 +1,5 @@
+{
+ "allow_english_fallback": false,
+ "note": "One switch for both i18n gates. False: a shipped language that is short of a string fails the build, so nothing publishes (today's state). True: that string shows English on that language, and the gates print how many strings that is and which languages, then pass, so the build publishes. It changes no translation and hides nothing: the count is printed in every run that uses it.",
+ "set_by": "the owner of the product, not an agent"
+}

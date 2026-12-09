@@ -187,6 +187,26 @@ def main():
         for k in sorted(identical, key=lambda x: -identical[x])[:5]:
             print(f"   {k}: {identical[k]}")
 
+    if failures and not grew and i18nlib.english_fallback_allowed():
+        # The switch is on: the build may publish with English standing in for the gaps. That is only honest if the
+        # run says exactly what it is publishing, so the count, the languages and the strings are printed, and the
+        # exit code is 0 because the product decision was taken, not because the gap went away.
+        per_lang = {}
+        for f in failures:
+            m = re.match(r"^(\w+): (\S+) is missing ", f)
+            if m:
+                per_lang[m.group(2)] = per_lang.get(m.group(2), 0) + 1
+        print(f"\nENGLISH FALLBACK ALLOWED (tools/i18n/fallback.json): {len(failures)} string(s) in "
+              f"{len(per_lang)} language(s) will show English instead of a translation.")
+        for lang, n in sorted(per_lang.items(), key=lambda x: (-x[1], x[0])):
+            print(f"   {lang}: {n}")
+        for f in failures[:40]:
+            print("  ", f)
+        if len(failures) > 40:
+            print(f"   ... and {len(failures) - 40} more")
+        print("\nThis is a product decision, not a pass: the strings above are untranslated, and the phone shows "
+              "English for them. Turn the switch off in tools/i18n/fallback.json to make the build refuse again.")
+        return 0
     if failures or grew:
         print(f"\nFAILED: {len(failures)} missing string(s), {len(grew)} growth(s) against the baseline")
         for f in failures[:40]:
