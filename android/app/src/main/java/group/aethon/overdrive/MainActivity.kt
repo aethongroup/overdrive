@@ -936,6 +936,10 @@ class MainActivity : Activity() {
                 try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://datum-legal.pages.dev/redline/privacy"))) } catch (e: Exception) { }
             }
             about.addView(legal)
+            // Said plainly, because the alternative is a reader assuming every language was reviewed. The rest
+            // of the About row names the version; this names the limit of the translation.
+            val mt = TextView(this); mt.text = tr("Some languages are machine-translated.")
+            mono(mt, 11f, MUTE); mt.setPadding(0, dp(6), 0, 0); about.addView(mt)
         }
         else -> tabScroll { root ->
             val c = panel(); title(c, id); root.addView(c)
