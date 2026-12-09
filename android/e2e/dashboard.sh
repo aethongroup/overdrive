@@ -24,13 +24,15 @@ say() { echo ":: $*"; }
 PKG=group.aethon.overdrive
 ACT="$PKG/group.aethon.overdrive.MainActivity"
 
-# The band's text is the app's own: "Overheating" and the temperature, so the check looks for the word rather than
-# for a pixel, and the word comes out of the pack the app is running in.
-screen_has() {   # $1 the text to look for, in the language the phone is set to
-  adb shell uiautomator dump /sdcard/ui-dash.xml >/dev/null 2>&1
-  adb pull /sdcard/ui-dash.xml /tmp/ui-dash.xml >/dev/null 2>&1
-  grep -q "$1" /tmp/ui-dash.xml 2>/dev/null
-}
+# The emulator starts empty, so this script installs the APK the build just made rather than assuming some other
+# script left one behind. Without this the first frame is a refusal: am start fails, nothing has the focus, and
+# assert_app_focus stops the run before a single photograph. The grants are the ones the app asks for on its first
+# open; the system's own dialogs would otherwise stand in front of the app in the picture.
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 
 restart() {
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
