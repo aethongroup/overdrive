@@ -144,8 +144,11 @@ light_at(){ # $1 density, $2 name for the file
   adb pull /sdcard/ui-light-$2.xml "$OUT/ui-light-$2.xml" >/dev/null 2>&1
   say "captured light-$2.png at ${1}dpi ($(wc -c < "$OUT/light-$2.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
 }
-if tap_text "فاتح"; then
-  say "tapped the light chip"
+# The chip names the mode the app is in (it named the mode it would switch to only in builds before this commit), so
+# from a dark app the chip reads "داكن" and tapping it gives the light theme. Both spellings are tried so the run works
+# whichever way the app starts.
+if tap_text "داكن" || tap_text "فاتح"; then
+  say "tapped the theme chip"
   sleep 2
   light_at 480 360
   light_at 443 390

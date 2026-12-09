@@ -552,7 +552,11 @@ class MainActivity : Activity() {
         brand.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); brand.textSize = 18f; brand.letterSpacing = 0.14f
         row.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         row.addView(chip(langShort()) { pickLanguage() })
-        row.addView(chip(if (Th.light) tr("Dark") else tr("Light")) { setTheme(if (Th.light) "dark" else "light") })
+        // The theme chip names the mode the app is in, like the language chip beside it names the language it is
+        // in. It used to name the mode it would switch to, so two chips in one row disagreed about what a chip
+        // means: one showed the current state, the other showed the next state. The owner read the first frames
+        // and asked which it should be; a status chip that lies about the status is the worse of the two.
+        row.addView(chip(if (Th.light) tr("Light") else tr("Dark")) { setTheme(if (Th.light) "dark" else "light") })
         return row
     }
 
