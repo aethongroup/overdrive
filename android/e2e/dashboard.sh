@@ -135,4 +135,48 @@ if grep -q "dash_cards_root" "$OUT/ui-dash-empty.xml" 2>/dev/null; then
   exit 1
 fi
 say "captured dash-cards-360.png ($(wc -c < "$OUT/dash-cards-360.png") bytes)"
+
+# The end of the scroll. The bar floats over the content, so the question is not whether the last row exists but
+# whether it can be read: if the scroll container does not reserve the bar's height, the last row stops with its
+# bottom behind the bar and no amount of scrolling moves it out. Asked as geometry rather than as a word, because the
+# row's label is in whichever of the 97 languages the phone is set to and the bar's position is not.
+for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 1600 540 500 250; sleep 0.3; done
+sleep 1
+assert_app_focus
+adb exec-out screencap -p > "$OUT/dash-cards-bottom.png"
+dump_ui "$OUT/ui-dash-cards-bottom.xml"
+python3 - "$OUT/ui-dash-cards-bottom.xml" <<'PY' || exit 1
+import re, sys, xml.etree.ElementTree as ET
+tree = ET.parse(sys.argv[1])
+def box(n):
+    b = [int(v) for v in re.findall(r"\d+", n.get("bounds") or "")]
+    return b if len(b) == 4 else None
+parent = {}
+for p in tree.iter():
+    for c in p:
+        parent[c] = p
+def inside_bar(n):
+    while n is not None:
+        if (n.get("resource-id") or "").endswith(":id/tab_set"):
+            return True
+        n = parent.get(n)
+    return False
+bar = next((box(n) for n in tree.iter("node") if (n.get("resource-id") or "").endswith(":id/tab_set")), None)
+if bar is None:
+    print("::error::the bottom bar is not in the dump, so the check has nothing to measure against")
+    raise SystemExit(1)
+deepest, where = -1, ""
+for n in tree.iter("node"):
+    if inside_bar(n) or not (n.get("text") or "").strip():
+        continue
+    b = box(n)
+    if b and b[3] > deepest:
+        deepest, where = b[3], n.get("text").strip()
+print(f"bar top y={bar[1]}, lowest row text bottom y={deepest} ({where!r})")
+if deepest > bar[1]:
+    print(f"::error::the last row ends at y={deepest}, behind the bar at y={bar[1]}: the scroll does not reserve the bar's height")
+    raise SystemExit(1)
+print("PASS: the last row sits clear above the floating bar")
+PY
+say "captured dash-cards-bottom.png ($(wc -c < "$OUT/dash-cards-bottom.png") bytes)"
 say "focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
