@@ -1,0 +1,81 @@
+name: Windows control - LUCID vs REDLINE on the same runner
+on: workflow_dispatch
+jobs:
+  control:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install both apps
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          curl.exe -fL --retry 3 -o "$env:TEMP\lucid.exe" 'https://github.com/aethongroup/aethon-desktop/releases/download/lucid-desktop-v1.9.4/LUCID.Setup.1.9.4.exe'
+          $p = Start-Process -FilePath "$env:TEMP\lucid.exe" -ArgumentList '/S' -PassThru
+          $null = $p | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'LUCID' } | ForEach-Object { try { $_.Kill() } catch {} }
+          curl.exe -fL --retry 3 -o "$env:TEMP\redline.exe" 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe'
+          $q = Start-Process -FilePath "$env:TEMP\redline.exe" -ArgumentList '/S' -PassThru
+          $null = $q | Wait-Process -Timeout 240 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 8
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          $lucid = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'LUCID.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $red = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $lucid) { throw 'LUCID not installed' }
+          if (-not $red) { throw 'REDLINE not installed' }
+          "LUCID_EXE=$($lucid.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "REDLINE_EXE=$($red.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "LUCID $($lucid.VersionInfo.ProductVersion) at $($lucid.FullName)" | Tee-Object -FilePath out/install.txt
+          "REDLINE $($red.VersionInfo.ProductVersion) at $($red.FullName)" | Tee-Object -FilePath out/install.txt -Append
+      - name: Run each app and record what happens
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Kill-App($name) { Get-Process | Where-Object { $_.ProcessName -eq $name } | ForEach-Object { try { $_.Kill() } catch {} }; Start-Sleep -Seconds 3 }
+          function Shot($file) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+            $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $mid = $bmp.GetPixel([int]($b.Width/2), [int]($b.Height/2))
+            $nonBlack = 0
+            for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $px = $bmp.GetPixel($x,$y); if ($px.R + $px.G + $px.B -gt 30) { $nonBlack++ } } }
+            $g.Dispose(); $bmp.Dispose()
+            return "center=RGB($($mid.R),$($mid.G),$($mid.B)) nonBlackSamples=$nonBlack"
+          }
+          $cases = @(
+            @{ n='lucid-plain'; app='LUCID'; exe=$env:LUCID_EXE; a='' },
+            @{ n='lucid-no-sandbox'; app='LUCID'; exe=$env:LUCID_EXE; a='--no-sandbox' },
+            @{ n='redline-nosandbox'; app='REDLINE'; exe=$env:REDLINE_EXE; a='--no-sandbox' },
+            @{ n='redline-inprocess-gpu'; app='REDLINE'; exe=$env:REDLINE_EXE; a='--in-process-gpu' },
+            @{ n='redline-inprocess-nosandbox'; app='REDLINE'; exe=$env:REDLINE_EXE; a='--in-process-gpu --no-sandbox' }
+          )
+          $all = @()
+          foreach ($c in $cases) {
+            Kill-App 'LUCID'; Kill-App 'REDLINE'
+            $errf = "out/err-$($c.n).txt"
+            $t0 = Get-Date
+            if ($c.a -eq '') { $p = Start-Process -FilePath $c.exe -PassThru -RedirectStandardOutput "out/o-$($c.n).txt" -RedirectStandardError $errf }
+            else { $p = Start-Process -FilePath $c.exe -ArgumentList $c.a -PassThru -RedirectStandardOutput "out/o-$($c.n).txt" -RedirectStandardError $errf }
+            $handleAt = $null; $exitAt = $null; $code = $null; $shotInfo = ''
+            for ($i = 0; $i -lt 140; $i++) {
+              $el = ((Get-Date) - $t0).TotalSeconds
+              if ($p.HasExited) { $exitAt = [math]::Round($el,2); $code = $p.ExitCode; break }
+              $w = Get-Process -Name $c.app -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+              if ($w -and -not $handleAt) { $handleAt = [math]::Round($el,2) }
+              if ($i -eq 90) { $shotInfo = Shot "out/shot-$($c.n).png" }
+              Start-Sleep -Milliseconds 100
+            }
+            $alive = -not $p.HasExited
+            if ($alive) { Kill-App $c.app }
+            $all += "=== $($c.n) | flags='$($c.a)' | aliveAt14s=$alive | exitAt=$exitAt | code=$code | windowHandleAt=$handleAt | $shotInfo"
+            if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $all += (Get-Content "$env:APPDATA\REDLINE\startup.log" | Select-Object -Last 2) }
+            if (Test-Path $errf) { $all += (Get-Content $errf -Tail 3) }
+            $all | Out-File -FilePath out/control.txt -Encoding utf8
+          }
+          $all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-control, path: out }

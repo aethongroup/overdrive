@@ -1,0 +1,25 @@
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+android {
+    namespace = "group.aethon.overdrive"
+    compileSdk = 34
+    defaultConfig {
+        applicationId = "group.aethon.overdrive"
+        minSdk = 26; targetSdk = 34
+        versionCode = 14; versionName = "0.7.0"
+    }
+    val ksPath = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (ksPath != null) create("rel") {
+            storeFile = file(ksPath); storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "overdrive"; keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = if (ksPath != null) signingConfigs.getByName("rel") else signingConfigs.getByName("debug")
+        }
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = "17" }
+}

@@ -1,0 +1,56 @@
+name: Windows install diagnosis
+# One question: why does the 0.8.7 installer exit in ten seconds and leave no REDLINE.exe. Records the exit
+# code, the elapsed time, an NSIS log if the installer writes one, and where the executable actually landed -
+# including the possibility that it installed somewhere the gate does not look.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to install
+        default: '0.8.7'
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Clean install, then install over the top
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/diag.txt -Encoding utf8 }
+          function Find-Redline {
+            $roots = @($env:LOCALAPPDATA, $env:APPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA\Programs")
+            foreach ($r in $roots) {
+              if ($r -and (Test-Path $r)) {
+                Get-ChildItem $r -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+              }
+            }
+          }
+          function Install-Once($label) {
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath "$env:TEMP\r.exe" -ArgumentList '/S', "/LOG=$env:TEMP\redline-install-$label.log" -PassThru -Wait
+            $sw.Stop()
+            W "$label : exit code $($p.ExitCode) after $([int]$sw.Elapsed.TotalSeconds) s"
+            $found = @(Find-Redline)
+            W "$label : REDLINE.exe found at: $(if ($found.Count) { $found -join ' ; ' } else { 'nowhere' })"
+            if (Test-Path "$env:TEMP\redline-install-$label.log") {
+              W "$label : installer wrote a log, last 20 lines:"
+              W (Get-Content "$env:TEMP\redline-install-$label.log" -Tail 20)
+              Copy-Item "$env:TEMP\redline-install-$label.log" "out/install-$label.log" -ErrorAction SilentlyContinue
+            } else { W "$label : no installer log (the installer was not built with logging enabled)" }
+          }
+          curl.exe -fL --retry 3 -o "$env:TEMP\r.exe" "https://github.com/aethongroup/overdrive/releases/download/v${{ inputs.version }}/REDLINE-Setup-${{ inputs.version }}.exe"
+          W "installer: $((Get-Item "$env:TEMP\r.exe").Length) bytes, version $((Get-Item "$env:TEMP\r.exe").VersionInfo.ProductVersion)"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          Install-Once 'clean'
+          W '--- second install over the top ---'
+          Install-Once 'upgrade'
+          W "--- what the gate looks for: $env:LOCALAPPDATA\Programs\REDLINE ---"
+          W "exists: $(Test-Path "$env:LOCALAPPDATA\Programs\REDLINE")"
+          if (Test-Path "$env:LOCALAPPDATA\Programs\REDLINE") { W (Get-ChildItem "$env:LOCALAPPDATA\Programs\REDLINE" -Force | ForEach-Object { "  $($_.Name)" }) }
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-install-diag, path: out }

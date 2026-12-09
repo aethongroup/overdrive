@@ -1,0 +1,59 @@
+name: Windows GPU crash check
+on: workflow_dispatch
+jobs:
+  gpu:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 0.8.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/aethongroup/overdrive/releases/download/v0.8.1/REDLINE-Setup-0.8.1.exe' -OutFile "$env:TEMP\s081.exe"
+          Start-Process -FilePath "$env:TEMP\s081.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'REDLINE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'not installed' }
+          "REDLINE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "version $((Get-Item $exe.FullName).VersionInfo.ProductVersion) at $($exe.FullName)" | Tee-Object -FilePath out/install.txt
+      - name: Control run, no flags
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $env:REDLINE_EXE -PassThru -RedirectStandardOutput out/plain-out.txt -RedirectStandardError out/plain-err.txt
+          $exited = $p.WaitForExit(20000)
+          $r = @("control run: exited=$exited exitcode=$(if($exited){$p.ExitCode}else{'still running'})")
+          if (-not $exited) { Stop-Process -Id $p.Id -Force }
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $r += '--- startup.log ---'; $r += Get-Content "$env:APPDATA\REDLINE\startup.log" }
+          $r += '--- stderr tail ---'; if (Test-Path out/plain-err.txt) { $r += Get-Content out/plain-err.txt -Tail 12 }
+          $r | Tee-Object -FilePath out/control.txt
+      - name: Run with --disable-gpu
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $t0 = Get-Date
+          $p = Start-Process -FilePath $env:REDLINE_EXE -ArgumentList '--disable-gpu' -PassThru -RedirectStandardOutput out/gpu-out.txt -RedirectStandardError out/gpu-err.txt
+          $log = @(); $handleAt = $null
+          for ($i = 0; $i -lt 220; $i++) {
+            $el = ((Get-Date) - $t0).TotalSeconds
+            if ($p.HasExited) { $log += "process exited at $([math]::Round($el,2)) s code=$($p.ExitCode)"; break }
+            $w = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+            if ($w -and -not $handleAt) { $handleAt = [math]::Round($el,2); $log += "first window handle at $handleAt s title='$($w[0].MainWindowTitle)'" }
+            if ($i -eq 60 -or $i -eq 120) {
+              $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+              $bmp.Save("out/gpu-$i.png", [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()
+              $log += "screenshot out/gpu-$i.png at $([math]::Round($el,1)) s"
+            }
+            Start-Sleep -Milliseconds 100
+          }
+          if (-not $p.HasExited) { $log += 'still running at 22 s'; Stop-Process -Id $p.Id -Force }
+          if (Test-Path "$env:APPDATA\REDLINE\startup.log") { $log += '--- startup.log ---'; $log += Get-Content "$env:APPDATA\REDLINE\startup.log" }
+          $log += '--- stderr tail ---'; if (Test-Path out/gpu-err.txt) { $log += Get-Content out/gpu-err.txt -Tail 12 }
+          $log | Tee-Object -FilePath out/disable-gpu.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-gpu, path: out }

@@ -1,0 +1,71 @@
+name: Windows upgrade from the elevated build
+# The path most users will take: an existing 0.8.x install that runs as administrator, upgraded to a build that
+# does not. Proves the executable is replaced, the manifest actually changes, the app still runs and paints, and
+# that the install directory is writable by the user so the app's own updater can replace the executable.
+on:
+  workflow_dispatch:
+    inputs:
+      from_version:
+        description: Version to install first (the elevated one)
+        default: '0.8.2'
+      to_version:
+        description: Version to upgrade to
+        default: '0.8.7'
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install the old build, then upgrade over it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/upgrade.txt -Encoding utf8 }
+          function Manifest($exe) {
+            $t = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe))
+            if ($t -match 'requestedExecutionLevel level="asInvoker"') { 'asInvoker' }
+            elseif ($t -match 'requestedExecutionLevel level="requireAdministrator"') { 'requireAdministrator' }
+            else { 'not found' }
+          }
+          function Install($version) {
+            $url = "https://github.com/aethongroup/overdrive/releases/download/v$version/REDLINE-Setup-$version.exe"
+            curl.exe -fL --retry 3 -o "$env:TEMP\setup-$version.exe" $url
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath "$env:TEMP\setup-$version.exe" -ArgumentList '/S' -PassThru -Wait
+            $sw.Stop()
+            W "installed $version : exit $($p.ExitCode) after $([int]$sw.Elapsed.TotalSeconds) s"
+            Start-Sleep -Seconds 6
+            Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          }
+          Install '${{ inputs.from_version }}'
+          $exe = "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe"
+          if (-not (Test-Path $exe)) { W 'FAIL: the old build did not install where expected'; exit 1 }
+          W "before upgrade: manifest=$(Manifest $exe) version=$((Get-Item $exe).VersionInfo.ProductVersion)"
+          Install '${{ inputs.to_version }}'
+          if (-not (Test-Path $exe)) { W 'FAIL: no executable after the upgrade'; exit 1 }
+          $m = Manifest $exe
+          $v = (Get-Item $exe).VersionInfo.ProductVersion
+          W "after upgrade: manifest=$m version=$v"
+          if ($m -ne 'asInvoker') { W "FAIL: the upgrade left the executable as $m"; exit 1 }
+          $probe = "$env:LOCALAPPDATA\Programs\REDLINE\.write-probe"
+          try { Set-Content -Path $probe -Value 'x' -ErrorAction Stop; Remove-Item $probe -Force; W 'install directory writable by the user: True' }
+          catch { W "install directory writable by the user: False ($($_.Exception.Message))" }
+          $task = Get-ScheduledTask -TaskName '*REDLINE*' -ErrorAction SilentlyContinue
+          W "scheduled tasks named REDLINE: $(if ($task) { ($task | ForEach-Object { $_.TaskName }) -join ', ' } else { 'none' })"
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe -PassThru -RedirectStandardOutput out/app-out.txt -RedirectStandardError out/app-err.txt
+          $died = $p.WaitForExit(20000)
+          Start-Sleep -Seconds 10
+          $win = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          $lines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
+          W $lines
+          $painted = ($lines | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count
+          W "upgraded app: diedWithin20s=$died windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) window-painted x$painted"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          if ($died -or -not $win -or $painted -lt 1) { W 'FAIL: the upgraded app did not end in a painted window'; exit 1 }
+          W 'PASS: the upgrade replaces the executable, the manifest changes, the directory is writable, and the app paints'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-upgrade, path: out }

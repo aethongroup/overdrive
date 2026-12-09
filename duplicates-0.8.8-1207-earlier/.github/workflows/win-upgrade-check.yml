@@ -1,0 +1,106 @@
+name: Windows upgrade from a per-user install to the per-machine build
+# The path existing users take. Up to 0.8.7 REDLINE installed per user, into %LOCALAPPDATA%\Programs\REDLINE, a folder any
+# program of that user can write. The helper task runs REDLINE.exe elevated, so that was a way to elevation without a prompt.
+# From 0.8.8 the installer is per machine (C:\Program Files\REDLINE, administrators only). This proves the upgrade:
+#  - the executable is installed in Program Files and runs without requesting administrator rights;
+#  - the helper task was re-registered and points at Program Files, not at the old per-user folder;
+#  - neither the install folder nor the helper's configuration folder can be changed by a standard user;
+#  - the app still starts and paints.
+# It also REPORTS whether the old per-user copy is still on disk. That copy is harmless once the task points elsewhere, but
+# two installs are untidy, so it is printed rather than hidden.
+on:
+  workflow_dispatch:
+    inputs:
+      from_version:
+        description: Per-user version to install first
+        default: '0.8.7'
+      to_version:
+        description: Per-machine version to upgrade to
+        default: '0.8.8'
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install the old build, then upgrade over it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $log = @()
+          function W($s) { $script:log += $s; $script:log | Out-File -FilePath out/upgrade.txt -Encoding utf8 }
+          function Manifest($exe) {
+            $t = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($exe))
+            if ($t -match 'requestedExecutionLevel level="asInvoker"') { 'asInvoker' }
+            elseif ($t -match 'requestedExecutionLevel level="requireAdministrator"') { 'requireAdministrator' }
+            else { 'not found' }
+          }
+          function Install($version) {
+            $url = "https://github.com/aethongroup/overdrive/releases/download/v$version/REDLINE-Setup-$version.exe"
+            curl.exe -fL --retry 3 -o "$env:TEMP\setup-$version.exe" $url
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath "$env:TEMP\setup-$version.exe" -ArgumentList '/S' -PassThru -Wait
+            $sw.Stop()
+            W "installed $version : exit $($p.ExitCode) after $([int]$sw.Elapsed.TotalSeconds) s"
+            Start-Sleep -Seconds 6
+            Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          }
+          # Rights a standard user must not have on a folder the elevated task depends on (an entry that only applies to what is
+          # created inside the folder does not count).
+          function UserWritable($path) {
+            $bad = @()
+            foreach ($r in (Get-Acl -LiteralPath $path).Access) {
+              if ($r.AccessControlType -ne 'Allow') { continue }
+              if ($r.PropagationFlags -match 'InheritOnly') { continue }
+              if ($r.IdentityReference.Value -notmatch '^(BUILTIN\\Users|Everyone|NT AUTHORITY\\Authenticated Users)$') { continue }
+              if ($r.FileSystemRights -match 'Write|Modify|FullControl|Delete|AppendData|ChangePermissions|TakeOwnership|CreateFiles') {
+                $bad += "$($r.IdentityReference.Value): $($r.FileSystemRights)"
+              }
+            }
+            $bad
+          }
+          Install '${{ inputs.from_version }}'
+          $old = "$env:LOCALAPPDATA\Programs\REDLINE\REDLINE.exe"
+          if (-not (Test-Path $old)) { W 'FAIL: the old build did not install per user where expected'; exit 1 }
+          W "before upgrade: $old manifest=$(Manifest $old) version=$((Get-Item $old).VersionInfo.ProductVersion)"
+          Install '${{ inputs.to_version }}'
+          $exe = "$env:ProgramFiles\REDLINE\REDLINE.exe"
+          if (-not (Test-Path $exe)) { W "FAIL: no executable in $env:ProgramFiles\REDLINE after the upgrade"; exit 1 }
+          $m = Manifest $exe
+          W "after upgrade: $exe manifest=$m version=$((Get-Item $exe).VersionInfo.ProductVersion)"
+          if ($m -ne 'asInvoker') { W "FAIL: the upgraded executable requests $m"; exit 1 }
+          W "old per-user copy still on disk: $(Test-Path $old)  (reported, not a failure)"
+
+          $fail = $false
+          foreach ($p in @("$env:ProgramFiles\REDLINE", "$env:ProgramData\REDLINE")) {
+            if (-not (Test-Path $p)) { W "FAIL: $p does not exist"; $fail = $true; continue }
+            $bad = @(UserWritable $p)
+            W "standard users can change ${p}: $($bad.Count -gt 0) $($bad -join '; ')"
+            if ($bad.Count) { W "FAIL: $p can be changed by a standard user"; $fail = $true }
+          }
+          $task = Get-ScheduledTask -TaskName 'REDLINE Helper' -ErrorAction SilentlyContinue
+          if (-not $task) { W 'FAIL: the upgrade did not register the helper task'; $fail = $true }
+          else {
+            $act = $task.Actions[0].Execute
+            W "helper task runs: $act $($task.Actions[0].Arguments)"
+            if ($act -notlike "$env:ProgramFiles\*") { W 'FAIL: the helper task does not point at Program Files'; $fail = $true }
+            if ($act -like "$env:LOCALAPPDATA\*") { W 'FAIL: the helper task still points at the user-writable folder'; $fail = $true }
+          }
+          W "install-result.txt: $(if (Test-Path "$env:ProgramData\REDLINE\install-result.txt") { (Get-Content "$env:ProgramData\REDLINE\install-result.txt" -Raw).Trim() } else { 'absent' })"
+          if ($fail) { exit 1 }
+
+          Remove-Item -Recurse -Force "$env:APPDATA\REDLINE" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe -PassThru -RedirectStandardOutput out/app-out.txt -RedirectStandardError out/app-err.txt
+          $died = $p.WaitForExit(20000)
+          Start-Sleep -Seconds 10
+          $win = Get-Process -Name REDLINE -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+          $lines = if (Test-Path "$env:APPDATA\REDLINE\startup.log") { Get-Content "$env:APPDATA\REDLINE\startup.log" } else { @() }
+          W $lines
+          $painted = ($lines | Select-String -SimpleMatch 'window-painted' | Measure-Object).Count
+          W "upgraded app: diedWithin20s=$died windowHandle=$(if($win){$win.MainWindowHandle}else{'none'}) window-painted x$painted"
+          Get-Process | Where-Object { $_.ProcessName -eq 'REDLINE' } | ForEach-Object { try { $_.Kill() } catch {} }
+          if ($died -or -not $win -or $painted -lt 1) { W 'FAIL: the upgraded app did not end in a painted window'; exit 1 }
+          W 'PASS: installed per machine, not requesting administrator, helper task re-pointed to Program Files, folders closed to standard users, app paints'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-upgrade, path: out }

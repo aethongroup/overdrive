@@ -1,0 +1,20 @@
+name: OVERDRIVE macOS dmg
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - run: ls -l dist/*.dmg
+      - name: Attach to v0.5.0
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload v0.5.0 dist/*.dmg --repo ${{ github.repository }} --clobber

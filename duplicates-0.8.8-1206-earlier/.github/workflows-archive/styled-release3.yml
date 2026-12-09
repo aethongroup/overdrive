@@ -1,0 +1,154 @@
+name: Styled release 3 (OVERDRIVE)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/styled-release3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the real installer (payload)
+        shell: bash
+        run: |
+          set -e
+          npm install
+          npm test
+          mkdir -p vendor
+          url=$(curl -s https://api.github.com/repos/GameTechDev/PresentMon/releases/latest | grep browser_download_url | grep -i 'PresentMon-.*x64.exe' | head -1 | cut -d '"' -f4)
+          if [ -n "$url" ]; then curl -L "$url" -o vendor/PresentMon.exe; fi
+          npm version 0.5.1 --no-git-tag-version
+          for a in 1 2 3; do ( npx electron-builder --win nsis --x64 --publish never -c.nsis.artifactName=OVERDRIVE-Payload.exe ) && break; echo "retry $a"; sleep 15; done; test -n "$(ls work/dist/*.exe work/dist/*.AppImage dist/*.exe dist/*.AppImage 2>/dev/null | head -1)"
+          mkdir -p work/dist && cp dist/OVERDRIVE-Payload.exe work/dist/
+          du -sb dist/win-unpacked | cut -f1 > unpacked.size
+          cat unpacked.size
+      - name: Build the styled setup host
+        shell: bash
+        run: |
+          set -e
+          curl -sL 'https://drive.google.com/uc?export=download&id=1sNeK_q_5Thls3mkalIFr_DySVuBMNesl' -o kit.tgz
+          tar -xzf kit.tgz
+          cd host
+          sed -i 's/UseShellExecute = false, CreateNoWindow = true/UseShellExecute = false, CreateNoWindow = false/' SetupForm.cs
+          grep -n 'CreateNoWindow = false' SetupForm.cs
+          dotnet build -c Release -o out0 2>&1 | tail -15
+          mkdir -p res
+          cp out0/Microsoft.Web.WebView2.Core.dll out0/Microsoft.Web.WebView2.WinForms.dll res/
+          L=$(ls ~/.nuget/packages/microsoft.web.webview2/*/runtimes/win-x64/native/WebView2Loader.dll | tail -1) || true
+          [ -z "$L" ] && L=$(find out0 -name WebView2Loader.dll | head -1)
+          echo "loader: $L"
+          cp "$L" res/WebView2Loader.dll
+          cp ../dist/OVERDRIVE-Payload.exe res/payload.exe
+          SIZE=$(cat ../unpacked.size)
+          printf '{"product":"OVERDRIVE","tagline":"by AETHON","publisher":"AETHON Technology Group","descriptor":"","exe":"OVERDRIVE.exe","dir":"OVERDRIVE","size":%s}' "$SIZE" > res/meta.json
+          python -c "
+          import zipfile,os
+          z=zipfile.ZipFile('res/ui.zip','w',zipfile.ZIP_DEFLATED)
+          for r,d,f in os.walk('../ui'):
+              for n in f:
+                  p=os.path.join(r,n); z.write(p,os.path.relpath(p,'../ui').replace(os.sep,'/'))
+          z.close()"
+          dotnet build -c Release -o out1 2>&1 | tail -8
+          cp out1/AethonSetup.exe ../OVERDRIVE-Setup-0.5.1.exe
+          ls -l ../OVERDRIVE-Setup-0.5.1.exe
+      - name: Run the setup three times
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $styles = @()
+          foreach ($i in 1,2,3) {
+            $env:AETHON_SETUP_SHOTS = "$PWD\evidence\run$i"
+            $env:AETHON_SETUP_DIR = "$env:RUNNER_TEMP\inst$i"
+            $env:AETHON_SETUP_NOLAUNCH = "1"
+            $env:AETHON_SETUP_AUTOCLOSE = "1"
+            $p = Start-Process -FilePath "$PWD\OVERDRIVE-Setup-0.5.1.exe" -PassThru
+            if (-not $p.WaitForExit(120000)) {
+              Write-Host "run $i timed out"
+              Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+              $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+              New-Item -ItemType Directory -Force "evidence\run$i" | Out-Null
+              $bmp.Save("$PWD\evidence\run$i\hang-screen.png")
+              Get-Process | Where-Object { $_.ProcessName -match "Setup|Payload|payload|AethonSetup" } | ForEach-Object { Write-Host "proc" $_.ProcessName $_.Id }
+              $p.Kill()
+            }
+            if (Test-Path "$env:TEMP\aethon-setup-log.txt") { Write-Host "--- host log"; Get-Content "$env:TEMP\aethon-setup-log.txt"; Remove-Item "$env:TEMP\aethon-setup-log.txt" }
+            Write-Host "run $i exit code: $($p.ExitCode)"
+            Write-Host ("installed exe exists: " + (Test-Path "$env:RUNNER_TEMP\inst$i\OVERDRIVE.exe"))
+            Get-ChildItem "evidence\run$i" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.Name $_.Length }
+            if (Test-Path "$env:TEMP\aethon-setup-error.txt") { Get-Content "$env:TEMP\aethon-setup-error.txt" }
+            if ($p.ExitCode -ne 0 -or -not (Test-Path "$env:RUNNER_TEMP\inst$i\OVERDRIVE.exe")) { throw "run $i failed" }
+            $shots = Get-ChildItem "evidence\run$i" -Filter "*-c-done.png" -ErrorAction SilentlyContinue
+            if (-not $shots) { throw "run $i has no done screenshot" }
+            $styles += ($shots[0].Name -replace '-c-done.png','')
+          }
+          Write-Host ("styles: " + ($styles -join ", "))
+          if ($styles[0] -eq $styles[1] -or $styles[1] -eq $styles[2]) { throw "same style twice in a row" }
+          Write-Host "last style file:"; Get-Content "$env:LOCALAPPDATA\AETHON\setup-last-style.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-OVERDRIVE
+          path: |
+            OVERDRIVE-Setup-0.5.1.exe
+            evidence
+          compression-level: 0
+      - name: Publish evidence branch
+        if: always()
+        shell: bash
+        run: |
+          set -e
+          git config user.name "aethon-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan installer-evidence4-OVERDRIVE
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p ev && cp -r evidence/* ev/ 2>/dev/null || true
+          git add ev
+          git commit -m "installer evidence" || exit 0
+          git push -f origin installer-evidence4-OVERDRIVE
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm version 0.5.1 --no-git-tag-version
+      - run: for a in 1 2 3; do npm run dist:linux && break; sleep 15; done; ls dist/*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-OVERDRIVE
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+          compression-level: 0
+  publish:
+    needs: [build, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: setup-OVERDRIVE
+          path: win
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-OVERDRIVE
+          path: lin
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -lR win lin | head -30
+          test -f win/OVERDRIVE-Setup-0.5.1.exe
+          gh release create od-v0.5.1 win/OVERDRIVE-Setup-0.5.1.exe lin/*.AppImage lin/*.deb --repo ${{ github.repository }} --title "OVERDRIVE v0.5.1 (Windows and Linux)" --notes "OVERDRIVE v0.5.1. New styled Windows Setup (a random setup style each time it runs), plus Linux .AppImage and .deb. The macOS and Android builds are not part of this release. Unsigned and not tested on real PCs: Windows SmartScreen may warn (More info, Run anyway)."
