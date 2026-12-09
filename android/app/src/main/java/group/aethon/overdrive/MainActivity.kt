@@ -117,6 +117,79 @@ class MainActivity : Activity() {
         }
     }
 
+
+    // ---- the two dashboards ------------------------------------------------------------------------------------
+    /** The original Dashboard: every reading as its own row, in six cards, in the order the desktop shows them.
+     *  Identity rows (chip, core count, resolution, refresh rate) sit at the bottom of their card: they are what the
+     *  phone is, not what it is doing. */
+    private fun dashboardCards(root: LinearLayout) {
+        val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
+        val cpu = card("Processor", "CPU load", "CPU clock", "Thermal state", "Thermal load", "Chip", "CPU cores"); gauge(cpu, "therm", "THERMAL LOAD / THROTTLE LIMIT"); root.addView(cpu)
+        val mem = card("Memory and storage", "RAM used", "Storage used"); gauge(mem, "ram", "RAM"); gauge(mem, "sto", "STORAGE"); root.addView(mem)
+        root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
+        root.addView(card("Display", "Resolution", "Refresh rate"))
+        root.addView(card("Foreground app", "Front app"))
+    }
+
+    /** The verdict view. Four rows that answer "is anything wrong right now", a band that only exists when something
+     *  is, and the cards above one tap down so no reading is lost. The labels it composes are the same translated
+     *  strings the cards use, so this view adds no English text and no new gaps. */
+    private fun dashboardList(root: LinearLayout) {
+        val head = panel(); title(head, "Monitor"); root.addView(head)
+        for (k in VERDICTS) {
+            val t = TextView(this); t.text = ""; mono(t, 13f, HOT, true)
+            t.setPadding(0, dp(7), 0, dp(7)); head.addView(t); verdicts[k] = t
+        }
+        val band = TextView(this); band.visibility = View.GONE; mono(band, 12f, ORANGE, true)
+        band.setPadding(0, dp(6), 0, dp(10)); root.addView(band); alertBand = band
+        val all = panel()
+        val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(0, dp(12), 0, dp(12)); row.isClickable = true
+        val label = TextView(this); label.text = tr("Cards").uppercase(); mono(label, 12f, HOT, true)
+        row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
+        val chevron = TextView(this); chevron.text = "+"; mono(chevron, 14f, MUTE, true)
+        row.addView(chevron)
+        all.addView(row); root.addView(all)
+        val box = LinearLayout(this); box.orientation = LinearLayout.VERTICAL; box.visibility = View.GONE
+        root.addView(box); cardsBox = box
+        dashboardCards(box)
+        row.setOnClickListener {
+            allShown = !allShown
+            box.visibility = if (allShown) View.VISIBLE else View.GONE
+            chevron.text = if (allShown) "\u2212" else "+"
+        }
+    }
+
+    /** The band, rewritten on every reading: nothing at all when nothing is wrong, which is what makes it worth
+     *  reading when it appears. */
+    private fun paintAlerts(r: Reading) {
+        val b = alertBand ?: return
+        val out = ArrayList<String>()
+        if ((r.batteryTempC ?: 0f) >= 40f) out.add(tr("Overheating") + " " + fmt(r.batteryTempC, "\u00B0C", 0))
+        if (r.storageTotalGb > 0f && r.storageUsedGb / r.storageTotalGb >= 0.9f) out.add(tr("STORAGE") + " " + tr("Critical"))
+        if ((r.headroomPct ?: 0) >= 90) out.add(tr("Severe throttling"))
+        if ((r.cpuPct ?: 0) >= 85) out.add(tr("CPU load") + " " + r.cpuPct + "%")
+        b.text = out.joinToString("  \u00B7  ")
+        b.visibility = if (out.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun paintVerdicts(r: Reading) {
+        val na = tr("Not reported")
+        verdicts["battery"]?.text = tr("Battery") + "  " + (r.batteryPct?.let { "$it%" } ?: na) +
+            "  " + (if (r.charging) tr("Charging") else tr("Not charging")) +
+            (r.batteryTempC?.let { "  " + fmt(it, "\u00B0C", 0) } ?: "")
+        verdicts["thermal"]?.text = tr("Thermal load") + "  " + (r.headroomPct?.let { "$it% " + tr("of throttle limit") } ?: na) +
+            (r.thermal?.let { "  " + tr(it) } ?: "")
+        verdicts["ram"]?.text = tr("RAM used") + "  " + r.ramUsedMb + " / " + r.ramTotalMb + " MB"
+        verdicts["storage"]?.text = tr("Storage used") + "  " + String.format(java.util.Locale.US, "%.1f / %.0f GB", r.storageUsedGb, r.storageTotalGb)
+    }
+
+    private val VERDICTS = listOf("battery", "thermal", "ram", "storage")
+    private val verdicts = HashMap<String, TextView>()
+    private var alertBand: TextView? = null
+    private var cardsBox: LinearLayout? = null
+    private var allShown = false
+
     private fun card(title: String, vararg rows: String): LinearLayout {
         val c = panel(); title(c, title)
         for (r in rows) {
@@ -725,12 +798,12 @@ class MainActivity : Activity() {
 
     private fun buildTab(id: String): View = when (id) {
         "mon" -> tabScroll { root ->
-            val bat = card("Battery", "Level", "Health", "Temperature", "Power", "Current", "Voltage", "Charging", "Time to full"); gauge(bat, "bat", "CHARGE"); root.addView(bat)
-            val cpu = card("Processor", "Chip", "CPU cores", "CPU load", "CPU clock", "Thermal state", "Thermal load"); gauge(cpu, "therm", "THERMAL LOAD / THROTTLE LIMIT"); root.addView(cpu)
-            val mem = card("Memory and storage", "RAM used", "Storage used"); gauge(mem, "ram", "RAM"); gauge(mem, "sto", "STORAGE"); root.addView(mem)
-            root.addView(card("Network", "Connection", "Link speed", "Download", "Upload"))
-            root.addView(card("Display", "Refresh rate", "Resolution"))
-            root.addView(card("Foreground app", "Front app"))
+            // Two dashboards, chosen in Settings. The tabs fixed "everything in one scrolling screen"; they did not
+            // fix the Dashboard itself, which was still twenty-five rows with a bar under it. List is the verdict
+            // view: four things worth knowing, a band that is empty when nothing is wrong, and every reading one tap
+            // deeper with the cards unchanged. Cards is the original stack, untouched, because he decides by
+            // comparing and a comparison needs both sides to exist.
+            if (prefs().getString("dash", "list") == "cards") dashboardCards(root) else dashboardList(root)
         }
         "ctl" -> tabScroll { root ->
             val c = panel(); title(c, "What this phone reports"); root.addView(c)
@@ -906,6 +979,11 @@ class MainActivity : Activity() {
                 setTheme(listOf("system", "light", "dark")[it])
             }
             rowSeg(app, "Look", listOf("Cards", "Dashboard", "List"), look - 1) { setLook(it + 1) }
+            // The two dashboards side by side, the way the looks already work: Cards is the original stack of rows,
+            // List is the verdict view. He decides by comparing, so both have to be here to compare.
+            rowSeg(app, "Monitor", listOf("Cards", "List"), if (prefs().getString("dash", "list") == "cards") 0 else 1) {
+                prefs().edit().putString("dash", if (it == 0) "cards" else "list").apply(); recreate()
+            }
             val lang = panel(); title(lang, "Language"); root.addView(lang)
             val lr = LinearLayout(this); lr.orientation = LinearLayout.HORIZONTAL; lr.gravity = Gravity.CENTER_VERTICAL
             lr.setPadding(0, dp(8), 0, dp(8))
@@ -1050,6 +1128,7 @@ class MainActivity : Activity() {
             gauges["therm"]?.frac = (r.headroomPct ?: 0) / 100f
             gauges["ram"]?.frac = if (r.ramTotalMb > 0) r.ramUsedMb.toFloat() / r.ramTotalMb else 0f
             gauges["sto"]?.frac = if (r.storageTotalGb > 0) r.storageUsedGb / r.storageTotalGb else 0f
+            paintVerdicts(r); paintAlerts(r)
     }
 
     override fun onResume() {
