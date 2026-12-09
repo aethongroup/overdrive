@@ -121,6 +121,8 @@ class OverlayService : Service() {
             }
             true
         }
+        // The overlay draws the app's own labels, so it reads the same way the app does.
+        t.layoutDirection = if (Tr.isRtl()) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR
         wm?.addView(t, p); tv = t; lp = p
         // Measured now, so the remembered position is pulled inside the safe area before it is first drawn.
         t.post { clampToSafeArea(); wm?.updateViewLayout(t, p) }

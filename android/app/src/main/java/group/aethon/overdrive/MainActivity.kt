@@ -476,6 +476,11 @@ class MainActivity : Activity() {
         val open = OpenView(this, nextOpenStyle())
         frame.addView(open, android.widget.FrameLayout.LayoutParams(-1, -1))
         setContentView(frame)
+        // The language is the app's own choice, so the layout direction has to be the app's too: Android takes it from
+        // the phone's locale, which stays English while the app shows Arabic, and the result was rows whose label and
+        // value collided at the centre line with the card's edge bar still on the left.
+        window.decorView.layoutDirection =
+            if (Tr.isRtl()) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         // The opening screen leaves when this content has painted, not on its own clock. The first pre-draw of the
         // content is that moment: after it the window has something to show. Without this the screen could finish its
         // animation over an unpainted window, which is a dark rectangle where the app should be.
@@ -1105,6 +1110,12 @@ class MainActivity : Activity() {
                 recreate()
             }
             .show()
+            .also {
+                // The picker is a window of its own, so it needs telling as well, or the list of languages reads left
+                // to right while the screen behind it reads right to left.
+                it.window?.decorView?.layoutDirection =
+                    if (Tr.isRtl()) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            }
     }
 
     @Suppress("DEPRECATION")

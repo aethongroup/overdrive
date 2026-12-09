@@ -30,6 +30,18 @@ object Tr {
 
     fun t(s: String): String = (MAPS[lang]?.get(s) ?: s)
 
+    /** Whether the language this app is showing reads right to left.
+     *
+     * The app switches language in its own preference, not the phone's, and Android resolves layout direction from
+     * the system locale. So the text mirrored on its own - a TextView applies its own bidi rules - and the layout did
+     * not: on 9 Dec the Arabic frame showed every row's label and value meeting in the middle of the row, with the
+     * card's red edge still on the left. This is what the view tree is told instead of the phone's locale. */
+    fun isRtl(): Boolean = LAYOUT_DIRECTION_RTL.contains(lang.substringBefore('-'))
+
+    private val LAYOUT_DIRECTION_RTL = setOf(
+        "ar", "arc", "ckb", "dv", "fa", "he", "iw", "ks", "ku", "ps", "sd", "ug", "ur", "yi"
+    )
+
     private val AR = mapOf(
         // The destinations were translated on 8 Dec, further down this map. What is new here is Settings, which is a
         // destination of its own now rather than a list of permissions, and the words its rows need.
