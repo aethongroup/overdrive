@@ -1,0 +1,105 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:1-43:12
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:1-43:12
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:1-43:12
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:1-43:12
+	package
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:70-116
+	android:versionCode
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:7:5-77
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:7:22-75
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:8:5-76
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:8:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:9:5-88
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:9:22-86
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:10:5-76
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:10:22-74
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:11:5-78
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:11:22-76
+uses-permission#android.permission.PACKAGE_USAGE_STATS
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:12:5-113
+	tools:ignore
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:12:76-111
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:12:22-75
+queries
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:16:5-21:15
+intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:17:9-20:18
+action#android.intent.action.MAIN
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:18:13-64
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:18:21-62
+category#android.intent.category.LAUNCHER
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:19:13-72
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:19:23-70
+application
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:5-42:19
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:5-42:19
+	android:extractNativeLibs
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	android:supportsRtl
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:18-44
+	android:label
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:45-68
+	android:roundIcon
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:104-149
+	android:icon
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:69-103
+	android:allowBackup
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:22:150-177
+	android:theme
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:23:9-39
+activity#group.aethon.overdrive.MainActivity
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:28:9-33:20
+	android:exported
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:28:48-71
+	android:configChanges
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:28:107-168
+	android:theme
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:28:72-106
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:28:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:29:13-32:29
+service#group.aethon.overdrive.OverlayService
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:39:9-41:19
+	android:exported
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:39:49-73
+	android:foregroundServiceType
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:39:74-116
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:39:18-48
+property#android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE
+ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:40:13-156
+	android:value
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:40:83-154
+	android:name
+		ADDED from /tmp/od/android/app/src/main/AndroidManifest.xml:40:23-82
+uses-sdk
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /tmp/od/android/app/src/main/AndroidManifest.xml

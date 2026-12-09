@@ -14,6 +14,9 @@ assert_app_focus() {
 set -u
 PKG=group.aethon.overdrive
 OUT=$PWD/out/startseq; mkdir -p "$OUT"
+# Readiness, not the boot flag: see wait-ready.sh for what that cost on 9 Dec.
+bash android/e2e/wait-ready.sh || exit 1
+
 note(){ echo "$1" | tee -a "$OUT/startseq.txt"; }
 
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1

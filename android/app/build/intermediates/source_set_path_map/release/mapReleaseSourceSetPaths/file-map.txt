@@ -1,0 +1,7 @@
+group.aethon.overdrive.app-pngs-0 /tmp/od/android/app/build/generated/res/pngs/release
+group.aethon.overdrive.app-resValues-1 /tmp/od/android/app/build/generated/res/resValues/release
+group.aethon.overdrive.app-packageReleaseResources-2 /tmp/od/android/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+group.aethon.overdrive.app-packageReleaseResources-3 /tmp/od/android/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+group.aethon.overdrive.app-release-4 /tmp/od/android/app/build/intermediates/merged_res/release/mergeReleaseResources
+group.aethon.overdrive.app-main-5 /tmp/od/android/app/src/main/res
+group.aethon.overdrive.app-release-6 /tmp/od/android/app/src/release/res

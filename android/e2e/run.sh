@@ -2,6 +2,9 @@
 # Runs inside the emulator. Drives every screen and button, saves screenshots to out/, fails on crash.
 PKG=group.aethon.overdrive
 OUT=$PWD/out; mkdir -p $OUT
+# Readiness, not the boot flag: see wait-ready.sh for what that cost on 9 Dec.
+bash android/e2e/wait-ready.sh || exit 1
+
 # A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
 # rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
 # something else is worse than one that fails, because the picture gets quoted as evidence.
@@ -41,7 +44,10 @@ seek(){ T="$1"; for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1
     if grep -qiF -- "$T" $OUT/ui.xml; then break; fi; adb shell input swipe 540 1500 540 700 250; done; }
 # Launch screen, first open on a fresh install: the launcher intent is the path a person takes. The emulator runs with
 # animations off, so the reduced-motion still frame path is what shows here; either way it has to close into the app.
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1; shot 00-launch-first-open; sleep 0.6; shot 00b-launch-first-open-later; dump; cp $OUT/ui.xml $OUT/ui-launch.xml
+# These two frames exist to catch the launch screen, so they are captured without the app-in-front assertion:
+# at this moment the right picture may be the launch screen itself. Everything after them must be the app.
+snap(){ adb exec-out screencap -p > $OUT/$1.png; echo "shot $1 $(wc -c < "$OUT/$1.png") bytes"; }
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 1; snap 00-launch-first-open; sleep 0.6; snap 00b-launch-first-open-later; dump; cp $OUT/ui.xml $OUT/ui-launch.xml
 sleep 7; dump
 if grep -qiE 'battery|processor|memory and storage' $OUT/ui.xml; then echo "launch screen closed into the app: yes"; else echo "launch screen did not close into the app" >> $OUT/problems.txt; fi
 # Fullscreen: the app logs the insets the system reports, so the line itself says whether the bars are hidden. The
@@ -53,7 +59,12 @@ case "$INS" in
   *) echo "FAIL the system bars still take a strip: $INS" >> $OUT/fullscreen.txt; echo "fullscreen:bars-visible" >> $OUT/problems.txt ;;
 esac
 adb shell am force-stop $PKG; sleep 1
-adb shell am start -n $PKG/.MainActivity; sleep 6; shot 01-main-top
+adb shell am start -n $PKG/.MainActivity
+# The app needs a moment to take the focus on a software-rendered emulator; one sleep and a hope photographed
+# the launcher on 9 Dec. Wait for the focus itself, then photograph.
+for i in $(seq 1 40); do f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r');
+  case "$f" in *group.aethon.overdrive*) echo "app in front after ${i}s"; break ;; esac; sleep 1; done
+sleep 2; shot 01-main-top
 echo "== dump of readings" ; dump; python3 -c "
 import xml.etree.ElementTree as ET
 print([n.get('text') for n in ET.parse('$OUT/ui.xml').iter('node') if n.get('text')])" | tee $OUT/texts-top.txt

@@ -9,6 +9,9 @@
 # It starts the activity by name, waits for a real boot, and photographs the app three times.
 set -uo pipefail
 OUT=${OUT:-out}
+# Readiness, not the boot flag: see wait-ready.sh for what that cost on 9 Dec.
+bash android/e2e/wait-ready.sh || exit 1
+
 # A photograph is only evidence if the app is the thing in front. Before every capture, assert it, and fail the run
 # rather than produce a file of the launcher, a system dialog or the boot screen. A gate that returns a picture of
 # something else is worse than one that fails, because the picture gets quoted as evidence.

@@ -11,6 +11,9 @@
 set -u
 PKG=group.aethon.overdrive
 OUT=$PWD/out/perms; mkdir -p $OUT
+# Readiness, not the boot flag: see wait-ready.sh for what that cost on 9 Dec.
+bash android/e2e/wait-ready.sh || exit 1
+
 LOG=$OUT/perms.txt; PROB=$OUT/problems.txt; NOTES=$OUT/notes.txt
 : > "$LOG"; : > "$PROB"; : > "$NOTES"
 note(){ echo "$1" | tee -a "$LOG"; }
