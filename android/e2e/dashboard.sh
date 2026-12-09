@@ -228,13 +228,19 @@ dump_ui "$OUT/ui-dash-cards-light-ar.xml"
 python3 - "$OUT/ui-dash-cards-light-ar.xml" <<'PY' || exit 1
 import re, sys, xml.etree.ElementTree as ET
 tree = ET.parse(sys.argv[1])
-arabic = [n.get("text").strip() for n in tree.iter("node")
-          if (n.get("text") or "").strip() and re.search(r"[\u0600-\u06FF]", n.get("text"))]
-print(f"arabic strings on the frame: {len(arabic)}; first: {arabic[0][:40] if arabic else '-'}")
+texts = [n.get("text").strip() for n in tree.iter("node") if (n.get("text") or "").strip()]
+arabic = [t for t in texts if re.search(r"[\u0600-\u06FF]", t)]
+# A count of Arabic strings proves the frame is not English; it does not prove the frame is Arabic. A half-translated
+# screen passes five Arabic strings happily, and a half-translated screen is the defect this app keeps producing. So
+# the frame carries both numbers, and the Latin labels themselves: the brand, a chip name and a few unit-bearing
+# values belong in Latin, an English row label does not, and a reader can tell which is which from the list.
+latin = [t for t in texts if re.fullmatch(r"[A-Za-z0-9 .,%/°:()·&'+-]+", t)]
+print(f"arabic strings on the frame: {len(arabic)}; latin-only strings: {len(latin)}")
+print("latin-only: " + " | ".join(latin[:14]))
 if len(arabic) < 5:
     print("::error::the screen is not in Arabic, so this frame is not the state it is named for")
     raise SystemExit(1)
-print("PASS: the screen is drawn in Arabic")
+print("PASS: the screen is drawn in Arabic, with the Latin labels listed above for a reader to judge")
 PY
 say "captured dash-cards-light-ar.png ($(wc -c < "$OUT/dash-cards-light-ar.png") bytes)"
 say "focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
