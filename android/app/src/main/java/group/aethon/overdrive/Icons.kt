@@ -48,7 +48,10 @@ class IconView(ctx: Context, private val kind: String) : View(ctx) {
                 c.drawRoundRect(10f, 12f, 21f, 20f, 2f, 2f, p)
             }
             "prof" -> {
-                c.drawLine(4f, 7f, 20f, 7f, p); c.drawLine(4f, 12f, 20f, 12f, p); c.drawLine(4f, 17f, 14f, 17f, p)
+                // A stack of two cards, not three lines: three lines next to Control's three sliders read as the same
+                // icon twice, which the owner saw at a glance on 9 Dec. A set of profiles is a set of cards.
+                c.drawRoundRect(4f, 4f, 17f, 14f, 2f, 2f, p)
+                c.drawRoundRect(8f, 9f, 21f, 20f, 2f, 2f, p)
             }
             "bench" -> {
                 c.drawLine(4f, 20f, 20f, 20f, p)
@@ -63,14 +66,20 @@ class IconView(ctx: Context, private val kind: String) : View(ctx) {
                 c.drawCircle(12f, 12f, 9f, p)
                 c.drawLine(7.5f, 12.5f, 10.5f, 15.5f, p); c.drawLine(10.5f, 15.5f, 16.5f, 8.5f, p)
             }
-            else -> { // settings: a gear
-                c.drawCircle(12f, 12f, 3.2f, p)
+            else -> {
+                // A cog that reads as a cog at 22dp. Eight thin spokes around a small hub came out as a flower or a
+                // sparkle in the first frames (owner, 9 Dec), so the teeth are short, thick and joined to a heavier
+                // ring, which is what makes the shape read as a machine part at this size rather than a petal.
+                val teeth = Paint(p).apply { strokeWidth = 2.6f * d; strokeCap = Paint.Cap.ROUND }
+                teeth.color = tint
                 for (i in 0 until 8) {
                     val a = Math.toRadians(i * 45.0)
-                    val x1 = 12f + (6.2 * Math.cos(a)).toFloat(); val y1 = 12f + (6.2 * Math.sin(a)).toFloat()
-                    val x2 = 12f + (9.0 * Math.cos(a)).toFloat(); val y2 = 12f + (9.0 * Math.sin(a)).toFloat()
-                    c.drawLine(x1, y1, x2, y2, p)
+                    val x1 = 12f + (6.6 * Math.cos(a)).toFloat(); val y1 = 12f + (6.6 * Math.sin(a)).toFloat()
+                    val x2 = 12f + (9.4 * Math.cos(a)).toFloat(); val y2 = 12f + (9.4 * Math.sin(a)).toFloat()
+                    c.drawLine(x1, y1, x2, y2, teeth)
                 }
+                c.drawCircle(12f, 12f, 6.4f, p)
+                c.drawCircle(12f, 12f, 2.4f, p)
             }
         }
         c.restore()
