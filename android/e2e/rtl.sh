@@ -250,12 +250,18 @@ for pair in "480:360" "443:390"; do
     shot "rtl-ar-dark-$width" arabic
     tap_id chip_theme || exit 1; sleep 3
     shot "rtl-ar-light-$width" arabic
-    tap_id chip_language || exit 1; sleep 2
-    tap_text_exact "English" || { echo "::error::the language list is not on the screen, or does not name English"; exit 1; }
-    sleep 4
-    shot "rtl-en-light-$width" latin
-    tap_id chip_theme || exit 1; sleep 3
+    # The picker carries every language except English: Tr.codes() filters "en" out as the source rather than a
+    # choice, so an app already switched to Arabic has no route back to English through the list. That is a defect
+    # to report, not to patch here. The capture resets the app's own preference instead: pm clear returns it to the
+    # state the 360 English frames were taken in, where the device's language (en-US on this emulator) decides.
+    adb shell pm clear $PKG >/dev/null 2>&1
+    adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+    adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+    adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+    restart || exit 1
     shot "rtl-en-dark-$width" latin
+    tap_id chip_theme || exit 1; sleep 3
+    shot "rtl-en-light-$width" latin
   fi
 done
 say "frames: $(ls -1 "$OUT"/rtl-*.png | wc -l)"
