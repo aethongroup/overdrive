@@ -25,8 +25,13 @@ object Tr {
     /** A language chosen in the app wins over the device's; null goes back to following the device. */
     fun override(code: String?) { resolved = code }
 
-    /** Every language this build carries, for the picker. "en" is the source, not a choice. */
-    fun codes(): List<String> = MAPS.keys.filter { it != "en" }.sorted()
+    /** Every language this build carries, for the picker, English included.
+     *
+     * English was left out on the reasoning that it is the source rather than a choice. It is a choice, and leaving
+     * it out was a trap: the app sets its language in its own preference, so a person who switched to Arabic had no
+     * way back through this list, and the only route was clearing the app's data, which costs every saved setting.
+     * The picker names each code with Locale.getDisplayName, so English names itself and needs no string in a pack. */
+    fun codes(): List<String> = (MAPS.keys + "en").sorted()
 
     fun t(s: String): String = (MAPS[lang]?.get(s) ?: s)
 
