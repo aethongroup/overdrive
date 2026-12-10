@@ -197,6 +197,16 @@ def main():
         problems.append("startOverlay does not ask for the overlay: the switch that turns it on must raise the "
                         "system's own display-over-apps screen")
 
+    # 5c: usage access is opt-in too, since 10 Dec. It was in the first-open chain until then, and it came out for
+    # friction, not for Play Protect: Google's page for the "can request access to sensitive data" warning names
+    # RECEIVE_SMS, READ_SMS, NOTIFICATION_LISTENER and ACCESSIBILITY, and this app declares none of the four, so usage
+    # stats was never what that warning was about. The reading stays and asks on a tap on the Front app row.
+    m = re.search(r'Ask\("usage".*?\)\s*\n', perms_src, re.S)
+    usage_block = m.group(0) if m else ""
+    if "atStart = false" not in usage_block:
+        problems.append("the usage row is not marked atStart = false: it must be asked when the Front app row is "
+                        "tapped, not on the first open, or a fresh install opens Android's usage-access screen")
+
     # 6: no instruction text in place of a request.
     for dirpath, _, files in os.walk(ANDROID_SRC):
         for f in files:

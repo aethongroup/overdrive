@@ -220,11 +220,19 @@ if wait_text "send you notifications" 30 "Android's own notification dialog, wit
   answer_allow "adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS" "notification dialog"
 fi
 
-# ---- 2. the usage access screen follows by itself ----
+# ---- 2. the usage access screen does NOT follow by itself (10 Dec) ----
+# It did until 10 Dec, and this step asserted it. It came out of the first-open chain for friction, not for Play
+# Protect: Google's page for the "can request access to sensitive data" warning names RECEIVE_SMS, READ_SMS,
+# NOTIFICATION_LISTENER and ACCESSIBILITY, and this app declares none of the four, so usage stats was never what that
+# warning was about. The reading stays and still asks for itself - step 6 below proves that on a tap on the row - so
+# what this step now proves is that a fresh install no longer opens Android's usage-access screen.
 anr_guard
-if wait_screen "UsageAccess" "usage access" 30 "Android's own usage access screen, with no tap from us"; then
-  shot 02-usage-screen
-  adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+sleep 5; dump
+if front_has "UsageAccess" || has_text "usage access"; then
+  shot 02-usage-screen-REGRESSION
+  fail "the usage access screen opened by itself on the first open: it must be asked from the Front app row only"
+else
+  note "the first open did not raise the usage access screen"
 fi
 adb shell input keyevent KEYCODE_BACK; sleep 2
 

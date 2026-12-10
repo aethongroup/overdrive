@@ -37,13 +37,20 @@ object Perms {
     )
 
     /**
-     * Order matters. Notifications first, because the overlay's only way to be turned off lives in its notification;
-     * then the front-app reading, which is the last thing anyone misses.
+     * Order matters. Notifications is the only row the first open asks, because the overlay's only way to be turned
+     * off lives in its notification, so that is the one that has to be answered before the rest is any use.
      *
-     * The overlay is listed but not asked here: it carries atStart = false and is requested from the switch that
-     * turns the overlay on. Staying alive is not asked at all any more: the overlay runs as a foreground service
-     * with FOREGROUND_SERVICE_SPECIAL_USE, and REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was removed on 8 Dec because
-     * overlay plus battery exemption plus usage stats is the combination Play Protect and OEM installers block.
+     * The other two are asked at the moment their own feature is switched on, never on the first open:
+     *
+     *   overlay  from the switch that turns the overlay on (atStart = false). Staying alive is not asked at all: the
+     *            overlay runs as a foreground service with FOREGROUND_SERVICE_SPECIAL_USE, and
+     *            REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was removed on 8 Dec because overlay plus battery exemption
+     *            plus usage stats is the combination Play Protect and OEM installers block at install.
+     *   usage    from a tap on the Front app row (atStart = false, 10 Dec). It was in the first-open chain until
+     *            then, and it came out for friction rather than for Play Protect: Google's own page for the "can
+     *            request access to sensitive data" warning names RECEIVE_SMS, READ_SMS, NOTIFICATION_LISTENER and
+     *            ACCESSIBILITY, and this app declares none of the four, so usage stats was never what that warning was
+     *            about. The reading stays; only the moment it is asked for changed.
      */
     val ORDER: List<Ask> = listOf(
         Ask("notif", "android.permission.POST_NOTIFICATIONS", Prompt.DIALOG,
@@ -51,6 +58,6 @@ object Perms {
         Ask("overlay", "android.permission.SYSTEM_ALERT_WINDOW", Prompt.SCREEN,
             "Display over apps allowed", "Allow display over apps", atStart = false),
         Ask("usage", "android.permission.PACKAGE_USAGE_STATS", Prompt.SCREEN,
-            "Usage access allowed (shows front app)", "Allow usage access (shows front app)")
+            "Usage access allowed (shows front app)", "Allow usage access (shows front app)", atStart = false)
     )
 }
