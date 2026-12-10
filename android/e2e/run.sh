@@ -36,6 +36,21 @@ adb logcat -c
 SWIPES=0
 stamp(){ echo "$1 focus=[$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')] swipes=$SWIPES" >> "$OUT/frames.txt"; }
 shot(){ assert_app_focus; adb exec-out screencap -p > $OUT/$1.png; stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
+# The overlay is the one frame where the app must NOT be in front: it exists to sit over another app. shot() refuses
+# to photograph anything but the app, so every overlay frame in this script failed the moment HOME was pressed - which
+# is why the product's whole point had never been seen in a picture. The assertion that matters here is the opposite
+# one: something else has the focus, and a window of this package is still on the screen.
+assert_overlay_present(){
+  local f n
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  n=$(adb shell dumpsys window windows 2>/dev/null | grep -c 'group.aethon.overdrive')
+  case "$f" in
+    *group.aethon.overdrive*) echo "::error::this frame is meant to show the overlay over another app, but the app itself is in front ($f)"; return 1 ;;
+  esac
+  [ "$n" -ge 1 ] || { echo "::error::no window of this package is on the screen, so there is no overlay to photograph ($f)"; return 1; }
+  echo ":: overlay window present ($n window(s) of the package) with another app in front: $f"
+}
+shot_overlay(){ assert_overlay_present && adb exec-out screencap -p > $OUT/$1.png && stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
 import sys,re,xml.etree.ElementTree as ET
@@ -86,11 +101,11 @@ adb shell input swipe 540 600 540 1600 200; sleep 1; seek "Show overlay"; tap_te
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; sleep 1
 adb shell am force-stop com.android.settings
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
-adb shell input keyevent KEYCODE_HOME; sleep 4; shot 07-overlay-on-home
+adb shell input keyevent KEYCODE_HOME; sleep 4; shot_overlay 07-overlay-on-home
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count.txt
 adb shell dumpsys window windows | grep -iE "overdrive.*(Overlay|Application)|TYPE_APPLICATION_OVERLAY" | head -5 > $OUT/overlay-window.txt
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
-seek "Overlay style"; tap_text "Overlay style"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 08-overlay-restyled
+seek "Overlay style"; tap_text "Overlay style"; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_overlay 08-overlay-restyled
 # ---- overlay drag: move it, confirm it moved, and that the spot survives a restart ----
 # Its own log file: the permission section truncates $PERMLOG later on.
 DL=$OUT/overlay-drag.txt; : > $DL
@@ -109,7 +124,7 @@ echo "overlay drag: before $b_ox,$b_oy after $a_ox,$a_oy" | tee -a $DL
 if [ "$a_ox" = "$b_ox" ] && [ "$a_oy" = "$b_oy" ]; then echo "FAIL overlay did not move or did not save its spot" >> $DL; echo "overlay:no-drag" >> $OUT/problems.txt; else echo "PASS overlay drags and saves its spot" >> $DL; fi
 # a restart kills the overlay service; showing it again must put it back where the user left it
 adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
-seek "Show overlay"; tap_text "Show overlay"; sleep 4; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 11-overlay-after-restart
+seek "Show overlay"; tap_text "Show overlay"; sleep 4; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_overlay 11-overlay-after-restart
 read r_ox r_oy <<< "$(ovx)"
 if [ "$r_ox" = "$a_ox" ] && [ "$r_oy" = "$a_oy" ]; then echo "PASS overlay remembers its spot across a restart ($r_ox,$r_oy)" >> $DL; else echo "FAIL overlay spot lost on restart: was $a_ox,$a_oy now $r_ox,$r_oy" >> $DL; echo "overlay:spot-lost" >> $OUT/problems.txt; fi
 adb shell dumpsys window windows > $OUT/windows-overlay.txt
