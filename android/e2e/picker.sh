@@ -23,28 +23,31 @@ say() { echo ":: $*"; }
 PKG=group.aethon.overdrive
 ACT="$PKG/group.aethon.overdrive.MainActivity"
 
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+timeout 180 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
 adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
 
+# uiautomator waits for the window to go idle, and this screen never is: the Monitor tab rewrites its readings every
+# second. A dump can therefore block far longer than it should, so every adb call that can wait gets a hard timeout
+# and a dump that times out is treated as "no dump", not as a reason to hang.
 dump_ui() {
-  adb shell uiautomator dump /sdcard/ui-picker.xml >/dev/null 2>&1
-  adb pull /sdcard/ui-picker.xml "$1" >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui-picker.xml >/dev/null 2>&1
+  timeout 15 adb pull /sdcard/ui-picker.xml "$1" >/dev/null 2>&1
 }
 
 restart() {
   local attempt
   for attempt in 1 2 3; do
-    adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
-    adb shell am start -W -n "$ACT" >/dev/null 2>&1
+    timeout 20 adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
+    timeout 45 adb shell am start -W -n "$ACT" >/dev/null 2>&1
     # 45 seconds, not 20: on a cold emulator the first launch of this app takes longer than 20s while it parses
     # its dictionaries, and two runs tonight died here with the launcher still holding the focus. If the first
     # am start has not landed after 15s, ask the launcher to start it again rather than waiting out the clock.
     for i in $(seq 1 45); do
-      f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+      f=$(timeout 15 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
       case "$f" in *"$PKG"*) sleep 3; return 0 ;; esac
-      [ "$i" = 15 ] && adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+      [ "$i" = 15 ] && timeout 20 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
       sleep 1
     done
     echo "launch attempt $attempt: the app did not take the focus ($f)"
@@ -67,7 +70,7 @@ PY
 
 # The stored preference, straight from the app's private files. Empty means it has never written one.
 stored_lang() {
-  adb shell run-as $PKG sh -c 'cat shared_prefs/*.xml 2>/dev/null' 2>/dev/null \
+  timeout 15 adb shell run-as $PKG sh -c 'cat shared_prefs/*.xml 2>/dev/null' 2>/dev/null \
     | tr -d '\r' | grep -o 'name="lang">[^<]*' | sed 's/.*>//' | tail -1
 }
 
@@ -101,9 +104,9 @@ else:
 PY
 )
     case "${box:-}" in
-      TAP*) read -r _ x y <<< "$box"; adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0;;
-      SWIPE*) read -r _ x1 y1 x2 y2 <<< "$box"; adb shell input swipe "$x1" "$y1" "$x2" "$y2" 300 >/dev/null 2>&1;;
-      *) adb shell input swipe 540 1600 540 800 300 >/dev/null 2>&1;;
+      TAP*) read -r _ x y <<< "$box"; timeout 15 adb shell input tap "$x" "$y" >/dev/null 2>&1; return 0;;
+      SWIPE*) read -r _ x1 y1 x2 y2 <<< "$box"; timeout 20 adb shell input swipe "$x1" "$y1" "$x2" "$y2" 300 >/dev/null 2>&1;;
+      *) timeout 20 adb shell input swipe 540 1600 540 800 300 >/dev/null 2>&1;;
     esac
     sleep 1
     tries=$((tries + 1))
@@ -127,7 +130,7 @@ PY
 )
   read -r x y <<< "${xy:-}"
   [ -n "${x:-}" ] || { echo "::error::no control with id $1 on this screen"; return 1; }
-  adb shell input tap "$x" "$y" >/dev/null 2>&1
+  timeout 15 adb shell input tap "$x" "$y" >/dev/null 2>&1
 }
 
 fails=0
@@ -162,7 +165,7 @@ PY
 then say "English is in the list opened from Arabic"
 else note "the picker opened from Arabic does not list English"
 fi
-adb exec-out screencap -p > "$OUT/picker-from-arabic.png"
+timeout 30 adb exec-out screencap -p > "$OUT/picker-from-arabic.png"
 say "captured picker-from-arabic.png"
 
 tap_text_exact "English" || exit 1
@@ -174,7 +177,7 @@ stored=$(stored_lang)
 say "after choosing English: chip says '$back', stored preference '$stored'"
 [ "$back" = "English" ] || note "the chip does not read English after choosing English ('$back')"
 [ "$stored" = "en" ] || note "the stored preference is '$stored' after choosing English, not 'en'"
-adb exec-out screencap -p > "$OUT/back-in-english.png"
+timeout 30 adb exec-out screencap -p > "$OUT/back-in-english.png"
 say "captured back-in-english.png"
 
 if [ "$fails" -ne 0 ]; then
