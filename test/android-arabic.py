@@ -86,6 +86,21 @@ def translating_helpers(sources):
                     continue
                 if re.search(r"tr\(\s*%s\s*\)" % re.escape(pname), body):
                     out.setdefault(name, []).append(i)
+            # A parameter can also reach tr() through a loop: cap() walks `for ((who, what) in listOf("Windows" to
+            # windows, ...))` and translates `what`. Reading only the direct tr(param) calls left the capability
+            # table's four value columns outside the check entirely, which is how a cell could say "Limited" in
+            # English on the Arabic screen and nothing noticed.
+            for loop in re.finditer(r"for\s*\(\s*\(([^)]*)\)\s*in\s*listOf\(((?:[^()]|\([^()]*\))*)\)\)", body):
+                names = [n.strip() for n in loop.group(1).split(",")]
+                if not names:
+                    continue
+                carried = re.search(r"tr\(\s*%s\s*\)" % re.escape(names[-1]), body)
+                if not carried:
+                    continue
+                for ref in re.findall(r'to\s+(\w+)', loop.group(2)):
+                    for i, part in enumerate(split_top(params)):
+                        if part.partition(":")[0].strip() == ref:
+                            out.setdefault(name, []).append(i)
     return out
 
 
