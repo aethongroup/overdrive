@@ -27,11 +27,12 @@ assert_app_focus() {
   local pid; pid=$(adb shell pidof group.aethon.overdrive 2>/dev/null | tr -d '\r')
   if [ -n "$pid" ]; then echo "::error::the app process EXISTS (pid $pid) but does not have the focus: it is running and not in front"; echo "process: exists pid=$pid" > "$OUT/focus-failure.txt"
   else echo "::error::the app process DOES NOT EXIST: it started and died, or never started"; echo "process: absent" > "$OUT/focus-failure.txt"; fi
-  adb logcat -d 2>/dev/null | grep -aE 'group.aethon.overdrive|AndroidRuntime|FATAL|ANR|REDLINE|ActivityTaskManager|ActivityManager' | tail -300 > "$OUT/focus-failure-logcat.txt"
-  adb shell dumpsys activity activities 2>/dev/null | head -250 > "$OUT/focus-failure-activities.txt"
+  # Only what names a crash or a hang of this app, 40 lines at most: the rest of the log is not needed to tell the two
+  # apart and is not put in the artifact.
+  adb logcat -d 2>/dev/null | grep -aE 'FATAL EXCEPTION|ANR in group.aethon.overdrive|Process: group.aethon.overdrive' | head -40 > "$OUT/focus-failure-crash.txt"
   adb shell dumpsys window 2>/dev/null | grep -aE 'mCurrentFocus|mFocusedApp|mFocusedWindow' > "$OUT/focus-failure-window.txt"
   adb exec-out screencap -p > "$OUT/focus-failure-screen.png" 2>/dev/null
-  grep -aE 'FATAL|AndroidRuntime|ANR in' "$OUT/focus-failure-logcat.txt" | head -5
+  head -5 "$OUT/focus-failure-crash.txt"
   exit 1
 }
 
