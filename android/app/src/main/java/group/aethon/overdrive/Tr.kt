@@ -52,6 +52,13 @@ object Tr {
         // destination of its own now rather than a list of permissions, and the words its rows need.
         "Appearance" to "المظهر", "Theme" to "السمة", "System" to "النظام", "Light" to "فاتح", "Dark" to "غامق",
         "Look" to "الشكل",
+        "Monitor layout" to "شكل المراقبة",
+        "CPU, RAM, disk, network" to "المعالج والذاكرة والقرص والشبكة",
+        "CPU temperature" to "حرارة المعالج",
+        "GPU readings" to "قراءات كرت الشاشة",
+        "FPS and frame-time graph" to "رسم FPS وزمن الإطار",
+        "Overlay" to "التراكب",
+        "GPU power limit, power plans" to "حد طاقة كرت الشاشة وخطط الطاقة",
         "Benchmark" to "اختبار الأداء", "CPU" to "المعالج", "Cards" to "بطاقات", "Dashboard" to "لوحة", "List" to "قائمة", "Tools" to "أدوات",
         "About" to "حول", "Close" to "إغلاق", "Change" to "تغيير", "Privacy and terms" to "الخصوصية والشروط",
         // titles and labels

@@ -1017,7 +1017,7 @@ class MainActivity : Activity() {
             rowSeg(app, "Look", listOf("Cards", "Dashboard", "List"), look - 1, null) { setLook(it + 1) }
             // The two dashboards side by side, the way the looks already work: Cards is the original stack of rows,
             // List is the verdict view. He decides by comparing, so both have to be here to compare.
-            rowSeg(app, "Monitor", listOf("Cards", "List"), if (prefs().getString("dash", "list") == "cards") 0 else 1,
+            rowSeg(app, "Monitor layout", listOf("Cards", "List"), if (prefs().getString("dash", "list") == "cards") 0 else 1,
                    listOf(R.id.seg_dash_cards, R.id.seg_dash_list)) {
                 prefs().edit().putString("dash", if (it == 0) "cards" else "list").apply(); recreate()
             }
