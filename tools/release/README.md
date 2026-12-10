@@ -33,3 +33,25 @@ whole manifest with `pyaxmlparser.axmlprinter.AXMLPrinter` when the question is 
 The dex is a different matter: class and method names are stored as MUTF-8, so an ASCII class name does appear
 literally. Searching the dex for a class name is a valid way to prove a class is not in the artifact, and it is how the
 notification listener removal was verified after the manifest check.
+
+## What a check must not do
+
+Three ways a check can report red about the app when the app is right. Each one happened on 10 Dec, in one night.
+
+**Do not judge a path nobody promised.** `android/e2e/perms.sh` files its frames in `out/perms` because the release
+lane reads that path (`evidence.sh perms out/perms`), while the capture lane's frame check looks at `out/*.png`. Both
+lanes followed their own convention and the join between them printed "the capture produced no PNG" next to eight
+PNGs. A check that reads across a boundary states the path once, in one place both sides read, or it asserts nothing.
+
+**Do not grep for the sentence that denies the thing.** A check failed on "the monitor still shows a CPU load row"
+because the Processor card's foot line reads "CPU load · CPU clock · Hidden by Android" - the sentence saying there is
+no such row. Match a row's value or its bounds, not the first occurrence of its label anywhere on screen.
+
+**A dump holds what is on screen.** `uiautomator dump` returns the visible window, not the whole scroll view. A check
+that requires six cards in one dump fails on the four below the fold, and a tap on a node found in a dump can still
+land outside the screen: ask whether the node's centre is inside the screen before tapping it (`row_visible` in
+`perms.sh`). Scroll to the thing, then assert on it.
+
+And the note that follows an assertion belongs inside the branch that passed. A `fail` that does not stop the script
+will print its own contradiction one line later, which is how a log came to say "all six cards are on the monitor"
+directly under the failure saying they were not.
