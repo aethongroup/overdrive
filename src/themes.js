@@ -54,7 +54,7 @@ const mk = (id, name, layout, fieldKey, pal) => {
   // The colours here are the palette's, fitted so the text reads over any wallpaper. src/legibility.js owns that
   // derivation for both screens: the phone's Styles.kt is generated from these fitted colours, not from PAL.
   const fit = derive({ bg: p.bg, fg: p.fg, accent: p.ac });
-  return { id, name, layout, fields: f, size: size(layout, f), legibility: fit, css: { bg: fit.bg, fg: fit.fg, accent: fit.accent, border: p.bd, font: p.font, radius: p.r, glow: p.glow, labelAlpha: fit.labelAlpha, brandAlpha: fit.brandAlpha } };
+  return { id, name, layout, fields: f, size: size(layout, f), legibility: fit, css: { bg: fit.bg, fg: fit.fg, accent: fit.accent, border: p.bd, font: p.font, radius: p.r, glow: p.glow, labelAlpha: fit.labelAlpha } };
 };
 const THEMES = [
   // Hand-named essentials

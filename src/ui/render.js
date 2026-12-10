@@ -37,7 +37,7 @@
   }
   function draw(el, t, s, scale) {
     const c = t.css; el.className = 'ov ' + t.layout;
-    el.style.cssText = `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent};--bd:${c.border};--ft:${c.font};--r:${c.radius};--gl:${c.glow};--lb:${c.labelAlpha};--ba:${c.brandAlpha};zoom:${scale || 1}`;
+    el.style.cssText = `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent};--bd:${c.border};--ft:${c.font};--r:${c.radius};--gl:${c.glow};--lb:${c.labelAlpha};zoom:${scale || 1}`;
     const r = rows(t, s); const brand = '<div class="brand">REDLINE</div>';
     const item = (x) => {
       if (x.k === 'graph') return graphSvg(s.fps);

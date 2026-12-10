@@ -7,11 +7,15 @@
 // gallery, so the desktop carries the result; tools/gen-android-styles.js reads those same fitted colours for the
 // phone. One derivation, so the two screens cannot drift apart, and one place to change it.
 //
-// The numbers are WCAG 2.1: TARGET is the 4.5:1 floor for body text and MARGIN is what the derivation aims for, so
-// that rounding to 8-bit channels cannot land under the floor. A blur or a backdrop is not counted as help: over a
-// flat wallpaper a blur changes nothing, and a wallpaper can be flat.
+// The numbers are WCAG 2.1 and they are two bars, by role, not one: TARGET is the 4.5:1 floor for text at body
+// size, which is everything the overlay draws except the FPS number, and ACCENT_TARGET is the 3:1 floor for large
+// text, which is the only size the accent is allowed to draw. MARGIN and ACCENT_MARGIN are what the derivation aims
+// for, so rounding to 8-bit channels cannot land under either floor. A blur or a backdrop is not counted as help:
+// over a flat wallpaper a blur changes nothing, and a wallpaper can be flat.
 const TARGET = 4.5;
 const MARGIN = 4.6;
+const ACCENT_TARGET = 3.0;
+const ACCENT_MARGIN = 3.1;
 
 // What a card may be drawn over: a grey ramp, black, white, and the saturated primaries and secondaries.
 const WALLPAPERS = [];
@@ -69,14 +73,14 @@ function fitTextAlpha(cardRgb, cardAlpha, textRgb, start) {
 // The accent keeps its hue and moves along its own line toward black or white, whichever direction reaches the
 // floor with the smaller change. A colour that is unreadable on its own card is a design defect, not a taste.
 function fitAccent(cardRgb, cardAlpha, accentRgb) {
-  if (worstText(cardRgb, cardAlpha, accentRgb, 255) >= MARGIN) return { rgb: accentRgb, change: 0 };
+  if (worstText(cardRgb, cardAlpha, accentRgb, 255) >= ACCENT_MARGIN) return { rgb: accentRgb, change: 0 };
   const dirs = [[0, 0, 0], [255, 255, 255]];
   let best = null;
   for (const target of dirs) {
     for (let step = 1; step <= 100; step++) {
       const t = step / 100;
       const rgb = [0, 1, 2].map((i) => Math.round(accentRgb[i] + (target[i] - accentRgb[i]) * t));
-      if (worstText(cardRgb, cardAlpha, rgb, 255) >= MARGIN) {
+      if (worstText(cardRgb, cardAlpha, rgb, 255) >= ACCENT_MARGIN) {
         if (!best || t < best.change) best = { rgb, change: t };
         break;
       }
@@ -108,24 +112,25 @@ function derive(style) {
   // 2. The label and the unit, drawn at reduced weight: raised only as far as they need to be.
   const labelAlpha = fitTextAlpha(cardRgb, alpha, fgRgb, 178);
 
-  // 3. The accent, which carries the brand and the FPS number.
+  // 3. The accent, which carries the FPS number and nothing else: large text, so 3:1. The brand line is drawn in
+  //    the value colour at the label weight, because a small line drawn in the accent could not reach 4.5:1 at any
+  //    size, and exempting it would be the same defect with a note attached.
   const acFit = fitAccent(cardRgb, alpha, acRgb);
   if (acFit.change) notes.push('accent ' + css([255].concat(acRgb)) + ' -> ' + css([255].concat(acFit.rgb)));
-  const brandAlpha = fitTextAlpha(cardRgb, alpha, acFit.rgb, 166);
 
+  const worstText45 = Math.min(
+    worstText(cardRgb, alpha, fgRgb, 255),
+    worstText(cardRgb, alpha, fgRgb, labelAlpha)
+  );
   return {
     bg: css([alpha].concat(cardRgb)),
     fg: css([255].concat(fgRgb)),
     accent: css([255].concat(acFit.rgb)),
     labelAlpha: labelAlpha / 255,
-    brandAlpha: brandAlpha / 255,
-    worst: Math.min(
-      worstText(cardRgb, alpha, fgRgb, 255),
-      worstText(cardRgb, alpha, fgRgb, labelAlpha),
-      worstText(cardRgb, alpha, acFit.rgb, brandAlpha)
-    ),
+    worst: worstText45,
+    worstAccent: worstText(cardRgb, alpha, acFit.rgb, 255),
     notes
   };
 }
 
-module.exports = { derive, parse, css, worstText, lum, ratio, WALLPAPERS, TARGET, MARGIN };
+module.exports = { derive, parse, css, worstText, lum, ratio, WALLPAPERS, TARGET, MARGIN, ACCENT_TARGET, ACCENT_MARGIN };
