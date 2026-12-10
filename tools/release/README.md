@@ -36,6 +36,10 @@ notification listener removal was verified after the manifest check.
 
 ## What a check must not do
 
+The canonical list of these rules is aethongroup/aethon-desktop, tools/release/gate/README.md, section 5, "A path
+one step writes and another reads is a contract". A rule added there applies to the checks in this directory too;
+the shapes below are the ones that bit in this tree, kept next to the scripts they describe.
+
 Three ways a check can report red about the app when the app is right. Each one happened on 10 Dec, in one night.
 
 **Do not judge a path nobody promised.** `android/e2e/perms.sh` files its frames in `out/perms` because the release
