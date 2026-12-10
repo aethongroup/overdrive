@@ -87,7 +87,7 @@ shot_home_clean(){ local f; wait_overlay_gone 10 || { echo "::error::the overlay
   adb exec-out screencap -p > $OUT/$1.png; adb exec-out screencap > $RAWDIR/$1.raw; stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
 # A window in a dump can exist and draw nothing: require different pixels inside its frame than on the same screen without it.
 verify_pixels(){ local n fr r
-  for n in 07-overlay-on-home 08-overlay-restyled 11-overlay-after-restart; do
+  for n in 07-overlay-on-home 08-overlay-restyled 11-overlay-after-restart 12-overlay-glass-pro 12-overlay-minimal; do
     [ -f $RAWDIR/$n.raw ] || { echo "FAIL $n: no overlay capture to compare" | tee -a $OUT/overlay.txt; echo "overlay:no-capture-$n" >> $OUT/problems.txt; continue; }
     fr=$(cat $RAWDIR/$n.frame); [ "$fr" = none ] && fr="0,120,1080,2200"
     r=$(python3 "$(dirname "${BASH_SOURCE[0]}")/pixels.py" $RAWDIR/$n.raw $RAWDIR/09-home-clean.raw $(echo "$fr" | tr ',' ' ')) && echo "PASS $n: $r of the pixels inside the overlay frame ($fr) differ from the same screen without it" | tee -a $OUT/overlay.txt \
@@ -217,6 +217,15 @@ for b in s.split('Window #'):
         m=re.search(r'frame=\[(-?[0-9]+),(-?[0-9]+)\]', b)
         if m: print('overlay window frame after restart:', m.group(1), m.group(2)); break
 " | tee -a $DL
+# The two styles that were unreadable or nearly so before the legibility fix (Glass at 1.00:1, Minimal at 1.85:1 over white): shown
+# live over the same home screen, so the text can be looked at and not only computed.
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
+for st in "Glass Pro" "Minimal"; do
+  goto_fps
+  if tap_text "$st"; then sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_overlay "12-overlay-$(echo "$st" | tr 'A-Z ' 'a-z-')"
+  else echo "overlay:no-style-cell-$st" >> $OUT/problems.txt; fi
+  adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
+done
 adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
 goto_fps; if seek_id overlay_hide; then tap_id overlay_hide || echo "::error::the Hide overlay control was on the page and the tap missed"; else echo "overlay:no-hide-button" >> $OUT/problems.txt; fi; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_home_clean 09-home-clean; verify_pixels
