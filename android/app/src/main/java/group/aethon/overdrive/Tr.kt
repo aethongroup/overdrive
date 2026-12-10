@@ -65,7 +65,7 @@ object Tr {
         "If sensors exist" to "إن وُجدت المستشعرات",
         "Battery temperature and thermal state" to "حرارة البطارية والحالة الحرارية",
         "NVIDIA" to "NVIDIA",
-        "NVIDIA + admin" to "NVIDIA + مسؤول",
+        "NVIDIA + admin" to "NVIDIA + مسؤول النظام",
         "Yes on X11, limited on Wayland" to "نعم على X11، ومحدود على Wayland",
         "Yes, over other apps with permission" to "نعم، فوق التطبيقات الأخرى بإذن",
         "RAM, storage, network. CPU load is blocked by Android on most phones." to "الذاكرة والتخزين والشبكة. حمل المعالج محجوب من أندرويد على معظم الهواتف.",
@@ -131,7 +131,7 @@ object Tr {
         "Open Settings and look for REDLINE" to "افتح الإعدادات وابحث عن REDLINE",
         "This is already on." to "هذا مفعّل بالفعل.",
         // note
-        "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "يخفي أندرويد حمل المعالج وترددات الأنوية وبيانات كرت الشاشة عن التطبيقات على معظم الهواتف، لذا تظهر كـ محجوب من أندرويد. لا شيء هنا مقدَّر. سرعة الرابط هي الرقم الذي تبلّغ عنه الشبكة وليست اختبار سرعة. قراءات التخزين لا تحتاج إذنًا. FPS للتطبيقات الأخرى غير متاح على أندرويد.",
+        "Android hides CPU load, per-core clocks and GPU data from apps on most phones, so those say Hidden by Android. Nothing here is estimated. Link speed is the figure the network reports, not a speed test. Storage readings need no permission. FPS of other apps is not available on Android." to "يخفي أندرويد حمل المعالج وترددات الأنوية وبيانات كرت الشاشة عن التطبيقات على معظم الهواتف، لذا تظهر كـ محجوب من أندرويد. لا شيء هنا مقدَّر. سرعة الرابط هي الرقم الذي تبلّغ عنه الشبكة، وليست نتيجة اختبار سرعة. قراءات التخزين لا تحتاج إذنًا. FPS للتطبيقات الأخرى غير متاح على أندرويد.",
         // sampler values
         "Cold" to "بارد", "Dead" to "تالف", "Emergency" to "طوارئ", "Good" to "جيد", "Normal" to "طبيعي",
         "Offline" to "غير متصل", "Over voltage" to "جهد زائد", "Overheating" to "سخونة زائدة", "Shutdown" to "إيقاف",
