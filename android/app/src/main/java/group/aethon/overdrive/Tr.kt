@@ -51,7 +51,8 @@ object Tr {
         // The destinations were translated on 8 Dec, further down this map. What is new here is Settings, which is a
         // destination of its own now rather than a list of permissions, and the words its rows need.
         "Appearance" to "المظهر", "Theme" to "السمة", "System" to "النظام", "Light" to "فاتح", "Dark" to "غامق",
-        "Look" to "الشكل", "Cards" to "بطاقات", "Dashboard" to "لوحة", "List" to "قائمة", "Tools" to "أدوات",
+        "Look" to "الشكل",
+        "Benchmark" to "اختبار الأداء", "CPU" to "المعالج", "Cards" to "بطاقات", "Dashboard" to "لوحة", "List" to "قائمة", "Tools" to "أدوات",
         "About" to "حول", "Close" to "إغلاق", "Change" to "تغيير", "Privacy and terms" to "الخصوصية والشروط",
         // titles and labels
         "Settings" to "الإعدادات", "Battery" to "البطارية", "Processor" to "المعالج", "Memory and storage" to "الذاكرة والتخزين",
