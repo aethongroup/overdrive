@@ -54,7 +54,7 @@ def translating_helpers(sources):
     parentheses (`pick: (Int) -> Unit`), and a pattern that stops at the first `)` reads the rest of the signature as
     the body and finds no `tr()` in it.
     """
-    names = set()
+    out = {}
     for text in sources.values():
         for m in re.finditer(r"fun (\w+)\(", text):
             name = m.group(1)
@@ -76,18 +76,73 @@ def translating_helpers(sources):
             close = body.find("\n    }")
             if close > 0:
                 body = body[:close]
-            first = params.split(",")[0].split(":")[0].strip()
-            if first and re.search(r"tr\(\s*%s\s*\)" % re.escape(first), body):
-                names.add(name)
-    return names
+            # The label is whichever String parameter the body passes to tr(), found by position and not by assuming
+            # it is the first one. rowSeg takes the layout first and the label second, and assuming the first
+            # parameter skipped every Settings row label: "Monitor layout" had no Arabic entry and the guard passed.
+            for i, part in enumerate(split_top(params)):
+                pname, _, ptype = part.partition(":")
+                pname = pname.strip()
+                if "String" not in ptype or not pname:
+                    continue
+                if re.search(r"tr\(\s*%s\s*\)" % re.escape(pname), body):
+                    out.setdefault(name, []).append(i)
+    return out
+
+
+def split_top(s):
+    """Split at commas that are not inside brackets or a string, so `listOf("Cards", "List")` stays one argument."""
+    parts, cur, depth, i, in_str = [], [], 0, 0, False
+    while i < len(s):
+        c = s[i]
+        if in_str:
+            cur.append(c)
+            if c == "\\" and i + 1 < len(s):
+                cur.append(s[i + 1]); i += 2; continue
+            if c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True; cur.append(c)
+        elif c in "([{":
+            depth += 1; cur.append(c)
+        elif c in ")]}":
+            depth -= 1; cur.append(c)
+        elif c == "," and depth == 0:
+            parts.append("".join(cur)); cur = []
+        else:
+            cur.append(c)
+        i += 1
+    parts.append("".join(cur))
+    return parts
+
+
+def call_args(text, open_idx):
+    """The argument strings of the call whose `(` sits at open_idx, or None when it is never closed."""
+    depth = 0
+    for j in range(open_idx, len(text)):
+        if text[j] == "(":
+            depth += 1
+        elif text[j] == ")":
+            depth -= 1
+            if depth == 0:
+                return split_top(text[open_idx + 1:j])
+    return None
 
 
 def labels_in(region, helpers):
+    """Every word this region can put on the screen: tr("...") literals, and the label argument of a helper that
+    translates one of its parameters."""
     out = set(re.findall(r'tr\(\s*"((?:[^"\\]|\\.)*)"', region))
-    for h in helpers:
-        # helper(<anything>, "label", ...) - the label is the first string argument
-        for m in re.finditer(re.escape(h) + r'\(\s*[^,()]*,\s*"((?:[^"\\]|\\.)*)"', region):
-            out.add(m.group(1))
+    for h, idxs in helpers.items():
+        for m in re.finditer(r"\b" + re.escape(h) + r"\(", region):
+            args = call_args(region, m.end() - 1)
+            if not args:
+                continue
+            for idx in idxs:
+                if idx >= len(args):
+                    continue
+                lit = re.fullmatch(r'\s*"((?:[^"\\]|\\.)*)"\s*', args[idx])
+                if lit:
+                    out.add(lit.group(1))
     return out
 
 
