@@ -861,6 +861,10 @@ class MainActivity : Activity() {
                     // platform name does not need and wraps onto a second line rather than running into it. Two
                     // weighted columns put "NVIDIA + مسؤول" through "Windows" on the Arabic Control screen (10 Dec).
                     v.maxLines = 3
+                    // A gutter as well as a width: with the two boxes abutting, the value's right edge sat against the
+                    // platform name and the pair read as one word ("NVIDIA + مسؤولWindows"). paddingStart is the side
+                    // the label is on in both directions.
+                    v.setPaddingRelative(dp(12), 0, 0, 0)
                     row.addView(l, LinearLayout.LayoutParams(dp(66), -2))
                     row.addView(v, LinearLayout.LayoutParams(0, -2, 1f))
                     c3.addView(row)
