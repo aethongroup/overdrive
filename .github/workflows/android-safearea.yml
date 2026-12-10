@@ -4,6 +4,11 @@ name: Android safe area - nothing under the status bar, nothing clipped by the g
 # scroll view, so the dark background fills the screen while the content stays inside the safe area. This run takes
 # pictures of the top and the bottom of the running app, upright and sideways, because that is the only way to see it.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: android-safearea-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   safearea:
     runs-on: ubuntu-24.04

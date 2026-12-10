@@ -3,6 +3,11 @@ name: Windows helper - build the caller check and plant a failure
 # connecting to it: the app's own image is allowed, a different image is refused and logged, an unknown
 # operation is refused, and the helper refuses to start at all when the caller check cannot load.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-helper-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   helper:
     runs-on: windows-latest

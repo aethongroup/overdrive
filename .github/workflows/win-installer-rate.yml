@@ -3,6 +3,11 @@ name: Installer crash rate
 # find an intermittent cause, so this counts instead: the same installer, twenty installs, with the free memory
 # recorded at each start, then the same again for a build with the payload compression turned off.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-rate-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

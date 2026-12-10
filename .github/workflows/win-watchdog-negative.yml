@@ -3,6 +3,11 @@ name: Windows fallback negative control
 # exist, then runs the gate's own pass condition. The run passes only if the condition reports no running app,
 # which is what it said about 0.8.2 before the fix.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-watchdog-negative-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   negative:
     runs-on: windows-latest

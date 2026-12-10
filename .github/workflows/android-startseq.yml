@@ -3,6 +3,11 @@ name: Android start sequence - exactly one screen before the app, frame by frame
 # no system splash then an app splash, no white flash then a coloured screen then the app. The launch film is gone; this
 # records the real start of the installed app and prints the mean colour of every frame, so the count comes from pictures.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: android-startseq-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   startseq:
     runs-on: ubuntu-24.04

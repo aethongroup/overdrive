@@ -8,6 +8,13 @@ on:
   # Publishing is still deliberate: create the tag, then dispatch this workflow on that tag ref (the release job
   # still requires refs/tags/).
   workflow_dispatch:
+
+# One run per ref. A push never publishes - Windows and macOS only run on a release tag - so cancelling a
+# superseded push costs nothing; the only collision a tag run can have is another run on that same tag, which
+# is a deliberate re-dispatch by a person, not a race.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 permissions: { contents: read }   # least privilege; only the release job may write
 jobs:
   budget:

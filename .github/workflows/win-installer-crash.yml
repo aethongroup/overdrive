@@ -2,6 +2,11 @@ name: Diagnose the installer crash (0xC0000005)
 # The 0.8.8 installer crashes with an access violation on this runner. The same code installed fine earlier today, so
 # before changing any code this checks whether a previously good, already published installer also crashes here now.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-crash-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

@@ -5,6 +5,11 @@ on:
       version:
         description: Version to install from the release
         default: '0.8.3'
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-uninstall-check-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   uninstall:
     runs-on: windows-latest

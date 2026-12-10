@@ -2,6 +2,11 @@ name: Windows release gate - build once, publish the bytes, install what was pub
 # Builds the real installer and walks the whole path a user takes: install registers the task, deleting the task
 # (as a user might) makes the app say so in the two cards, and uninstall removes the task and the config.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-helper-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

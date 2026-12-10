@@ -1,5 +1,10 @@
 name: Windows GPU crash check
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-gpu-check-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   gpu:
     runs-on: windows-latest

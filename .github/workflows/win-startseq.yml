@@ -9,6 +9,11 @@ on:
         description: 'Release asset URL to gate. Leave empty to build one from this commit (that build is NOT the published bytes).'
         required: false
         default: ''
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-startseq-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   startseq:
     runs-on: windows-latest

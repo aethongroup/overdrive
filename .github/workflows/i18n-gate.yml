@@ -20,6 +20,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+
+# One run per ref. a newer run cancels the superseded one; this workflow writes nothing.
+concurrency:
+  group: i18n-gate-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 

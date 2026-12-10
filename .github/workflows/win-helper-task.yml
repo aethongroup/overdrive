@@ -3,6 +3,11 @@ name: Windows helper task - register, start, refuse a second account, remove
 # elevated, starting it raises the helper at high integrity, another local account cannot start it or connect, and
 # the uninstall script removes it.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-helper-task-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   task:
     runs-on: windows-latest

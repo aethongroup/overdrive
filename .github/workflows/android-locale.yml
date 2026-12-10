@@ -3,6 +3,11 @@ name: Android locale - the first screen on an Arabic phone
 # launches it once with nothing stored, and photographs what a person would see. The picture is the evidence; the
 # dumped UI text is the second line.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: android-locale-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   locale:
     runs-on: ubuntu-24.04

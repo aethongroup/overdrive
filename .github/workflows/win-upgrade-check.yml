@@ -17,6 +17,11 @@ on:
       to_version:
         description: Per-machine version to upgrade to
         default: '0.8.8'
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-upgrade-check-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   upgrade:
     runs-on: windows-latest

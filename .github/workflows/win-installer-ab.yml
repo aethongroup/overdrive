@@ -4,6 +4,11 @@ name: Installer crash A/B - shipped 0.8.7 against gated 0.8.8
 # published 0.8.7 installer has no customInstall hook at all, and 0.8.8 does. Twenty installs of each, same harness,
 # answers whether this has been shipping since before tonight's work.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-ab-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

@@ -2,6 +2,11 @@ name: Bisect the installer crash
 # The published 0.8.7 installer installs on this runner today. Builds from main crash with 0xC0000005. This builds each
 # commit around the change and installs it, so the first commit whose installer crashes is named rather than guessed.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-bisect-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

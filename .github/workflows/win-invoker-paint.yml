@@ -3,6 +3,11 @@ name: Windows asInvoker paint test
 # question on the same runner that kills the elevated build: does the GPU process start, and does the window
 # put real pixels on the screen. Nothing is published; this is a measurement.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-invoker-paint-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   invoker:
     runs-on: windows-latest

@@ -4,6 +4,11 @@ name: Web opening mark - how long the mark stays in the phone's browser
 # one warm run (browser already on the page), recorded as video, with the moment the page content appears found frame by
 # frame afterwards. The videos are the evidence; a green run is not.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: web-openmark-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   openmark:
     runs-on: ubuntu-24.04

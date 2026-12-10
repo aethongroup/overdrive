@@ -3,6 +3,11 @@ name: Android permissions (emulator)
 # another, and the action that needs one asks for it again. This runs android/e2e/perms.sh on a fresh install and
 # asserts each system request appears by itself, in order, with screenshots as the evidence.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: android-perms-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   perms:
     runs-on: ubuntu-24.04

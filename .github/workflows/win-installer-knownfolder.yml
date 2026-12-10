@@ -10,6 +10,11 @@ name: Installer crash - fresh install path against a pre-seeded install location
 # install, then twenty times with that registry value already present, which is the only difference between taking the
 # buggy path and skipping it. If the second block stops crashing, the fault is in that read.
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-installer-knownfolder-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

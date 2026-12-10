@@ -3,6 +3,11 @@ name: Windows render paths
 # 1. hardware mode forced on: does the asInvoker build paint real content on this image?
 # 2. launch film forced to fail: does the app still reach painted=true, or does decoration hold the window shut?
 on: workflow_dispatch
+
+# One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
+concurrency:
+  group: win-render-paths-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   paths:
     runs-on: windows-latest
