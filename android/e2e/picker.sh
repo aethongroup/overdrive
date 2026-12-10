@@ -38,9 +38,13 @@ restart() {
   for attempt in 1 2 3; do
     adb shell am force-stop $PKG >/dev/null 2>&1; sleep 1
     adb shell am start -W -n "$ACT" >/dev/null 2>&1
-    for i in $(seq 1 20); do
+    # 45 seconds, not 20: on a cold emulator the first launch of this app takes longer than 20s while it parses
+    # its dictionaries, and two runs tonight died here with the launcher still holding the focus. If the first
+    # am start has not landed after 15s, ask the launcher to start it again rather than waiting out the clock.
+    for i in $(seq 1 45); do
       f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
       case "$f" in *"$PKG"*) sleep 3; return 0 ;; esac
+      [ "$i" = 15 ] && adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
       sleep 1
     done
     echo "launch attempt $attempt: the app did not take the focus ($f)"
