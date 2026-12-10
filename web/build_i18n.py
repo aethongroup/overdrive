@@ -70,18 +70,18 @@ AR = {
 LANGS = {"ar": AR}
 
 def main():
-    en = json.load(open("i18n/en.json"))
+    en = json.load(open("i18n/en.json", encoding="utf-8"))
     global sorted_langs
     sorted_langs = sorted(LANGS.keys())
     for code, d in LANGS.items():
         out = {k: d.get(k, k) for k in en}
-        with open(f"i18n/{code}.json", "w") as f:
+        with open(f"i18n/{code}.json", "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
         missing = [k for k in en if k not in d]
         print(code, "ok", len(out), "fallback:", len(missing))
 
     av = ["en"] + sorted_langs
-    with open("i18n/index.json", "w") as f:
+    with open("i18n/index.json", "w", encoding="utf-8") as f:
         json.dump(av, f)
 
 if __name__ == "__main__":

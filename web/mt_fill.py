@@ -8,18 +8,18 @@ WL = "es fr de pt it nl sv da no fi pl cs sk hu ro bg el hr sr sl uk ru be lt lv
 KEEP = ["REDLINE", "NVIDIA", "PresentMon", "AppImage", "SmartScreen"]
 SKIP = {"REDLINE", "NVIDIA", "AppImage", ".apk", ".dmg", ".deb package", "Language", "Language / اللغة"}
 
-en = json.load(open("i18n/en.json"))
+en = json.load(open("i18n/en.json", encoding="utf-8"))
 os.makedirs("mt_cache", exist_ok=True)
 locks = {}
 state = {}
 
 def load(code):
     cache = f"mt_cache/{code}.json"
-    state[code] = json.load(open(cache)) if os.path.exists(cache) else {}
+    state[code] = json.load(open(cache, encoding="utf-8")) if os.path.exists(cache) else {}
     locks[code] = threading.Lock()
 
 def save(code):
-    json.dump(state[code], open(f"mt_cache/{code}.json", "w"), ensure_ascii=False)
+    json.dump(state[code], open(f"mt_cache/{code}.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 def tr(text, tl):
     prot = {}
@@ -75,7 +75,7 @@ with ThreadPoolExecutor(max_workers=8) as ex:
             print("progress", done, flush=True)
 for c in WL:
     save(c)
-    json.dump({k: state[c].get(k, k) for k in en}, open(f"i18n/{c}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({k: state[c].get(k, k) for k in en}, open(f"i18n/{c}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 langs = sorted(f[:-5] for f in os.listdir("i18n") if f.endswith(".json") and f != "en.json")
-json.dump(["en"] + langs, open("i18n/index.json", "w"))
+json.dump(["en"] + langs, open("i18n/index.json", "w", encoding="utf-8"))
 print("manifest:", len(langs) + 1, flush=True)

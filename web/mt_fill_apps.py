@@ -8,18 +8,18 @@ WL = "es fr de pt it nl sv da no fi pl cs sk hu ro bg el hr sr sl uk ru be lt lv
 KEEP = ["REDLINE", "NVIDIA", "PresentMon", "AppImage", "SmartScreen"]
 SKIP = {"REDLINE", "NVIDIA", "AppImage", ".apk", ".dmg", ".deb package", "Language", "Language / اللغة"}
 
-keys = json.load(open("/tmp/i18n_keys.json"))["union"]
+keys = json.load(open("/tmp/i18n_keys.json", encoding="utf-8"))["union"]
 os.makedirs("mt_cache_apps", exist_ok=True)
 locks = {}
 state = {}
 
 def load(code):
     cache = f"mt_cache_apps/{code}.json"
-    state[code] = json.load(open(cache)) if os.path.exists(cache) else {}
+    state[code] = json.load(open(cache, encoding="utf-8")) if os.path.exists(cache) else {}
     locks[code] = threading.Lock()
 
 def save(code):
-    json.dump(state[code], open(f"mt_cache_apps/{code}.json", "w"), ensure_ascii=False)
+    json.dump(state[code], open(f"mt_cache_apps/{code}.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 def tr(text, tl):
     prot = {}
