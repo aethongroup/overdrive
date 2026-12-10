@@ -1096,8 +1096,15 @@ class MainActivity : Activity() {
 
     /** The site carries 97 languages and so does the app; this is where a person picks one without leaving it. */
     private fun pickLanguage() {
-        // Every language the app carries, named in the language the app is showing. No separate "follow the
-        // device" entry: the device's own language is in the list, so choosing it is the same thing.
+        // Every language the app carries, named in the DEVICE's language, not the app's: Locale.getDisplayName with
+        // Locale.getDefault(), not with the language being shown. That is deliberate and it is not a bug to fix. A
+        // picker has to be readable by the person who cannot read the current language - a man on an Arabic screen
+        // looking for English is looking for the word "English", not for العربية. It is also why no pack carries the
+        // language names: the JDK supplies them, so adding a language costs no strings.
+        //
+        // "en" is in the list too. Leaving it out ("the source, not a choice") was a trap: the app sets its language
+        // in its own preference, so a person who switched away had no way back except clearing the app's data, which
+        // costs every saved setting. android/e2e/picker.sh holds that door open and fails if it closes.
         val codes = Tr.codes()
         val labels = codes.map {
             java.util.Locale.forLanguageTag(it).getDisplayName(java.util.Locale.getDefault())
