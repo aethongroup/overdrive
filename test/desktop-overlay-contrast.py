@@ -29,6 +29,8 @@ ACCENT_THRESHOLD = 3.0
 LARGE_TEXT_PX = 18.66
 # The only selectors allowed to draw text in the accent. Each must carry its own font-size in the same rule.
 ACCENT_TEXT = {".it.fps .n", ".bar .it.fps .n", ".fpsbig", ".hud .it.fps .n", ".ov.graph .it.fps .n", ".ov.cores .it.fps .n"}
+# The same halo assumption the derivation makes: only this much of a blur's alpha lands next to a stroke.
+HALO_COVERAGE = 0.7
 WALLPAPERS = [(g, g, g) for g in range(0, 256, 5)] + [(255, 255, 255), (255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 255, 255), (255, 0, 255), (255, 255, 0)]
 
 
@@ -63,13 +65,15 @@ def parse(value):
     raise ValueError("unreadable colour: %r" % value)
 
 
-def worst(card, card_alpha, text, text_alpha):
+def worst(card, card_alpha, text, text_alpha, halo=0):
     a, t = card_alpha / 255, text_alpha / 255
+    h = (halo / 255) * HALO_COVERAGE
     out = 1e9
     for w in WALLPAPERS:
         c = [a * card[i] + (1 - a) * w[i] for i in range(3)]
-        s = [t * text[i] + (1 - t) * c[i] for i in range(3)]
-        out = min(out, ratio(lum(s), lum(c)))
+        behind = [h * card[i] + (1 - h) * c[i] for i in range(3)] if h else c
+        s = [t * text[i] + (1 - t) * behind[i] for i in range(3)]
+        out = min(out, ratio(lum(s), lum(behind)))
     return out
 
 
@@ -124,12 +128,13 @@ def main():
         fa, fr, fgl, fb = parse(css["fg"])
         aa, ar, ag, ab = parse(css["accent"])
         label = int(round(float(css["labelAlpha"]) * 255))
+        halo = int(css.get("halo") or 0)
         for role in ("value", "label", "unit", "brand"):
-            w = worst(card, ca, (fr, fgl, fb), fa if role == "value" else label)
+            w = worst(card, ca, (fr, fgl, fb), fa if role == "value" else label, halo)
             worst_body = min(worst_body, w)
             if w < BODY_THRESHOLD:
                 fails.append("%s: %s %.2f:1, under the %.1f:1 bar for text at body size" % (t["name"], role, w, BODY_THRESHOLD))
-        wa = worst(card, ca, (ar, ag, ab), aa)
+        wa = worst(card, ca, (ar, ag, ab), aa, halo)
         worst_accent = min(worst_accent, wa)
         if wa < ACCENT_THRESHOLD:
             fails.append("%s: accent %.2f:1, under the %.1f:1 bar for large text" % (t["name"], wa, ACCENT_THRESHOLD))

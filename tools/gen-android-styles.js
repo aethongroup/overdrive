@@ -88,7 +88,7 @@ lines.push(' * hand. Change the theme in src/themes.js and run the generator. Th
 lines.push(' * theme\'s as fitted by src/legibility.js, raised only as far as the text needs to reach 4.5:1 over any');
 lines.push(' * wallpaper, so the desktop and the phone draw one set of colours instead of two.');
 lines.push(' */');
-lines.push('data class OStyle(val name: String, val bg: Int, val fg: Int, val accent: Int)');
+lines.push('data class OStyle(val name: String, val bg: Int, val fg: Int, val accent: Int, val halo: Int)');
 lines.push('');
 const adjusted = [];
 lines.push('val STYLES = listOf(');
@@ -97,7 +97,7 @@ themes.forEach((t, i) => {
   const fg = argb(t.css.fg, [255, 233, 220, 254]);
   const accent = argb(t.css.accent, [255, 255, 59, 48]);
   for (const note of (t.legibility && t.legibility.notes) || []) adjusted.push(t.name + ': ' + note);
-  lines.push('    OStyle(' + JSON.stringify(t.name) + ', ' + hex(bg) + ', ' + hex(fg) + ', ' + hex(accent) + ')' + (i === themes.length - 1 ? '' : ','));
+  lines.push('    OStyle(' + JSON.stringify(t.name) + ', ' + hex(bg) + ', ' + hex(fg) + ', ' + hex(accent) + ', ' + (t.css.halo || 0) + ')' + (i === themes.length - 1 ? '' : ','));
 });
 lines.push(')');
 lines.push('');

@@ -16,6 +16,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KT = ROOT / "android/app/src/main/java/group/aethon/overdrive"
 THRESHOLD = 4.5
+# A halo is a blur behind the glyphs: the derivation counts only this much of its alpha next to a stroke, so the
+# gate counts the same. The number is an assumption about how a shadow renders; only the frame measurement in
+# android/e2e can confirm it on pixels, and the run reports both.
+HALO_COVERAGE = 0.7
 
 
 def lin(c):
@@ -35,34 +39,36 @@ def ratio(a, b):
 WALLPAPERS = [(g, g, g) for g in range(0, 256, 5)] + [(255, 255, 255), (255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 255, 255), (255, 0, 255), (255, 255, 0)]
 
 
-def worst(alpha, bg, fg):
+def worst(alpha, bg, fg, halo=0):
     a = alpha / 255
+    h = (halo / 255) * HALO_COVERAGE
     lf = lum(fg)
     w_min, at = 1e9, None
     for w in WALLPAPERS:
         comp = tuple(a * bg[i] + (1 - a) * w[i] for i in range(3))
-        r = ratio(lf, lum(comp))
+        behind = tuple(h * bg[i] + (1 - h) * comp[i] for i in range(3)) if h else comp
+        r = ratio(lf, lum(behind))
         if r < w_min:
             w_min, at = r, w
     return w_min, at
 
 
 def styles(text):
-    for m in re.finditer(r'OStyle\("([^"]+)", 0x([0-9A-F]{8})\.toInt\(\), 0x([0-9A-F]{8})\.toInt\(\), 0x[0-9A-F]{8}\.toInt\(\)\)', text):
-        name, bg, fg = m.groups()
-        yield name, int(bg[:2], 16), tuple(int(bg[i:i + 2], 16) for i in (2, 4, 6)), tuple(int(fg[i:i + 2], 16) for i in (2, 4, 6))
+    for m in re.finditer(r'OStyle\("([^"]+)", 0x([0-9A-F]{8})\.toInt\(\), 0x([0-9A-F]{8})\.toInt\(\), 0x[0-9A-F]{8}\.toInt\(\), (\d+)\)', text):
+        name, bg, fg, halo = m.groups()
+        yield name, int(bg[:2], 16), tuple(int(bg[i:i + 2], 16) for i in (2, 4, 6)), tuple(int(fg[i:i + 2], 16) for i in (2, 4, 6)), int(halo)
 
 
 def main():
     src = (KT / "Styles.kt").read_text(encoding="utf-8")
-    rows = [(worst(a, bg, fg), name, a) for name, a, bg, fg in styles(src)]
+    rows = [(worst(a, bg, fg, halo), name, a, halo) for name, a, bg, fg, halo in styles(src)]
     rows.sort(key=lambda r: r[0][0])
     fails = []
     if len(rows) < 50:
         fails.append("only %d styles parsed from Styles.kt: the parser no longer reads the file" % len(rows))
-    for (w, at), name, a in rows:
+    for (w, at), name, a, halo in rows:
         if w < THRESHOLD:
-            fails.append("%s: %.2f:1 over wallpaper rgb%s (alpha %d)" % (name, w, at, a))
+            fails.append("%s: %.2f:1 over wallpaper rgb%s (alpha %d, halo %d)" % (name, w, at, a, halo))
     # the accent is fitted for large text only, and the overlay draws its text at 12sp: every text colour must be
     # the style's value colour. A later change that puts the accent on this text has to fail here.
     overlay = (KT / "OverlayService.kt").read_text(encoding="utf-8")
@@ -78,11 +84,11 @@ def main():
     if "bg.setColor(st.bg)" not in (KT / "OverlayService.kt").read_text(encoding="utf-8"):
         fails.append("OverlayService does not draw the card with the style's own colour (bg.setColor(st.bg))")
     glass = [r for r in rows if r[1].startswith("Glass")]
-    if not glass or any(a >= 200 for (_, _), _, a in glass):
+    if not glass or any(r[2] >= 200 for r in glass):
         fails.append("the Glass styles are not translucent any more (alpha >= 200): glass is a standing rule")
     print("worst-case text contrast over %d wallpapers, lowest ten of %d styles:" % (len(WALLPAPERS), len(rows)))
-    for (w, at), name, a in rows[:10]:
-        print("  %-22s %6.2f:1  alpha %3d  worst over rgb%s" % (name, w, a, at))
+    for (w, at), name, a, halo in rows[:10]:
+        print("  %-22s %6.2f:1  alpha %3d  halo %3d  worst over rgb%s" % (name, w, a, halo, at))
     print("translucency kept: lowest card alpha %d/255, Glass at %s" % (min(r[2] for r in rows), sorted({r[2] for r in glass})))
     if len(sys.argv) == 6:
         from PIL import Image

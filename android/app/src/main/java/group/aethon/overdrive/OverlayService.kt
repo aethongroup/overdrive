@@ -76,6 +76,13 @@ class OverlayService : Service() {
         val st = styleOf(getSharedPreferences("od", MODE_PRIVATE))
         val t = TextView(this)
         t.setTextColor(st.fg); t.textSize = 12f; t.typeface = Typeface.MONOSPACE; t.setPadding(24, 16, 24, 16)
+        // A style whose card is too translucent to carry its own text at the opacity its design asks for gets the card's
+        // colour drawn behind the glyphs instead of a more solid card. src/legibility.js works out the alpha and how much
+        // of it actually lands next to a stroke; the frame measurement in android/e2e is what confirms it on pixels.
+        if (st.halo > 0) {
+            t.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+            t.setShadowLayer(6f, 0f, 0f, Color.argb(st.halo, Color.red(st.bg), Color.green(st.bg), Color.blue(st.bg)))
+        }
         val bg = GradientDrawable(); bg.setColor(st.bg)   // the style's own opacity: tools/gen-android-styles.js raises it per style until the text reads over any wallpaper, test/android-overlay-contrast.py proves it
          bg.cornerRadius = 24f; bg.setStroke(2, st.accent); t.background = bg
         wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
