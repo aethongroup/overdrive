@@ -2,6 +2,7 @@
 // Ready-made overlay styles. Built from hand-picked palettes and layouts, so every style is complete out of the box.
 // layout: bar (one line) | stack (rows) | hud (rows with bars) | graph (frame-time graph) | side (narrow column) | big (huge FPS) | cores (per-core bars)
 // fields: fps frame avg low1 low01 minavgmax graph cpu cputemp cores gpu gputemp vram ram power clock battery time
+const { derive } = require('./legibility');
 const P = (name, bg, fg, ac, bd, font, r, glow) => ({ name, bg, fg, ac, bd, font, r, glow: glow || 'none' });
 const SEG = 'Segoe UI, system-ui, sans-serif', MONO = 'Consolas, Courier New, monospace', TECH = 'Bahnschrift, Segoe UI, sans-serif', ROUND = 'Trebuchet MS, Segoe UI, sans-serif';
 const PAL = {
@@ -50,7 +51,10 @@ function size(layout, fields) {
 }
 const mk = (id, name, layout, fieldKey, pal) => {
   const f = Array.isArray(fieldKey) ? fieldKey : FIELDS[fieldKey], p = PAL[pal];
-  return { id, name, layout, fields: f, size: size(layout, f), css: { bg: p.bg, fg: p.fg, accent: p.ac, border: p.bd, font: p.font, radius: p.r, glow: p.glow } };
+  // The colours here are the palette's, fitted so the text reads over any wallpaper. src/legibility.js owns that
+  // derivation for both screens: the phone's Styles.kt is generated from these fitted colours, not from PAL.
+  const fit = derive({ bg: p.bg, fg: p.fg, accent: p.ac });
+  return { id, name, layout, fields: f, size: size(layout, f), legibility: fit, css: { bg: fit.bg, fg: fit.fg, accent: fit.accent, border: p.bd, font: p.font, radius: p.r, glow: p.glow, labelAlpha: fit.labelAlpha, brandAlpha: fit.brandAlpha } };
 };
 const THEMES = [
   // Hand-named essentials
