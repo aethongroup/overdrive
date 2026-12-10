@@ -857,7 +857,12 @@ class MainActivity : Activity() {
                     val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL
                     val l = TextView(this); l.text = who; mono(l, 10f, MUTE)
                     val v = TextView(this); v.text = tr(what); mono(v, 10f, if (who == "Android") HOT else MUTE); v.gravity = Gravity.END
-                    row.addView(l, LinearLayout.LayoutParams(0, -2, 0.8f)); row.addView(v, LinearLayout.LayoutParams(0, -2, 2.6f))
+                    // The value is the content and it is longer in Arabic than in English: it takes every pixel the
+                    // platform name does not need and wraps onto a second line rather than running into it. Two
+                    // weighted columns put "NVIDIA + مسؤول" through "Windows" on the Arabic Control screen (10 Dec).
+                    v.maxLines = 3
+                    row.addView(l, LinearLayout.LayoutParams(dp(66), -2))
+                    row.addView(v, LinearLayout.LayoutParams(0, -2, 1f))
                     c3.addView(row)
                 }
             }
