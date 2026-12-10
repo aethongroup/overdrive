@@ -140,6 +140,21 @@ scroll_to(){ local t="$1" n="${2:-8}"
   done
   dump; has_text "$t" || { note "\"$t\" is not on this screen after $n swipes"; return 1; } }
 
+# A row can be in the dump and still be off the bottom of the screen: uiautomator lists every child of a ScrollView,
+# so once the cards are open every reading is in the hierarchy at once and a tap on its coordinates lands on whatever
+# happens to be at that point. This answers the question a tap needs answered - is its centre inside the screen.
+row_visible(){ dump; python3 - "$1" <<'PY'
+import sys,re,xml.etree.ElementTree as ET
+t=sys.argv[1].lower()
+for n in ET.parse('out/perms/ui.xml').iter('node'):
+    if t in (n.get('text') or '').lower():
+        b=list(map(int,re.findall(r'\d+',n.get('bounds'))))
+        y=(b[1]+b[3])//2
+        raise SystemExit(0 if 150 < y < 2100 else 1)
+raise SystemExit(1)
+PY
+}
+
 # Wait for one of the system's own screens. Two ways to recognise it, because the emulator image does not always put
 # the screen's title in the view hierarchy: the focused window's activity name, or a phrase on it. A screen that did
 # open but was judged by the wrong evidence is the failure mode this avoids - the second run failed the overlay step
@@ -195,7 +210,7 @@ battery_exempt(){ adb shell dumpsys deviceidle whitelist 2>/dev/null | grep -qi 
 # runs once, after every definition and before any action, so the next one of these is a message instead of a mystery.
 for f in note fail note_only dump count_text has_text has_id shot front screen_texts tap_text tap_id tap_tab \
          anr_guard answer_allow settle scroll_to wait_screen front_has wait_text revoke_notifications revoke_all \
-         relaunch focus_app void_run battery_exempt; do
+         relaunch focus_app void_run battery_exempt row_visible; do
   command -v "$f" >/dev/null || { echo "FAIL: helper $f is not defined before it is used" | tee -a "$LOG"; exit 9; }
 done
 
@@ -272,6 +287,15 @@ if [ "${apologies:-0}" -gt 1 ]; then
 elif [ "${apologies:-0}" -eq 1 ]; then
   note "the processor panel states the platform's limit once, at its foot"
 fi
+# The cards are the dashboard, not a drawer in it (10 Dec): a fresh install used to show four verdict rows and a
+# collapsed "CARDS +" box, which reads as an empty screen with a header on it. Every card must be on screen with no
+# tap, and Processor among them is the one that proves the regression is fixed rather than hidden.
+missing_cards=""
+for t in battery processor "memory and storage" network display "foreground app"; do
+  has_text "$t" || missing_cards="$missing_cards $t"
+done
+[ -n "$missing_cards" ] && fail "the monitor does not show every card on a fresh install without a tap; missing:$missing_cards"
+note "all six cards are on the monitor on a fresh install, no tap needed"
 note "focus after the chain: $(front)"
 
 # ---- 5. the action that needs a permission asks for it: Show overlay ----
@@ -287,9 +311,8 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 # ---- 6. the action that needs a permission asks for it: the front app reading ----
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1
 relaunch; sleep 6; settle; focus_app || void_run "the app was not in front for the front-app step"
-if ! scroll_to "front app" 8; then
-  fail "the Front app reading is not on the monitor even after scrolling: $(screen_texts)"
-fi
+for i in $(seq 1 8); do row_visible "front app" && break; adb shell input swipe 540 1700 540 800 300; sleep 1; done
+row_visible "front app" || fail "the Front app reading never came inside the screen, so it cannot be tapped: $(screen_texts)"
 if has_text "needs usage access"; then
   note "the Front app reading says it needs usage access before anything is touched"
 fi
@@ -311,9 +334,11 @@ focus_app || void_run "the app was not in front for the tabs step"
 sleep 2
 # Every destination has to be on screen at once. A tab behind an unmarked swipe is a tab the user does not have, and
 # this is the check that would have caught Games and Permissions sitting past the right edge for two runs.
+# The bar carries five, by design (Tabs.PRIMARY): a bar of eight is a menu with tiny type. The other three live inside
+# Settings, in the same order, and the step below proves they are still reachable.
 dump; missing=""
-for t in monitor control "fps overlay" benchmark profiles games permissions; do has_text "$t" || missing="$missing $t"; done
-[ -n "$missing" ] && fail "the tab bar does not show all seven tabs; missing:$missing"
+for t in monitor control "fps overlay" profiles settings; do has_text "$t" || missing="$missing $t"; done
+[ -n "$missing" ] && fail "the tab bar does not show its five destinations; missing:$missing"
 if tap_tab "profiles" >/dev/null; then
   sleep 2; dump
   if has_text "not built on the phone yet"; then fail "the Profiles tab still says it is not built: $(screen_texts)"; fi
@@ -321,13 +346,22 @@ if tap_tab "profiles" >/dev/null; then
   else fail "the Profiles tab has no profile editor: $(screen_texts)"; fi
 else fail "the Profiles tab could not be tapped: $(screen_texts)"; fi
 # A tab can sit off the right edge of a scrolling bar. Swipe the bar once and look again before calling it missing.
-if tap_tab "games" >/dev/null; then
-  sleep 2; dump
-  front_has "group.aethon.overdrive" || fail "the Games tab tap did not stay in the app ($(front) / $(screen_texts))"
-  if has_text "not built on the phone yet"; then fail "the Games tab still says it is not built: $(screen_texts)"; fi
-  if has_text "add game"; then note "the Games tab lists this phone's games and can add one by hand"
-  else fail "the Games tab has no add-game control: $(screen_texts)"; fi
-else fail "the Games tab could not be tapped: $(screen_texts)"; fi
+# The three destinations the bar has no room for are rows in Settings, in Tabs.ORDER's order. Reachable and still
+# doing something, not merely present: the check taps through to Games and asks it for its add-game control.
+if tap_tab "settings" >/dev/null; then
+  sleep 2; scroll_to "tools" 6 >/dev/null; dump
+  missing_tools=""
+  for t in benchmark games permissions; do has_text "$t" || missing_tools="$missing_tools $t"; done
+  [ -n "$missing_tools" ] && fail "Settings does not list the destinations the bar has no room for; missing:$missing_tools"
+  note "Settings lists Benchmark, Games and Permissions"
+  if tap_text "games" >/dev/null; then
+    sleep 2; dump
+    front_has "group.aethon.overdrive" || fail "the Games destination did not stay in the app ($(front) / $(screen_texts))"
+    if has_text "not built on the phone yet"; then fail "the Games destination still says it is not built: $(screen_texts)"; fi
+    if has_text "add game"; then note "the Games destination lists this phone's games and can add one by hand"
+    else fail "the Games destination has no add-game control: $(screen_texts)"; fi
+  else fail "the Games destination could not be tapped from Settings: $(screen_texts)"; fi
+else fail "the Settings tab could not be tapped: $(screen_texts)"; fi
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
 adb logcat -d > "$OUT/logcat.txt"

@@ -159,9 +159,15 @@ class MainActivity : Activity() {
         val chevron = TextView(this); chevron.text = "+"; mono(chevron, 14f, MUTE, true)
         row.addView(chevron)
         all.addView(row); root.addView(all)
-        val box = LinearLayout(this); box.orientation = LinearLayout.VERTICAL; box.visibility = View.GONE
+        // The cards are the dashboard, not a drawer inside it. They used to start collapsed behind a "CARDS +" row,
+        // so a fresh install was four verdict rows and an empty box with a plus on it - an empty screen with a header,
+        // which is the thing he objects to. They now arrive open and populated, Processor among them, and the row
+        // above closes them rather than being the only way to see them.
+        val box = LinearLayout(this); box.orientation = LinearLayout.VERTICAL; box.visibility = View.VISIBLE
         root.addView(box); cardsBox = box
         dashboardCards(box)
+        allShown = true
+        chevron.text = "\u2212"
         row.setOnClickListener {
             allShown = !allShown
             box.visibility = if (allShown) View.VISIBLE else View.GONE
