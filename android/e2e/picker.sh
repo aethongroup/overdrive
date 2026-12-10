@@ -68,9 +68,17 @@ for n in ET.parse('/tmp/ui-picker.xml').iter('node'):
 PY
 }
 
-# The stored preference, straight from the app's private files. Empty means it has never written one.
+# The stored preference, straight from the app's private files.
+#
+# The glob has to be expanded by a shell that is already the app's user: `adb shell "run-as pkg cat shared_prefs/*.xml"`
+# expands it in the device shell first, as the shell user, which cannot see the app's directory, so it silently
+# produced an empty string on the first run and two assertions failed on a preference that was there all along.
+# run-as lists the directory, then run-as reads the file by name.
 stored_lang() {
-  timeout 15 adb shell run-as $PKG sh -c 'cat shared_prefs/*.xml 2>/dev/null' 2>/dev/null \
+  local f
+  f=$(timeout 15 adb shell run-as $PKG ls shared_prefs 2>/dev/null | tr -d '\r' | grep -m1 '\.xml$')
+  [ -n "${f:-}" ] || { echo ""; return 0; }
+  timeout 15 adb shell run-as $PKG cat "shared_prefs/$f" 2>/dev/null \
     | tr -d '\r' | grep -o 'name="lang">[^<]*' | sed 's/.*>//' | tail -1
 }
 
