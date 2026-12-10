@@ -15,6 +15,17 @@ assert_app_focus() {
     *group.aethon.overdrive*) return 0 ;;
   esac
   echo "::error::refusing to photograph: the app is not in front ($f)"
+  # Name the failure before leaving: on 10 Dec the run stopped here with only "the launcher has the focus", which
+  # cannot tell a crashed app from a slow one. Save what can, and say whether the process exists.
+  mkdir -p "$OUT"
+  local pid; pid=$(adb shell pidof group.aethon.overdrive 2>/dev/null | tr -d '\r')
+  if [ -n "$pid" ]; then echo "::error::the app process EXISTS (pid $pid) but does not have the focus: it is running and not in front"; echo "process: exists pid=$pid" > "$OUT/focus-failure.txt"
+  else echo "::error::the app process DOES NOT EXIST: it started and died, or never started"; echo "process: absent" > "$OUT/focus-failure.txt"; fi
+  adb logcat -d 2>/dev/null | grep -aE 'group.aethon.overdrive|AndroidRuntime|FATAL|ANR|REDLINE|ActivityTaskManager|ActivityManager' | tail -300 > "$OUT/focus-failure-logcat.txt"
+  adb shell dumpsys activity activities 2>/dev/null | head -250 > "$OUT/focus-failure-activities.txt"
+  adb shell dumpsys window 2>/dev/null | grep -aE 'mCurrentFocus|mFocusedApp|mFocusedWindow' > "$OUT/focus-failure-window.txt"
+  adb exec-out screencap -p > "$OUT/focus-failure-screen.png" 2>/dev/null
+  grep -aE 'FATAL|AndroidRuntime|ANR in' "$OUT/focus-failure-logcat.txt" | head -5
   exit 1
 }
 
