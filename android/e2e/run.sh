@@ -230,28 +230,39 @@ adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/servic
 # Everything is granted through adb here on purpose, so no system dialog stands between the checks and the rows.
 PN=0; PERMLOG=$OUT/permission-result.txt; : > $PERMLOG
 relaunch(){ adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4; }
-to_perms(){ T="$1"; for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 500 540 1800 100; done
-  for i in $(seq 1 16); do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
-    if [ -z "$T" ] || grep -qiF -- "$T" $OUT/ui.xml; then break; fi; adb shell input swipe 540 1500 540 700 250; done; sleep 1; }
-expect(){ to_perms "$1"; shot perm-state-$((++PN)); dump; if python3 - "$1" <<'PY'
+# Permissions is not on the bottom bar: on the phone it is the third row of the Tools panel in Settings. So the way there is
+# the Settings tab, then the row by its id (tab_perms), then a check that this really is the Permissions screen. The old
+# helper scrolled the Monitor screen looking for text that is not on it, and every permission result written from those
+# pictures was a failure about a screen the section never reached. The ids come from MainActivity.navViewId.
+on_perms_screen(){ dump; python3 "$(dirname "${BASH_SOURCE[0]}")/screen_is.py" perms $OUT/ui.xml; }
+PERMS_UNREACHABLE=0
+goto_perms(){
+  tap_id tab_set || return 1; sleep 1
+  seek_id tab_perms || return 1
+  tap_id tab_perms || return 1; sleep 1; to_top
+}
+# Lands on Permissions, scrolled until text $1 is on the page; returns 1 (and records why) when it is not on that screen.
+to_perms(){ local T="$1" i
+  if ! on_perms_screen >/dev/null; then goto_perms >/dev/null 2>&1; fi
+  if ! on_perms_screen > $OUT/perms-screen-check.txt; then
+    echo "FAIL not on the Permissions screen, so nothing below can be measured: $(cat $OUT/perms-screen-check.txt)" >> $PERMLOG
+    echo "perm:not-on-permissions-screen" >> $OUT/problems.txt; PERMS_UNREACHABLE=1; return 1
+  fi
+  to_top
+  for i in $(seq 1 16); do dump; if [ -z "$T" ] || grep -qiF -- "$T" $OUT/ui.xml; then break; fi; adb shell input swipe 540 1500 540 700 250; done; sleep 1; return 0; }
+expect(){ if ! to_perms "$1"; then shot perm-wrong-screen-$((++PN)); echo "NOT RUN $2 (the navigation did not reach the Permissions screen)" >> $PERMLOG; return 0; fi
+  shot perm-state-$((++PN)); echo "perm-state-$PN: Permissions screen confirmed" >> $PERMLOG; dump; if python3 - "$1" <<'PY'
 import sys,xml.etree.ElementTree as ET
 t=sys.argv[1].lower()
 sys.exit(0 if any(t in (n.get('text') or '').lower() for n in ET.parse('out/ui.xml').iter('node')) else 1)
 PY
 then echo "PASS $2" >> $PERMLOG; else echo "FAIL $2 (wanted: $1)" >> $PERMLOG; echo "perm:$2" >> $OUT/problems.txt; fi; }
-tap_id(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; python3 - "$1" <<'PY' > /tmp/xy
-import sys,re,xml.etree.ElementTree as ET
-for n in ET.parse('out/ui.xml').iter('node'):
-    if n.get('resource-id','').endswith(sys.argv[1]):
-        b=list(map(int,re.findall(r'\d+',n.get('bounds'))));print((b[0]+b[2])//2,(b[1]+b[3])//2);break
-PY
- read x y < /tmp/xy; [ -n "$x" ] && adb shell input tap $x $y || echo "NOT FOUND id $1" >> $PERMLOG; }
 # everything on
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
 adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
 adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
-relaunch; to_perms "Allow notifications"
+relaunch
 expect "[ON]  NOTIFICATIONS ALLOWED" "notifications granted shows ON"
 expect "[ON]  DISPLAY OVER APPS ALLOWED" "overlay granted shows ON"
 expect "[ON]  BATTERY OPTIMISATION OFF" "battery whitelisted shows ON"
@@ -268,7 +279,8 @@ expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
 adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1; relaunch
 # the rows the app no longer has must not come back
 for row in "camera" "microphone" "location" "contacts" "calendar" "all files access" "install unknown apps" "notification access" "default home app"; do
-  to_perms "$row"; dump
+  if ! to_perms "$row"; then echo "NOT RUN row gone: $row (not on the Permissions screen)" >> $PERMLOG; continue; fi
+  dump
   if grep -qiF -- "$row" $OUT/ui.xml; then echo "FAIL row came back: $row" >> $PERMLOG; echo "perm-row-back:$row" >> $OUT/problems.txt; else echo "PASS row gone: $row" >> $PERMLOG; fi
 done
 cat $PERMLOG
@@ -316,3 +328,6 @@ adb shell uiautomator dump /sdcard/ui-nav-360.xml >/dev/null 2>&1
 adb pull /sdcard/ui-nav-360.xml $OUT/ui-nav-360.xml >/dev/null 2>&1
 echo "nav at 360dp captured: $(wc -c < $OUT/nav-360.png) bytes"
 adb shell wm density reset >/dev/null 2>&1 || true
+# A run that recorded problems is a red run. Until now problems.txt was written and nothing read it, so a capture that
+# found a defect (or could not reach a screen) finished green and the verdict lived in a text file nobody opened.
+if [ -s $OUT/problems.txt ]; then echo "::error::the capture recorded $(wc -l < $OUT/problems.txt) problem(s):"; cat $OUT/problems.txt; exit 1; fi
