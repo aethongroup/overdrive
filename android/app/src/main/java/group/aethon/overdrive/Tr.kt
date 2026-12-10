@@ -52,6 +52,7 @@ object Tr {
         // destination of its own now rather than a list of permissions, and the words its rows need.
         "Appearance" to "المظهر", "Theme" to "السمة", "System" to "النظام", "Light" to "فاتح", "Dark" to "غامق",
         "Look" to "الشكل",
+        "App look" to "شكل التطبيق",
         "Monitor layout" to "شكل المراقبة",
         "CPU, RAM, disk, network" to "المعالج والذاكرة والقرص والشبكة",
         "CPU temperature" to "حرارة المعالج",
@@ -59,6 +60,15 @@ object Tr {
         "FPS and frame-time graph" to "رسم FPS وزمن الإطار",
         "Overlay" to "التراكب",
         "GPU power limit, power plans" to "حد طاقة كرت الشاشة وخطط الطاقة",
+        // the capability table's value cells, reached through cap()'s loop
+        "Limited" to "محدود",
+        "If sensors exist" to "إن وُجدت المستشعرات",
+        "Battery temperature and thermal state" to "حرارة البطارية والحالة الحرارية",
+        "NVIDIA" to "NVIDIA",
+        "NVIDIA + admin" to "NVIDIA + مسؤول",
+        "Yes on X11, limited on Wayland" to "نعم على X11، ومحدود على Wayland",
+        "Yes, over other apps with permission" to "نعم، فوق التطبيقات الأخرى بإذن",
+        "RAM, storage, network. CPU load is blocked by Android on most phones." to "الذاكرة والتخزين والشبكة. حمل المعالج محجوب من أندرويد على معظم الهواتف.",
         "Benchmark" to "اختبار الأداء", "CPU" to "المعالج", "Cards" to "بطاقات", "Dashboard" to "لوحة", "List" to "قائمة", "Tools" to "أدوات",
         "About" to "حول", "Close" to "إغلاق", "Change" to "تغيير", "Privacy and terms" to "الخصوصية والشروط",
         // titles and labels
