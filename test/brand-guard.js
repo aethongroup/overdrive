@@ -1,9 +1,14 @@
-// Guard: the parent company is DATUM. No string a person can read may say AETHON.
+// Guard: the parent company is DATUM and the product is REDLINE. No string a person can read may say AETHON or
+// OVERDRIVE.
 //
 // Identifiers stay as they are on purpose: group.aethon.overdrive is the app id, the Android namespace,
 // the Windows AppUserModelId and the package name of every Kotlin file. Changing those renames the app
 // on people's machines and breaks the installer's upgrade path, so the guard allows them and nothing else.
 // The CORTEX lesson applies: a rename that changes behaviour is worse than an old name on screen.
+//
+// The second name is here because the first rename left it behind: gal.html still said OVERDRIVE in 0.8.41,
+// thirty-three releases after the product became REDLINE, and nothing was looking for it. A guard that only
+// knows the name you already fixed cannot catch the one you forgot.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -23,18 +28,35 @@ const ALLOWED = [
   /\baethongroup\b/g,                // GitHub org handle
 ];
 
-function visibleText(s) {
+// the old product name, in the shapes that are identifiers rather than copy
+const ALLOWED_OLD = [
+  /https?:\/\/\S+/g,                 // links, including aethongroup/overdrive
+  /\bgroup\.aethon\.overdrive\b/g,     // appId, Android namespace, applicationId
+  /\baethongroup\/overdrive\b/g,        // the repository, written without a scheme
+  /\bOVERDRIVE_[A-Z_]+\b/g,             // environment variables and the settings folder it migrates from
+  /\/overdrive\/[a-z]*/g,               // the regex literal on the site that renames release tags
+];
+
+const BANNED = [
+  { name: 'AETHON', re: /aethon/i, allow: ALLOWED },
+  { name: 'OVERDRIVE', re: /overdrive/i, allow: ALLOWED_OLD },
+];
+
+function visibleText(s, allow) {
   let t = s;
-  for (const re of ALLOWED) t = t.replace(re, ' ');
+  for (const re of allow) t = t.replace(re, ' ');
   return t;
 }
 
+// Names the file and the line, because a guard that only says "some string somewhere" costs the next person a search.
 function scan(file, text, label) {
   checked++;
-  const hit = visibleText(text).match(/aethon/i);
-  if (hit) {
-    const line = text.split('\n').find((l) => /aethon/i.test(visibleText(l))) || '';
-    fails.push(`${label}: ${line.trim().slice(0, 140)}`);
+  const lines = text.split('\n');
+  for (const b of BANNED) {
+    const i = lines.findIndex((l) => b.re.test(visibleText(l, b.allow)));
+    if (i < 0) continue;
+    const where = label ? `${file} (${label})` : `${file}:${i + 1}`;
+    fails.push(`${where}: ${b.name} -> ${lines[i].trim().slice(0, 120)}`);
   }
 }
 
@@ -47,9 +69,9 @@ for (const [k, v] of [['author.name', pkg.author && pkg.author.name], ['build.pr
 }
 
 // 2. the pages a person reads
-for (const f of ['web/index.html', 'src/ui/index.html', 'src/ui/overlay.html', 'web/manifest.webmanifest']) {
+for (const f of ['web/index.html', 'src/ui/index.html', 'src/ui/overlay.html', 'gal.html', 'web/manifest.webmanifest']) {
   const p = path.join(ROOT, f);
-  if (fs.existsSync(p)) scan(f, fs.readFileSync(p, 'utf8'), f);
+  if (fs.existsSync(p)) scan(f, fs.readFileSync(p, 'utf8'), '');
 }
 
 // 3. every translated value, both systems
@@ -71,10 +93,16 @@ for (const f of fs.readdirSync(webDir)) {
   }
 }
 
+// 4. the Android UI strings, which are copy a person reads on the phone
+for (const f of ['android/app/src/main/java/group/aethon/overdrive/Tr.kt', 'android/app/src/main/AndroidManifest.xml']) {
+  const p = path.join(ROOT, f);
+  if (fs.existsSync(p)) scan(f, fs.readFileSync(p, 'utf8'), '');
+}
+
 if (fails.length) {
-  console.log(`FAIL  ${fails.length} visible string(s) still say AETHON (${checked} strings checked)`);
+  console.log(`FAIL  ${fails.length} visible string(s) still say AETHON or OVERDRIVE (${checked} strings checked)`);
   for (const f of fails.slice(0, 20)) console.log('  ' + f);
   process.exitCode = 1;
 } else {
-  console.log(`BRAND GUARD PASS  ${checked} visible strings say DATUM or nothing; identifiers untouched`);
+  console.log(`BRAND GUARD PASS  ${checked} visible strings say DATUM and REDLINE or nothing; identifiers untouched`);
 }
