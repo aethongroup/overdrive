@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
-"""GATE: every desktop overlay style's text must reach 4.5:1 against the pixels behind it, over any wallpaper.
+"""GATE: the desktop overlay's text contrast, by role, over any wallpaper.
 
-Independent of src/legibility.js: it asks src/themes.js for the colours the gallery actually draws with, then
-recomputes the WCAG contrast itself. It checks all three text roles a style draws - the value, the label at its
-reduced weight, and the accent on the brand and the FPS number - against the card composited over a grey ramp,
-black, white and the saturated primaries and secondaries. It also fails if a second derivation appears outside
-src/legibility.js, or if every card has been made near-solid (glass is a standing rule for these products).
+Two bars, not one, because the overlay draws text in two roles:
+
+  * Everything at body size - the value, the label, the unit, the brand line - must reach 4.5:1.
+  * The accent may only draw large text, and large text must reach 3:1. The accent is allowed on the FPS number
+    and nowhere else; the gate holds that list of selectors, requires each one to declare its own size, and fails
+    on any other selector that sets a text colour from the accent. A small line drawn in the accent fails here
+    rather than being exempted.
+
+Independent of src/legibility.js: it asks src/themes.js for the colours the gallery actually draws with and
+recomputes the WCAG contrast itself, against the card composited over a grey ramp, black, white and the saturated
+primaries and secondaries. It also fails if every card has been made near-solid (glass is a standing rule), or if
+a second derivation appears outside src/legibility.js.
 
     python3 test/desktop-overlay-contrast.py
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-THRESHOLD = 4.5
+BODY_THRESHOLD = 4.5
+ACCENT_THRESHOLD = 3.0
+# WCAG large text: 18pt, or 14pt bold. Every accent-text rule in the overlay is weight 800, so 18.66px is the line.
+LARGE_TEXT_PX = 18.66
+# The only selectors allowed to draw text in the accent. Each must carry its own font-size in the same rule.
+ACCENT_TEXT = {".it.fps .n", ".bar .it.fps .n", ".fpsbig", ".hud .it.fps .n", ".ov.graph .it.fps .n", ".ov.cores .it.fps .n"}
 WALLPAPERS = [(g, g, g) for g in range(0, 256, 5)] + [(255, 255, 255), (255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 255, 255), (255, 0, 255), (255, 255, 0)]
 
 
@@ -60,6 +73,37 @@ def worst(card, card_alpha, text, text_alpha):
     return out
 
 
+def rules(css):
+    """(selector, declarations) for every rule in a minified stylesheet."""
+    for chunk in css.split("}"):
+        if "{" not in chunk:
+            continue
+        sel, decls = chunk.rsplit("{", 1)
+        yield sel.strip().lstrip("}").strip(), decls
+
+
+def check_accent_is_large_text(fails):
+    css = (ROOT / "src/ui/overlay.css").read_text(encoding="utf-8")
+    seen = set()
+    for sel, decls in rules(css):
+        flat = decls.replace(" ", "")
+        if sel == ".ov .brand" and "color:var(--ac)" in flat:
+            fails.append(".ov .brand is drawn in the accent again: it is an 11px line and needs the value colour")
+        if "color:var(--ac)" not in flat:
+            continue
+        seen.add(sel)
+        if sel not in ACCENT_TEXT:
+            fails.append("overlay.css draws text in the accent on %r, which the gate does not allow: the accent is for large text only" % sel)
+            continue
+        m = re.search(r"font-size:\s*([0-9.]+)px", decls)
+        if not m:
+            fails.append("%r draws the accent but declares no font-size of its own, so a later rule could shrink it to body size" % sel)
+        elif float(m.group(1)) < LARGE_TEXT_PX:
+            fails.append("%r draws the accent at %spx: below the %.2fpx large-text line, so it needs 4.5:1 and the accent is not fitted for that" % (sel, m.group(1), LARGE_TEXT_PX))
+    for sel in sorted(ACCENT_TEXT - seen):
+        fails.append("the accent-text selector %r is gone from overlay.css: the gate's list is stale" % sel)
+
+
 def main():
     out = subprocess.run(
         ["node", "-e", "const t=require('./src/themes').THEMES;process.stdout.write(JSON.stringify(t.map(x=>({name:x.name,css:x.css}))))"],
@@ -70,26 +114,28 @@ def main():
     if len(themes) < 50:
         fails.append("only %d styles read from src/themes.js: the reader no longer works" % len(themes))
     translucent = 0
+    worst_body, worst_accent = 1e9, 1e9
     for t in themes:
         css = t["css"]
         ca, cr, cg, cb = parse(css["bg"])
         card = (cr, cg, cb)
         if ca < 255:
             translucent += 1
-        fa, fr, fg_, fb = parse(css["fg"])
+        fa, fr, fgl, fb = parse(css["fg"])
         aa, ar, ag, ab = parse(css["accent"])
-        roles = {
-            "value": (worst(card, ca, (fr, fg_, fb), fa), ""),
-            "label": (worst(card, ca, (fr, fg_, fb), int(round(float(css["labelAlpha"]) * 255))), " (label alpha %.2f)" % float(css["labelAlpha"])),
-            "accent": (worst(card, ca, (ar, ag, ab), aa), ""),
-            "brand": (worst(card, ca, (ar, ag, ab), int(round(float(css["brandAlpha"]) * 255))), " (brand alpha %.2f)" % float(css["brandAlpha"])),
-        }
-        for role, (w, note) in roles.items():
-            if w < THRESHOLD:
-                fails.append("%s: %s %.2f:1%s" % (t["name"], role, w, note))
+        label = int(round(float(css["labelAlpha"]) * 255))
+        for role in ("value", "label", "unit", "brand"):
+            w = worst(card, ca, (fr, fgl, fb), fa if role == "value" else label)
+            worst_body = min(worst_body, w)
+            if w < BODY_THRESHOLD:
+                fails.append("%s: %s %.2f:1, under the %.1f:1 bar for text at body size" % (t["name"], role, w, BODY_THRESHOLD))
+        wa = worst(card, ca, (ar, ag, ab), aa)
+        worst_accent = min(worst_accent, wa)
+        if wa < ACCENT_THRESHOLD:
+            fails.append("%s: accent %.2f:1, under the %.1f:1 bar for large text" % (t["name"], wa, ACCENT_THRESHOLD))
     if translucent < 10:
         fails.append("only %d of %d cards are still translucent: glass is a standing rule, not a switch" % (translucent, len(themes)))
-    # one derivation only: themes.js must take its colours from src/legibility.js and do no colour maths itself
+    check_accent_is_large_text(fails)
     themes_src = (ROOT / "src/themes.js").read_text(encoding="utf-8")
     if "require('./legibility')" not in themes_src:
         fails.append("src/themes.js no longer takes its colours from src/legibility.js")
@@ -97,7 +143,8 @@ def main():
         fails.append("src/themes.js has its own luminance maths: one derivation, or the two screens drift")
     for name in fails:
         print("FAIL " + name)
-    print("%d styles, %d translucent, threshold %.1f:1, %d problems" % (len(themes), translucent, THRESHOLD, len(fails)))
+    print("%d styles, %d translucent, body floor %.1f:1 (worst %.2f:1), accent floor %.1f:1 (worst %.2f:1), %d problems"
+          % (len(themes), translucent, BODY_THRESHOLD, worst_body, ACCENT_THRESHOLD, worst_accent, len(fails)))
     return 1 if fails else 0
 
 

@@ -63,6 +63,13 @@ def main():
     for (w, at), name, a in rows:
         if w < THRESHOLD:
             fails.append("%s: %.2f:1 over wallpaper rgb%s (alpha %d)" % (name, w, at, a))
+    # the accent is fitted for large text only, and the overlay draws its text at 12sp: every text colour must be
+    # the style's value colour. A later change that puts the accent on this text has to fail here.
+    overlay = (KT / "OverlayService.kt").read_text(encoding="utf-8")
+    for m in re.finditer(r"setTextColor\(([^)]*)\)", overlay):
+        arg = m.group(1).strip()
+        if arg != "st.fg":
+            fails.append("OverlayService.kt draws overlay text in " + arg + ": the accent is fitted for large text only and this text is 12sp, so it must be the style's value colour")
     # no alpha floor may be put back anywhere the card is drawn
     for f in ("OverlayService.kt", "MainActivity.kt"):
         body = (KT / f).read_text(encoding="utf-8")
