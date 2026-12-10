@@ -76,7 +76,7 @@ class OverlayService : Service() {
         val st = styleOf(getSharedPreferences("od", MODE_PRIVATE))
         val t = TextView(this)
         t.setTextColor(st.fg); t.textSize = 12f; t.typeface = Typeface.MONOSPACE; t.setPadding(24, 16, 24, 16)
-        val bg = GradientDrawable(); bg.setColor(Color.argb(maxOf(Color.alpha(st.bg), 235), Color.red(st.bg), Color.green(st.bg), Color.blue(st.bg)));   // keep text readable over busy wallpapers
+        val bg = GradientDrawable(); bg.setColor(st.bg)   // the style's own opacity: tools/gen-android-styles.js raises it per style until the text reads over any wallpaper, test/android-overlay-contrast.py proves it
          bg.cornerRadius = 24f; bg.setStroke(2, st.accent); t.background = bg
         wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         val p = WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,

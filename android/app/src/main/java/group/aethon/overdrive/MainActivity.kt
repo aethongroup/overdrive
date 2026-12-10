@@ -893,7 +893,7 @@ class MainActivity : Activity() {
                 for ((i, v) in cells) {
                     val st = STYLES[i]
                     val bg = GradientDrawable()
-                    bg.setColor(Color.argb(maxOf(Color.alpha(st.bg), 235), Color.red(st.bg), Color.green(st.bg), Color.blue(st.bg)))
+                    bg.setColor(st.bg)
                     bg.cornerRadius = dp(6).toFloat()
                     bg.setStroke(if (st.name == cur) dp(2) else dp(1), if (st.name == cur) st.accent else Color.argb(70, 255, 255, 255))
                     v.background = bg; v.setTextColor(st.fg)
