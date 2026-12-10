@@ -363,6 +363,7 @@ if tap_tab "settings" >/dev/null; then
   missing_tools=""
   for t in benchmark games permissions; do has_text "$t" || missing_tools="$missing_tools $t"; done
   [ -n "$missing_tools" ] && fail "Settings does not list the destinations the bar has no room for; missing:$missing_tools"
+  shot 08-settings
   note "Settings lists Benchmark, Games and Permissions"
   if tap_text "games" >/dev/null; then
     sleep 2; dump
