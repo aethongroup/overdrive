@@ -160,6 +160,20 @@ case "$arabic" in *[أ-ي]*) ;; *) note "the chip does not read Arabic after cho
 [ "$stored" = "ar" ] || note "the stored preference is '$stored' after choosing Arabic, not 'ar'"
 
 # 3. The defect: from the Arabic screen, is English in the list at all?
+#    Proven both ways on 2026-12-10, same script, same emulator image: green on
+#    7aef3c1 ("Tr.codes() now (MAPS.keys + \"en\").sorted()", run 48439505114) and
+#    red on b839bba, the commit before it (run 48441477982), where the failure is
+#    this assertion and nothing earlier.
+#    The list is sorted by native name, so a missing language is visible by its
+#    neighbours as well as by its absence: Welsh (Cymraeg) sits between Czech and
+#    Danish, and English belongs immediately before Esperanto. On b839bba
+#    Esperanto was the last visible row, so English was missing exactly where it
+#    should have been - an independent argument that the array is short rather
+#    than the scroll being shallow. Do not "fix" this by scrolling further: the
+#    baseline swiped and re-dumped ten times and never found English.
+#    The label count on the row above is a count of rows in the visible window,
+#    not the length of the array; the two builds both printed 17 while holding
+#    lists one entry apart. Read the assertion, not the count.
 tap_id chip_language || exit 1
 sleep 2
 dump_ui /tmp/ui-picker.xml
