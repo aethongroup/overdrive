@@ -13,6 +13,12 @@ assert_app_focus() {
   f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
   case "$f" in
     *group.aethon.overdrive*) return 0 ;;
+    # The notification shade or status bar got pulled open by a gesture. Collapsing it is what a person does, and it
+    # answers no prompt and grants nothing; a permission dialog or any other window is NOT recovered from here.
+    *NotificationShade*|*StatusBar*)
+      adb shell cmd statusbar collapse >/dev/null 2>&1; sleep 1
+      f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+      case "$f" in *group.aethon.overdrive*) echo ":: the shade was open; collapsed it and the app is back in front"; return 0 ;; esac ;;
   esac
   echo "::error::refusing to photograph: the app is not in front ($f)"
   # Name the failure before leaving: on 10 Dec the run stopped here with only "the launcher has the focus", which
@@ -51,23 +57,41 @@ shot(){ assert_app_focus; adb exec-out screencap -p > $OUT/$1.png; stamp "$1 $(w
 # to photograph anything but the app, so every overlay frame in this script failed the moment HOME was pressed - which
 # is why the product's whole point had never been seen in a picture. The assertion that matters here is the opposite
 # one: something else has the focus, and a window of this package is still on the screen.
-# The overlay's own window, not "any window of the package". Counting the package's windows passed on 10 Dec while the
-# picture was an empty launcher: the app always has windows in the dump, so that test could never fail. This one can -
-# TYPE_APPLICATION_OVERLAY is what an overlay window is - and the run proves it by looking for the same thing before
-# the overlay is switched on, where it must find nothing.
-overlay_windows_in(){ grep -aiE 'APPLICATION_OVERLAY|OverlayService' "$1" 2>/dev/null; }
+# The overlay's own window: owned by this app AND of type APPLICATION_OVERLAY (android/e2e/overlay_windows.py, proved
+# against decoys in test/android-overlay-assert.py). Neither half alone is enough: the app always has an activity
+# window, and the system keeps overlay windows of its own on screen (a full-screen one was in the dump on 10 Dec
+# before the overlay was ever switched on).
+overlay_windows_in(){ python3 "$(dirname "${BASH_SOURCE[0]}")/overlay_windows.py" "$PKG" "$1"; }
+RAWDIR=/tmp/overlay-raw; mkdir -p $RAWDIR
+wait_overlay(){ local i; for i in $(seq 1 "${1:-12}"); do adb shell dumpsys window windows > "$OUT/windows-overlay-now.txt" 2>/dev/null; overlay_windows_in "$OUT/windows-overlay-now.txt" >/dev/null && { echo ":: overlay window appeared after ${i}s"; return 0; }; sleep 1; done; return 1; }
+wait_overlay_gone(){ local i; for i in $(seq 1 "${1:-10}"); do adb shell dumpsys window windows > "$OUT/windows-overlay-now.txt" 2>/dev/null; overlay_windows_in "$OUT/windows-overlay-now.txt" >/dev/null || { echo ":: overlay window gone after ${i}s"; return 0; }; sleep 1; done; return 1; }
 assert_overlay_present(){
-  local f dump_file="$OUT/windows-overlay-now.txt"
-  adb shell dumpsys window windows > "$dump_file" 2>/dev/null
+  local f hit
+  adb shell dumpsys window windows > "$OUT/windows-overlay-now.txt" 2>/dev/null
   f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
   case "$f" in
     *group.aethon.overdrive*) echo "::error::this frame is meant to show the overlay over another app, but the app itself is in front ($f)"; return 1 ;;
   esac
-  local hit; hit=$(overlay_windows_in "$dump_file" | head -3)
-  [ -n "$hit" ] || { echo "::error::no overlay window on the screen: TYPE_APPLICATION_OVERLAY is absent from the window dump, so the picture would be of the app behind it ($f)"; return 1; }
-  echo ":: overlay window present: $(printf '%s' "$hit" | head -1 | cut -c1-120)"
+  hit=$(overlay_windows_in "$OUT/windows-overlay-now.txt") || { echo "::error::no overlay window owned by this app is on the screen, so the picture would be of what is behind it ($f)"; return 1; }
+  OVL_FRAME=$(printf '%s\n' "$hit" | head -1 | sed 's/^frame=//')
+  echo ":: overlay window present, frame $OVL_FRAME, focus $f"
 }
-shot_overlay(){ assert_overlay_present && adb exec-out screencap -p > $OUT/$1.png && stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
+shot_overlay(){ assert_overlay_present || return 1
+  adb exec-out screencap -p > $OUT/$1.png; adb exec-out screencap > $RAWDIR/$1.raw; echo "$OVL_FRAME" > $RAWDIR/$1.frame
+  stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
+# The same home screen with the overlay hidden: the reference the overlay frames are compared against.
+shot_home_clean(){ local f; wait_overlay_gone 10 || { echo "::error::the overlay window is still on the screen after Hide overlay"; echo "overlay:hide-did-not-remove" >> $OUT/problems.txt; return 1; }
+  f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')
+  case "$f" in *group.aethon.overdrive*) echo "::error::reference frame wanted the home screen but the app is in front ($f)"; return 1 ;; esac
+  adb exec-out screencap -p > $OUT/$1.png; adb exec-out screencap > $RAWDIR/$1.raw; stamp "$1 $(wc -c < $OUT/$1.png) bytes"; }
+# A window in a dump can exist and draw nothing: require different pixels inside its frame than on the same screen without it.
+verify_pixels(){ local n fr r
+  for n in 07-overlay-on-home 08-overlay-restyled 11-overlay-after-restart; do
+    [ -f $RAWDIR/$n.raw ] || { echo "FAIL $n: no overlay capture to compare" | tee -a $OUT/overlay.txt; echo "overlay:no-capture-$n" >> $OUT/problems.txt; continue; }
+    fr=$(cat $RAWDIR/$n.frame); [ "$fr" = none ] && fr="0,120,1080,2200"
+    r=$(python3 "$(dirname "${BASH_SOURCE[0]}")/pixels.py" $RAWDIR/$n.raw $RAWDIR/09-home-clean.raw $(echo "$fr" | tr ',' ' ')) && echo "PASS $n: $r of the pixels inside the overlay frame ($fr) differ from the same screen without it" | tee -a $OUT/overlay.txt \
+      || { echo "FAIL $n: only $r of the pixels inside the overlay frame ($fr) differ from the clean screen - the window exists and draws nothing visible" | tee -a $OUT/overlay.txt; echo "overlay:no-pixels-$n" >> $OUT/problems.txt; }
+  done; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 tap_text(){ dump; python3 - "$1" <<'PY' > /tmp/xy
 import sys,re,xml.etree.ElementTree as ET
@@ -90,7 +114,9 @@ for n in ET.parse(sys.argv[2]).iter('node'):
 PY
 }
 tap_id(){ dump; local x y; read x y <<< "$(xy_of "$1")"; if [ -z "$x" ]; then echo "::error::no control with id $1 on this screen, so nothing was tapped"; return 1; fi; adb shell input tap $x $y; }
+to_top(){ local i; for i in 1 2 3 4 5 6; do adb shell input swipe 540 600 540 1800 100; sleep 0.3; done; }
 seek_id(){ local id="$1" prev="" cur i
+  to_top
   for i in $(seq 1 12); do
     dump
     if [ -n "$(xy_of "$id")" ]; then echo ":: found control $id after $i dump(s)"; return 0; fi
@@ -127,21 +153,30 @@ SWIPES=$((SWIPES+1)); adb shell input swipe 540 1800 540 300 400; sleep 1; shot 
 # The overlay's controls are on the FPS tab. This script used to look for them on Monitor, where they are not, so the
 # lookups below all came back empty and nothing was ever switched on.
 UI=$OUT/ui.xml
-goto_fps(){ tap_id tab_fps || { echo "overlay:no-fps-tab" >> $OUT/problems.txt; return 1; }; sleep 1; }
+goto_fps(){ tap_id tab_fps || { echo "overlay:no-fps-tab" >> $OUT/problems.txt; return 1; }; sleep 1; to_top; }
 goto_fps; dump; cp $OUT/ui.xml $OUT/ui-fps.xml; shot 04-fps-tab
 # style: the gallery cells are the buttons; the label above them only reports the current style
 if tap_text "FPS Big"; then echo "picked a different overlay style"; else echo "overlay:no-style-cell" >> $OUT/problems.txt; fi; sleep 1; shot 04-style-next
 if seek_id overlay_refresh; then tap_id overlay_refresh || echo "::error::the refresh button was on the page and the tap missed"; else echo "overlay:no-refresh-button" >> $OUT/problems.txt; fi; sleep 1; shot 05-refresh-next
-# overlay permission flow: not granted yet
-if seek_id overlay_show; then tap_id overlay_show || echo "::error::the Show overlay control was on the page and the tap missed"; else echo "::error::no Show overlay control on the FPS tab, so the overlay cannot be switched on from here - that is a finding about the app, not a skip"; echo "overlay:no-show-button" >> $OUT/problems.txt; fi; sleep 3; shot 06-after-show-without-permission
-# The check has to be shown able to fail before it is trusted: here, with the overlay off, it must find nothing.
+# The check has to be shown able to fail before it is trusted: with the overlay off it must find nothing (a system overlay
+# window may be on screen; it is not ours, which is the point of matching on owner as well as type).
 adb shell dumpsys window windows > $OUT/windows-before-overlay.txt 2>/dev/null
-if [ -n "$(overlay_windows_in $OUT/windows-before-overlay.txt)" ]; then
+if overlay_windows_in $OUT/windows-before-overlay.txt >/dev/null; then
   echo "overlay:check-cannot-tell-states" >> $OUT/problems.txt
-  echo "FAIL the overlay check finds an overlay window before the overlay is switched on, so it cannot tell the two states apart" | tee -a $OUT/overlay.txt
+  echo "FAIL the overlay check finds an overlay owned by this app before it is switched on, so it cannot tell the two states apart" | tee -a $OUT/overlay.txt
 else
-  echo "PASS the overlay check finds no TYPE_APPLICATION_OVERLAY window before the overlay is switched on" | tee -a $OUT/overlay.txt
+  echo "PASS no overlay window owned by this app before Show overlay is tapped ($(grep -c 'ty=APPLICATION_OVERLAY' $OUT/windows-before-overlay.txt) system overlay window(s) of other owners were on screen and ignored)" | tee -a $OUT/overlay.txt
 fi
+# This emulator has the overlay permission granted up front (the run starts with appops allow, as a stand-in for the
+# person flipping the switch in Settings; the prompt itself is measured in perms.sh). So Show overlay starts the overlay
+# directly, and the tap has to be PROVEN to have landed: our own window must appear.
+if seek_id overlay_show; then
+  if tap_id overlay_show; then
+    if wait_overlay 12; then echo "PASS the Show overlay tap landed: the app's overlay window appeared" | tee -a $OUT/overlay.txt
+    else echo "FAIL the Show overlay tap was sent but no overlay window owned by the app appeared in 12s" | tee -a $OUT/overlay.txt; echo "overlay:show-tap-did-not-land" >> $OUT/problems.txt; fi
+  else echo "overlay:show-tap-missed" >> $OUT/problems.txt; fi
+else echo "::error::no Show overlay control on the FPS tab, so the overlay cannot be switched on from here - that is a finding about the app, not a skip"; echo "overlay:no-show-button" >> $OUT/problems.txt; fi
+sleep 2; shot 06-after-show-tap
 # user flips the switch in Settings and comes back: overlay must start by itself
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; sleep 1
 adb shell am force-stop com.android.settings
@@ -163,7 +198,7 @@ def g(k,d):
 print(g('ox','24'), g('oy','120'))"; }
 read b_ox b_oy <<< "$(ovx)"
 adb shell input swipe $((b_ox+120)) $((b_oy+70)) $((b_ox+576)) $((b_oy+780)) 600; sleep 1
-shot 10-overlay-dragged
+shot_overlay 10-overlay-dragged
 read a_ox a_oy <<< "$(ovx)"
 echo "overlay drag: before $b_ox,$b_oy after $a_ox,$a_oy" | tee -a $DL
 if [ "$a_ox" = "$b_ox" ] && [ "$a_oy" = "$b_oy" ]; then echo "FAIL overlay did not move or did not save its spot" >> $DL; echo "overlay:no-drag" >> $OUT/problems.txt; else echo "PASS overlay drags and saves its spot" >> $DL; fi
@@ -183,7 +218,7 @@ for b in s.split('Window #'):
 " | tee -a $DL
 adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
-goto_fps; if seek_id overlay_hide; then tap_id overlay_hide || echo "::error::the Hide overlay control was on the page and the tap missed"; else echo "overlay:no-hide-button" >> $OUT/problems.txt; fi; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot 09-overlay-hidden
+goto_fps; if seek_id overlay_hide; then tap_id overlay_hide || echo "::error::the Hide overlay control was on the page and the tap missed"; else echo "overlay:no-hide-button" >> $OUT/problems.txt; fi; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_home_clean 09-home-clean; verify_pixels
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count-after.txt
 
 
