@@ -603,7 +603,7 @@ class MainActivity : Activity() {
 
     /** One destination on screen at a time. The tab is built the first time it is opened, then kept. */
     private fun showTab(id: String) {
-        val view = tabViews.getOrPut(id) { buildTab(id) }
+        val view = tabViews.getOrPut(id) { withStrip(buildTab(id)) }
         current = id
         if (look == 3) { openSheet(id, view); return }
         content?.removeAllViews(); content?.addView(view)
@@ -825,6 +825,20 @@ class MainActivity : Activity() {
         build(root)
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
         return sc
+    }
+
+    /**
+     * The fixed bar over a destination's body. Every screen is wrapped here, once, so the four numbers sit in the same
+     * four places on all of them; the alternative - each builder adding its own header - is how a bar like this ends up
+     * in a different spot on one screen and the promise the direction makes dies quietly.
+     */
+    private fun withStrip(body: View): View {
+        val col = LinearLayout(this); col.orientation = LinearLayout.VERTICAL; col.setBackgroundColor(Th.bg)
+        col.addView(Strip(this), LinearLayout.LayoutParams(-1, -2))
+        val hair = View(this); hair.setBackgroundColor(Th.line)
+        col.addView(hair, LinearLayout.LayoutParams(-1, dp(1)))
+        col.addView(body, LinearLayout.LayoutParams(-1, 0, 1f))
+        return col
     }
 
     private fun buildTab(id: String): View = when (id) {
