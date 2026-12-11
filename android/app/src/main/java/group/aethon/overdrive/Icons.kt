@@ -67,17 +67,28 @@ class IconView(ctx: Context, private val kind: String) : View(ctx) {
                 c.drawPath(body, p)
             }
             "bench" -> {
-                c.drawLine(4f, 20f, 20f, 20f, p)
-                c.drawRect(6f, 13f, 9f, 19f, p); c.drawRect(11f, 8f, 14f, 19f, p); c.drawRect(16f, 11f, 19f, 19f, p)
+                // A stopwatch, not three bars. Three bars next to Control's three bars is the same outline in a smaller
+                // place, which is the defect the tab row just had fixed; a circle with a stem is unmistakable.
+                c.drawCircle(12f, 13.6f, 7.2f, p)
+                c.drawLine(12f, 3.2f, 12f, 5.6f, p); c.drawLine(9.4f, 3.2f, 14.6f, 3.2f, p)
+                c.drawLine(12f, 13.6f, 12f, 9.6f, p)
             }
             "games" -> {
-                c.drawRoundRect(3f, 7f, 21f, 17f, 5f, 5f, p)
-                c.drawLine(8f, 12f, 12f, 12f, p); c.drawLine(10f, 10f, 10f, 14f, p)
-                c.drawCircle(16f, 11f, 1f, p); c.drawCircle(18f, 13.5f, 1f, p)
+                // A triangle. The gamepad was a rounded rectangle with a plus and two dots inside it, so at 22dp it was
+                // a blob of the same mass as the permissions circle. A triangle has no rounded-rectangle relative.
+                val tri = Path()
+                tri.moveTo(12f, 4.5f); tri.lineTo(20.5f, 19.5f); tri.lineTo(3.5f, 19.5f); tri.close()
+                c.drawPath(tri, p)
             }
             "perms" -> {
-                c.drawCircle(12f, 12f, 9f, p)
-                c.drawLine(7.5f, 12.5f, 10.5f, 15.5f, p); c.drawLine(10.5f, 15.5f, 16.5f, 8.5f, p)
+                // A shield. A circle with a tick inside it is a blob with a speck at this size, and the settings screen
+                // has three of these rows together; a shield's outline is pointed where the others are round or square.
+                val sh = Path()
+                sh.moveTo(12f, 3.2f); sh.lineTo(19.6f, 6.2f); sh.lineTo(19.6f, 11.6f)
+                sh.cubicTo(19.6f, 16.2f, 16.2f, 19.4f, 12f, 20.8f)
+                sh.cubicTo(7.8f, 19.4f, 4.4f, 16.2f, 4.4f, 11.6f)
+                sh.lineTo(4.4f, 6.2f); sh.close()
+                c.drawPath(sh, p)
             }
             else -> {
                 // A cog that reads as a cog at 22dp. Eight thin spokes around a small hub came out as a flower or a

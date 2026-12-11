@@ -798,11 +798,15 @@ class MainActivity : Activity() {
             else b.setTextColor(MUTE)
             if (ids != null && i < ids.size) b.id = ids[i]
             b.setOnClickListener { pick(i) }
-            // Equal thirds (or halves): sized to their own words, the segments came out three different widths and the
-            // row read as ragged rather than as one control (owner, 11 Dec). The label on the left keeps its weight, so
-            // the toggle is the same width on every row regardless of which option is longest.
+            // Sized to its own label, never squeezed into an equal share. Equal thirds was tried first and broke Arabic
+            // words down the middle ("مظ / م", "بطاقا / ت"): an Arabic word has no break in it, so a segment narrower
+            // than its word does not wrap, it splits, which reads as a bug rather than as a design (owner, 11 Dec). The
+            // row lines up because the control is pinned to the trailing edge and every segment carries the same
+            // padding; the ragged edge, if any, falls on the inside where it reads as a label of varying length.
             b.gravity = Gravity.CENTER
-            seg.addView(b, LinearLayout.LayoutParams(0, -2, 1f))
+            b.maxLines = 1
+            b.minWidth = dp(64)
+            seg.addView(b)
         }
         row.addView(seg)
         c.addView(row)
