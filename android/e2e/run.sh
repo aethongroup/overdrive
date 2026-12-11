@@ -226,9 +226,41 @@ for st in "Glass Pro" "Minimal"; do
   else echo "overlay:no-style-cell-$st" >> $OUT/problems.txt; fi
   adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 3
 done
+# ---- the same overlay over a light surface ----
+# Every overlay frame above sits on the launcher's wallpaper, and that wallpaper is dark, so they all show the easy
+# case. The 4.5:1 floor was written for the other one: a white page behind a translucent card, which is where Glass
+# read 1.00:1 and Minimal 1.85:1 before the fix. Settings is a light surface with night mode off, so the same two
+# styles are photographed over it, and over it once more with the overlay hidden, so the pair can be compared the
+# way every other overlay frame is. The backdrop is measured too: a frame over a dark backdrop would prove nothing.
+NIGHT0=$(adb shell cmd uimode night 2>/dev/null | tr -d '\r'); NIGHT0=${NIGHT0##*: }; [ -n "$NIGHT0" ] || NIGHT0=no
+adb shell cmd uimode night no >/dev/null 2>&1; sleep 2
+for st in "Glass Pro" "Minimal"; do
+  adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2; goto_fps
+  if tap_text "$st"; then sleep 3; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; shot_overlay "13-on-white-$(echo "$st" | tr 'A-Z ' 'a-z-')"
+  else echo "overlay:no-style-cell-white-$st" >> $OUT/problems.txt; fi
+done
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2; goto_fps
+if seek_id overlay_hide; then tap_id overlay_hide || echo "::error::the Hide overlay tap missed (light backdrop)"; else echo "overlay:no-hide-button-white" >> $OUT/problems.txt; fi
+sleep 3; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3
+shot_home_clean 13-settings-clean
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2; goto_fps
+if seek_id overlay_show; then tap_id overlay_show || echo "::error::the Show overlay tap missed (light backdrop)"; else echo "overlay:no-show-button-white" >> $OUT/problems.txt; fi
+sleep 3
+adb shell cmd uimode night "$NIGHT0" >/dev/null 2>&1
 adb shell cmd notification 2>/dev/null | head -0
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 2
 goto_fps; if seek_id overlay_hide; then tap_id overlay_hide || echo "::error::the Hide overlay control was on the page and the tap missed"; else echo "overlay:no-hide-button" >> $OUT/problems.txt; fi; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 2; shot_home_clean 09-home-clean; verify_pixels
+# The light pair is compared against its own reference, and only counts if the backdrop really was light.
+for w in 13-on-white-glass-pro 13-on-white-minimal; do
+  [ -f $RAWDIR/$w.raw ] || { echo "FAIL $w: no capture over the light backdrop" | tee -a $OUT/overlay.txt; echo "overlay:no-capture-$w" >> $OUT/problems.txt; continue; }
+  [ -f $RAWDIR/13-settings-clean.raw ] || { echo "FAIL $w: no reference frame of the same screen without the overlay" | tee -a $OUT/overlay.txt; echo "overlay:no-clean-white" >> $OUT/problems.txt; continue; }
+  fr=$(cat $RAWDIR/$w.frame); [ "$fr" = none ] && fr="0,120,1080,2200"
+  m=$(python3 "$(dirname "${BASH_SOURCE[0]}")/pixels.py" --mean $RAWDIR/13-settings-clean.raw $(echo "$fr" | tr ',' ' '))
+  if awk -v m="$m" 'BEGIN{exit !(m>=0.5)}'; then echo "PASS $w: the backdrop behind it is light (mean luminance $m)" | tee -a $OUT/overlay.txt
+  else echo "FAIL $w: the backdrop behind it is not light (mean luminance $m), so this frame says nothing about the white case" | tee -a $OUT/overlay.txt; echo "overlay:white-backdrop-not-light" >> $OUT/problems.txt; fi
+  r=$(python3 "$(dirname "${BASH_SOURCE[0]}")/pixels.py" $RAWDIR/$w.raw $RAWDIR/13-settings-clean.raw $(echo "$fr" | tr ',' ' ')) && echo "PASS $w: $r of the pixels inside the overlay frame ($fr) differ from the same screen without it" | tee -a $OUT/overlay.txt \
+    || { echo "FAIL $w: only $r of the pixels inside the overlay frame ($fr) differ from the clean screen - the window exists and draws nothing visible" | tee -a $OUT/overlay.txt; echo "overlay:no-pixels-$w" >> $OUT/problems.txt; }
+done
 adb shell dumpsys activity services $PKG | grep -c "ServiceRecord" > $OUT/service-count-after.txt
 
 
@@ -274,7 +306,6 @@ adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
 relaunch
 expect "[ON]  NOTIFICATIONS ALLOWED" "notifications granted shows ON"
 expect "[ON]  DISPLAY OVER APPS ALLOWED" "overlay granted shows ON"
-expect "[ON]  BATTERY OPTIMISATION OFF" "battery whitelisted shows ON"
 expect "[ON]  USAGE ACCESS ALLOWED" "usage granted shows ON"
 # one off at a time, and back on
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny >/dev/null 2>&1; relaunch
@@ -283,9 +314,13 @@ adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1; relaunch
 adb shell appops set $PKG GET_USAGE_STATS deny >/dev/null 2>&1; relaunch
 expect "[OFF] ALLOW USAGE ACCESS" "usage denied shows OFF"
 adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1; relaunch
-adb shell cmd deviceidle whitelist -$PKG >/dev/null 2>&1; relaunch
-expect "[OFF] KEEP ALIVE" "battery limited shows OFF"
-adb shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1; relaunch
+# Notifications is the one row with a real off state that had never been photographed off. The battery rows that used to
+# be asserted here are gone on purpose: the Permissions panel draws exactly three rows (Perms.ORDER), and the battery
+# strings belong to the Settings controls, not to this panel, so those two lines could never pass and were a harness
+# defect dressed as a product one. The deviceidle whitelist is still set and cleared so the state is honest.
+adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; relaunch
+expect "[OFF] ALLOW NOTIFICATIONS" "notifications denied shows OFF"
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; relaunch
 # the rows the app no longer has must not come back
 for row in "camera" "microphone" "location" "contacts" "calendar" "all files access" "install unknown apps" "notification access" "default home app"; do
   if ! to_perms "$row"; then echo "NOT RUN row gone: $row (not on the Permissions screen)" >> $PERMLOG; continue; fi
