@@ -17,6 +17,10 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
 adb shell appops set $PKG GET_USAGE_STATS allow >/dev/null 2>&1
+# Android's "Viewing full screen" hint sits over the top of the app the first time it goes immersive, which is exactly
+# where the fixed bar is. It is a system overlay, not part of the app, and a frame of it proves nothing about the app,
+# so the confirmation is pre-set and the hint never appears.
+adb shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1
 
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1; }
 xy_of(){ python3 - "$1" "$OUT/ui.xml" <<'PY'
@@ -52,7 +56,7 @@ shotraw(){ adb exec-out screencap -p > $OUT/$1.png; adb exec-out screencap > $OU
 # The prefs the app reads on start: language and theme. Written through the app's own files so no picker is driven.
 setprefs(){
   adb shell am force-stop $PKG
-  printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="lang">%s</string>\n    <string name="theme">%s</string>\n</map>\n' "$1" "$2" > /tmp/od-prefs.xml
+  printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="lang">%s</string>\n    <string name="theme">%s</string>\n    <boolean name="permChainDone" value="true" />\n    <boolean name="asked_notif" value="true" />\n</map>\n' "$1" "$2" > /tmp/od-prefs.xml
   adb push /tmp/od-prefs.xml /data/local/tmp/od-prefs.xml >/dev/null 2>&1
   adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/od-prefs.xml shared_prefs/od.xml'" >/dev/null 2>&1
   adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
@@ -71,7 +75,7 @@ for size in "1080x2400 360x800" "1170x2532 390x844"; do
       tap_id tab_fps >/dev/null 2>&1 && sleep 2 && shot "s-$tag-fps"
       tap_id tab_prof >/dev/null 2>&1 && sleep 2 && shot "s-$tag-prof"
       tap_id tab_set >/dev/null 2>&1 && sleep 2 && shot "s-$tag-set"
-      echo ":: $tag done" | tee -a $OUT/shots.txt
+      echo ":: $tag done" | tee -a $OUT/shots.txt $OUT/frames.txt
       # Two behaviours the bar has to survive, photographed once, in the pass he will actually look at.
       if [ "$tag" = "360x800-light-ar" ]; then
         # 1. A slot with no reading keeps its place and says so. Airplane mode takes the network away, so the traffic
@@ -86,8 +90,8 @@ for size in "1080x2400 360x800" "1170x2532 390x844"; do
         shotraw "s-kb-before"
         if tap_field; then sleep 2; shotraw "s-kb-up"
           d=$(python3 android/e2e/pixels.py $OUT/s-kb-before.raw $OUT/s-kb-up.raw 0 0 1080 420)
-          if awk -v d="$d" 'BEGIN{exit !(d<=0.02)}'; then echo "PASS the fixed bar did not move when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt
-          else echo "FAIL the bar moved or the top of the screen changed when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt; echo "bar:moved-with-keyboard" >> $OUT/problems.txt; fi
+          if awk -v d="$d" 'BEGIN{exit !(d<=0.02)}'; then echo "PASS the fixed bar did not move when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt $OUT/frames.txt
+          else echo "FAIL the bar moved or the top of the screen changed when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt $OUT/frames.txt; echo "bar:moved-with-keyboard" >> $OUT/problems.txt; fi
           adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
         else echo "NOT RUN the keyboard check: no text field on that page" | tee -a $OUT/shots.txt; fi
       fi
@@ -96,3 +100,7 @@ for size in "1080x2400 360x800" "1170x2532 390x844"; do
 done
 adb shell wm size reset >/dev/null 2>&1; adb shell wm density reset >/dev/null 2>&1
 cat $OUT/shots.txt
+# A picture run that photographed the wrong screen must not report success: the taps that missed are in problems.txt and
+# this makes them fail the job, the same rule run.sh follows.
+if [ -s $OUT/problems.txt ]; then echo "::error::this run has problems, so its frames are not evidence: $(tr '\n' ' ' < $OUT/problems.txt)"; exit 1; fi
+echo "SHOTS PASS: every destination photographed at both widths, both themes, both languages"
