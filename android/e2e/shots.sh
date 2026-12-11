@@ -31,8 +31,23 @@ PY
 tap_id(){ dump; local x y; read x y <<< "$(xy_of "$1")"
   if [ -z "$x" ]; then echo "::error::no control with id $1, so nothing was tapped" | tee -a $OUT/shots.txt; echo "missing:$1" >> $OUT/problems.txt; return 1; fi
   adb shell input tap $x $y; }
+# The first text field on the page, found by class rather than by its words, so it works in any language. Used for the
+# one thing the keyboard proves: that the bar above it does not move when the window resizes.
+tap_field(){ dump; local x y
+  read x y <<< "$(python3 - "$OUT/ui.xml" <<'PY'
+import sys,re,xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if 'EditText' in (n.get('class') or ''):
+        b=list(map(int,re.findall(r'\d+',n.get('bounds') or '')))
+        if len(b)==4: print((b[0]+b[2])//2,(b[1]+b[3])//2); break
+PY
+)"
+  if [ -z "$x" ]; then echo ":: no text field on this page" | tee -a $OUT/shots.txt; return 1; fi
+  adb shell input tap $x $y; }
 
 shot(){ adb exec-out screencap -p > $OUT/$1.png; echo "$1 $(wc -c < $OUT/$1.png) bytes" | tee -a $OUT/shots.txt; }
+# A png and the raw beside it, for the frames that have to be compared rather than just looked at.
+shotraw(){ adb exec-out screencap -p > $OUT/$1.png; adb exec-out screencap > $OUT/$1.raw; echo "$1 $(wc -c < $OUT/$1.png) bytes" | tee -a $OUT/shots.txt; }
 
 # The prefs the app reads on start: language and theme. Written through the app's own files so no picker is driven.
 setprefs(){
@@ -57,6 +72,25 @@ for size in "1080x2400 360x800" "1170x2532 390x844"; do
       tap_id tab_prof >/dev/null 2>&1 && sleep 2 && shot "s-$tag-prof"
       tap_id tab_set >/dev/null 2>&1 && sleep 2 && shot "s-$tag-set"
       echo ":: $tag done" | tee -a $OUT/shots.txt
+      # Two behaviours the bar has to survive, photographed once, in the pass he will actually look at.
+      if [ "$tag" = "360x800-light-ar" ]; then
+        # 1. A slot with no reading keeps its place and says so. Airplane mode takes the network away, so the traffic
+        #    slot is the one that has nothing to report; the other three must stay exactly where they were.
+        adb shell cmd connectivity airplane-mode enable >/dev/null 2>&1; sleep 3
+        adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
+        shot "s-dash-no-network"
+        adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1; sleep 2
+        # 2. The keyboard must not move the bar. Same screen, with the window resized by the keyboard, and the top band
+        #    of the two frames compared: if the bar moved, that band differs and the run says so.
+        tap_id tab_prof >/dev/null 2>&1; sleep 2
+        shotraw "s-kb-before"
+        if tap_field; then sleep 2; shotraw "s-kb-up"
+          d=$(python3 android/e2e/pixels.py $OUT/s-kb-before.raw $OUT/s-kb-up.raw 0 0 1080 420)
+          if awk -v d="$d" 'BEGIN{exit !(d<=0.02)}'; then echo "PASS the fixed bar did not move when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt
+          else echo "FAIL the bar moved or the top of the screen changed when the keyboard came up (top band differs by $d)" | tee -a $OUT/shots.txt; echo "bar:moved-with-keyboard" >> $OUT/problems.txt; fi
+          adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
+        else echo "NOT RUN the keyboard check: no text field on that page" | tee -a $OUT/shots.txt; fi
+      fi
     done
   done
 done
