@@ -43,9 +43,12 @@ class IconView(ctx: Context, private val kind: String) : View(ctx) {
                 // lines with dots, which is the same mass and the same silhouette as the two rectangles next to it, and
                 // the owner could not tell the five tabs apart without reading the words under them (11 Dec). Bars are
                 // a blocky, unmistakable outline: nothing else in the row has a stepped edge.
-                val heights = floatArrayOf(8f, 15f, 10f, 17f)
-                var x = 5.5f
-                for (h in heights) { c.drawLine(x, 20f, x, 20f - h, p); x += 4.4f }
+                // Three bars, not four: four strokes inside 24 units merged into one blocky mass at 22dp, which is the
+                // defect this icon was cut to fix (seen in the 11 Dec frames). Three bars with a wide gap between them
+                // keep the stepped edge that makes the shape unmistakable.
+                val heights = floatArrayOf(8f, 17f, 11f)
+                var x = 6f
+                for (h in heights) { c.drawLine(x, 20f, x, 20f - h, p); x += 6f }
             }
             "fps" -> {
                 c.drawRoundRect(3f, 4f, 21f, 16f, 2f, 2f, p)
