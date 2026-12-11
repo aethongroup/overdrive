@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Environment
 import android.os.PowerManager
 import android.os.StatFs
+import android.os.SystemClock
 import android.view.WindowManager
 import java.io.File
 
@@ -22,7 +23,9 @@ data class Reading(
     val ramUsedMb: Long, val ramTotalMb: Long, val storageUsedGb: Float, val storageTotalGb: Float,
     val rxKBs: Float, val txKBs: Float, val refreshHz: Float,
     val cores: Int = 0, val soc: String = "", val health: String? = null, val powerW: Float? = null, val chargeMin: Int? = null,
-    val headroomPct: Int? = null, val fgApp: String? = null, val netType: String = "Offline", val linkMbps: Int? = null, val resolution: String = ""
+    val headroomPct: Int? = null, val fgApp: String? = null, val netType: String = "Offline", val linkMbps: Int? = null, val resolution: String = "",
+    /** Minutes since the machine came up. The one number the bar can carry that no card on any screen already shows. */
+    val uptimeMin: Long = 0
 )
 
 class Sampler(private val ctx: Context) {
@@ -169,7 +172,7 @@ class Sampler(private val ctx: Context) {
             charging, ma, if (volt > 0) volt / 1000f else null,
             cpuLoad(), cpuMhz(), thermal,
             (mi.totalMem - mi.availMem) / 1048576, mi.totalMem / 1048576, totalGb - freeGb, totalGb, rxs, txs, hz,
-            Runtime.getRuntime().availableProcessors(), soc, healthStr, pw, chargeMin, headroomNow(pmx), foregroundApp(), netKind, mbps, "${dm.widthPixels}x${dm.heightPixels}"
+            Runtime.getRuntime().availableProcessors(), soc, healthStr, pw, chargeMin, headroomNow(pmx), foregroundApp(), netKind, mbps, "${dm.widthPixels}x${dm.heightPixels}", SystemClock.elapsedRealtime() / 60000
         )
     }
 }

@@ -16,7 +16,10 @@ import kotlin.math.roundToInt
  * whatever the destination builds, so this class owns it and MainActivity wraps every destination in it. A screen
  * cannot put the numbers somewhere else without deleting the thing that draws them.
  *
- * The four are the ones this phone can actually read: battery, temperature, RAM and traffic. Frame rate and GPU load
+ * The four are the ones this phone can actually read and that no screen already shows at a glance: time since the
+ * machine came up, temperature, RAM and traffic. Battery was in the second version and came out: the status bar carries
+ * the battery level and the Monitor screen carries a whole battery card, so that slot repeated what was already on the
+ * screen it sat above. Frame rate and GPU load
  * are not among them, because Android gives no app either number for another app's rendering. CPU load was in the first
  * version and came out after the first frames: on API 33 the app is refused /proc/stat, so that slot sat on a dash in
  * every picture, which is the half-dashed bar this was supposed to avoid. A slot that says "—" forever is a worse
@@ -28,7 +31,7 @@ import kotlin.math.roundToInt
  * the right without this file knowing which language it is drawing.
  */
 class Strip(ctx: Context) : LinearLayout(ctx) {
-    private val slots = arrayOf("Battery", "Temperature", "RAM", "Network")
+    private val slots = arrayOf("Uptime", "Temperature", "RAM", "Network")
     private val values = ArrayList<TextView>(slots.size)
     private val reader: (Reading) -> Unit = { r -> bind(r) }
 
@@ -76,12 +79,19 @@ class Strip(ctx: Context) : LinearLayout(ctx) {
         val ram = if (r.ramTotalMb > 0) "${((r.ramUsedMb.toFloat() / r.ramTotalMb) * 100f).roundToInt()}%" else DASH
         val net = if (r.netType == "Offline") DASH else String.format(java.util.Locale.US, "%.1f", (r.rxKBs + r.txKBs) / 1024f)
         val now = arrayOf(
-            r.batteryPct?.let { "$it%" } ?: DASH,
+            uptime(r.uptimeMin),
             r.batteryTempC?.let { "${it.roundToInt()}\u00B0C" } ?: DASH,
             ram,
             net
         )
         for (i in values.indices) values[i].text = now[i]
+    }
+
+    /** "6h12" or "42m": four characters at most, so the slot never grows into its neighbour. */
+    private fun uptime(min: Long): String = when {
+        min <= 0 -> DASH
+        min < 60 -> "${min}m"
+        else -> "${min / 60}h" + (min % 60).toString().padStart(2, '0')
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
