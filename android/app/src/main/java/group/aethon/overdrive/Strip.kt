@@ -77,14 +77,27 @@ class Strip(ctx: Context) : LinearLayout(ctx) {
 
     private fun bind(r: Reading) {
         val ram = if (r.ramTotalMb > 0) "${((r.ramUsedMb.toFloat() / r.ramTotalMb) * 100f).roundToInt()}%" else DASH
-        val net = if (r.netType == "Offline") DASH else String.format(java.util.Locale.US, "%.1f", (r.rxKBs + r.txKBs) / 1024f)
         val now = arrayOf(
             uptime(r.uptimeMin),
             r.batteryTempC?.let { "${it.roundToInt()}\u00B0C" } ?: DASH,
             ram,
-            net
+            traffic(r)
         )
-        for (i in values.indices) values[i].text = now[i]
+        for (i in values.indices) {
+            values[i].text = now[i]
+            // A rate needs its unit to be a reading rather than a bare zero: "0.0" on its own reads as a metric that
+            // does not work (owner, 11 Dec). The unit makes the string longer than the other three slots, so that slot
+            // alone is set smaller rather than allowed to clip its neighbours.
+            values[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, if (now[i].length > 4) 12f else 17f)
+        }
+    }
+
+    /** A rate with its unit, in the unit that keeps the number short. Offline is a dash, not a zero: a slot with
+     *  nothing to report says so, and "0.0" with no unit says nothing at all. */
+    private fun traffic(r: Reading): String {
+        if (r.netType == "Offline") return DASH
+        val kbs = r.rxKBs + r.txKBs
+        return if (kbs < 1000f) "${kbs.roundToInt()} KB/s" else String.format(java.util.Locale.US, "%.1f MB/s", kbs / 1024f)
     }
 
     /** "6h12" or "42m": four characters at most, so the slot never grows into its neighbour. */
