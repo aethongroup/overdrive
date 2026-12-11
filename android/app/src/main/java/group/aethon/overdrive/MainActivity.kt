@@ -156,7 +156,7 @@ class MainActivity : Activity() {
         row.setPadding(0, dp(12), 0, dp(12)); row.isClickable = true; row.id = R.id.dash_cards
         val label = TextView(this); label.text = tr("Cards").uppercase(); mono(label, 12f, HOT, true)
         row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
-        val chevron = TextView(this); chevron.text = "+"; mono(chevron, 14f, MUTE, true)
+        val chevron = TextView(this); chevron.text = "\u25B8"; mono(chevron, 13f, MUTE, true)
         row.addView(chevron)
         all.addView(row); root.addView(all)
         // The cards are the dashboard, not a drawer inside it. They used to start collapsed behind a "CARDS +" row,
@@ -167,11 +167,11 @@ class MainActivity : Activity() {
         root.addView(box); cardsBox = box
         dashboardCards(box)
         allShown = true
-        chevron.text = "\u2212"
+        chevron.text = "\u25BE"
         row.setOnClickListener {
             allShown = !allShown
             box.visibility = if (allShown) View.VISIBLE else View.GONE
-            chevron.text = if (allShown) "\u2212" else "+"
+            chevron.text = if (allShown) "\u25BE" else "\u25B8"
         }
     }
 
@@ -798,7 +798,11 @@ class MainActivity : Activity() {
             else b.setTextColor(MUTE)
             if (ids != null && i < ids.size) b.id = ids[i]
             b.setOnClickListener { pick(i) }
-            seg.addView(b)
+            // Equal thirds (or halves): sized to their own words, the segments came out three different widths and the
+            // row read as ragged rather than as one control (owner, 11 Dec). The label on the left keeps its weight, so
+            // the toggle is the same width on every row regardless of which option is longest.
+            b.gravity = Gravity.CENTER
+            seg.addView(b, LinearLayout.LayoutParams(0, -2, 1f))
         }
         row.addView(seg)
         c.addView(row)

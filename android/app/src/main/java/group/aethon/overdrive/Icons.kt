@@ -39,19 +39,29 @@ class IconView(ctx: Context, private val kind: String) : View(ctx) {
                 c.drawPath(path, p)
             }
             "ctl" -> {
-                c.drawLine(4f, 6f, 13f, 6f, p); c.drawLine(19f, 6f, 21f, 6f, p); c.drawCircle(16f, 6f, 2.2f, p)
-                c.drawLine(4f, 12f, 7f, 12f, p); c.drawLine(13f, 12f, 21f, 12f, p); c.drawCircle(10f, 12f, 2.2f, p)
-                c.drawLine(4f, 18f, 13f, 18f, p); c.drawLine(19f, 18f, 21f, 18f, p); c.drawCircle(16f, 18f, 2.2f, p)
+                // Four bars of different heights, not three sliders with knobs. At 22dp the sliders were a row of thin
+                // lines with dots, which is the same mass and the same silhouette as the two rectangles next to it, and
+                // the owner could not tell the five tabs apart without reading the words under them (11 Dec). Bars are
+                // a blocky, unmistakable outline: nothing else in the row has a stepped edge.
+                val heights = floatArrayOf(8f, 15f, 10f, 17f)
+                var x = 5.5f
+                for (h in heights) { c.drawLine(x, 20f, x, 20f - h, p); x += 4.4f }
             }
             "fps" -> {
                 c.drawRoundRect(3f, 4f, 21f, 16f, 2f, 2f, p)
                 c.drawRoundRect(10f, 12f, 21f, 20f, 2f, 2f, p)
             }
             "prof" -> {
-                // A stack of two cards, not three lines: three lines next to Control's three sliders read as the same
-                // icon twice, which the owner saw at a glance on 9 Dec. A set of profiles is a set of cards.
-                c.drawRoundRect(4f, 4f, 17f, 14f, 2f, 2f, p)
-                c.drawRoundRect(8f, 9f, 21f, 20f, 2f, 2f, p)
+                // A person, not two stacked cards. Two cards was chosen on 9 Dec to stop it reading as Control's three
+                // lines, but it then read as the FPS Overlay's two rectangles instead - the same mass, the same rounded
+                // corners, the same size. A head and shoulders is the only silhouette in the row that is neither a
+                // rectangle nor a bar, so it is the one that cannot be confused with its neighbours at 20 pixels.
+                c.drawCircle(12f, 8.4f, 3.5f, p)
+                val body = Path()
+                body.moveTo(5.2f, 20f)
+                body.cubicTo(5.2f, 15.4f, 8.6f, 13.5f, 12f, 13.5f)
+                body.cubicTo(15.4f, 13.5f, 18.8f, 15.4f, 18.8f, 20f)
+                c.drawPath(body, p)
             }
             "bench" -> {
                 c.drawLine(4f, 20f, 20f, 20f, p)
