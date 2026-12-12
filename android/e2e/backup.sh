@@ -84,7 +84,19 @@ adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
 # A launch that crashed leaves the launcher in front and no ids at all, which reads as "no Settings destination". Say
 # which it was, because the two have nothing in common and the first run of this test confused them.
 if adb shell pidof $PKG >/dev/null 2>&1; then :; else adb logcat -d -s AndroidRuntime:E > $OUT/backup-crash.txt 2>&1; fail "the app is not running after launch, so this is a crash and not a missing button"; fi
-tap_id tab_set || tap_id tab_set || fail "there is no Settings destination to open"
+# With the chips look the destinations are a horizontally scrolling strip, and Settings is the last of eight, so it is
+# off the right edge and uiautomator does not report a node that is not on screen. Swipe the strip until it appears,
+# using the first chip's own y so this does not depend on a guessed coordinate.
+found=""
+for i in 1 2 3 4 5; do
+  dump
+  if [ -n "$(node_of tab_set | sed -n '2p')" ]; then found=1; break; fi
+  y=$(node_of tab_mon | sed -n '2p' | python3 -c "import re,sys;b=list(map(int,re.findall(r'[0-9]+',sys.stdin.read())));print((b[1]+b[3])//2 if len(b)==4 else 300)")
+  adb shell input swipe 950 $y 150 $y 250
+  sleep 1
+done
+[ -n "$found" ] || fail "there is no Settings destination on screen, even after scrolling the destination strip"
+tap_id tab_set || fail "Settings is on screen but could not be tapped"
 sleep 2
 adb exec-out screencap -p > $OUT/backup-settings.png
 tap_id set_backup_save || fail "Settings has no 'save my settings' row"
