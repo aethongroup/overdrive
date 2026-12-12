@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification's small icon: REDLINE's two chevrons as one monochrome silhouette.
+     Android draws a small icon as a mask - it keeps the alpha and throws the colour away, so the shade shows a white
+     shape on the system's own background in both themes. That is why this file is solid white and has no gradient: any
+     colour here would be discarded, and any thin stroke would disappear at 24dp.
+     It replaces android.R.drawable.ic_menu_info_details, a platform drawable that put a stock information bubble in
+     the shade of a product whose whole point is a live readout. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,9.6 L12,2.4 L21,9.6 L21,13.1 L12,5.9 L3,13.1 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,16.2 L12,9 L21,16.2 L21,19.7 L12,12.5 L3,19.7 Z" />
+</vector>

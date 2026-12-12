@@ -66,7 +66,10 @@ class OverlayService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(NotificationChannel("od", tr("REDLINE overlay"), NotificationManager.IMPORTANCE_MIN))
         return Notification.Builder(this, "od").setContentTitle(tr("REDLINE overlay is on")).setContentText(tr("Open the app to turn it off"))
-            .setSmallIcon(android.R.drawable.ic_menu_info_details)
+            // Our own mark, not a platform drawable. Android keeps only the alpha of a small icon and paints it in the
+            // system's colour, so what the shade shows is the silhouette in drawable/ic_stat_redline.xml; passing
+            // android.R.drawable put a stock information bubble there instead of REDLINE's chevrons.
+            .setSmallIcon(R.drawable.ic_stat_redline)
             .addAction(Notification.Action.Builder(null, tr("Turn off"), android.app.PendingIntent.getService(this, 0,
                 Intent(this, OverlayService::class.java).setAction("STOP"), android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build()
     }
