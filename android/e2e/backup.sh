@@ -62,7 +62,7 @@ cat > /tmp/od-prefs-before.xml <<'X'
 <map>
     <string name="lang">ar</string>
     <string name="theme">dark</string>
-    <int name="look" value="2" />
+    <int name="look" value="1" />
     <string name="dash">cards</string>
     <string name="styleName">Minimal</string>
     <int name="interval" value="2000" />
@@ -84,19 +84,11 @@ adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
 # A launch that crashed leaves the launcher in front and no ids at all, which reads as "no Settings destination". Say
 # which it was, because the two have nothing in common and the first run of this test confused them.
 if adb shell pidof $PKG >/dev/null 2>&1; then :; else adb logcat -d -s AndroidRuntime:E > $OUT/backup-crash.txt 2>&1; fail "the app is not running after launch, so this is a crash and not a missing button"; fi
-# With the chips look the destinations are a horizontally scrolling strip, and Settings is the last of eight, so it is
-# off the right edge and uiautomator does not report a node that is not on screen. Swipe the strip until it appears,
-# using the first chip's own y so this does not depend on a guessed coordinate.
-found=""
-for i in 1 2 3 4 5; do
-  dump
-  if [ -n "$(node_of tab_set | sed -n '2p')" ]; then found=1; break; fi
-  y=$(node_of tab_mon | sed -n '2p' | python3 -c "import re,sys;b=list(map(int,re.findall(r'[0-9]+',sys.stdin.read())));print((b[1]+b[3])//2 if len(b)==4 else 300)")
-  adb shell input swipe 950 $y 150 $y 250
-  sleep 1
-done
-[ -n "$found" ] || fail "there is no Settings destination on screen, even after scrolling the destination strip"
-tap_id tab_set || fail "Settings is on screen but could not be tapped"
+# The bottom bar, because it shows every destination at once. The chips look puts Settings at the end of a strip that
+# scrolls sideways, and on a 1080-wide phone in Arabic it starts off the edge: two runs failed at "no Settings
+# destination" for that reason, and the app was right both times. The look is still carried by the file and still
+# asserted below; what changes here is only how the test gets to Settings.
+tap_id tab_set || fail "there is no Settings destination to open"
 sleep 2
 adb exec-out screencap -p > $OUT/backup-settings.png
 tap_id set_backup_save || fail "Settings has no 'save my settings' row"
@@ -139,7 +131,7 @@ sleep 2
 tap_text "Open" || tap_text "OPEN" || say "no Open button appeared, the file tap may have been enough"
 sleep 6
 AFTER=$(prefs)
-for want in 'name="lang">ar' 'name="theme">dark' 'name="look">2' 'name="dash">cards' 'name="styleName">Minimal' 'name="interval" value="2000"' 'name="ox" value="120' 'name="oy" value="260' 'Night'; do
+for want in 'name="lang">ar' 'name="theme">dark' 'name="look" value="1"' 'name="dash">cards' 'name="styleName">Minimal' 'name="interval" value="2000"' 'name="ox" value="120' 'name="oy" value="260' 'Night'; do
   case "$AFTER" in *"$want"*) say "PASS restored: $want" ;; *) fail "the restore lost $want" ;; esac
 done
 say "PASS every saved choice came back after a full uninstall and reinstall"
