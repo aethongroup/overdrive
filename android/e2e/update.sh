@@ -105,8 +105,9 @@ for i in $(seq 1 10); do
   BOUNDS=$(node_of update_card | sed -n '2p')
   [ -n "$BOUNDS" ] && break
 done
-CARD=$(node_of update_card)
-TEXT=$(echo "$CARD" | sed -n '1p'); BOUNDS=$(echo "$CARD" | sed -n '2p')
+# The row carries the id and the sentence is its own view: a LinearLayout has no text, so reading the row's text
+# attribute answers with an empty string and every assertion built on it fails for a reason that is in the script.
+TEXT=$(node_of update_text | sed -n '1p'); BOUNDS=$(node_of update_card | sed -n '2p')
 adb exec-out screencap -p > $OUT/update-card.png
 if [ -z "$BOUNDS" ]; then
   adb logcat -d -s REDLINE:* > $OUT/update-logcat.txt 2>&1
