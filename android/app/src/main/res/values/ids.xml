@@ -23,4 +23,8 @@
     <item name="chip_theme" type="id" />
     <item name="seg_dash_cards" type="id" />
     <item name="seg_dash_list" type="id" />
+    <item name="update_card" type="id" />
+    <item name="update_text" type="id" />
+    <item name="update_download" type="id" />
+    <item name="update_later" type="id" />
 </resources>

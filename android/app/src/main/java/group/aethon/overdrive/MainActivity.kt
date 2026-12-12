@@ -472,6 +472,10 @@ class MainActivity : Activity() {
         // The shell: the header, one content area that swaps destinations, and the chrome the chosen look puts around
         // them. The destinations and their order come from Tabs.ORDER and nowhere else, so the phone and the desktop
         // cannot drift apart: test/tab-order.py fails the build when src/ui/index.html and Tabs.kt disagree.
+        // The check starts with the launch, not behind a Settings row: an update that a person has to go looking for is
+        // an update most people never take. It runs off the main thread and the line appears when the answer lands, so
+        // a slow or dead network delays nothing and shows nothing.
+        startUpdateCheck()
         val shell = buildChrome()
         if (look != 3) showTab("mon")
         // The one screen before the app, on top of the app itself so nothing of the app shows through it: the mark at
@@ -597,6 +601,10 @@ class MainActivity : Activity() {
     /** Which of the three looks the person chose. 1 = bottom bar, 2 = chips, 3 = list with a sheet. */
     private var look = 1
     private var chromeRoot: LinearLayout? = null
+    /** Where the update line goes when there is one. Empty and zero-height the rest of the time: an update that is
+     *  not there must not take a pixel from the app's own content. */
+    private var updateSlot: LinearLayout? = null
+    private var pendingRelease: Updater.Release? = null
     private var sheet: View? = null
     private var sheetBody: android.widget.FrameLayout? = null
     private var sheetTitle: TextView? = null
@@ -623,6 +631,10 @@ class MainActivity : Activity() {
         val root = LinearLayout(this); root.orientation = LinearLayout.VERTICAL
         root.setBackgroundColor(BG)
         root.addView(header())
+        // Directly under the brand row and above the destination's own fixed bar, so the app's first screen is the
+        // screen it always was, plus one 54dp line when there is something to say and nothing at all when there is not.
+        updateSlot = LinearLayout(this); updateSlot!!.orientation = LinearLayout.VERTICAL
+        root.addView(updateSlot, LinearLayout.LayoutParams(-1, -2))
         content = android.widget.FrameLayout(this)
         when (look) {
             2 -> { root.addView(chipStrip()); root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f)) }
@@ -833,6 +845,94 @@ class MainActivity : Activity() {
         build(root)
         val sc = ScrollView(this); sc.setBackgroundColor(BG); sc.addView(root)
         return sc
+    }
+
+    // ---- the update line --------------------------------------------------------------------------------------
+    /**
+     * One row, 54dp, and that is the whole of it.
+     *
+     * Three rules hold it in place. It is inside the app, because a background process and a notification are the two
+     * things this app does not do. It is measured in dp rather than wrapped around its content, because a row that
+     * grows with a translation pushes the four numbers off the first screen on exactly the languages nobody checks. And
+     * the sentence keeps its whole shape: the label shrinks to fit rather than truncating, since "Version 0.8.4..." is
+     * a version nobody can read.
+     */
+    private fun startUpdateCheck() {
+        Thread {
+            val r = try { Updater.check(this) } catch (e: Exception) { null }
+            if (r != null) h.post { showUpdate(r) }
+        }.start()
+    }
+
+    private fun showUpdate(r: Updater.Release) {
+        val slot = updateSlot ?: return
+        if (prefs().getString("updateSkipped", "") == r.version) return
+        pendingRelease = r
+        slot.removeAllViews()
+
+        val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
+        row.id = R.id.update_card
+        row.setPaddingRelative(dp(16), 0, dp(8), 0)
+        val bg = GradientDrawable(); bg.setColor(Th.card2)
+        val line = GradientDrawable(); line.setColor(Th.line)
+        val ld = LayerDrawable(arrayOf(bg, line))
+        ld.setLayerHeight(1, dp(1)); ld.setLayerGravity(1, Gravity.BOTTOM)
+        row.background = ld
+        // Touching the line anywhere that is not one of the two controls is "Later": a line that says something is
+        // available and does nothing when it is touched reads as broken, and the only other thing it could do is
+        // start an install the person did not ask for.
+        row.setOnClickListener { dismissUpdate(r) }
+
+        val label = TextView(this)
+        label.id = R.id.update_text
+        label.text = tr("Version %s is available").replace("%s", r.version)
+        mono(label, 12f, HOT)
+        label.maxLines = 1
+        // Shrinks to fit rather than truncating, from 13sp down to 10sp: the sentence stays whole in every one of the
+        // 97 languages instead of becoming an ellipsis in the long ones.
+        label.setAutoSizeTextTypeUniformWithConfiguration(10, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+        row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
+
+        val dl = TextView(this); dl.id = R.id.update_download
+        dl.text = tr("Download"); dl.textSize = 12f; dl.setTextColor(Th.onAccent)
+        dl.setPadding(dp(12), dp(6), dp(12), dp(6)); dl.isClickable = true
+        val dlg = GradientDrawable(); dlg.cornerRadius = dp(20).toFloat(); dlg.setColor(Th.orange)
+        dl.background = dlg
+        val dlp = LinearLayout.LayoutParams(-2, -2); dlp.setMarginStart(dp(8)); row.addView(dl, dlp)
+
+        val later = TextView(this); later.id = R.id.update_later
+        later.text = tr("Later"); later.textSize = 12f; later.setTextColor(MUTE)
+        later.setPadding(dp(10), dp(6), dp(10), dp(6)); later.isClickable = true
+        later.setOnClickListener { dismissUpdate(r) }
+        row.addView(later, LinearLayout.LayoutParams(-2, -2))
+
+        dl.setOnClickListener {
+            val rel = pendingRelease ?: return@setOnClickListener
+            if (!Updater.canInstall(this)) {
+                Updater.askToInstall(this)
+                Toast.makeText(this, tr("Allow installs from REDLINE, then tap Download again"), Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            dl.isEnabled = false; dl.text = "0%"
+            Thread {
+                try {
+                    Updater.download(this, rel) { p -> h.post { if (dl.isEnabled || p < 100) dl.text = "$p%" } }
+                    h.post { dl.text = tr("Installing"); Updater.install(this) }
+                } catch (e: Exception) {
+                    h.post {
+                        dl.isEnabled = true; dl.text = tr("Retry")
+                        label.text = tr("Update failed"); label.textSize = 12f
+                    }
+                }
+            }.start()
+        }
+
+        slot.addView(row, LinearLayout.LayoutParams(-1, dp(54)))
+    }
+
+    private fun dismissUpdate(r: Updater.Release) {
+        prefs().edit().putString("updateSkipped", r.version).apply()
+        updateSlot?.removeAllViews()
     }
 
     /**

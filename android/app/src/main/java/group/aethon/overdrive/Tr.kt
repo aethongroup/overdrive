@@ -169,6 +169,11 @@ object Tr {
         "thread" to "خيط معالجة",
         "threads" to "خيوط معالجة",
         "Some languages are machine-translated." to "بعض اللغات مترجمة آليًا.",
+        // The update line. "Download" is already in this table from the network card, which is the same word for the
+        // same act, so it is not repeated here.
+        "Version %s is available" to "الإصدار %s متاح", "Later" to "لاحقًا",
+        "Installing" to "جارٍ التثبيت", "Retry" to "إعادة المحاولة", "Update failed" to "فشل التحديث",
+        "Allow installs from REDLINE, then tap Download again" to "اسمح بالتثبيت من REDLINE ثم اضغط تنزيل مرة أخرى",
     
     )
 

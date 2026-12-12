@@ -5,7 +5,11 @@ android {
     defaultConfig {
         applicationId = "group.aethon.overdrive"
         minSdk = 26; targetSdk = 34
-        versionCode = 55; versionName = "0.8.42"
+        // Overridable from the command line so the upgrade test can build the next version from the same tree, on the
+        // same machine, and therefore with the same signature: -Pvc=56 -Pvn=0.8.43. Nothing else passes these, and a
+        // build with no flags is the version in the source.
+        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 55
+        versionName = (project.findProperty("vn") as String?) ?: "0.8.42"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {

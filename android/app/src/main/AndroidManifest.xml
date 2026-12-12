@@ -9,6 +9,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Two entries the updater cannot work without, and nothing else new. INTERNET is the one that matters: the app
+         now reads one URL, the fleet's release router, and it is a normal permission that grants no access to the
+         person's files, contacts or anything else on the phone. It used to be absent because nothing here spoke to
+         the network; an app that cannot reach a feed cannot update itself. REQUEST_INSTALL_PACKAGES lets this app
+         hand a verified APK to Android's own installer. The app never installs anything itself and never runs a
+         background process to look for one: the check happens at launch, in the app, and nowhere else. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
     <!-- Seeing which apps are installed is not a permission: a <queries> entry is the declaration Android 11 and up
          asks for, and this one names only the launcher intent, which is exactly the list the Games tab reads. No
@@ -36,6 +44,10 @@
              notification-access list so a row in the permissions screen could ask the user for access the app
              never used. Asking for that is wrong whether or not Play Protect notices, and it is also what
              blocks a browser install on his phone. Both the declaration and the row are gone. -->
+        <!-- The downloaded APK is in this app's private cache, where the installer cannot reach it. This publishes
+             exactly one file name over a content URI, with a read grant that lasts for the one install intent. -->
+        <provider android:name=".ApkProvider" android:authorities="group.aethon.overdrive.updates"
+            android:exported="false" android:grantUriPermissions="true"/>
         <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Floating on-screen system monitor drawn over other apps"/>
         </service>
