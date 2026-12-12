@@ -1,3 +1,26 @@
+## 0.8.42 - the app can update itself
+
+### Added
+- **REDLINE now tells you when there is a newer version, and installs it.** A single line appears under the app's name
+  at launch when the published version is newer than the one you are running: the version, Download, and Later. It is
+  54dp and it sits above the four numbers, so the app's own screen does not move. Touching the line is the same as
+  Later, and Later means it does not ask again for that version.
+- **The download is checked before anything is installed.** The app reads the published version from the release feed,
+  compares it with the one running, and hashes the file as it arrives. A file whose hash is not the one the feed named
+  is deleted and never reaches the installer. Android's own installer does the installing, as it does for any app.
+- **No background process, and no notification.** The check happens at launch, in the app. Nothing runs while the app
+  is closed and nothing appears in the notification shade.
+
+### Changed
+- **Two permissions are new, and both are the updater's.** Internet access, because the app now reads one URL - the
+  release feed - and nothing else; and the permission that lets an app hand an installer a file. Neither grants access
+  to anything on the phone.
+
+### Notes
+- This is the first release that can update itself. Getting from an older version to this one is the one step it
+  cannot do for you: if Android refuses to install over what you have, uninstall the old version first. That costs the
+  language and theme you chose, and nothing else.
+
 ## 0.8.41 - fewer permissions, the same signature, one fewer warning
 
 ### Added
