@@ -65,3 +65,16 @@ val captureIds by tasks.registering(Exec::class) {
 }
 tasks.named("preBuild") { dependsOn(captureIds) }
 tasks.named("check") { dependsOn(captureIds) }
+
+// The other half of the update test: what exists for it must not reach a build a person installs. A cleartext allowance
+// in a release build would let the update download be rewritten in transit, and a feed address read from a preference
+// lets anything that can write that preference choose where an APK comes from. A text search, so it answers in a second
+// and it runs before every build rather than in a workflow somebody has to remember to edit.
+val noDebugLeaks by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Fail when the debug-only cleartext allowance or the update feed preference escapes into a real build"
+    workingDir = rootProject.projectDir.parentFile
+    commandLine("python3", "test/no-debug-leaks.py")
+}
+tasks.named("preBuild") { dependsOn(noDebugLeaks) }
+tasks.named("check") { dependsOn(noDebugLeaks) }
