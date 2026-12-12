@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import android.provider.Settings
+import android.util.Log
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
@@ -80,6 +81,8 @@ object Updater {
                 if (code != 200) return null
                 return c.inputStream.bufferedReader().use { it.readText() }
             } catch (e: Exception) {
+                // Said out loud, because the alternative is a card that never appears and no reason anywhere for it.
+                Log.w("REDLINE", "update: could not read " + at + ": " + e)
                 return null
             } finally {
                 c?.disconnect()
@@ -90,7 +93,7 @@ object Updater {
 
     /** The published version if it is newer than the one running, otherwise null. Never throws. */
     fun check(ctx: Context): Release? {
-        val body = get(feed(ctx)) ?: return null
+        val body = get(feed(ctx)) ?: return null.also { Log.w("REDLINE", "update: no answer from " + feed(ctx)) }
         val o = try { JSONObject(body) } catch (e: Exception) { return null }
         val v = o.optString("version")
         val url = o.optString("url")

@@ -97,11 +97,22 @@ tap_id(){ dump; local out; out=$(node_of "$1")
   adb shell input tap $x $y; }
 
 adb shell am start -n $PKG/.MainActivity >/dev/null
-sleep 6
-dump
+# The check is a network read that starts at launch, so the line arrives when the answer does. Waiting a fixed six
+# seconds and calling it a failure would report a slow emulator as a broken updater; twenty seconds is longer than the
+# app's own timeout, so a line that has not arrived by then is not arriving.
+for i in $(seq 1 10); do
+  sleep 2; dump
+  BOUNDS=$(node_of update_card | sed -n '2p')
+  [ -n "$BOUNDS" ] && break
+done
 CARD=$(node_of update_card)
 TEXT=$(echo "$CARD" | sed -n '1p'); BOUNDS=$(echo "$CARD" | sed -n '2p')
-[ -n "$BOUNDS" ] || fail "the app did not offer the update: there is no update line on screen after a launch with a newer version published"
+adb exec-out screencap -p > $OUT/update-card.png
+if [ -z "$BOUNDS" ]; then
+  adb logcat -d -s REDLINE:* > $OUT/update-logcat.txt 2>&1
+  say "the app said: $(grep -i 'update:' $OUT/update-logcat.txt | tail -3)"
+  fail "the app did not offer the update: there is no update line on screen after a launch with a newer version published"
+fi
 say "PASS the older build put an update line on screen at launch: $BOUNDS"
 say "     the line says: $TEXT"
 case "$TEXT" in *"$NEWV"*) say "PASS the line names the published version $NEWV" ;;
@@ -115,7 +126,6 @@ HDP=$(python3 -c "print(round($HPX*160/$DENS,1))")
 say "the update line is ${HPX}px at density $DENS, which is ${HDP}dp"
 python3 -c "import sys;sys.exit(0 if abs($HDP-54)<=1 else 1)" || fail "the update line is ${HDP}dp, not the 54dp the brief fixes"
 say "PASS the update line measures 54dp"
-adb exec-out screencap -p > $OUT/update-card.png
 
 # ---- it takes it ---------------------------------------------------------------------------------------------
 say "tapping Download"

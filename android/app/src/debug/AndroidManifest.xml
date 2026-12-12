@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only.
+     The update test serves its feed from the machine the emulator runs on, over plain http at 10.0.2.2, and Android has
+     refused cleartext from API 28 on. This file is merged into debug builds and nothing else: a release build that
+     allowed cleartext would allow the update download itself to be rewritten in transit, which is the one thing the
+     sha256 check exists to catch. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true" />
+</manifest>
