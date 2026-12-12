@@ -11,7 +11,13 @@ android {
         versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 55
         versionName = (project.findProperty("vn") as String?) ?: "0.8.42"
     }
-    val ksPath = System.getenv("KEYSTORE_PATH")
+    // The release lane in the public repository names these KEYSTORE_FILE, KEYSTORE_PASSWORD and KEY_ALIAS; this
+    // repository's own build.yml names the path KEYSTORE_PATH and hard-codes the alias. Both are read here, because the
+    // failure when one name does not match is silent: a null path does not fail the build, it falls back to the debug
+    // key and produces an APK that looks like a release and cannot install over anything. The alias defaults to the
+    // old key's alias for the same reason.
+    val ksPath = System.getenv("KEYSTORE_FILE") ?: System.getenv("KEYSTORE_PATH")
+    val ksAlias = System.getenv("KEY_ALIAS") ?: "overdrive"
     signingConfigs {
         if (ksPath != null) create("rel") {
             storeFile = file(ksPath); storePassword = System.getenv("KEYSTORE_PASSWORD")
@@ -21,7 +27,7 @@ android {
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true
-            keyAlias = "overdrive"; keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = ksAlias; keyPassword = System.getenv("KEYSTORE_PASSWORD")
         }
     }
     buildTypes {
