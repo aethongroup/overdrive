@@ -118,7 +118,14 @@ function trace(stage) {
     const f = path.join(d, 'startup.log');
     try { if (fs.statSync(f).size > 65536) fs.writeFileSync(f, ''); } catch { /* no file yet */ }
     fs.mkdirSync(d, { recursive: true });
-    fs.appendFileSync(f, `${new Date().toISOString()} ${stage} ${app.isPackaged ? 'packaged' : 'dev'}\n`);
+    const line = `${new Date().toISOString()} ${stage} ${app.isPackaged ? 'packaged' : 'dev'}`;
+    fs.appendFileSync(f, line + '\n');
+    // The same line, carrying what the app IS, into the file every product's update path writes. A build
+    // that cannot say its version in a file cannot be proved updated, and on 2026-12-12 REDLINE's
+    // self-update proof measured 0.8.39 exactly and then had nothing to read. Kept small the same way.
+    const u = path.join(d, 'update.log');
+    try { if (fs.statSync(u).size > 65536) fs.writeFileSync(u, ''); } catch { /* no file yet */ }
+    fs.appendFileSync(u, `${line} REDLINE ${app.getVersion()} build ${process.env.BUILD_ID || 'unlabelled'} on ${process.platform}-${process.arch}\n`);
   } catch { /* a read-only profile must never stop the app from starting */ }
 }
 const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
