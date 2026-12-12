@@ -185,6 +185,22 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - run: cp android/app/build/outputs/apk/release/*.apk REDLINE-android.apk
+      # On v0.8.41 this job built an APK whose manifest said 0.8.40, because the Android version is declared in
+      # build.gradle.kts and was not moved with the tag: the release then published the previous version's bytes
+      # unchanged, and the asset's own name and checksum looked correct. The version a release carries is read
+      # out of the artifact here and compared with the tag, so that cannot happen again silently.
+      - name: The APK says the version this release is
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          set -euo pipefail
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          GOT=$("$BT/aapt2" dump badging REDLINE-android.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          WANT="${GITHUB_REF_NAME#v}"
+          echo "the APK carries versionName '$GOT'; this release is '$WANT'"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::the APK says '$GOT' and the tag says '$WANT'. The Android version is declared in android/app/build.gradle.kts as well as in package.json; move both, or the release publishes the previous version's bytes with a new name on it."
+            exit 1
+          fi
       # AGP 8.5 signed with v2 and v3 and left v1 off even with enableV1Signing = true (measured in run 48039639797:
       # "Verified using v1 scheme (JAR signing): false"). Signing here states exactly which schemes are wanted, with
       # the same key and alias, and the step below proves all three out of the finished file.
