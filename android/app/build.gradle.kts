@@ -21,9 +21,11 @@ android {
     signingConfigs {
         if (ksPath != null) create("rel") {
             storeFile = file(ksPath); storePassword = System.getenv("KEYSTORE_PASSWORD")
-            // All three schemes, deliberately: v2 alone leaves older verifiers and some OEM installers reading the
-            // signature less cleanly, and a v1 signature costs nothing on a minSdk 26 app. The certificate itself is
-            // unchanged: a new key would break updates for everyone already installed.
+            // v2 and v3, which is what the artefacts actually carry. This asked for v1 as well until 12 Dec, on the
+            // reasoning that an older verifier might read the signature more cleanly; apksigner shows v1 absent from
+            // every build this file has produced, because the signing tool does not apply the JAR scheme for a
+            // minSdk >= 24 app. The setting stays - it costs nothing and would matter if minSdk ever went down - but
+            // the comment now says what the files contain rather than what the line hopes for.
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true

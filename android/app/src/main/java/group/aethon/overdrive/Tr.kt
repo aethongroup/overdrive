@@ -174,6 +174,15 @@ object Tr {
         "Version %s is available" to "الإصدار %s متاح", "Later" to "لاحقًا",
         "Installing" to "جارٍ التثبيت", "Retry" to "إعادة المحاولة", "Update failed" to "فشل التحديث",
         "Allow installs from REDLINE, then tap Download again" to "اسمح بالتثبيت من REDLINE ثم اضغط تنزيل مرة أخرى",
+        // The settings file, which exists so an uninstall does not cost the person everything they chose.
+        "Your settings" to "إعداداتك", "Save my settings" to "احفظ إعداداتي",
+        "Save your settings to a file" to "احفظ إعداداتك في ملف",
+        "Restore my settings" to "استعد إعداداتي", "Restore your settings from a file" to "استعد إعداداتك من ملف",
+        "Permissions are not part of the file. Android asks for them again after a reinstall." to "الأذونات ليست جزءًا من الملف. سيطلبها Android مرة أخرى بعد إعادة التثبيت.",
+        "Settings saved" to "تم حفظ الإعدادات", "Settings restored" to "تم استعادة الإعدادات",
+        "Nothing was saved" to "لم يُحفظ شيء", "Nothing was restored" to "لم يُستعد شيء",
+        "The settings could not be saved" to "تعذّر حفظ الإعدادات",
+        "That file is not a REDLINE settings file" to "هذا الملف ليس ملف إعدادات REDLINE",
     
     )
 

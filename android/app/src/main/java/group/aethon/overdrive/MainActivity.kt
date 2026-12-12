@@ -410,6 +410,41 @@ class MainActivity : Activity() {
     override fun onActivityResult(req: Int, code: Int, data: Intent?) {
         super.onActivityResult(req, code, data)
         if (req == 301 || req == 303) { refreshPerms(); if (chainWaiting && chainKind == Perms.Prompt.SCREEN) chainAdvance() }
+        // The settings file. Android's own picker chooses the place, so the app needs no storage permission and the
+        // person keeps the file: in their Downloads, their Drive, wherever they would keep anything else.
+        if (req == REQ_SAVE && code == RESULT_OK) {
+            val uri = data?.data ?: run { toast(tr("Nothing was saved")); return }
+            try {
+                contentResolver.openOutputStream(uri)?.use { it.write(Backup.dump(this).toByteArray()) }
+                toast(tr("Settings saved"))
+            } catch (e: Exception) { toast(tr("The settings could not be saved")) }
+            return
+        }
+        if (req == REQ_OPEN && code == RESULT_OK) {
+            val uri = data?.data ?: run { toast(tr("Nothing was restored")); return }
+            try {
+                val text = contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+                val n = Backup.restore(this, text)
+                toast(tr("Settings restored") + " · " + n)
+                // The screen was built from the values that were just replaced: language, layout direction and theme
+                // are all read before anything is drawn, so the app restarts rather than repainting half of itself in
+                // one language and half in another.
+                val again = Intent(this, MainActivity::class.java)
+                again.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                startActivity(again); finish()
+            } catch (e: Exception) { toast(tr("That file is not a REDLINE settings file")) }
+            return
+        }
+    }
+
+    /** A row that opens a file picker: a label, one line saying what it does, and nothing else. */
+    private fun settingsAction(id: Int, label: String, sub: String, f: () -> Unit): View {
+        val row = LinearLayout(this); row.orientation = LinearLayout.VERTICAL
+        row.setPadding(0, dp(12), 0, dp(12)); row.isClickable = true; row.id = id
+        val t = TextView(this); t.text = tr(label); mono(t, 13f, HOT, true); row.addView(t)
+        val u = TextView(this); u.text = tr(sub); mono(u, 11f, MUTE); u.setPadding(0, dp(3), 0, 0); row.addView(u)
+        row.setOnClickListener { f() }
+        return row
     }
 
     private fun permButton(key: String, f: () -> Unit): Button {
@@ -604,6 +639,9 @@ class MainActivity : Activity() {
     /** Where the update line goes when there is one. Empty and zero-height the rest of the time: an update that is
      *  not there must not take a pixel from the app's own content. */
     private var updateSlot: LinearLayout? = null
+    /** The two file-picker requests: saving the person's settings, and restoring them. */
+    private val REQ_SAVE = 1001
+    private val REQ_OPEN = 1002
     private var pendingRelease: Updater.Release? = null
     private var sheet: View? = null
     private var sheetBody: android.widget.FrameLayout? = null
@@ -1159,6 +1197,27 @@ class MainActivity : Activity() {
             lr.addView(lt, LinearLayout.LayoutParams(0, -2, 1f))
             lr.addView(chip(tr("Change")) { pickLanguage() })
             lang.addView(lr)
+            // The settings file. It exists for one moment: a release signed with a new key cannot install over the old
+            // one, so taking it means uninstalling first, and an uninstall takes every preference with it. Without a
+            // way to carry them across, "there is a new version" is a punishment rather than a choice.
+            val keep = panel(); title(keep, "Your settings"); root.addView(keep)
+            keep.addView(settingsAction(R.id.set_backup_save, "Save my settings", "Save your settings to a file") {
+                val i = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE); i.type = "application/json"
+                i.putExtra(Intent.EXTRA_TITLE, Backup.FILE)
+                @Suppress("DEPRECATION") startActivityForResult(i, REQ_SAVE)
+            })
+            keep.addView(settingsAction(R.id.set_backup_restore, "Restore my settings", "Restore your settings from a file") {
+                val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE); i.type = "*/*"
+                @Suppress("DEPRECATION") startActivityForResult(i, REQ_OPEN)
+            })
+            // Said here rather than discovered after the restore: the file holds settings, not permissions. Android
+            // ties a grant to the installed package, so a reinstall asks for them again.
+            val keepNote = TextView(this)
+            keepNote.text = tr("Permissions are not part of the file. Android asks for them again after a reinstall.")
+            mono(keepNote, 11f, MUTE); keepNote.setPadding(0, dp(8), 0, 0); keep.addView(keepNote)
+
             // The three the bottom bar has no room for. Same order as Tabs.ORDER, so the two apps still agree.
             val tools = panel(); title(tools, "Tools"); root.addView(tools)
             for (id in listOf("bench", "games", "perms")) {

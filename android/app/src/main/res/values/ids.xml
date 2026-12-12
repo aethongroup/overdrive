@@ -27,4 +27,6 @@
     <item name="update_text" type="id" />
     <item name="update_download" type="id" />
     <item name="update_later" type="id" />
+    <item name="set_backup_save" type="id" />
+    <item name="set_backup_restore" type="id" />
 </resources>
