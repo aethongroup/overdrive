@@ -62,7 +62,7 @@ cat > /tmp/od-prefs-before.xml <<'X'
 <map>
     <string name="lang">ar</string>
     <string name="theme">dark</string>
-    <string name="look">2</string>
+    <int name="look" value="2" />
     <string name="dash">cards</string>
     <string name="styleName">Minimal</string>
     <int name="interval" value="2000" />
@@ -80,8 +80,11 @@ case "$BEFORE" in *'name="styleName">Minimal'*) say "PASS the phone holds a know
   *) fail "the choices did not take, so there is nothing to carry and this test would prove nothing" ;; esac
 
 # ---- save them through the picker --------------------------------------------------------------------------
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
-tap_id tab_set || fail "there is no Settings destination to open"
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6
+# A launch that crashed leaves the launcher in front and no ids at all, which reads as "no Settings destination". Say
+# which it was, because the two have nothing in common and the first run of this test confused them.
+if adb shell pidof $PKG >/dev/null 2>&1; then :; else adb logcat -d -s AndroidRuntime:E > $OUT/backup-crash.txt 2>&1; fail "the app is not running after launch, so this is a crash and not a missing button"; fi
+tap_id tab_set || tap_id tab_set || fail "there is no Settings destination to open"
 sleep 2
 adb exec-out screencap -p > $OUT/backup-settings.png
 tap_id set_backup_save || fail "Settings has no 'save my settings' row"
