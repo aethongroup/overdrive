@@ -1,0 +1,289 @@
+/* ============================================================================
+   REDLINE — "Gauge field, neon ember" (his pick: mix of look 3 and look 20)
+   One stylesheet. No markup change, no behaviour change, no new elements.
+
+   Apply: in src/ui/index.html add one line after <link rel="stylesheet" href="od.css">
+       <link rel="stylesheet" href="redline-mix.css">
+   Everything below overrides od.css; nothing here is read by app.js.
+
+   The rules it is built to:
+   - Structure from look 3 (Gauge): three instruments across the top, one readout
+     strip below, no boxes, no accent bars, air and hairlines instead of panels.
+   - Colour from look 20 (Neon), calmed: a violet-black field, one ember accent.
+     Chroma is low everywhere except the control that is being worked.
+   - "Colours very quiet, not too obvious": nothing here glows, nothing is fully
+     saturated except a pressed/active control.
+   - The working control carries the accent. Everything else stays in its
+     surface's family: nav.on, the primary button, focus, checkbox, slider thumb.
+     Data is never coloured to impress - traces and bars sit in the surface family.
+   ============================================================================ */
+
+:root{
+  /* field: violet-black, almost no chroma */
+  --bg:#0c0b11;
+  --bg2:#0a0910;
+  --card:rgba(255,255,255,.030);
+  --card2:rgba(255,255,255,.045);
+  --line:rgba(196,184,255,.105);
+  --line-soft:rgba(196,184,255,.065);
+  --tx:#ecebf4;
+  --mute:#928ca6;
+  --mute2:#6f6a80;
+
+  /* data family: the same violet, desaturated, so traces read as part of the field */
+  --ac:#a79ce0;
+  --ok:#9fb8a6;
+  --warn:#d8b98f;
+  --bad:#e08d8d;
+
+  /* the accent: only controls wear it */
+  --a:#9d8bff;
+  --b:#ff9a6b;
+  --a-fill:#7b5cf0;
+  --a-ink:#0d0a16;
+}
+
+/* ---------- the field ---------------------------------------------------- */
+html,body{background:var(--bg)!important}
+body{
+  font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",sans-serif!important;
+  color:var(--tx);
+  padding-bottom:28px;
+}
+/* one very quiet wash instead of the orange/red glows: enough that glass has something to blur */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(820px 520px at 14% -10%,rgba(139,116,255,.10),transparent 62%),
+    radial-gradient(760px 560px at 92% 110%,rgba(255,138,92,.055),transparent 62%),
+    linear-gradient(var(--bg2),var(--bg) 42%,var(--bg2))!important;
+}
+
+/* ---------- titlebar and tabs -------------------------------------------- */
+.tb{
+  background:rgba(12,11,17,.86)!important;
+  backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);
+  border-bottom:1px solid var(--line-soft)!important;
+  box-shadow:none!important;
+  padding:12px 18px!important;
+  gap:14px;
+}
+.brand{font-size:17px!important;letter-spacing:.26em!important;font-weight:600!important;text-transform:uppercase}
+.brand b{color:var(--tx)!important;background:none!important;-webkit-text-fill-color:var(--tx)!important;font-weight:600!important}
+.brand small{color:var(--mute2)!important;letter-spacing:.32em!important;font-weight:500!important}
+
+nav{gap:2px!important}
+nav button{
+  color:var(--mute)!important;
+  background:none!important;
+  border:0!important;
+  border-bottom:1px solid transparent!important;
+  border-radius:0!important;
+  text-transform:none!important;
+  letter-spacing:.02em!important;
+  font:500 12.5px/1 system-ui,"Segoe UI",Roboto,sans-serif!important;
+  padding:9px 13px!important;
+  backdrop-filter:none!important;
+  transition:color .15s ease,border-color .15s ease;
+}
+nav button:hover{color:var(--tx)!important}
+/* the active tab is the working control: it is the one place the accent appears in the chrome */
+nav button.on{
+  color:var(--a)!important;
+  background:none!important;
+  border-bottom:1px solid var(--a)!important;
+  box-shadow:none!important;
+}
+.wcdots button{width:10px!important;height:10px!important;border:0!important;opacity:.55}
+.wcdots button:hover{opacity:.9}
+#wcClose{background:#c96a6a!important}#wcMin{background:#c9a86a!important}#wcMax{background:#6aa87a!important}
+
+/* ---------- the screen --------------------------------------------------- */
+main{max-width:1180px!important;padding:30px 26px 40px!important;margin:0 auto!important}
+
+/* Gauge structure: three instruments on one line, the readout strip under them.
+   No borders, no left accent bar - the shape comes from spacing and hairlines. */
+#mon.tab.on{display:flex!important;flex-direction:column;min-height:calc(100vh - 132px)}
+#mon .grid{
+  grid-template-columns:repeat(3,1fr)!important;
+  grid-template-rows:1fr auto!important;
+  gap:0!important;
+  align-items:start;
+  align-content:space-between;
+  flex:1;
+  min-height:calc(100vh - 132px);
+}
+#mon .grid > .card{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  padding:6px 26px 26px!important;
+  text-align:center;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+#mon .grid > .card + .card{border-left:1px solid var(--line-soft)!important}
+/* the fourth card is the readout strip: full width, sitting under the instruments */
+#mon .grid > .card:nth-child(4){
+  grid-column:1 / -1;
+  border-left:0!important;
+  border-top:1px solid var(--line-soft)!important;
+  align-self:end;
+  margin-top:0;
+  padding:22px 26px 6px!important;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0 28px;
+  text-align:left;
+}
+#mon .grid > .card:nth-child(4) h3{grid-column:1 / -1}
+#mon .grid > .card:nth-child(4) .row{border-bottom:0!important;padding:4px 0}
+#mon .grid > .card:nth-child(4) .msg{grid-column:1 / -1;margin-top:12px}
+
+/* labels and numbers */
+.card h3{
+  color:var(--mute)!important;
+  font:500 9.5px/1 system-ui,"Segoe UI",Roboto,sans-serif!important;
+  letter-spacing:.24em!important;
+  text-transform:uppercase;
+  margin:0 0 14px!important;
+}
+.card h3::before{content:""!important}
+#mon .grid > .card h3{text-align:center}
+#mon .grid > .card:nth-child(4) h3{text-align:left;margin-bottom:10px!important}
+
+.big{
+  font:300 76px/1 system-ui,"Segoe UI",Roboto,sans-serif!important;
+  letter-spacing:-.035em!important;
+  color:var(--tx)!important;
+  font-variant-numeric:tabular-nums;
+}
+#mon .grid > .card:nth-child(4) .big{font-size:26px!important;font-weight:400!important}
+
+.sub{color:var(--mute)!important;font-size:11.5px!important;letter-spacing:.01em;margin-top:10px!important}
+
+/* the load cue: a hairline, not a segmented industrial bar */
+.bar{
+  height:2px!important;
+  background:var(--line-soft)!important;
+  border-radius:2px!important;
+  margin:16px auto!important;
+  max-width:210px;
+  -webkit-mask:none!important;mask:none!important;
+  overflow:hidden;
+}
+.bar i{background:var(--ac)!important;opacity:.75;border-radius:2px}
+#mon .grid > .card:nth-child(4) .bar{display:none}
+
+canvas{opacity:.55;height:52px!important;margin-top:6px!important;filter:saturate(.85)}
+
+/* rows: a quiet two-column ledger */
+.row{
+  border-bottom:1px solid var(--line-soft)!important;
+  padding:7px 0!important;
+  font-size:12px;
+  color:var(--mute);
+  align-items:baseline;
+}
+.row span:last-child{color:var(--tx);font-variant-numeric:tabular-nums}
+.row .na,.na{color:var(--mute2)!important}
+.msg{color:var(--mute2)!important;font-size:11px!important;letter-spacing:.01em}
+
+/* ---------- controls: the only place the accent lives --------------------- */
+button.act{
+  background:var(--a-fill)!important;
+  color:#f6f4ff!important;
+  border:0!important;
+  border-radius:8px!important;
+  padding:9px 16px!important;
+  font:600 12px/1 system-ui,"Segoe UI",Roboto,sans-serif!important;
+  letter-spacing:.02em!important;
+  text-transform:none!important;
+  box-shadow:none!important;
+}
+button.act:hover{background:#8b6dff!important}
+button.ghost{
+  background:rgba(255,255,255,.045)!important;
+  color:var(--tx)!important;
+  border:1px solid var(--line)!important;
+  border-radius:8px!important;
+  padding:8px 14px!important;
+  font:500 12px/1 system-ui,"Segoe UI",Roboto,sans-serif!important;
+  letter-spacing:.02em!important;
+  text-transform:none!important;
+  backdrop-filter:none!important;
+}
+button.ghost:hover{background:rgba(255,255,255,.08)!important;color:var(--tx)!important;border-color:var(--a)!important}
+
+input,select{
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid var(--line)!important;
+  border-radius:7px!important;
+  color:var(--tx)!important;
+  font-family:system-ui,"Segoe UI",Roboto,sans-serif!important;
+  padding:7px 10px!important;
+  backdrop-filter:none!important;
+}
+input:focus,select:focus{outline:1px solid var(--a)!important;outline-offset:1px;border-color:var(--a)!important}
+:focus-visible{outline:1px solid var(--a)!important;outline-offset:2px}
+input[type=range],input[type=checkbox]{accent-color:var(--a)!important}
+input[type=range]{height:16px}
+label{color:var(--mute);font-size:12px}
+
+/* ---------- the other tabs: same calm, same family ----------------------- */
+.card{
+  background:var(--card)!important;
+  border:1px solid var(--line-soft)!important;
+  border-left:1px solid var(--line-soft)!important;
+  border-radius:12px!important;
+  padding:18px 20px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.card + .card{margin-top:14px}
+.card p{color:var(--mute);font-size:12px;line-height:1.6}
+.card b,.card strong{color:var(--tx);font-weight:600}
+
+.pc,.tc,.tg > *{
+  background:rgba(255,255,255,.025)!important;
+  border:1px solid var(--line-soft)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.pc:hover{border-color:var(--line)!important}
+.tc.on{border-color:var(--a)!important}
+.tc h4{color:var(--mute)!important;letter-spacing:.18em!important;font-weight:500!important}
+.pv{background:rgba(0,0,0,.25)!important}
+
+hr{border-color:var(--line-soft)!important}
+.glist .it{border-bottom:1px solid var(--line-soft)!important;padding:8px 0!important;font-size:12px}
+.hot{color:var(--bad)!important}
+.hotmsg{
+  background:rgba(224,141,141,.10)!important;
+  border:1px solid rgba(224,141,141,.35)!important;
+  color:#f0d6d6!important;
+  border-radius:10px!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+.gr svg polyline{stroke:var(--ac)!important}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:transparent!important}
+::-webkit-scrollbar-thumb{background:rgba(196,184,255,.16)!important;border:2px solid transparent!important;background-clip:padding-box!important;border-radius:6px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* narrow window: the three instruments fold to one column, the strip to two */
+@media (max-width:900px){
+  #mon .grid{grid-template-columns:1fr!important}
+  #mon .grid > .card + .card{border-left:0!important;border-top:1px solid var(--line-soft)!important}
+  #mon .grid > .card:nth-child(4){grid-template-columns:repeat(2,1fr)}
+  .big{font-size:48px!important}
+}
