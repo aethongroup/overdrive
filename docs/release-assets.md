@@ -11,6 +11,19 @@ installed app is its signing certificate, and it has to be read out of the file 
 - `ci-evidence-*`: evidence bundles written by the capture lanes. They carry pictures, dumps and the APKs those
   runs built, so a red or green claim can be checked against the bytes it was made from.
 
+## The subject on that certificate is wrong, and it must be fixed at the next rotation, not before
+
+`CN=OVERDRIVE, O=AETHON Technology Group` names a retired product and a retired company name, on the app people know
+as REDLINE. A signer can appear in an install dialog and in Android's own app info, so this is visible, not internal.
+
+It cannot be fixed now. The subject is part of the certificate, so changing it means a new key, and a new key means
+every existing install needs an uninstall first - the exact price that was already paid once for this one. That price
+is paid once per key, not once per release.
+
+So: the next time this key is rotated for any reason, the replacement is generated with `CN=REDLINE, O=DATUM` (or
+whatever the product and company names are on that day), and the rotation carries the subject fix with it. Until then
+the fingerprint above is the one to check against, and a file that does not carry it is never handed to a person.
+
 ## The trap
 
 The 9 Dec evidence releases contain `locale-REDLINE-android-0.8.42-release.apk` (release `ci-evidence-48329032803`)
