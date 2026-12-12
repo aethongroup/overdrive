@@ -81,7 +81,7 @@ object Tr {
         "RAM used" to "الذاكرة المستخدمة", "Storage used" to "التخزين المستخدم",
         "Connection" to "الاتصال", "Link speed" to "سرعة الرابط", "Download" to "التنزيل", "Upload" to "الرفع",
         "Refresh rate" to "معدل التحديث", "Resolution" to "الدقة", "Front app" to "التطبيق الأمامي",
-        "CHARGE" to "الشحن", "THERMAL LOAD / THROTTLE LIMIT" to "الحمل الحراري / حد الخنق", "RAM" to "الذاكرة", "STORAGE" to "التخزين",
+        "CHARGE" to "الشحن", "THERMAL LOAD / THROTTLE LIMIT" to "الحمل الحراري / سقف الأداء", "RAM" to "الذاكرة", "STORAGE" to "التخزين",
         // what the phone does not do yet, said in one line rather than guessed at
         "Language" to "اللغة",
         "Not built on the phone yet." to "لم يُبنَ على الهاتف بعد.",
@@ -92,7 +92,7 @@ object Tr {
         " s (longer saves battery)" to " ث (الأطول يوفر البطارية)",
         // dynamic values
         "Not reported" to "غير مُبلَّغ", "Hidden by Android" to "محجوب من أندرويد",
-        "Yes" to "نعم", "No" to "لا", "Not charging" to "لا يشحن", "min" to "دقيقة", "of throttle limit" to "من حد الخنق", "of limit" to "من الحد",
+        "Yes" to "نعم", "No" to "لا", "Not charging" to "لا يشحن", "min" to "دقيقة", "m" to "د", "h" to "س", "of throttle limit" to "من سقف الأداء", "of limit" to "من الحد",
         "None seen in the last minute" to "لا شيء في الدقيقة الأخيرة", "Needs usage access" to "يحتاج إذن الوصول للاستخدام",
         // permission rows (on / off)
         "Notifications allowed" to "الإشعارات مسموحة", "Allow notifications" to "السماح بالإشعارات",

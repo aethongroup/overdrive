@@ -100,11 +100,15 @@ class Strip(ctx: Context) : LinearLayout(ctx) {
         return if (kbs < 1000f) "${kbs.roundToInt()} KB/s" else String.format(java.util.Locale.US, "%.1f MB/s", kbs / 1024f)
     }
 
-    /** "6h12" or "42m": four characters at most, so the slot never grows into its neighbour. */
+    /**
+     * "6h12" or "42m": four characters at most, so the slot never grows into its neighbour. The unit is the
+     * app's language, not English - an Arabic screen was reading "مدة التشغيل 1m" - and it goes through the
+     * same table as every other word so a language that writes the unit differently gets it right.
+     */
     private fun uptime(min: Long): String = when {
         min <= 0 -> DASH
-        min < 60 -> "${min}m"
-        else -> "${min / 60}h" + (min % 60).toString().padStart(2, '0')
+        min < 60 -> "${min}${Tr.t("m")}"
+        else -> "${min / 60}${Tr.t("h")}" + (min % 60).toString().padStart(2, '0')
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
