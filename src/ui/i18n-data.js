@@ -2,6 +2,11 @@
 // Arabic is hand-written; other languages are machine-translated and added in batches.
 window.I18N_DATA = {
 "ar": {
+ "Confirm hardware changes": "تأكيد تغييرات العتاد",
+ "Apply changes": "طبّق التغييرات",
+ "Cancel": "إلغاء",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s يمكن أن يغيّر خطة الطاقة في ويندوز وحد طاقة كرت NVIDIA.",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE لا يطبّق هذه الإعدادات من نفسه عند بدء اللعبة. أكمل فقط لو عايز التغيير ده الآن.",
  "Temperature alerts": "تنبيهات الحرارة",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "يظهر إشعار عندما يصل أي حسّاس إلى حدّه. ينبّه مرة واحدة، ثم لا ينبّه مجددًا إلا بعد أن تنخفض حرارته 5 °م.",
  "Enable alerts": "تفعيل التنبيهات",
