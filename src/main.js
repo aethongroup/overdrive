@@ -7,6 +7,8 @@ const helper = require('./helperClient');
 const profiles = require('./profiles');
 const themes = require('./themes');
 const { PRESETS } = require('./presets');
+const hwv = require('./hardware-validation');
+const { isTrustedMainFrame } = require('./ipc-security');
 const { systemPreferences, Notification, session } = require('electron');
 // The installed app is also the privileged helper: the scheduled task starts this same executable with
 // --redline-helper, so there is one binary, one signature and no second program to trust. It opens no window and
@@ -387,18 +389,51 @@ function stopLog() {
   if (n === 0) { try { fs.unlinkSync(f); } catch { /* nothing to remove */ } }
   log = null; logFile = null; send('log-state', { on: false, file: n > 0 ? f : null, rows: n }); return { on: false, file: n > 0 ? f : null, rows: n };
 }
+// ---- hardware changes ask first ----
+// Anything that changes the machine's own state - the Windows power plan, the NVIDIA power limit, the clock lock -
+// asks in a native dialog before it happens. The words come from the window, which is where the 97 languages live;
+// English is the fallback for the one case where the window has not spoken yet. A game starting is not a person
+// agreeing to a power-plan change, so the auto-profile path never reaches this with hardware enabled.
+let hwLabels = {
+  title: 'Confirm hardware changes', apply: 'Apply changes', cancel: 'Cancel',
+  message: '%s can change your Windows power plan and NVIDIA GPU power limit.',
+  detail: 'REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.'
+};
+async function confirmHardwareChanges(label) {
+  if (!win || win.isDestroyed() || typeof dialog.showMessageBox !== 'function') return false;
+  try {
+    const r = await dialog.showMessageBox(win, {
+      type: 'warning', buttons: [hwLabels.apply, hwLabels.cancel], defaultId: 1, cancelId: 1, noLink: true,
+      title: hwLabels.title, message: hwLabels.message.replace('%s', label), detail: hwLabels.detail
+    });
+    return !!r && r.response === 0;
+  } catch (e) { return false; } // no dialog, no change: silence is not consent
+}
+
 // ---- profiles ----
-async function applyProfile(id) {
+async function applyProfile(id, { hardware = true, confirmed = false } = {}) {
   const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
-  const out = { plan: await engine.setPowerPlan(p.powerPlan) };
   const caps = await engine.capabilities();
-  // clamp: a 60% profile on a card whose minimum is 65% still applies the minimum
+  // A profile's GPU figure is a percentage of the card's default, so it is clamped rather than refused: a 60% profile
+  // on a card whose minimum is 65% applies that minimum, which is what the profile means on that card. The direct
+  // wattage field is different and is refused out of range instead (see gpu-power): a typed number that silently
+  // became another number tells the person their setting took effect when it did not.
   const wanted = caps.powerLimit && caps.powerLimit.defaultW != null
     ? Math.round(caps.powerLimit.defaultW * p.gpuPowerPct / 100)
     : null;
   const clamped = wanted == null ? null
     : Math.min(Math.max(wanted, caps.powerLimit.minW != null ? caps.powerLimit.minW : wanted),
       caps.powerLimit.maxW != null ? caps.powerLimit.maxW : wanted);
+  const out = {};
+  if (!hardware) {
+    // The overlay half of a profile is not a hardware change and needs no agreement.
+    out.plan = { ok: true, skipped: true };
+    out.gpu = { ok: true, skipped: true };
+    if (p.overlay) out.overlay = setOverlay(true);
+    return { ok: true, results: out, hardware: false };
+  }
+  if (!confirmed && !(await confirmHardwareChanges(`The ${p.name} profile`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
+  out.plan = await engine.setPowerPlan(p.powerPlan);
   out.gpu = clamped == null
     ? { ok: false, error: 'No NVIDIA power control on this PC.' }
     : await helper.setPowerLimit(clamped);
@@ -408,8 +443,9 @@ async function applyProfile(id) {
 async function applyPreset(id) {
   const p = PRESETS.find((x) => x.id === id); if (!p) return { ok: false, error: 'Preset not found.' };
   saveSettings({ theme: p.theme, position: p.position, scale: p.scale, opacity: p.opacity, autoHide: p.autoHide });
-  setOverlay(true); applyOverlayLook();
   const pr = await applyProfile(p.profile);
+  if (pr.cancelled) return { ok: false, cancelled: true, error: 'Cancelled.' };
+  setOverlay(true); applyOverlayLook();
   if (p.logging) startLog(); else if (log) stopLog();
   send('settings', settings());
   return { ok: true, profile: pr.results, logging: !!log };
@@ -457,7 +493,9 @@ function startLoop() {
       if (game !== curGame) {
         curGame = game; send('game', game);
         const pid = game && hasOwn(st.autoProfiles, game) ? st.autoProfiles[game] : null;
-        if (pid) { const r = await applyProfile(pid); send('auto-profile', { game, profile: pid, ok: r.ok }); }
+        // A game starting is not the person agreeing to a power-plan or GPU change, so this path applies the
+        // profile's overlay and nothing else. The README has said that since 0.7.2; the code said otherwise.
+        if (pid) { const r = await applyProfile(pid, { hardware: false }); send('auto-profile', { game, profile: pid, ok: r.ok }); }
       }
     } catch (e) { /* skip tick */ }
     timer = setTimeout(tick, 1000);
@@ -474,8 +512,10 @@ if (gotLock) app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   // Only the main window may call the backend (the overlay window never needs to).
+  // Every privileged channel passes through here, and the sender must be the app's own top-level document: the same
+  // webContents is not enough on its own, because a subframe or a document that replaced ours shares it.
   const handle = (ch, fn) => ipcMain.handle(ch, (e, ...a) => {
-    if (!win || win.isDestroyed() || e.sender !== win.webContents) throw new Error('Blocked: untrusted sender');
+    if (!win || win.isDestroyed() || !isTrustedMainFrame(e, win.webContents.getURL(), win.webContents)) throw new Error('Blocked: untrusted sender');
     return fn(e, ...a);
   });
   // Games library: saved list of .exe paths, launched detached. Absolute .exe paths only.
@@ -520,15 +560,31 @@ if (gotLock) app.whenReady().then(() => {
   // Privileged controls go through the helper, never through this process: the app is asInvoker and stays that way.
   // The helper answers with a named state when it cannot, so the UI can say which piece is missing.
   handle('helper-state', () => helper.status());
-  handle('gpu-power', (_e, w) => {
-    if (!Number.isFinite(Number(w))) return { ok: false, error: 'Power limit must be a number.' };
-    return helper.setPowerLimit(Number(w));
+  handle('gpu-power', async (_e, w) => {
+    const c = await engine.capabilities();
+    const v = hwv.validatePowerLimit(w, c.powerLimit);
+    if (!v.ok) return { ok: false, error: v.error };
+    if (!(await confirmHardwareChanges(`The ${v.value} W power limit`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
+    return helper.setPowerLimit(v.value);
   });
   handle('gpu-reset', async () => {
     const c = await engine.capabilities();
+    if (!(await confirmHardwareChanges('The GPU reset'))) return { ok: false, cancelled: true, error: 'Cancelled.' };
     return helper.resetGpu(c.powerLimit ? c.powerLimit.defaultW : null);
   });
-  handle('gpu-lock', (_e, a, b) => helper.setClockLock([Number(a), Number(b)]));
+  handle('gpu-lock', async (_e, a, b) => {
+    const v = hwv.validateClockRange(a, b);
+    if (!v.ok) return { ok: false, error: v.error };
+    if (!(await confirmHardwareChanges(`The ${v.min}-${v.max} MHz clock lock`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
+    return helper.setClockLock([v.min, v.max]);
+  });
+  // The dialog's words arrive from the window, which is the only place the translations live.
+  handle('hw-labels', (_e, l) => {
+    if (!l || typeof l !== 'object') return hwLabels;
+    const pick = (v, d) => (typeof v === 'string' && v.trim() && v.length < 300 ? v : d);
+    hwLabels = { title: pick(l.title, hwLabels.title), apply: pick(l.apply, hwLabels.apply), cancel: pick(l.cancel, hwLabels.cancel), message: pick(l.message, hwLabels.message), detail: pick(l.detail, hwLabels.detail) };
+    return hwLabels;
+  });
   handle('overlay', (_e, on) => setOverlay(on));
   handle('themes', () => ({ themes: themes.THEMES, positions: themes.POSITIONS, settings: settings(), presets: PRESETS }));
   handle('overlay-set', (_e, p) => { const s = saveSettings(p); applyOverlayLook(); return s; });

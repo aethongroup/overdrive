@@ -10,10 +10,11 @@ const realCp = require('child_process');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-main-'));
 const paths = { appData: path.join(tmp, 'appData'), documents: path.join(tmp, 'docs'), userData: path.join(tmp, 'userData') };
-const handlers = {}, ipcOn = {}, appEvents = {}, notes = [], nv = [], wins = [];
+const handlers = {}, ipcOn = {}, appEvents = {}, notes = [], nv = [], wins = [], dialogs = [];
+let dialogAnswer = 0;
 let cpuTemp = 50;
 
-class WC { constructor() { this.sent = []; } send(ch, d) { this.sent.push([ch, d]); } setWindowOpenHandler() {} on() {} once(ev, f) { if (ev === 'did-finish-load') setImmediate(f); } executeJavaScript() { return Promise.resolve(); } }
+class WC { constructor() { this.sent = []; this.mainFrame = { url: 'file:///app/src/ui/index.html' }; } getURL() { return this.mainFrame.url; } send(ch, d) { this.sent.push([ch, d]); } setWindowOpenHandler() {} on() {} once(ev, f) { if (ev === 'did-finish-load') setImmediate(f); } executeJavaScript() { return Promise.resolve(); } }
 class BW {
   constructor(o) { this.o = o; this.webContents = new WC(); this.vis = !(o && o.show === false); this.ev = {}; wins.push(this); }
   loadFile(f, opts) { this.loaded = f; this.opts = opts; } on(e, f) { (this.ev[e] = this.ev[e] || []).push(f); } once(e, f) { (this.ev[e] = this.ev[e] || []).push(f); if (e === 'ready-to-show') setImmediate(f); }
@@ -26,7 +27,10 @@ const fakeElectron = {
   app: { getPath: (n) => paths[n] || tmp, setPath: (n, p) => { paths[n] = p; }, commandLine: { appendSwitch() {} }, setAppUserModelId() {}, requestSingleInstanceLock: () => true,
     on: (e, f) => { appEvents[e] = f; }, whenReady: () => Promise.resolve(), quit() {} },
   BrowserWindow: BW, ipcMain: { handle: (ch, f) => { handlers[ch] = f; }, on: (ch, f) => { ipcOn[ch] = f; }, removeListener: (ch) => { delete ipcOn[ch]; } }, Menu: { setApplicationMenu() {} }, globalShortcut: { register() { return true; }, unregisterAll() {} },
-  screen: { getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 1920, height: 1080 } }) }, shell: { openExternal() {}, openPath() {} }, dialog: {},
+  screen: { getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 1920, height: 1080 } }) }, shell: { openExternal() {}, openPath() {} },
+  // The hardware confirmation: answer 0 is Apply, 1 is Cancel. dialogs counts every prompt so a path that changed
+  // hardware without asking is visible here rather than in a report.
+  dialog: { showMessageBox: async (_w, o) => { dialogs.push(o); return { response: dialogAnswer }; } },
   systemPreferences: { getMediaAccessStatus: () => 'granted' }, Notification, session: { defaultSession: { setPermissionRequestHandler() {}, setPermissionCheckHandler() {} } }
 };
 const fakeSi = {
@@ -69,7 +73,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(ipcOn['launch-done'], undefined, 'no launch-done channel is listened for any more');
   assert.strictEqual(main.o.webPreferences.sandbox, true, 'main window is sandboxed');
   assert.strictEqual(main.o.webPreferences.contextIsolation, true);
-  const call = (ch, ...a) => handlers[ch]({ sender: main.webContents }, ...a);
+  const call = (ch, ...a) => handlers[ch]({ sender: main.webContents, senderFrame: main.webContents.mainFrame }, ...a);
 
   // IPC sender guard: anything that is not the main window is refused.
   await assert.rejects(async () => handlers['gpu-reset']({ sender: new WC() }), /untrusted/);
@@ -85,9 +89,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // Profiles: Arabic names get distinct ids; GPU power is clamped to the card's range (40% of 300 W = 120 W, minimum is 150 W).
   await call('profile-save', { name: 'ألعاب', powerPlan: 'balanced', gpuPowerPct: 40, overlay: false });
   const list = await call('profiles'); const ar = list.find((p) => p.name === 'ألعاب'); assert(ar && ar.id !== '-' && ar.id.length > 0);
-  helperCalls.length = 0; const r = await call('profile-apply', ar.id);
+  // Applying a profile changes the power plan and the GPU limit, so it asks first. Cancel means nothing changed.
+  helperCalls.length = 0; dialogs.length = 0; dialogAnswer = 1;
+  const cancelled = await call('profile-apply', ar.id);
+  assert.strictEqual(cancelled.ok, false); assert.strictEqual(cancelled.cancelled, true);
+  assert.strictEqual(helperCalls.length, 0, 'a cancelled apply asks the helper for nothing: ' + JSON.stringify(helperCalls));
+  assert.strictEqual(dialogs.length, 1, 'exactly one prompt per apply');
+  assert(/ألعاب/.test(dialogs[0].message), 'the prompt names the profile: ' + dialogs[0].message);
+  dialogAnswer = 0;
+  const r = await call('profile-apply', ar.id);
   assert.strictEqual(r.ok, true); assert.deepStrictEqual(r.results.gpu, { ok: true, applied: 150 }, JSON.stringify(r.results.gpu));
   assert(helperCalls.some((c) => c[0] === 'setPowerLimit' && c[1] === 150), 'the clamped value is what the helper is asked for: ' + JSON.stringify(helperCalls));
+  assert.strictEqual(dialogs.length, 2, 'the applied one asked too');
+
+  // A typed wattage is refused out of range with the range stated, instead of being clamped into something else.
+  helperCalls.length = 0;
+  const tooMuch = await call('gpu-power', 400);
+  assert.strictEqual(tooMuch.ok, false); assert(/150-320/.test(tooMuch.error), tooMuch.error);
+  assert.strictEqual(helperCalls.length, 0, 'an out-of-range wattage never reaches the helper');
+  const okW = await call('gpu-power', 260.4);
+  assert.strictEqual(okW.ok, true); assert.strictEqual(helperCalls.pop()[1], 260, 'the rounded value is what is applied');
+  const badLock = await call('gpu-lock', 1800, 900);
+  assert.strictEqual(badLock.ok, false); assert(/100 and 5000/.test(badLock.error), badLock.error);
 
   // Auto-profile assignment: unknown profile ids and prototype-pollution keys are ignored.
   await call('assign', '__proto__', ar.id); await call('assign', 'game.exe', 'does-not-exist'); cfg = await call('assign', 'real.exe', ar.id);

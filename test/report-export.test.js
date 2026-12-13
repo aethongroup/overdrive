@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('assert');
+const exporter = require('../src/analysis/report-export.js');
+const html = exporter.build([{ id: 'session-1', savedAt: 1000, durationMs: 5000, samples: 10, cpu: { avg: 42 }, ram: null, gpu: { avg: 60 }, cpuTemp: { avg: 65 }, games: [{ name: 'A&B <game>.exe', fps: { avg: 120 }, low1: { avg: 80 }, medianFrameMs: 8.3, p95FrameMs: 12, p99FrameMs: 20, spikeRatePct: 2 }] }], '2026-12-03T00:00:00.000Z');
+assert.match(html, /REDLINE · Session Reports/);
+assert.match(html, /A&amp;B &lt;game&gt;\.exe/);
+assert.doesNotMatch(html, /A&B <game>/);
+assert.match(html, /120\.00 FPS/);
+assert.match(html, /Printable|Generated locally|No telemetry upload/);
+assert.match(exporter.build([]), /No saved reports/);
+console.log('PASS report export: standalone printable HTML, escaped untrusted labels, finite metric formatting and empty state');

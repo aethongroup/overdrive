@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('assert');
+const v = require('../src/hardware-validation');
+assert.deepStrictEqual(v.validatePowerLimit(220.4, { minW: 100, maxW: 300 }), { ok: true, value: 220 });
+assert.strictEqual(v.validatePowerLimit(NaN, { minW: 100, maxW: 300 }).ok, false);
+assert.strictEqual(v.validatePowerLimit(301, { minW: 100, maxW: 300 }).ok, false);
+assert.deepStrictEqual(v.validateClockRange(900, 1800), { ok: true, min: 900, max: 1800 });
+assert.strictEqual(v.validateClockRange(1800, 900).ok, false);
+assert.strictEqual(v.validateClockRange(0, 1800).ok, false);
+assert.strictEqual(v.validateClockRange(900, 5001).ok, false);
+console.log('PASS hardware input validation');

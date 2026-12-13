@@ -1,3 +1,30 @@
+## 0.8.43 - hardware changes ask first
+
+### Changed
+- **Changing the Windows power plan, the NVIDIA power limit or the clock lock now asks first, in a native dialog.**
+  Every path that changes the machine's own state goes through it: applying a profile, a one-click preset, the
+  power-limit field, the reset button and the clock lock. Cancel means nothing is applied and nothing is sent to the
+  helper. The dialog is drawn by the main process with the window's own words, so it is in the app's language.
+- **A game starting no longer changes the power plan or the GPU.** The README has said so since 0.7.2; the code
+  applied the whole profile. A game-triggered profile now applies its overlay and nothing else.
+
+### Fixed
+- **A typed wattage outside the card's range is refused with the range stated, instead of being clamped to a number
+  the person did not ask for.** A profile's percentage is still clamped, because that is what a percentage of the
+  card's default means on a card with a different floor; a typed number is not a percentage and must not become one
+  silently.
+- **PresentMon records are split on their own quoting.** A process name containing a comma was read as two fields, so
+  the frame time came from the wrong column or the row was dropped; the header's byte-order mark could also make the
+  first column unmatchable.
+- **Privileged IPC is accepted only from the app's own top-level document.** The sender's webContents was checked;
+  now the frame must be the main frame and its document must be the page the window reports as loaded, so a subframe
+  or a replaced document cannot reach the backend.
+
+### Added (capability, not yet on a screen)
+- The analysis modules behind session reports, report export, benchmark history, frame-time and pressure
+  diagnostics, adaptive per-game history and a session timeline, with their tests. They are in the tree and tested;
+  no screen uses them yet, because the screen is a design decision for the owner to make.
+
 ## 0.8.42 - the app can update itself
 
 ### Added

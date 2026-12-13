@@ -352,15 +352,37 @@ function createSessionLog({ keep = true } = {}) {
     toCsv() { return [SESSION_LOG_HEADER].concat(rows.map((r) => r.map(csvCell).join(','))).join('\n') + '\n'; }
   };
 }
+// PresentMon writes CSV, and CSV allows a quoted field to contain a comma: a process called "Game, The.exe" arrived as
+// two fields and the frame time was read from the wrong column, so the row was either dropped or attributed to a
+// truncated name. Split on the record's own quoting, not on every comma.
+function parseCsvRecord(line) {
+  if (typeof line !== 'string') return null;
+  const fields = []; let value = '', quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { value += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else value += ch;
+    } else if (ch === ',') { fields.push(value); value = ''; }
+    else if (ch === '"' && value.length === 0) quoted = true;
+    else value += ch;
+  }
+  if (quoted) return null; // an unterminated quote is not a record
+  fields.push(value);
+  return fields;
+}
 function parsePresentMonLine(line, cols) {
-  const p = line.split(',');
-  if (p.length < cols.length) return null;
-  const low = cols.map((c) => c.trim().toLowerCase());
+  const p = parseCsvRecord(line);
+  if (!p || p.length < cols.length) return null;
+  // PresentMon writes a byte-order mark on the header line, which used to make the first column unmatchable.
+  const low = cols.map((c) => String(c).replace(/^\uFEFF/, '').trim().toLowerCase());
   let ai = low.indexOf('application'); if (ai < 0) ai = low.indexOf('processname');
   let mi = low.indexOf('msbetweenpresents'); if (mi < 0) mi = low.indexOf('frametime');
   if (ai < 0 || mi < 0) return null;
-  const ms = parseFloat(p[mi]);
-  return p[ai] && ms > 0 ? { app: p[ai], ms } : null;
+  const ms = Number.parseFloat(p[mi]);
+  const app = String(p[ai] || '').trim();
+  return app && Number.isFinite(ms) && ms > 0 ? { app, ms } : null;
 }
 // onFps(stats|null) every 500 ms. onExit(reason) fires once if PresentMon dies (no admin rights, killed, bad flags), so the app
 // stops claiming per-game FPS works when it does not.
@@ -442,4 +464,4 @@ function pushBenchHistory(history, run) {
   return list.slice(-BENCH_KEEP);
 }
 
-module.exports = { orderGpus, summarizeProcesses, topProcesses, benchDelta, pushBenchHistory, BENCH_KEEP, PRESENTMON_ACCESS_HINT, staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, createSessionLog, parsePresentMonLine, presentMonPath, parseDiskLine, SESSION_LOG_HEADER, stopMonitors, sanitizeAlerts, createAlertTracker, ALERT_DEFAULTS, adaptive };
+module.exports = { orderGpus, summarizeProcesses, topProcesses, benchDelta, pushBenchHistory, BENCH_KEEP, PRESENTMON_ACCESS_HINT, staticInfo, sample, capabilities, setGpuPowerLimit, resetGpu, lockGpuClocks, setPowerPlan, benchmark, benchCpu, benchRam, benchDisk, startPresentMon, createFpsTracker, createSessionLog, parsePresentMonLine, parseCsvRecord, presentMonPath, parseDiskLine, SESSION_LOG_HEADER, stopMonitors, sanitizeAlerts, createAlertTracker, ALERT_DEFAULTS, adaptive };
