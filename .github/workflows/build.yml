@@ -349,7 +349,19 @@ jobs:
             gh release create "$GITHUB_REF_NAME" -R aethongroup/redline-downloads \
               --title "REDLINE $GITHUB_REF_NAME" --notes-file notes.md out/*
           else
-            gh release upload "$GITHUB_REF_NAME" -R aethongroup/redline-downloads --clobber out/*
+            # A PUBLISHED ASSET IS NEVER REPLACED. This was `upload --clobber`, which overwrites whatever a person may
+            # already have downloaded under that name, with no record that the bytes changed. Refuse instead, name the
+            # file, and leave the decision to a version bump. A read that fails is could-not-run, not a clean release.
+            EXIST=$(gh release view "$GITHUB_REF_NAME" -R aethongroup/redline-downloads --json assets -q '.assets[].name' 2>/dev/null) \
+              || { echo "COULD-NOT-RUN: could not read the asset names of $GITHUB_REF_NAME in aethongroup/redline-downloads, so whether this upload would replace a published asset was not measured. Nothing was uploaded." >&2; exit 3; }
+            for f in out/*; do
+              a=$(basename "$f")
+              if printf '%s\n' "$EXIST" | grep -qxF -- "$a"; then
+                echo "REFUSING TO PUBLISH: $GITHUB_REF_NAME in aethongroup/redline-downloads already carries $a, and a published asset is never replaced. Bump the version and publish under a new tag; nothing was uploaded." >&2
+                exit 1
+              fi
+            done
+            gh release upload "$GITHUB_REF_NAME" -R aethongroup/redline-downloads out/*
           fi
           gh release view "$GITHUB_REF_NAME" -R aethongroup/redline-downloads --json assets -q '.assets[].name' | sort > /tmp/dl-published.txt
           echo "--- downloads repository"; cat /tmp/dl-published.txt
