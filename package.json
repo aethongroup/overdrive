@@ -1,7 +1,7 @@
 {
   "name": "redline",
   "productName": "REDLINE",
-  "version": "0.8.43",
+  "version": "0.8.44",
   "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
   "main": "src/main.js",
   "author": {
@@ -99,7 +99,8 @@
       "artifactName": "REDLINE-${version}-linux.AppImage"
     },
     "deb": {
-      "artifactName": "REDLINE-${version}-linux.deb"
+      "artifactName": "REDLINE-${version}-linux.deb",
+      "afterInstall": "build/after-install.sh"
     },
     "asarUnpack": [
       "src/media/**",
