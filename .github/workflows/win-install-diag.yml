@@ -12,7 +12,7 @@ on:
 # One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
 concurrency:
   group: win-install-diag-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   diag:
     runs-on: windows-latest

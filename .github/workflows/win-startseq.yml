@@ -13,7 +13,7 @@ on:
 # One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
 concurrency:
   group: win-startseq-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   startseq:
     runs-on: windows-latest

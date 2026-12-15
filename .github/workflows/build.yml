@@ -14,7 +14,7 @@ on:
 # is a deliberate re-dispatch by a person, not a race.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions: { contents: read }   # least privilege; only the release job may write
 jobs:
   budget:

@@ -7,7 +7,7 @@ on: workflow_dispatch
 # One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
 concurrency:
   group: win-helper-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   helper:
     runs-on: windows-latest

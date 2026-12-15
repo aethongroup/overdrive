@@ -8,7 +8,7 @@ on: workflow_dispatch
 # One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
 concurrency:
   group: web-openmark-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   openmark:
     runs-on: ubuntu-24.04
