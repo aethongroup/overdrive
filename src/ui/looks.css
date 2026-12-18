@@ -68,6 +68,13 @@ body[data-look="monitor"] #mon .grid>.card .msg{flex:1 0 100%!important;margin:0
 .lk h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;color:var(--tx);font-weight:600}
 .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;height:126px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 body[data-mode="light"] .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#eef1f4,#dfe4e9 70%)}
+/* redline-mix.css carries `.pv{background:rgba(0,0,0,.25)!important}` for the Styles grid, written unscoped, so
+   it also painted these previews: in night mode a black wash, and in day mode a grey box sitting on a white page -
+   measured 2026-12-18 at 191,191,191 where the light ground should have been. The Look card's own ground is stated
+   here at a specificity that wins, for both modes, and the mix layout's rule is left exactly as it is: a look must
+   never retire a layout. */
+#lkLooks .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%)!important}
+body[data-mode="light"] #lkLooks .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#f7f8fa,#eceff2 70%)!important}
 .lk .pv .ov{flex:0 0 auto}
 .lk small{display:block;margin-top:8px;font-size:11px;line-height:1.35;color:var(--mute)}
 .lk-dash{display:flex;gap:8px;flex-wrap:wrap}
