@@ -79,7 +79,11 @@
         let last = -1;
         const fit = () => {
           const w = Math.max(t.size[0], ov.scrollWidth), h = Math.max(t.size[1], ov.scrollHeight);
-          const k = Math.min(1, (pv.clientWidth - 14) / w, (pv.clientHeight - 14) / h);
+          // THE BOX FOLLOWS THE LOOK, SO THE FIT IS MEASURED ON WIDTH ALONE. Fitting to pv.clientHeight made the
+          // preview a function of a height that the preview itself sets: every short look was scaled down into a
+          // 150px box and left the rest of the tile empty. The width is what the column decides; the height is the
+          // look's own, scaled by the same factor.
+          const k = Math.min(1, (pv.clientWidth - 14) / w);
           if (Math.abs(k - last) < 0.001) return;
           last = k;
           ov.style.transformOrigin = '0 0';

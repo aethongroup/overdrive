@@ -65,12 +65,20 @@ body[data-look="monitor"] #mon .grid>.card .row span:first-child{opacity:.55}
 body[data-look="monitor"] #mon .grid>.card .msg{flex:1 0 100%!important;margin:0!important}
 
 /* ---- the Look picker: seven looks, night or day, one click each ---- */
-.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:10px;margin-top:4px}
+/* COLUMNS, NOT ROWS. A look is a shape of its own size, so a row grid makes every tile as tall as the tallest
+   look in it and leaves a short one sitting at the top of a hollow card. Columns lay the tiles out one after
+   another inside a column, so the tops line up and the bottoms do not - which is what a set of different
+   shapes looks like. break-inside keeps one tile from being split across two columns. */
+.lk-grid{columns:4;column-gap:10px;margin-top:4px}
+.lk-grid>.lk{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 10px;display:inline-block;width:100%}
 .lk{border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:var(--card);transition:border-color .12s}
 .lk:hover{border-color:var(--a)}
 .lk.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
 .lk h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;color:var(--tx);font-weight:600}
-.lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* The preview box hugs the look: no fixed height, so a thin Dock is a thin box and an Arc is a tall one.
+   The look is scaled to the column's width and its own height follows, which is why the tile can end where
+   the look ends instead of at the height of the tallest tile in the row. */
+.lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px 0;height:auto;min-height:0}
 body[data-mode="light"] .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#eef1f4,#dfe4e9 70%)}
 /* redline-mix.css carries `.pv{background:rgba(0,0,0,.25)!important}` for the Styles grid, written unscoped, so
    it also painted these previews: in night mode a black wash, and in day mode a grey box sitting on a white page -
@@ -93,4 +101,5 @@ body[data-mode="light"] #lkLooks .lk .pv{background:radial-gradient(120% 120% at
 .lk-grid{padding:2px 2px 2px 0}
 .lk-grid::-webkit-scrollbar{width:9px}
 .lk-grid::-webkit-scrollbar-thumb{background:var(--bd);border-radius:9px}
-@media (max-width:700px){.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.lk-grid{columns:3}}
+@media (max-width:700px){.lk-grid{columns:2}}
