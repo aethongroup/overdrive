@@ -44,8 +44,12 @@
       if (x.k === 'cores') return coresHtml(s);
       return `<div class="it ${x.k}"><span class="l">${x.label}</span><span class="n">${x.val}<i>${x.unit}</i></span>${t.layout === 'hud' && x.pct ? `<span class="b"><u style="width:${Math.min(100, x.pct)}%"></u></span>` : ''}</div>`;
     };
-    if (t.layout === 'big') el.innerHTML = `<div class="fpsbig">${r[0].val}<small>FPS</small></div>`;
-    else el.innerHTML = (t.layout === 'bar' || t.layout === 'side' ? '' : brand) + r.map(item).join('');
+    const L = t.layout;
+    if (L === 'big') el.innerHTML = `<div class="fpsbig">${r[0].val}<small>FPS</small></div>`;
+    else if (L === 'hero') el.innerHTML = `<div class="fpsbig">${r[0].val}<small>FPS</small></div>` + graphSvg(s.fps) + r.slice(1).filter((x) => x.k !== 'graph').map(item).join('');
+    else if (L === 'outline') el.innerHTML = r.map((x) => `<div class="it ${x.k}"><span class="l">${x.label}</span><span class="n">${x.val}<i>${x.unit}</i></span></div>`).join('');
+    else if (L === 'cards' || L === 'column' || L === 'dock' || L === 'ribbon' || L === 'duo') el.innerHTML = (L === 'dock' || L === 'ribbon' ? '' : brand) + r.map(item).join('');
+    else el.innerHTML = (L === 'bar' || L === 'side' ? '' : brand) + r.map(item).join('');
   }
   window.OVR = { draw };
 })();

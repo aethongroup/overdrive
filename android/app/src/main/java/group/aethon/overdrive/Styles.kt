@@ -14,6 +14,20 @@ import android.graphics.Color
 data class OStyle(val name: String, val bg: Int, val fg: Int, val accent: Int, val halo: Int)
 
 val STYLES = listOf(
+    OStyle("04 · Pin Cards", 0xED10151C.toInt(), 0xFFEEF2F6.toInt(), 0xFF58C8B4.toInt(), 0),
+    OStyle("04 · Pin Cards (day)", 0xF5FFFFFF.toInt(), 0xFF18202A.toInt(), 0xFF1F8A78.toInt(), 0),
+    OStyle("T1 · Dock", 0xED1A130A.toInt(), 0xFFF7EFE2.toInt(), 0xFFD8A25E.toInt(), 0),
+    OStyle("T1 · Dock (day)", 0xF5FFFCF6.toInt(), 0xFF2A2113.toInt(), 0xFFA5702F.toInt(), 0),
+    OStyle("T2 · Column", 0xED0C1612.toInt(), 0xFFE8F2EC.toInt(), 0xFF8FBF9F.toInt(), 0),
+    OStyle("T2 · Column (day)", 0xF5F7FCF9.toInt(), 0xFF14231D.toInt(), 0xFF5F9370.toInt(), 0),
+    OStyle("T3 · Hero", 0xED0E121C.toInt(), 0xFFE9EEF8.toInt(), 0xFF8FA8D8.toInt(), 0),
+    OStyle("T3 · Hero (day)", 0xF5FAFBFE.toInt(), 0xFF161C26.toInt(), 0xFF45608F.toInt(), 0),
+    OStyle("T4 · Outline", 0x4D0A0E13.toInt(), 0xFFE6EBF2.toInt(), 0xFFDFE6EE.toInt(), 235),
+    OStyle("T4 · Outline (day)", 0x88FFFFFF.toInt(), 0xFF18202A.toInt(), 0xFF323D4B.toInt(), 0),
+    OStyle("T5 · Ribbon", 0xED1A0E0C.toInt(), 0xFFF8ECE8.toInt(), 0xFFE08878.toInt(), 0),
+    OStyle("T5 · Ribbon (day)", 0xF5FFFAF8.toInt(), 0xFF2A1714.toInt(), 0xFFB5563F.toInt(), 0),
+    OStyle("T6 · Duo", 0xED0A1414.toInt(), 0xFFE6F6F2.toInt(), 0xFF7FD3C4.toInt(), 0),
+    OStyle("T6 · Duo (day)", 0xF5F7FDFC.toInt(), 0xFF0F2422.toInt(), 0xFF1F8A78.toInt(), 0),
     OStyle("Minimal", 0x66000000.toInt(), 0xFFD0D0D0.toInt(), 0xFFFFFFFF.toInt(), 232),
     OStyle("FPS Big", 0xE60E0E10.toInt(), 0xFFF2EDE8.toInt(), 0xFFFF8A1F.toInt(), 0),
     OStyle("Competitive", 0xEB0A0A0C.toInt(), 0xFFFFFFFF.toInt(), 0xFFFF2D2D.toInt(), 0),

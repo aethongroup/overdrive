@@ -47,6 +47,13 @@ function size(layout, fields) {
   if (layout === 'big') return [230, 104];
   if (layout === 'side') return [136, 22 + n * 34];
   if (layout === 'hud') return [290, 46 + n * 29];
+  if (layout === 'dock') return [Math.max(420, n * 118), 58];
+  if (layout === 'ribbon') return [Math.max(430, n * 108), 52];
+  if (layout === 'cards') return [286, 40 + n * 40];
+  if (layout === 'column') return [236, 22 + n * 44];
+  if (layout === 'hero') return [430, 214];
+  if (layout === 'outline') return [400, 116];
+  if (layout === 'duo') return [392, 118];
   return [262, 44 + (n - (g ? 1 : 0) - (c ? 1 : 0)) * 21 + g + c];
 }
 const mk = (id, name, layout, fieldKey, pal) => {
@@ -83,3 +90,40 @@ function place(display, sz, pos, scale, custom) {
   return { x, y, width: w, height: h };
 }
 module.exports = { THEMES, POSITIONS, PAL, get, place };
+// ---------------------------------------------------------------------------------------------------
+// Direction 04 looks (his pick). Seven in-game overlay shapes, each in a night and a day palette, so the
+// overlay picker offers fourteen states of the same seven looks and the day/night choice never changes
+// the shape, only the paint.
+const X = (name, bg, fg, ac, bd) => P(name, bg, fg, ac, bd, 'Segoe UI, system-ui, sans-serif', '16px');
+Object.assign(PAL, {
+  ink: X('Ink', 'rgba(16,21,28,.93)', '#eef2f6', '#58c8b4', 'rgba(255,255,255,.10)'),
+  inkL: X('Ink Day', 'rgba(255,255,255,.96)', '#18202a', '#1f8a78', 'rgba(24,34,46,.12)'),
+  amberD: X('Amber', 'rgba(26,19,10,.93)', '#f7efe2', '#d8a25e', 'rgba(255,255,255,.10)'),
+  amberL: X('Amber Day', 'rgba(255,252,246,.96)', '#2a2113', '#a5702f', 'rgba(42,33,19,.12)'),
+  sageD: X('Sage', 'rgba(12,22,18,.93)', '#e8f2ec', '#8fbf9f', 'rgba(255,255,255,.10)'),
+  sageL: X('Sage Day', 'rgba(247,252,249,.96)', '#14231d', '#5f9370', 'rgba(20,35,29,.12)'),
+  slateD: X('Slate', 'rgba(14,18,28,.93)', '#e9eef8', '#8fa8d8', 'rgba(255,255,255,.10)'),
+  slateL: X('Slate Day', 'rgba(250,251,254,.96)', '#161c26', '#45608f', 'rgba(22,28,38,.12)'),
+  bareD: X('Bare', 'rgba(10,14,19,.30)', '#e6ebf2', '#dfe6ee', 'rgba(255,255,255,.38)'),
+  bareL: X('Bare Day', 'rgba(255,255,255,.34)', '#18202a', '#3c4a5a', 'rgba(24,34,46,.38)'),
+  coralD: X('Coral', 'rgba(26,14,12,.93)', '#f8ece8', '#e08878', 'rgba(255,255,255,.10)'),
+  coralL: X('Coral Day', 'rgba(255,250,248,.96)', '#2a1714', '#b5563f', 'rgba(42,23,20,.12)'),
+  tealD: X('Teal', 'rgba(10,20,20,.93)', '#e6f6f2', '#7fd3c4', 'rgba(255,255,255,.10)'),
+  tealL: X('Teal Day', 'rgba(247,253,252,.96)', '#0f2422', '#1f8a78', 'rgba(15,36,34,.12)')
+});
+const LOOKS = [
+  ['look-04', '04 · Pin Cards', 'cards', ['fps', 'graph', 'gpu', 'cpu'], 'ink', 'inkL'],
+  ['look-dock', 'T1 · Dock', 'dock', ['fps', 'gpu', 'cpu', 'ram'], 'amberD', 'amberL'],
+  ['look-column', 'T2 · Column', 'column', ['fps', 'gpu', 'cpu', 'ram', 'vram'], 'sageD', 'sageL'],
+  ['look-hero', 'T3 · Hero', 'hero', ['fps', 'graph', 'gpu', 'cpu', 'ram'], 'slateD', 'slateL'],
+  ['look-outline', 'T4 · Outline', 'outline', ['fps', 'gpu', 'cpu', 'ram'], 'bareD', 'bareL'],
+  ['look-ribbon', 'T5 · Ribbon', 'ribbon', ['fps', 'frame', 'gpu', 'cpu', 'ram'], 'coralD', 'coralL'],
+  ['look-duo', 'T6 · Duo', 'duo', ['fps', 'gpu', 'cpu'], 'tealD', 'tealL']
+];
+const LOOK_THEMES = [];
+LOOKS.forEach(([id, name, layout, fields, dark, light]) => {
+  LOOK_THEMES.push(mk(id, name, layout, fields, dark));
+  LOOK_THEMES.push(mk(id + '-l', name + ' (day)', layout, fields, light));
+});
+// The default look is 04, so it leads the list the Styles grid and the Look picker both read.
+THEMES.unshift(...LOOK_THEMES);

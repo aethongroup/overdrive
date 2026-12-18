@@ -1,0 +1,75 @@
+/* REDLINE — looks: day/night field + the three dashboard layouts.
+   Loaded after redline-mix.css. Nothing here changes markup or behaviour. */
+/* ---- day / night: the whole program follows body[data-mode] ---- */
+body[data-mode="light"]{
+  --bg:#f2f0ec; --bg2:#e9e6e0;
+  --card:#ffffff; --card2:#f7f6f3;
+  --line:#d9d5cc; --line-soft:#e5e1d9;
+  --tx:#18202a; --mute:#5f6875; --mute2:#8a929d;
+  --a:#1f8a78; --b:#0f6f61; --ok:#1f8a78; --warn:#a8752a; --bad:#b3402f;
+  color-scheme: light;
+}
+body[data-mode="light"] .tb{background:#fbfaf7;border-bottom:2px solid var(--b)}
+body[data-mode="light"] .card{box-shadow:0 10px 24px rgba(24,34,46,.07)}
+body[data-mode="light"] input,body[data-mode="light"] select{background:#fff;color:var(--tx)}
+body[data-mode="light"] button.act{color:#ffffff}
+body[data-mode="light"] .bar{background:#e6e3db}
+body[data-mode="light"] .msg{color:var(--mute)}
+
+/* ---- dashboard layouts: O1 timeline, O2 wall, O3 monitor.
+   redline-mix.css pins the stock dashboard with !important, so each layout restates
+   the few properties it changes with the same weight. Markup and behaviour untouched. ---- */
+
+/* O1 timeline: one column, each instrument a full-width band, the sparkline in the middle */
+body[data-look="timeline"] #mon .grid{flex:0 0 auto!important;grid-template-columns:1fr!important;grid-template-rows:none!important;gap:10px!important;min-height:0!important;max-width:940px;align-content:start!important}
+body[data-look="timeline"] #mon .grid>.card,
+body[data-look="timeline"] #mon .grid>.card:nth-child(4){display:grid!important;grid-template-columns:180px minmax(0,1fr) 220px!important;gap:2px 22px!important;align-items:center!important;text-align:left!important;padding:14px 20px!important;border:0!important;border-top:1px solid var(--line-soft)!important;min-height:0!important;margin:0!important;align-self:stretch!important}
+body[data-look="timeline"] #mon .grid>.card:first-child{border-top:0!important}
+body[data-look="timeline"] #mon .grid>.card h3{grid-column:1!important;grid-row:1!important;margin:0!important}
+body[data-look="timeline"] #mon .grid>.card .big{grid-column:1!important;grid-row:2!important;font-size:44px!important;line-height:1!important}
+body[data-look="timeline"] #mon .grid>.card .bar{grid-column:1!important;grid-row:3!important;margin:8px 0 0!important}
+body[data-look="timeline"] #mon .grid>.card .sub{grid-column:1!important;grid-row:4!important;margin:2px 0 0!important;font-size:11px!important}
+body[data-look="timeline"] #mon .grid>.card canvas{grid-column:2!important;grid-row:1 / span 4!important;width:100%!important;height:104px!important;margin:0!important}
+body[data-look="timeline"] #mon .grid>.card .row{grid-column:3!important;border-bottom:1px solid var(--line-soft)!important;padding:3px 0!important;font-size:12px!important}
+body[data-look="timeline"] #mon .grid>.card .row:last-of-type{border-bottom:0!important}
+body[data-look="timeline"] #mon .grid>.card .msg{grid-column:1 / -1!important;margin:0!important}
+
+/* O2 wall: every reading at once, three across, only the number and its line */
+body[data-look="wall"] #mon .grid{flex:0 0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;gap:10px!important;min-height:0!important;align-content:start!important}
+body[data-look="wall"] #mon .grid>.card,
+body[data-look="wall"] #mon .grid>.card:nth-child(4){display:block!important;text-align:left!important;padding:14px 16px!important;min-height:0!important;margin:0!important;border:1px solid var(--line-soft)!important;border-radius:12px!important;align-self:stretch!important;grid-column:auto!important}
+body[data-look="wall"] #mon .grid>.card:nth-child(4){grid-column:1 / -1!important}
+body[data-look="wall"] #mon .grid>.card h3{margin:0 0 4px!important}
+body[data-look="wall"] #mon .grid>.card .big{font-size:34px!important;line-height:1.05!important}
+body[data-look="wall"] #mon .grid>.card .bar{margin:8px 0!important}
+body[data-look="wall"] #mon .grid>.card .sub{margin:4px 0 0!important;font-size:11px!important}
+body[data-look="wall"] #mon .grid>.card canvas{height:52px!important;margin-top:8px!important}
+body[data-look="wall"] #mon .grid>.card .row{display:none!important}
+body[data-look="wall"] #mon .grid>.card:nth-child(4) .row{display:flex!important}
+
+/* O3 monitor: one dense row per reading, the fastest thing to scan */
+body[data-look="monitor"] #mon .grid{flex:0 0 auto!important;grid-template-columns:1fr!important;grid-template-rows:none!important;gap:6px!important;min-height:0!important;max-width:1080px;align-content:start!important}
+body[data-look="monitor"] #mon .grid>.card,
+body[data-look="monitor"] #mon .grid>.card:nth-child(4){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 18px!important;text-align:left!important;padding:9px 16px!important;min-height:0!important;margin:0!important;border:1px solid var(--line-soft)!important;border-radius:9px!important;align-self:stretch!important;grid-column:auto!important}
+body[data-look="monitor"] #mon .grid>.card h3{flex:0 0 100px!important;margin:0!important;font-size:10.5px!important}
+body[data-look="monitor"] #mon .grid>.card .big{flex:0 0 78px!important;font-size:22px!important;line-height:1!important}
+body[data-look="monitor"] #mon .grid>.card .bar{flex:0 0 100px!important;margin:0!important}
+body[data-look="monitor"] #mon .grid>.card .sub{flex:0 0 auto!important;margin:0!important;font-size:11px!important}
+body[data-look="monitor"] #mon .grid>.card canvas{display:none!important}
+body[data-look="monitor"] #mon .grid>.card .row{flex:0 0 auto!important;display:flex!important;gap:5px!important;border:0!important;padding:0!important;margin:0!important;font-size:11px!important;white-space:nowrap!important}
+body[data-look="monitor"] #mon .grid>.card .row span:first-child{opacity:.55}
+body[data-look="monitor"] #mon .grid>.card .msg{flex:1 0 100%!important;margin:0!important}
+
+/* ---- the Look picker: seven looks, night or day, one click each ---- */
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:10px;margin-top:4px}
+.lk{border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:var(--card);transition:border-color .12s}
+.lk:hover{border-color:var(--a)}
+.lk.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.lk h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;color:var(--tx);font-weight:600}
+.lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;height:126px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body[data-mode="light"] .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#eef1f4,#dfe4e9 70%)}
+.lk .pv .ov{flex:0 0 auto}
+.lk small{display:block;margin-top:8px;font-size:11px;line-height:1.35;color:var(--mute)}
+.lk-dash{display:flex;gap:8px;flex-wrap:wrap}
+.lk-dash button{text-align:left}
+.lk-dash button.on{border-color:var(--a);color:var(--tx)}

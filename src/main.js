@@ -130,7 +130,7 @@ function trace(stage) {
     fs.appendFileSync(u, `${line} REDLINE ${app.getVersion()} build ${process.env.BUILD_ID || 'unlabelled'} on ${process.platform}-${process.arch}\n`);
   } catch { /* a read-only profile must never stop the app from starting */ }
 }
-const DEF = { theme: 'overdrive', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
+const DEF = { theme: 'look-04', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
 const sfile = () => path.join(dir(), 'settings.json');
 // Settings are read from disk once and cached (the main loop asks for them every second).
 let settingsCache = null;

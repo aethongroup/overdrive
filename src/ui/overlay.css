@@ -14,3 +14,25 @@ html.ovb,body.ovb{margin:0;background:transparent}html.ovb{overflow:hidden}body.
 .cores{display:flex;align-items:flex-end;gap:2px;height:28px}.cores u{flex:1;background:var(--ac);opacity:.85;border-radius:1px}
 .ov.graph .it.fps .n{font-size:26px;color:var(--ac)}.ov.cores .it.fps .n{font-size:22px;color:var(--ac)}
 body.drag,body.drag .ov{-webkit-app-region:drag}body.drag .ov{outline:2px dashed var(--ac)}
+/* ---- Direction 04 looks: seven shapes, drawn from the same rows ---- */
+.ov.cards{gap:6px;padding:12px 14px}
+.ov.cards .it{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 9px}
+.ov.cards .it.fps .n{font-size:24px}
+.ov.dock{flex-direction:row;align-items:center;gap:18px;justify-content:space-between;padding:10px 20px}
+.ov.dock .it{flex-direction:column;align-items:flex-start;gap:2px}
+.ov.dock .it.fps .n{font-size:22px}
+.ov.ribbon{flex-direction:row;align-items:center;gap:18px;padding:7px 16px;border-radius:0 0 16px 16px}
+.ov.ribbon .it{flex-direction:column;align-items:flex-start;gap:1px;padding-left:14px;border-left:1px solid rgba(255,255,255,.12)}
+.ov.ribbon .it:first-child{padding-left:0;border-left:0}
+.ov.column{gap:9px}
+.ov.column .it{flex-direction:column;align-items:flex-start;gap:2px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ov.column .it:last-child{border-bottom:0}
+.ov.hero{align-items:flex-start}
+.ov.hero .fpsbig{font-size:56px;text-align:left}
+.ov.hero .it{flex-direction:row;width:100%}
+.ov.outline{background:transparent!important;border:0!important;box-shadow:none!important;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}
+.ov.outline .it{flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;background:rgba(10,14,19,.26)}
+.ov.outline .it.fps .n{font-size:22px}
+.ov.duo{flex-direction:row;gap:16px;align-items:flex-start;padding:12px 16px}
+.ov.duo .it{flex-direction:column;align-items:flex-start;gap:2px}
+.ov.duo .it.fps .n{font-size:34px}
