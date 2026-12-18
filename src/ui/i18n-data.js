@@ -4774,6 +4774,16 @@ window.I18N_DATA = {
 
 },
 "tr": {
+  "Frame pacing": "Kare temposu",
+  "1% low": "1% düşük",
+  "0.1% low": "0,1% düşük",
+  "Stutters": "Takılmalar",
+  "On pace": "Tempoda",
+  "Overlay preset": "Kaplama ön ayarı",
+  "session log": "Oturum günlüğü",
+  "no preset": "ön ayar yok",
+  "log": "günlük",
+  "The 1% low is the slowest 1% of frames: the number that shows how bad the worst moments feel. A stutter is a frame that took twice as long as the usual one. On pace means within 10% of the usual. All of it covers the last minute with a game running; without one they read n/a rather than a guess.": "1% düşük, karelerin en yavaş %1'i: en kötü anların ne kadar kötü hissettirdiğini gösteren sayı. Takılma, normalin iki katı süren bir karedir. «Tempoda» normalin %10'u içinde demek. Hepsi oyun açıkken son bir dakikayı kapsar; oyun yokken tahmin yerine n/a yazar.",
  "Settings": "Ayarlar",
  "Benchmark failed:": "Karşılaştırma başarısız oldu:",
  "Clock lock": "Saat kilidi",
