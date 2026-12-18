@@ -5858,7 +5858,8 @@ window.I18N_DATA = {
  "Night": "شەو",
  "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ڕوخساری سەرپۆشی ناو یارییەکە. هەموو نیگایەک وەشانی شەو و ڕۆژی هەیە؛ کلیککردن لەسەر یەکێک بە یەکجار جێبەجێی دەکات، لەگەڵ یارییەکەدا کە هێشتا کاردەکات، و بەرنامەکە لەبیری دەکات.",
  "The program when no game is running.": "بەرنامەکە کاتێک هیچ یارییەک بەڕێوەناچێت.",
- "light": "ڕووناکی"},
+ "light": "ڕووناکی",
+ "dark": "تاریک"},
 "hi": {
  "Settings": "सेटिंग्स",
  "Benchmark failed:": "बेंचमार्क विफल:",
@@ -6016,7 +6017,7 @@ window.I18N_DATA = {
  "Night": "रात",
  "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "इन-गेम ओवरले लुक. हर लुक का एक रात और एक दिन का संस्करण होता है; एक पर क्लिक करने से यह तुरंत लागू हो जाता है, गेम अभी भी चल रहा है, और प्रोग्राम इसे याद रखता है।",
  "The program when no game is running.": "प्रोग्राम जब कोई गेम नहीं चल रहा हो.",
- "dark": "अँधेरा",
+ "dark": "تاریک",
  "light": "रोशनी"},
 "bn": {
  "Settings": "সেটিংস",
@@ -11810,7 +11811,8 @@ window.I18N_DATA = {
  "Night": "Habeenkii",
  "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Muuqaalka dusha sare ee ciyaarta. Muuqaal kastaa wuxuu leeyahay hab habeen iyo maalin; Mid ka mid ah gujinaya ayaa hal mar ku dhaqma, iyadoo ciyaartu ay weli socoto, barnaamijkuna wuu xasuusan yahay.",
  "The program when no game is running.": "Barnaamijka marka ciyaar la waayo.",
- "light": "iftiin"},
+ "light": "iftiin",
+ "dark": "madow"},
 "sn": {
  "Settings": "Makwerekwere",
  "Benchmark failed:": "Benchmark yakundikana:",
@@ -11962,7 +11964,7 @@ window.I18N_DATA = {
  "Night": "Husiku",
  "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Iko-mu-mutambo pamusoro pekutarisa. Kutarisa kwese kune husiku uye zuva vhezheni; kudzvanya imwe chete inoishandisa kamwechete, nemutambo uchiri kushanda, uye chirongwa chinozvirangarira.",
  "The program when no game is running.": "Chirongwa kana pasina mutambo urikumhanya.",
- "dark": "rima",
+ "dark": "madow",
  "light": "chiedza"},
 "mg": {
  "Settings": "Settings",
