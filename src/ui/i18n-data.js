@@ -643,7 +643,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Beenden REDLINE",
  "Language": "Sprache"
 
-},
+,
+ "Dashboard layout": "Dashboard-Layout",
+ "Day": "Tag",
+ "Look": "Aussehen",
+ "Night": "Nacht",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Das Aussehen der Einblendung im Spiel. Jedes Aussehen hat eine Nacht- und eine Tag-Version; ein Klick wendet eine davon sofort an, während das Spiel läuft, und das Programm merkt sie sich.",
+ "The program when no game is running.": "Das Programm, wenn kein Spiel läuft.",
+ "dark": "dunkel",
+ "light": "hell"},
 "pt": {
  "Settings": "Configurações",
  "Benchmark failed:": "Comparativo de mercado falhou:",
@@ -1942,7 +1950,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Wyjdź REDLINE",
  "Language": "Język"
 
-},
+,
+ "Dashboard layout": "Układ deski rozdzielczej",
+ "Day": "Dzień",
+ "Look": "Patrzeć",
+ "Night": "Noc",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Wygląd nakładki w grze. Każdy look ma wersję nocną i dzienną; kliknięcie jednego powoduje jego natychmiastowe uruchomienie, a gra jest nadal uruchomiona, a program to zapamiętuje.",
+ "The program when no game is running.": "Program, gdy nie jest uruchomiona żadna gra.",
+ "dark": "ciemny",
+ "light": "światło"},
 "cs": {
  "Settings": "Nastavení",
  "Benchmark failed:": "Srovnání se nezdařilo:",
@@ -2913,7 +2929,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Κλείσε REDLINE",
  "Language": "Γλώσσα"
 
-},
+,
+ "Dashboard layout": "Διάταξη ταμπλό",
+ "Day": "Ημέρα",
+ "Look": "Ματιά",
+ "Night": "Νύχτα",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Η εμφάνιση επικάλυψης στο παιχνίδι. Κάθε εμφάνιση έχει μια νυχτερινή και μια μέρα εκδοχή. κάνοντας κλικ σε ένα το εφαρμόζεται αμέσως, με το παιχνίδι να τρέχει ακόμα και το πρόγραμμα το θυμάται.",
+ "The program when no game is running.": "Το πρόγραμμα όταν δεν εκτελείται παιχνίδι.",
+ "dark": "σκοτάδι",
+ "light": "φως"},
 "hr": {
  "Settings": "postavke",
  "Benchmark failed:": "Benchmark nije uspio:",
@@ -3228,7 +3252,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Напусти REDLINE",
  "Language": "Језик"
 
-},
+,
+ "Dashboard layout": "Изглед контролне табле",
+ "Day": "Дан",
+ "Look": "Погледај",
+ "Night": "Ноћ",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Изглед преклапања у игри. Сваки изглед има ноћну и дневну верзију; ако кликнете на једну, примењује се одједном, док игра још увек ради, а програм је памти.",
+ "The program when no game is running.": "Програм када ниједна игра није покренута.",
+ "dark": "мрачно",
+ "light": "светлости"},
 "sl": {
  "Settings": "nastavitve",
  "Benchmark failed:": "Primerjava ni uspela:",
@@ -3707,7 +3739,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Выйти REDLINE",
  "Language": "Язык"
 
-},
+,
+ "Dashboard layout": "Макет информационной панели",
+ "Day": "День",
+ "Look": "Смотреть",
+ "Night": "Ночь",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Внешний вид наложения в игре. У каждого образа есть ночной и дневной вариант; щелчок по одному из них применяет его сразу, игра все еще работает, и программа его запоминает.",
+ "The program when no game is running.": "Программа, когда ни одна игра не запущена.",
+ "dark": "темный",
+ "light": "свет"},
 "be": {
  "Settings": "Налады",
  "Benchmark failed:": "Тэст не ўдаўся:",
@@ -5334,7 +5374,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE را ترک کنید",
  "Language": "زبان"
 
-},
+,
+ "Dashboard layout": "طرح داشبورد",
+ "Day": "روز",
+ "Look": "نگاه کن",
+ "Night": "شب",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ظاهر همپوشانی درون بازی. هر نگاهی یک نسخه شب و روز دارد. با کلیک بر روی یکی، آن را به یکباره اعمال می کند، در حالی که بازی هنوز در حال اجرا است، و برنامه آن را به خاطر می آورد.",
+ "The program when no game is running.": "برنامه ای که هیچ بازی در حال اجرا نیست.",
+ "dark": "تاریک",
+ "light": "نور"},
 "ur": {
  "Settings": "تنظیمات",
  "Benchmark failed:": "بینچ مارک ناکام ہو گیا:",
@@ -5485,7 +5533,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE چھوڑیں۔",
  "Language": "زبان"
 
-},
+,
+ "Dashboard layout": "ڈیش بورڈ لے آؤٹ",
+ "Day": "دن",
+ "Look": "دیکھو",
+ "Night": "رات",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "درون گیم اوورلے نظر۔ ہر نظر کا ایک رات اور دن کا ورژن ہوتا ہے۔ ایک پر کلک کرنے سے یہ ایک ساتھ لاگو ہوتا ہے، جب کہ گیم ابھی بھی چل رہی ہے، اور پروگرام اسے یاد رکھتا ہے۔",
+ "The program when no game is running.": "پروگرام جب کوئی گیم نہیں چل رہا ہے۔",
+ "dark": "اندھیرا",
+ "light": "روشنی"},
 "ps": {
  "Settings": "إعدادات",
  "Benchmark failed:": "بنچمارک ناکام شو:",
@@ -5636,7 +5692,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "پریږده REDLINE",
  "Language": "ژبه"
 
-},
+,
+ "Dashboard layout": "د ډشبورډ ترتیب",
+ "Day": "ورځ",
+ "Look": "وګوره",
+ "Night": "شپه",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "د لوبې دننه پوښښ نظر. هره بڼه د شپې او ورځې نسخه لري؛ په یو کلیک کولو سره دا په یوځل پلي کیږي ، د لوبې سره لاهم روانه ده ، او برنامه یې په یاد لري.",
+ "The program when no game is running.": "برنامه کله چې هیڅ لوبه نه روانه وي.",
+ "dark": "تیاره",
+ "light": "رڼا"},
 "ku": {
  "Settings": "ڕێکخستنەکان",
  "Benchmark failed:": "بنچمارک شکستی هێنا:",
@@ -5787,7 +5851,14 @@ window.I18N_DATA = {
  "Quit REDLINE": "Ji REDLINE derkeve",
  "Language": "زمان"
 
-},
+,
+ "Dashboard layout": "شێوازی داشبۆرد",
+ "Day": "ڕۆژ",
+ "Look": "سەیرکردن",
+ "Night": "شەو",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ڕوخساری سەرپۆشی ناو یارییەکە. هەموو نیگایەک وەشانی شەو و ڕۆژی هەیە؛ کلیککردن لەسەر یەکێک بە یەکجار جێبەجێی دەکات، لەگەڵ یارییەکەدا کە هێشتا کاردەکات، و بەرنامەکە لەبیری دەکات.",
+ "The program when no game is running.": "بەرنامەکە کاتێک هیچ یارییەک بەڕێوەناچێت.",
+ "light": "ڕووناکی"},
 "hi": {
  "Settings": "सेटिंग्स",
  "Benchmark failed:": "बेंचमार्क विफल:",
@@ -5938,7 +6009,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE से बाहर निकलें",
  "Language": "भाषा"
 
-},
+,
+ "Dashboard layout": "डैशबोर्ड लेआउट",
+ "Day": "दिन",
+ "Look": "देखना",
+ "Night": "रात",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "इन-गेम ओवरले लुक. हर लुक का एक रात और एक दिन का संस्करण होता है; एक पर क्लिक करने से यह तुरंत लागू हो जाता है, गेम अभी भी चल रहा है, और प्रोग्राम इसे याद रखता है।",
+ "The program when no game is running.": "प्रोग्राम जब कोई गेम नहीं चल रहा हो.",
+ "dark": "अँधेरा",
+ "light": "रोशनी"},
 "bn": {
  "Settings": "সেটিংস",
  "Benchmark failed:": "বেঞ্চমার্ক ব্যর্থ হয়েছে:",
@@ -6253,7 +6332,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ਛੱਡੋ",
  "Language": "ਭਾਸ਼ਾ"
 
-},
+,
+ "Dashboard layout": "ਡੈਸ਼ਬੋਰਡ ਖਾਕਾ",
+ "Day": "ਦਿਨ",
+ "Look": "ਦੇਖੋ",
+ "Night": "ਰਾਤ",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ਇਨ-ਗੇਮ ਓਵਰਲੇ ਦਿੱਖ। ਹਰ ਦਿੱਖ ਦਾ ਇੱਕ ਰਾਤ ਅਤੇ ਇੱਕ ਦਿਨ ਦਾ ਸੰਸਕਰਣ ਹੁੰਦਾ ਹੈ; ਇੱਕ 'ਤੇ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਇਹ ਇੱਕ ਵਾਰ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਗੇਮ ਅਜੇ ਵੀ ਚੱਲ ਰਹੀ ਹੈ, ਅਤੇ ਪ੍ਰੋਗਰਾਮ ਇਸਨੂੰ ਯਾਦ ਰੱਖਦਾ ਹੈ।",
+ "The program when no game is running.": "ਪ੍ਰੋਗਰਾਮ ਜਦੋਂ ਕੋਈ ਗੇਮ ਨਹੀਂ ਚੱਲ ਰਹੀ ਹੈ।",
+ "dark": "ਹਨੇਰਾ",
+ "light": "ਰੋਸ਼ਨੀ"},
 "gu": {
  "Settings": "સેટિંગ્સ",
  "Benchmark failed:": "બેન્ચમાર્ક નિષ્ફળ:",
@@ -6404,7 +6491,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "છોડો REDLINE",
  "Language": "ભાષા"
 
-},
+,
+ "Dashboard layout": "ડેશબોર્ડ લેઆઉટ",
+ "Day": "દિવસ",
+ "Look": "જુઓ",
+ "Night": "રાત્રિ",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ઇન-ગેમ ઓવરલે દેખાવ. દરેક દેખાવમાં રાત અને દિવસની આવૃત્તિ હોય છે; એક પર ક્લિક કરવાથી તે એક જ સમયે લાગુ થાય છે, રમત હજુ પણ ચાલુ છે, અને પ્રોગ્રામ તેને યાદ રાખે છે.",
+ "The program when no game is running.": "પ્રોગ્રામ જ્યારે કોઈ રમત ચાલી રહી નથી.",
+ "dark": "અંધારું",
+ "light": "પ્રકાશ"},
 "mr": {
  "Settings": "सेटिंग्स",
  "Benchmark failed:": "बेंचमार्क अयशस्वी:",
@@ -6555,7 +6650,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE सोडा",
  "Language": "भाषा"
 
-},
+,
+ "Dashboard layout": "डॅशबोर्ड लेआउट",
+ "Day": "दिवस",
+ "Look": "पहा",
+ "Night": "रात्री",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "इन-गेम आच्छादन देखावा. प्रत्येक देखावा एक रात्र आणि एक दिवस आवृत्ती आहे; एकावर क्लिक केल्याने ते एकाच वेळी लागू होते, गेम अजूनही चालू आहे आणि प्रोग्रामला ते लक्षात राहते.",
+ "The program when no game is running.": "कोणताही गेम चालू नसताना प्रोग्राम.",
+ "dark": "गडद",
+ "light": "प्रकाश"},
 "ta": {
  "Settings": "செட்டிங்ஸ்",
  "Benchmark failed:": "பெஞ்ச்மார்க் தோல்வி:",
@@ -6706,7 +6809,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ஐ விட்டு வெளியேறு",
  "Language": "மொழி"
 
-},
+,
+ "Dashboard layout": "டாஷ்போர்டு தளவமைப்பு",
+ "Day": "நாள்",
+ "Look": "பார்",
+ "Night": "இரவு",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "விளையாட்டு மேலடுக்கு தோற்றம். ஒவ்வொரு தோற்றமும் ஒரு இரவு மற்றும் ஒரு பகல் பதிப்பு உள்ளது; ஒன்றைக் கிளிக் செய்தால் அது ஒரே நேரத்தில் பொருந்தும், விளையாட்டு இன்னும் இயங்குகிறது, மேலும் நிரல் அதை நினைவில் கொள்கிறது.",
+ "The program when no game is running.": "விளையாட்டு எதுவும் இயங்காத போது நிரல்.",
+ "dark": "இருண்ட",
+ "light": "ஒளி"},
 "te": {
  "Settings": "సెట్టింగ్స్",
  "Benchmark failed:": "బెంచ్‌మార్క్ విఫలమైంది:",
@@ -6857,7 +6968,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE నుండి నిష్క్రమించండి",
  "Language": "భాష"
 
-},
+,
+ "Dashboard layout": "డాష్‌బోర్డ్ లేఅవుట్",
+ "Day": "రోజు",
+ "Look": "చూడు",
+ "Night": "రాత్రి",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "గేమ్ ఓవర్‌లే లుక్. ప్రతి రూపానికి రాత్రి మరియు పగలు వెర్షన్ ఉంటుంది; ఒకదానిని క్లిక్ చేయడం వలన అది ఒకేసారి వర్తింపజేయబడుతుంది, ఆట ఇప్పటికీ నడుస్తోంది మరియు ప్రోగ్రామ్ దానిని గుర్తుంచుకుంటుంది.",
+ "The program when no game is running.": "గేమ్ ఏదీ అమలులో లేనప్పుడు ప్రోగ్రామ్.",
+ "dark": "చీకటి",
+ "light": "కాంతి"},
 "kn": {
  "Settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
  "Benchmark failed:": "ಬೆಂಚ್ಮಾರ್ಕ್ ವಿಫಲವಾಗಿದೆ:",
@@ -7172,7 +7291,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ഉപേക്ഷിക്കുക",
  "Language": "ഭാഷ"
 
-},
+,
+ "Dashboard layout": "ഡാഷ്ബോർഡ് ലേഔട്ട്",
+ "Day": "ദിവസം",
+ "Look": "നോക്കൂ",
+ "Night": "രാത്രി",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ഇൻ-ഗെയിം ഓവർലേ ലുക്ക്. ഓരോ രൂപത്തിനും ഒരു രാത്രിയും പകലും പതിപ്പുണ്ട്; ഒന്ന് ക്ലിക്കുചെയ്യുന്നത് അത് ഒരേസമയം പ്രയോഗിക്കുന്നു, ഗെയിം ഇപ്പോഴും പ്രവർത്തിക്കുന്നു, പ്രോഗ്രാം അത് ഓർമ്മിക്കുന്നു.",
+ "The program when no game is running.": "ഒരു ഗെയിമും പ്രവർത്തിക്കാത്തപ്പോൾ പ്രോഗ്രാം.",
+ "dark": "ഇരുണ്ട",
+ "light": "വെളിച്ചം"},
 "si": {
  "Settings": "සැත්තිය",
  "Benchmark failed:": "මිණුම් ලකුණ අසාර්ථක විය:",
@@ -7323,7 +7450,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE අත්හරින්න",
  "Language": "භාෂාව"
 
-},
+,
+ "Dashboard layout": "උපකරණ පුවරු පිරිසැලසුම",
+ "Day": "දවස",
+ "Look": "බලන්න",
+ "Night": "රාත්රිය",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ක්‍රීඩාව තුළ උඩැතිරි පෙනුම. සෑම පෙනුමකටම රාත්‍රී සහ දිවා අනුවාදයක් ඇත; එකක් ක්ලික් කිරීමෙන් ක්‍රීඩාව තවමත් ක්‍රියාත්මක වන අතර එය එකවරම අදාළ වන අතර වැඩසටහන එය මතක තබා ගනී.",
+ "The program when no game is running.": "ක්‍රීඩාවක් ක්‍රියාත්මක නොවන විට වැඩසටහන.",
+ "dark": "අඳුරු",
+ "light": "ආලෝකය"},
 "ne": {
  "Settings": "सेटिङ्ग्स",
  "Benchmark failed:": "बेन्चमार्क असफल भयो:",
@@ -7474,7 +7609,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE छोड्नुहोस्",
  "Language": "भाषा"
 
-},
+,
+ "Dashboard layout": "ड्यासबोर्ड लेआउट",
+ "Day": "दिन",
+ "Look": "हेर",
+ "Night": "रात",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "इन-गेम ओभरले लुक। प्रत्येक रूप एक रात र एक दिन संस्करण छ; एक क्लिक गर्दा यो एकै पटक लागू हुन्छ, खेल अझै चलिरहेको छ, र कार्यक्रमले यसलाई सम्झन्छ।",
+ "The program when no game is running.": "कुनै खेल चलिरहेको बेला कार्यक्रम।",
+ "dark": "अँध्यारो",
+ "light": "प्रकाश"},
 "zh-CN": {
  "Settings": "设置",
  "Benchmark failed:": "基准测试失败：",
@@ -7953,7 +8096,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINEをやめる",
  "Language": "言語"
 
-},
+,
+ "Dashboard layout": "ダッシュボードのレイアウト",
+ "Day": "日",
+ "Look": "見て",
+ "Night": "夜",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ゲーム内のオーバーレイの外観。すべてのルックには夜と昼のバージョンがあります。ゲームを実行したまま、いずれかをクリックするとすぐに適用され、プログラムがそれを記憶します。",
+ "The program when no game is running.": "ゲームが実行されていないときのプログラム。",
+ "dark": "暗い",
+ "light": "ライト"},
 "ko": {
  "Settings": "설정",
  "Benchmark failed:": "벤치마크 실패:",
@@ -8102,7 +8253,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE 종료",
  "Language": "언어"
 
-},
+,
+ "Dashboard layout": "대시보드 레이아웃",
+ "Day": "낮",
+ "Look": "바라보다",
+ "Night": "밤",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "게임 내 오버레이 모습. 모든 룩에는 밤낮 버전이 있습니다. 하나를 클릭하면 게임이 계속 실행되는 동안 즉시 적용되며 프로그램은 이를 기억합니다.",
+ "The program when no game is running.": "게임이 실행되고 있지 않을 때의 프로그램입니다.",
+ "dark": "어두운",
+ "light": "빛"},
 "th": {
  "Settings": "ตั้งค่า",
  "Benchmark failed:": "เกณฑ์มาตรฐานล้มเหลว:",
@@ -8253,7 +8412,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "ออกจาก REDLINE",
  "Language": "ภาษา"
 
-},
+,
+ "Dashboard layout": "เค้าโครงแดชบอร์ด",
+ "Day": "วัน",
+ "Look": "ดู",
+ "Night": "กลางคืน",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "รูปลักษณ์โอเวอร์เลย์ในเกม ทุกลุคมีทั้งกลางวันและกลางคืน คลิกหนึ่งครั้งเพื่อใช้งานพร้อมกัน โดยที่เกมยังคงทำงานอยู่ และโปรแกรมจะจดจำมัน",
+ "The program when no game is running.": "โปรแกรมเมื่อไม่มีเกมทำงาน",
+ "dark": "มืด",
+ "light": "แสงสว่าง"},
 "vi": {
  "Settings": "Cài đặt",
  "Benchmark failed:": "Điểm chuẩn không thành công:",
@@ -8894,7 +9061,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Tumigil sa REDLINE",
  "Language": "Wika"
 
-},
+,
+ "Dashboard layout": "Layout ng dashboard",
+ "Day": "Araw",
+ "Look": "Tingnan mo",
+ "Night": "Gabi",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ang in-game overlay na hitsura. Ang bawat hitsura ay may isang gabi at isang araw na bersyon; ang pag-click sa isa ay nalalapat ito nang sabay-sabay, habang tumatakbo pa rin ang laro, at naaalala ito ng programa.",
+ "The program when no game is running.": "Ang programa kapag walang larong tumatakbo.",
+ "dark": "madilim",
+ "light": "liwanag"},
 "my": {
  "Settings": "ဆက်တင်များ",
  "Benchmark failed:": "စံသတ်မှတ်ချက် မအောင်မြင်ပါ-",
@@ -9209,7 +9384,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "ឈប់ REDLINE",
  "Language": "ភាសា"
 
-},
+,
+ "Dashboard layout": "ប្លង់ផ្ទាំងគ្រប់គ្រង",
+ "Day": "ថ្ងៃ",
+ "Look": "មើល",
+ "Night": "យប់",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "រូបរាងជាន់លើក្នុងហ្គេម។ រូបរាងនីមួយៗមានទាំងយប់ និងថ្ងៃ។ ការចុចមួយនឹងអនុវត្តវាក្នុងពេលតែមួយ ដោយហ្គេមនៅតែដំណើរការ ហើយកម្មវិធីនឹងចងចាំវា។",
+ "The program when no game is running.": "កម្មវិធីនៅពេលដែលគ្មានហ្គេមកំពុងដំណើរការ។",
+ "dark": "ងងឹត",
+ "light": "ពន្លឺ"},
 "lo": {
  "Settings": "ການຕັ້ງຄ່າ",
  "Benchmark failed:": "Benchmark ລົ້ມເຫລວ:",
@@ -9360,7 +9543,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "ອອກຈາກ REDLINE",
  "Language": "ພາສາ"
 
-},
+,
+ "Dashboard layout": "ແຜນຜັງ Dashboard",
+ "Day": "ມື້",
+ "Look": "ເບິ່ງ",
+ "Night": "ກາງຄືນ",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ລັກສະນະການຊ້ອນກັນໃນເກມ. ທຸກໆເບິ່ງມີສະບັບກາງຄືນແລະມື້; ການຄລິກຫນຶ່ງໃຊ້ມັນໃນເວລາດຽວ, ກັບເກມຍັງແລ່ນ, ແລະໂຄງການຈື່ມັນ.",
+ "The program when no game is running.": "ໂຄງການໃນເວລາທີ່ບໍ່ມີເກມແມ່ນແລ່ນ.",
+ "dark": "ມືດ",
+ "light": "ແສງສະຫວ່າງ"},
 "mn": {
  "Settings": "Тохирлуулга",
  "Benchmark failed:": "Жишиг амжилтгүй болсон:",
@@ -9511,7 +9702,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE-г орхи",
  "Language": "Хэл"
 
-},
+,
+ "Dashboard layout": "Хяналтын самбарын зохион байгуулалт",
+ "Day": "Өдөр",
+ "Look": "Хараач",
+ "Night": "Шөнө",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Тоглоом доторх давхардсан харагдах байдал. Харагдах байдал бүр шөнийн болон өдрийн хувилбартай байдаг; нэгийг нь товшвол тоглоомыг ажиллуулж байх үед үүнийг нэг дор хэрэглэх бөгөөд програм үүнийг санах болно.",
+ "The program when no game is running.": "Тоглоом ажиллахгүй байгаа програм.",
+ "dark": "харанхуй",
+ "light": "гэрэл"},
 "kk": {
  "Settings": "Параметрлер",
  "Benchmark failed:": "Бенчмарк сәтсіз аяқталды:",
@@ -9662,7 +9861,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE-дан шығыңыз",
  "Language": "Тіл"
 
-},
+,
+ "Dashboard layout": "Бақылау тақтасының орналасуы",
+ "Day": "Күн",
+ "Look": "Қараңыз",
+ "Night": "Түн",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ойын ішіндегі қабаттасу көрінісі. Әрбір көріністің түнгі және күндізгі нұсқасы бар; біреуін басу оны бірден қолданады, ойын әлі іске қосылып, бағдарлама оны есте сақтайды.",
+ "The program when no game is running.": "Ойын іске қосылмаған кездегі бағдарлама.",
+ "dark": "қараңғы",
+ "light": "жарық"},
 "uz": {
  "Settings": "Sozlamalar",
  "Benchmark failed:": "Benchmark bajarilmadi:",
@@ -9977,7 +10184,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINEден чык",
  "Language": "Тил"
 
-},
+,
+ "Dashboard layout": "Куралдар тактасынын макети",
+ "Day": "күн",
+ "Look": "Кара",
+ "Night": "Түн",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Оюндун сырткы көрүнүшү. Ар бир көрүнүштүн түнкү жана күндүзгү версиясы бар; бир чыкылдатуу менен, оюн дагы эле иштеп жатканда, аны дароо колдонот жана программа аны эстеп калат.",
+ "The program when no game is running.": "Эч кандай оюн иштебей турган программа.",
+ "dark": "караңгы",
+ "light": "жарык"},
 "tg": {
  "Settings": "Танзимотҳо",
  "Benchmark failed:": "Нишондиҳанда ноком шуд:",
@@ -10456,7 +10671,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE አቋርጥ",
  "Language": "ቋንቋ"
 
-},
+,
+ "Dashboard layout": "ዳሽቦርድ አቀማመጥ",
+ "Day": "ቀን",
+ "Look": "ተመልከት",
+ "Night": "ለሊት",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "የውስጠ-ጨዋታ ተደራቢ እይታ። እያንዳንዱ መልክ የምሽት እና የቀን ስሪት አለው; አንዱን ጠቅ ማድረግ በአንድ ጊዜ ይተገበራል, ጨዋታው አሁንም እየሄደ ነው, እና ፕሮግራሙ ያስታውሰዋል.",
+ "The program when no game is running.": "ምንም ጨዋታ በማይሰራበት ጊዜ ፕሮግራሙ።",
+ "dark": "ጨለማ",
+ "light": "ብርሃን"},
 "ha": {
  "Settings": "Saituna",
  "Benchmark failed:": "Benchmark ya kasa:",
@@ -10935,7 +11158,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Kwụsị REDLINE",
  "Language": "Asụsụ"
 
-},
+,
+ "Dashboard layout": "Nhazi dashboard",
+ "Day": "Ụbọchị",
+ "Look": "Lee anya",
+ "Night": "Abali",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ihe mkpuchi n'ime egwuregwu. Anya ọ bụla nwere ụdị nke abalị na otu ụbọchị; ịpị otu na-etinye ya ozugbo, na egwuregwu ahụ ka na-agba ọsọ, ihe omume ahụ na-echetakwa ya.",
+ "The program when no game is running.": "Mmemme mgbe enweghị egwuregwu na-agba ọsọ.",
+ "dark": "ọchịchịrị",
+ "light": "ìhè"},
 "zu": {
  "Settings": "Izilungiselelo",
  "Benchmark failed:": "Ibhentshimakhi yehlulekile:",
@@ -11249,7 +11480,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Yeka iREDLINE",
  "Language": "Ulwimi"
 
-},
+,
+ "Dashboard layout": "Uyilo lwedeshibhodi",
+ "Day": "Usuku",
+ "Look": "Jonga",
+ "Night": "Busuku",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Inkangeleko yangaphakathi yomdlalo. Yonke inkangeleko inenguqulelo yobusuku kunye nemini; ukucofa enye kuyasebenza kanye, kunye nomdlalo osebenzayo, kwaye inkqubo iyawukhumbula.",
+ "The program when no game is running.": "Inkqubo xa kungekho mdlalo uqhubayo.",
+ "dark": "mnyama",
+ "light": "ukukhanya"},
 "af": {
  "Settings": "Instellings",
  "Benchmark failed:": "Benchmark het misluk:",
@@ -11564,7 +11803,14 @@ window.I18N_DATA = {
  "Quit REDLINE": "Jooji REDLINE",
  "Language": "Luuqad"
 
-},
+,
+ "Dashboard layout": "Qaabka sanduuqa",
+ "Day": "Maalinta",
+ "Look": "Fiiri",
+ "Night": "Habeenkii",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Muuqaalka dusha sare ee ciyaarta. Muuqaal kastaa wuxuu leeyahay hab habeen iyo maalin; Mid ka mid ah gujinaya ayaa hal mar ku dhaqma, iyadoo ciyaartu ay weli socoto, barnaamijkuna wuu xasuusan yahay.",
+ "The program when no game is running.": "Barnaamijka marka ciyaar la waayo.",
+ "light": "iftiin"},
 "sn": {
  "Settings": "Makwerekwere",
  "Benchmark failed:": "Benchmark yakundikana:",
@@ -11709,7 +11955,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Kusiya REDLINE",
  "Language": "Mutauro"
 
-},
+,
+ "Dashboard layout": "Dashboard marongerwo",
+ "Day": "Zuva",
+ "Look": "Tarisa",
+ "Night": "Husiku",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Iko-mu-mutambo pamusoro pekutarisa. Kutarisa kwese kune husiku uye zuva vhezheni; kudzvanya imwe chete inoishandisa kamwechete, nemutambo uchiri kushanda, uye chirongwa chinozvirangarira.",
+ "The program when no game is running.": "Chirongwa kana pasina mutambo urikumhanya.",
+ "dark": "rima",
+ "light": "chiedza"},
 "mg": {
  "Settings": "Settings",
  "Benchmark failed:": "Tsy nahomby ny benchmark:",
@@ -12023,7 +12277,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Pitani ku REDLINE",
  "Language": "Chiyankhulo"
 
-},
+,
+ "Dashboard layout": "Kapangidwe ka Dashboard",
+ "Day": "Tsiku",
+ "Look": "Penyani!",
+ "Night": "Usiku",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Mawonekedwe apakati pamasewera. Kuwoneka kulikonse kumakhala ndi mawonekedwe ausiku ndi usana; kudina kamodzi kumayika nthawi yomweyo, masewerawa akadali akuyenda, ndipo pulogalamuyo imakumbukira.",
+ "The program when no game is running.": "Pulogalamu pamene palibe masewera akuthamanga.",
+ "dark": "mdima",
+ "light": "kuwala"},
 "rw": {
  "Settings": "Ibikorere",
  "Benchmark failed:": "Ibipimo byatsinzwe:",
@@ -12172,7 +12434,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Kureka REDLINE",
  "Language": "Ururimi"
 
-},
+,
+ "Dashboard layout": "Imiterere ya Dashboard",
+ "Day": "Umunsi",
+ "Look": "Reba",
+ "Night": "Ijoro",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Umukino uri hejuru. Buri sura ifite ijoro nijoro; gukanda imwe irabishyira icyarimwe, hamwe numukino uracyakora, kandi programu irabyibuka.",
+ "The program when no game is running.": "Porogaramu iyo nta mukino urimo gukora.",
+ "dark": "umwijima",
+ "light": "urumuri"},
 "ht": {
  "Settings": "Anviwònman",
  "Benchmark failed:": "Benchmark echwe:",
@@ -12487,7 +12757,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Hunong REDLINE",
  "Language": "Pinulongan"
 
-},
+,
+ "Dashboard layout": "Layout sa dashboard",
+ "Day": "Adlaw",
+ "Look": "Tan-awa",
+ "Night": "Gabii",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ang in-game overlay nga hitsura. Ang matag hitsura adunay gabii ug adlaw nga bersyon; Ang pag-klik sa usa magamit kini sa makausa, nga ang dula nagpadayon pa, ug ang programa nahinumdom niini.",
+ "The program when no game is running.": "Ang programa kung wala’y dula nga nagdagan.",
+ "dark": "ngitngit",
+ "light": "kahayag"},
 "haw": {
  "Settings": "Nā hoʻonohonoho",
  "Benchmark failed:": "ʻAʻole i hāʻule ka hōʻailona:",
@@ -12963,7 +13241,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "quit REDLINE",
  "Language": "Linguae"
 
-},
+,
+ "Day": "dies",
+ "Look": "Vide",
+ "Night": "nox",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "In- feras deauratas vide. Omnis vultus nox et dies litera habet; unum strepitando statim applicat, ludo adhuc currit et progressio eius meminit.",
+ "The program when no game is running.": "Nullam sit amet elit nulla.",
+ "dark": "tenebris",
+ "light": "lux",
+ "Dashboard layout": "Dispositio tabulae"},
 "eo": {
  "Settings": "Agordoj",
  "Benchmark failed:": "Komparmarko malsukcesis:",
@@ -13441,7 +13727,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Scoir REDLINE",
  "Language": "Teanga"
 
-},
+,
+ "Dashboard layout": "Leagan amach an phainéil",
+ "Day": "Lá",
+ "Look": "Féach",
+ "Night": "Oíche",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "An cuma forleagan sa chluiche. Bíonn leagan oíche agus lae ar gach cuma; ach cliceáil ar cheann cuireann sé i bhfeidhm é ag an am céanna, agus an cluiche fós ar siúl, agus cuimhníonn an clár air.",
+ "The program when no game is running.": "A an clár nuair nach bhfuil aon chluiche ar siúl.",
+ "dark": "dorcha",
+ "light": "éadrom"},
 "cy": {
  "Settings": "Gosodiadau",
  "Benchmark failed:": "Meincnod wedi methu:",
@@ -13592,7 +13886,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Rhoi'r gorau iddi REDLINE",
  "Language": "Iaith"
 
-},
+,
+ "Dashboard layout": "Cynllun dangosfwrdd",
+ "Day": "Dydd",
+ "Look": "Edrych",
+ "Night": "Nos",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Edrych troshaen yn y gêm. Mae gan bob edrychiad fersiwn nos a dydd; mae clicio ar un yn ei gymhwyso ar unwaith, gyda'r gêm yn dal i redeg, ac mae'r rhaglen yn ei chofio.",
+ "The program when no game is running.": "Y rhaglen pan nad oes gêm yn rhedeg.",
+ "dark": "tywyll",
+ "light": "golau"},
 "mt": {
  "Benchmark failed:": "Il-parametru referenzjarju falla:",
  "Clock lock": "Lock arloġġ",
@@ -13907,7 +14209,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "Dil REDLINE",
  "Language": "Gjuha"
 
-},
+,
+ "Dashboard layout": "Paraqitja e pultit",
+ "Day": "Dita",
+ "Look": "Shikoni",
+ "Night": "Natën",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Pamja e mbivendosjes në lojë. Çdo pamje ka një version nate dhe një ditë; klikimi i njërit e zbaton atë menjëherë, me lojën ende duke u ekzekutuar dhe programi e mban mend atë.",
+ "The program when no game is running.": "Programi kur asnjë lojë nuk po ekzekutohet.",
+ "dark": "errët",
+ "light": "dritë"},
 "mk": {
  "Settings": "Поставки",
  "Benchmark failed:": "Репер не успеа:",
@@ -14877,7 +15187,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ophalen",
  "Language": "Sprooch"
 
-},
+,
+ "Dashboard layout": "Dashboard Layout",
+ "Day": "Dag",
+ "Look": "Kuckt",
+ "Night": "Nuecht",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Den Iwwerlagerung am Spill. All Look huet eng Nuecht an en Dag Versioun; klickt op engem applizéiert et op eemol, mat dem Spill nach laafen, an de Programm erënnert et.",
+ "The program when no game is running.": "De Programm wann kee Spill leeft.",
+ "dark": "donkel",
+ "light": "liicht"},
 "fy": {
  "Settings": "Instellinge",
  "Benchmark failed:": "Benchmark mislearre:",
@@ -15028,7 +15346,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ôfslute",
  "Language": "Taal"
 
-},
+,
+ "Dashboard layout": "Dashboard yndieling",
+ "Day": "Dei",
+ "Look": "Sjen",
+ "Night": "Nacht",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "De oerlay-útsjoch yn it spultsje. Eltse look hat in nacht en in dei ferzje; klikke op ien jildt it yn ien kear, mei it spultsje noch rint, en it programma ûnthâldt it.",
+ "The program when no game is running.": "It programma as gjin spultsje rint.",
+ "dark": "tsjuster",
+ "light": "ljocht"},
 "yi": {
  "Settings": "סעטטינגס",
  "Benchmark failed:": "בענטשמאַרק דורכפאַל:",
@@ -15179,7 +15505,15 @@ window.I18N_DATA = {
  "Quit REDLINE": "פאַרלאָזן REDLINE",
  "Language": "שפּראַך"
 
-},
+,
+ "Dashboard layout": "דאַשבאָרד אויסלייג",
+ "Day": "טאָג",
+ "Look": "קוק",
+ "Night": "נאַכט",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "די אָוווערליי קוק אין די שפּיל. יעדער קוק האט אַ נאַכט און אַ טאָג ווערסיע; קליקינג איינער אַפּלייז עס אין אַמאָל, מיט די שפּיל נאָך פליסנדיק, און די פּראָגראַם געדענקט עס.",
+ "The program when no game is running.": "דער פּראָגראַם ווען קיין שפּיל איז פליסנדיק.",
+ "dark": "טונקל",
+ "light": "ליכט"},
 "sd": {
  "Settings": "سيٽنگون",
  "Benchmark failed:": "بينچ مارڪ ناڪام ٿيو:",
@@ -15330,5 +15664,13 @@ window.I18N_DATA = {
  "Quit REDLINE": "REDLINE ڇڏي ڏيو",
  "Language": "ٻولي"
 
-}
+,
+ "Dashboard layout": "ڊيش بورڊ ترتيب",
+ "Day": "ڏينهن",
+ "Look": "ڏس",
+ "Night": "رات",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "راند ۾ اوورلي نظر. هر نظر ۾ هڪ رات ۽ هڪ ڏينهن جو نسخو آهي. هڪ تي ڪلڪ ڪندي ان کي هڪ ڀيرو لاڳو ڪري ٿو، راند اڃا تائين هلندڙ آهي، ۽ پروگرام ان کي ياد ڪري ٿو.",
+ "The program when no game is running.": "پروگرام جڏهن ڪا راند نه هلي رهي آهي.",
+ "dark": "اونداهو",
+ "light": "روشني"}
 };
