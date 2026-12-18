@@ -7,6 +7,8 @@ body[data-mode="light"]{
   --line:#d9d5cc; --line-soft:#e5e1d9;
   --tx:#18202a; --mute:#5f6875; --mute2:#8a929d;
   --a:#1f8a78; --b:#0f6f61; --ok:#1f8a78; --warn:#a8752a; --bad:#b3402f;
+  /* the primary button keeps the day accent too: #0f6f61 with white text is 5.7:1 */
+  --a-fill:#0f6f61; --a-fill-h:#0b5a4f; --a-ink:#ffffff;
   color-scheme: light;
 }
 /* The mix title bar sets its dark paint with !important. Override only Day so its dark text is readable. */

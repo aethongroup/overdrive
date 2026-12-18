@@ -410,8 +410,25 @@ async function confirmHardwareChanges(label) {
   } catch (e) { return false; } // no dialog, no change: silence is not consent
 }
 
+// The half of a profile that is not a hardware change: which style it wears and whether the session is logged.
+// Kept in one place so a game starting and a person pressing Apply do exactly the same thing to the screen.
+function applyProfileOverlay(p) {
+  const out = { preset: { ok: true, skipped: true }, log: { ok: true, skipped: true } };
+  const preset = p.preset ? PRESETS.find((x) => x.id === p.preset) : null;
+  if (preset) {
+    saveSettings({ theme: preset.theme, position: preset.position, scale: preset.scale, opacity: preset.opacity, autoHide: preset.autoHide });
+    out.preset = { ok: true, id: preset.id, theme: preset.theme };
+  }
+  if (typeof p.log === 'boolean') {
+    if (p.log && !log) startLog();
+    else if (!p.log && log) stopLog();
+    out.log = { ok: true, on: !!log };
+  }
+  send('settings', settings());
+  return out;
+}
 // ---- profiles ----
-async function applyProfile(id, { hardware = true, confirmed = false } = {}) {
+async function applyProfile(id, { hardware = true, confirmed = false, chrome = true } = {}) {
   const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
   const caps = await engine.capabilities();
   // A profile's GPU figure is a percentage of the card's default, so it is clamped rather than refused: a 60% profile
@@ -430,6 +447,8 @@ async function applyProfile(id, { hardware = true, confirmed = false } = {}) {
     out.plan = { ok: true, skipped: true };
     out.gpu = { ok: true, skipped: true };
     if (p.overlay) out.overlay = setOverlay(true);
+    const extra = chrome ? applyProfileOverlay(p) : { preset: { ok: true, skipped: true }, log: { ok: true, skipped: true } };
+    out.preset = extra.preset; out.log = extra.log;
     return { ok: true, results: out, hardware: false };
   }
   if (!confirmed && !(await confirmHardwareChanges(`The ${p.name} profile`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
@@ -438,12 +457,15 @@ async function applyProfile(id, { hardware = true, confirmed = false } = {}) {
     ? { ok: false, error: 'No NVIDIA power control on this PC.' }
     : await helper.setPowerLimit(clamped);
   if (p.overlay) out.overlay = setOverlay(true);
+  const extra = chrome ? applyProfileOverlay(p) : { preset: { ok: true, skipped: true }, log: { ok: true, skipped: true } };
+  out.preset = extra.preset; out.log = extra.log;
   return { ok: true, results: out };
 }
 async function applyPreset(id) {
   const p = PRESETS.find((x) => x.id === id); if (!p) return { ok: false, error: 'Preset not found.' };
   saveSettings({ theme: p.theme, position: p.position, scale: p.scale, opacity: p.opacity, autoHide: p.autoHide });
-  const pr = await applyProfile(p.profile);
+  // The preset has already set the style and the logging; the profile must not set them again or the two fight.
+  const pr = await applyProfile(p.profile, { chrome: false });
   if (pr.cancelled) return { ok: false, cancelled: true, error: 'Cancelled.' };
   setOverlay(true); applyOverlayLook();
   if (p.logging) startLog(); else if (log) stopLog();

@@ -295,17 +295,27 @@ function createFpsTracker() {
       const avgMs = win.reduce((s, v) => s + v, 0) / win.length;
       const recMs = best.recent.reduce((s, f) => s + f[1], 0) / best.recent.length;
       const fpsOf = (ms) => Math.round(1000 / ms);
+      // Pacing, from the same frames the rest of the numbers come from. A stutter is a frame at least twice the
+      // median frame time and at least 4 ms over it, so a steady 240 fps (4.2 ms frames) is not called stuttery by
+      // 0.1 ms of jitter. On pace means within 10% of the median. Both are shares of the same 60 second window as
+      // the 1% low, so the three numbers on the screen always describe the same set of frames.
+      const medMs = pct(sorted, 50);
+      const spikeFloor = Math.max(medMs * 2, medMs + 4);
+      let stutter = 0, paced = 0;
+      for (const ms of win) { if (ms > spikeFloor) stutter++; if (ms >= medMs * 0.9 && ms <= medMs * 1.1) paced++; }
       return {
         app: best.app, fps: fpsOf(recMs), frameMs: +recMs.toFixed(1), avg: fpsOf(avgMs),
         min: fpsOf(sorted[sorted.length - 1]), max: fpsOf(sorted[0]),
         low1: fpsOf(pct(sorted, 99)), low01: fpsOf(pct(sorted, 99.9)),
+        medianMs: +medMs.toFixed(1), stutter, stutterPct: +((stutter / win.length) * 100).toFixed(1),
+        pacingPct: +((paced / win.length) * 100).toFixed(1),
         graph: best.a.frames.slice(-90).map((f) => +f[1].toFixed(1)), frames: win.length
       };
     }
   };
 }
 // Session log: one row per second, exported as CSV.
-const LOG_COLS = ['time', 'app', 'fps', 'avg_fps', 'low1_fps', 'low01_fps', 'frame_ms', 'cpu_pct', 'cpu_temp_c', 'gpu_pct', 'gpu_temp_c', 'gpu_power_w', 'gpu_clock_mhz', 'vram_mb', 'ram_pct'];
+const LOG_COLS = ['time', 'app', 'fps', 'avg_fps', 'low1_fps', 'low01_fps', 'frame_ms', 'stutters', 'pacing_pct', 'cpu_pct', 'cpu_temp_c', 'gpu_pct', 'gpu_temp_c', 'gpu_power_w', 'gpu_clock_mhz', 'vram_mb', 'ram_pct'];
 // RFC 4180 quoting: an app name with a comma, quote or newline no longer shifts the columns.
 // A text value that starts with = + - @ is run as a formula by Excel and LibreOffice; a window or process name is not
 // trusted text, so it gets a leading apostrophe. Numbers are never touched.
@@ -325,7 +335,7 @@ function createSessionLog({ keep = true } = {}) {
   return {
     push(s) {
       const g = (s.gpus && s.gpus[0]) || {}, f = s.fps || {};
-      const row = [new Date(s.t).toISOString(), f.app, f.fps, f.avg, f.low1, f.low01, f.frameMs, s.cpu.load, s.cpu.tempC, g.load, g.tempC, g.powerW, g.coreMHz, g.vramUsedMB, s.ram.pct];
+      const row = [new Date(s.t).toISOString(), f.app, f.fps, f.avg, f.low1, f.low01, f.frameMs, f.stutter, f.pacingPct, s.cpu.load, s.cpu.tempC, g.load, g.tempC, g.powerW, g.coreMHz, g.vramUsedMB, s.ram.pct];
       n++; if (keep) rows.push(row);
       if (acc.first === null) acc.first = s.t; acc.last = s.t;
       if (typeof f.fps === 'number' && f.fps > 0) { acc.fpsN++; acc.fpsSum += f.fps; acc.fpsMin = up(acc.fpsMin, f.fps, Math.min); acc.fpsMax = up(acc.fpsMax, f.fps, Math.max); }

@@ -114,7 +114,7 @@ $('bRun').onclick = async () => {
 };
 async function drawProfiles() {
   const l = await od.profiles();
-  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · overlay' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
+  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · <i>overlay</i>' : ''}${p.preset ? ' · <i>preset</i> ' + esc(p.preset) : ''}${p.log ? ' · <i>log</i>' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
   $('pList').querySelectorAll('button').forEach((b) => b.onclick = async () => {
     const r = await od.applyProfile(b.dataset.id); const x = r.results || {};
     $('pMsg').textContent = r.ok ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${x.gpu.ok ? 'applied' : x.gpu.error}.` : r.error;
@@ -123,7 +123,7 @@ async function drawProfiles() {
 $('pSave').onclick = async () => {
   const name = $('pName').value.trim(); if (!name) { $('pMsg').textContent = 'Enter a profile name.'; return; }
   // No id from the page: the backend builds one that works for every script (Arabic, Cyrillic, CJK...) and never collides on "-".
-  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked });
+  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked, log: $('pLog').checked, preset: $('pPreset').value || null });
   $('pName').value = ''; $('pMsg').textContent = 'Profile saved.'; drawProfiles(); drawAssign();
 };
 drawProfiles();
@@ -132,10 +132,44 @@ drawProfiles();
 let cfg = null, lastS = null, lastGame = null, allThemes = [], moving = false;
 const SAMPLE = { cpu: { load: 42, tempC: 61, perCore: [30, 55, 20, 80, 45, 60, 25, 70] }, ram: { pct: 55 }, battery: { pct: 76, charging: false }, gpus: [{ load: 78, tempC: 68, vramUsedMB: 4200, vramTotalMB: 8192, powerW: 180, coreMHz: 1900 }],
   fps: { fps: 144, frameMs: 6.9, avg: 141, min: 98, max: 160, low1: 112, low01: 90, graph: Array.from({ length: 90 }, (_, i) => 6.5 + Math.abs(Math.sin(i / 5)) * 2 + (i % 31 === 0 ? 14 : 0)) } };
-od.onSample((s) => { lastS = s; if (s.fps) lastGame = s.fps.app; $('gName').textContent = lastGame || 'none'; if ($('fps').classList.contains('on')) document.querySelectorAll('.tc .ov').forEach((el) => OVR.draw(el, el._t, s.fps ? s : Object.assign({}, s, { fps: null }), el._z)); });
+od.onSample((s) => { lastS = s; if (s.fps) lastGame = s.fps.app; $('gName').textContent = lastGame || 'none'; renderPacing(s.fps); if ($('fps').classList.contains('on')) document.querySelectorAll('.tc .ov').forEach((el) => OVR.draw(el, el._t, s.fps ? s : Object.assign({}, s, { fps: null }), el._z)); });
+// Frame pacing card. Everything here is measured from the same frame times as the 1% low; when there is no game
+// the numbers read n/a instead of a zero, and the strip stays empty rather than drawing a flat line that looks calm.
+function renderPacing(f) {
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  const strip = $('pStrip');
+  if (!f || typeof f.fps !== 'number') {
+    set('pLow1', 'n/a'); set('pLow01', 'n/a'); set('pStut', 'n/a'); set('pPace', 'n/a');
+    if (strip) strip.innerHTML = '';
+    return;
+  }
+  set('pLow1', f.low1 + ' fps'); set('pLow01', f.low01 + ' fps');
+  set('pStut', String(f.stutter == null ? 'n/a' : f.stutter));
+  set('pPace', f.pacingPct == null ? 'n/a' : f.pacingPct + '%');
+  if (strip) {
+    const med = f.medianMs || 0, floor = Math.max(med * 2, med + 4);
+    strip.innerHTML = (f.graph || []).map((ms) => {
+      const h = Math.max(4, Math.min(100, med > 0 ? (med / ms) * 100 : 50));
+      return `<u class="${ms > floor ? 'bad' : ''}" style="height:${h.toFixed(0)}%"></u>`;
+    }).join('');
+  }
+}
 function drawGrid() {
   const q = $('tFind').value.trim().toLowerCase(); $('tGrid').innerHTML = '';
-  const list = allThemes.filter((t) => !q || (t.name + ' ' + t.layout).toLowerCase().includes(q)); $('tCount').textContent = allThemes.length + (q ? `, ${list.length} shown` : '');
+  const list = allThemes.filter((t) => !q || (t.name + ' ' + t.layout).toLowerCase().includes(q));
+  // The count never reads zero over an empty grid: either the styles have not arrived, or the filter matched none,
+  // and in both cases the card says which in words and leaves a way back.
+  if (!allThemes.length) {
+    $('tCount').textContent = '';
+    $('tGrid').innerHTML = '<p class="msg">The styles have not loaded yet. If this stays empty, close and reopen REDLINE.</p>';
+    return;
+  }
+  $('tCount').textContent = allThemes.length;
+  if (!list.length) {
+    $('tGrid').innerHTML = `<p class="msg">No style matches "${esc(q)}". <button class="ghost" id="tClear">Show all ${allThemes.length} styles</button></p>`;
+    $('tClear').onclick = () => { $('tFind').value = ''; drawGrid(); };
+    return;
+  }
   list.forEach((t) => {
     const d = document.createElement('div'); d.className = 'tc' + (t.id === cfg.theme ? ' on' : ''); d.dataset.id = t.id;
     d.innerHTML = `<h4>${t.name}</h4><div class="pv"><div class="ov"></div></div>`;
@@ -157,7 +191,14 @@ od.themes().then((m) => {
   cfg = m.settings; allThemes = m.themes;
   $('ovPos').innerHTML = m.positions.map((p) => `<option value="${p}">${p.replace('-', ' ')}</option>`).join('') + '<option value="custom">custom (dragged)</option>';
   syncCfg(); drawGrid(); drawAssign();
+  $('pPreset').innerHTML = '<option value="">no preset</option>' + m.presets.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
   $('pGrid').innerHTML = m.presets.map((p) => `<div class="pc" data-id="${p.id}"><b>${p.name}</b><span>${p.desc}</span></div>`).join('');
+  // Picking a preset in the profile form pre-ticks the session log when that preset logs, so the two controls agree
+  // before the profile is saved. Unticking it afterwards still wins: the profile keeps what the person chose.
+  $('pPreset').onchange = () => {
+    const pr = (m.presets || []).find((x) => x.id === $('pPreset').value);
+    if (pr && typeof pr.logging === 'boolean') $('pLog').checked = pr.logging;
+  };
   $('pGrid').querySelectorAll('.pc').forEach((c) => c.onclick = async () => {
     $('presetMsg').textContent = 'Applying...'; const r = await od.preset(c.dataset.id); cfg = (await od.themes()).settings; syncCfg(); drawGrid();
     const x = r.profile || {}; $('presetMsg').textContent = r.ok ? `Preset applied. Power plan: ${x.plan && x.plan.ok ? 'set' : (x.plan && x.plan.error) || 'n/a'}. GPU limit: ${x.gpu && x.gpu.ok ? 'set' : (x.gpu && x.gpu.error) || 'n/a'}.${r.logging ? ' Session log is recording.' : ''}` : r.error;

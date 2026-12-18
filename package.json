@@ -1,7 +1,7 @@
 {
   "name": "redline",
   "productName": "REDLINE",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "REDLINE: real-time PC hardware monitor, FPS overlay, benchmark and profiles",
   "main": "src/main.js",
   "author": {

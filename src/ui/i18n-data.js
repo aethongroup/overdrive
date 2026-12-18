@@ -2,6 +2,16 @@
 // Arabic is hand-written; other languages are machine-translated and added in batches.
 window.I18N_DATA = {
 "ar": {
+ "Frame pacing": "إيقاع الإطارات",
+ "1% low": "أدنى ١٪",
+ "0.1% low": "أدنى ٠٫١٪",
+ "Stutters": "تقطيعات",
+ "On pace": "على الإيقاع",
+ "A stutter is a frame at least twice the median frame time. On pace means within 10% of it. Both cover the last minute of play and need PresentMon with a game running; without one they read n/a rather than a guess.": "التقطيعة إطار زمنه ضعف الوسيط على الأقل، و«على الإيقاع» يعني داخل ١٠٪ من الوسيط. الرقمان يغطيان آخر دقيقة لعب ويحتاجان PresentMon مع لعبة تعمل؛ وبدون لعبة يظهر n/a بدل تخمين.",
+ "session log": "سجل الجلسة",
+ "no preset": "بدون إعداد جاهز",
+ "preset": "إعداد",
+ "log": "سجل",
  "04 · Pin Cards": "04 · بطاقات مثبّتة",
  "T1 · Dock": "T1 · رصيف",
  "T2 · Column": "T2 · عمود",

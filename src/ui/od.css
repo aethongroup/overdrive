@@ -84,3 +84,15 @@ nav button.on{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14
 /* no backdrop-filter (old Chromium, or a GPU that refuses it): keep the tint, drop the blur, stay readable */
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.card,.tb,.pc,.tc{background:rgba(13,13,16,.94)!important}}
 
+
+/* Frame pacing: four numbers a player actually feels, and a strip of the last ninety frames. */
+.pace{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.pace .pm{flex:1 1 120px;min-width:110px;border:1px solid var(--line);border-left:4px solid var(--b);background:var(--card);padding:10px 12px}
+.pace .pm b{display:block;font-size:24px;line-height:1.1;color:var(--tx);direction:ltr;unicode-bidi:isolate;text-align:left}
+html[dir="rtl"] .pace .pm b{text-align:right}
+html[dir="rtl"] .pace .pm span{letter-spacing:0;text-transform:none}
+.pace .pm span{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pstrip{display:flex;align-items:flex-end;gap:2px;height:54px;padding:6px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pstrip u{flex:1;background:var(--a);opacity:.75;border-radius:1px;min-height:3px}
+.pstrip u.bad{background:var(--bad);opacity:1}
+body[data-mode="light"] .pstrip{background:rgba(0,0,0,.03)}

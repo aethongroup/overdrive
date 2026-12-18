@@ -40,6 +40,7 @@
   --a:#9d8bff;
   --b:#ff9a6b;
   --a-fill:#7b5cf0;
+  --a-fill-h:#8b6dff;
   --a-ink:#0d0a16;
 }
 
@@ -206,7 +207,7 @@ button.act{
   text-transform:none!important;
   box-shadow:none!important;
 }
-button.act:hover{background:#8b6dff!important}
+button.act:hover{background:var(--a-fill-h,#8b6dff)!important}
 button.ghost{
   background:rgba(255,255,255,.045)!important;
   color:var(--tx)!important;

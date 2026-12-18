@@ -1,10 +1,10 @@
 'use strict';
 const fs = require('fs'); const path = require('path');
 const DEFAULTS = [
-  { id: 'balanced', name: 'Balanced', powerPlan: 'balanced', gpuPowerPct: 100, overlay: false },
-  { id: 'quiet', name: 'Quiet', powerPlan: 'saver', gpuPowerPct: 70, overlay: false },
-  { id: 'gaming', name: 'Gaming', powerPlan: 'performance', gpuPowerPct: 100, overlay: true },
-  { id: 'battery', name: 'Laptop battery', powerPlan: 'saver', gpuPowerPct: 60, overlay: true }
+  { id: 'balanced', name: 'Balanced', powerPlan: 'balanced', gpuPowerPct: 100, overlay: false, log: false, preset: null },
+  { id: 'quiet', name: 'Quiet', powerPlan: 'saver', gpuPowerPct: 70, overlay: false, log: false, preset: null },
+  { id: 'gaming', name: 'Gaming', powerPlan: 'performance', gpuPowerPct: 100, overlay: true, log: false, preset: 'competitive' },
+  { id: 'battery', name: 'Laptop battery', powerPlan: 'saver', gpuPowerPct: 60, overlay: true, log: false, preset: 'battery' }
 ];
 const file = (dir) => path.join(dir, 'profiles.json');
 const POWER_PLANS = ['balanced', 'saver', 'performance'];
@@ -25,7 +25,11 @@ function upsert(dir, p) {
   const id = typeof p.id === 'string' && p.id !== '' && p.id !== '-' ? p.id.slice(0, 60) : makeId(name);
   const list = load(dir); const i = list.findIndex((x) => x.id === id);
   const clean = { id, name, powerPlan: POWER_PLANS.includes(p.powerPlan) ? p.powerPlan : 'balanced',
-    gpuPowerPct: Math.min(100, Math.max(40, Number(p.gpuPowerPct) || 100)), overlay: !!p.overlay };
+    gpuPowerPct: Math.min(100, Math.max(40, Number(p.gpuPowerPct) || 100)), overlay: !!p.overlay,
+    // A profile is not only hardware. It also says which overlay style to wear and whether the session is logged,
+    // so assigning it to a game switches the whole setup and not one third of it.
+    log: !!p.log,
+    preset: typeof p.preset === 'string' && p.preset.trim() !== '' ? p.preset.trim().slice(0, 40) : null };
   if (i >= 0) list[i] = clean; else list.push(clean);
   return save(dir, list);
 }
