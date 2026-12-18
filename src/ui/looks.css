@@ -70,7 +70,7 @@ body[data-look="monitor"] #mon .grid>.card .msg{flex:1 0 100%!important;margin:0
 .lk:hover{border-color:var(--a)}
 .lk.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
 .lk h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;color:var(--tx);font-weight:600}
-.lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;height:126px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%);border-radius:8px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 body[data-mode="light"] .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#eef1f4,#dfe4e9 70%)}
 /* redline-mix.css carries `.pv{background:rgba(0,0,0,.25)!important}` for the Styles grid, written unscoped, so
    it also painted these previews: in night mode a black wash, and in day mode a grey box sitting on a white page -
@@ -80,7 +80,17 @@ body[data-mode="light"] .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#
 #lkLooks .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#1b2530,#0b0f14 70%)!important}
 body[data-mode="light"] #lkLooks .lk .pv{background:radial-gradient(120% 120% at 50% 0%,#f7f8fa,#eceff2 70%)!important}
 .lk .pv .ov{flex:0 0 auto}
+/* the preview's scaled copy sits in a wrapper of the scaled size, so the tile centres the whole shape */
+.lk .pv .pvw{position:relative;flex:0 0 auto}
+.lk .pv .pvw .ov{position:absolute;left:0;top:0;zoom:1}
 .lk small{display:block;margin-top:8px;font-size:11px;line-height:1.35;color:var(--mute)}
 .lk-dash{display:flex;gap:8px;flex-wrap:wrap}
 .lk-dash button{text-align:left}
 .lk-dash button.on{border-color:var(--a);color:var(--tx)}
+
+/* The picker holds the whole library now, so it scrolls inside its own box instead of running the page
+   away: a fixed-height well on desktop, a shorter one on a phone, never a half-cut row. */
+.lk-grid{padding:2px 2px 2px 0}
+.lk-grid::-webkit-scrollbar{width:9px}
+.lk-grid::-webkit-scrollbar-thumb{background:var(--bd);border-radius:9px}
+@media (max-width:700px){.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

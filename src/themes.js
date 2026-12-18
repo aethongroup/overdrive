@@ -48,12 +48,42 @@ function size(layout, fields) {
   if (layout === 'side') return [136, 22 + n * 34];
   if (layout === 'hud') return [290, 46 + n * 29];
   if (layout === 'dock') return [Math.max(420, n * 118), 58];
-  if (layout === 'ribbon') return [Math.max(430, n * 108), 52];
+  if (layout === 'ribbon') return [Math.max(430, n * 112), 68];
   if (layout === 'cards') return [286, 40 + n * 40];
   if (layout === 'column') return [236, 22 + n * 44];
   if (layout === 'hero') return [430, 214];
   if (layout === 'outline') return [400, 116];
-  if (layout === 'duo') return [392, 118];
+  if (layout === 'duo') return [348, 136];
+  if (layout === 'arc') return [300, 150];
+  if (layout === 'ring') return [200, 200];
+  if (layout === 'dial') return [300, 196];
+  if (layout === 'wheel') return [230, 230];
+  if (layout === 'bars') return [240, 130];
+  if (layout === 'ruler') return [168, 168];
+  if (layout === 'mirror') return [380, 120];
+  if (layout === 'segments') return [400, 100];
+  if (layout === 'tabs') return [340, 80];
+  if (layout === 'table') return [300, 170];
+  if (layout === 'split') return [430, 150];
+  if (layout === 'cells') return [470, 74];
+  if (layout === 'pill') return [220, 64];
+  if (layout === 'stack') return [230, 170];
+  if (layout === 'orbit') return [250, 250];
+  if (layout === 'tags') return [310, 170];
+  if (layout === 'editorial') return [384, 152];
+  if (layout === 'score') return [350, 150];
+  if (layout === 'block') return [268, 136];
+  if (layout === 'ladder') return [270, 170];
+  if (layout === 'axis') return [350, 170];
+  if (layout === 'wave') return [430, 120];
+  if (layout === 'tape') return [520, 48];
+  if (layout === 'strip') return [430, 100];
+  if (layout === 'hex') return [276, 162];
+  if (layout === 'notch') return [290, 130];
+  if (layout === 'term') return [352, 126];
+  if (layout === 'matrix') return [302, 104];
+  if (layout === 'bracket') return [250, 130];
+  if (layout === 'columns') return [330, 140];
   return [262, 44 + (n - (g ? 1 : 0) - (c ? 1 : 0)) * 21 + g + c];
 }
 const mk = (id, name, layout, fieldKey, pal) => {
@@ -109,7 +139,31 @@ Object.assign(PAL, {
   coralD: X('Coral', 'rgba(26,14,12,.93)', '#f8ece8', '#e08878', 'rgba(255,255,255,.10)'),
   coralL: X('Coral Day', 'rgba(255,250,248,.96)', '#2a1714', '#b5563f', 'rgba(42,23,20,.12)'),
   tealD: X('Teal', 'rgba(10,20,20,.93)', '#e6f6f2', '#7fd3c4', 'rgba(255,255,255,.10)'),
-  tealL: X('Teal Day', 'rgba(247,253,252,.96)', '#0f2422', '#1f8a78', 'rgba(15,36,34,.12)')
+  tealL: X('Teal Day', 'rgba(247,253,252,.96)', '#0f2422', '#1f8a78', 'rgba(15,36,34,.12)'),
+  violetD: X('Violet', 'rgba(18,12,30,.94)', '#efeaf9', '#b39ddb', 'rgba(255,255,255,.10)'),
+  violetL: X('Violet Day', 'rgba(252,250,255,.96)', '#221a33', '#6b4fa0', 'rgba(34,26,51,.12)'),
+  copperD: X('Copper', 'rgba(24,14,8,.94)', '#f6e9dd', '#d98f5a', 'rgba(255,255,255,.10)'),
+  copperL: X('Copper Day', 'rgba(255,251,247,.96)', '#2b1a0e', '#a3622f', 'rgba(43,26,14,.12)'),
+  steelD: X('Steel', 'rgba(12,16,22,.94)', '#e6edf5', '#7d93ad', 'rgba(255,255,255,.12)'),
+  steelL: X('Steel Day', 'rgba(249,251,253,.96)', '#141b24', '#44607e', 'rgba(20,27,36,.14)'),
+  limeD: X('Lime', 'rgba(12,16,6,.94)', '#eef7d8', '#a9d04a', 'rgba(255,255,255,.10)'),
+  limeL: X('Lime Day', 'rgba(252,255,244,.96)', '#1d2410', '#5f7f18', 'rgba(29,36,16,.12)'),
+  roseD: X('Rose', 'rgba(26,12,18,.94)', '#f9e8ef', '#e08aa8', 'rgba(255,255,255,.10)'),
+  roseL: X('Rose Day', 'rgba(255,250,252,.96)', '#2c1520', '#a8496c', 'rgba(44,21,32,.12)'),
+  sandD: X('Sand', 'rgba(24,21,14,.94)', '#f4efe0', '#cbb27a', 'rgba(255,255,255,.10)'),
+  sandL: X('Sand Day', 'rgba(255,253,246,.96)', '#2a2417', '#8a7440', 'rgba(42,36,23,.12)'),
+  plumD: X('Plum', 'rgba(20,10,22,.94)', '#f3e8f5', '#c58ad4', 'rgba(255,255,255,.10)'),
+  plumL: X('Plum Day', 'rgba(254,250,255,.96)', '#241328', '#7a4a8c', 'rgba(36,19,40,.12)'),
+  mossD: X('Moss', 'rgba(14,18,12,.94)', '#e9f0e2', '#9bb87a', 'rgba(255,255,255,.10)'),
+  mossL: X('Moss Day', 'rgba(251,253,247,.96)', '#1d2417', '#5d7541', 'rgba(29,36,23,.12)'),
+  iceD: X('Ice', 'rgba(10,18,24,.94)', '#e3f4fb', '#7fc8e0', 'rgba(255,255,255,.12)'),
+  iceL: X('Ice Day', 'rgba(248,253,255,.96)', '#0f2028', '#2c7f9c', 'rgba(15,32,40,.12)'),
+  rustD: X('Rust', 'rgba(24,12,8,.94)', '#f7e6dd', '#c9704a', 'rgba(255,255,255,.10)'),
+  rustL: X('Rust Day', 'rgba(255,250,247,.96)', '#2b150f', '#96452a', 'rgba(43,21,15,.12)'),
+  indigoD: X('Indigo', 'rgba(10,12,28,.94)', '#e6e9f8', '#7f8ce0', 'rgba(255,255,255,.12)'),
+  indigoL: X('Indigo Day', 'rgba(249,250,255,.96)', '#141833', '#3f4a9e', 'rgba(20,24,51,.12)'),
+  ochreD: X('Ochre', 'rgba(22,18,8,.94)', '#f6efd9', '#d4b055', 'rgba(255,255,255,.10)'),
+  ochreL: X('Ochre Day', 'rgba(255,252,244,.96)', '#282010', '#8f6f1f', 'rgba(40,32,16,.12)')
 });
 const LOOKS = [
   ['look-04', '04 · Pin Cards', 'cards', ['fps', 'graph', 'gpu', 'cpu'], 'ink', 'inkL'],
@@ -118,12 +172,44 @@ const LOOKS = [
   ['look-hero', 'T3 · Hero', 'hero', ['fps', 'graph', 'gpu', 'cpu', 'ram'], 'slateD', 'slateL'],
   ['look-outline', 'T4 · Outline', 'outline', ['fps', 'gpu', 'cpu', 'ram'], 'bareD', 'bareL'],
   ['look-ribbon', 'T5 · Ribbon', 'ribbon', ['fps', 'frame', 'gpu', 'cpu', 'ram'], 'coralD', 'coralL'],
-  ['look-duo', 'T6 · Duo', 'duo', ['fps', 'gpu', 'cpu'], 'tealD', 'tealL']
+  ['look-duo', 'T6 · Duo', 'duo', ['fps', 'gpu', 'cpu'], 'tealD', 'tealL'],
+  ['look-arc', 'G1 · Arc', 'arc', ['fps', 'gpu', 'cpu'], 'violetD', 'violetL', 'Semicircle gauge, the frame rate in the mouth of it'],
+  ['look-ring', 'G2 · Ring', 'ring', ['fps', 'gpu', 'ram'], 'copperD', 'copperL', 'One full ring, readings pinned around it'],
+  ['look-dial', 'G3 · Dial', 'dial', ['fps', 'gputemp', 'cputemp'], 'steelD', 'steelL', 'A needle dial, temperatures under the glass'],
+  ['look-wheel', 'G4 · Wheel', 'wheel', ['fps', 'cpu', 'gpu', 'ram'], 'limeD', 'limeL', 'Three rings inside each other, load in each band'],
+  ['look-bars', 'M1 · Bars', 'bars', ['fps', 'cpu', 'gpu', 'ram'], 'roseD', 'roseL', 'Four vertical bars, height is the reading'],
+  ['look-ruler', 'M2 · Ruler', 'ruler', ['fps', 'cpu', 'gpu', 'ram'], 'sandD', 'sandL', 'A ruler down the screen edge, ticks are the readings'],
+  ['look-mirror', 'M3 · Mirror', 'mirror', ['fps', 'low1', 'low01'], 'plumD', 'plumL', 'Two bars meeting in the middle, frame time on both sides'],
+  ['look-segments', 'M4 · Segments', 'segments', ['fps', 'cpu', 'gpu', 'ram', 'vram'], 'mossD', 'mossL', 'One segmented strip, each block a different reading'],
+  ['look-tabs', 'P1 · Tabs', 'tabs', ['fps', 'gpu', 'cpu', 'ram'], 'iceD', 'iceL', 'A tab strip on top, the value line under it'],
+  ['look-table', 'P2 · Table', 'table', ['fps', 'frame', 'cpu', 'cputemp', 'gpu', 'gputemp', 'vram', 'ram'], 'indigoD', 'indigoL', 'A small table with a header row, everything at once'],
+  ['look-split', 'P3 · Split', 'split', ['fps', 'gpu', 'cpu', 'ram', 'power'], 'rustD', 'rustL', 'Split panel: frame rate on one side, the rest on the other'],
+  ['look-cells', 'P4 · Cells', 'cells', ['fps', 'gpu', 'cpu', 'ram', 'cputemp'], 'ochreD', 'ochreL', 'Cells in a row, hairline between each'],
+  ['look-pill', 'D1 · Pill', 'pill', ['fps', 'gpu', 'cpu', 'ram'], 'ink', 'inkL', 'A single pill, three dots for everything else'],
+  ['look-stack', 'D2 · Stack', 'stack', ['fps', 'gpu', 'cpu', 'ram'], 'amberD', 'amberL', 'Separate pills, one reading each, stacked'],
+  ['look-orbit', 'D3 · Orbit', 'orbit', ['fps', 'cpu', 'gpu', 'ram'], 'violetD', 'violetL', 'Frame rate at the centre, readings orbiting it'],
+  ['look-tags', 'D4 · Tags', 'tags', ['fps', 'gputemp', 'cputemp', 'power'], 'coralD', 'coralL', 'Loose tags with leader lines back to one anchor'],
+  ['look-editorial', 'E1 · Editorial', 'editorial', ['fps', 'low1', 'gpu', 'cpu'], 'bareD', 'bareL', 'One huge number over a rule, labels under it'],
+  ['look-score', 'E2 · Score', 'score', ['fps', 'cpu', 'gpu', 'ram'], 'slateD', 'slateL', 'Scoreboard: number, unit, three columns beneath'],
+  ['look-block', 'E3 · Block', 'block', ['fps', 'gpu'], 'tealD', 'tealL', 'One solid block of colour, the number knocked out of it'],
+  ['look-ladder', 'E4 · Ladder', 'ladder', ['fps', 'frame', 'low1', 'cpu', 'gpu'], 'sageD', 'sageL', 'Rows stepping to the right like a ladder'],
+  ['look-axis', 'S1 · Axis', 'axis', ['fps', 'graph', 'low1'], 'copperD', 'copperL', 'A small chart with drawn axes and their labels'],
+  ['look-wave', 'S2 · Wave', 'wave', ['fps', 'graph'], 'iceD', 'iceL', 'The frame line as a wave, the number riding it'],
+  ['look-tape', 'S3 · Tape', 'tape', ['fps', 'cpu', 'gpu', 'ram', 'time'], 'ink', 'inkL', 'One ticker tape of readings, dashed between them'],
+  ['look-strip', 'S4 · Strip', 'strip', ['fps', 'frame', 'low1', 'gpu'], 'plumD', 'plumL', 'A film strip of frames with a caption row'],
+  ['look-hex', 'X1 · Hex', 'hex', ['fps', 'gpu', 'cpu', 'ram'], 'limeD', 'limeL', 'A hexagon holding the frame rate, chips beside it'],
+  ['look-notch', 'X2 · Notch', 'notch', ['fps', 'gpu', 'cpu'], 'rustD', 'rustL', 'A card with one corner cut away, accent on the cut'],
+  ['look-term', 'X3 · Term', 'term', ['fps', 'frame', 'cpu', 'gpu', 'ram'], 'mossD', 'mossL', 'A terminal block, one line per reading, prompt and cursor'],
+  ['look-matrix', 'X4 · Matrix', 'matrix', ['fps', 'cpu', 'gpu'], 'steelD', 'steelL', 'A dot-matrix readout, the number spelled in dots'],
+  ['look-bracket', 'X5 · Bracket', 'bracket', ['fps', 'gpu', 'cpu', 'ram'], 'sandD', 'sandL', 'Corner brackets only, readings inside them'],
+  ['look-columns', 'X6 · Columns', 'columns', ['fps', 'gpu', 'cpu'], 'indigoD', 'indigoL', 'Three columns of numbers, dividers between']
 ];
 const LOOK_THEMES = [];
-LOOKS.forEach(([id, name, layout, fields, dark, light]) => {
-  LOOK_THEMES.push(mk(id, name, layout, fields, dark));
-  LOOK_THEMES.push(mk(id + '-l', name + ' (day)', layout, fields, light));
+LOOKS.forEach(([id, name, layout, fields, dark, light, note], i) => {
+  // The picker reads these three fields straight off the theme, so a look exists in one place only.
+  const a = mk(id, name, layout, fields, dark); a.look = true; a.note = note || ''; a.order = i;
+  const b = mk(id + '-l', name + ' (day)', layout, fields, light); b.look = true; b.note = a.note; b.order = i;
+  LOOK_THEMES.push(a, b);
 });
 // The default look is 04, so it leads the list the Styles grid and the Look picker both read.
 THEMES.unshift(...LOOK_THEMES);

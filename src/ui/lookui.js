@@ -7,20 +7,22 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const KEY_MODE = 'rl.look.mode', KEY_DASH = 'rl.look.dash';
-  const LOOKS = [
-    ['look-04', '04 · Pin Cards', 'Four floating cards, drag and pin, 12% when idle'],
-    ['look-dock', 'T1 · Dock', 'One raised dock at the bottom centre'],
-    ['look-column', 'T2 · Column', 'One narrow column on the left edge'],
-    ['look-hero', 'T3 · Hero', 'Frame rate huge, three chips under it'],
-    ['look-outline', 'T4 · Outline', 'Hairlines only, nothing filled'],
-    ['look-ribbon', 'T5 · Ribbon', 'One ribbon across the top edge'],
-    ['look-duo', 'T6 · Duo', 'Two cards only: frame rate and temperatures']
-  ];
+  // The picker reads the look list off the themes themselves (themes.js marks each look), so a new
+  // look is added in one place and appears here with its own name and note. Order is the table's order.
+  const looks = () => {
+    const l = window.__OVTHEMES || window.ALL_THEMES || [];
+    return l.filter((x) => x.look && !/-l$/.test(x.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
+  };
   const DASH = [
     ['timeline', 'Timeline', 'The frame-time line is the page, four cards under it'],
     ['wall', 'Wall', 'Every reading at once as a grid of cards'],
     ['monitor', 'Monitor', 'One dense table of rows, fastest to scan']
   ];
+  // Look names and notes live in themes.js in English; the program's own dictionaries carry the rest.
+  // The tile translates its own text so a look added here is never left in English inside an Arabic UI.
+  const tr = (x) => {
+    try { const d = window.I18N_DATA && window.I18N_DATA[window.odLang ? odLang() : 'en']; return (d && d[x]) || x; } catch (e) { return x; }
+  };
   const mode = () => localStorage.getItem(KEY_MODE) === 'light' ? 'light' : 'dark';
   const dash = () => localStorage.getItem(KEY_DASH) || 'timeline';
   const lookId = (id) => mode() === 'light' ? id + '-l' : id;
@@ -50,18 +52,44 @@
     const host = $('lkLooks');
     if (!host) return;
     host.innerHTML = '';
-    LOOKS.forEach(([id, name, note]) => {
+    looks().forEach((th) => {
+      const id = th.id, name = th.name, note = th.note || '';
       const d = document.createElement('div');
       d.className = 'lk'; d.dataset.id = id;
-      d.innerHTML = '<h4>' + name + '</h4><div class="pv"></div><small>' + note + '</small>';
+      d.innerHTML = '<h4 dir="auto">' + tr(name) + '</h4><div class="pv"></div><small dir="auto">' + tr(note) + '</small>';
+      host.appendChild(d);
       const pv = d.querySelector('.pv');
+      // The preview is the look at its real pixel size, scaled to fit by a transform. A wrapper carries the
+      // scaled size so the tile can centre it, and the look's own box never changes size or gets cropped:
+      // a tall look shrinks to fit its card, a wide one keeps its proportions, and a phone tile is a
+      // smaller copy of the same shape rather than a window cut out of it.
+      const wrap = document.createElement('div');
+      wrap.className = 'pvw'; pv.appendChild(wrap);
       const ov = document.createElement('div');
-      ov.className = 'ov'; pv.appendChild(ov);
+      ov.className = 'ov'; wrap.appendChild(ov);
       const list = window.__OVTHEMES || window.ALL_THEMES || [];
       const t = list.find((x) => x.id === lookId(id)) || list.find((x) => x.id === id);
       if (t && window.OVR) {
-        const k = Math.min(1, 186 / t.size[0], 104 / t.size[1]);
-        OVR.draw(ov, t, sample(), k);
+        OVR.draw(ov, t, sample(), 1);
+        ov.style.zoom = '1';
+        ov.style.width = t.size[0] + 'px';
+        ov.style.height = t.size[1] + 'px';
+        // Fit from the tile as it is now, and again whenever the tile changes size: the picker reflows
+        // between one and two columns, and a window resize must not leave a preview sized for the old tile.
+        let last = -1;
+        const fit = () => {
+          const w = Math.max(t.size[0], ov.scrollWidth), h = Math.max(t.size[1], ov.scrollHeight);
+          const k = Math.min(1, (pv.clientWidth - 14) / w, (pv.clientHeight - 14) / h);
+          if (Math.abs(k - last) < 0.001) return;
+          last = k;
+          ov.style.transformOrigin = '0 0';
+          ov.style.transform = 'scale(' + k + ')';
+          wrap.style.width = (w * k) + 'px';
+          wrap.style.height = (h * k) + 'px';
+        };
+        fit();
+        requestAnimationFrame(fit);
+        if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ro.observe(pv); }
       }
       d.onclick = async () => {
         const chosen = lookId(id);
@@ -69,14 +97,13 @@
         document.querySelectorAll('#lkLooks .lk').forEach((x) => x.classList.toggle('on', x.dataset.id === id));
         const s = $('lkMsg'); if (s) s.textContent = name + ' applied to the overlay, ' + mode() + '.';
       };
-      host.appendChild(d);
     });
     const dh = $('lkDash');
     if (dh) {
       dh.innerHTML = '';
       DASH.forEach(([id, name, note]) => {
         const b = document.createElement('button');
-        b.className = 'ghost'; b.dataset.dash = id; b.innerHTML = '<b>' + name + '</b><br><span style="font-size:11px;opacity:.7">' + note + '</span>';
+        b.className = 'ghost'; b.dataset.dash = id; b.innerHTML = '<b>' + tr(name) + '</b><br><span style="font-size:11px;opacity:.7">' + tr(note) + '</span>';
         b.onclick = () => { localStorage.setItem(KEY_DASH, id); applyDash(); };
         dh.appendChild(b);
       });
