@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silikonu)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS qurulur və keçid cari buraxılışa gedir, lakin .dmg imzasızdır, ona görə də Gatekeeper kimsə real Mac-da birini açıb onun işlədiyini təsdiqləyənə qədər iki dəfə klikləməklə ondan imtina edir. Hələ heç kim yoxdur.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS qurmalar mövcuddur və keçid cari buraxılışa gedir, lakin .dmg imzasızdır, ona görə də Gatekeeper kimsə real Mac-da birini açıb onun işlədiyini təsdiqləyənə qədər iki dəfə klikləməklə ondan imtina edir. Hələ heç kim yoxdur.",
  "Benchmark failed:": "Benchmark uğursuz oldu:",
  "Clock lock": "Saat kilidi",
  "Done moving": "Hərəkət bitdi",

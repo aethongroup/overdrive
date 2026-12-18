@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (silikon tat-tuffieħ)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds jeżistu u l-link tmur għar-rilaxx attwali, iżda l-.dmg mhix iffirmata, għalhekk Gatekeeper jirrifjutaha fuq double-click sakemm xi ħadd jiftaħ waħda fuq Mac reali u tikkonferma li taħdem. Ħadd ma għadu.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds jeżistu u l-link tmur għar-rilaxx attwali, iżda l-.dmg mhix iffirmata, għalhekk Gatekeeper jirrifjutaha fuq ikklikkja darbtejn sakemm xi ħadd jiftaħ waħda fuq Mac reali u tikkonferma li taħdem. Ħadd għadu.",
  "Benchmark failed:": "Il-parametru referenzjarju falla:",
  "Clock lock": "Lock arloġġ",
  "Done moving": "Għamel ċaqliq",

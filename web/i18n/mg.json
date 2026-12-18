@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Misy ny fananganana macOS ary ny rohy mankany amin'ny famoahana amin'izao fotoana izao, fa ny .dmg dia tsy misy sonia, ka ny Gatekeeper dia mandà izany amin'ny kitiho indroa mandra-panokatra ny iray amin'ny Mac tena izy ary manamarina fa mandeha. Tsy mbola nisy olona nanao izany.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS dia misy ny fananganana ary ny rohy mankany amin'ny famoahana ankehitriny, fa ny .dmg dia tsy misy sonia, ka ny Gatekeeper dia mandà izany amin'ny tsindry indroa mandra-panokatra ny iray amin'ny Mac tena izy ary manamarina fa mandeha. Tsy mbola nisy olona nanao izany.",
  "Benchmark failed:": "Tsy nahomby ny benchmark:",
  "Clock lock": "Hidin'ny famantaranandro",
  "Done moving": "Vita mihetsika",
@@ -83,7 +83,7 @@
  "Power plans": "Drafitr'asa",
  "Stop session log": "Atsaharo ny log session",
  "Supported": "Tohanana",
- "Testing": "fizahan-toetra",
- "thread": "tari-dresaka",
+ "Testing": "Fitsapana",
+ "thread": "kofehy",
  "threads": "kofehy"
 }

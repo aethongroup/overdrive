@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Епл силикон)",
  "macOS (Intel)": "macOS (Интел)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Изградбите macOS постојат и врската оди до тековното издание, но .dmg е непотпишана, па Gatekeeper ја одбива со двоен клик додека некој не отвори една на вистински Mac и не потврди дека работи. Сè уште никој не.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Изградбите на macOS постојат и врската оди до тековното издание, но .dmg е непотпишана, па Gatekeeper ја одбива со двоен клик додека некој не отвори една на вистински Mac и не потврди дека работи. Сè уште никој не.",
  "Benchmark failed:": "Репер не успеа:",
  "Clock lock": "Заклучување на часовникот",
  "Done moving": "Завршено движење",

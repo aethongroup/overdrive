@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (siliciu Apple)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Compilările macOS există și linkul merge la versiunea curentă, dar .dmg este nesemnat, așa că Gatekeeper îl refuză printr-un dublu clic până când cineva deschide unul pe un Mac adevărat și confirmă că rulează. Nimeni nu a făcut-o încă.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS build-uri există și linkul merge la versiunea curentă, dar .dmg este nesemnat, așa că Gatekeeper îl refuză printr-un dublu clic până când cineva deschide unul pe un Mac real și confirmă că rulează. Nimeni nu a făcut-o încă.",
  "Benchmark failed:": "Benchmark eșuat:",
  "Clock lock": "Blocare ceas",
  "Done moving": "Mișcarea gata",

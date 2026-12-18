@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple Silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Zostavy macOS existujú a odkaz ide na aktuálne vydanie, ale .dmg nie je podpísané, takže Gatekeeper ho odmietne dvojitým kliknutím, kým niekto neotvorí nejakú na skutočnom Macu a nepotvrdí, že beží. Ešte nikto.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "Zostavy macOS existujú a odkaz ide na aktuálne vydanie, ale .dmg nie je podpísané, takže ho Gatekeeper odmietne dvojitým kliknutím, kým niekto neotvorí na skutočnom Macu a nepotvrdí, že beží. Ešte nikto.",
  "Benchmark failed:": "Porovnávanie zlyhalo:",
  "Clock lock": "Zámok hodín",
  "Done moving": "Hotové sťahovanie",

@@ -156,7 +156,15 @@ window.I18N_DATA = {
  "threads": "خيوط معالجة",
  "Settings": "الإعدادات"
 
-},
+,
+ "Dashboard layout": "تخطيط اللوحة",
+ "Day": "نهار",
+ "Look": "الشكل",
+ "Night": "ليل",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "شكل الطبقية داخل اللعبة. كل شكل له نسخة ليلية ونسخة نهارية، والضغط على أي منهما يطبّقه فورًا واللعبة شغّالة، والبرنامج يفتكره.",
+ "The program when no game is running.": "شكل البرنامج وهو مش شغّال أي لعبة.",
+ "dark": "ليلي",
+ "light": "نهاري"},
 "es": {
  "Settings": "Configuración",
  "Benchmark failed:": "El punto de referencia falló:",
@@ -172,7 +180,7 @@ window.I18N_DATA = {
  "Supported": "Apoyado",
  "Testing": "Pruebas",
  "thread": "hilo",
- "threads": "trapos",
+ "threads": "hilos",
  "Temperature alerts": "Alertas de temperatura",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Aparece una notificación cuando un sensor alcanza su límite. Alerta una vez y luego otra vez solo después de que el sensor se enfríe 5 °C.",
  "Enable alerts": "Habilitar alertas",
@@ -305,7 +313,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Mostrar REDLINE",
  "Start REDLINE at login": "Comience REDLINE al iniciar sesión",
  "Quit REDLINE": "Salir REDLINE",
- "Language": "Idioma"
+ "Language": "Idioma",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s puede cambiar tu Windows plan de energía y el límite de energía de NVIDIA GPU.",
+ "Apply changes": "Aplicar cambios",
+ "Cancel": "Cancelar",
+ "Confirm hardware changes": "Confirmar cambios de hardware",
+ "Dashboard layout": "Diseño del tablero",
+ "Day": "dia",
+ "Look": "mira",
+ "Night": "noche",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE no aplica estas configuraciones por sí sola cuando se inicia un juego. Continúe solo si desea este cambio ahora.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "La apariencia de superposición en el juego. Cada look tiene una versión de noche y otra de día; Al hacer clic en uno, se aplica de una vez, con el juego aún ejecutándose y el programa lo recuerda.",
+ "The program when no game is running.": "El programa cuando no se está ejecutando ningún juego.",
+ "dark": "oscuro",
+ "light": "luz"
 
 },
 "fr": {
@@ -315,13 +336,13 @@ window.I18N_DATA = {
  "Done moving": "Fini le déménagement",
  "GPU fan control": "Contrôle du ventilateur du GPU",
  "NVIDIA GPU control": "NVIDIA Contrôle GPU",
- "Not available": "Pas disponible",
+ "Not available": "Non disponible",
  "Per-game FPS (PresentMon)": "FPS par jeu (PresentMon)",
  "Per-game FPS stopped:": "FPS par jeu arrêté :",
  "Power plans": "Plans d'alimentation",
  "Stop session log": "Arrêter le journal de session",
- "Supported": "Soutenu",
- "Testing": "Essai",
+ "Supported": "Pris en charge",
+ "Testing": "Tests",
  "thread": "fil",
  "threads": "fils de discussion",
  "Temperature alerts": "Alertes de température",
@@ -456,7 +477,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Afficher REDLINE",
  "Start REDLINE at login": "Commencez REDLINE lors de la connexion",
  "Quit REDLINE": "Quitter REDLINE",
- "Language": "Langue"
+ "Language": "Langue",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s peut modifier votre plan d'alimentation Windows et votre limite de puissance NVIDIA GPU.",
+ "Apply changes": "Appliquer les modifications",
+ "Cancel": "Annuler",
+ "Confirm hardware changes": "Confirmer les modifications matérielles",
+ "Dashboard layout": "Disposition du tableau de bord",
+ "Day": "Jour",
+ "Look": "Regardez",
+ "Night": "Nuit",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE n'applique pas ces paramètres automatiquement au démarrage d'un jeu. Continuez uniquement si vous souhaitez ce changement maintenant.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "L'apparence de la superposition dans le jeu. Chaque look a une version nuit et une version jour ; cliquer dessus l'applique immédiatement, le jeu étant toujours en cours d'exécution, et le programme s'en souvient.",
+ "The program when no game is running.": "Le programme lorsqu'aucun jeu n'est en cours d'exécution.",
+ "dark": "sombre",
+ "light": "lumière"
 
 },
 "de": {
@@ -624,7 +658,7 @@ window.I18N_DATA = {
  "Stop session log": "Parar log de sessão",
  "Supported": "Suportado",
  "Testing": "Teste",
- "thread": "fio",
+ "thread": "tópico",
  "threads": "tópicos",
  "Temperature alerts": "Alertas de temperatura",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Uma notificação aparece quando um sensor atinge seu limite. Ele alerta uma vez e novamente somente depois que o sensor esfria 5 °C.",
@@ -758,14 +792,27 @@ window.I18N_DATA = {
  "Show REDLINE": "Mostrar REDLINE",
  "Start REDLINE at login": "Inicie REDLINE no login",
  "Quit REDLINE": "Sair REDLINE",
- "Language": "Idioma"
+ "Language": "Idioma",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s pode alterar seu plano de energia Windows e o limite de energia da GPU NVIDIA.",
+ "Apply changes": "Aplicar alterações",
+ "Cancel": "Cancelar",
+ "Confirm hardware changes": "Confirme as alterações de hardware",
+ "Dashboard layout": "Layout do painel",
+ "Day": "Dia",
+ "Look": "Olha",
+ "Night": "Noite",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE não aplica essas configurações por si só quando um jogo começa. Continue apenas se desejar essa alteração agora.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "A aparência de sobreposição no jogo. Cada look tem uma versão noturna e outra diurna; clicar em um aplica-o de uma vez, com o jogo ainda em execução, e o programa se lembra dele.",
+ "The program when no game is running.": "O programa quando nenhum jogo está em execução.",
+ "dark": "escuro",
+ "light": "luz"
 
 },
 "it": {
  "Settings": "Impostazioni",
  "Benchmark failed:": "Benchmark fallito:",
  "Clock lock": "Blocco dell'orologio",
- "Done moving": "Trasloco finito",
+ "Done moving": "Finito di traslocare",
  "GPU fan control": "Controllo della ventola della GPU",
  "NVIDIA GPU control": "NVIDIA Controllo GPU",
  "Not available": "Non disponibile",
@@ -909,7 +956,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Mostra REDLINE",
  "Start REDLINE at login": "Avvia REDLINE all'accesso",
  "Quit REDLINE": "Esci REDLINE",
- "Language": "Lingua"
+ "Language": "Lingua",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s può modificare il tuo piano di alimentazione Windows e il limite di potenza della GPU NVIDIA.",
+ "Apply changes": "Applicare le modifiche",
+ "Cancel": "Annulla",
+ "Confirm hardware changes": "Conferma le modifiche hardware",
+ "Dashboard layout": "Disposizione del cruscotto",
+ "Day": "Giorno",
+ "Look": "Guarda",
+ "Night": "Notte",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE non applica queste impostazioni automaticamente all'avvio del gioco. Continua solo se desideri questa modifica adesso.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "L'aspetto dell'overlay nel gioco. Ogni look ha una versione da notte e una da giorno; facendo clic su uno lo si applica immediatamente, con il gioco ancora in esecuzione, e il programma lo ricorda.",
+ "The program when no game is running.": "Il programma quando non è in esecuzione alcun gioco.",
+ "dark": "buio",
+ "light": "luce"
 
 },
 "nl": {
@@ -1060,14 +1120,27 @@ window.I18N_DATA = {
  "Show REDLINE": "Toon REDLINE",
  "Start REDLINE at login": "Start REDLINE bij inloggen",
  "Quit REDLINE": "Sluit REDLINE af",
- "Language": "Taal"
+ "Language": "Taal",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s kan uw Windows energiebeheerplan en NVIDIA GPU-stroomlimiet wijzigen.",
+ "Apply changes": "Wijzigingen toepassen",
+ "Cancel": "Annuleer",
+ "Confirm hardware changes": "Bevestig hardwarewijzigingen",
+ "Dashboard layout": "Dashboard-indeling",
+ "Day": "Dag",
+ "Look": "Kijk",
+ "Night": "Nacht",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE past deze instellingen niet zelfstandig toe wanneer een spel start. Ga alleen verder als u deze wijziging nu wilt.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "De in-game overlay-look. Elke look heeft een nacht- en een dagversie; Als u erop klikt, wordt het meteen toegepast, terwijl het spel nog steeds actief is, en het programma onthoudt het.",
+ "The program when no game is running.": "Het programma als er geen spel actief is.",
+ "dark": "donker",
+ "light": "licht"
 
 },
 "sv": {
  "Settings": "Inställningar",
  "Benchmark failed:": "Benchmark misslyckades:",
  "Clock lock": "Klocklås",
- "Done moving": "Har flyttat färdigt",
+ "Done moving": "Färdig flytta",
  "GPU fan control": "GPU fläktkontroll",
  "NVIDIA GPU control": "NVIDIA GPU-kontroll",
  "Not available": "Ej tillgängligt",
@@ -1211,7 +1284,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Visa REDLINE",
  "Start REDLINE at login": "Starta REDLINE vid inloggning",
  "Quit REDLINE": "Avsluta REDLINE",
- "Language": "Språk"
+ "Language": "Språk",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s kan ändra ditt Windows energischema och NVIDIA GPU effektgräns.",
+ "Apply changes": "Tillämpa ändringar",
+ "Cancel": "Avbryt",
+ "Confirm hardware changes": "Bekräfta hårdvaruändringar",
+ "Dashboard layout": "Instrumentpanelens layout",
+ "Day": "dag",
+ "Look": "Titta",
+ "Night": "Natt",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE tillämpar inte dessa inställningar på egen hand när ett spel startar. Fortsätt bara om du vill ha denna förändring nu.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Överläggsutseendet i spelet. Varje look har en natt- och en dagversion; att klicka på en applicerar det på en gång, med spelet fortfarande igång, och programmet kommer ihåg det.",
+ "The program when no game is running.": "Programmet när inget spel körs.",
+ "dark": "mörkt",
+ "light": "ljus"
 
 },
 "da": {
@@ -1362,7 +1448,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Vis REDLINE",
  "Start REDLINE at login": "Start REDLINE ved login",
  "Quit REDLINE": "Afslut REDLINE",
- "Language": "Sprog"
+ "Language": "Sprog",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s kan ændre din Windows strømplan og NVIDIA GPU strømgrænse.",
+ "Apply changes": "Anvend ændringer",
+ "Cancel": "Annuller",
+ "Confirm hardware changes": "Bekræft hardwareændringer",
+ "Dashboard layout": "Dashboard layout",
+ "Day": "dag",
+ "Look": "Se",
+ "Night": "Nat",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE anvender ikke disse indstillinger alene, når et spil starter. Fortsæt kun, hvis du ønsker denne ændring nu.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Overlay-looket i spillet. Hvert look har en nat- og en dagversion; at klikke på en anvender det på én gang, med spillet stadig kørende, og programmet husker det.",
+ "The program when no game is running.": "Programmet, når intet spil kører.",
+ "dark": "mørkt",
+ "light": "lys"
 
 },
 "no": {
@@ -1376,7 +1475,7 @@ window.I18N_DATA = {
  "Per-game FPS (PresentMon)": "FPS per spill (PresentMon)",
  "Per-game FPS stopped:": "FPS stoppet per spill:",
  "Power plans": "Kraftplaner",
- "Stop session log": "Stopp øktlogg",
+ "Stop session log": "Stopp sesjonslogg",
  "Supported": "Støttes",
  "thread": "tråd",
  "threads": "tråder",
@@ -1512,7 +1611,21 @@ window.I18N_DATA = {
  "Show REDLINE": "Vis REDLINE",
  "Start REDLINE at login": "Start REDLINE ved pålogging",
  "Quit REDLINE": "Avslutt REDLINE",
- "Language": "Språk"
+ "Language": "Språk",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s kan endre Windows strømplan og NVIDIA GPU-strømgrense.",
+ "Apply changes": "Bruk endringer",
+ "Cancel": "Avbryt",
+ "Confirm hardware changes": "Bekreft maskinvareendringer",
+ "Dashboard layout": "Dashboard layout",
+ "Day": "dag",
+ "Look": "Se",
+ "Night": "Natt",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE bruker ikke disse innstillingene alene når et spill starter. Fortsett bare hvis du ønsker denne endringen nå.",
+ "Testing": "Testing",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Overleggsutseendet i spillet. Hvert utseende har en natt- og en dagversjon; Hvis du klikker på en, brukes det med en gang, spillet kjører fortsatt, og programmet husker det.",
+ "The program when no game is running.": "Programmet når ingen spill kjører.",
+ "dark": "mørkt",
+ "light": "lys"
 
 },
 "fi": {
@@ -1529,7 +1642,7 @@ window.I18N_DATA = {
  "Stop session log": "Pysäytä istuntoloki",
  "Supported": "Tuettu",
  "Testing": "Testaus",
- "thread": "kierre",
+ "thread": "lanka",
  "threads": "langat",
  "Temperature alerts": "Lämpötilahälytykset",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Näkyviin tulee ilmoitus, kun anturi saavuttaa rajansa. Se hälyttää kerran ja sitten uudelleen vasta, kun anturi on jäähtynyt 5 °C.",
@@ -1663,7 +1776,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Näytä REDLINE",
  "Start REDLINE at login": "Aloita REDLINE kirjautumisen yhteydessä",
  "Quit REDLINE": "Lopeta REDLINE",
- "Language": "Kieli"
+ "Language": "Kieli",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s voi muuttaa Windows virrankäyttösuunnitelmaasi ja NVIDIA GPU:n tehorajaa.",
+ "Apply changes": "Ota muutokset käyttöön",
+ "Cancel": "Peruuta",
+ "Confirm hardware changes": "Vahvista laitteistomuutokset",
+ "Dashboard layout": "Kojelaudan asettelu",
+ "Day": "päivä",
+ "Look": "Katso",
+ "Night": "Yö",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ei käytä näitä asetuksia yksinään pelin alkaessa. Jatka vain, jos haluat tämän muutoksen nyt.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Pelin sisäinen peittokuva. Jokaisella lookilla on yö- ja päiväversio; napsauttamalla yhtä, se otetaan käyttöön heti pelin ollessa käynnissä ja ohjelma muistaa sen.",
+ "The program when no game is running.": "Ohjelma, kun mikään peli ei ole käynnissä.",
+ "dark": "tumma",
+ "light": "valoa"
 
 },
 "pl": {
@@ -1965,7 +2091,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Zobrazit REDLINE",
  "Start REDLINE at login": "Začněte REDLINE při přihlášení",
  "Quit REDLINE": "Ukončit REDLINE",
- "Language": "Jazyk"
+ "Language": "Jazyk",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s může změnit váš Windows plán napájení a NVIDIA limit výkonu GPU.",
+ "Apply changes": "Použít změny",
+ "Cancel": "Zrušit",
+ "Confirm hardware changes": "Potvrďte změny hardwaru",
+ "Dashboard layout": "Rozložení palubní desky",
+ "Day": "den",
+ "Look": "Podívej",
+ "Night": "Noc",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE tato nastavení sama o sobě nepoužije při spuštění hry. Pokračujte, pouze pokud chcete tuto změnu nyní.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Vzhled překryvné vrstvy ve hře. Každý vzhled má noční a denní verzi; kliknutím na jeden jej použijete najednou, přičemž hra stále běží a program si to pamatuje.",
+ "The program when no game is running.": "Program, když neběží žádná hra.",
+ "dark": "tmavé",
+ "light": "světlo"
 
 },
 "sk": {
@@ -2116,11 +2255,24 @@ window.I18N_DATA = {
  "Show REDLINE": "Zobraziť REDLINE",
  "Start REDLINE at login": "Začnite REDLINE pri prihlásení",
  "Quit REDLINE": "Ukončiť REDLINE",
- "Language": "Jazyk"
+ "Language": "Jazyk",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s môže zmeniť váš plán napájania Windows a limit výkonu GPU NVIDIA.",
+ "Apply changes": "Použiť zmeny",
+ "Cancel": "Zrušiť",
+ "Confirm hardware changes": "Potvrďte zmeny hardvéru",
+ "Dashboard layout": "Rozloženie palubnej dosky",
+ "Day": "deň",
+ "Look": "Pozri",
+ "Night": "Noc",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE nepoužije tieto nastavenia pri spustení hry. Pokračujte, iba ak chcete túto zmenu teraz.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Vzhľad prekrytia v hre. Každý vzhľad má nočnú a dennú verziu; kliknutím na jeden sa aplikuje naraz, pričom hra je stále spustená a program si to zapamätá.",
+ "The program when no game is running.": "Program, keď nie je spustená žiadna hra.",
+ "dark": "tmavé",
+ "light": "svetlo"
 
 },
 "hu": {
- "Settings": "Beállítások",
+ "Settings": "Beállítások elemre",
  "Benchmark failed:": "Az összehasonlítás sikertelen:",
  "Clock lock": "Órazár",
  "Done moving": "Költözés kész",
@@ -2129,7 +2281,7 @@ window.I18N_DATA = {
  "Not available": "Nem elérhető",
  "Per-game FPS (PresentMon)": "Játékonkénti FPS (PresentMon)",
  "Per-game FPS stopped:": "Játékonkénti FPS leállt:",
- "Power plans": "Energetikai tervek",
+ "Power plans": "Energiagazdálkodási tervek",
  "Stop session log": "Munkamenetnapló leállítása",
  "Supported": "Támogatott",
  "Testing": "Tesztelés",
@@ -2267,7 +2419,20 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE megjelenítése",
  "Start REDLINE at login": "Start REDLINE bejelentkezéskor",
  "Quit REDLINE": "Kilépés REDLINE",
- "Language": "Nyelv"
+ "Language": "Nyelv",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s módosíthatja Windows energiasémáját és NVIDIA GPU teljesítménykorlátját.",
+ "Apply changes": "Módosítások alkalmazása",
+ "Cancel": "Mégse",
+ "Confirm hardware changes": "Erősítse meg a hardver módosításait",
+ "Dashboard layout": "A műszerfal elrendezése",
+ "Day": "nap",
+ "Look": "Nézd",
+ "Night": "Éjszaka",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "A REDLINE nem alkalmazza ezeket a beállításokat a játék indításakor. Csak akkor folytassa, ha most szeretné ezt a változtatást.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "A játékon belüli átfedés megjelenése. Minden megjelenésnek van éjszakai és nappali változata; az egyikre kattintva azonnal alkalmazza, miközben a játék még fut, és a program megjegyzi.",
+ "The program when no game is running.": "A program, amikor nem fut játék.",
+ "dark": "sötét",
+ "light": "fény"
 
 },
 "ro": {
@@ -2418,7 +2583,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Arată REDLINE",
  "Start REDLINE at login": "Începeți REDLINE la conectare",
  "Quit REDLINE": "Ieșire REDLINE",
- "Language": "Limba"
+ "Language": "Limba",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s vă poate schimba planul de alimentare Windows și limita de putere a GPU pentru NVIDIA.",
+ "Apply changes": "Aplicați modificări",
+ "Cancel": "Anulează",
+ "Confirm hardware changes": "Confirmați modificările hardware",
+ "Dashboard layout": "Aspect tablou de bord",
+ "Day": "Ziua",
+ "Look": "Uite",
+ "Night": "noaptea",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE nu aplică aceste setări singur atunci când începe un joc. Continuați doar dacă doriți această schimbare acum.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Aspectul de suprapunere în joc. Fiecare look are o versiune de noapte și una de zi; făcând clic pe unul, îl aplică deodată, jocul încă rulează, iar programul își amintește.",
+ "The program when no game is running.": "Programul când nu rulează niciun joc.",
+ "dark": "întuneric",
+ "light": "lumina"
 
 },
 "bg": {
@@ -2569,7 +2747,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Покажи REDLINE",
  "Start REDLINE at login": "Започнете REDLINE при влизане",
  "Quit REDLINE": "Излез REDLINE",
- "Language": "език"
+ "Language": "език",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s може да промени вашия Windows план за захранване и NVIDIA ограничение на мощността на GPU.",
+ "Apply changes": "Прилагане на промените",
+ "Cancel": "Отказ",
+ "Confirm hardware changes": "Потвърдете промените в хардуера",
+ "Dashboard layout": "Оформление на таблото",
+ "Day": "ден",
+ "Look": "Вижте",
+ "Night": "нощ",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE не прилага тези настройки самостоятелно при стартиране на игра. Продължете само ако искате тази промяна сега.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Изгледът на наслагването в играта. Всяка визия има нощна и дневна версия; щракването върху едно го прилага веднага, като играта все още работи и програмата го запомня.",
+ "The program when no game is running.": "Програмата, когато няма игра.",
+ "dark": "тъмно",
+ "light": "светлина"
 
 },
 "el": {
@@ -2724,7 +2915,7 @@ window.I18N_DATA = {
 
 },
 "hr": {
- "Settings": "Postavke",
+ "Settings": "postavke",
  "Benchmark failed:": "Benchmark nije uspio:",
  "Clock lock": "Zaključavanje sata",
  "Done moving": "Gotovo s kretanjem",
@@ -2871,7 +3062,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Prikaži REDLINE",
  "Start REDLINE at login": "Započnite REDLINE pri prijavi",
  "Quit REDLINE": "Odustani REDLINE",
- "Language": "Jezik"
+ "Language": "Jezik",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s može promijeniti vaš Windows plan napajanja i NVIDIA ograničenje snage GPU-a.",
+ "Apply changes": "Primijeni promjene",
+ "Cancel": "Odustani",
+ "Confirm hardware changes": "Potvrdite promjene hardvera",
+ "Dashboard layout": "Izgled nadzorne ploče",
+ "Day": "dan",
+ "Look": "Pogledaj",
+ "Night": "Noć",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ne primjenjuje te postavke samostalno kada igra počne. Nastavite samo ako sada želite ovu promjenu.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Izgled preklapanja u igri. Svaki look ima noćnu i dnevnu verziju; klikom na jednu primjenjuje se odjednom, s igrom koja još uvijek radi, a program to pamti.",
+ "The program when no game is running.": "Program kada nije pokrenuta nijedna igra.",
+ "dark": "mračno",
+ "light": "svjetlo"
 
 },
 "sr": {
@@ -3026,7 +3230,7 @@ window.I18N_DATA = {
 
 },
 "sl": {
- "Settings": "Nastavitve",
+ "Settings": "nastavitve",
  "Benchmark failed:": "Primerjava ni uspela:",
  "Clock lock": "Zaklepanje ure",
  "Done moving": "Konec premikanja",
@@ -3173,7 +3377,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Pokaži REDLINE",
  "Start REDLINE at login": "Začnite REDLINE ob prijavi",
  "Quit REDLINE": "Končaj REDLINE",
- "Language": "Jezik"
+ "Language": "Jezik",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s lahko spremeni vaš Windows načrt porabe energije in NVIDIA omejitev porabe GPU.",
+ "Apply changes": "Uporabi spremembe",
+ "Cancel": "Prekliči",
+ "Confirm hardware changes": "Potrdite spremembe strojne opreme",
+ "Dashboard layout": "Postavitev armaturne plošče",
+ "Day": "Dan",
+ "Look": "Poglej",
+ "Night": "Noč",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE teh nastavitev ne uporabi sam, ko se igra začne. Nadaljujte le, če želite to spremembo zdaj.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Videz prekrivanja v igri. Vsak videz ima nočno in dnevno različico; klik enega ga uporabi naenkrat, ko igra še teče, in program si ga zapomni.",
+ "The program when no game is running.": "Program, ko se ne izvaja nobena igra.",
+ "dark": "temno",
+ "light": "svetloba"
 
 },
 "uk": {
@@ -3324,7 +3541,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Показати REDLINE",
  "Start REDLINE at login": "Почніть REDLINE під час входу",
  "Quit REDLINE": "Вийти REDLINE",
- "Language": "Мова"
+ "Language": "Мова",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s може змінити ваш Windows план живлення та NVIDIA обмеження потужності GPU.",
+ "Apply changes": "Застосувати зміни",
+ "Cancel": "Скасувати",
+ "Confirm hardware changes": "Підтвердьте зміни обладнання",
+ "Dashboard layout": "Макет приладової панелі",
+ "Day": "День",
+ "Look": "Подивіться",
+ "Night": "ніч",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE не застосовує ці налаштування самостійно, коли починається гра. Продовжуйте, лише якщо ви хочете цю зміну зараз.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Вигляд накладення в грі. Кожен образ має нічну та денну версії; клацання по одному застосовує його відразу, коли гра продовжує працювати, і програма запам’ятовує його.",
+ "The program when no game is running.": "Програму коли не запущена гра.",
+ "dark": "темний",
+ "light": "світло"
 
 },
 "ru": {
@@ -3487,7 +3717,7 @@ window.I18N_DATA = {
  "NVIDIA GPU control": "NVIDIA Кіраванне GPU",
  "Not available": "Няма ў наяўнасці",
  "Per-game FPS (PresentMon)": "FPS па гульні (PresentMon)",
- "Per-game FPS stopped:": "FPS па гульні спынены:",
+ "Per-game FPS stopped:": "Па гульні FPS спынены:",
  "Power plans": "Планы харчавання",
  "Stop session log": "Спыніць журнал сеанса",
  "Supported": "Падтрымліваецца",
@@ -3626,7 +3856,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Паказаць REDLINE",
  "Start REDLINE at login": "Пачніце REDLINE пры ўваходзе",
  "Quit REDLINE": "Выйсці REDLINE",
- "Language": "мова"
+ "Language": "мова",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s можа змяніць ваш Windows план харчавання і NVIDIA абмежаванне магутнасці GPU.",
+ "Apply changes": "Прымяніць змены",
+ "Cancel": "Адмяніць",
+ "Confirm hardware changes": "Пацвердзіце змены абсталявання",
+ "Dashboard layout": "Макет прыборнай панэлі",
+ "Day": "Дзень",
+ "Look": "Паглядзіце",
+ "Night": "Ноч",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE не прымяняе гэтыя налады самастойна, калі пачынаецца гульня. Працягвайце толькі ў тым выпадку, калі хочаце гэта змяненне зараз.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Выгляд накладання ў гульні. Кожны вобраз мае начны і дзённы варыянты; націск на адну прымяняе яе адразу, пры гэтым гульня ўсё яшчэ працуе, і праграма запамінае гэта.",
+ "The program when no game is running.": "Праграму калі ні адна гульня не запушчана.",
+ "dark": "цёмны",
+ "light": "святло"
 
 },
 "lt": {
@@ -3777,7 +4020,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Rodyti REDLINE",
  "Start REDLINE at login": "Pradėkite REDLINE prisijungdami",
  "Quit REDLINE": "Baigti REDLINE",
- "Language": "Kalba"
+ "Language": "Kalba",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s gali pakeisti jūsų Windows maitinimo planą ir NVIDIA GPU galios limitą.",
+ "Apply changes": "Taikyti pakeitimus",
+ "Cancel": "Atšaukti",
+ "Confirm hardware changes": "Patvirtinkite aparatūros pakeitimus",
+ "Dashboard layout": "Prietaisų skydelio išdėstymas",
+ "Day": "Diena",
+ "Look": "Žiūrėk",
+ "Night": "Naktis",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE netaiko šių nustatymų, kai prasideda žaidimas. Tęskite, tik jei norite šio pakeitimo dabar.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Žaidimo perdangos išvaizda. Kiekviena išvaizda turi nakties ir dienos versijas; spustelėjus vieną, jis taikomas iš karto, o žaidimas vis dar veikia, o programa jį įsimena.",
+ "The program when no game is running.": "Programa, kai neveikia joks žaidimas.",
+ "dark": "tamsus",
+ "light": "šviesos"
 
 },
 "lv": {
@@ -3928,7 +4184,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Rādīt REDLINE",
  "Start REDLINE at login": "Sāciet REDLINE pie pieteikšanās",
  "Quit REDLINE": "Iziet REDLINE",
- "Language": "Valoda"
+ "Language": "Valoda",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s var mainīt jūsu Windows jaudas plānu un NVIDIA GPU jaudas ierobežojumu.",
+ "Apply changes": "Lietot izmaiņas",
+ "Cancel": "Atcelt",
+ "Confirm hardware changes": "Apstipriniet aparatūras izmaiņas",
+ "Dashboard layout": "Informācijas paneļa izkārtojums",
+ "Day": "diena",
+ "Look": "Skaties",
+ "Night": "Nakts",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE nepiemēro šos iestatījumus atsevišķi, kad spēle sākas. Turpiniet tikai tad, ja vēlaties veikt šīs izmaiņas tūlīt.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Spēles pārklājuma izskats. Katram izskatam ir nakts un dienas versija; noklikšķinot uz viena, tā tiek lietota uzreiz, spēlei joprojām darbojoties, un programma to atceras.",
+ "The program when no game is running.": "Programma, kad spēle nedarbojas.",
+ "dark": "tumšs",
+ "light": "gaisma"
 
 },
 "et": {
@@ -4079,7 +4348,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Näita REDLINE",
  "Start REDLINE at login": "Alusta REDLINE sisselogimisel",
  "Quit REDLINE": "Lõpeta REDLINE",
- "Language": "Keel"
+ "Language": "Keel",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s saab muuta teie Windows toiteplaani ja NVIDIA GPU võimsuspiirangut.",
+ "Apply changes": "Rakenda muudatused",
+ "Cancel": "Tühista",
+ "Confirm hardware changes": "Kinnitage riistvara muudatused",
+ "Dashboard layout": "Armatuurlaua paigutus",
+ "Day": "päev",
+ "Look": "Vaata",
+ "Night": "Öö",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ei rakenda neid sätteid mängu käivitumisel. Jätkake ainult siis, kui soovite seda muudatust kohe teha.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Mängusisene ülekatte välimus. Igal välimusel on öö- ja päevaversioon; klõpsates ühel, rakendatakse see korraga, kui mäng töötab, ja programm jätab selle meelde.",
+ "The program when no game is running.": "Programm, kui mäng ei tööta.",
+ "dark": "tume",
+ "light": "kerge"
 
 },
 "tr": {
@@ -4089,13 +4371,13 @@ window.I18N_DATA = {
  "Done moving": "Taşıma işlemi tamamlandı",
  "GPU fan control": "GPU fan kontrolü",
  "NVIDIA GPU control": "NVIDIA GPU kontrolü",
- "Not available": "Müsait değil",
+ "Not available": "Mevcut değil",
  "Per-game FPS (PresentMon)": "Oyun başına FPS (PresentMon)",
  "Per-game FPS stopped:": "Oyun başına FPS durduruldu:",
  "Power plans": "Güç planları",
  "Stop session log": "Oturum günlüğünü durdur",
  "Supported": "Destekleniyor",
- "Testing": "Test",
+ "Testing": "Test etme",
  "thread": "iplik",
  "threads": "Konular",
  "Temperature alerts": "Sıcaklık uyarıları",
@@ -4230,11 +4512,24 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE'ı göster",
  "Start REDLINE at login": "Oturum açma sırasında REDLINE ile başlayın",
  "Quit REDLINE": "REDLINE'dan çık",
- "Language": "Dil"
+ "Language": "Dil",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s, Windows güç planınızı ve NVIDIA GPU güç sınırınızı değiştirebilir.",
+ "Apply changes": "Değişiklikleri uygula",
+ "Cancel": "İptal",
+ "Confirm hardware changes": "Donanım değişikliklerini onaylayın",
+ "Dashboard layout": "Kontrol paneli düzeni",
+ "Day": "Gün",
+ "Look": "Bak",
+ "Night": "Gece",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE oyun başladığında bu ayarları tek başına uygulamaz. Yalnızca bu değişikliği şimdi istiyorsanız devam edin.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Oyun içi kaplama görünümü. Her bakışın bir gece bir de gündüz versiyonu vardır; birine tıklamak, oyun hala çalışıyorken aynı anda uygular ve program bunu hatırlar.",
+ "The program when no game is running.": "Hiçbir oyun çalışmadığında program.",
+ "dark": "karanlık",
+ "light": "ışık"
 
 },
 "az": {
- "Settings": "Tənzimləmələr",
+ "Settings": "Parametrlər",
  "Benchmark failed:": "Benchmark uğursuz oldu:",
  "Clock lock": "Saat kilidi",
  "Done moving": "Hərəkət bitdi",
@@ -4381,7 +4676,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Göstər REDLINE",
  "Start REDLINE at login": "Giriş zamanı REDLINE başlayın",
  "Quit REDLINE": "Çıxın REDLINE",
- "Language": "Dil"
+ "Language": "Dil",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s Windows enerji planınızı və NVIDIA GPU güc limitinizi dəyişə bilər.",
+ "Apply changes": "Dəyişiklikləri tətbiq edin",
+ "Cancel": "Ləğv et",
+ "Confirm hardware changes": "Avadanlıq dəyişikliklərini təsdiqləyin",
+ "Dashboard layout": "İdarə panelinin tərtibatı",
+ "Day": "gün",
+ "Look": "Bax",
+ "Night": "Gecə",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE oyun başlayanda bu parametrləri öz-özünə tətbiq etmir. Yalnız bu dəyişikliyi indi istəyirsinizsə davam edin.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Oyundaxili örtük görünüşü. Hər görünüşün gecə və gündüz versiyası var; birinə klikləməklə, oyun hələ də davam edərkən onu birdən tətbiq edir və proqram onu ​​xatırlayır.",
+ "The program when no game is running.": "Proqram heç bir oyun işləməyən zaman.",
+ "dark": "qaranlıq",
+ "light": "işıq"
 
 },
 "ka": {
@@ -4532,7 +4840,20 @@ window.I18N_DATA = {
  "Show REDLINE": "აჩვენე REDLINE",
  "Start REDLINE at login": "დაიწყეთ REDLINE შესვლისას",
  "Quit REDLINE": "დატოვე REDLINE",
- "Language": "ენა"
+ "Language": "ენა",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s-ს შეუძლია შეცვალოს თქვენი Windows კვების გეგმა და NVIDIA GPU-ის სიმძლავრის ლიმიტი.",
+ "Apply changes": "ცვლილებების გამოყენება",
+ "Cancel": "გაუქმება",
+ "Confirm hardware changes": "დაადასტურეთ ტექნიკის ცვლილებები",
+ "Dashboard layout": "დაფის განლაგება",
+ "Day": "დღე",
+ "Look": "შეხედე",
+ "Night": "ღამე",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE არ იყენებს ამ პარამეტრებს დამოუკიდებლად თამაშის დაწყებისას. განაგრძეთ მხოლოდ იმ შემთხვევაში, თუ გსურთ ეს ცვლილება ახლავე.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "თამაშში გადაფარვის სახე. ყველა სახეს აქვს ღამის და დღის ვერსია; ერთზე დაწკაპუნებით გამოიყენება იგი ერთდროულად, თამაში ჯერ კიდევ გაშვებულია და პროგრამა ახსოვს მას.",
+ "The program when no game is running.": "პროგრამა, როდესაც თამაში არ არის გაშვებული.",
+ "dark": "ბნელი",
+ "light": "სინათლე"
 
 },
 "hy": {
@@ -4683,7 +5004,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Ցույց տալ REDLINE",
  "Start REDLINE at login": "Մուտք գործեք REDLINE-ը",
  "Quit REDLINE": "Դուրս գալ REDLINE",
- "Language": "Լեզու"
+ "Language": "Լեզու",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s-ը կարող է փոխել ձեր Windows էներգիայի պլանը և NVIDIA GPU հզորության սահմանաչափը:",
+ "Apply changes": "Կիրառել փոփոխությունները",
+ "Cancel": "Չեղարկել",
+ "Confirm hardware changes": "Հաստատեք ապարատային փոփոխությունները",
+ "Dashboard layout": "Վահանակի դասավորությունը",
+ "Day": "Օր",
+ "Look": "Նայիր",
+ "Night": "Գիշեր",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE-ն ինքնուրույն չի կիրառում այս կարգավորումները, երբ խաղը սկսվում է: Շարունակեք միայն այն դեպքում, եթե ցանկանում եք այս փոփոխությունը հիմա:",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ներխաղային ծածկույթի տեսքը: Յուրաքանչյուր հայացք ունի գիշերային և ցերեկային տարբերակ. մեկը սեղմելով՝ այն միանգամից կիրառում է, քանի որ խաղը դեռ աշխատում է, և ծրագիրը հիշում է այն:",
+ "The program when no game is running.": "Ծրագիրը, երբ ոչ մի խաղ չի աշխատում:",
+ "dark": "մութ",
+ "light": "լույս"
 
 },
 "he": {
@@ -4697,10 +5031,10 @@ window.I18N_DATA = {
  "Per-game FPS (PresentMon)": "FPS לכל משחק (PresentMon)",
  "Per-game FPS stopped:": "FPS שנפסק לכל משחק:",
  "Power plans": "תוכניות כוח",
- "Stop session log": "עצור יומן הפעלה",
+ "Stop session log": "עצירת יומן הפעלה",
  "Supported": "נתמך",
- "Testing": "בּוֹחֵן",
- "thread": "פְּתִיל",
+ "Testing": "בדיקה",
+ "thread": "חוט",
  "threads": "חוטים",
  "Temperature alerts": "התראות על טמפרטורה",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "הודעה מופיעה כאשר חיישן מגיע לגבול שלו. הוא מתריע פעם אחת, ואז שוב רק לאחר שהחיישן מתקרר ב-5 מעלות צלזיוס.",
@@ -4834,7 +5168,20 @@ window.I18N_DATA = {
  "Show REDLINE": "הצג REDLINE",
  "Start REDLINE at login": "התחל REDLINE בכניסה",
  "Quit REDLINE": "צא מ-REDLINE",
- "Language": "שפה"
+ "Language": "שפה",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s יכול לשנות את תוכנית החשמל Windows ואת מגבלת הספק של ה-GPU NVIDIA.",
+ "Apply changes": "החל שינויים",
+ "Cancel": "בטל",
+ "Confirm hardware changes": "אשר שינויים בחומרה",
+ "Dashboard layout": "פריסת לוח המחוונים",
+ "Day": "יום",
+ "Look": "תראה",
+ "Night": "לילה",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE אינו מחיל את ההגדרות הללו בעצמו כאשר משחק מתחיל. המשך רק אם אתה רוצה את השינוי הזה עכשיו.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "מראה שכבת העל במשחק. לכל לוק יש גרסת לילה ויום; לחיצה על אחד מחיל אותו בבת אחת, כשהמשחק עדיין פועל, והתוכנית זוכרת אותו.",
+ "The program when no game is running.": "התוכנית כאשר שום משחק לא פועל.",
+ "dark": "חשוך",
+ "light": "אור"
 
 },
 "fa": {
@@ -5740,7 +6087,20 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE দেখান",
  "Start REDLINE at login": "লগইন এ REDLINE শুরু করুন",
  "Quit REDLINE": "প্রস্থান করুন REDLINE",
- "Language": "ভাষা"
+ "Language": "ভাষা",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s আপনার Windows পাওয়ার প্ল্যান এবং NVIDIA GPU পাওয়ার সীমা পরিবর্তন করতে পারে।",
+ "Apply changes": "পরিবর্তনগুলি প্রয়োগ করুন",
+ "Cancel": "বাতিল করুন",
+ "Confirm hardware changes": "হার্ডওয়্যার পরিবর্তন নিশ্চিত করুন",
+ "Dashboard layout": "ড্যাশবোর্ড লেআউট",
+ "Day": "দিন",
+ "Look": "দেখুন",
+ "Night": "রাত্রি",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE একটি গেম শুরু হলে এই সেটিংস নিজে থেকে প্রয়োগ করে না। আপনি যদি এখন এই পরিবর্তন চান তবেই চালিয়ে যান।",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ইন-গেম ওভারলে লুক। প্রতিটি চেহারা একটি রাত এবং একটি দিন সংস্করণ আছে; একটি ক্লিক করলে এটি একবারে প্রয়োগ হয়, গেমটি এখনও চলছে এবং প্রোগ্রামটি এটি মনে রাখে।",
+ "The program when no game is running.": "প্রোগ্রাম যখন কোন খেলা চলছে না.",
+ "dark": "অন্ধকার",
+ "light": "আলো"
 
 },
 "pa": {
@@ -6646,7 +7006,20 @@ window.I18N_DATA = {
  "Show REDLINE": "ತೋರಿಸು REDLINE",
  "Start REDLINE at login": "ಲಾಗಿನ್‌ನಲ್ಲಿ REDLINE ಪ್ರಾರಂಭಿಸಿ",
  "Quit REDLINE": "ನಿರ್ಗಮಿಸಿ REDLINE",
- "Language": "ಭಾಷೆ"
+ "Language": "ಭಾಷೆ",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s ನಿಮ್ಮ Windows ಪವರ್ ಪ್ಲಾನ್ ಮತ್ತು NVIDIA GPU ಪವರ್ ಮಿತಿಯನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
+ "Apply changes": "ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಿ",
+ "Cancel": "ರದ್ದುಮಾಡು",
+ "Confirm hardware changes": "ಯಂತ್ರಾಂಶ ಬದಲಾವಣೆಗಳನ್ನು ದೃಢೀಕರಿಸಿ",
+ "Dashboard layout": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಲೇಔಟ್",
+ "Day": "ದಿನ",
+ "Look": "ನೋಡು",
+ "Night": "ರಾತ್ರಿ",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "ಆಟ ಪ್ರಾರಂಭವಾದಾಗ REDLINE ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತನ್ನದೇ ಆದ ಮೇಲೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ. ನೀವು ಈಗ ಈ ಬದಲಾವಣೆಯನ್ನು ಬಯಸಿದರೆ ಮಾತ್ರ ಮುಂದುವರಿಸಿ.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ಆಟದಲ್ಲಿನ ಓವರ್‌ಲೇ ನೋಟ. ಪ್ರತಿ ನೋಟವು ರಾತ್ರಿ ಮತ್ತು ಹಗಲಿನ ಆವೃತ್ತಿಯನ್ನು ಹೊಂದಿದೆ; ಒಂದನ್ನು ಕ್ಲಿಕ್ ಮಾಡುವುದರಿಂದ ಅದು ಒಂದೇ ಬಾರಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ, ಆಟವು ಇನ್ನೂ ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ನೆನಪಿಸಿಕೊಳ್ಳುತ್ತದೆ.",
+ "The program when no game is running.": "ಯಾವುದೇ ಆಟ ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿದ್ದಾಗ ಪ್ರೋಗ್ರಾಂ.",
+ "dark": "ಕತ್ತಲು",
+ "light": "ಬೆಳಕು"
 
 },
 "ml": {
@@ -7109,14 +7482,14 @@ window.I18N_DATA = {
  "Done moving": "搬家完毕",
  "GPU fan control": "GPU风扇控制",
  "NVIDIA GPU control": "NVIDIA GPU控制",
- "Not available": "无法使用",
+ "Not available": "不可用",
  "Per-game FPS (PresentMon)": "每场游戏 FPS (PresentMon)",
  "Per-game FPS stopped:": "每场游戏 FPS 停止：",
  "Power plans": "电源计划",
  "Stop session log": "停止会话日志",
  "Supported": "支持",
  "Testing": "测试",
- "thread": "线",
+ "thread": "线程",
  "threads": "线程",
  "Temperature alerts": "温度警报",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "当传感器达到其极限时，会出现通知。它会发出一次警报，然后仅在传感器冷却 5 °C 后再次发出警报。",
@@ -7250,7 +7623,20 @@ window.I18N_DATA = {
  "Show REDLINE": "显示REDLINE",
  "Start REDLINE at login": "登录时启动REDLINE",
  "Quit REDLINE": "退出REDLINE",
- "Language": "语言"
+ "Language": "语言",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s 可以更改您的Windows 电源计划和NVIDIA GPU 功率限制。",
+ "Apply changes": "应用更改",
+ "Cancel": "取消",
+ "Confirm hardware changes": "确认硬件更改",
+ "Dashboard layout": "仪表板布局",
+ "Day": "日",
+ "Look": "看",
+ "Night": "夜晚",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE 在游戏开始时不会单独应用这些设置。仅当您现在想要进行此更改时才继续。",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "游戏内的叠加外观。每款造型都有日间和夜间版本；单击其中一个即可立即应用它，游戏仍在运行，并且程序会记住它。",
+ "The program when no game is running.": "没有游戏运行时的程序。",
+ "dark": "黑暗",
+ "light": "光"
 
 },
 "zh-TW": {
@@ -7260,14 +7646,14 @@ window.I18N_DATA = {
  "Done moving": "搬家完畢",
  "GPU fan control": "GPU風扇控制",
  "NVIDIA GPU control": "NVIDIA GPU控制",
- "Not available": "無法使用",
+ "Not available": "不可用",
  "Per-game FPS (PresentMon)": "每場遊戲 FPS (PresentMon)",
  "Per-game FPS stopped:": "每場遊戲 FPS 停止：",
  "Power plans": "電源計劃",
  "Stop session log": "停止會話日誌",
  "Supported": "支援",
  "Testing": "測試",
- "thread": "線",
+ "thread": "執行緒",
  "threads": "執行緒",
  "Temperature alerts": "溫度警報",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "當感測器達到其極限時，會出現通知。它會發出一次警報，然後僅在感知器冷卻 5 °C 後再次發出警報。",
@@ -7401,7 +7787,20 @@ window.I18N_DATA = {
  "Show REDLINE": "顯示REDLINE",
  "Start REDLINE at login": "登入時啟動REDLINE",
  "Quit REDLINE": "退出REDLINE",
- "Language": "語言"
+ "Language": "語言",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s 可以更改您的Windows 電源計劃和NVIDIA GPU 功率限制。",
+ "Apply changes": "應用程式變更",
+ "Cancel": "取消",
+ "Confirm hardware changes": "確認硬體更改",
+ "Dashboard layout": "儀表板佈局",
+ "Day": "日",
+ "Look": "看",
+ "Night": "夜晚",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE 在遊戲開始時不會單獨套用這些設定。僅當您現在想要進行此更改時才繼續。",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "遊戲內的疊加外觀。每個造型都有日間和夜間版本；單擊其中一個即可立即應用它，遊戲仍在運行，並且程式會記住它。",
+ "The program when no game is running.": "沒有遊戲運行時的程式。",
+ "dark": "黑暗",
+ "light": "光"
 
 },
 "ja": {
@@ -7864,7 +8263,7 @@ window.I18N_DATA = {
  "NVIDIA GPU control": "NVIDIA Điều khiển GPU",
  "Not available": "Không có sẵn",
  "Per-game FPS (PresentMon)": "FPS mỗi trò chơi (PresentMon)",
- "Per-game FPS stopped:": "FPS mỗi trận đã dừng:",
+ "Per-game FPS stopped:": "FPS mỗi trò chơi đã dừng:",
  "Power plans": "Kế hoạch điện",
  "Stop session log": "Dừng nhật ký phiên",
  "Supported": "Được hỗ trợ",
@@ -8003,7 +8402,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Hiển thị REDLINE",
  "Start REDLINE at login": "Bắt đầu REDLINE khi đăng nhập",
  "Quit REDLINE": "Thoát REDLINE",
- "Language": "Ngôn ngữ"
+ "Language": "Ngôn ngữ",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s có thể thay đổi gói điện năng Windows và giới hạn điện năng GPU NVIDIA của bạn.",
+ "Apply changes": "Áp dụng thay đổi",
+ "Cancel": "Hủy bỏ",
+ "Confirm hardware changes": "Xác nhận thay đổi phần cứng",
+ "Dashboard layout": "Bố cục trang tổng quan",
+ "Day": "ngày",
+ "Look": "Nhìn kìa",
+ "Night": "Đêm",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE không tự áp dụng các cài đặt này khi trò chơi bắt đầu. Chỉ tiếp tục nếu bạn muốn thay đổi này ngay bây giờ.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Giao diện lớp phủ trong trò chơi. Mỗi cái nhìn đều có phiên bản ngày và đêm; nhấp vào một cái sẽ áp dụng nó ngay lập tức, trò chơi vẫn đang chạy và chương trình sẽ ghi nhớ nó.",
+ "The program when no game is running.": "Chương trình khi không có trò chơi nào đang chạy.",
+ "dark": "tối",
+ "light": "ánh sáng"
 
 },
 "id": {
@@ -8154,11 +8566,24 @@ window.I18N_DATA = {
  "Show REDLINE": "Tunjukkan REDLINE",
  "Start REDLINE at login": "Mulai REDLINE saat login",
  "Quit REDLINE": "Keluar dari REDLINE",
- "Language": "Bahasa"
+ "Language": "Bahasa",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s dapat mengubah paket daya Windows dan batas daya GPU NVIDIA Anda.",
+ "Apply changes": "Terapkan perubahan",
+ "Cancel": "Batalkan",
+ "Confirm hardware changes": "Konfirmasikan perubahan perangkat keras",
+ "Dashboard layout": "Tata letak dasbor",
+ "Day": "Hari",
+ "Look": "Lihat",
+ "Night": "Malam",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE tidak menerapkan pengaturan ini sendiri saat permainan dimulai. Lanjutkan hanya jika Anda menginginkan perubahan ini sekarang.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Tampilan overlay dalam game. Setiap tampilan memiliki versi malam dan siang; mengklik salah satu akan menerapkannya sekaligus, dengan permainan masih berjalan, dan program akan mengingatnya.",
+ "The program when no game is running.": "Program ketika tidak ada permainan yang berjalan.",
+ "dark": "gelap",
+ "light": "ringan"
 
 },
 "ms": {
- "Settings": "Tetapan",
+ "Settings": "tetapan",
  "Benchmark failed:": "Penanda aras gagal:",
  "Clock lock": "Kunci jam",
  "Done moving": "Selesai bergerak",
@@ -8305,7 +8730,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Tunjukkan REDLINE",
  "Start REDLINE at login": "Mulakan REDLINE semasa log masuk",
  "Quit REDLINE": "Berhenti REDLINE",
- "Language": "Bahasa"
+ "Language": "Bahasa",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s boleh menukar Windows pelan kuasa dan NVIDIA had kuasa GPU anda.",
+ "Apply changes": "Gunakan perubahan",
+ "Cancel": "Batal",
+ "Confirm hardware changes": "Sahkan perubahan perkakasan",
+ "Dashboard layout": "Susun atur papan pemuka",
+ "Day": "Hari",
+ "Look": "Tengok",
+ "Night": "Malam",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE tidak menggunakan tetapan ini sendiri apabila permainan bermula. Teruskan hanya jika anda mahukan perubahan ini sekarang.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Rupa tindanan dalam permainan. Setiap rupa mempunyai versi malam dan siang; mengklik satu menggunakannya sekali gus, dengan permainan masih berjalan, dan program mengingatinya.",
+ "The program when no game is running.": "Program apabila tiada permainan sedang berjalan.",
+ "dark": "gelap",
+ "light": "ringan"
 
 },
 "tl": {
@@ -8458,16 +8896,16 @@ window.I18N_DATA = {
 
 },
 "my": {
- "Settings": "မှတ်တမ်းများ",
+ "Settings": "ဆက်တင်များ",
  "Benchmark failed:": "စံသတ်မှတ်ချက် မအောင်မြင်ပါ-",
  "Clock lock": "နာရီလော့ခ်",
  "Done moving": "ရွှေ့ပြီးပြီ။",
  "GPU fan control": "GPU ပန်ကာထိန်းချုပ်မှု",
  "NVIDIA GPU control": "NVIDIA GPU ထိန်းချုပ်မှု",
- "Not available": "မရရှိနိုင်ပါ",
+ "Not available": "မရရှိနိုင်ပါ။",
  "Per-game FPS (PresentMon)": "ဂိမ်းတစ်ခုလျှင် FPS (PresentMon)",
  "Per-game FPS stopped:": "ဂိမ်းတစ်ခုလျှင် FPS ရပ်သွားသည်-",
- "Power plans": "လျှပ်စစ်ဓာတ်အားပေးရေး အစီအစဉ်များ",
+ "Power plans": "ဓာတ်အားပေးရေး အစီအစဉ်များ",
  "Stop session log": "စက်ရှင်မှတ်တမ်းကို ရပ်ပါ။",
  "Supported": "ထောက်ပံ့သည်။",
  "Testing": "စမ်းသပ်ခြင်း။",
@@ -8605,7 +9043,20 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE ကိုပြပါ။",
  "Start REDLINE at login": "အကောင့်ဝင်ခြင်းဖြင့် REDLINE စတင်ပါ။",
  "Quit REDLINE": "ထွက်သွား REDLINE",
- "Language": "ဘာသာစကား"
+ "Language": "ဘာသာစကား",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s သည် သင်၏ Windows ပါဝါအစီအစဉ်နှင့် NVIDIA GPU ပါဝါကန့်သတ်ချက်ကို ပြောင်းလဲနိုင်သည်။",
+ "Apply changes": "အပြောင်းအလဲများကို အသုံးချပါ။",
+ "Cancel": "မလုပ်တော့",
+ "Confirm hardware changes": "ဟာ့ဒ်ဝဲပြောင်းလဲမှုများကို အတည်ပြုပါ။",
+ "Dashboard layout": "ဒက်ရှ်ဘုတ် အပြင်အဆင်",
+ "Day": "နေ့",
+ "Look": "ကြည့်လိုက်",
+ "Night": "ည",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ဂိမ်းတစ်ခုစတင်သောအခါတွင် ဤဆက်တင်များကို ၎င်းကိုယ်တိုင်အသုံးပြုမည်မဟုတ်ပါ။ ဤပြောင်းလဲမှုကို သင်ယခုအလိုရှိမှသာ ဆက်လက်လုပ်ဆောင်ပါ။",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ဂိမ်းအတွင်း ထပ်ဆင့်အသွင်အပြင်။ အသွင်အပြင်တစ်ခုစီတွင် တစ်ညနှင့်တစ်ရက် ဗားရှင်းရှိသည်။ တစ်ချက်နှိပ်ရုံဖြင့် ၎င်းကို တစ်ပြိုင်နက် အသုံးပြုနိုင်မည်ဖြစ်ပြီး ဂိမ်းသည် ဆက်လက်လည်ပတ်နေပြီး ပရိုဂရမ်က ၎င်းကို မှတ်မိသည်။",
+ "The program when no game is running.": "ဂိမ်းမကစားသည့်အခါ ပရိုဂရမ်။",
+ "dark": "အမှောင်",
+ "light": "အလင်း"
 
 },
 "km": {
@@ -9360,7 +9811,20 @@ window.I18N_DATA = {
  "Show REDLINE": "REDLINE ko‘rsatish",
  "Start REDLINE at login": "Kirish paytida REDLINE boshlang",
  "Quit REDLINE": "Chiqish REDLINE",
- "Language": "Til"
+ "Language": "Til",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s Windows quvvat rejangizni va NVIDIA GPU quvvat chegarasini oʻzgartirishi mumkin.",
+ "Apply changes": "O'zgarishlarni qo'llash",
+ "Cancel": "Bekor qilish",
+ "Confirm hardware changes": "Uskuna o'zgarishlarini tasdiqlang",
+ "Dashboard layout": "Boshqaruv paneli tartibi",
+ "Day": "kun",
+ "Look": "Qarang",
+ "Night": "Kecha",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE o'yin boshlanganda bu sozlamalarni o'z-o'zidan qo'llamaydi. Agar bu oʻzgarishni hozir xohlasangiz, davom eting.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "O'yin ichidagi ko'rinish. Har bir ko'rinishda tungi va kunduzgi versiya mavjud; birini bosgandan so'ng, uni birdaniga qo'llaydi, o'yin davom etyapti va dastur uni eslab qoladi.",
+ "The program when no game is running.": "Hech qanday o'yin ishlamayotganda dastur.",
+ "dark": "qorong'i",
+ "light": "yorug'lik"
 
 },
 "ky": {
@@ -9515,14 +9979,14 @@ window.I18N_DATA = {
 
 },
 "tg": {
- "Settings": "Созлаҳот",
+ "Settings": "Танзимотҳо",
  "Benchmark failed:": "Нишондиҳанда ноком шуд:",
  "Clock lock": "Қулфи соат",
  "Done moving": "Ҳаракат кард",
  "GPU fan control": "Назорати мухлиси GPU",
  "NVIDIA GPU control": "NVIDIA Назорати GPU",
  "Not available": "Дастрас нест",
- "Per-game FPS (PresentMon)": "FPS барои ҳар бозӣ (PresentMon)",
+ "Per-game FPS (PresentMon)": "FPS барои ҳар як бозӣ (PresentMon)",
  "Per-game FPS stopped:": "FPS дар як бозӣ қатъ шуд:",
  "Power plans": "Нақшаҳои барқ",
  "Stop session log": "Сабти сессияро қатъ кунед",
@@ -9662,7 +10126,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Намоиш REDLINE",
  "Start REDLINE at login": "Ҳангоми ворид шудан REDLINE оғоз кунед",
  "Quit REDLINE": "Баромад REDLINE",
- "Language": "Забон"
+ "Language": "Забон",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s метавонад нақшаи қувваи Windows ва NVIDIA маҳдудияти қувваи GPU-и шуморо тағир диҳад.",
+ "Apply changes": "Тағиротро татбиқ кунед",
+ "Cancel": "Бекор кардан",
+ "Confirm hardware changes": "Тағироти сахтафзорро тасдиқ кунед",
+ "Dashboard layout": "Тарҳбандии панели асбобҳо",
+ "Day": "рӯз",
+ "Look": "Нигоҳ кунед",
+ "Night": "Шаб",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ҳангоми оғози бозӣ ин танзимотро мустақилона татбиқ намекунад. Танҳо агар шумо ин тағиротро ҳозир хоҳед, идома диҳед.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Намуди қабати дохили бозӣ. Ҳар як назар як варианти шабу рӯз дорад; ангуштзании яке онро якбора татбиқ мекунад, дар ҳоле ки бозӣ ҳоло ҳам кор мекунад ва барнома онро дар хотир нигоҳ медорад.",
+ "The program when no game is running.": "Барнома вақте ки ягон бозӣ кор намекунад.",
+ "dark": "торик",
+ "light": "нур"
 
 },
 "sw": {
@@ -9813,7 +10290,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Onyesha REDLINE",
  "Start REDLINE at login": "Anza REDLINE katika kuingia",
  "Quit REDLINE": "Acha REDLINE",
- "Language": "Lugha"
+ "Language": "Lugha",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s anaweza kubadilisha mpango wako wa nishati wa Windows na NVIDIA kikomo cha nishati cha GPU.",
+ "Apply changes": "Tekeleza mabadiliko",
+ "Cancel": "Ghairi",
+ "Confirm hardware changes": "Thibitisha mabadiliko ya maunzi",
+ "Dashboard layout": "Mpangilio wa dashibodi",
+ "Day": "Siku",
+ "Look": "Tazama",
+ "Night": "Usiku",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE haitumii mipangilio hii peke yake wakati mchezo unapoanza. Endelea tu ikiwa unataka mabadiliko haya sasa.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Muonekano wa kuwekelea ndani ya mchezo. Kila sura ina toleo la usiku na mchana; kubofya moja inatumika mara moja, na mchezo bado unaendelea, na programu inakumbuka.",
+ "The program when no game is running.": "Programu wakati hakuna mchezo unaoendeshwa.",
+ "dark": "giza",
+ "light": "mwanga"
 
 },
 "am": {
@@ -9968,13 +10458,13 @@ window.I18N_DATA = {
 
 },
 "ha": {
- "Settings": "Sèttings",
+ "Settings": "Saituna",
  "Benchmark failed:": "Benchmark ya kasa:",
  "Clock lock": "Kulle agogo",
  "Done moving": "Anyi motsi",
  "GPU fan control": "GPU fan iko",
  "NVIDIA GPU control": "NVIDIA sarrafa GPU",
- "Not available": "Babu",
+ "Not available": "Babu samuwa",
  "Per-game FPS (PresentMon)": "FPS kowane-wasa (PresentMon)",
  "Per-game FPS stopped:": "FPS kowane wasa ya tsaya:",
  "Power plans": "Shirye-shiryen wutar lantarki",
@@ -10115,11 +10605,24 @@ window.I18N_DATA = {
  "Show REDLINE": "Nuna REDLINE",
  "Start REDLINE at login": "Fara REDLINE a login",
  "Quit REDLINE": "Dakata REDLINE",
- "Language": "Harshe"
+ "Language": "Harshe",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s na iya canza tsarin wutar Windows ku da NVIDIA iyakar ƙarfin GPU.",
+ "Apply changes": "Aiwatar da canje-canje",
+ "Cancel": "Soke",
+ "Confirm hardware changes": "Tabbatar da canje-canje na hardware",
+ "Dashboard layout": "Tsarin dashboard",
+ "Day": "Rana",
+ "Look": "Duba",
+ "Night": "Dare",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE baya amfani da waɗannan saitunan da kansa lokacin da wasa ya fara. Ci gaba kawai idan kuna son wannan canjin yanzu.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Duban mai rufi a cikin wasan. Kowane kallo yana da sigar dare da rana; danna ɗaya yana amfani da shi a lokaci ɗaya, tare da wasan yana gudana, kuma shirin ya tuna da shi.",
+ "The program when no game is running.": "Shirin lokacin da babu wasa da ke gudana.",
+ "dark": "duhu",
+ "light": "haske"
 
 },
 "yo": {
- "Settings": "Kɔ̀rɔ̀",
+ "Settings": "Eto",
  "Benchmark failed:": "Aṣepari kuna:",
  "Clock lock": "Titiipa aago",
  "Done moving": "Ti pari gbigbe",
@@ -10265,7 +10768,21 @@ window.I18N_DATA = {
  "Show REDLINE": "Ṣe afihan REDLINE",
  "Start REDLINE at login": "Bẹrẹ REDLINE ni wiwọle",
  "Quit REDLINE": "Jade REDLINE",
- "Language": "Ede"
+ "Language": "Ede",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s le yi ero agbara Windows rẹ pada ati opin agbara GPU NVIDIA.",
+ "Apply changes": "Waye awọn ayipada",
+ "Cancel": "Fagilee",
+ "Confirm hardware changes": "Jẹrisi awọn iyipada hardware",
+ "Dashboard layout": "Ifilelẹ Dasibodu",
+ "Day": "Ojo",
+ "Look": "Wo",
+ "NVIDIA GPU control": "NVIDIA GPU Iṣakoso",
+ "Night": "Oru",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ko lo awọn eto wọnyi funrararẹ nigbati ere ba bẹrẹ. Tẹsiwaju nikan ti o ba fẹ iyipada yii.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Iwo apọju inu ere. Gbogbo iwo ni alẹ ati ẹya ọjọ kan; tite ọkan kan o ni ẹẹkan, pẹlu ere ṣi ṣiṣẹ, ati pe eto naa ranti rẹ.",
+ "The program when no game is running.": "Eto naa nigbati ko si ere ti nṣiṣẹ.",
+ "dark": "dudu",
+ "light": "imole"
 
 },
 "ig": {
@@ -10420,13 +10937,13 @@ window.I18N_DATA = {
 
 },
 "zu": {
- "Settings": "Ibali",
+ "Settings": "Izilungiselelo",
  "Benchmark failed:": "Ibhentshimakhi yehlulekile:",
  "Clock lock": "Ilokhi yewashi",
  "Done moving": "Iqedile ukuhambisa",
  "GPU fan control": "Ukulawula abalandeli be-GPU",
  "NVIDIA GPU control": "NVIDIA isilawuli se-GPU",
- "Not available": "Akutholakali",
+ "Not available": "Ayitholakali",
  "Per-game FPS (PresentMon)": "I-FPS yomdlalo ngamunye (PresentMon)",
  "Per-game FPS stopped:": "I-FPS yomdlalo ngamunye imisiwe:",
  "Power plans": "Izinhlelo zamandla",
@@ -10567,7 +11084,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Bonisa REDLINE",
  "Start REDLINE at login": "Qala REDLINE ekungeneni",
  "Quit REDLINE": "Yeka REDLINE",
- "Language": "Ulimi"
+ "Language": "Ulimi",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "U-%s angashintsha Windows uhlelo lwakho lwamandla kanye nomkhawulo wamandla NVIDIA GPU.",
+ "Apply changes": "Faka izinguquko",
+ "Cancel": "Khansela",
+ "Confirm hardware changes": "Qinisekisa izinguquko zehadiwe",
+ "Dashboard layout": "Isakhiwo sedeshibhodi",
+ "Day": "Usuku",
+ "Look": "Bheka",
+ "Night": "Ebusuku",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ayizisebenzisi lezi zilungiselelo ngokwayo uma igeyimu iqala. Qhubeka kuphela uma ufuna lolu shintsho manje.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ukubukeka kwembondela engaphakathi kwegeyimu. Konke ukubukeka kunenguqulo yobusuku nemini; ukuchofoza okukodwa kukusebenzisa ngesikhathi esisodwa, nomdlalo usasebenza, futhi uhlelo luyakukhumbula.",
+ "The program when no game is running.": "Uhlelo uma kungekho umdlalo osebenzayo.",
+ "dark": "mnyama",
+ "light": "ukukhanya"
 
 },
 "xh": {
@@ -10722,7 +11252,7 @@ window.I18N_DATA = {
 },
 "af": {
  "Settings": "Instellings",
- "Benchmark failed:": "Norm het misluk:",
+ "Benchmark failed:": "Benchmark het misluk:",
  "Clock lock": "Horlosie slot",
  "Done moving": "Klaar geskuif",
  "GPU fan control": "GPU-waaierbeheer",
@@ -10868,7 +11398,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Wys REDLINE",
  "Start REDLINE at login": "Begin REDLINE by aanmelding",
  "Quit REDLINE": "Hou op REDLINE",
- "Language": "Taal"
+ "Language": "Taal",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s kan jou Windows kragplan en NVIDIA GPU-kraglimiet verander.",
+ "Apply changes": "Pas veranderinge toe",
+ "Cancel": "Kanselleer",
+ "Confirm hardware changes": "Bevestig hardeware veranderinge",
+ "Dashboard layout": "Dashboard uitleg",
+ "Day": "Dag",
+ "Look": "Kyk",
+ "Night": "Nag",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE pas nie hierdie instellings op sy eie toe wanneer 'n speletjie begin nie. Gaan net voort as jy hierdie verandering nou wil hê.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Die inspeletjie-oorlegvoorkoms. Elke voorkoms het 'n nag- en 'n dag-weergawe; deur op een te klik, pas dit dadelik toe, met die speletjie nog aan die gang, en die program onthou dit.",
+ "The program when no game is running.": "Die program wanneer geen speletjie aan die gang is nie.",
+ "dark": "donker",
+ "light": "lig"
 
 },
 "so": {
@@ -11168,7 +11711,7 @@ window.I18N_DATA = {
 
 },
 "mg": {
- "Settings": "Vyavazano",
+ "Settings": "Settings",
  "Benchmark failed:": "Tsy nahomby ny benchmark:",
  "Clock lock": "Hidin'ny famantaranandro",
  "Done moving": "Vita mihetsika",
@@ -11179,8 +11722,8 @@ window.I18N_DATA = {
  "Power plans": "Drafitr'asa",
  "Stop session log": "Atsaharo ny log session",
  "Supported": "Tohanana",
- "Testing": "fizahan-toetra",
- "thread": "tari-dresaka",
+ "Testing": "Fitsapana",
+ "thread": "kofehy",
  "threads": "kofehy",
  "Temperature alerts": "Fampandrenesana maripana",
  "A notification appears when a sensor reaches its limit. It alerts once, then again only after the sensor cools by 5 °C.": "Misy fampandrenesana miseho rehefa mahatratra ny fetrany ny sensor. Manaitra indray mandeha izy io, ary aorian'ny fampangatsiahana ny sensor amin'ny 5 °C.",
@@ -11314,7 +11857,21 @@ window.I18N_DATA = {
  "Show REDLINE": "Asehoy REDLINE",
  "Start REDLINE at login": "Manomboka REDLINE amin'ny fidirana",
  "Quit REDLINE": "Mialà REDLINE",
- "Language": "Fiteny"
+ "Language": "Fiteny",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s dia afaka manova ny drafitry ny herinao Windows sy ny fetran'ny herin'ny GPU NVIDIA.",
+ "Apply changes": "Ampiharo ny fanovana",
+ "Cancel": "Manafoana",
+ "Confirm hardware changes": "Hamafiso ny fanovana fitaovana",
+ "Dashboard layout": "Fandrindrana dashboard",
+ "Day": "Andro",
+ "GPU fan control": "GPU fan control",
+ "Look": "Jereo",
+ "Night": "alina",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE dia tsy mampihatra samirery ireo fanovana ireo rehefa manomboka ny lalao. Tohizo ihany raha tianao izao fanovana izao.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Ny fijery overlay amin'ny lalao. Ny fijery tsirairay dia misy dikan-teny alina sy andro; ny fipihana ny iray dia mampihatra izany indray mandeha, miaraka amin'ny lalao mbola mandeha, ary ny fandaharana dia mahatsiaro izany.",
+ "The program when no game is running.": "Ny programa rehefa tsy misy lalao mandeha.",
+ "dark": "maizina",
+ "light": "hazavana"
 
 },
 "ny": {
@@ -11764,7 +12321,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Montre REDLINE",
  "Start REDLINE at login": "Kòmanse REDLINE nan konekte",
  "Quit REDLINE": "Kite REDLINE",
- "Language": "Lang"
+ "Language": "Lang",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s ka chanje plan pouvwa Windows ou ak NVIDIA limit pouvwa GPU ou.",
+ "Apply changes": "Aplike chanjman yo",
+ "Cancel": "Anile",
+ "Confirm hardware changes": "Konfime chanjman pyès ki nan konpitè",
+ "Dashboard layout": "Layout tablodbò",
+ "Day": "Jounen",
+ "Look": "Gade",
+ "Night": "Lannwit",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE pa aplike paramèt sa yo poukont li lè yon jwèt kòmanse. Kontinye sèlman si ou vle chanjman sa a kounye a.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Gade nan superposition nan jwèt la. Chak gade gen yon vèsyon lannwit ak yon jou; klike sou youn aplike li nan yon fwa, ak jwèt la toujou ap kouri, epi pwogram nan sonje li.",
+ "The program when no game is running.": "Pwogram nan lè pa gen jwèt ap kouri.",
+ "dark": "fè nwa",
+ "light": "limyè"
 
 },
 "ceb": {
@@ -11919,7 +12489,7 @@ window.I18N_DATA = {
 
 },
 "haw": {
- "Settings": "Kwɛ̀",
+ "Settings": "Nā hoʻonohonoho",
  "Benchmark failed:": "ʻAʻole i hāʻule ka hōʻailona:",
  "Clock lock": "Laka uaki",
  "Done moving": "Pau ka neʻe ʻana",
@@ -12066,7 +12636,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Hōʻike REDLINE",
  "Start REDLINE at login": "E hoʻomaka REDLINE ma ke komo ʻana",
  "Quit REDLINE": "Haʻalele REDLINE",
- "Language": "ʻŌlelo"
+ "Language": "ʻŌlelo",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "Hiki iā %s ke hoʻololi i kāu Windows hoʻolālā mana a me NVIDIA ka palena mana GPU.",
+ "Apply changes": "E noi i nā hoʻololi",
+ "Cancel": "Hoʻopau",
+ "Confirm hardware changes": "E hōʻoia i nā hoʻololi lako",
+ "Dashboard layout": "Hoʻolālā papa kuhikuhi",
+ "Day": "Lā",
+ "Look": "Nānā",
+ "Night": "Po",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "ʻAʻole hoʻohana ʻo REDLINE i kēia mau hoʻonohonoho i ka wā e hoʻomaka ai kahi pāʻani. E hoʻomau inā makemake ʻoe i kēia hoʻololi i kēia manawa.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "ʻO ka nānā ʻana i loko o ka pāʻani. Loaʻa i kēlā me kēia hiʻohiʻona ka pō a me ke ao; ʻO ke kaomi ʻana i kekahi pili ia i ka manawa hoʻokahi, me ka holo mau ʻana o ka pāʻani, a hoʻomanaʻo ka polokalamu.",
+ "The program when no game is running.": "ʻO ka polokalamu ke holo ʻole ka pāʻani.",
+ "dark": "pouli",
+ "light": "māmā"
 
 },
 "sm": {
@@ -12116,7 +12699,7 @@ window.I18N_DATA = {
  "CPU single and multi thread, RAM copy and disk speed. Takes about 25 seconds.": "PPU tasi ma tele filo, kopi RAM ma le saoasaoa tisiki. E tusa ma le 25 sekone.",
  "Checking...": "Siaki...",
  "Clock": "Uati",
- "Close": "Tapuni faamau",
+ "Close": "Tapuni",
  "Control": "Pulea",
  "Core / Memory clock": "Autu / Uati manatua",
  "Detected game:": "Taaloga ua maua:",
@@ -12217,7 +12800,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Faaali REDLINE",
  "Start REDLINE at login": "Amata REDLINE ile saini",
  "Quit REDLINE": "Tuu REDLINE",
- "Language": "Gagana"
+ "Language": "Gagana",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "E mafai e %s ona sui lau Windows fuafuaga o le eletise ma NVIDIA tapulaa malosiaga GPU.",
+ "Apply changes": "Fa'aoga suiga",
+ "Cancel": "Fa'aleaogaina",
+ "Confirm hardware changes": "Fa'amaonia suiga o meafaigaluega",
+ "Dashboard layout": "Fa'atulagaina o le laupapa",
+ "Day": "Aso",
+ "Look": "Vaai",
+ "Night": "Po",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE e le fa'aogaina na o ia tulaga pe a amata se ta'aloga. Fa'aauau pea pe a e mana'o i le suiga nei.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Le va'aiga fa'apipi'i i totonu o ta'aloga. O foliga uma e iai le po ma le aso; o le kilikiina o le tasi e faʻaaogaina i le taimi e tasi, ma le taʻaloga o loʻo faʻaauau pea, ma e manatua e le polokalama.",
+ "The program when no game is running.": "Le polokalame pe a leai se ta'aloga e ta'avale.",
+ "dark": "pogisa",
+ "light": "malamalama"
 
 },
 "la": {
@@ -12373,7 +12969,7 @@ window.I18N_DATA = {
  "Benchmark failed:": "Komparmarko malsukcesis:",
  "Clock lock": "Horloĝa seruro",
  "Done moving": "Farita moviĝado",
- "GPU fan control": "Kontrolo de ventumiloj de GPU",
+ "GPU fan control": "Kontrolo de ventoliloj de GPU",
  "NVIDIA GPU control": "NVIDIA GPU-kontrolo",
  "Not available": "Ne disponebla",
  "Per-game FPS (PresentMon)": "Por-luda FPS (PresentMon)",
@@ -12516,11 +13112,24 @@ window.I18N_DATA = {
  "Show REDLINE": "Montri REDLINE",
  "Start REDLINE at login": "Komencu REDLINE ĉe ensaluto",
  "Quit REDLINE": "Forlasu REDLINE",
- "Language": "Lingvo"
+ "Language": "Lingvo",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s povas ŝanĝi vian Windows potencoplanon kaj NVIDIA GPU-potenclimon.",
+ "Apply changes": "Apliki ŝanĝojn",
+ "Cancel": "Nuligi",
+ "Confirm hardware changes": "Konfirmu aparatajn ŝanĝojn",
+ "Dashboard layout": "Panelo aranĝo",
+ "Day": "Tago",
+ "Look": "Rigardu",
+ "Night": "Nokto",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ne aplikas ĉi tiujn agordojn memstare kiam ludo komenciĝas. Daŭrigu nur se vi volas ĉi tiun ŝanĝon nun.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "La en-luda superkovra aspekto. Ĉiu aspekto havas noktan kaj tagan version; klakante unu aplikas ĝin tuj, kun la ludo daŭre funkcias, kaj la programo memoras ĝin.",
+ "The program when no game is running.": "La programo kiam neniu ludo funkcias.",
+ "dark": "malhela",
+ "light": "lumo"
 
 },
 "is": {
- "Settings": "Settingu",
+ "Settings": "Stillingar",
  "Benchmark failed:": "Viðmið mistókst:",
  "Clock lock": "Klukkulás",
  "Done moving": "Búinn að flytja",
@@ -12667,7 +13276,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Sýna REDLINE",
  "Start REDLINE at login": "Byrjaðu REDLINE við innskráningu",
  "Quit REDLINE": "Hætta REDLINE",
- "Language": "Tungumál"
+ "Language": "Tungumál",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s getur breytt Windows orkuáætluninni þinni og NVIDIA afltakmörkum GPU.",
+ "Apply changes": "Notaðu breytingar",
+ "Cancel": "Hætta við",
+ "Confirm hardware changes": "Staðfestu breytingar á vélbúnaði",
+ "Dashboard layout": "Skipulag mælaborðs",
+ "Day": "Dagur",
+ "Look": "Sjáðu",
+ "Night": "Nótt",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE notar þessar stillingar ekki einar og sér þegar leikur hefst. Haltu aðeins áfram ef þú vilt þessa breytingu núna.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Yfirborðsútlitið í leiknum. Hvert útlit hefur nætur- og dagsútgáfu; með því að smella á einn notar hann það í einu, með leikinn enn í gangi, og forritið man það.",
+ "The program when no game is running.": "Forritið þegar enginn leikur er í gangi.",
+ "dark": "dimmt",
+ "light": "ljós"
 
 },
 "ga": {
@@ -13119,7 +13741,20 @@ window.I18N_DATA = {
  "Start REDLINE at login": "Ibda REDLINE fil-login",
  "Quit REDLINE": "Nieqaf REDLINE",
  "Language": "Lingwa",
- "Settings": "Settings tal-app"
+ "Settings": "Settings tal-app",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s jista' jibdel il-pjan ta' enerġija tiegħek Windows u l-limitu ta' qawwa tal-GPU NVIDIA.",
+ "Apply changes": "Applika bidliet",
+ "Cancel": "Ikkanċella",
+ "Confirm hardware changes": "Ikkonferma l-bidliet fil-ħardwer",
+ "Dashboard layout": "It-tqassim tad-daxxbord",
+ "Day": "Jum",
+ "Look": "Ħares",
+ "Night": "Lejl",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ma japplikax dawn is-settings waħdu meta tibda logħba. Kompli biss jekk trid din il-bidla issa.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Id-dehra overlay fil-logħba. Kull ħarsa għandha verżjoni bil-lejl u bil-ġurnata; tikklikkja waħda tapplikaha f'daqqa, bil-logħba għadha għaddejja, u l-programm jiftakarha.",
+ "The program when no game is running.": "Il-programm meta l-ebda logħba ma tkun qed taħdem.",
+ "dark": "skur",
+ "light": "dawl"
 
 },
 "sq": {
@@ -13274,7 +13909,7 @@ window.I18N_DATA = {
 
 },
 "mk": {
- "Settings": "Налад",
+ "Settings": "Поставки",
  "Benchmark failed:": "Репер не успеа:",
  "Clock lock": "Заклучување на часовникот",
  "Done moving": "Завршено движење",
@@ -13421,7 +14056,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Прикажи REDLINE",
  "Start REDLINE at login": "Започнете REDLINE при најавување",
  "Quit REDLINE": "Откажи REDLINE",
- "Language": "Јазик"
+ "Language": "Јазик",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s може да го промени вашиот план за напојување Windows и NVIDIA ограничување на моќноста на графичкиот процесор.",
+ "Apply changes": "Примени промени",
+ "Cancel": "Откажи",
+ "Confirm hardware changes": "Потврдете ги хардверските промени",
+ "Dashboard layout": "Распоред на контролната табла",
+ "Day": "Ден",
+ "Look": "Погледнете",
+ "Night": "Ноќ",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE не ги применува овие поставки самостојно кога започнува играта. Продолжете само ако ја сакате оваа промена сега.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Изглед на шалче во играта. Секој изглед има ноќна и дневна верзија; со кликнување на еден се применува одеднаш, додека играта сè уште работи, а програмата ја запомни.",
+ "The program when no game is running.": "Програмата кога не работи ниту една игра.",
+ "dark": "темно",
+ "light": "светлина"
 
 },
 "bs": {
@@ -13571,16 +14219,30 @@ window.I18N_DATA = {
  "Show REDLINE": "Prikaži REDLINE",
  "Start REDLINE at login": "Započnite REDLINE prilikom prijave",
  "Quit REDLINE": "Prekini REDLINE",
- "Language": "Jezik"
+ "Language": "Jezik",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s može promijeniti vaš Windows plan napajanja i NVIDIA ograničenje snage GPU-a.",
+ "Apply changes": "Primijenite promjene",
+ "Cancel": "Otkaži",
+ "Confirm hardware changes": "Potvrdite promjene hardvera",
+ "Dashboard layout": "Izgled kontrolne table",
+ "Day": "Dan",
+ "Look": "Pogledaj",
+ "Night": "Noć",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE ne primjenjuje ove postavke samostalno kada igra počne. Nastavite samo ako sada želite ovu promjenu.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Izgled preklapanja u igri. Svaki look ima noćnu i dnevnu verziju; ako kliknete na jednu, primjenjuje se odjednom, dok igra još uvijek radi, a program je pamti.",
+ "The program when no game is running.": "Program kada nije pokrenuta nijedna igra.",
+ "dark": "mračno",
+ "light": "svjetlo",
+ "thread": "thread"
 
 },
 "ca": {
  "Settings": "Configuració",
  "Benchmark failed:": "El benchmark ha fallat:",
  "Clock lock": "Bloqueig del rellotge",
- "Done moving": "S'ha fet el moviment",
+ "Done moving": "Fet el moviment",
  "GPU fan control": "Control del ventilador de la GPU",
- "NVIDIA GPU control": "NVIDIA Control de la GPU",
+ "NVIDIA GPU control": "NVIDIA Control de GPU",
  "Not available": "No disponible",
  "Per-game FPS (PresentMon)": "FPS per joc (PresentMon)",
  "Per-game FPS stopped:": "FPS per joc aturat:",
@@ -13722,7 +14384,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Mostra REDLINE",
  "Start REDLINE at login": "Inicieu REDLINE en iniciar sessió",
  "Quit REDLINE": "Surt REDLINE",
- "Language": "Llengua"
+ "Language": "Llengua",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s pot canviar el vostre pla d'energia Windows i el vostre límit de potència de la GPU NVIDIA.",
+ "Apply changes": "Aplicar canvis",
+ "Cancel": "Cancel·la",
+ "Confirm hardware changes": "Confirmeu els canvis de maquinari",
+ "Dashboard layout": "Disseny del tauler de control",
+ "Day": "Dia",
+ "Look": "Mira",
+ "Night": "Nit",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE no aplica aquesta configuració per si sola quan s'inicia un joc. Continueu només si voleu aquest canvi ara.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "L'aspecte de superposició del joc. Cada look té una versió de nit i una de dia; fent clic en un s'aplica alhora, amb el joc encara en funcionament, i el programa ho recorda.",
+ "The program when no game is running.": "El programa quan no s'executa cap joc.",
+ "dark": "fosc",
+ "light": "llum"
 
 },
 "eu": {
@@ -13873,11 +14548,24 @@ window.I18N_DATA = {
  "Show REDLINE": "Erakutsi REDLINE",
  "Start REDLINE at login": "Hasi REDLINE saioa hasteko",
  "Quit REDLINE": "Irten REDLINE",
- "Language": "Hizkuntza"
+ "Language": "Hizkuntza",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s zure Windows energia-plana eta NVIDIA GPU-ren potentzia-muga alda ditzake.",
+ "Apply changes": "Aplikatu aldaketak",
+ "Cancel": "Utzi",
+ "Confirm hardware changes": "Berretsi hardware-aldaketak",
+ "Dashboard layout": "Arbelaren diseinua",
+ "Day": "Eguna",
+ "Look": "Begira",
+ "Night": "Gaua",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE-k ez ditu ezarpen hauek bere kabuz aplikatzen joko bat hasten denean. Jarraitu aldaketa hau orain nahi baduzu soilik.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "Jokoan gainjartzeko itxura. Begirada bakoitzak gaueko eta eguneko bertsioa du; bat sakatuz gero, aldi berean aplikatzen da, jokoa oraindik martxan dagoela eta programak gogoratzen du.",
+ "The program when no game is running.": "Jokorik ez dagoenean programa.",
+ "dark": "iluna",
+ "light": "argia"
 
 },
 "gl": {
- "Settings": "Axustamentos",
+ "Settings": "Configuración",
  "Benchmark failed:": "Error de referencia:",
  "Clock lock": "Bloqueo do reloxo",
  "Done moving": "Feito o movemento",
@@ -14024,7 +14712,20 @@ window.I18N_DATA = {
  "Show REDLINE": "Mostrar REDLINE",
  "Start REDLINE at login": "Comeza REDLINE ao iniciar sesión",
  "Quit REDLINE": "Saír REDLINE",
- "Language": "Linguaxe"
+ "Language": "Linguaxe",
+ "%s can change your Windows power plan and NVIDIA GPU power limit.": "%s pode cambiar o teu plan de enerxía Windows e NVIDIA límite de enerxía da GPU.",
+ "Apply changes": "Aplicar cambios",
+ "Cancel": "Cancelar",
+ "Confirm hardware changes": "Confirme os cambios de hardware",
+ "Dashboard layout": "Disposición do panel de control",
+ "Day": "Día",
+ "Look": "Mira",
+ "Night": "Noite",
+ "REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.": "REDLINE non aplica esta configuración por si só cando se inicia un xogo. Continúa só se queres este cambio agora.",
+ "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "O aspecto de superposición no xogo. Cada look ten unha versión de noite e outra de día; ao facer clic nun aplícao á vez, co xogo aínda funcionando e o programa lembra.",
+ "The program when no game is running.": "O programa cando non se executa ningún xogo.",
+ "dark": "escuro",
+ "light": "luz"
 
 },
 "lb": {

@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS fausia o loʻo i ai ma o le fesoʻotaʻiga e alu i le faʻasalaga o loʻo iai nei, ae o le .dmg e leʻi faʻamaonia, o lea e teena ai e le Gatekeeper i luga o le faalua-kiliki seia tatalaina e se tasi se tasi i luga o se Mac moni ma faʻamaonia e tamoe. E le'i iai se tasi.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS fausia o loʻo i ai ma o le fesoʻotaʻiga e alu i le faʻasalaga o loʻo i ai nei, ae o le .dmg e leʻi faʻamaonia, o lea e teena ai e le Gatekeeper i luga o le faalua-kiliki seia tatalaina e se tasi se tasi i luga o se Mac moni ma faʻamaonia e tamoe. E le'i iai se tasi.",
  "Benchmark failed:": "Ua le manuia le fa'ailoga:",
  "Clock lock": "Loka uati",
  "Done moving": "Ua uma ona gaoioi",

@@ -311,6 +311,4142 @@
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-09",
    "added_by": "gap-fill"
+  },
+  {
+   "surface": "android",
+   "lang": "es",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "es",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "es",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "es",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "Later",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "af",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "af",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "af",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "af",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "af",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "af",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "af",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "az",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "az",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "az",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "az",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "az",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "az",
+   "key": "Overlay off.",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "az",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "be",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "be",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Dark",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Light",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "thread",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "CHARGE",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Current",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "DENIED",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Disk read",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Display",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Foreground app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "bs",
+   "key": "Installer .exe",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "bs",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Opacity",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "bs",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "Overlay off.",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Upload",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "Voltage",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "bs",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "bs",
+   "key": "to",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ca",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ca",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ca",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ca",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ceb",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ceb",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ceb",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ceb",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "cs",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "cs",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "cs",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cs",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cy",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cy",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cy",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "cy",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "App look",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "Dashboard layout",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Monitor layout",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Display",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Download",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "da",
+   "key": "Installer .exe",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "da",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "Overlay off.",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Processor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "da",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "Upload",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "da",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "da",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "eo",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eo",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "et",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "et",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "et",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "et",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "et",
+   "key": "Installer .exe",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "et",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "et",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "et",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "et",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eu",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eu",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "eu",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "to",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fi",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fi",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fi",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fi",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fi",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fi",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fi",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fi",
+   "key": "to",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "CHARGE",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Contacts",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Notifications",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fr",
+   "key": "Styles (",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fr",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "App look",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "List",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "Tools",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "fy",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ga",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ga",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "gl",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "gl",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "gl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "gl",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "CPU cores",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ha",
+   "key": "Frame",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ha",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ha",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ha",
+   "key": "Network up",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ha",
+   "key": "by DATUM",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ha",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ha",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Microphone",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Opacity",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "haw",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "Voltage",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "haw",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hr",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hr",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hr",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "hr",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "Upload",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hr",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hr",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ht",
+   "key": "Minimize",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ht",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ht",
+   "key": "Styles (",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "Voltage",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ht",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hu",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hu",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hu",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "hu",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "hu",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "hu",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "id",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "id",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ig",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ig",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ig",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "is",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "is",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "is",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "is",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "is",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "is",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "it",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "No",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "it",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "la",
+   "key": ".dmg package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Dark",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Dashboard layout",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Installing",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "List",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Monitor layout",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "NVIDIA GPU control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Retry",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Theme",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Tools",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "la",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lb",
+   "key": "thread",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lt",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lt",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lt",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lt",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lt",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lv",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lv",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lv",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "lv",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "lv",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "App look",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Tools",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "CPU cores",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Camera",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Charging",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Current",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Download",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Frame",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mg",
+   "key": "Installer .exe",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Level",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Maximize",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Microphone",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Min / Avg / Max",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mg",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Opacity",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mg",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Profiles",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Profiles",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mg",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "REDLINE overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Settings",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Settings",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Styles (",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "Temperature",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Temperature",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Upload",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "Voltage",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mg",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mg",
+   "key": "overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ms",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ms",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ms",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "CPU cores",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Fan",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mt",
+   "key": "Limited",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Limited",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Lock",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mt",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mt",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Overlay off.",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "mt",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "REDLINE overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "Upload",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "mt",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Later",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Camera",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "nl",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "nl",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "nl",
+   "key": "overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "no",
+   "key": "Dashboard layout",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "Testing",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "no",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "no",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "no",
+   "key": "Installer .exe",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "no",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "no",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "no",
+   "key": "Testing ",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "no",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ny",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "pl",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "pt",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "pt",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ro",
+   "key": "Calendar",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ro",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "Control",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "ro",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ro",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "ro",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "rw",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "rw",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sk",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sk",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sk",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sk",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sl",
+   "key": "CPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sl",
+   "key": "GPU temp",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sl",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sl",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sl",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "CPU cores",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Microphone",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Min / Avg / Max",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Opacity",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "Processor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sm",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sm",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sn",
+   "key": ".dmg package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "App look",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Change",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Clock lock",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "List",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "System",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Theme",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "thread",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sn",
+   "key": "threads",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "so",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "so",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sq",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sq",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Allowed",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Applying...",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Assign",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Avg",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Battery",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "CHARGE",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Display",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Health",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Launch",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Maximize",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "sv",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Normal",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Offline",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "Position",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "Processor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sv",
+   "key": "max MHz",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sv",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "Voltage",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "sw",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "Uptime",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tl",
+   "key": "thread",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "tr",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "uk",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uk",
+   "key": "FPS Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "uz",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "Monitor",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "uz",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "uz",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "uz",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "Overlay",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "uz",
+   "key": "Overlay off.",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "uz",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "vi",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "App look",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "Dashboard",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "xh",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "yo",
+   "key": ".dmg package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "yo",
+   "key": ".deb package",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "Mobile data",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "yo",
+   "key": "REDLINE Android app",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "yo",
+   "key": "min",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "zu",
+   "key": "h",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "zu",
+   "key": "m",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "zu",
+   "key": "CPU cores",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "web",
+   "lang": "zu",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
+  },
+  {
+   "surface": "android",
+   "lang": "zu",
+   "key": "NVIDIA + admin",
+   "reason": "the same word in this language, so it is identical to the English on purpose",
+   "added": "2026-12-07",
+   "added_by": "gtx-run"
   }
  ]
 }

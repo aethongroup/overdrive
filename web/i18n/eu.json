@@ -73,7 +73,7 @@
  "macOS": "macOS",
  "macOS (Apple silicon)": "macOS (Apple silizioa)",
  "macOS (Intel)": "macOS (Intel)",
- "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS eraikuntzak existitzen dira eta esteka uneko bertsiora doa, baina .dmg sinatu gabe dago, beraz, Gatekeeper-ek uko egiten dio klik bikoitza eginez norbaitek benetako Mac batean bat ireki eta exekutatzen dela baieztatzen duen arte. Inork ez du oraindik.",
+ "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS eraikuntzak existitzen dira eta esteka uneko bertsiora doa, baina .dmg sinatu gabe dago, beraz, Gatekeeper-ek uko egiten dio klik bikoitza eginez norbaitek benetako Mac batean bat ireki eta exekutatzen dela baieztatu arte. Inork ez du oraindik.",
  "Benchmark failed:": "Erreferentziak huts egin du:",
  "Clock lock": "Erlojuaren blokeoa",
  "Done moving": "Mugitzen amaitu",

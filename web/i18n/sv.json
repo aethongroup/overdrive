@@ -76,7 +76,7 @@
  "macOS builds exist and the link goes to the current release, but the .dmg is unsigned, so Gatekeeper refuses it on a double-click until someone opens one on a real Mac and confirms it runs. Nobody has yet.": "macOS builds existerar och länken går till den aktuella versionen, men .dmg är osignerad, så Gatekeeper vägrar det med ett dubbelklick tills någon öppnar en på en riktig Mac och bekräftar att den körs. Ingen har ännu.",
  "Benchmark failed:": "Benchmark misslyckades:",
  "Clock lock": "Klocklås",
- "Done moving": "Har flyttat färdigt",
+ "Done moving": "Färdig flytta",
  "GPU fan control": "GPU fläktkontroll",
  "NVIDIA GPU control": "NVIDIA GPU-kontroll",
  "Per-game FPS (PresentMon)": "FPS per spel (PresentMon)",
