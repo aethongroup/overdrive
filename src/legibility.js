@@ -105,6 +105,28 @@ function fitAccent(cardRgb, cardAlpha, accentRgb, haloAlpha) {
   return best;
 }
 
+// Small text drawn in the accent is the one case the 3:1 accent floor cannot carry: at 10 to 14px the bar is 4.5:1.
+// Rather than ban the accent there (the small readings are the look's own colour language), the accent is fitted a
+// second time, further along the same line, until it clears the body floor. Same hue, the same look a shade deeper or
+// lighter where the card needs it, and the change is reported so it is never silent.
+function fitAccentText(cardRgb, cardAlpha, accentRgb, haloAlpha) {
+  if (worstText(cardRgb, cardAlpha, accentRgb, 255, haloAlpha) >= MARGIN) return { rgb: accentRgb, change: 0 };
+  const dirs = [[0, 0, 0], [255, 255, 255]];
+  let best = null;
+  for (const target of dirs) {
+    for (let step = 1; step <= 100; step++) {
+      const t = step / 100;
+      const rgb = [0, 1, 2].map((i) => Math.round(accentRgb[i] + (target[i] - accentRgb[i]) * t));
+      if (worstText(cardRgb, cardAlpha, rgb, 255, haloAlpha) >= MARGIN) {
+        if (!best || t < best.change) best = { rgb, change: t };
+        break;
+      }
+    }
+  }
+  if (!best) throw new Error('no accent text fits: this style cannot carry small accent text');
+  return best;
+}
+
 // Everything a style needs to be readable, from its own three colours.
 function derive(style) {
   const bg0 = parse(style.bg), fg0 = parse(style.fg), ac0 = parse(style.accent);
@@ -149,19 +171,24 @@ function derive(style) {
   //    size, and exempting it would be the same defect with a note attached.
   const acFit = fitAccent(cardRgb, alpha, acRgb, halo);
   if (acFit.change) notes.push('accent ' + css([255].concat(acRgb)) + ' -> ' + css([255].concat(acFit.rgb)));
+  // The same accent again, at the body floor, for the small readings that carry it.
+  const acTextFit = fitAccentText(cardRgb, alpha, acRgb, halo);
+  if (acTextFit.change) notes.push('small-text accent ' + css([255].concat(acRgb)) + ' -> ' + css([255].concat(acTextFit.rgb)));
 
   return {
     bg: css([alpha].concat(cardRgb)),
     fg: css([255].concat(fgRgb)),
     accent: css([255].concat(acFit.rgb)),
+    accentText: css([255].concat(acTextFit.rgb)),
     labelAlpha: labelAlpha / 255,
     halo,
     // What a text-shadow or a setShadowLayer needs: the card's own colour, at the halo's alpha.
     haloColor: halo ? css([halo].concat(cardRgb)) : 'transparent',
     worst: Math.min(worstText(cardRgb, alpha, fgRgb, 255, halo), worstText(cardRgb, alpha, fgRgb, labelAlpha, halo)),
     worstAccent: worstText(cardRgb, alpha, acFit.rgb, 255, halo),
+    worstAccentText: worstText(cardRgb, alpha, acTextFit.rgb, 255, halo),
     notes
   };
 }
 
-module.exports = { derive, parse, css, worstText, lum, ratio, WALLPAPERS, TARGET, MARGIN, ACCENT_TARGET, ACCENT_MARGIN, HALO_COVERAGE, HALO_MAX };
+module.exports = { derive, parse, css, worstText, lum, ratio, fitAccentText, WALLPAPERS, TARGET, MARGIN, ACCENT_TARGET, ACCENT_MARGIN, HALO_COVERAGE, HALO_MAX };
