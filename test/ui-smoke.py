@@ -81,6 +81,32 @@ with sync_playwright() as p:
     check(not pg.is_disabled('#bRun') and 'Benchmark failed: disk full' in pg.inner_text('#bMsg'), 'failed benchmark re-enables the button and explains')
     pg.evaluate('od._failBench(false)'); pg.click('#bRun'); pg.wait_for_timeout(300)
     check('&lt;' not in pg.inner_html('#bOut') or '<b>note' not in pg.inner_html('#bOut'), 'benchmark note is escaped')
+    # Day chrome and the advertised Outline treatment must be painted by the actual renderer.
+    pg.click('nav button[data-t=set]')
+    pg.wait_for_selector('#lkLooks [data-id="look-outline"] .it')
+    day_css = """() => {
+      const css = (s) => getComputedStyle(document.querySelector(s));
+      const region = '#lkLooks [data-id="look-outline"]';
+      const item = css(region + ' .it');
+      return {top: css('.tb').backgroundColor, wordmark: css('.tb .brand b').webkitTextFillColor,
+              nav: css('.tb nav button:not(.on)').color, active: css('.tb nav button.on').color,
+              fill: item.backgroundColor, hairline: item.borderTopStyle,
+              cells: document.querySelectorAll(region + ' .it').length};
+    }"""
+    night = pg.evaluate(day_css)
+    pg.click('#lkModeLight')
+    pg.wait_for_timeout(250)
+    day = pg.evaluate(day_css)
+    check(day['top'] == 'rgb(251, 250, 247)' and day['wordmark'] == 'rgb(24, 32, 42)'
+          and day['nav'] == 'rgb(95, 104, 117)' and day['active'] == 'rgb(15, 111, 97)',
+          'Day top bar is light and the wordmark and navigation are readable')
+    check(day['cells'] == 4 and day['fill'] == 'rgba(0, 0, 0, 0)' and day['hairline'] == 'solid',
+          'Day Outline draws four bordered cells without a fill')
+    pg.click('#lkModeDark')
+    pg.wait_for_timeout(250)
+    check(pg.evaluate(day_css) == night and night['fill'] == 'rgba(10, 14, 19, 0.26)',
+          'returning to Night restores its unchanged bar and Outline fill')
+
     check(not errors, 'no console/page errors on the main window: %s' % errors[:3])
     pg.close()
 

@@ -9,7 +9,11 @@ body[data-mode="light"]{
   --a:#1f8a78; --b:#0f6f61; --ok:#1f8a78; --warn:#a8752a; --bad:#b3402f;
   color-scheme: light;
 }
-body[data-mode="light"] .tb{background:#fbfaf7;border-bottom:2px solid var(--b)}
+/* The mix title bar sets its dark paint with !important. Override only Day so its dark text is readable. */
+body[data-mode="light"] .tb{background:#fbfaf7!important;border-bottom:2px solid var(--b)!important}
+body[data-mode="light"] .tb nav button{color:var(--mute)!important}
+body[data-mode="light"] .tb nav button:hover{color:var(--tx)!important}
+body[data-mode="light"] .tb nav button.on{color:var(--b)!important;border-bottom-color:var(--b)!important}
 body[data-mode="light"] .card{box-shadow:0 10px 24px rgba(24,34,46,.07)}
 body[data-mode="light"] input,body[data-mode="light"] select{background:#fff;color:var(--tx)}
 body[data-mode="light"] button.act{color:#ffffff}

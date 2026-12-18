@@ -37,6 +37,7 @@
   }
   function draw(el, t, s, scale) {
     const c = t.css; el.className = 'ov ' + t.layout;
+    el.dataset.theme = t.id || '';
     el.style.cssText = `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent};--bd:${c.border};--ft:${c.font};--r:${c.radius};--gl:${c.glow};--lb:${c.labelAlpha};--ho:${c.haloShadow};zoom:${scale || 1}`;
     const r = rows(t, s); const brand = '<div class="brand">REDLINE</div>';
     const item = (x) => {
