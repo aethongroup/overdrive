@@ -44,10 +44,10 @@ locale is - not because anyone decided the label should be. The rows below say w
 | pl | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | cs | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | sk | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| hu | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| ro | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| hu | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| ro | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | bg | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
-| el | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| el | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | hr | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | sr | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | sl | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
@@ -112,7 +112,7 @@ locale is - not because anyone decided the label should be. The rows below say w
 | haw | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | sm | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | la | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| eo | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| eo | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | is | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | ga | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | cy | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
@@ -120,9 +120,9 @@ locale is - not because anyone decided the label should be. The rows below say w
 | sq | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | mk | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | bs | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
-| ca | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| eu | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| gl | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| ca | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| eu | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| gl | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | lb | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | fy | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | yi | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
