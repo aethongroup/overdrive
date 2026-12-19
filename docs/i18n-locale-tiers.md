@@ -61,8 +61,8 @@ locale is - not because anyone decided the label should be. The rows below say w
 | az | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | ka | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | hy | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| he | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| fa | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| he | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| fa | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | ur | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | ps | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | ku | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
@@ -71,7 +71,7 @@ locale is - not because anyone decided the label should be. The rows below say w
 | pa | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | gu | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | mr | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| ta | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| ta | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | te | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | kn | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | ml | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
@@ -82,8 +82,8 @@ locale is - not because anyone decided the label should be. The rows below say w
 | ja | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | ko | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | th | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| vi | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
-| id | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
+| vi | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| id | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
 | ms | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | tl | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | my | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
