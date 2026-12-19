@@ -2113,7 +2113,7 @@ window.I18N_DATA = {
   "Test the limiter": "Testaa rajoitinta",
   "The driver accepted the value but does not hold it. No control is shown.": "Ajuri hyväksyi arvon mutta ei pidä siitä kiinni. Säätöä ei näytetä.",
   "The driver took the cap and read it back.": "Ajuri otti ylärajan ja luki sen takaisin.",
-  "This is NVIDIA's own frame rate limiter, switched through the driver by a small separate program. It is not a limiter of REDLINE's own, and nothing is put inside the game.": "Tämä on NVIDIA:n oma kuvataajuuden rajoitin, jota pieni erillinen ohjelma kytkee ajurin kautta. Se ei ole REDLIKEn oma rajoitin, eikä pelin sisään laiteta mitään.",
+  "This is NVIDIA's own frame rate limiter, switched through the driver by a small separate program. It is not a limiter of REDLINE's own, and nothing is put inside the game.": "Tämä on NVIDIA:n oma kuvataajuuden rajoitin, jota pieni erillinen ohjelma kytkee ajurin kautta. Se ei ole REDLINE:n oma rajoitin, eikä pelin sisään laiteta mitään.",
   "Turn off": "Pois päältä",
   "fps": "fps"
  },
