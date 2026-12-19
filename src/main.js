@@ -600,6 +600,91 @@ if (gotLock) app.whenReady().then(() => {
     if (!(await confirmHardwareChanges(`The ${v.min}-${v.max} MHz clock lock`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
     return helper.setClockLock([v.min, v.max]);
   });
+
+  // The frame limiter is NVIDIA's own, switched through the driver by a separate program. Nothing here runs on its
+  // own: no timer, no start-up call, no polling. Every path below happens because somebody pressed a button, and the
+  // answer is always what the driver says, never what we hoped it would say.
+  const fpscapPath = () => {
+    const name = 'redline-fpscap.exe';
+    const tries = [
+      path.join(process.resourcesPath || '', 'native', name),
+      path.join(__dirname, '..', 'native', 'fpscap', name)
+    ];
+    return tries.find((p) => { try { return fs.existsSync(p); } catch { return false; } }) || null;
+  };
+  const fpscap = (args) => new Promise((resolve) => {
+    const exe = fpscapPath();
+    if (!exe) return resolve({ ok: false, state: 'missing', reason: 'the frame limiter program is not in this install' });
+    require('child_process').execFile(exe, args, { timeout: 20000, windowsHide: true }, (err, stdout) => {
+      let data = null;
+      const text = String(stdout || '').trim();
+      try { data = JSON.parse(text.split(/\r?\n/).pop()); } catch { data = null; }
+      if (!data || typeof data !== 'object') {
+        return resolve({ ok: false, state: 'bad-answer', reason: err ? String(err.message || err) : 'the program printed nothing readable' });
+      }
+      resolve(data);
+    });
+  });
+  // Set only by a test in which the driver read back the value it was given. Until then there is no control at all:
+  // a slider that is not backed by a driver that holds the value is worse than a named gap.
+  let frameCapHeld = null;
+  const readFps = () => (lastFps && typeof lastFps.fps === 'number' ? { fps: Math.round(lastFps.fps), app: lastFps.app || null } : null);
+  handle('fpscap-test', async () => {
+    const probe = await fpscap(['probe']);
+    if (!probe.ok) {
+      frameCapHeld = null;
+      return { ok: false, verdict: 'no-driver', stage: 'probe', reason: probe.reason || 'the driver did not answer' };
+    }
+    const capBefore = probe.limiter && probe.limiter.enabled ? probe.limiter.cap : null;
+    const before = readFps();
+    // The value under test sits below the frame rate being read, so a cap that actually bites would show in the second
+    // reading. With no game running there is no frame rate to compare against, and the test says that rather than
+    // inventing a number for it.
+    const want = before && before.fps ? Math.max(20, Math.min(1000, Math.round(before.fps / 2))) : 60;
+    let set = null, afterCap = null, after = null, restore = null, restoreCap = null;
+    try {
+      set = await fpscap(['set', String(want)]);
+      if (!set.ok) {
+        frameCapHeld = null;
+        return { ok: false, verdict: 'refused', stage: 'set', reason: set.reason, requested: want, capBefore, probe };
+      }
+      afterCap = await fpscap(['get']);
+      await new Promise((r) => setTimeout(r, 1600));
+      after = readFps();
+    } finally {
+      // Put the driver back exactly as it was found, whatever happened above. A test that leaves a cap behind is a
+      // change to the user's machine that they did not ask for.
+      restore = capBefore != null ? await fpscap(['set', String(capBefore)]) : await fpscap(['clear']);
+      restoreCap = await fpscap(['get']);
+    }
+    const held = !!(afterCap && afterCap.ok && afterCap.limiter && afterCap.limiter.cap === want);
+    frameCapHeld = held ? want : null;
+    const restored = !!(restoreCap && restoreCap.ok &&
+      (capBefore != null ? restoreCap.limiter && restoreCap.limiter.enabled && restoreCap.limiter.cap === capBefore
+        : !(restoreCap.limiter && restoreCap.limiter.enabled)));
+    return {
+      ok: held,
+      verdict: held ? 'held' : 'not-held',
+      requested: want,
+      capBefore,
+      capAfter: afterCap && afterCap.limiter ? (afterCap.limiter.enabled ? afterCap.limiter.cap : null) : null,
+      fpsBefore: before,
+      fpsAfter: after,
+      restored,
+      restoreReadback: restoreCap && restoreCap.limiter ? (restoreCap.limiter.enabled ? restoreCap.limiter.cap : null) : null,
+      restoreReason: restore && !restore.ok ? restore.reason : null
+    };
+  });
+  handle('fpscap-set', async (_e, fps) => {
+    if (frameCapHeld == null) return { ok: false, verdict: 'not-verified', reason: 'run the limiter test first' };
+    const v = Number(fps);
+    if (!Number.isFinite(v) || v < 20 || v > 1000) return { ok: false, reason: 'the cap has to be between 20 and 1000 fps' };
+    return fpscap(['set', String(Math.round(v))]);
+  });
+  handle('fpscap-clear', async () => {
+    if (frameCapHeld == null) return { ok: false, verdict: 'not-verified', reason: 'run the limiter test first' };
+    return fpscap(['clear']);
+  });
   // The dialog's words arrive from the window, which is the only place the translations live.
   handle('hw-labels', (_e, l) => {
     if (!l || typeof l !== 'object') return hwLabels;

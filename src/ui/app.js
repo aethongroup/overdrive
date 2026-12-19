@@ -98,6 +98,63 @@ if (od.helperState) od.helperState().then((s) => {
 $('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
 $('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');
+
+// The frame limiter card. One button, one run of the separate driver program, and only the numbers that program
+// reports: the value the driver held, what it held before, what it was put back to, and the frame rate that was read
+// while the cap was on. A cap that does not come back from the driver shows no control at all.
+const fcRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span dir="ltr">${esc(v)}</span></div>`;
+const fcFps = (f) => (f && typeof f.fps === 'number' ? `${f.fps} fps` : 'no game running');
+const fcCap = (v) => (v == null ? 'no cap set' : `${v} fps`);
+// Sentences carry no numbers, so each one is a fixed string the language table can translate; the numbers live in
+// the labelled rows underneath.
+function fcShow(msg, rows) {
+  $('fcMsg').textContent = msg;
+  $('fcOut').innerHTML = (rows || []).join('');
+}
+function fcRender(r) {
+  if (r.verdict === 'no-driver') {
+    $('fcCtl').hidden = true;
+    fcShow('No NVIDIA driver answered on this PC, so there is no driver limiter here to test.');
+    return;
+  }
+  if (r.verdict === 'refused') {
+    $('fcCtl').hidden = true;
+    fcShow('The driver did not take the value, so no control is shown.', [
+      fcRow('Before the test', fcCap(r.capBefore)),
+      fcRow('Reason', r.reason || 'the driver gave no reason'),
+    ]);
+    return;
+  }
+  const held = r.verdict === 'held';
+  const out = [];
+  out.push(fcRow('Driver held', fcCap(r.capAfter)));
+  out.push(fcRow('Before the test', fcCap(r.capBefore)));
+  out.push(fcRow('FPS before', fcFps(r.fpsBefore)));
+  out.push(fcRow('FPS with the cap', fcFps(r.fpsAfter)));
+  if (r.fpsBefore && r.fpsBefore.app) out.push(fcRow('Game', r.fpsBefore.app));
+  out.push(fcRow('Put back to', r.restored ? fcCap(r.restoreReadback) : 'not confirmed'));
+  out.push('<p class="sub">The driver reads this setting when an application starts, so a game that is already running keeps its frame rate until it restarts. The FPS above is this PC\'s own reading, not a measurement of the cap. The cap stays in the driver until you turn it off here or in NVIDIA\'s own control panel, and it applies to every application.</p>');
+  fcShow(held ? 'The driver took the cap and read it back.' : 'The driver accepted the value but does not hold it. No control is shown.', out);
+  $('fcCtl').hidden = !held;
+  if (held) $('fcFps').value = r.capAfter;
+}
+$('fcTest').onclick = async () => {
+  $('fcTest').disabled = true;
+  fcShow('Testing the driver limiter...');
+  try { fcRender(await od.fpscapTest()); }
+  catch (e) { fcShow('The test did not run.', [fcRow('Reason', String((e && e.message) || e))]); }
+  finally { $('fcTest').disabled = false; }
+};
+$('fcSet').onclick = async () => {
+  const r = await od.fpscapSet(+$('fcFps').value);
+  if (r && r.ok && r.limiter) fcShow('Cap set, read back from the driver.', [fcRow('Driver held', fcCap(r.limiter.cap))]);
+  else fcShow('The driver did not take the value.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
+};
+$('fcClear').onclick = async () => {
+  const r = await od.fpscapClear();
+  if (r && r.ok) fcShow('Cap removed, read back from the driver.', [fcRow('Driver held', fcCap(r.capAfter))]);
+  else fcShow('The cap was not removed.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
+};
 $('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : r.error ? 'Overlay on. Per-game FPS is off: ' + r.error : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
 if (od.onOverlayState) od.onOverlayState((st) => { if (st && st.error && !st.perGameFps) $('ovMsg').textContent = 'Per-game FPS stopped: ' + st.error; });
 $('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = 'Overlay off.'; };
