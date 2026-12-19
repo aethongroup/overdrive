@@ -21,6 +21,13 @@ if (process.argv.includes('--redline-helper')) {
   require('./helper/helper');
   return;
 }
+// The window translates itself; this process raises the tray notification and the alert test, and it had no
+// dictionary at all, so those four sentences were English in every language. The dictionary is the window's file,
+// and the language is the window's choice (it lives in the renderer's storage), so the window reports it. Until it
+// has, English is what this process has - the honest default rather than a guess.
+const i18n = require('./i18n-main').create(path.join(__dirname, 'ui', 'i18n-data.js'));
+const odT = (s) => i18n.t(s);
+
 const PERMS = [
   ['camera', 'Camera', 'ms-settings:privacy-webcam', 'media'], ['microphone', 'Microphone', 'ms-settings:privacy-microphone', 'media'],
   ['location', 'Location', 'ms-settings:privacy-location', null], ['notifications', 'Notifications', 'ms-settings:notifications', 'notif'],
@@ -287,7 +294,7 @@ function showFromTray() { openWindow(); trace('window-shown-from-tray'); }
 function trayHint() {
   // Say it once: a window that vanishes into the tray otherwise reads as a crash.
   if (settings().trayHint) return;
-  try { saveSettings({ trayHint: true }); notify('REDLINE is still running', 'The window is in the tray. Quit from there to stop it.'); } catch { /* notifications unavailable */ }
+  try { saveSettings({ trayHint: true }); notify(odT('REDLINE is still running'), odT('The window is in the tray. Quit from there to stop it.')); } catch { /* notifications unavailable */ }
 }
 function loginEnabled() {
   try {
@@ -744,7 +751,7 @@ if (gotLock) app.whenReady().then(() => {
     if (pid && profiles.load(dir()).some((p) => p.id === pid)) Object.defineProperty(m, game, { value: pid, enumerable: true, writable: true, configurable: true }); else delete m[game];
     return saveSettings({ autoProfiles: m });
   });
-  handle('alert-test', () => notify('REDLINE: test alert', 'Temperature alerts are working.'));
+  handle('alert-test', () => notify(odT('REDLINE: test alert'), odT('Temperature alerts are working.')));
   // The window translates its own UI; the tray menu takes its labels from there so it speaks the same language.
   handle('tray-labels', (_e, l) => {
     if (l && typeof l === 'object') {
@@ -754,6 +761,9 @@ if (gotLock) app.whenReady().then(() => {
     }
     return true;
   });
+  // The language the window is in, for the strings this process raises itself. Same reason the tray labels come from
+  // the window: one place decides the language, and it is the place that holds the person's choice.
+  handle('ui-lang', (_e, c) => i18n.setLang(c));
   createWindow();
   buildTray();
   if (process.env.REDLINE_TRAY_TEST === '1') setTimeout(() => {   // test harness only, never set in a normal run

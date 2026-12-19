@@ -74,6 +74,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(main.o.webPreferences.sandbox, true, 'main window is sandboxed');
   assert.strictEqual(main.o.webPreferences.contextIsolation, true);
   const call = (ch, ...a) => handlers[ch]({ sender: main.webContents, senderFrame: main.webContents.mainFrame }, ...a);
+  // The language the window is in reaches the main process's translator. Without this the four notification strings
+  // wired through odT would fall back to English in every language and the wiring would look done and do nothing:
+  // the handler answers with the language it accepted, so a typo and a real tag cannot both read as success.
+  assert.strictEqual(await call('ui-lang', 'ar'), 'ar', 'the main process must accept the language the window reports');
+  assert.strictEqual(await call('ui-lang', 'not-a-language'), 'ar', 'a language the dictionary does not carry must not be accepted');
 
   // IPC sender guard: anything that is not the main window is refused.
   await assert.rejects(async () => handlers['gpu-reset']({ sender: new WC() }), /untrusted/);

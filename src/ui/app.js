@@ -401,6 +401,8 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const t = (x) => (window.odT ? window.odT(x) : x);
     if (window.od && window.od.trayLabels) window.od.trayLabels({ show: t('Show REDLINE'), start: t('Start REDLINE at login'), quit: t('Quit REDLINE') });
+    // The notifications the main process raises on its own go through the same dictionary, so it needs the language.
+    if (window.od && window.od.uiLang) window.od.uiLang(window.odLang ? window.odLang() : 'en');
     // The confirmation for a power-plan or GPU change is drawn by the main process, so it gets the window's words.
     if (window.od && window.od.hwLabels) window.od.hwLabels({ title: t('Confirm hardware changes'), apply: t('Apply changes'), cancel: t('Cancel'), message: t('%s can change your Windows power plan and NVIDIA GPU power limit.'), detail: t('REDLINE does not apply these settings on its own when a game starts. Continue only if you want this change now.') });
   } catch (e) { /* the tray keeps its English labels */ }

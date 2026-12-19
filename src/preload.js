@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('od', {
   alertTest: inv('alert-test'), perms: inv('perms'), permOpen: inv('perm-open'),  games: inv('games'), gameAdd: inv('game-add'), gameRemove: inv('game-remove'), gameLaunch: inv('game-launch'),
   onSample: on('sample'), onBenchStep: on('bench-step'), onTheme: on('theme'), onSettings: on('settings'), onMove: on('movemode'), onLog: on('log-state'),
   onGame: on('game'), onAlert: on('alert'), onAutoProfile: on('auto-profile'), onOverlayState: on('overlay-state'),
-  uiFit: inv('ui-fit'), winMin: inv('win-min'), winMax: inv('win-max'), winClose: inv('win-close'), onWinState: on('win-state'), trayLabels: inv('tray-labels'),
+  uiFit: inv('ui-fit'), winMin: inv('win-min'), winMax: inv('win-max'), winClose: inv('win-close'), onWinState: on('win-state'), trayLabels: inv('tray-labels'), uiLang: inv('ui-lang'),
   // The hardware confirmation is drawn by the main process, so it gets the window's words the same way the tray does.
   hwLabels: inv('hw-labels'),
   // Capture: a screenshot, a recording, the folder, and the state the main process reports back.
