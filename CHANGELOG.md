@@ -1,3 +1,10 @@
+## 0.8.50 - the screens speak your language
+
+- **The overlay's measuring screens now read in your language.** Frame times, the 1% low, stutters and the overlay
+  presets, in fourteen more languages.
+- **Arabic shows every preset row in Arabic.** One row was still English.
+- Nothing else changed that you can see.
+
 ## 0.8.43 - hardware changes ask first
 
 ### Changed
