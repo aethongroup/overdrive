@@ -113,7 +113,7 @@ locale is - not because anyone decided the label should be. The rows below say w
 | sm | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | la | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | eo | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
-| is | authored | written 19 December; the language lane has not reviewed it yet, so it does not publish until it does |
+| is | authored | written 19 December; reviewed once and one cell is still open: the stutter word Hökt is unconfirmed, the reviewer would not pass it and would not swap in a word it could not vouch for either, so it stays as written and is named here rather than hidden |
 | ga | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | cy | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
 | mt | not-yet-authored | English copied in for all ten strings, including the preset label on the profile form; no reviewer has looked at this locale yet |
