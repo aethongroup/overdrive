@@ -791,7 +791,7 @@ window.I18N_DATA = {
   "session log": "Registro de sessão",
   "no preset": "sem predefinição",
   "log": "registro",
-  "The 1% low is the slowest 1% of frames: the number that shows how bad the worst moments feel. A stutter is a frame that took twice as long as the usual one. On pace means within 10% of the usual. All of it covers the last minute with a game running; without one they read n/a rather than a guess.": "O 1% baixo é o 1% de quadros mais lento: o número que mostra como os piores momentos são sentidos. Um engasgo é um quadro que levou o dobro do tempo normal. «No ritmo» significa dentro de 10% do normal. Tudo isso cobre o último minuto com um jogo a correr; sem jogo mostram n/a em vez de adivinhar.",
+  "The 1% low is the slowest 1% of frames: the number that shows how bad the worst moments feel. A stutter is a frame that took twice as long as the usual one. On pace means within 10% of the usual. All of it covers the last minute with a game running; without one they read n/a rather than a guess.": "O 1% baixo é o 1% de quadros mais lento: o número que mostra como os piores momentos são sentidos. Um engasgo é um quadro que levou o dobro do tempo normal. «No ritmo» significa dentro de 10% do normal. Tudo isso cobre o último minuto com um jogo rodando; sem jogo mostram n/a em vez de adivinhar.",
  "Settings": "Configurações",
  "Benchmark failed:": "Comparativo de mercado falhou:",
  "Clock lock": "Bloqueio de relógio",
