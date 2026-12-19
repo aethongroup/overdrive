@@ -25,7 +25,13 @@ $src = Join-Path $here "fpscap.cpp"
 $outPath = Join-Path $here $Out
 
 # cl.exe runs inside the vcvars environment; /permissive- keeps the C++ honest, /W4 makes warnings visible.
-$cmd = "call `"$vcvars`" >nul && cl /nologo /std:c++17 /O2 /W4 /permissive- /EHsc /DUNICODE /D_UNICODE `"$src`" /Fe:`"$outPath`" /Fo:`"$here\`" /link /SUBSYSTEM:CONSOLE"
+# /Fo names the object file EXPLICITLY. It used to be `"$here\"` - a directory with a trailing backslash
+# inside quotes - and cmd reads the backslash as escaping the closing quote, so the quote never closed and
+# /link /SUBSYSTEM:CONSOLE was swallowed into the object file name. Measured on run 50437976826:
+# cl.exe C1083 "Cannot open compiler generated file: '...native\fpscap\link\SUBSYSTEM:CONSOLE.obj'".
+# Every path below is quoted on its own and none of them ends in a backslash, which is the whole rule.
+$obj = Join-Path $here "fpscap.obj"
+$cmd = "call `"$vcvars`" >nul && cl /nologo /std:c++17 /O2 /W4 /permissive- /EHsc /DUNICODE /D_UNICODE `"$src`" /Fe:`"$outPath`" /Fo:`"$obj`" /link /SUBSYSTEM:CONSOLE"
 cmd.exe /c $cmd
 if ($LASTEXITCODE -ne 0) { throw "cl.exe failed with exit code $LASTEXITCODE" }
 if (-not (Test-Path $outPath)) { throw "the build reported success but $outPath is not there" }
