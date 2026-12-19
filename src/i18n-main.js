@@ -9,6 +9,10 @@
 // with no entry for a key shows the English sentence, and a dictionary that cannot be read at all leaves every string
 // English rather than blank. So wiring a string costs nothing before its translation exists: it reads as English
 // until the key lands.
+//
+// This is code that makes the program work in the reader's language, not a look: the rule on this tree is that
+// nobody changes a look he chose. Nothing here touches a style, a colour, a layout or an icon - it only lets the
+// four strings the main process raises speak the language the window is already in.
 const fs = require('fs');
 
 function load(file) {
