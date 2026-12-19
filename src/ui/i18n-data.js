@@ -280,7 +280,9 @@ window.I18N_DATA = {
   "The in-game overlay look. Every look has a night and a day version; clicking one applies it at once, with the game still running, and the program remembers it.": "شكل الطبقية داخل اللعبة. كل شكل له نسخة ليلية ونسخة نهارية، والضغط على أي منهما يطبّقه فورًا واللعبة شغّالة، والبرنامج يفتكره.",
   "The program when no game is running.": "شكل البرنامج وهو مش شغّال أي لعبة.",
   "dark": "ليلي",
-  "light": "نهاري"
+  "light": "نهاري",
+  "A stutter is a frame at least twice the median frame time. On pace means within 10% of it. Both cover the last minute of play and need PresentMon with a game running; without one they read n/a rather than a guess.": "التقطيع هو إطار خد ضعف الوقت المعتاد. «على الإيقاع» يعني في حدود ١٠٪ من المعتاد. الاتنين بيغطّوا آخر دقيقة واللعبة شغالة، وبيحتاجوا PresentMon مع لعبة شغالة؛ ومن غير لعبة بيقرأوا n/a بدل ما يخمّنوا.",
+  "fps": "fps"
  },
  "es": {
   "Frame pacing": "Ritmo de fotogramas",
