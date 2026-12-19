@@ -17,6 +17,51 @@ the only locale carrying it until 19 December, so every other locale drew the En
 authored wherever the locale is authored, and in a not-yet-authored locale it is English because the whole
 locale is - not because anyone decided the label should be. The rows below say which.
 
+## Named base-layer gaps
+
+The base `Frame` and `Overlay` were filled without the context of the screens they sit on, so some locales
+carry the picture sense while the label beside them carries the game word. Twenty were wrong in a way with a
+known answer and are corrected in the tree. The rest are named here rather than given a word nobody can
+vouch for: a swap between two unvouched words is not a repair, and a label that says something wrong is
+worse when it looks deliberate.
+
+| locale | key | what it says | why it stays |
+| --- | --- | --- | --- |
+| la | Frame | Artus (a joint) | Latin has no living gaming vocabulary to appeal to; a decision, not a swap |
+| ku | Frame | چوارچێوە | picture sense; no word I can confirm players use |
+| ms | Frame | Bingkai | picture sense; no word I can confirm players use |
+| af | Frame | Raam | picture sense; no word I can confirm players use |
+| zu | Frame | Uhlaka | picture sense; no word I can confirm players use |
+| xh | Frame | Isakhelo | picture sense; no word I can confirm players use |
+| so | Frame | Qaabka | shape, not frame; no word I can confirm players use |
+| mt | Frame | Qafas | cage/picture frame; no word I can confirm players use |
+| sq | Frame | Kornizë | picture frame; no word I can confirm players use |
+| ht | Frame | Ankadreman | the act of framing, not a frame; unconfirmed |
+| haw | Frame | Pākuʻi | picture frame; unconfirmed |
+| sm | Frame | Fa'avaa | picture frame; unconfirmed |
+| ny | Frame | Chimango | picture frame; unconfirmed |
+| rw | Frame | Ikadiri | unconfirmed |
+| yi | Frame | ראַם | picture frame; unconfirmed |
+| ht | Overlay | Superposer | a verb where a label belongs; unconfirmed |
+| yo | Overlay | Apọju | unconfirmed |
+| sw | Overlay | Uwekeleaji | a laying-on, not the layer; unconfirmed |
+| ha | Overlay | Mai rufi | a phrase, not a noun; unconfirmed |
+| zu | Overlay | Imbondela | unconfirmed |
+| xh | Overlay | Ukwaleka | a verb where a label belongs; unconfirmed |
+| so | Overlay | dulsaar | unconfirmed |
+| sd | Overlay | مٿي چڙهڻ | a verb where a label belongs; unconfirmed |
+| ny | Overlay | Kukuta | a verb where a label belongs; unconfirmed |
+| rw | Overlay | Kurenga | a verb where a label belongs; unconfirmed |
+| haw | Overlay | Kaulana | unconfirmed |
+| sm | Overlay | Fa'anofo | a verb where a label belongs; unconfirmed |
+
+my and km had an Overlay that was a sentence with a full stop in it. Both now carry a noun formed from that
+locale's own word for a layer (အပေါ်လွှာ, ស្រទាប់លើ), and both are named here as formed rather than
+confirmed, so a native reader can check the compound instead of trusting it.
+
+Count: 20 corrected, 2 formed and named, 28 named gaps (27 unconfirmed plus la). When this table is empty
+and every row above says authored, the languages are done.
+
 ## Tiers
 
 - **authored** - the locale has its own live vocabulary for frame timing and gaming telemetry, so the ten
