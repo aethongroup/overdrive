@@ -289,7 +289,7 @@ function renderPacing(f) {
 }
 function drawGrid() {
   const q = $('tFind').value.trim().toLowerCase(); $('tGrid').innerHTML = '';
-  const list = allThemes.filter((t) => !q || (t.name + ' ' + t.layout).toLowerCase().includes(q));
+  const list = allThemes.filter((t) => !q || (t.name + (t.day ? ' day' : '') + ' ' + t.layout).toLowerCase().includes(q));
   // The count never reads zero over an empty grid: either the styles have not arrived, or the filter matched none,
   // and in both cases the card says which in words and leaves a way back.
   if (!allThemes.length) {
@@ -305,7 +305,10 @@ function drawGrid() {
   }
   list.forEach((t) => {
     const d = document.createElement('div'); d.className = 'tc' + (t.id === cfg.theme ? ' on' : ''); d.dataset.id = t.id;
-    d.innerHTML = `<h4>${t.name}</h4><div class="pv"><div class="ov"></div></div>`;
+    // Two spans, not one sentence: the look's name and the day marker are translated separately, so the
+    // day tile of a look reads in the same language as its night tile. The shape (the third field of the
+    // look table) is an identifier and is never translated.
+    d.innerHTML = `<h4><span>${esc(t.name)}</span>${t.day ? ' <span class="daytag">(day)</span>' : ''}</h4><div class="pv"><div class="ov"></div></div>`;
     const o = d.querySelector('.ov'); o._t = t; o._z = Math.min(1, 290 / t.size[0]); OVR.draw(o, t, SAMPLE, o._z);
     d.onclick = async () => { cfg = await od.setOverlay({ theme: t.id }); document.querySelectorAll('.tc').forEach((x) => x.classList.toggle('on', x.dataset.id === t.id)); };
     $('tGrid').appendChild(d);

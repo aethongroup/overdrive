@@ -208,7 +208,12 @@ const LOOK_THEMES = [];
 LOOKS.forEach(([id, name, layout, fields, dark, light, note], i) => {
   // The picker reads these three fields straight off the theme, so a look exists in one place only.
   const a = mk(id, name, layout, fields, dark); a.look = true; a.note = note || ''; a.order = i;
-  const b = mk(id + '-l', name + ' (day)', layout, fields, light); b.look = true; b.note = a.note; b.order = i;
+  // The day half carries the SAME name as the night half and says it is the day one with a separate
+  // marker. Composing the label here - name + ' (day)' - built a string no dictionary has a key for, so
+  // the light tile of every look rendered in English in all 97 languages while the dark tile beside it
+  // read as translated. A tile is now two pieces of text the translator can see: the look's own name, and
+  // the word for day.
+  const b = mk(id + '-l', name, layout, fields, light); b.look = true; b.note = a.note; b.order = i; b.day = true;
   LOOK_THEMES.push(a, b);
 });
 // The default look is 04, so it leads the list the Styles grid and the Look picker both read.
