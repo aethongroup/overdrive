@@ -155,9 +155,85 @@ $('fcClear').onclick = async () => {
   if (r && r.ok) fcShow('Cap removed, read back from the driver.', [fcRow('Driver held', fcCap(r.capAfter))]);
   else fcShow('The cap was not removed.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
 };
-$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? 'Overlay on, with per-game FPS.' : r.error ? 'Overlay on. Per-game FPS is off: ' + r.error : 'Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'; };
-if (od.onOverlayState) od.onOverlayState((st) => { if (st && st.error && !st.perGameFps) $('ovMsg').textContent = 'Per-game FPS stopped: ' + st.error; });
-$('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = 'Overlay off.'; };
+// Text the app writes at run time goes through the same table the page uses, so a sentence built in code is not left
+// in English while the rest of the window is translated. %s is filled after the lookup, so word order stays the
+// translator's to choose.
+const T = (s) => (typeof window.odT === 'function' ? window.odT(s) : s);
+const TF = (s, ...vals) => { let out = T(s); for (const v of vals) out = out.replace('%s', String(v)); return out; };
+
+// Capture: one button each. The main process reports the file it wrote, or why it could not, and the card says it in
+// a sentence that can be translated, with the file name and its numbers on their own line underneath - a name and a
+// size read the same in every language.
+let capTimer = null, capStarted = 0;
+function capSay(msg) { const el = $('capMsg'); if (el) el.textContent = msg; }
+function capDetail(t) { const el = $('capDetail'); if (el) el.textContent = t || ''; }
+function capLabel(rec) { const b = $('capRec'); if (b) b.textContent = rec ? T('Stop recording') : T('Start recording'); }
+function capClock() {
+  const s = Math.max(0, Math.floor((Date.now() - capStarted) / 1000));
+  capDetail(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+}
+function capShowDir(r) { const el = $('capDirLine'); if (el && r && r.dir) el.textContent = r.exists === false ? TF('Folder will be made: %s', r.dir) : TF('Saving to %s', r.dir); }
+async function capRefresh() { try { capShowDir(await od.capDir()); } catch (e) { capSay(T('The folder could not be read.')); } }
+const CAP_REASON = {
+  'did-not-start': 'The recording did not start.',
+  'page-stopped': 'The recording page stopped.',
+  'page-closed': 'The recording page closed.',
+  'stop-failed': 'The recording could not be stopped.',
+  'recorder-failed': 'The recorder failed.',
+  'no-screen': 'The screen could not be read.',
+  'empty-screen': 'The screen came back empty.',
+  'already-running': 'A recording is already running.',
+  'none-running': 'No recording is running.',
+  'no-recorder': 'This build has no recorder.',
+  'screen-not-named': 'The screen was not named.',
+};
+function capOnState(st) {
+  if (!st) return;
+  if (st.recording) {
+    capLabel(true); capStarted = st.startedAt || Date.now();
+    capSay(T('Recording your main screen. Press stop when you are done.'));
+    if (capTimer) clearInterval(capTimer);
+    capClock(); capTimer = setInterval(capClock, 1000);
+    return;
+  }
+  if (capTimer) { clearInterval(capTimer); capTimer = null; }
+  capLabel(false);
+  if (st.path && st.clock) { capSay(T('The clip was saved.')); capDetail(`${st.name} - ${st.sizeText}, ${st.clock}`); }
+  else if (st.path) { capSay(T('The screenshot was saved.')); capDetail(`${st.name} - ${st.width} x ${st.height}, ${st.sizeText}`); }
+  else if (st.code === 'write-failed' || st.code === 'folder-failed') {
+    capSay(TF(st.code === 'write-failed' ? 'The file could not be written: %s' : 'The folder could not be made: %s', st.detail || ''));
+    capDetail('');
+  }
+  else if (st.code || st.error) { capSay(T(CAP_REASON[st.code] || 'Nothing was saved.')); capDetail(st.detail || st.error || ''); }
+}
+if ($('capShot')) {
+  $('capShot').onclick = async () => {
+    $('capShot').disabled = true;
+    try { capOnState(await od.capShot()); } catch (e) { capSay(T('Nothing was saved.')); capDetail(String((e && e.message) || e)); }
+    finally { $('capShot').disabled = false; }
+  };
+  $('capRec').onclick = async () => {
+    try {
+      const st = await od.capState();
+      if (st && st.recording) { await od.capStop(); return; }
+      const r = await od.capStart({ quality: $('capQ') ? $('capQ').value : 'high60' });
+      if (!r || !r.ok) { capSay(T('The recording did not start.')); capDetail((r && r.error) || ''); }
+    } catch (e) { capSay(T('The recording did not start.')); capDetail(String((e && e.message) || e)); }
+  };
+  $('capOpen').onclick = async () => {
+    try { const r = await od.capOpen(); if (!r || !r.ok) capSay(T('The folder could not be opened.')); }
+    catch (e) { capSay(T('The folder could not be opened.')); }
+  };
+  $('capPick').onclick = async () => {
+    try { const r = await od.capPick(); if (r && r.ok) capShowDir({ dir: r.dir, exists: true }); } catch (e) { capSay(T('The folder was not changed.')); }
+  };
+  capRefresh();
+  if (od.onCapture) od.onCapture(capOnState);
+  (async () => { try { capOnState(await od.capState()); } catch (e) {} })();
+}
+$('ovOn').onclick = async () => { const r = await od.overlay(true); $('ovMsg').textContent = r.perGameFps ? T('Overlay on, with per-game FPS.') : r.error ? TF('Overlay on. Per-game FPS is off: %s', r.error) : T('Overlay on. FPS needs PresentMon, which is not running here, so FPS shows n/a.'); };
+if (od.onOverlayState) od.onOverlayState((st) => { if (st && st.error && !st.perGameFps) $('ovMsg').textContent = TF('Per-game FPS stopped: %s', st.error); });
+$('ovOff').onclick = async () => { await od.overlay(false); $('ovMsg').textContent = T('Overlay off.'); };
 od.onBenchStep((s) => { $('bMsg').textContent = 'Testing ' + s + '...'; });
 $('bRun').onclick = async () => {
   $('bRun').disabled = true; $('bOut').innerHTML = ''; $('bMsg').textContent = '';

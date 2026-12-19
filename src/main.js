@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, globalShortcut, screen, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, globalShortcut, screen, shell, dialog, desktopCapturer } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
@@ -9,6 +9,8 @@ const themes = require('./themes');
 const { PRESETS } = require('./presets');
 const hwv = require('./hardware-validation');
 const { isTrustedMainFrame } = require('./ipc-security');
+const captureMod = require('./capture');
+const capturewin = require('./capturewin');
 const { systemPreferences, Notification, session } = require('electron');
 // The installed app is also the privileged helper: the scheduled task starts this same executable with
 // --redline-helper, so there is one binary, one signature and no second program to trust. It opens no window and
@@ -130,7 +132,7 @@ function trace(stage) {
     fs.appendFileSync(u, `${line} REDLINE ${app.getVersion()} build ${process.env.BUILD_ID || 'unlabelled'} on ${process.platform}-${process.arch}\n`);
   } catch { /* a read-only profile must never stop the app from starting */ }
 }
-const DEF = { theme: 'look-04', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS };
+const DEF = { theme: 'look-04', position: 'top-left', custom: null, scale: 1, opacity: 1, autoHide: false, autoProfiles: {}, alerts: engine.ALERT_DEFAULTS, captureDir: '' };
 const sfile = () => path.join(dir(), 'settings.json');
 // Settings are read from disk once and cached (the main loop asks for them every second).
 let settingsCache = null;
@@ -165,6 +167,8 @@ function writeJsonAtomic(file, obj) {
   fs.renameSync(tmpFile, file);
 }
 const send = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
+// Screenshots and clips. One recorder for the app, inert until something asks for a picture or a recording.
+const cap = capturewin.create({ app, BrowserWindow, desktopCapturer, screen, settings, capture: captureMod, send });
 
 // The UI is local files only: no new windows, no navigation away, no browser permission prompts.
 function harden(w) {
@@ -531,8 +535,11 @@ function startDemo() {
 }
 if (gotLock) app.whenReady().then(() => {
   trace('ready');
-  session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
-  session.defaultSession.setPermissionCheckHandler(() => false);
+  // No page in this app may ask for a device, with one exception: the recording page, while a recording is running,
+  // for the screen. That check lives in capturewin.allowPermission and refuses everything else, including the app's
+  // own window and any page that replaced it.
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb, details) => cb(cap.allowPermission(wc, perm, details)));
+  session.defaultSession.setPermissionCheckHandler((wc, perm, details) => cap.allowPermission(wc, perm, details));
   // Only the main window may call the backend (the overlay window never needs to).
   // Every privileged channel passes through here, and the sender must be the app's own top-level document: the same
   // webContents is not enough on its own, because a subframe or a document that replaced ours shares it.
@@ -700,6 +707,37 @@ if (gotLock) app.whenReady().then(() => {
   handle('log-start', () => startLog());
   handle('log-stop', () => stopLog());
   handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'REDLINE')));
+  // Capture: a screenshot, a recording, the folder they go in, and the one question the card asks on open.
+  const capExists = (d) => { try { return fs.existsSync(d); } catch (e) { return false; } };
+  handle('capture-dir', () => ({ dir: cap.dirOf(), exists: capExists(cap.dirOf()) }));
+  handle('capture-pick', async () => {
+    const r = await dialog.showOpenDialog(win, { title: 'Where screenshots and clips go', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled || !r.filePaths[0]) return { ok: false, dir: cap.dirOf() };
+    saveSettings({ captureDir: r.filePaths[0] });
+    send('settings', settings());
+    return { ok: true, dir: r.filePaths[0] };
+  });
+  handle('capture-open', async () => {
+    const d = cap.dirOf();
+    try { fs.mkdirSync(d, { recursive: true }); } catch (e) { /* the open below says what is wrong */ }
+    const err = await shell.openPath(d);
+    return err ? { ok: false, error: err, dir: d } : { ok: true, dir: d };
+  });
+  handle('capture-shot', () => cap.shot());
+  handle('capture-start', async (_e, opts) => {
+    const r = await cap.start(opts);
+    if (r.ok) send('capture-state', { recording: true, startedAt: r.startedAt, dir: r.dir });
+    return r;
+  });
+  handle('capture-stop', () => cap.stop());
+  handle('capture-state', () => cap.state());
+  // The recording page's own messages. Only that page passes this check, so a page that is not recording cannot write
+  // a file or claim a recording.
+  const fromRecorder = (e) => cap.allowPermission(e.sender, 'media');
+  ipcMain.on('cap-begin', (e, info) => { if (fromRecorder(e)) cap.onBegin(e, info); });
+  ipcMain.on('cap-chunk', (e, data) => { if (fromRecorder(e)) cap.onChunk(e, data); });
+  ipcMain.on('cap-error', (e, msg) => { if (fromRecorder(e)) cap.onError(e, msg); });
+  ipcMain.on('cap-final', (e) => { if (fromRecorder(e)) cap.onFinal(); });
   handle('assign', (_e, game, pid) => {
     if (typeof game !== 'string' || !game || game.length > 260) return settings();
     const m = Object.assign({}, settings().autoProfiles);
@@ -747,6 +785,13 @@ if (gotLock) app.whenReady().then(() => {
   reg('CommandOrControl+Shift+L', () => (log ? stopLog() : startLog()));
   reg('CommandOrControl+Shift+T', cycleTheme);
   reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
+  // A screenshot and a recording, from anywhere. The recording key starts one and stops it, so the same press gets him
+  // out of it.
+  reg('CommandOrControl+Shift+S', () => { cap.shot().then((r) => send('capture-state', Object.assign({ recording: cap.state().recording }, r))).catch(() => {}); });
+  reg('CommandOrControl+Shift+R', () => {
+    if (cap.state().recording) cap.stop();
+    else cap.start({}).then((r) => { if (r.ok) send('capture-state', { recording: true, startedAt: r.startedAt, dir: r.dir }); else send('capture-state', Object.assign({ recording: false }, r)); }).catch(() => {});
+  });
 });
 app.on('before-quit', () => { quitting = true; });
 // app.quit() (the tray's Quit) closes the windows and goes straight to will-quit: window-all-closed is NOT emitted, so the
@@ -754,7 +799,7 @@ app.on('before-quit', () => { quitting = true; });
 function shutdown() {
   clearTimeout(timer); timer = null;
   if (pm) { try { pm.stop(); } catch { /* already gone */ } pm = null; }
-  stopLog(); engine.stopMonitors(); globalShortcut.unregisterAll();
+  stopLog(); engine.stopMonitors(); try { cap.stop(); } catch (e) { /* nothing was recording */ } globalShortcut.unregisterAll();
 }
 app.on('window-all-closed', () => {
   if (tray && !quitting) { trace('window-all-closed: tray keeps the app alive'); return; }
