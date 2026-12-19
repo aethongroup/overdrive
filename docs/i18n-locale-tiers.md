@@ -14,8 +14,10 @@ them apart. Without it, a green is a green that hides the work.
 
 - **authored** - the locale has its own live vocabulary for frame timing and gaming telemetry, so the ten
   strings are written in that language and reviewed by the language lane before a release publishes.
-- **english-term** - the locale's players use the English term for this vocabulary. The English string is
-  copied into the locale so the gate sees a decision rather than a missing key, and the reason is recorded here.
+- **not-yet-authored** - the English string is copied into the locale so the gate can see the key is not
+  missing, and nothing more is claimed. These locales are NOT reviewed and NOT decided; they are the
+  work still to do. A line that says "players use the English term" would be a claim about a locale
+  nobody has looked at, and repeated across eighty of them it would make a gap look like a decision.
 - **named-red** - no honest rendering found. The locale stays red on purpose and is named here, because a
   named red is worth more than a green with a placeholder in it.
 
@@ -28,93 +30,93 @@ them apart. Without it, a green is a green that hides the work.
 | pt | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | it | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | nl | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
-| sv | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| da | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| no | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| fi | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
+| sv | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| da | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| no | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| fi | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
 | pl | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
-| cs | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sk | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| hu | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ro | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| bg | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| el | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| hr | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sr | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sl | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
+| cs | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sk | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| hu | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ro | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| bg | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| el | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| hr | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sr | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sl | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
 | uk | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | ru | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
-| be | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| lt | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| lv | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| et | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
+| be | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| lt | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| lv | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| et | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
 | tr | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
-| az | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ka | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| hy | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| he | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| fa | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ur | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ps | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ku | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| hi | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| bn | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| pa | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| gu | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| mr | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ta | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| te | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| kn | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ml | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| si | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ne | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
+| az | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ka | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| hy | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| he | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| fa | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ur | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ps | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ku | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| hi | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| bn | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| pa | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| gu | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| mr | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ta | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| te | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| kn | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ml | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| si | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ne | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
 | zh-CN | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | zh-TW | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | ja | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
 | ko | authored | has a live vocabulary for frame timing and overlay telemetry; reviewed by the language lane |
-| th | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| vi | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| id | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ms | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| tl | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| my | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| km | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| lo | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| mn | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| kk | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| uz | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ky | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| tg | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sw | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| am | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ha | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| yo | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ig | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| zu | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| xh | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| af | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| so | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sn | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| mg | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ny | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| rw | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ht | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ceb | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| haw | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sm | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| la | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| eo | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| is | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ga | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| cy | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| mt | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sq | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| mk | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| bs | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| ca | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| eu | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| gl | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| lb | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| fy | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| yi | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
-| sd | english-term | players of this language use the English telemetry terms; English copied in, no invented word |
+| th | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| vi | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| id | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ms | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| tl | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| my | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| km | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| lo | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| mn | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| kk | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| uz | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ky | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| tg | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sw | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| am | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ha | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| yo | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ig | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| zu | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| xh | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| af | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| so | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sn | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| mg | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ny | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| rw | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ht | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ceb | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| haw | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sm | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| la | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| eo | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| is | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ga | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| cy | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| mt | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sq | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| mk | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| bs | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| ca | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| eu | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| gl | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| lb | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| fy | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| yi | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
+| sd | not-yet-authored | English copied in so the key is present; no reviewer has looked at this locale yet |
