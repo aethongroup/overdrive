@@ -1,3 +1,10 @@
+## 0.8.51 - a frame limiter, and a way to check it
+
+- **New: a frame limiter that goes through NVIDIA's driver.** Set a cap in the Control tab, once the test shows your card holds it, and the driver's own limiter does the work, not something put inside the game.
+- **"Test the limiter" checks it on your card before you use it.** One press reads your frame rate, sets the cap, reads it again, then puts the driver back the way it found it, and shows what the driver held at each step. If your card will not hold the value, no control appears and the card says why. Until you press it, nobody knows what your card does.
+- **Nothing runs in the background.** The test runs once, when you press it, and nothing starts with the app. On a PC with no NVIDIA driver the card says there is nothing to test instead of showing a control that does nothing.
+- Nothing else changed that you can see.
+
 ## 0.8.50 - the screens speak your language
 
 - **The overlay's measuring screens now read in your language.** Frame times, the 1% low, stutters and the overlay
