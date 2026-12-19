@@ -52,18 +52,20 @@ def asked_desktop():
     return sorted(k for k in (i18nlib.desktop_dom_strings() | i18nlib.desktop_js_strings()) if not i18nlib.invariant(k))
 
 
-def packs_web_dir(path):
+def packs_web_dir(path, raws):
     out = {}
     for name in sorted(os.listdir(path)):
         if name in ("en.json", "index.json") or not name.endswith(".json"):
             continue
-        data = json.load(open(os.path.join(path, name), encoding="utf-8"))
+        raw = open(os.path.join(path, name), encoding="utf-8").read()
+        data = json.loads(raw)
         if isinstance(data, dict):
             out[name[:-5]] = data
+            raws[name] = raw
     return out
 
 
-def packs_web_base(base):
+def packs_web_base(base, raws):
     base = base.rstrip("/")
     with urllib.request.urlopen(urllib.request.Request(base + "/i18n/index.json", headers=UA), timeout=30) as r:
         codes = json.load(r)
@@ -73,11 +75,13 @@ def packs_web_base(base):
         if code == "en" or not re.match(r"^[a-z]{2,3}(-[A-Z]{2})?$", code):
             continue
         with urllib.request.urlopen(urllib.request.Request("%s/i18n/%s.json" % (base, code), headers=UA), timeout=30) as r:
-            data = json.load(r)
+            raw = r.read().decode("utf-8")
+            data = json.loads(raw)
         if not isinstance(data, dict):
             raise SystemExit("FAIL: %s/i18n/%s.json is not a language pack (the server answered with %s)"
                              % (base, code, type(data).__name__))
         out[code] = data
+        raws[code] = raw
     return out
 
 
@@ -105,13 +109,13 @@ def assert_missing_paths_404(base):
     return bad
 
 
-def packs_android(apk):
+def packs_android_text(apk):
     with zipfile.ZipFile(apk) as z:
         names = [n for n in z.namelist() if n.endswith("assets/i18n.json")]
         if not names:
             raise SystemExit("FAIL: %s carries no assets/i18n.json, so the shipped tables cannot be measured. "
                              "Run tools/i18n/android-assets.py before the build." % apk)
-        return json.loads(z.read(names[0]).decode("utf-8"))
+        return z.read(names[0]).decode("utf-8")
 
 
 def asar_read(asar, member):
@@ -137,6 +141,50 @@ def asar_read(asar, member):
     entry = node[parts[-1]]
     start_at = base + int(entry["offset"])
     return blob[start_at:start_at + int(entry["size"])]
+
+
+def duplicate_keys(raw_text, where):
+    """Refuse a pack that carries one key twice inside one object.
+
+    json.loads keeps the last copy and says nothing, so a pack can hold two copies of a key while every count
+    stays green - and a fix written into the first copy changes nothing on any screen. That is not hypothetical:
+    de and nl each carried the telemetry keys twice, a review fix was written into the copy nobody reads, and the
+    release gate passed the pack. The check reads the object as written, before any parsing collapses it.
+    """
+    m = re.search(r"window\.I18N_DATA\s*=\s*(\{.*\})\s*;?\s*$", raw_text, re.S)
+    if m:
+        raw_text = m.group(1)   # the desktop file is a script that assigns the object, not a bare body
+    found, dups = {}, []
+
+    class Obj(dict):
+        pass
+
+    def hook(pairs):
+        seen, twice = {}, []
+        for k, v in pairs:
+            if k in seen:
+                twice.append(k)
+            seen[k] = v
+        o = Obj(seen)
+        if twice:
+            found[id(o)] = twice
+        return o
+
+    try:
+        data = json.loads(raw_text, object_pairs_hook=hook)
+    except Exception:
+        return []   # a body that will not parse is the parse step's business, not this one
+
+    def walk(node, path):
+        if not isinstance(node, dict):
+            return
+        for k in found.get(id(node), []):
+            dups.append("%s carries the key %r twice" % (path or "the root object", k))
+        for k, v in node.items():
+            walk(v, "%s.%s" % (path, k) if path else str(k))
+
+    walk(data, "")
+    return ["%s: %s" % (where, d) for d in dups]
 
 
 def packs_desktop_file(path):
@@ -216,6 +264,7 @@ def main():
     ap.add_argument("--file", help="desktop: an i18n-data.js to measure instead of an archive")
     args = ap.parse_args()
 
+    raws = {}
     if args.surface == "web":
         asked = asked_web()
         if args.base:
@@ -225,10 +274,10 @@ def main():
                 raise SystemExit("FAIL: the deployed site answers 200 for paths that do not exist, so a language "
                                  "loader can get a page where it expects a pack. Set the Pages project's "
                                  "not_found_handling to 404-page (with a 404.html) or none.")
-            packs = packs_web_base(args.base)
+            packs = packs_web_base(args.base, raws)
             where = args.base
         elif args.dir:
-            packs = packs_web_dir(args.dir)
+            packs = packs_web_dir(args.dir, raws)
             where = args.dir
         else:
             raise SystemExit("FAIL: --surface web needs --base or --dir")
@@ -236,18 +285,34 @@ def main():
         if not args.apk:
             raise SystemExit("FAIL: --surface android needs --apk")
         asked = asked_android()
-        packs = packs_android(args.apk)
+        text = packs_android_text(args.apk)
+        packs = json.loads(text)
+        raws["assets/i18n.json"] = text
         where = args.apk
     else:
         asked = asked_desktop()
         if args.asar:
-            packs = packs_desktop_file_bytes(asar_read(args.asar, "src/ui/i18n-data.js"))
+            text = asar_read(args.asar, "src/ui/i18n-data.js").decode("utf-8")
+            packs = packs_desktop_file_bytes(text.encode("utf-8"))
+            raws["src/ui/i18n-data.js"] = text
             where = args.asar
         elif args.file:
+            text = open(args.file, encoding="utf-8").read()
             packs = packs_desktop_file(args.file)
+            raws["src/ui/i18n-data.js"] = text
             where = args.file
         else:
             raise SystemExit("FAIL: --surface desktop needs --asar or --file")
+    dups = []
+    for name in sorted(raws):
+        dups += duplicate_keys(raws[name], name)
+    if dups:
+        for d in dups:
+            print("FAIL duplicate key: " + d)
+        print("\nFAIL: %s: a pack that carries one key twice inside one object ships whichever copy comes last and "
+              "hides the other. Two copies of a key is never a pack that speaks; it is a fix that did not land."
+              % args.surface)
+        return 1
     print("measuring %s against %d asked strings" % (where, len(asked)))
     return check(args.surface, asked, packs)
 

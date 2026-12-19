@@ -613,7 +613,7 @@ window.I18N_DATA = {
   "session log": "Sitzungsprotokoll",
   "no preset": "kein Preset",
   "log": "Protokoll",
-  "The 1% low is the slowest 1% of frames: the number that shows how bad the worst moments feel. A stutter is a frame that took twice as long as the usual one. On pace means within 10% of the usual. All of it covers the last minute with a game running; without one they read n/a rather than a guess.": "Das 1%-Low sind die langsamsten 1 % der Bilder: die Zahl, die zeigt, wie schlecht sich die schlimmsten Momente anfühlen. Ein Ruckler ist ein Bild, das doppelt so lange gedauert hat wie sonst. „Im Takt“ heißt innerhalb von 10 % des Üblichen. Alles davon betrifft die letzte Minute mit laufendem Spiel; ohne Spiel steht dort n/a statt einer Schätzung.",
+  "The 1% low is the slowest 1% of frames: the number that shows how bad the worst moments feel. A stutter is a frame that took twice as long as the usual one. On pace means within 10% of the usual. All of it covers the last minute with a game running; without one they read n/a rather than a guess.": "Die langsamsten 1 % der Bilder sind das 1%-Low: die Zahl, die zeigt, wie schlecht sich die schlimmsten Momente anfühlen. Ein Ruckler ist ein Bild, das doppelt so lange gedauert hat wie sonst. „Im Takt“ heißt innerhalb von 10 % des Üblichen. Alles davon betrifft die letzte Minute mit laufendem Spiel; ohne Spiel steht dort n/a statt einer Schätzung.",
  "Settings": "Einstellungen",
  "Benchmark failed:": "Benchmark fehlgeschlagen:",
  "Clock lock": "Uhrenschloss",
