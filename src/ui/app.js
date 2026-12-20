@@ -24,7 +24,7 @@ document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
 });
 const hist = { cpu: [], gpu: [], ram: [], disk: [] };
 function spark(id, arr, max = 100) {
-  const c = $(id), w = c.width = c.clientWidth * 2, h = c.height = 120, x = c.getContext('2d');
+  const c = $(id), w = c.width = c.clientWidth * 2, h = c.height = Math.max(120, Math.round((c.clientHeight || 60) * 2)), x = c.getContext('2d');
   x.clearRect(0, 0, w, h); x.strokeStyle = '#FF8A1F'; x.lineWidth = 3; x.beginPath();
   arr.forEach((v, i) => { const px = (i / 59) * w, py = h - (Math.min(v, max) / max) * (h - 6) - 3; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
 }
