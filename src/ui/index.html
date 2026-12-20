@@ -26,7 +26,16 @@ input,select{background:#0A0A0C;border:1px solid var(--line);color:var(--tx);bor
 <nav><button data-t="mon" class="on">Monitor</button><button data-t="sty">Styles</button><button data-t="ctl">Control</button><button data-t="fps">FPS Overlay</button><button data-t="bench">Benchmark</button><button data-t="prof">Profiles</button><button data-t="games">Games</button><button data-t="perms">Permissions</button><button data-t="set">Settings</button></nav>
 <div class="wctrl"><select id="lselapp" title="Language" aria-label="Language" style="background:#0A0A0C;color:var(--mute);border:1px solid var(--line);font:inherit;font-size:11px;align-self:center;margin-right:6px"></select></div></div>
 <main>
-<section class="tab on" id="mon"><div class="msg hotmsg" id="hotMsg" role="alert" hidden></div><div class="grid">
+<section class="tab on" id="mon"><div class="msg hotmsg" id="hotMsg" role="alert" hidden></div>
+<div class="tl" id="tl">
+<div class="tlhead"><h3>Timeline</h3><span class="msg" id="tlMsg"></span></div>
+<div class="tlruns" id="tlRuns"></div>
+<div class="tlbody" id="tlBody" hidden>
+<div class="tlrun"><canvas id="tlHeat" height="64"></canvas><div class="tlpins" id="tlPins"></div></div>
+<div class="tlnums" id="tlNums"></div>
+<div class="tldiff"><h3>What changed</h3><select id="tlCompare"></select><div id="tlDiff"></div></div>
+</div>
+</div><div class="grid">
 <div class="card"><h3>CPU</h3><div class="big" id="cpuL">--</div><div class="bar"><i id="cpuB"></i></div><div class="sub" id="cpuN"></div><canvas id="cpuC"></canvas><div class="row"><span>Temperature</span><span id="cpuT">n/a</span></div><div class="row"><span>Clock</span><span id="cpuK">n/a</span></div></div>
 <div class="card"><h3>GPU</h3><div class="big" id="gpuL">--</div><div class="bar"><i id="gpuB"></i></div><div class="sub" id="gpuN"></div><canvas id="gpuC"></canvas><div class="row"><span>Temperature</span><span id="gpuT">n/a</span></div><div class="row"><span>Core / Memory clock</span><span id="gpuK">n/a</span></div><div class="row"><span>VRAM</span><span id="gpuV">n/a</span></div><div class="row"><span>Power</span><span id="gpuP">n/a</span></div><div class="row"><span>Fan</span><span id="gpuF">n/a</span></div></div>
 <div class="card"><h3>RAM</h3><div class="big" id="ramL">--</div><div class="bar"><i id="ramB"></i></div><div class="sub" id="ramN"></div><canvas id="ramC"></canvas></div>

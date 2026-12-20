@@ -3,6 +3,7 @@ const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, globalShortcut, sc
 const path = require('path');
 const fs = require('fs');
 const engine = require('./engine');
+const sessions = require('./sessions');
 const helper = require('./helperClient');
 const profiles = require('./profiles');
 const themes = require('./themes');
@@ -494,6 +495,7 @@ function applyProfileOverlay(p) {
 }
 // ---- profiles ----
 async function applyProfile(id, { hardware = true, confirmed = false, chrome = true } = {}) {
+  if (log) sessions.appendEvent(path.dirname(logFile), logFile, 'profile', String(id || ''));
   const p = profiles.load(dir()).find((x) => x.id === id); if (!p) return { ok: false, error: 'Profile not found.' };
   const caps = await engine.capabilities();
   // A profile's GPU figure is a percentage of the card's default, so it is clamped rather than refused: a 60% profile
@@ -558,6 +560,7 @@ function sampleWithTimeout() {
 }
 function fireAlert(a) {
   send('alert', a);
+  if (log) sessions.appendEvent(path.dirname(logFile), logFile, 'alert', `${ALERT_NAME[a.key]} ${Math.round(a.tempC)}C limit ${a.limit}C`);
   notify(`REDLINE: ${ALERT_NAME[a.key]} is hot`, `${ALERT_NAME[a.key]} reached ${Math.round(a.tempC)}°C (limit ${a.limit}°C).`);
 }
 function startLoop() {
@@ -766,6 +769,10 @@ if (gotLock) app.whenReady().then(() => {
   handle('preset', (_e, id) => applyPreset(id));
   handle('move', (_e, on) => setMoveMode(on));
   handle('log-start', () => startLog());
+  // The runs on disk, the series of one run, and the folder they live in. Read-only: the screen shows what was
+  // recorded and nothing is inferred.
+  handle('sessions', () => ({ dir: path.join(app.getPath('documents'), 'REDLINE'), runs: sessions.listRuns(path.join(app.getPath('documents'), 'REDLINE')) }));
+  handle('session', (_e, file) => sessions.series(path.join(app.getPath('documents'), 'REDLINE'), String(file || '')));
   handle('log-stop', () => stopLog());
   handle('log-open', () => shell.openPath(path.join(app.getPath('documents'), 'REDLINE')));
   // Capture: a screenshot, a recording, the folder they go in, and the one question the card asks on open.

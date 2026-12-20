@@ -318,7 +318,9 @@ window.I18N_DATA = {
   "A stutter is a frame at least twice the median frame time. On pace means within 10% of it. Both cover the last minute of play and need PresentMon with a game running; without one they read n/a rather than a guess.": "التقطيع هو إطار خد ضعف الوقت المعتاد. «على الإيقاع» يعني في حدود ١٠٪ من المعتاد. الاتنين بيغطّوا آخر دقيقة واللعبة شغالة، وبيحتاجوا PresentMon مع لعبة شغالة؛ ومن غير لعبة بيقرأوا n/a بدل ما يخمّنوا.",
   "fps": "fps",
   "Styles": "الأنماط",
-  "Storage": "التخزين"
+  "Storage": "التخزين",
+  "What changed": "ما تغيّر",
+  "Nothing recorded yet. Session logging is off, so no run has been written.": "لم يُسجَّل شيء بعد. تسجيل الجلسات متوقف، لذا لم تُكتب أي جلسة."
  },
  "es": {
   "Storage": "Almacenamiento",

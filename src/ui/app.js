@@ -21,6 +21,8 @@ document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   b.classList.add('on'); $(b.dataset.t).classList.add('on');
   // the storage figures are measured when the screen is opened, not on a timer
   if (b.dataset.t === 'set' && typeof storageRefresh === 'function') storageRefresh();
+  // the runs are read when the monitor is opened, so a run recorded a minute ago is there without a restart
+  if (b.dataset.t === 'mon' && typeof tlLoad === 'function') tlLoad();
   // the tabs are different heights, so the window follows the content instead of leaving empty glass under it
   if (od.uiFit) setTimeout(() => od.uiFit(), 40);
 });
@@ -447,3 +449,157 @@ try {
     } catch (e) { /* the opening screen falls back to its backstop */ }
   }));
 } catch (e) { /* ditto */ }
+
+// ---- Timeline: the runs on disk, read back as they were recorded -------------------------------------------
+// Nothing on this screen is inferred. A run exists because the program wrote it, the ribbon is drawn at the
+// resolution the log has (one cell per second, or a bucket the screen names), and a run recorded before event
+// pins existed says so rather than showing an empty pin row that reads as a quiet run.
+const tl = { runs: [], current: null, series: null };
+const DIFF_CLASS = ['down', 'up'];   // index 0 = worse, 1 = better; a class name, never shown as text
+const fmtDur = (sec) => {
+  const s = Math.max(0, Math.round(sec || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return h ? `${h}h ${m}m` : m ? `${m}m ${r}s` : `${r}s`;
+};
+function tlSay(text) { const el = $('tlMsg'); if (el) el.textContent = text || ''; }
+function tlDrawRuns() {
+  const host = $('tlRuns');
+  if (!host) return;
+  host.innerHTML = '';
+  if (!tl.runs.length) {
+    const p = document.createElement('div');
+    p.className = 'tlempty';
+    p.textContent = 'Nothing recorded yet. Session logging is off, so no run has been written.';
+    const b = document.createElement('button');
+    b.className = 'act'; b.textContent = 'Start recording';
+    b.onclick = async () => { const r = await od.logStart(); tlSay(r && r.on ? '' : 'Recording did not start.'); setTimeout(tlLoad, 800); };
+    const wrap = document.createElement('div'); wrap.appendChild(p); wrap.appendChild(b);
+    host.appendChild(wrap);
+    $('tlBody').hidden = true;
+    return;
+  }
+  tl.runs.slice(0, 8).forEach((r) => {
+    const d = document.createElement('div');
+    d.className = 'tlrun-chip' + (tl.current === r.file ? ' on' : '');
+    const b = document.createElement('b');
+    b.textContent = r.avgFps === null ? '-' : `${r.avgFps} fps`;
+    const s1 = document.createElement('small');
+    s1.textContent = fmtDur(r.seconds);
+    const s2 = document.createElement('small');
+    s2.textContent = (r.started || '').replace('T', ' ').replace('Z', '');
+    d.appendChild(b); d.appendChild(s1); d.appendChild(s2);
+    d.onclick = () => tlOpen(r.file);
+    host.appendChild(d);
+  });
+}
+function tlPaintHeat() {
+  const c = $('tlHeat');
+  const s = tl.series;
+  if (!c || !s || !s.cells || !s.cells.length) return;
+  const w = c.width = c.clientWidth * 2, h = c.height = 128;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, w, h);
+  const vals = s.cells.map((p) => p.frameMs).filter((v) => v !== null);
+  const sorted = vals.slice().sort((a, b) => a - b);
+  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+  const worst = sorted.length ? sorted[sorted.length - 1] : 0;
+  const cw = Math.max(1, w / s.cells.length);
+  // A gap in the log is drawn in the theme's own line colour, so it reads as "nothing recorded here" in both themes.
+  const gapColour = (getComputedStyle(document.body).getPropertyValue('--line') || '').trim() || 'rgba(128,128,128,.35)';
+  s.cells.forEach((p, i) => {
+    const v = p.frameMs;
+    // A cell with no frame time is drawn as absent, not as a good frame: a gap in the log is a gap on the screen.
+    if (v === null) { x.fillStyle = gapColour; x.fillRect(i * cw, 0, Math.ceil(cw), h); return; }
+    const t = median ? Math.min(1, Math.max(0, (v - median) / Math.max(1, worst - median))) : 0;
+    const r = Math.round(70 + 185 * t), g = Math.round(200 - 140 * t), b = Math.round(120 - 90 * t);
+    x.fillStyle = `rgb(${r},${g},${b})`;
+    x.fillRect(i * cw, 0, Math.ceil(cw), h);
+  });
+}
+function tlPaintPins() {
+  const host = $('tlPins');
+  if (!host) return;
+  host.innerHTML = '';
+  const s = tl.series;
+  if (!s) return;
+  if (!s.events) { tlSay('This run was recorded before events were logged, so it carries no pins.'); return; }
+  tlSay(s.bucket > 1 ? `One cell per ${s.bucket} seconds - the log records one row per second.` : 'One cell per second.');
+  const first = s.cells[0] && s.cells[0].t, last = s.cells[s.cells.length - 1] && s.cells[s.cells.length - 1].t;
+  if (!first || !last) return;
+  const t0 = Date.parse(first), t1 = Date.parse(last);
+  if (!Number.isFinite(t0) || !Number.isFinite(t1) || t1 <= t0) return;
+  s.events.forEach((e) => {
+    const t = Date.parse(e.time);
+    if (!Number.isFinite(t) || t < t0 || t > t1) return;
+    const d = document.createElement('div');
+    d.className = 'tlpin' + (e.kind === 'alert' ? ' alert' : '');
+    d.style.left = ((t - t0) / (t1 - t0)) * 100 + '%';
+    d.title = `${e.time} ${e.kind}${e.detail ? ': ' + e.detail : ''}`;
+    host.appendChild(d);
+  });
+}
+function tlNum(label, value) {
+  const d = document.createElement('div'); d.className = 'tlnum';
+  const s = document.createElement('span'); s.textContent = label;
+  const b = document.createElement('b'); b.textContent = value;
+  d.appendChild(s); d.appendChild(b); return d;
+}
+function tlPaintNums() {
+  const host = $('tlNums'); const s = tl.series; const r = tl.runs.find((x) => x.file === tl.current);
+  if (!host || !r) return;
+  host.innerHTML = '';
+  host.appendChild(tlNum('Average', r.avgFps === null ? '-' : r.avgFps + ' fps'));
+  host.appendChild(tlNum('1% low', r.low1Fps === null ? '-' : r.low1Fps + ' fps'));
+  host.appendChild(tlNum('Stutters', String(r.stutters)));
+  host.appendChild(tlNum('CPU max', r.cpuTempMax === null ? '-' : r.cpuTempMax + ' \u00b0C'));
+  host.appendChild(tlNum('GPU max', r.gpuTempMax === null ? '-' : r.gpuTempMax + ' \u00b0C'));
+  host.appendChild(tlNum('Length', fmtDur(r.seconds)));
+}
+function tlPaintDiff() {
+  const sel = $('tlCompare'); const out = $('tlDiff');
+  if (!sel || !out) return;
+  const others = tl.runs.filter((r) => r.file !== tl.current);
+  sel.innerHTML = others.length
+    ? others.slice(0, 8).map((r) => `<option value="${esc(r.file)}">${esc((r.started || r.file).replace('T', ' ').replace('Z', ''))}</option>`).join('')
+    : '<option value="">no earlier run</option>';
+  const paint = () => {
+    const a = tl.runs.find((x) => x.file === tl.current);
+    const b = tl.runs.find((x) => x.file === sel.value);
+    out.innerHTML = '';
+    if (!a || !b) { out.innerHTML = '<p class="tlempty">No earlier run to compare.</p>'; return; }
+    const row = (label, av, bv, unit, better) => {
+      if (av === null || bv === null) return;
+      const d = av - bv;
+      const good = better === 'up' ? d > 0 : d < 0;
+      const el = document.createElement('div'); el.className = 'diffrow';
+      const l = document.createElement('span'); l.textContent = label;
+      const v = document.createElement('i');
+      // The class is styling, not text: it is picked from a list so no word here can be read as a label to translate.
+      v.className = d === 0 ? '' : DIFF_CLASS[good ? 1 : 0];
+      v.textContent = `${av}${unit} vs ${bv}${unit} (${d > 0 ? '+' : ''}${Math.round(d * 10) / 10})`;
+      el.appendChild(l); el.appendChild(v); out.appendChild(el);
+    };
+    row('Average', a.avgFps, b.avgFps, ' fps', 'up');
+    row('1% low', a.low1Fps, b.low1Fps, ' fps', 'up');
+    row('Stutters', a.stutters, b.stutters, '', 'down');
+    row('CPU max', a.cpuTempMax, b.cpuTempMax, ' \u00b0C', 'down');
+    row('GPU max', a.gpuTempMax, b.gpuTempMax, ' \u00b0C', 'down');
+  };
+  sel.onchange = paint;
+  paint();
+}
+async function tlOpen(file) {
+  tl.current = file;
+  tlDrawRuns();
+  tl.series = await od.session(file);
+  $('tlBody').hidden = false;
+  tlPaintHeat(); tlPaintPins(); tlPaintNums(); tlPaintDiff();
+}
+async function tlLoad() {
+  try {
+    const r = await od.sessions();
+    tl.runs = r.runs || [];
+    tlDrawRuns();
+    if (tl.runs.length) await tlOpen(tl.runs[0].file);
+  } catch (e) { tlSay('The runs could not be read.'); }
+}
