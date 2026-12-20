@@ -9,7 +9,7 @@
 .tb{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%}.brand{margin-left:auto;margin-right:2px;font-weight:800;font-size:20px;letter-spacing:.2em;line-height:1}.brand small{display:block;font-size:9px;letter-spacing:.45em;color:var(--mute);font-weight:600;margin-top:3px}.brand b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
 nav{display:flex;gap:4px;margin-left:auto}nav button{background:none;border:0;color:var(--mute);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}nav button.on{background:var(--card);color:var(--tx)}
-main{padding:18px;max-width:1560px;margin:auto}.tab{display:none}.tab.on{display:block}
+main{padding:18px;max-width:1200px;margin:auto}.tab{display:none}.tab.on{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .card h3{margin:0 0 4px;font-size:12px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
@@ -26,43 +26,12 @@ input,select{background:#0A0A0C;border:1px solid var(--line);color:var(--tx);bor
 <nav><button data-t="mon" class="on">Monitor</button><button data-t="sty">Styles</button><button data-t="ctl">Control</button><button data-t="fps">FPS Overlay</button><button data-t="bench">Benchmark</button><button data-t="prof">Profiles</button><button data-t="games">Games</button><button data-t="perms">Permissions</button><button data-t="set">Settings</button></nav>
 <div class="wctrl"><select id="lselapp" title="Language" aria-label="Language" style="background:#0A0A0C;color:var(--mute);border:1px solid var(--line);font:inherit;font-size:11px;align-self:center;margin-right:6px"></select></div></div>
 <main>
-<section class="tab on" id="mon"><div class="msg hotmsg" id="hotMsg" role="alert" hidden></div>
-<div class="ipmon">
-<div class="ipcol">
-<div class="ipchart">
-<div class="iplane"><span class="ipl">CPU</span><canvas id="cpuC"></canvas></div>
-<div class="iplane"><span class="ipl">GPU</span><canvas id="gpuC"></canvas></div>
-<div class="iplane"><span class="ipl">RAM</span><canvas id="ramC"></canvas></div>
-<canvas id="dC" style="display:none"></canvas>
-</div>
-<div class="ipnums">
-<div class="ipn"><span class="ipk">CPU</span><b class="big" id="cpuL">--</b><div class="bar"><i id="cpuB"></i></div><span class="sub" id="cpuN"></span></div>
-<div class="ipn"><span class="ipk">GPU</span><b class="big" id="gpuL">--</b><div class="bar"><i id="gpuB"></i></div><span class="sub" id="gpuN"></span></div>
-<div class="ipn"><span class="ipk">RAM</span><b class="big" id="ramL">--</b><div class="bar"><i id="ramB"></i></div><span class="sub" id="ramN"></span></div>
-</div>
-</div>
-<aside class="iprail">
-<div class="ips"><b>CPU</b>
-<div class="row"><span>Temperature</span><span id="cpuT">n/a</span></div>
-<div class="row"><span>Clock</span><span id="cpuK">n/a</span></div>
-</div>
-<div class="ips"><b>GPU</b>
-<div class="row"><span>Temperature</span><span id="gpuT">n/a</span></div>
-<div class="row"><span>Core / Memory clock</span><span id="gpuK">n/a</span></div>
-<div class="row"><span>VRAM</span><span id="gpuV">n/a</span></div>
-<div class="row"><span>Power</span><span id="gpuP">n/a</span></div>
-<div class="row"><span>Fan</span><span id="gpuF">n/a</span></div>
-</div>
-<div class="ips"><b>Disk and network</b>
-<div class="row"><span>Disk read</span><span id="dR">n/a</span></div>
-<div class="row"><span>Disk write</span><span id="dW">n/a</span></div>
-<div class="row"><span>Network down</span><span id="nR">n/a</span></div>
-<div class="row"><span>Network up</span><span id="nT">n/a</span></div>
-</div>
-<div class="msg" id="mach"></div>
-</aside>
-</div>
-</section>
+<section class="tab on" id="mon"><div class="msg hotmsg" id="hotMsg" role="alert" hidden></div><div class="grid">
+<div class="card"><h3>CPU</h3><div class="big" id="cpuL">--</div><div class="bar"><i id="cpuB"></i></div><div class="sub" id="cpuN"></div><canvas id="cpuC"></canvas><div class="row"><span>Temperature</span><span id="cpuT">n/a</span></div><div class="row"><span>Clock</span><span id="cpuK">n/a</span></div></div>
+<div class="card"><h3>GPU</h3><div class="big" id="gpuL">--</div><div class="bar"><i id="gpuB"></i></div><div class="sub" id="gpuN"></div><canvas id="gpuC"></canvas><div class="row"><span>Temperature</span><span id="gpuT">n/a</span></div><div class="row"><span>Core / Memory clock</span><span id="gpuK">n/a</span></div><div class="row"><span>VRAM</span><span id="gpuV">n/a</span></div><div class="row"><span>Power</span><span id="gpuP">n/a</span></div><div class="row"><span>Fan</span><span id="gpuF">n/a</span></div></div>
+<div class="card"><h3>RAM</h3><div class="big" id="ramL">--</div><div class="bar"><i id="ramB"></i></div><div class="sub" id="ramN"></div><canvas id="ramC"></canvas></div>
+<div class="card"><h3>Disk and network</h3><div class="row"><span>Disk read</span><span id="dR">n/a</span></div><div class="row"><span>Disk write</span><span id="dW">n/a</span></div><canvas id="dC" style="display:none"></canvas><div class="row"><span>Network down</span><span id="nR">n/a</span></div><div class="row"><span>Network up</span><span id="nT">n/a</span></div><div class="msg" id="mach"></div></div>
+</div></section>
 <section class="tab" id="sty">
 <div class="stytop">
 <div class="stymode"><div class="seg" role="group"><button class="ghost" id="lkModeDark">Night</button><button class="ghost" id="lkModeLight">Day</button></div></div>

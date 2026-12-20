@@ -8,8 +8,8 @@ android {
         // Overridable from the command line so the upgrade test can build the next version from the same tree, on the
         // same machine, and therefore with the same signature: -Pvc=56 -Pvn=0.8.43. Nothing else passes these, and a
         // build with no flags is the version in the source.
-        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 67
-        versionName = (project.findProperty("vn") as String?) ?: "0.8.55"
+        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 68
+        versionName = (project.findProperty("vn") as String?) ?: "0.8.56"
     }
     // The release lane in the public repository names these KEYSTORE_FILE, KEYSTORE_PASSWORD and KEY_ALIAS; this
     // repository's own build.yml names the path KEYSTORE_PATH and hard-codes the alias. Both are read here, because the
