@@ -189,6 +189,7 @@ object Tr {
 
 
     private val ES by lazy { mapOf(
+        "Styles" to "Estilos",
         "Change" to "Cambiar", "Light" to "Luz", "Cards" to "Tarjetas", "Close" to "Cerrar", "System" to "Sistema", "Dashboard" to "Panel de control",
         "About" to "Acerca de", "List" to "Lista", "Theme" to "Tema", "Look" to "mira", "Appearance" to "Apariencia", "Tools" to "Herramientas",
         "Privacy and terms" to "Privacidad y términos", "Dark" to "oscuro", "Benchmark failed:" to "El punto de referencia falló:", "Clock lock" to "Bloqueo del reloj",
@@ -275,6 +276,7 @@ object Tr {
     ) }
 
     private val FR by lazy { mapOf(
+        "Styles" to "Les styles",
         "Change" to "Changement", "Light" to "Lumière", "Cards" to "Cartes", "Close" to "Fermer", "System" to "Système", "Dashboard" to "Tableau de bord",
         "About" to "À propos", "List" to "Liste", "Theme" to "Thème", "Look" to "Regardez", "Appearance" to "Apparence", "Tools" to "Outils",
         "Privacy and terms" to "Confidentialité et conditions", "Dark" to "Sombre", "Benchmark failed:" to "Échec du test :",
@@ -365,6 +367,7 @@ object Tr {
     ) }
 
     private val DE by lazy { mapOf(
+        "Styles" to "Stile",
         "Change" to "Ändern", "Light" to "Helligkeit", "Cards" to "Karten", "Close" to "Schließen", "Dashboard" to "Übersicht", "About" to "Über", "List" to "Liste",
         "Theme" to "Design", "Look" to "Einstellungen", "Appearance" to "Aussehen", "Tools" to "Werkzeuge", "Privacy and terms" to "Datenschutz und Bedingungen",
         "Dark" to "Dunkel", "Benchmark failed:" to "Benchmark fehlgeschlagen:", "Clock lock" to "Uhrenschloss", "Done moving" to "Fertig mit dem Umzug",
@@ -470,6 +473,7 @@ object Tr {
     ) }
 
     private val PT by lazy { mapOf(
+        "Styles" to "Estilos",
         "Change" to "Mudança", "Light" to "Luz", "Cards" to "Cartões", "Close" to "Fechar", "System" to "Sistema", "Dashboard" to "Painel", "About" to "Sobre",
         "List" to "Lista", "Theme" to "Tema", "Look" to "Olha", "Appearance" to "Aparência", "Tools" to "Ferramentas", "Privacy and terms" to "Privacidade e termos",
         "Dark" to "Escuro", "Benchmark failed:" to "Comparativo de mercado falhou:", "Clock lock" to "Bloqueio de relógio", "Done moving" to "Terminada a mudança",
@@ -556,6 +560,7 @@ object Tr {
     ) }
 
     private val IT by lazy { mapOf(
+        "Styles" to "Stili",
         "Appearance" to "Aspetto", "Change" to "Cambiare", "Light" to "Luce", "Cards" to "Carte", "Close" to "Chiudi", "System" to "Sistema",
         "Dashboard" to "Cruscotto", "About" to "Circa", "List" to "Elenco", "Theme" to "Tema", "Look" to "Guarda", "Tools" to "Strumenti",
         "Privacy and terms" to "Privacy e termini", "Dark" to "Buio", "Benchmark failed:" to "Benchmark fallito:", "Clock lock" to "Blocco dell'orologio",
@@ -643,6 +648,7 @@ object Tr {
     ) }
 
     private val NL by lazy { mapOf(
+        "Styles" to "stijlen",
         "Change" to "Verandering", "Light" to "Licht", "Cards" to "Kaarten", "Close" to "Sluiten", "System" to "Systeem", "About" to "Over", "List" to "Lijst",
         "Theme" to "Thema", "Look" to "Kijk", "Appearance" to "Uiterlijk", "Tools" to "Gereedschap", "Privacy and terms" to "Privacy en voorwaarden",
         "Dark" to "Donker", "Benchmark failed:" to "Benchmark mislukt:", "Clock lock" to "Klok slot", "Done moving" to "Klaar met verhuizen",
@@ -727,6 +733,7 @@ object Tr {
     ) }
 
     private val SV by lazy { mapOf(
+        "Styles" to "Stilarna",
         "Change" to "Ändra", "Light" to "Ljus", "Cards" to "Kort", "Close" to "Stäng", "Dashboard" to "Instrumentbräda", "About" to "Om", "List" to "Lista",
         "Theme" to "Tema", "Look" to "Titta", "Appearance" to "Utseende", "Tools" to "Verktyg", "Privacy and terms" to "Sekretess och villkor", "Dark" to "Mörkt",
         "Benchmark failed:" to "Benchmark misslyckades:", "Clock lock" to "Klocklås", "Done moving" to "Färdig flytta", "GPU fan control" to "GPU fläktkontroll",
@@ -809,6 +816,7 @@ object Tr {
     ) }
 
     private val DA by lazy { mapOf(
+        "Styles" to "Stilarter",
         "Change" to "Skift", "Light" to "Lys", "Cards" to "Kort", "Close" to "Luk", "About" to "Om", "List" to "Liste", "Theme" to "Tema", "Look" to "Se",
         "Appearance" to "Udseende", "Tools" to "Værktøjer", "Privacy and terms" to "Privatliv og vilkår", "Dark" to "Mørk",
         "Benchmark failed:" to "Benchmark mislykkedes:", "Clock lock" to "Urlås", "Done moving" to "Færdig med at flytte", "GPU fan control" to "GPU blæser kontrol",
@@ -891,6 +899,7 @@ object Tr {
     ) }
 
     private val NO by lazy { mapOf(
+        "Styles" to "Stiler",
         "Change" to "Endre", "Light" to "Lys", "Cards" to "Kort", "Close" to "Lukk", "Dashboard" to "Dashbord", "About" to "Om", "Testing" to "Testing",
         "List" to "Liste", "Theme" to "Tema", "Look" to "Se", "Appearance" to "Utseende", "Tools" to "Verktøy", "Privacy and terms" to "Personvern og vilkår",
         "Dark" to "Mørkt", "Benchmark failed:" to "Benchmark mislyktes:", "Clock lock" to "Klokkelås", "Done moving" to "Ferdig med flytting",
@@ -973,6 +982,7 @@ object Tr {
     ) }
 
     private val FI by lazy { mapOf(
+        "Styles" to "tyyliä",
         "Change" to "Muuta", "Light" to "Kevyt", "Cards" to "Kortit", "Close" to "Sulje", "System" to "Järjestelmä", "Dashboard" to "Kojelauta", "About" to "Tietoja",
         "List" to "Luettelo", "Theme" to "Teema", "Look" to "Katso", "Appearance" to "Ulkonäkö", "Tools" to "Työkalut", "Privacy and terms" to "Yksityisyys ja ehdot",
         "Dark" to "Tumma", "Benchmark failed:" to "Vertailu epäonnistui:", "Clock lock" to "Kellon lukko", "Done moving" to "Muutto tehty",
@@ -1056,6 +1066,7 @@ object Tr {
     ) }
 
     private val PL by lazy { mapOf(
+        "Styles" to "Stylizacja",
         "Change" to "Zmień", "Light" to "Światło", "Cards" to "Karty", "Close" to "Zamknij", "System" to "Ustawienia", "Dashboard" to "Pulpit",
         "About" to "O programie", "List" to "Lista", "Theme" to "Motyw", "Look" to "Sprawdź", "Appearance" to "Wygląd", "Tools" to "Narzędzia",
         "Privacy and terms" to "Prywatność i warunki", "Dark" to "Ciemno", "Benchmark failed:" to "Test porównawczy nie powiódł się:", "Clock lock" to "Blokada zegara",
@@ -1163,6 +1174,7 @@ object Tr {
     ) }
 
     private val CS by lazy { mapOf(
+        "Styles" to "Stylové",
         "Change" to "Změna", "Light" to "Světlo", "Cards" to "Karty", "Close" to "Zavřít", "System" to "Systém", "Dashboard" to "Dashboard", "About" to "O",
         "List" to "Seznam", "Theme" to "téma", "Look" to "Podívej", "Appearance" to "Vzhled", "Tools" to "Nástroje",
         "Privacy and terms" to "Ochrana osobních údajů a podmínky", "Dark" to "Tmavý", "Benchmark failed:" to "Srovnání se nezdařilo:", "Clock lock" to "Zámek hodin",
@@ -1244,6 +1256,7 @@ object Tr {
     ) }
 
     private val SK by lazy { mapOf(
+        "Styles" to "štýlov",
         "Change" to "Zmeniť", "Light" to "Svetlo", "Cards" to "karty", "Close" to "Zavrieť", "System" to "systém", "Dashboard" to "Dashboard", "About" to "O",
         "List" to "Zoznam", "Theme" to "Téma", "Look" to "Pozri", "Appearance" to "Vzhľad", "Tools" to "Nástroje",
         "Privacy and terms" to "Ochrana osobných údajov a podmienky", "Dark" to "Tmavý", "Benchmark failed:" to "Porovnávanie zlyhalo:", "Clock lock" to "Zámok hodín",
@@ -1326,6 +1339,7 @@ object Tr {
     ) }
 
     private val HU by lazy { mapOf(
+        "Styles" to "Stílusok",
         "Change" to "Változás", "Light" to "Fény", "Cards" to "Kártyák", "Close" to "Bezárás", "System" to "Rendszer", "Dashboard" to "Irányítópult",
         "About" to "Körülbelül", "List" to "Lista", "Theme" to "téma", "Look" to "Nézd", "Appearance" to "Megjelenés", "Tools" to "Eszközök",
         "Privacy and terms" to "Adatvédelem és feltételek", "Dark" to "Sötét", "Benchmark failed:" to "Az összehasonlítás sikertelen:", "Clock lock" to "Órazár",
@@ -1416,6 +1430,7 @@ object Tr {
     ) }
 
     private val RO by lazy { mapOf(
+        "Styles" to "Stiluri",
         "Change" to "Schimbare", "Light" to "Lumină", "Cards" to "Carduri", "Close" to "Închide", "System" to "Sistem", "Dashboard" to "Tabloul de bord",
         "About" to "Despre", "List" to "Lista", "Theme" to "Temă", "Look" to "Uite", "Appearance" to "Aspectul", "Tools" to "Instrumente",
         "Privacy and terms" to "Confidențialitate și termeni", "Dark" to "Întuneric", "Benchmark failed:" to "Benchmark eșuat:", "Clock lock" to "Blocare ceas",
@@ -1501,6 +1516,7 @@ object Tr {
     ) }
 
     private val BG by lazy { mapOf(
+        "Styles" to "Стилът",
         "Change" to "промяна", "Light" to "светлина", "Cards" to "Карти", "Close" to "затвори", "System" to "система", "Dashboard" to "Табло за управление",
         "About" to "За", "List" to "списък", "Theme" to "Тема", "Look" to "Вижте", "Appearance" to "Външен вид", "Tools" to "Инструменти",
         "Privacy and terms" to "Поверителност и условия", "Dark" to "Тъмно", "Benchmark failed:" to "Неуспешен бенчмарк:", "Clock lock" to "Заключване на часовник",
@@ -1589,6 +1605,7 @@ object Tr {
     ) }
 
     private val EL by lazy { mapOf(
+        "Styles" to "Στυλ",
         "Change" to "Αλλαγή", "Light" to "Φως", "Cards" to "Κάρτες", "Close" to "Κλείσιμο", "System" to "Συστήματα", "Dashboard" to "Πίνακας Ελέγχου",
         "About" to "Περί", "List" to "Λίστα", "Theme" to "Θέμα", "Look" to "Βλέπε", "Appearance" to "Εμφάνιση", "Tools" to "Εργαλεία",
         "Privacy and terms" to "Προσωπική ζωή και όροι", "Dark" to "Σκούρο", "Benchmark failed:" to "Αποτυχία συγκριτικής αξιολόγησης:",
@@ -1699,6 +1716,7 @@ object Tr {
     ) }
 
     private val HR by lazy { mapOf(
+        "Styles" to "Stili",
         "Change" to "Promjena", "Light" to "svjetlo", "Cards" to "karte", "Close" to "Zatvori", "System" to "sustav", "Dashboard" to "Nadzorna ploča",
         "List" to "Popis", "Theme" to "Tema", "Look" to "Pogledaj", "Appearance" to "Izgled", "Tools" to "Alati", "Privacy and terms" to "Privatnost i uvjeti",
         "Dark" to "tamno", "Benchmark failed:" to "Benchmark nije uspio:", "Clock lock" to "Zaključavanje sata", "Done moving" to "Gotovo s kretanjem",
@@ -1781,6 +1799,7 @@ object Tr {
     ) }
 
     private val SR by lazy { mapOf(
+        "Styles" to "стиловима",
         "Change" to "Промени", "Light" to "Светло", "Cards" to "Картице", "Close" to "Затвори", "System" to "Систем", "Dashboard" to "Конзола", "About" to "Опште",
         "List" to "Списак", "Theme" to "Тема", "Look" to "Погледај", "Appearance" to "Изглед", "Tools" to "Алати", "Privacy and terms" to "Приватност и условија",
         "Dark" to "Тамно", "Benchmark failed:" to "Бенцхмарк није успео:", "Clock lock" to "Сат брава", "Done moving" to "Пресељење је завршено",
@@ -1847,6 +1866,7 @@ object Tr {
     ) }
 
     private val SL by lazy { mapOf(
+        "Styles" to "stilov",
         "Change" to "spremeniti", "Light" to "Svetloba", "Cards" to "kartice", "Close" to "Zapri", "System" to "Sistem", "Dashboard" to "Nadzorna plošča",
         "About" to "O tem", "List" to "Seznam", "Theme" to "Tema", "Look" to "Poglej", "Appearance" to "Videz", "Tools" to "Orodja",
         "Privacy and terms" to "Zasebnost in pogoji", "Dark" to "Temno", "Benchmark failed:" to "Primerjava ni uspela:", "Clock lock" to "Zaklepanje ure",
@@ -1929,6 +1949,7 @@ object Tr {
     ) }
 
     private val UK by lazy { mapOf(
+        "Styles" to "Стилі",
         "Change" to "Зміна", "Light" to "світло", "Cards" to "картки", "Close" to "Закрити", "System" to "система", "Dashboard" to "Приладова панель", "About" to "про",
         "List" to "Список", "Theme" to "Тема", "Look" to "Подивіться", "Appearance" to "Зовнішній вигляд", "Tools" to "Інструменти",
         "Privacy and terms" to "Конфіденційність і умови", "Dark" to "Темний", "Benchmark failed:" to "Помилка тестування:", "Clock lock" to "Замок годинника",
@@ -2016,6 +2037,7 @@ object Tr {
     ) }
 
     private val RU by lazy { mapOf(
+        "Styles" to "Стиль",
         "Change" to "Изменить", "Light" to "Свет", "Cards" to "Карты", "Close" to "Закрыть", "System" to "Система", "Dashboard" to "Панель управления",
         "List" to "Список", "Theme" to "Тема", "Look" to "Смотреть", "Appearance" to "Внешний вид", "Tools" to "Инструменты",
         "Privacy and terms" to "Конфиденциальность и условия", "Dark" to "Тёмный", "Benchmark failed:" to "Тест не удался:", "Clock lock" to "Замок часов",
@@ -2124,6 +2146,7 @@ object Tr {
     ) }
 
     private val BE by lazy { mapOf(
+        "Styles" to "Стылі",
         "System" to "сістэма", "Change" to "Змена", "Appearance" to "Знешні выгляд", "Close" to "Блізка", "Cards" to "Карты", "Look" to "Паглядзіце",
         "Tools" to "інструменты", "Benchmark failed:" to "Тэст не ўдаўся:", "Clock lock" to "Гадзіннікавы замак", "Done moving" to "Скончана рухацца",
         "GPU fan control" to "Кіраванне вентылятарам GPU", "NVIDIA GPU control" to "NVIDIA Кіраванне GPU", "Not available" to "Няма ў наяўнасці",
@@ -2208,6 +2231,7 @@ object Tr {
     ) }
 
     private val LT by lazy { mapOf(
+        "Styles" to "Stilių",
         "Change" to "Keisti", "Light" to "Šviesa", "Cards" to "Kortelės", "Close" to "Uždaryti", "System" to "Sistema", "Dashboard" to "Prietaisų skydelis",
         "About" to "Apie", "List" to "Sąrašas", "Theme" to "tema", "Look" to "Žiūrėk", "Appearance" to "Išvaizda", "Tools" to "Įrankiai",
         "Privacy and terms" to "Privatumas ir sąlygos", "Dark" to "Tamsus", "Benchmark failed:" to "Palyginimas nepavyko:", "Clock lock" to "Laikrodžio užraktas",
@@ -2294,6 +2318,7 @@ object Tr {
     ) }
 
     private val LV by lazy { mapOf(
+        "Styles" to "Stili",
         "Change" to "Mainīt", "Light" to "Gaisma", "Close" to "Aizvērt", "System" to "Sistēma", "Dashboard" to "Informācijas panelis", "About" to "Par",
         "List" to "Saraksts", "Theme" to "Tēma", "Look" to "Skaties", "Appearance" to "Izskats", "Tools" to "Rīki", "Privacy and terms" to "Privātums un noteikumi",
         "Dark" to "Tumšs", "Benchmark failed:" to "Neizdevās etalons:", "Clock lock" to "Pulksteņa slēdzene", "Done moving" to "Pārvietošanās pabeigta",
@@ -2379,6 +2404,7 @@ object Tr {
     ) }
 
     private val ET by lazy { mapOf(
+        "Styles" to "stiilid",
         "Change" to "Muuda", "Light" to "Valgus", "Cards" to "Kaardid", "Close" to "Sule", "System" to "Süsteem", "Dashboard" to "Armatuurlaud", "About" to "Umbes",
         "List" to "Nimekiri", "Theme" to "Teema", "Look" to "Vaata", "Appearance" to "Välimus", "Tools" to "Tööriistad",
         "Privacy and terms" to "Privaatsus ja tingimused", "Dark" to "Tume", "Benchmark failed:" to "Võrdlusanalüüs ebaõnnestus:", "Clock lock" to "Kella lukk",
@@ -2460,6 +2486,7 @@ object Tr {
     ) }
 
     private val TR by lazy { mapOf(
+        "Styles" to "tarzı",
         "Change" to "Değiştir", "Light" to "Işık", "Cards" to "Kartlar", "Close" to "Kapat", "System" to "Sistem", "Dashboard" to "Kontrol Paneli",
         "About" to "Hakkında", "List" to "Liste", "Theme" to "Tema", "Look" to "Bak", "Appearance" to "Görünüm", "Tools" to "Araçlar",
         "Privacy and terms" to "Gizlilik ve şartlar", "Dark" to "Karanlık", "Benchmark failed:" to "Karşılaştırma başarısız oldu:", "Clock lock" to "Saat kilidi",
@@ -2543,6 +2570,7 @@ object Tr {
     ) }
 
     private val AZ by lazy { mapOf(
+        "Styles" to "Stili",
         "Change" to "Dəyişmək", "Light" to "İşıq", "Cards" to "Kartlar", "Close" to "Bağlayın", "System" to "Sistem", "Dashboard" to "İdarə paneli", "List" to "Siyahı",
         "Theme" to "Mövzu", "Look" to "Bax", "Appearance" to "Görünüş", "Tools" to "Alətlər", "Privacy and terms" to "Məxfilik və şərtlər", "Dark" to "Qaranlıq",
         "Benchmark failed:" to "Benchmark uğursuz oldu:", "Clock lock" to "Saat kilidi", "Done moving" to "Hərəkət bitdi", "GPU fan control" to "GPU fan nəzarəti",
@@ -2630,6 +2658,7 @@ object Tr {
     ) }
 
     private val KA by lazy { mapOf(
+        "Styles" to "სტუდია",
         "Change" to "შეცვლა", "System" to "სისტემა", "Close" to "დახურვა", "Appearance" to "გარეგნობა", "Tools" to "ხელსაწყოები",
         "Benchmark failed:" to "საორიენტაციო ნიშანი ვერ მოხერხდა:", "Clock lock" to "საათის საკეტი", "Done moving" to "გადაადგილება დასრულდა",
         "GPU fan control" to "GPU ვენტილატორის კონტროლი", "NVIDIA GPU control" to "NVIDIA GPU კონტროლი", "Not available" to "მიუწვდომელია",
@@ -2714,6 +2743,7 @@ object Tr {
     ) }
 
     private val HY by lazy { mapOf(
+        "Styles" to "Տեսակներ",
         "Change" to "Փոփոխություն", "System" to "Համակարգ", "Close" to "Փակել", "Appearance" to "Արտաքին տեսք", "Tools" to "Գործիքներ",
         "Benchmark failed:" to "Հենանիշը ձախողվեց.", "Clock lock" to "Ժամացույցի կողպեք", "Done moving" to "Շարժումն ավարտված է",
         "GPU fan control" to "GPU օդափոխիչի կառավարում", "NVIDIA GPU control" to "NVIDIA GPU կառավարում", "Not available" to "Հասանելի չէ",
@@ -2802,6 +2832,7 @@ object Tr {
     ) }
 
     private val HE by lazy { mapOf(
+        "Styles" to "סגנונות",
         "Change" to "שנה", "Light" to "אור", "Cards" to "קלפים", "Close" to "סגור", "System" to "מערכת", "Dashboard" to "לוח מחוונים", "About" to "בערך",
         "List" to "רשימה", "Theme" to "נושא", "Look" to "תראה", "Appearance" to "מראה", "Tools" to "כלים", "Privacy and terms" to "פרטיות ותנאים", "Dark" to "כהה",
         "Benchmark failed:" to "בנצ'מרק נכשל:", "Clock lock" to "נעילת שעון", "Done moving" to "סיימתי להעביר", "GPU fan control" to "בקרת מאוורר GPU",
@@ -2877,6 +2908,7 @@ object Tr {
     ) }
 
     private val FA by lazy { mapOf(
+        "Styles" to "سبک ها",
         "Change" to "تغییر", "Light" to "روشنایی", "Cards" to "کارت‌ها", "Close" to "بستن", "System" to "سیستم", "Dashboard" to "داشبورد", "About" to "درباره",
         "List" to "فهرست", "Theme" to "تما", "Look" to "نظارت", "Appearance" to "ظاهری", "Tools" to "ابزار", "Privacy and terms" to "حریم خصوصی و شرایط",
         "Dark" to "تاریک", "Benchmark failed:" to "معیار شکست خورد:", "Clock lock" to "قفل ساعت", "Done moving" to "حرکت انجام شد", "GPU fan control" to "کنترل فن GPU",
@@ -2981,6 +3013,7 @@ object Tr {
     ) }
 
     private val UR by lazy { mapOf(
+        "Styles" to "سٹائل",
         "Change" to "تبدیل", "Light" to "روشن", "Cards" to "کارڈز", "Close" to "بند", "System" to "سیستم", "Dashboard" to "داشبورد", "About" to "دَ بَرَے",
         "List" to "لیسټ", "Theme" to "تھیم", "Look" to "دیکھو", "Appearance" to "تظاہر", "Tools" to "اسلا", "Privacy and terms" to "خصوصیت اور شرائط",
         "Dark" to "تاریک", "Benchmark failed:" to "بینچ مارک ناکام ہو گیا:", "Clock lock" to "گھڑی کا تالا", "Done moving" to "حرکت ہو گئی۔",
@@ -3085,6 +3118,7 @@ object Tr {
     ) }
 
     private val PS by lazy { mapOf(
+        "Styles" to "د نمونوي",
         "Change" to "تغيير", "Tools" to "أدوات", "Benchmark failed:" to "بنچمارک ناکام شو:", "Clock lock" to "د ساعت قلف", "Done moving" to "حرکت وکړ",
         "GPU fan control" to "د GPU فین کنټرول", "NVIDIA GPU control" to "NVIDIA GPU کنټرول", "Not available" to "شتون نلري",
         "Per-game FPS (PresentMon)" to "د هرې لوبې FPS (PresentMon)", "Per-game FPS stopped:" to "د هرې لوبې FPS ودرول:", "Power plans" to "د بریښنا پلانونه",
@@ -3150,6 +3184,7 @@ object Tr {
     ) }
 
     private val KU by lazy { mapOf(
+        "Styles" to "Styles",
         "Benchmark failed:" to "بنچمارک شکستی هێنا:", "Clock lock" to "قوفڵی کاتژمێر", "Done moving" to "جووڵە تەواو بوو", "GPU fan control" to "کۆنترۆڵی پانکەی GPU",
         "NVIDIA GPU control" to "NVIDIA کۆنترۆڵی GPU", "Not available" to "بەردەست نییە", "Per-game FPS (PresentMon)" to "FPS بۆ هەر یارییەک (PresentMon)",
         "Per-game FPS stopped:" to "FPS بۆ هەر یارییەک وەستا:", "Power plans" to "پلانەکانی دەسەڵات", "Stop session log" to "لۆگی دانیشتنەکان بوەستێنە",
@@ -3215,6 +3250,7 @@ object Tr {
     ) }
 
     private val HI by lazy { mapOf(
+        "Styles" to "शैलियों",
         "Change" to "बदलाव", "Light" to "प्रकाश", "Cards" to "कार्ड", "Close" to "बंद करें", "System" to "सिस्टम", "Dashboard" to "डैशबोर्ड", "About" to "बारे में",
         "List" to "सूची", "Theme" to "थीम", "Look" to "देखें", "Appearance" to "दृश्यमान", "Tools" to "उपकरण", "Privacy and terms" to "गोपनीयता और शर्तें",
         "Dark" to "अंधेरा", "Benchmark failed:" to "बेंचमार्क विफल:", "Clock lock" to "घड़ी का ताला", "Done moving" to "चलन पूरा हुआ",
@@ -3280,6 +3316,7 @@ object Tr {
     ) }
 
     private val BN by lazy { mapOf(
+        "Styles" to "স্টাইল",
         "Change" to "পরিবর্তন", "Light" to "আলো", "Cards" to "কার্ড", "Close" to "বন্ধ", "System" to "সিস্টেম", "Dashboard" to "ড্যাশবোর্ড", "About" to "সম্পর্কে",
         "List" to "তালিকা", "Theme" to "থিম", "Look" to "দেখুন", "Appearance" to "চেহারা", "Tools" to "টুলস", "Privacy and terms" to "গোপনীয়তা এবং শর্তাবলী",
         "Dark" to "অন্ধকার", "Benchmark failed:" to "বেঞ্চমার্ক ব্যর্থ হয়েছে:", "Clock lock" to "ঘড়ির তালা", "Done moving" to "চলন্ত সম্পন্ন",
@@ -3362,6 +3399,7 @@ object Tr {
     ) }
 
     private val PA by lazy { mapOf(
+        "Styles" to "ਟੈਟੂ",
         "Change" to "ਬਦਲੋ", "Light" to "ਰੌਸ਼ਨੀ", "Cards" to "ਕਾਰਡ", "Close" to "ਬੰਦ ਕਰੋ", "System" to "ਸਿਸਟਮ", "Dashboard" to "ਡੈਸ਼ਬੋਰਡ", "About" to "ਸੈਟਿੰਗਜ਼",
         "List" to "ਸੂਚੀ", "Theme" to "ਵਿਸ਼ਾ", "Look" to "ਖੇਖ", "Appearance" to "ਵਿਖਾਵਾਂ", "Tools" to "ਉਪਕਰਨ", "Privacy and terms" to "ਗੁਪਤਤਾ ਅਤੇ ਸ਼ਰਤਾਂ",
         "Dark" to "ਅੰਧੇਰਾ", "Benchmark failed:" to "ਬੈਂਚਮਾਰਕ ਅਸਫਲ:", "Clock lock" to "ਘੜੀ ਦਾ ਤਾਲਾ", "Done moving" to "ਚਲਦਾ ਹੋਇਆ",
@@ -3466,6 +3504,7 @@ object Tr {
     ) }
 
     private val GU by lazy { mapOf(
+        "Styles" to "સ્ટાન્ડર્ડ",
         "Change" to "બદલો", "Light" to "જ્યોત", "Cards" to "કાર્ડ્સ", "Close" to "બંધ કરો", "System" to "સિસ્ટમ", "Dashboard" to "ડેશબોર્ડ", "About" to "સંપર્દાયક",
         "List" to "સૂચિ", "Theme" to "થીમ", "Look" to "બળવું", "Appearance" to "દેખાવ", "Tools" to "ઉપકરણો", "Privacy and terms" to "ગુપ્તતા અને શરતો",
         "Dark" to "અંધારું", "Benchmark failed:" to "બેન્ચમાર્ક નિષ્ફળ:", "Clock lock" to "ઘડિયાળનું તાળું", "Done moving" to "હલનચલન થયું",
@@ -3569,6 +3608,7 @@ object Tr {
     ) }
 
     private val MR by lazy { mapOf(
+        "Styles" to "शैली",
         "Change" to "बदल", "Light" to "उजाळा", "Cards" to "कार्ड", "Close" to "बंद करा", "System" to "सिस्टम", "Dashboard" to "डॅशबोर्ड", "About" to "तपास",
         "List" to "यादी", "Theme" to "थीम", "Look" to "बघा", "Appearance" to "दिसा", "Tools" to "उपकरणे", "Privacy and terms" to "गोपनीयता आणि नियम", "Dark" to "अंधार",
         "Benchmark failed:" to "बेंचमार्क अयशस्वी:", "Clock lock" to "घड्याळाचे कुलूप", "Done moving" to "हलवून झाले", "GPU fan control" to "GPU फॅन कंट्रोल",
@@ -3672,6 +3712,7 @@ object Tr {
     ) }
 
     private val TA by lazy { mapOf(
+        "Styles" to "ஆசைகள்",
         "Change" to "மாற்று", "Light" to "ஒளி", "Cards" to "கார்டுகள்", "Close" to "மூடு", "System" to "செட்டிங்ஸ்", "Dashboard" to "தளம்", "About" to "தகவல்",
         "List" to "பட்டியல்", "Theme" to "தீம்", "Look" to "பார்க்க", "Appearance" to "வடிவமைப்பு", "Tools" to "சாதனங்கள்",
         "Privacy and terms" to "தனிப்பட்டுவம் மற்றும் விதிமுறைகள்", "Dark" to "தெளிவு", "Benchmark failed:" to "பெஞ்ச்மார்க் தோல்வி:", "Clock lock" to "கடிகார பூட்டு",
@@ -3784,6 +3825,7 @@ object Tr {
     ) }
 
     private val TE by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "మార్పు", "Light" to "తేలిక", "Cards" to "కార్డులు", "Close" to "మూసివేయి", "System" to "సిస్టమ్", "Dashboard" to "డాష్‌బోర్డ్",
         "About" to "గురించి", "List" to "సూచిక", "Theme" to "విషయం", "Look" to "చూసుకోండి", "Appearance" to "వ్యక్తిత్వం", "Tools" to "సాధనాలు",
         "Privacy and terms" to "గోప్యత, నియమాలు", "Dark" to "తేలిక", "Benchmark failed:" to "బెంచ్‌మార్క్ విఫలమైంది:", "Clock lock" to "గడియారం తాళం",
@@ -3892,6 +3934,7 @@ object Tr {
     ) }
 
     private val KN by lazy { mapOf(
+        "Styles" to "ಸ್ಟ್ರೀಟ್",
         "Change" to "ಬದಲಾವಣೆ", "System" to "ವ್ಯವಸ್ಥೆ", "Close" to "ಮುಚ್ಚಿ", "Appearance" to "ಗೋಚರತೆ", "Tools" to "ಪರಿಕರಗಳು",
         "Benchmark failed:" to "ಬೆಂಚ್ಮಾರ್ಕ್ ವಿಫಲವಾಗಿದೆ:", "Clock lock" to "ಗಡಿಯಾರ ಲಾಕ್", "Done moving" to "ಚಲಿಸುವುದು ಮುಗಿದಿದೆ",
         "GPU fan control" to "GPU ಫ್ಯಾನ್ ನಿಯಂತ್ರಣ", "NVIDIA GPU control" to "NVIDIA ಜಿಪಿಯು ನಿಯಂತ್ರಣ", "Not available" to "ಲಭ್ಯವಿಲ್ಲ",
@@ -3978,6 +4021,7 @@ object Tr {
     ) }
 
     private val ML by lazy { mapOf(
+        "Styles" to "ശൈലികൾ",
         "Change" to "മാറ്റം", "Light" to "പ്രകാശം", "Cards" to "കാർഡുകൾ", "Close" to "മൂടിക്കുക", "System" to "സിസ്റ്റം", "Dashboard" to "ഡാഷ്ബോർഡ്",
         "About" to "പറ്റിയുള്ളത്", "List" to "പട്ടിക", "Theme" to "തീം", "Look" to "കാണുക", "Appearance" to "ഉപസ്ഥിതി", "Tools" to "ഉപകരണങ്ങൾ",
         "Privacy and terms" to "സ്വകാര്യതയും ശരത്ഥങ്ങൾ", "Dark" to "അന്ധകാരം", "Benchmark failed:" to "ബെഞ്ച്മാർക്ക് പരാജയപ്പെട്ടു:", "Clock lock" to "ക്ലോക്ക് ലോക്ക്",
@@ -4086,6 +4130,7 @@ object Tr {
     ) }
 
     private val SI by lazy { mapOf(
+        "Styles" to "ස්ටයිල්",
         "Appearance" to "පෙනුම", "Change" to "බෙදහපු", "Light" to "පහල", "Cards" to "කට්ටලු", "Close" to "සමාප්තිය", "System" to "සිස්තම", "Dashboard" to "පහල් පන්ති",
         "About" to "පිළිබඳව", "List" to "ලැයිස්තුව", "Look" to "බලන්න", "Tools" to "උපකරණ", "Privacy and terms" to "පුරොහිත හා අත්ත්පාදනය",
         "Benchmark failed:" to "මිණුම් ලකුණ අසාර්ථක විය:", "Clock lock" to "ඔරලෝසු අගුල", "Done moving" to "චලනය කර අවසන්", "GPU fan control" to "GPU පංකා පාලනය",
@@ -4151,6 +4196,7 @@ object Tr {
     ) }
 
     private val NE by lazy { mapOf(
+        "Styles" to "स्टाइल",
         "Change" to "परिवर्तन", "Light" to "ज्योति", "Cards" to "क्यार्डहरू", "Close" to "बन्द गर्नुहोस्", "System" to "सिस्टम", "Dashboard" to "ड्यासबोर्ड",
         "About" to "बारेमा", "List" to "सूची", "Theme" to "थिम", "Look" to "हेर्नुहोस्", "Appearance" to "रूपरेखा", "Tools" to "साधनहरू",
         "Privacy and terms" to "गोपनीयता र शर्तहरू", "Dark" to "अँध्यारो", "Benchmark failed:" to "बेन्चमार्क असफल भयो:", "Clock lock" to "घडी ताला",
@@ -4257,6 +4303,7 @@ object Tr {
     ) }
 
     private val ZH_CN by lazy { mapOf(
+        "Styles" to "风格",
         "Change" to "改变", "Light" to "光", "Cards" to "卡片", "Close" to "关闭", "System" to "系统", "Dashboard" to "仪表板", "About" to "关于", "List" to "列表", "Theme" to "主题",
         "Look" to "看", "Appearance" to "外观", "Tools" to "工具", "Privacy and terms" to "隐私和条款", "Dark" to "黑暗", "Benchmark failed:" to "基准测试失败：", "Clock lock" to "时钟锁",
         "Done moving" to "搬家完毕", "GPU fan control" to "GPU风扇控制", "NVIDIA GPU control" to "NVIDIA GPU控制", "Not available" to "不可用",
@@ -4319,6 +4366,7 @@ object Tr {
     ) }
 
     private val ZH_TW by lazy { mapOf(
+        "Styles" to "风格",
         "Change" to "改變", "Light" to "光", "Cards" to "卡片", "Close" to "關閉", "System" to "系統", "Dashboard" to "儀表板", "About" to "關於", "List" to "清單", "Theme" to "主題",
         "Look" to "看", "Appearance" to "外觀", "Tools" to "工具", "Privacy and terms" to "隱私權和條款", "Dark" to "黑暗", "Benchmark failed:" to "基準測試失敗：", "Clock lock" to "時鐘鎖",
         "Done moving" to "搬家完畢", "GPU fan control" to "GPU風扇控制", "NVIDIA GPU control" to "NVIDIA GPU控制", "Not available" to "不可用",
@@ -4381,6 +4429,7 @@ object Tr {
     ) }
 
     private val JA by lazy { mapOf(
+        "Styles" to "スタイル",
         "Change" to "変更", "Light" to "軽量", "Cards" to "カード", "Close" to "閉じる", "System" to "システム", "Dashboard" to "ダッシュボード", "About" to "このアプリについて", "List" to "リスト",
         "Theme" to "テーマ", "Look" to "設定", "Appearance" to "外観", "Tools" to "ツール", "Privacy and terms" to "プライバシーと利用規約", "Dark" to "暗",
         "Benchmark failed:" to "ベンチマークが失敗しました:", "Clock lock" to "時計ロック", "Done moving" to "移動完了", "GPU fan control" to "GPUファン制御",
@@ -4474,6 +4523,7 @@ object Tr {
     ) }
 
     private val KO by lazy { mapOf(
+        "Styles" to "스타일",
         "Change" to "변경", "Light" to "밝기", "Cards" to "카드", "Close" to "닫기", "System" to "시스템", "Dashboard" to "대시보드", "About" to "정보", "List" to "목록", "Theme" to "테마",
         "Look" to "보기", "Appearance" to "외관", "Tools" to "도구", "Privacy and terms" to "개인정보 보호 및 약관", "Dark" to "어두게", "Benchmark failed:" to "벤치마크 실패:",
         "Clock lock" to "시계 잠금", "Done moving" to "이사 완료", "GPU fan control" to "GPU 팬 제어", "Not available" to "사용할 수 없음",
@@ -4525,6 +4575,7 @@ object Tr {
     ) }
 
     private val TH by lazy { mapOf(
+        "Styles" to "สไตล์",
         "Change" to "เปลี่ยน", "Light" to "แสง", "Cards" to "การ์ด", "Close" to "ปิด", "System" to "ระบบ", "Dashboard" to "แดชบอร์ด", "About" to "เกี่ยวกับ",
         "List" to "รายการ", "Theme" to "ธีม", "Look" to "ดู", "Appearance" to "ลักษณะ", "Tools" to "เครื่องมือ", "Privacy and terms" to "ความเป็นส่วนตัวและข้อตกลง",
         "Dark" to "มืด", "Benchmark failed:" to "เกณฑ์มาตรฐานล้มเหลว:", "Clock lock" to "ล็อคนาฬิกา", "Done moving" to "ย้ายเรียบร้อยแล้ว",
@@ -4628,6 +4679,7 @@ object Tr {
     ) }
 
     private val VI by lazy { mapOf(
+        "Styles" to "phong cách",
         "Change" to "Thay đổi", "Light" to "Ánh sáng", "Cards" to "Thẻ", "Close" to "Đóng", "System" to "Hệ thống", "Dashboard" to "Trang tổng quan",
         "About" to "Giới thiệu", "List" to "Danh sách", "Theme" to "chủ đề", "Look" to "Nhìn kìa", "Appearance" to "Ngoại hình", "Tools" to "Công cụ",
         "Privacy and terms" to "Quyền riêng tư và điều khoản", "Dark" to "Tối", "Benchmark failed:" to "Điểm chuẩn không thành công:", "Clock lock" to "Khóa đồng hồ",
@@ -4710,6 +4762,7 @@ object Tr {
     ) }
 
     private val ID by lazy { mapOf(
+        "Styles" to "Gaya",
         "Appearance" to "Penampilan", "Change" to "Perubahan", "Light" to "Ringan", "Cards" to "Kartu-kartu", "Close" to "Tutup", "System" to "Sistem",
         "Dashboard" to "Dasbor", "About" to "Tentang", "List" to "Daftar", "Theme" to "Tema", "Look" to "Lihat", "Tools" to "Alat",
         "Privacy and terms" to "Privasi dan ketentuan", "Dark" to "Gelap", "Benchmark failed:" to "Tolok ukur gagal:", "Clock lock" to "Kunci jam",
@@ -4794,6 +4847,7 @@ object Tr {
     ) }
 
     private val MS by lazy { mapOf(
+        "Styles" to "gaya",
         "Change" to "Berubah", "Light" to "Cahaya", "Cards" to "Kad", "Close" to "tutup", "System" to "Sistem", "Dashboard" to "Papan pemuka", "About" to "Tentang",
         "List" to "Senaraikan", "Theme" to "Tema", "Look" to "Tengok", "Appearance" to "Penampilan", "Tools" to "Alatan", "Dark" to "Gelap",
         "Benchmark failed:" to "Penanda aras gagal:", "Clock lock" to "Kunci jam", "Done moving" to "Selesai bergerak", "GPU fan control" to "Kawalan kipas GPU",
@@ -4876,6 +4930,7 @@ object Tr {
     ) }
 
     private val TL by lazy { mapOf(
+        "Styles" to "ang style",
         "Change" to "Palitan", "Light" to "Liwanag", "Cards" to "Kartas", "Close" to "Sara", "System" to "Sistema", "Dashboard" to "Pangasiwaan", "About" to "Tungkol",
         "List" to "Tala", "thread" to "hilo", "Theme" to "Tema", "Look" to "Tingnan", "Appearance" to "Itsura",
         "Per-game FPS (PresentMon)" to "Per-laro FPS (PresentMon)", "Tools" to "Kagamitan", "Privacy and terms" to "Privasy at termino", "Dark" to "Madilim",
@@ -4948,6 +5003,7 @@ object Tr {
     ) }
 
     private val MY by lazy { mapOf(
+        "Styles" to "နေအိမ်",
         "Change" to "ပြောင်းလဲပါ။", "Light" to "အလင်း", "Cards" to "ကတ်များ", "Close" to "ပိတ်လိုက်", "System" to "စနစ်", "About" to "အကြောင်း", "List" to "စာရင်း",
         "Theme" to "အပြင်အဆင်", "Look" to "ကြည့်လိုက်", "Appearance" to "အသွင်အပြင်", "Tools" to "ကိရိယာများ",
         "Privacy and terms" to "ကိုယ်ရေးကိုယ်တာနှင့် စည်းကမ်းချက်များ", "Dark" to "အမှောင်", "Benchmark failed:" to "စံသတ်မှတ်ချက် မအောင်မြင်ပါ-",
@@ -5037,6 +5093,7 @@ object Tr {
     ) }
 
     private val KM by lazy { mapOf(
+        "Styles" to "ប្រភេទ",
         "Change" to "ផ្លាសប្រការ", "Light" to "បង្ហាញ", "Cards" to "ការដ្ឋានការដ្ឋាន", "Close" to "បិទ", "System" to "សិស្តមរូបមន្ទីរ",
         "Dashboard" to "ផ្ទាទារបណ្ឌិតាន", "About" to "អាចបរិចចាស់", "List" to "បង្ហាញរាយ", "Theme" to "រចនាសម្រាប់", "Look" to "មើល", "Appearance" to "រូបមនុសសរុប",
         "Tools" to "ឧបករណ៍", "Privacy and terms" to "សារសិទ្ធិសាស្រដ្ឋាននិងការសិទ្ធិសាស្រដ្ឋាន", "Dark" to "រង្វាស់", "Benchmark failed:" to "Benchmark បរាជ័យ៖",
@@ -5102,6 +5159,7 @@ object Tr {
     ) }
 
     private val LO by lazy { mapOf(
+        "Styles" to "ປະເພດ",
         "Change" to "ປ່ຽນແປງ", "System" to "ລະບົບ", "Close" to "ປິດ", "Appearance" to "ຮູບແບບໜ້າຕາ", "Tools" to "ເຄື່ອງມື",
         "Benchmark failed:" to "Benchmark ລົ້ມເຫລວ:", "Clock lock" to "ລັອກໂມງ", "Done moving" to "ສຳເລັດການເຄື່ອນຍ້າຍ", "GPU fan control" to "ການຄວບຄຸມພັດລົມ GPU",
         "NVIDIA GPU control" to "NVIDIA ການຄວບຄຸມ GPU", "Not available" to "ບໍ່ມີໃຫ້", "Per-game FPS (PresentMon)" to "FPS ຕໍ່ເກມ (PresentMon)",
@@ -5166,6 +5224,7 @@ object Tr {
     ) }
 
     private val MN by lazy { mapOf(
+        "Styles" to "Зөвлөгөө",
         "Close" to "Хаах", "Change" to "Өөрчлөлт", "Light" to "Гар", "Cards" to "Тоолууд", "System" to "Систем", "Dashboard" to "Хаалхаа", "About" to "Үндсэн",
         "List" to "Жагсаалт", "Look" to "Харах", "Appearance" to "Тохиргоо", "Tools" to "Хэрэгсэл", "Privacy and terms" to "Нутаг баримт ба хууль", "Dark" to "Үнэр",
         "Benchmark failed:" to "Жишиг амжилтгүй болсон:", "Clock lock" to "Цагны түгжээ", "Done moving" to "Хөдөлж дууслаа",
@@ -5233,6 +5292,7 @@ object Tr {
     ) }
 
     private val KK by lazy { mapOf(
+        "Styles" to "Стильдер",
         "Change" to "Өзгерту", "Light" to "Жарық", "Cards" to "Карттар", "Close" to "Жабу", "System" to "Жүйе", "Dashboard" to "Бағдарламалық панел",
         "About" to "Жайлы", "List" to "Тізбе", "Theme" to "Тақырып", "Look" to "Қара", "Appearance" to "Сырғат", "Tools" to "Құралдар",
         "Privacy and terms" to "Құпиялық және шарттар", "Dark" to "Қараңғы", "Benchmark failed:" to "Бенчмарк сәтсіз аяқталды:", "Clock lock" to "Сағат құлпы",
@@ -5301,6 +5361,7 @@ object Tr {
     ) }
 
     private val UZ by lazy { mapOf(
+        "Styles" to "Stilizlar",
         "Change" to "O'zgartirish", "Light" to "Nur", "Cards" to "Kartalar", "Close" to "Yopish", "System" to "Tizim", "Dashboard" to "Boshqaruv paneli",
         "About" to "Haqida", "List" to "Roʻyxat", "Theme" to "Mavzu", "Look" to "Qarang", "Appearance" to "Tashqi ko'rinish", "Tools" to "Asboblar",
         "Privacy and terms" to "Maxfiylik va shartlar", "Dark" to "Qorong'i", "Benchmark failed:" to "Benchmark bajarilmadi:", "Clock lock" to "Soat qulfi",
@@ -5392,6 +5453,7 @@ object Tr {
     ) }
 
     private val KY by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Өзгөртүү", "System" to "Система", "Close" to "Жабуу", "Appearance" to "Тышкы көрүнүшү", "Tools" to "Куралдар",
         "Benchmark failed:" to "Бенчмарк ишке ашкан жок:", "Clock lock" to "Саат кулпу", "Done moving" to "Кыймылдап бүттү",
         "GPU fan control" to "GPU желдеткич башкаруу", "NVIDIA GPU control" to "NVIDIA GPU башкаруу", "Not available" to "жеткиликтүү эмес",
@@ -5461,6 +5523,7 @@ object Tr {
     ) }
 
     private val TG by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Тағйир", "Light" to "Нур", "Cards" to "Кортҳо", "Close" to "Пӯшед", "System" to "Система", "Dashboard" to "Панели асбобҳо", "About" to "Дар бораи",
         "List" to "Рӯйхат", "Theme" to "Мавзӯъ", "Look" to "Нигоҳ кунед", "Appearance" to "Намуди зоҳирӣ", "Tools" to "Воситаҳо", "Dark" to "Торик",
         "Benchmark failed:" to "Нишондиҳанда ноком шуд:", "Clock lock" to "Қулфи соат", "Done moving" to "Ҳаракат кард", "GPU fan control" to "Назорати мухлиси GPU",
@@ -5550,6 +5613,7 @@ object Tr {
     ) }
 
     private val SW by lazy { mapOf(
+        "Styles" to "mtindo wa",
         "System" to "Mfumo", "Change" to "Badilika", "Light" to "Mwanga", "Cards" to "Kadi", "Close" to "Funga", "About" to "Kuhusu", "List" to "Orodha",
         "Theme" to "Mandhari", "Look" to "Tazama", "Appearance" to "Muonekano", "Tools" to "Zana", "Privacy and terms" to "Faragha na masharti", "Dark" to "Giza",
         "Benchmark failed:" to "Benchmark imeshindwa:", "Clock lock" to "Saa ya kufuli", "Done moving" to "Imemaliza kusonga",
@@ -5635,6 +5699,7 @@ object Tr {
     ) }
 
     private val AM by lazy { mapOf(
+        "Styles" to "ስሜቶች",
         "Change" to "ለቅምጥ", "Light" to "በርሃን", "Cards" to "ካርድስ", "Close" to "ዝርዝር", "System" to "ስርዓት", "Dashboard" to "ዳሽቦርድ", "About" to "ምልክቶች", "List" to "ሰራዊት",
         "Theme" to "ምልክተኛ", "Look" to "ምሳሌ", "Appearance" to "የምልክት", "Tools" to "ምንባሪያት", "Privacy and terms" to "ምልክ እና ምንጭቶች", "Dark" to "ብልሃት",
         "Benchmark failed:" to "ቤንችማርክ አልተሳካም፦", "Clock lock" to "የሰዓት መቆለፊያ", "Done moving" to "መንቀሳቀስ ተጠናቀቀ", "GPU fan control" to "የጂፒዩ ደጋፊ ቁጥጥር",
@@ -5690,6 +5755,7 @@ object Tr {
     ) }
 
     private val HA by lazy { mapOf(
+        "Styles" to "Wasanni",
         "Change" to "Canza", "Light" to "Haske", "Cards" to "Katuna", "Close" to "Kusa", "System" to "Tsari", "Dashboard" to "Dashboard", "About" to "Game da",
         "List" to "Jerin", "Theme" to "Jigo", "Look" to "Duba", "Appearance" to "Bayyanar", "Tools" to "Kayan aiki", "Privacy and terms" to "Keɓantawa da sharuɗɗa",
         "Dark" to "Duhu", "Benchmark failed:" to "Benchmark ya kasa:", "Clock lock" to "Kulle agogo", "Done moving" to "Anyi motsi", "GPU fan control" to "GPU fan iko",
@@ -5772,6 +5838,7 @@ object Tr {
     ) }
 
     private val YO by lazy { mapOf(
+        "Styles" to "awọn ọja",
         "Change" to "Yipada", "Light" to "Imọlẹ", "Cards" to "Awọn kaadi", "Close" to "Sunmọ", "System" to "Eto", "Dashboard" to "Dasibodu", "About" to "Nipa",
         "List" to "Akojọ", "Theme" to "Akori", "Look" to "Wo", "Appearance" to "Ifarahan", "NVIDIA GPU control" to "NVIDIA GPU Iṣakoso", "Tools" to "Awọn irinṣẹ",
         "Privacy and terms" to "Ìpamọ ati awọn ofin", "Dark" to "Dudu", "Benchmark failed:" to "Aṣepari kuna:", "Clock lock" to "Titiipa aago",
@@ -5854,6 +5921,7 @@ object Tr {
     ) }
 
     private val IG by lazy { mapOf(
+        "Styles" to "Ngwa",
         "Change" to "Badila", "Light" to "Ndilo", "Cards" to "Kadi", "Close" to "Funga", "Dashboard" to "Makala", "About" to "Kuhusha", "List" to "Oruka",
         "Theme" to "Mwindo", "Look" to "Tazama", "Appearance" to "Mazuri", "Tools" to "Vyombo", "Privacy and terms" to "Privasi na maitso", "Dark" to "Kodwa",
         "Benchmark failed:" to "Benchmark dara:", "Clock lock" to "Mkpọchi elekere", "Done moving" to "Emechaala ịkwaga", "GPU fan control" to "GPU fan njikwa",
@@ -5915,6 +5983,7 @@ object Tr {
     ) }
 
     private val ZU by lazy { mapOf(
+        "Styles" to "Ukuhlobisa",
         "Change" to "Shintsha", "Light" to "Ukukhanya", "Cards" to "Amakhadi", "Close" to "Vala", "System" to "Uhlelo", "List" to "Uhlu", "Theme" to "Itimu",
         "Look" to "Bheka", "Appearance" to "Ukubukeka", "Tools" to "Amathuluzi", "Dark" to "Kumnyama", "Benchmark failed:" to "Ibhentshimakhi yehlulekile:",
         "Clock lock" to "Ilokhi yewashi", "Done moving" to "Iqedile ukuhambisa", "GPU fan control" to "Ukulawula abalandeli be-GPU",
@@ -6005,6 +6074,7 @@ object Tr {
     ) }
 
     private val XH by lazy { mapOf(
+        "Styles" to "Ukucinga",
         "Change" to "Vula", "Light" to "Ntshelo", "Close" to "Vula", "System" to "Iintlungu", "Dashboard" to "Ikhaya", "About" to "Ngokuqondile", "List" to "Lihloko",
         "Theme" to "Ihloko", "Look" to "Bona", "Privacy and terms" to "Iminqubela nokuqonda", "Dark" to "Ntshelo",
         "Benchmark failed:" to "Umlinganiselo awuphumelelanga:", "Clock lock" to "Isitshixo sewotshi", "Done moving" to "Ugqibile ukuhambisa",
@@ -6073,6 +6143,7 @@ object Tr {
     ) }
 
     private val AF by lazy { mapOf(
+        "Styles" to "Style",
         "Tools" to "Gereedskap", "Change" to "Verander", "Light" to "Lig", "Cards" to "Kaarte", "Close" to "Maak toe", "System" to "Stelsel",
         "Dashboard" to "Dashboard", "About" to "Oor", "List" to "Lys", "Theme" to "Tema", "Look" to "Kyk", "Appearance" to "Voorkoms",
         "Privacy and terms" to "Privaatheid en bepalings", "Dark" to "Donker", "Benchmark failed:" to "Benchmark het misluk:", "Clock lock" to "Horlosie slot",
@@ -6155,6 +6226,7 @@ object Tr {
     ) }
 
     private val SO by lazy { mapOf(
+        "Styles" to "Haku",
         "Light" to "Léger", "Cards" to "Karti", "Close" to "Fermer", "System" to "Sistema", "Dashboard" to "Tableau", "About" to "Om", "List" to "Lista",
         "Theme" to "Tema", "Look" to "Kijiji", "Appearance" to "Uborz", "Tools" to "Outil", "Dark" to "Obscur", "Benchmark failed:" to "Benchmark wuu fashilmay:",
         "Clock lock" to "Quful saacad", "Done moving" to "Dhaqdhaqaaq la dhameeyay", "GPU fan control" to "Xakamaynta taageeraha GPU",
@@ -6221,6 +6293,7 @@ object Tr {
     ) }
 
     private val SN by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Vhala", "System" to "Sisitemu", "Dashboard" to "Makhetho", "threads" to "thrēdhi", "List" to "Lîsita", "Look" to "Tanga",
         "Privacy and terms" to "Privasi nee vhangeri", "Light" to "Lwanga", "Settings" to "Makwerekwere", "thread" to "thrēdhi", "Tools" to "Ndawona",
         "Cards" to "Kheti", "Close" to "Vhura", "Theme" to "Tshimelwano", "Clock lock" to "Lokadi wa vhuri", "Dark" to "Mpela", "Appearance" to "Makwado",
@@ -6287,6 +6360,7 @@ object Tr {
     ) }
 
     private val MG by lazy { mapOf(
+        "Styles" to "Ny fomba",
         "Change" to "Fiovana", "Light" to "Fahazavana", "Cards" to "Karatra", "Close" to "Akatona", "System" to "System", "Dashboard" to "Dashboard",
         "About" to "Momba ny", "Tools" to "Tools", "List" to "Lisitra", "Theme" to "Lohahevitra", "Look" to "Jereo", "Appearance" to "Fisehoana", "Dark" to "Maizina",
         "Benchmark failed:" to "Tsy nahomby ny benchmark:", "Clock lock" to "Hidin'ny famantaranandro", "Done moving" to "Vita mihetsika",
@@ -6372,6 +6446,7 @@ object Tr {
     ) }
 
     private val NY by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Kɔ̀rɔ̀", "Light" to "Kɔ̀", "Cards" to "Kɔ̀tɔ̀", "Close" to "Kɔ̀", "Dashboard" to "Kɔ̀lɔ̀", "About" to "Kɔ̀", "Tools" to "Kɔ̀lɔ̀", "List" to "Lis",
         "Theme" to "Tɛ̀m", "Look" to "Kɔ̀", "Appearance" to "Kɔ̀ndɔ̀", "Privacy and terms" to "Privasi na ndalama", "Dark" to "Kɔ̀ɔ̀",
         "Benchmark failed:" to "Benchmark yalephera:", "Clock lock" to "Koloko", "Done moving" to "Ndasuntha", "NVIDIA GPU control" to "NVIDIA GPU kuwongolera",
@@ -6438,6 +6513,7 @@ object Tr {
     ) }
 
     private val RW by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Hindura", "Light" to "Uburanga", "Cards" to "Ibiryo", "Close" to "Hindura", "System" to "Ibyiringiro", "Dashboard" to "Icyerezo",
         "About" to "Hano", "List" to "Ibiranga", "Theme" to "Icyumweru", "Look" to "Kurikira", "Appearance" to "Ibikoresho",
         "NVIDIA GPU control" to "Ibyitso n'ibyitso bya NVIDIA", "Per-game FPS (PresentMon)" to "Ibyishyirahamwe y'ibikorwa (PresentMon)", "Tools" to "Ibyiringiro",
@@ -6502,6 +6578,7 @@ object Tr {
     ) }
 
     private val HT by lazy { mapOf(
+        "Styles" to "Stil",
         "Change" to "Chanje", "Light" to "Limyè", "Cards" to "Kat", "Close" to "Fèmen", "System" to "Sistèm", "About" to "Konsènan", "List" to "Lis", "Theme" to "Tèm",
         "Look" to "Gade", "Dark" to "Fè nwa", "Benchmark failed:" to "Benchmark echwe:", "Clock lock" to "Revèy fèmen", "Done moving" to "Fè mouvman",
         "GPU fan control" to "Kontwòl fanatik GPU", "NVIDIA GPU control" to "NVIDIA GPU kontwòl", "Not available" to "Pa disponib",
@@ -6581,6 +6658,7 @@ object Tr {
     ) }
 
     private val CEB by lazy { mapOf(
+        "Styles" to "Ang Styles",
         "Change" to "Palit-an", "Cards" to "Karta", "Close" to "Tutup", "System" to "Sistema", "Dashboard" to "Panghudang", "About" to "Tungkol", "List" to "Talaan",
         "Theme" to "Tema", "Look" to "Tingnan", "Appearance" to "Itsura", "Tools" to "Kakayunan", "Privacy and terms" to "Privasi ug Termino", "Dark" to "Madilimpos",
         "Benchmark failed:" to "Napakyas ang benchmark:", "Clock lock" to "Kandado sa orasan", "Done moving" to "Nahuman na sa paglihok",
@@ -6650,6 +6728,7 @@ object Tr {
     ) }
 
     private val HAW by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Hoʻololi", "Light" to "Māmā", "Cards" to "Kāleka", "Close" to "Pani", "System" to "Pūnaehana", "Dashboard" to "Papa kuhikuhi",
         "About" to "E pili ana", "List" to "Papa inoa", "Theme" to "Kumuhana", "Look" to "Nānā", "Appearance" to "Ka nana aku", "Tools" to "Mea hana",
         "Dark" to "Poʻeleʻele", "Benchmark failed:" to "ʻAʻole i hāʻule ka hōʻailona:", "Clock lock" to "Laka uaki", "Done moving" to "Pau ka neʻe ʻana",
@@ -6735,6 +6814,7 @@ object Tr {
     ) }
 
     private val SM by lazy { mapOf(
+        "Styles" to "Styles",
         "Light" to "Malamalama", "Cards" to "Kata", "About" to "E uiga i", "List" to "Lisi", "Theme" to "Autu", "Look" to "Vaai", "Dark" to "Pogisa",
         "Benchmark failed:" to "Ua le manuia le fa'ailoga:", "Clock lock" to "Loka uati", "Done moving" to "Ua uma ona gaoioi", "GPU fan control" to "Pulea ili GPU",
         "NVIDIA GPU control" to "NVIDIA Pulea GPU", "Not available" to "Le avanoa", "Per-game FPS (PresentMon)" to "Ta'aloga FPS (PresentMon)",
@@ -6819,6 +6899,7 @@ object Tr {
     ) }
 
     private val LA by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Nuligans", "Light" to "Lumière", "Cards" to "Cartes", "Close" to "Fermar", "Dashboard" to "Tableau", "About" to "Pri", "System" to "Sistemo",
         "List" to "Listo", "Theme" to "Temo", "Look" to "Vidi", "Appearance" to "Aspecte", "NVIDIA GPU control" to "NVIDIA GPU kontrol", "Tools" to "Outils",
         "Privacy and terms" to "Confidentialitat e condicions", "Dark" to "Ténèbre", "Benchmark failed:" to "Probatio defecit:", "Clock lock" to "horologium cincinno",
@@ -6881,6 +6962,7 @@ object Tr {
     ) }
 
     private val EO by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Ŝanĝi", "Light" to "Lumo", "Cards" to "Kartoj", "Close" to "Fermu", "System" to "Sistemo", "Dashboard" to "Panelo", "About" to "Pri",
         "List" to "Listo", "Theme" to "Temo", "Look" to "Rigardu", "Appearance" to "Aspekto", "Tools" to "Iloj", "Privacy and terms" to "Privateco kaj kondiĉoj",
         "Dark" to "Mallumo", "Benchmark failed:" to "Komparmarko malsukcesis:", "Clock lock" to "Horloĝa seruro", "Done moving" to "Farita moviĝado",
@@ -6964,6 +7046,7 @@ object Tr {
     ) }
 
     private val IS by lazy { mapOf(
+        "Styles" to "Stíll",
         "Tools" to "Verkfæri", "Change" to "Breyta", "Appearance" to "Útlit", "Light" to "Ljós", "Close" to "Loka", "System" to "Kerfi", "Dashboard" to "Mælaborð",
         "About" to "Um", "List" to "Listi", "Look" to "Sjáðu", "Privacy and terms" to "Persónuvernd og skilmálar", "Benchmark failed:" to "Viðmið mistókst:",
         "Clock lock" to "Klukkulás", "Done moving" to "Búinn að flytja", "GPU fan control" to "GPU viftustýring", "NVIDIA GPU control" to "NVIDIA GPU stjórn",
@@ -7045,6 +7128,7 @@ object Tr {
     ) }
 
     private val GA by lazy { mapOf(
+        "Styles" to "Tá tús",
         "Change" to "Athraí", "Light" to "Solas", "Cards" to "Cártaí", "Close" to "Dún", "System" to "Córas", "About" to "Faoi", "List" to "Liosta", "Theme" to "Téama",
         "Look" to "Féach", "Appearance" to "Cuma", "Per-game FPS (PresentMon)" to "FPS (PresentMon) ar gach cluiche", "Tools" to "Úrlabhair",
         "Privacy and terms" to "Príobháideachas agus téarmaí", "Dark" to "Dorcha", "Benchmark failed:" to "Theip ar an tagarmharc:", "Clock lock" to "Clog glas",
@@ -7112,6 +7196,7 @@ object Tr {
     ) }
 
     private val CY by lazy { mapOf(
+        "Styles" to "Ymchwiliad",
         "Change" to "Newid", "Light" to "Golau", "Cards" to "Cardiau", "Close" to "Cau", "System" to "Gosodau", "Dashboard" to "Bwrdd Gweledol", "About" to "Amrywio",
         "List" to "Rhestr", "Theme" to "Thema", "Look" to "Edrychwch", "Appearance" to "Edrychiad", "Tools" to "Offerynnau",
         "Privacy and terms" to "Preifathedd a thermau", "Dark" to "Tywyllwch", "Benchmark failed:" to "Meincnod wedi methu:", "Clock lock" to "Clo cloc",
@@ -7177,6 +7262,7 @@ object Tr {
     ) }
 
     private val MT by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Bidla", "Light" to "Dawl", "Cards" to "Karti", "Close" to "Agħlaq", "System" to "Sistema", "Dashboard" to "Dashboard", "About" to "Dwar",
         "List" to "Lista", "Theme" to "Tema", "Look" to "Ħares", "Appearance" to "Dehra", "Dark" to "Dlam", "Benchmark failed:" to "Il-parametru referenzjarju falla:",
         "Clock lock" to "Lock arloġġ", "Done moving" to "Għamel ċaqliq", "GPU fan control" to "Kontroll tal-fann tal-GPU",
@@ -7260,6 +7346,7 @@ object Tr {
     ) }
 
     private val SQ by lazy { mapOf(
+        "Styles" to "Stili",
         "Change" to "Ndrysho", "Light" to "Dritë", "Cards" to "Kartat", "Close" to "Mbyll", "System" to "Sistemi", "Dashboard" to "Pult", "About" to "Mbi",
         "List" to "Lista", "Theme" to "Tema", "Look" to "Shikoh", "Appearance" to "Shfaqje", "Tools" to "Mjetë", "Privacy and terms" to "Privacy dhe kushtet",
         "Dark" to "Tung", "Benchmark failed:" to "Standardi dështoi:", "Clock lock" to "Kyçi i orës", "Done moving" to "Lëvizja e mbaruar",
@@ -7327,6 +7414,7 @@ object Tr {
     ) }
 
     private val MK by lazy { mapOf(
+        "Styles" to "Стилот",
         "Change" to "Промена", "Light" to "Светлина", "Cards" to "Картички", "Close" to "Затвори", "System" to "Систем", "Dashboard" to "Контролна табла",
         "About" to "За", "List" to "Список", "Theme" to "Тема", "Look" to "Погледнете", "Appearance" to "Изглед", "Tools" to "Алатки", "Dark" to "Темно",
         "Benchmark failed:" to "Репер не успеа:", "Clock lock" to "Заклучување на часовникот", "Done moving" to "Завршено движење",
@@ -7415,6 +7503,7 @@ object Tr {
     ) }
 
     private val BS by lazy { mapOf(
+        "Styles" to "Stilovi",
         "Change" to "Promjena", "Light" to "Light", "Cards" to "Karte", "Close" to "Zatvori", "System" to "Sistem", "Dashboard" to "Dashboard", "About" to "O",
         "List" to "Lista", "thread" to "thread", "Theme" to "Tema", "Look" to "Pogledaj", "Appearance" to "Izgled", "Tools" to "Alati",
         "Privacy and terms" to "Privatnost i uslovi", "Dark" to "Dark", "Benchmark failed:" to "Benchmark nije uspio:", "Clock lock" to "Sat brava",
@@ -7499,6 +7588,7 @@ object Tr {
     ) }
 
     private val CA by lazy { mapOf(
+        "Styles" to "Estils",
         "Change" to "Canviar", "Light" to "Llum", "Cards" to "Targetes", "Close" to "Tancar", "System" to "Sistema", "Dashboard" to "Tauler de control",
         "About" to "Sobre", "List" to "Llista", "Theme" to "Tema", "Look" to "Mira", "Appearance" to "Aparença", "Tools" to "Eines",
         "Privacy and terms" to "Privacitat i condicions", "Dark" to "Fosc", "Benchmark failed:" to "El benchmark ha fallat:", "Clock lock" to "Bloqueig del rellotge",
@@ -7586,6 +7676,7 @@ object Tr {
     ) }
 
     private val EU by lazy { mapOf(
+        "Styles" to "Styles",
         "Change" to "Aldatu", "Light" to "Argia", "Cards" to "Txartelak", "Close" to "Itxi", "System" to "Sistema", "Dashboard" to "Aginte-panela", "About" to "Buruz",
         "List" to "Zerrenda", "Theme" to "Gaia", "Look" to "Begira", "Appearance" to "Itxura", "Tools" to "Tresnak",
         "Privacy and terms" to "Pribatutasuna eta baldintzak", "Dark" to "Iluna", "Benchmark failed:" to "Erreferentziak huts egin du:",
@@ -7674,6 +7765,7 @@ object Tr {
     ) }
 
     private val GL by lazy { mapOf(
+        "Styles" to "Estilos",
         "Change" to "Cambiar", "Light" to "Luz", "Cards" to "Tarxetas", "Close" to "Pechar", "System" to "Sistema", "Dashboard" to "Panel de control",
         "About" to "Sobre", "List" to "Lista", "Theme" to "Tema", "Look" to "Mira", "Appearance" to "Aparición", "Tools" to "Ferramentas",
         "Privacy and terms" to "Privacidade e condicións", "Dark" to "Escuro", "Benchmark failed:" to "Error de referencia:", "Clock lock" to "Bloqueo do reloxo",
@@ -7760,6 +7852,7 @@ object Tr {
     ) }
 
     private val LB by lazy { mapOf(
+        "Styles" to "Stäerkt",
         "Change" to "Ännereg", "Light" to "Léiwt", "Cards" to "Kàarten", "Close" to "Schlooss", "Dashboard" to "Pult", "About" to "Iwuerch", "List" to "Lëscht",
         "thread" to "Dréck", "Theme" to "Thème", "Appearance" to "Ausseen", "Privacy and terms" to "Privatsrécht a Konditiounen", "Dark" to "Dëscht",
         "Benchmark failed:" to "Benchmark gescheitert:", "Clock lock" to "Auer Spär", "Done moving" to "Beweegt fäerdeg", "GPU fan control" to "GPU Fan Kontroll",
@@ -7824,6 +7917,7 @@ object Tr {
     ) }
 
     private val FY by lazy { mapOf(
+        "Styles" to "Stilen",
         "Change" to "Wizje", "Light" to "Ljocht", "Cards" to "Kaarten", "Close" to "Slute", "System" to "Sistiem", "About" to "Oer", "List" to "Lêste",
         "Theme" to "Tema", "Look" to "Kikje", "Appearance" to "Uitje", "Tools" to "Gear", "Privacy and terms" to "Privacy en ferwurden", "Dark" to "Duster",
         "Benchmark failed:" to "Benchmark mislearre:", "Clock lock" to "Klok slot", "Done moving" to "Ferhúzje klear", "GPU fan control" to "GPU fan kontrôle",
@@ -7888,6 +7982,7 @@ object Tr {
     ) }
 
     private val YI by lazy { mapOf(
+        "Styles" to "סטייל",
         "Benchmark failed:" to "בענטשמאַרק דורכפאַל:", "Clock lock" to "זייגער שלאָס", "Done moving" to "געטאן מאָווינג", "GPU fan control" to "גפּו פאָכער קאָנטראָל",
         "NVIDIA GPU control" to "NVIDIA גפּו קאָנטראָל", "Not available" to "ניט בנימצא", "Per-game FPS (PresentMon)" to "פפּס פּער שפּיל (PresentMon)",
         "Per-game FPS stopped:" to "FPS פארשטאפט פּער שפּיל:", "Power plans" to "מאַכט פּלאַנז", "Stop session log" to "האַלטן סעסיע קלאָץ", "Supported" to "געשטיצט",
@@ -7952,6 +8047,7 @@ object Tr {
     ) }
 
     private val SD by lazy { mapOf(
+        "Styles" to "نمونن",
         "Close" to "بند ڪريو", "System" to "سرشتو", "Benchmark failed:" to "بينچ مارڪ ناڪام ٿيو:", "Clock lock" to "گھڙيءَ جو تالا", "Done moving" to "هليو ويو",
         "GPU fan control" to "GPU فين ڪنٽرول", "NVIDIA GPU control" to "NVIDIA GPU ڪنٽرول", "Not available" to "دستياب ناهي",
         "Per-game FPS (PresentMon)" to "في راند FPS (PresentMon)", "Per-game FPS stopped:" to "في راند FPS روڪيو:", "Power plans" to "پاور منصوبا",

@@ -42695,6 +42695,240 @@
    "added": "2026-12-20",
    "added_by": "redline-directions",
    "class": "machine"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for ku - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for ku - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "te",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for te - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "te",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for te - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ky",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for ky - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ky",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for ky - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tg",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for tg - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tg",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for tg - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for sn - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for sn - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ny",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for ny - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ny",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for ny - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for rw - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for rw - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for haw - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for haw - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for sm - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for sm - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for la - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for la - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for eo - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for eo - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for mt - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for mt - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "Styles",
+   "reason": "the translation endpoint answers unsupported_language for eu - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "Storage",
+   "reason": "the translation endpoint answers unsupported_language for eu - the model has no such language - and nobody here reads it, so it stays a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-styles",
+   "class": "unwritable"
   }
  ]
 }

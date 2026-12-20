@@ -29,7 +29,7 @@ CHUNK = 40
 
 
 def post(key, lang, strings):
-    body = json.dumps({"target_lang": lang, "strings": strings})
+    body = json.dumps({"source": "en", "target": lang, "strings": strings})
     p = subprocess.run(["curl", "-s", "-X", "POST", "-H", "x-aethon-key: " + key,
                         "-H", "content-type: application/json", "-d", body, ENDPOINT],
                        capture_output=True, text=True)

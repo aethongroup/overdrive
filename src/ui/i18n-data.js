@@ -316,9 +316,13 @@ window.I18N_DATA = {
   "dark": "ليلي",
   "light": "نهاري",
   "A stutter is a frame at least twice the median frame time. On pace means within 10% of it. Both cover the last minute of play and need PresentMon with a game running; without one they read n/a rather than a guess.": "التقطيع هو إطار خد ضعف الوقت المعتاد. «على الإيقاع» يعني في حدود ١٠٪ من المعتاد. الاتنين بيغطّوا آخر دقيقة واللعبة شغالة، وبيحتاجوا PresentMon مع لعبة شغالة؛ ومن غير لعبة بيقرأوا n/a بدل ما يخمّنوا.",
-  "fps": "fps"
+  "fps": "fps",
+  "Styles": "الأنماط",
+  "Storage": "التخزين"
  },
  "es": {
+  "Storage": "Almacenamiento",
+  "Styles": "Estilos",
   "Frame pacing": "Ritmo de fotogramas",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -634,6 +638,8 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "fr": {
+  "Storage": "stockage",
+  "Styles": "Les styles",
   "Frame pacing": "Cadence des images",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -949,6 +955,8 @@ window.I18N_DATA = {
   "Wall": "Mur"
  },
  "de": {
+  "Styles": "Stile",
+  "Storage": "Lagerung",
   "Frame pacing": "Framepacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -1264,6 +1272,8 @@ window.I18N_DATA = {
   "Wall": "Wand"
  },
  "pt": {
+  "Storage": "Armazenamento",
+  "Styles": "Estilos",
   "Frame pacing": "Cadência de quadros",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -1579,6 +1589,8 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "it": {
+  "Storage": "Archivio",
+  "Styles": "Stili",
   "Frame pacing": "Cadenza dei fotogrammi",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -1894,6 +1906,8 @@ window.I18N_DATA = {
   "Wall": "Parete"
  },
  "nl": {
+  "Storage": "opslag",
+  "Styles": "stijlen",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -2209,6 +2223,8 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "sv": {
+  "Storage": "Förvaring",
+  "Styles": "Stilarna",
   "Frame pacing": "Bildtakt",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -2524,6 +2540,8 @@ window.I18N_DATA = {
   "Wall": "Vägg"
  },
  "da": {
+  "Storage": "Opbevaring",
+  "Styles": "Stilarter",
   "Frame pacing": "Billedtakt",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -2839,6 +2857,8 @@ window.I18N_DATA = {
   "Wall": "Væg"
  },
  "no": {
+  "Storage": "Lagring",
+  "Styles": "Stiler",
   "Frame pacing": "Bildetakt",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -3154,6 +3174,8 @@ window.I18N_DATA = {
   "Wall": "Vegg"
  },
  "fi": {
+  "Storage": "Varastointi",
+  "Styles": "tyyliä",
   "Frame pacing": "Ruututahti",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -3469,6 +3491,8 @@ window.I18N_DATA = {
   "Wall": "Seinä"
  },
  "pl": {
+  "Storage": "magazynowania",
+  "Styles": "Stylizacja",
   "Frame pacing": "Rytm klatek",
   "1% low": "1% low",
   "0.1% low": "0,1% low",
@@ -3784,6 +3808,8 @@ window.I18N_DATA = {
   "Wall": "Ściana"
  },
  "cs": {
+  "Storage": "Skladování",
+  "Styles": "Stylové",
   "Frame pacing": "Tempo snímků",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -4099,6 +4125,8 @@ window.I18N_DATA = {
   "Wall": "Stěna"
  },
  "sk": {
+  "Storage": "skladovanie",
+  "Styles": "štýlov",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -4414,6 +4442,8 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "hu": {
+  "Storage": "tárolás",
+  "Styles": "Stílusok",
   "Frame pacing": "Képkockaütem",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -4729,6 +4759,8 @@ window.I18N_DATA = {
   "Wall": "Fal"
  },
  "ro": {
+  "Storage": "depozitare",
+  "Styles": "Stiluri",
   "Frame pacing": "Ritmul cadrelor",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -5044,6 +5076,8 @@ window.I18N_DATA = {
   "Wall": "Perete"
  },
  "bg": {
+  "Storage": "съхранение",
+  "Styles": "Стилът",
   "Frame pacing": "Темпо на кадрите",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -5359,6 +5393,8 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "el": {
+  "Storage": "Αποθήκευση",
+  "Styles": "Στυλ",
   "Frame pacing": "Ρυθμός καρέ",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -5674,6 +5710,8 @@ window.I18N_DATA = {
   "Wall": "Τοίχος"
  },
  "hr": {
+  "Storage": "skladištenje",
+  "Styles": "Stili",
   "Frame pacing": "Tempo kadrova",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -5989,6 +6027,8 @@ window.I18N_DATA = {
   "Wall": "Zid"
  },
  "sr": {
+  "Storage": "складиштење",
+  "Styles": "стиловима",
   "Frame pacing": "Темпо кадрова",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -6304,6 +6344,8 @@ window.I18N_DATA = {
   "Wall": "Зид"
  },
  "sl": {
+  "Storage": "skladiščenje",
+  "Styles": "stilov",
   "Frame pacing": "Ritem sličic",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -6619,6 +6661,8 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "uk": {
+  "Storage": "Склади",
+  "Styles": "Стилі",
   "Frame pacing": "Ритм кадрів",
   "1% low": "1% low",
   "0.1% low": "0,1% low",
@@ -6934,6 +6978,8 @@ window.I18N_DATA = {
   "Wall": "Стіна"
  },
  "ru": {
+  "Storage": "Хранение",
+  "Styles": "Стиль",
   "Frame pacing": "Ритм кадров",
   "1% low": "1% low",
   "0.1% low": "0,1% low",
@@ -7249,6 +7295,8 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "be": {
+  "Storage": "Складання",
+  "Styles": "Стылі",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -7472,6 +7520,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lt": {
+  "Storage": "Sandėliavimas",
+  "Styles": "Stilių",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -7787,6 +7837,8 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "lv": {
+  "Storage": "Uzglabāšana",
+  "Styles": "Stili",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -8102,6 +8154,8 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "et": {
+  "Storage": "ladustamine",
+  "Styles": "stiilid",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -8417,6 +8471,8 @@ window.I18N_DATA = {
   "Wall": "Sein"
  },
  "tr": {
+  "Storage": "depolama",
+  "Styles": "tarzı",
   "Frame pacing": "Kare temposu",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -8732,6 +8788,8 @@ window.I18N_DATA = {
   "Wall": "Duvar"
  },
  "az": {
+  "Storage": "Depozitlər",
+  "Styles": "Stili",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -9047,6 +9105,8 @@ window.I18N_DATA = {
   "Wall": "Divar"
  },
  "ka": {
+  "Storage": "შენახვა",
+  "Styles": "სტუდია",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -9270,6 +9330,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hy": {
+  "Storage": "Սարքավորումներ",
+  "Styles": "Տեսակներ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -9493,6 +9555,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "he": {
+  "Storage": "אחסון",
+  "Styles": "סגנונות",
   "Frame pacing": "קצב פריימים",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -9808,6 +9872,8 @@ window.I18N_DATA = {
   "Wall": "קיר"
  },
  "fa": {
+  "Storage": "ذخیره سازی",
+  "Styles": "سبک ها",
   "Frame pacing": "آهنگ فریم‌ها",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -10123,6 +10189,8 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ur": {
+  "Storage": "ذخیرہ",
+  "Styles": "سٹائل",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -10438,6 +10506,8 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ps": {
+  "Storage": "د ذخيرې",
+  "Styles": "د نمونوي",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -10874,6 +10944,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hi": {
+  "Storage": "भंडारण",
+  "Styles": "शैलियों",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -11092,6 +11164,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "bn": {
+  "Storage": "স্টোরেজ",
+  "Styles": "স্টাইল",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -11407,6 +11481,8 @@ window.I18N_DATA = {
   "Wall": "দেয়াল"
  },
  "pa": {
+  "Storage": "ਸਟੋਰੇਜ਼",
+  "Styles": "ਟੈਟੂ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -11722,6 +11798,8 @@ window.I18N_DATA = {
   "Wall": "ਕੰਧ"
  },
  "gu": {
+  "Storage": "સંગ્રહ",
+  "Styles": "સ્ટાન્ડર્ડ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -12037,6 +12115,8 @@ window.I18N_DATA = {
   "Wall": "દીવાલ"
  },
  "mr": {
+  "Storage": "भंडारण",
+  "Styles": "शैली",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -12352,6 +12432,8 @@ window.I18N_DATA = {
   "Wall": "भिंत"
  },
  "ta": {
+  "Storage": "சேமிப்பு",
+  "Styles": "ஆசைகள்",
   "Frame pacing": "சட்டகத் தாளம்",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -12982,6 +13064,8 @@ window.I18N_DATA = {
   "Wall": "గోడ"
  },
  "kn": {
+  "Storage": "ಅಧ್ಯಯನ",
+  "Styles": "ಸ್ಟ್ರೀಟ್",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -13297,6 +13381,8 @@ window.I18N_DATA = {
   "Wall": "ಗೋಡೆ"
  },
  "ml": {
+  "Storage": "സ്റ്റോറേജ്",
+  "Styles": "ശൈലികൾ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -13612,6 +13698,8 @@ window.I18N_DATA = {
   "Wall": "ചുവര്"
  },
  "si": {
+  "Storage": "ගබඩා",
+  "Styles": "ස්ටයිල්",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -13830,6 +13918,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ne": {
+  "Storage": "भंडारण",
+  "Styles": "स्टाइल",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -14145,6 +14235,8 @@ window.I18N_DATA = {
   "Wall": "भित्ता"
  },
  "zh-CN": {
+  "Storage": "存储",
+  "Styles": "风格",
   "Frame pacing": "帧节奏",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -14460,6 +14552,8 @@ window.I18N_DATA = {
   "Wall": "墙"
  },
  "zh-TW": {
+  "Storage": "存储",
+  "Styles": "风格",
   "Frame pacing": "影格節奏",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -14775,6 +14869,8 @@ window.I18N_DATA = {
   "Wall": "牆"
  },
  "ja": {
+  "Storage": "倉庫",
+  "Styles": "スタイル",
   "Frame pacing": "フレームペーシング",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -15090,6 +15186,8 @@ window.I18N_DATA = {
   "Wall": "ウォール"
  },
  "ko": {
+  "Storage": "저장소",
+  "Styles": "스타일",
   "Frame pacing": "프레임 페이싱",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -15306,6 +15404,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "폴더를 만들 수 없습니다: %s"
  },
  "th": {
+  "Storage": "การจัดเก็บ",
+  "Styles": "สไตล์",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -15621,6 +15721,8 @@ window.I18N_DATA = {
   "Wall": "ผนัง"
  },
  "vi": {
+  "Storage": "Lưu trữ",
+  "Styles": "phong cách",
   "Frame pacing": "Nhịp khung hình",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -15936,6 +16038,8 @@ window.I18N_DATA = {
   "Wall": "Tường"
  },
  "id": {
+  "Storage": "Penyimpanan",
+  "Styles": "Gaya",
   "Frame pacing": "Irama bingkai",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -16251,6 +16355,8 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "ms": {
+  "Storage": "Penyimpanan",
+  "Styles": "gaya",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -16566,6 +16672,8 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "tl": {
+  "Storage": "ang storage",
+  "Styles": "ang style",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -16879,6 +16987,8 @@ window.I18N_DATA = {
   "Wall": "Pader"
  },
  "my": {
+  "Storage": "အိမ်",
+  "Styles": "နေအိမ်",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -17102,6 +17212,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "km": {
+  "Storage": "ការផ្ទុក",
+  "Styles": "ប្រភេទ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -17320,6 +17432,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lo": {
+  "Storage": "ລະຫັດ QR",
+  "Styles": "ປະເພດ",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -17538,6 +17652,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mn": {
+  "Storage": "Үйлчилгээ",
+  "Styles": "Зөвлөгөө",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -17756,6 +17872,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "kk": {
+  "Storage": "Сормаж",
+  "Styles": "Стильдер",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -17974,6 +18092,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "uz": {
+  "Storage": "Depozit",
+  "Styles": "Stilizlar",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -18730,6 +18850,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "sw": {
+  "Storage": "Uhifadhi wa",
+  "Styles": "mtindo wa",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -19045,6 +19167,8 @@ window.I18N_DATA = {
   "Wall": "Ukuta"
  },
  "am": {
+  "Storage": "ማከማቻ",
+  "Styles": "ስሜቶች",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -19263,6 +19387,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ha": {
+  "Storage": "Shiga",
+  "Styles": "Wasanni",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -19486,6 +19612,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "yo": {
+  "Storage": "Iṣakoso",
+  "Styles": "awọn ọja",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -19709,6 +19837,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ig": {
+  "Storage": "Nchekwa",
+  "Styles": "Ngwa",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -19927,6 +20057,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "zu": {
+  "Storage": "isitoreji",
+  "Styles": "Ukuhlobisa",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -20150,6 +20282,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "xh": {
+  "Storage": "Ukupakisha",
+  "Styles": "Ukucinga",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -20367,6 +20501,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "af": {
+  "Styles": "Style",
+  "Storage": "Die opslag",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -20682,6 +20818,8 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "so": {
+  "Storage": "Shuruudaha",
+  "Styles": "Haku",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -21112,6 +21250,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mg": {
+  "Storage": "Ny fitehirizana",
+  "Styles": "Ny fomba",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -21768,6 +21908,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ht": {
+  "Styles": "Stil",
+  "Storage": "Depo",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -22083,6 +22225,8 @@ window.I18N_DATA = {
   "Wall": "Mi"
  },
  "ceb": {
+  "Storage": "Ang tanang",
+  "Styles": "Ang Styles",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -23374,6 +23518,8 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "is": {
+  "Storage": "Geymsla",
+  "Styles": "Stíll",
   "Frame pacing": "Rammatakt",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -23689,6 +23835,8 @@ window.I18N_DATA = {
   "Wall": "Veggur"
  },
  "ga": {
+  "Storage": "Tá tús",
+  "Styles": "Tá tús",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -24003,6 +24151,8 @@ window.I18N_DATA = {
   "Wall": "Balla"
  },
  "cy": {
+  "Storage": "Ymchwiliad",
+  "Styles": "Ymchwiliad",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -24633,6 +24783,8 @@ window.I18N_DATA = {
   "Wall": "Ħajt"
  },
  "sq": {
+  "Storage": "Depozitave",
+  "Styles": "Stili",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -24948,6 +25100,8 @@ window.I18N_DATA = {
   "Wall": "Muri"
  },
  "mk": {
+  "Storage": "Складирање",
+  "Styles": "Стилот",
   "Frame pacing": "Темпо на кадри",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -25263,6 +25417,8 @@ window.I18N_DATA = {
   "Wall": "Ѕид"
  },
  "bs": {
+  "Storage": "skladištenje",
+  "Styles": "Stilovi",
   "Frame pacing": "Tempo kadrova",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -25578,6 +25734,8 @@ window.I18N_DATA = {
   "Wall": "Zid"
  },
  "ca": {
+  "Storage": "Emmagatzematge",
+  "Styles": "Estils",
   "Frame pacing": "Ritme de fotogrames",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -26208,6 +26366,8 @@ window.I18N_DATA = {
   "Wall": "Horma"
  },
  "gl": {
+  "Storage": "almacenamento",
+  "Styles": "Estilos",
   "Frame pacing": "Ritmo de fotogramas",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -26523,6 +26683,8 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "lb": {
+  "Storage": "Lagerung",
+  "Styles": "Stäerkt",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -26837,6 +26999,8 @@ window.I18N_DATA = {
   "Wall": "Mauer"
  },
  "fy": {
+  "Styles": "Stilen",
+  "Storage": "Opslag",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -27152,6 +27316,8 @@ window.I18N_DATA = {
   "Wall": "Muorre"
  },
  "yi": {
+  "Storage": "געגנט",
+  "Styles": "סטייל",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
@@ -27370,6 +27536,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "sd": {
+  "Storage": "ذخيرت",
+  "Styles": "نمونن",
   "Frame pacing": "Frame pacing",
   "1% low": "1% low",
   "0.1% low": "0.1% low",
