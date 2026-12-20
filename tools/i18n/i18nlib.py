@@ -24,7 +24,10 @@ BRANDS = ["REDLINE", "NVIDIA", "AppImage", "PresentMon", "SmartScreen",
           "CORTEX", "PRISM", "EON", "ORION", "SENTRIX", "LUCID", "FORGE", "DATUM", "IDENT",
           # platform and vendor names a German, Arabic or Japanese sentence keeps as they are
           "Android", "Linux", "Windows", "macOS", "Debian", "Ubuntu", "Fedora", "Intel", "AMD",
-          "Apple silicon", "Apple Silicon", "Ethernet"]
+          "Apple silicon", "Apple Silicon", "Ethernet",
+          # the display servers and the driver surfaces REDLINE names in its own text. A pack that translated X11
+          # or Wayland would be naming something else, and the capability table is the only place they appear.
+          "X11", "Wayland"]
 
 # Technical words that are the same word in every language we ship. Stripped whole-word only: a
 # substring strip would turn "ALARM" into a gap the gate can no longer see, and a hidden gap is

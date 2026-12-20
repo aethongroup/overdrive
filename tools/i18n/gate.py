@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18nlib
 
 EXCEPTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exceptions.json")
+IDENTICAL_ALLOWED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "identical-allowed.json")
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "baseline.json")
 
 
@@ -45,6 +46,42 @@ def english_sources():
         "desktop": {"keys": i18nlib.desktop_universe(desk), "tables": desk},
         "android": {"keys": i18nlib.android_universe(andr), "tables": {tag.get(n, n): andr[n] for n in andr}},
     }
+
+
+def identical_list():
+    """The declared list that replaced the ceilings: what may be identical to the English, and what never may."""
+    try:
+        return json.load(open(IDENTICAL_ALLOWED, encoding="utf-8"))
+    except Exception:
+        return {"allowed_always": {"proper_nouns": [], "units_and_tokens": []}, "allowed_per_locale": {"entries": []}}
+
+
+def identical_verdict(surface, lang, key, allowed=None):
+    """None when this identical cell is allowed, otherwise the message that says which rule it hit.
+
+    A pure function so both directions are proved by test/i18n-identical-rule.py without running the whole gate.
+    The order matters: never_allowed is checked first, so no declaration can launder a sentence.
+    """
+    allowed = allowed or identical_list()
+    always = allowed.get("allowed_always") or {}
+    words = set(always.get("proper_nouns") or []) | set(always.get("units_and_tokens") or [])
+    # A fixed bilingual label (the language picker's tooltip) and a bare number with its unit ("30 fps") are not
+    # sentences, so they are settled before the sentence test rather than being caught by it.
+    if key in i18nlib.EXEMPT:
+        return None
+    if re.match(r"^\d+\s?(fps|ms|W|MHz|GHz|GB|MB|KB|TB|%)$", key):
+        return None
+    # A sentence or a format string is a miss in every language, whatever anybody declares.
+    if (" " in key and len(key) > 12) or "%s" in key:
+        return (f"{surface}: {lang} carries {key[:70]!r} identical to English, which is a sentence or a format "
+                f"string and never allowed")
+    if key in words:
+        return None
+    for e in (allowed.get("allowed_per_locale") or {}).get("entries") or []:
+        if e.get("key") == key and e.get("locale") in (lang, "*") and str(e.get("reason") or "").strip():
+            return None
+    return (f"{surface}: {lang} carries {key[:70]!r} identical to English, and that string is not on the "
+            f"declared list (proper noun, unit, token, or a per-locale loanword with a reason)")
 
 
 def kotlin_shape_gaps(path=None):
@@ -82,6 +119,7 @@ def main():
     args = ap.parse_args()
 
     exc = load_json(EXCEPTIONS, {"exceptions": []})["exceptions"]
+    allowed = identical_list()
     base = load_json(BASELINE, {"identical": {}, "languages": {}})
     src = english_sources()
 
@@ -125,6 +163,17 @@ def main():
                     if e:
                         used.add(id(e))
                         continue
+                    # THE RULE, NOT A CEILING (2026-12-20). A cell may be identical to the English only when the
+                    # string is a brand, a unit or a file extension that must not be translated - the list
+                    # i18nlib.invariant() decides from (BRANDS, TECH, EXEMPT). Every other cell identical to the
+                    # English is untranslated text sitting in a translation's place, and it fails here however many
+                    # of them there were last month. The count ceilings were removed with this: a ceiling raised to
+                    # whatever the product happens to produce is not a gate, and the desktop surface proved it -
+                    # its per-locale ceilings of 0 to 4 were recorded while nothing measured it at all.
+                    verdict = identical_verdict(surface, lang, key, allowed)
+                    if verdict:
+                        failures.append(verdict)
+                        continue
                     ident += 1
             identical[f"{surface}:{lang}"] = ident
 
@@ -159,12 +208,9 @@ def main():
         json.dump(base, open(BASELINE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         open(BASELINE, "a", encoding="utf-8").write("\n")
         print(f"baseline tightened: identical total now {total_ident}")
+    # The identical-to-English count is reported, never compared to a ceiling. The rule above is the gate; a number
+    # that may only fall still lets a wrong cell through the day it is recorded, and it hid a whole surface for weeks.
     grew = []
-    for k, ceiling in base.get("identical", {}).items():
-        if identical.get(k, 0) > ceiling:
-            grew.append(f"{k}: {identical[k]} identical to English, ceiling was {ceiling}")
-    if total_ident > base.get("identical_total", total_ident):
-        grew.append(f"identical total {total_ident} is above the recorded ceiling {base['identical_total']}")
 
     # An exception is a dated promise that a gap is deliberate. Two ways it stops being true: it no longer covers
     # a gap (the string was translated, or the key was removed), or it was written without the date and the reason
@@ -208,7 +254,7 @@ def main():
               "English for them. Turn the switch off in tools/i18n/fallback.json to make the build refuse again.")
         return 0
     if failures or grew:
-        print(f"\nFAILED: {len(failures)} missing string(s), {len(grew)} growth(s) against the baseline")
+        print(f"\nFAILED: {len(failures)} string(s)")
         for f in failures[:40]:
             print("  ", f)
         if len(failures) > 40:

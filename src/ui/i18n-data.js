@@ -629,7 +629,9 @@ window.I18N_DATA = {
   "no cap set": "sin límite fijado",
   "no game running": "ningún juego en marcha",
   "not confirmed": "sin confirmar",
-  "preset": "preajuste"
+  "preset": "preajuste",
+  "Timeline": "Línea de tiempo",
+  "Wall": "Muro"
  },
  "fr": {
   "Frame pacing": "Cadence des images",
@@ -942,7 +944,9 @@ window.I18N_DATA = {
   "no cap set": "aucun plafond défini",
   "no game running": "aucun jeu en cours",
   "not confirmed": "non confirmé",
-  "preset": "préréglage"
+  "preset": "préréglage",
+  "Timeline": "Chronologie",
+  "Wall": "Mur"
  },
  "de": {
   "Frame pacing": "Framepacing",
@@ -1570,7 +1574,9 @@ window.I18N_DATA = {
   "no cap set": "sem limite definido",
   "no game running": "nenhum jogo a correr",
   "not confirmed": "não confirmado",
-  "preset": "predefinição"
+  "preset": "predefinição",
+  "Timeline": "Linha do tempo",
+  "Wall": "Parede"
  },
  "it": {
   "Frame pacing": "Cadenza dei fotogrammi",
@@ -1883,7 +1889,9 @@ window.I18N_DATA = {
   "no cap set": "nessun limite impostato",
   "no game running": "nessun gioco in esecuzione",
   "not confirmed": "non confermato",
-  "preset": "preimpostazione"
+  "preset": "preimpostazione",
+  "Timeline": "Cronologia",
+  "Wall": "Parete"
  },
  "nl": {
   "Frame pacing": "Frame pacing",
@@ -2196,7 +2204,9 @@ window.I18N_DATA = {
   "no cap set": "geen limiet ingesteld",
   "no game running": "geen spel actief",
   "not confirmed": "niet bevestigd",
-  "preset": "voorinstelling"
+  "preset": "voorinstelling",
+  "Timeline": "Tijdlijn",
+  "Wall": "Muur"
  },
  "sv": {
   "Frame pacing": "Bildtakt",
@@ -2509,7 +2519,9 @@ window.I18N_DATA = {
   "no cap set": "ingen gräns satt",
   "no game running": "inget spel igång",
   "not confirmed": "inte bekräftat",
-  "preset": "förval"
+  "preset": "förval",
+  "Timeline": "Tidslinje",
+  "Wall": "Vägg"
  },
  "da": {
   "Frame pacing": "Billedtakt",
@@ -2822,7 +2834,9 @@ window.I18N_DATA = {
   "no cap set": "ingen grænse sat",
   "no game running": "intet spil i gang",
   "not confirmed": "ikke bekræftet",
-  "preset": "forudindstilling"
+  "preset": "forudindstilling",
+  "Timeline": "Tidslinje",
+  "Wall": "Væg"
  },
  "no": {
   "Frame pacing": "Bildetakt",
@@ -4080,7 +4094,9 @@ window.I18N_DATA = {
   "no cap set": "limit není nastaven",
   "no game running": "neběží žádná hra",
   "not confirmed": "nepotvrzeno",
-  "preset": "předvolba"
+  "preset": "předvolba",
+  "Timeline": "Časová osa",
+  "Wall": "Stěna"
  },
  "sk": {
   "Frame pacing": "Frame pacing",
@@ -4708,7 +4724,9 @@ window.I18N_DATA = {
   "no cap set": "nincs beállított korlát",
   "no game running": "nem fut játék",
   "not confirmed": "nincs megerősítve",
-  "preset": "előbeállítás"
+  "preset": "előbeállítás",
+  "Timeline": "Idővonal",
+  "Wall": "Fal"
  },
  "ro": {
   "Frame pacing": "Ritmul cadrelor",
@@ -5021,7 +5039,9 @@ window.I18N_DATA = {
   "no cap set": "nicio limită setată",
   "no game running": "niciun joc pornit",
   "not confirmed": "neconfirmat",
-  "preset": "presetare"
+  "preset": "presetare",
+  "Timeline": "Cronologie",
+  "Wall": "Perete"
  },
  "bg": {
   "Frame pacing": "Темпо на кадрите",
@@ -5334,7 +5354,9 @@ window.I18N_DATA = {
   "no cap set": "няма зададено ограничение",
   "no game running": "няма работеща игра",
   "not confirmed": "непотвърдено",
-  "preset": "предустановка"
+  "preset": "предустановка",
+  "Timeline": "Времева линия",
+  "Wall": "Стена"
  },
  "el": {
   "Frame pacing": "Ρυθμός καρέ",
@@ -6907,7 +6929,9 @@ window.I18N_DATA = {
   "no cap set": "обмеження не задано",
   "no game running": "гра не запущена",
   "not confirmed": "не підтверджено",
-  "preset": "передустановка"
+  "preset": "передустановка",
+  "Timeline": "Часова шкала",
+  "Wall": "Стіна"
  },
  "ru": {
   "Frame pacing": "Ритм кадров",
@@ -8703,7 +8727,9 @@ window.I18N_DATA = {
   "no cap set": "sınır ayarlanmadı",
   "no game running": "çalışan oyun yok",
   "not confirmed": "doğrulanmadı",
-  "preset": "ön ayar"
+  "preset": "ön ayar",
+  "Timeline": "Zaman çizelgesi",
+  "Wall": "Duvar"
  },
  "az": {
   "Frame pacing": "Frame pacing",
@@ -9777,7 +9803,9 @@ window.I18N_DATA = {
   "no cap set": "לא הוגדרה מגבלה",
   "no game running": "אין משחק פועל",
   "not confirmed": "לא אומת",
-  "preset": "הגדרה מראש"
+  "preset": "הגדרה מראש",
+  "Timeline": "ציר זמן",
+  "Wall": "קיר"
  },
  "fa": {
   "Frame pacing": "آهنگ فریم‌ها",
@@ -11374,7 +11402,9 @@ window.I18N_DATA = {
   "no cap set": "কোনো সীমা সেট করা নেই",
   "no game running": "কোনো গেম চলছে না",
   "not confirmed": "নিশ্চিত নয়",
-  "preset": "প্রিসেট"
+  "preset": "প্রিসেট",
+  "Timeline": "টাইমলাইন",
+  "Wall": "দেয়াল"
  },
  "pa": {
   "Frame pacing": "Frame pacing",
@@ -13262,7 +13292,9 @@ window.I18N_DATA = {
   "no cap set": "ಯಾವ ಮಿತಿಯೂ ಸೆಟ್ ಆಗಿಲ್ಲ",
   "no game running": "ಯಾವ ಗೇಮ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ",
   "not confirmed": "ದೃಢಪಟ್ಟಿಲ್ಲ",
-  "preset": "ಪೂರ್ವನಿಗದಿ"
+  "preset": "ಪೂರ್ವನಿಗದಿ",
+  "Timeline": "ಟೈಮ್‌ಲೈನ್",
+  "Wall": "ಗೋಡೆ"
  },
  "ml": {
   "Frame pacing": "Frame pacing",
@@ -14423,7 +14455,9 @@ window.I18N_DATA = {
   "no cap set": "未设置上限",
   "no game running": "没有正在运行的游戏",
   "not confirmed": "未确认",
-  "preset": "预设"
+  "preset": "预设",
+  "Timeline": "时间线",
+  "Wall": "墙"
  },
  "zh-TW": {
   "Frame pacing": "影格節奏",
@@ -14736,7 +14770,9 @@ window.I18N_DATA = {
   "no cap set": "未設定上限",
   "no game running": "沒有正在執行的遊戲",
   "not confirmed": "未確認",
-  "preset": "預設"
+  "preset": "預設",
+  "Timeline": "時間軸",
+  "Wall": "牆"
  },
  "ja": {
   "Frame pacing": "フレームペーシング",
@@ -15895,7 +15931,9 @@ window.I18N_DATA = {
   "no cap set": "chưa đặt giới hạn",
   "no game running": "không có trò chơi nào đang chạy",
   "not confirmed": "chưa xác nhận",
-  "preset": "cấu hình sẵn"
+  "preset": "cấu hình sẵn",
+  "Timeline": "Dòng thời gian",
+  "Wall": "Tường"
  },
  "id": {
   "Frame pacing": "Irama bingkai",
@@ -16208,7 +16246,9 @@ window.I18N_DATA = {
   "no cap set": "batas belum diatur",
   "no game running": "tidak ada game berjalan",
   "not confirmed": "belum dikonfirmasi",
-  "preset": "preset"
+  "preset": "preset",
+  "Timeline": "Garis waktu",
+  "Wall": "Dinding"
  },
  "ms": {
   "Frame pacing": "Frame pacing",
@@ -16521,7 +16561,9 @@ window.I18N_DATA = {
   "no cap set": "had belum ditetapkan",
   "no game running": "tiada permainan berjalan",
   "not confirmed": "belum disahkan",
-  "preset": "pratetap"
+  "preset": "pratetap",
+  "Timeline": "Garis masa",
+  "Wall": "Dinding"
  },
  "tl": {
   "Frame pacing": "Frame pacing",
@@ -18998,7 +19040,9 @@ window.I18N_DATA = {
   "no cap set": "hakuna kikomo kilichowekwa",
   "no game running": "hakuna mchezo unaoendesha",
   "not confirmed": "haijathibitishwa",
-  "preset": "preset"
+  "preset": "preset",
+  "Timeline": "Mstari wa muda",
+  "Wall": "Ukuta"
  },
  "am": {
   "Frame pacing": "Frame pacing",
@@ -23325,7 +23369,9 @@ window.I18N_DATA = {
   "no cap set": "neniu limo agordita",
   "no game running": "neniu ludo ruliĝas",
   "not confirmed": "ne konfirmita",
-  "preset": "antaŭagordo"
+  "preset": "antaŭagordo",
+  "Timeline": "Templinio",
+  "Wall": "Muro"
  },
  "is": {
   "Frame pacing": "Rammatakt",
@@ -23638,7 +23684,9 @@ window.I18N_DATA = {
   "no cap set": "engin takmörkun sett",
   "no game running": "enginn leikur í gangi",
   "not confirmed": "ekki staðfest",
-  "preset": "forstilling"
+  "preset": "forstilling",
+  "Timeline": "Tímalína",
+  "Wall": "Veggur"
  },
  "ga": {
   "Frame pacing": "Frame pacing",
@@ -25840,7 +25888,9 @@ window.I18N_DATA = {
   "no cap set": "sense límit definit",
   "no game running": "cap joc en marxa",
   "not confirmed": "sense confirmar",
-  "preset": "preajust"
+  "preset": "preajust",
+  "Timeline": "Línia temporal",
+  "Wall": "Paret"
  },
  "eu": {
   "Frame pacing": "Fotograma-erritmoa",
@@ -26468,7 +26518,9 @@ window.I18N_DATA = {
   "no cap set": "sen límite definido",
   "no game running": "ningún xogo en marcha",
   "not confirmed": "sen confirmar",
-  "preset": "preaxuste"
+  "preset": "preaxuste",
+  "Timeline": "Liña temporal",
+  "Wall": "Parede"
  },
  "lb": {
   "Frame pacing": "Frame pacing",

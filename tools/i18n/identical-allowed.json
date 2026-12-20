@@ -1,0 +1,63 @@
+{
+ "note": "The declared list that replaced the identical-to-English ceilings on 2026-12-20. A cell whose value equals the English passes only when its key is in allowed_always, or when (locale,key) is declared in allowed_per_locale with a reason. A never_allowed cell fails whatever is declared: an identical cell containing a space and longer than 12 characters, or containing %s, is a sentence or a format string, and a sentence that reads as English is a miss in every language. Source: the 97 packs in shipped 0.8.52 plus the fills of 2026-12-19/20; 4,703 identical cells, 123 distinct values, 999 allowed by tier 1, 2,393 prose cells in 47 values. Extended the same day with the download page's file extensions and platform names, after the measured queue showed them refused.",
+ "rule": "A cell whose value equals the English passes only when its key is in allowed_always, or when (locale,key) is declared in allowed_per_locale with a reason. Every other identical cell fails, and the failure names the locale, the key and the rule it hit.",
+ "allowed_always": {
+  "proper_nouns": [
+   "REDLINE",
+   "NVIDIA",
+   "PresentMon",
+   "Windows",
+   "Android",
+   "X11",
+   "Wayland",
+   "Linux",
+   "DATUM",
+   "AppImage",
+   "macOS",
+   "Wi-Fi",
+   "Ethernet"
+  ],
+  "units_and_tokens": [
+   "FPS",
+   "fps",
+   "1% low",
+   "0.1% low",
+   "CPU",
+   "GPU",
+   "RAM",
+   "VRAM",
+   "MHz",
+   "GHz",
+   "ms",
+   "W",
+   "°C",
+   "%",
+   "n/a",
+   "h",
+   "m",
+   "s",
+   "thread",
+   "threads",
+   ".exe",
+   "CSV",
+   ".apk",
+   ".dmg",
+   ".deb",
+   "Language / اللغة"
+  ],
+  "reason": "A product name is not translated, and a unit or a device token that a language writes the same way is that language being correct, not the pack being unfinished. These are the only values allowed to be identical in every locale. Added on 2026-12-20 from the measured queue: the file extensions the download page offers (.apk .dmg .deb, beside .exe), the platform names macOS, AppImage, Wi-Fi and Ethernet, and the language picker's bilingual label - none of them has a translation, and none contains a space, so never_allowed still refuses every sentence."
+ },
+ "allowed_per_locale": {
+  "shape": {
+   "locale": "the locale code",
+   "key": "the English string",
+   "reason": "why this language's own ordinary term for the thing is the English one"
+  },
+  "entries": [],
+  "candidates": "Short technical labels a language may keep in English: Benchmark, Monitor, Fan, Capture, Screenshot, Cap, Set, log, Overlay preset, Frame limiter, Stutters, On pace, Avg, max MHz. Each has to be declared per locale by a reader or by this lane with a reason; none of them is allowed by default."
+ },
+ "never_allowed": {
+  "test": "identical AND (contains a space with length over 12, or contains %s, or is a sentence with a verb)",
+  "reason": "A sentence that reads as English is a miss in every language. Declaring one would be the ceiling trick with extra steps."
+ }
+}
