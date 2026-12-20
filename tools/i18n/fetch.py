@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18nlib  # noqa: E402
 
-ENDPOINT = "https://aethon-translate.aethongroup.workers.dev/"
+ENDPOINT = "https://datum-tr.aethongroup.workers.dev/translate"
 CHUNK = 40
 
 

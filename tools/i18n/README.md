@@ -41,14 +41,18 @@ Refusals, each with a test: Arabic (hand-written, never machine output), empty, 
 
 `regen.py --request` writes one file per chunk of 40; the endpoint takes those chunks as they are, one request each.
 
-- `POST https://aethon-translate.aethongroup.workers.dev/`, JSON only. Any other method is 405, and every path answers
-  the same way, so the root is the endpoint.
+- `POST https://datum-tr.aethongroup.workers.dev/translate`, JSON only.
 - Header `x-aethon-key: <shared key>`. The key is the vault item "aethon-translate shared key": its username field is the
   header name, its password field is the key. Read it with `vault write-file` and never print it. Without the header the
   worker answers 403; with it and a wrong body, 400 with the missing field named.
-- Body `{"target_lang": "de", "strings": ["...", "..."]}`, at most 40 strings.
-- The answer names the model and gives one entry per string: `target`, `lang_guess`, and `rejected` with a reason. A
-  mixed answer is HTTP 207, not 200, so a client that only accepts 200 throws away every successful translation in it.
+- A `User-Agent` header is required as well: the host refuses a request that arrives without one (403), which is what a
+  bare `urllib` sends.
+- Body `{"source": "en", "target": "de", "strings": ["...", "..."]}`, at most 40 strings. The two language fields are
+  `source` and `target`; `target_lang` is not read and answers 400 `missing_language`. The answer names the model and
+  gives one entry per string: `out`, and nothing else. A mixed answer is HTTP 207, not 200, so a client that only accepts
+  200 throws away every successful translation in it.
+- The host this file named until 2026-12-20, aethon-translate.aethongroup.workers.dev, is not a Worker of ours and never
+  was: it answers 404 with Cloudflare error 1042 for every request, which is exactly what an unused name answers.
 
 The worker runs its own script and language gate. It refuses rather than guessing, which is why a run of 314 German
 strings came back with 280 translated and 34 refused: almost all single words or very short technical strings (`CPU`,
