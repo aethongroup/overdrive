@@ -1,4 +1,4 @@
-## 0.8.54 - the styles screen
+## 0.8.55 - the styles screen
 
 - **Styles is its own screen.** One switch at the top for night and day, then the look tiles with their live
   previews, the one-click presets, and every style with the filter. Night and day are two real themes, not a light
@@ -8,6 +8,11 @@
   on disk, measured rather than estimated.
 - **The monitor is the same one as 0.8.53.** A rebuilt monitor was prepared and not adopted.
 - **The tab row takes its own line** from 1040px down, so no tab hides under the language picker in a narrow window.
+- **Every language carries the two new words.** Styles and Storage are translated in all 96 machine locales, Arabic is written by hand, and the thirteen languages the
+  translation model has no voice for are recorded as named gaps rather than guessed.
+
+0.8.54 was published and is replaced by this: its Android file was built from the commit before the language fill, and a published asset is never overwritten under the
+same name.
 
 ## 0.8.53 - the ten directions, in the program
 
