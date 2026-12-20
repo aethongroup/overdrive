@@ -1,3 +1,16 @@
+## 0.8.57 - the monitor remembers
+
+- **Timeline.** The Monitor screen now carries the last eight recorded runs, the selected run as a frame-time heat
+  ribbon with event pins, and what changed against an earlier run - average, 1% low, stutters and the two maximum
+  temperatures, with the direction that is better.
+- **Read at the resolution it was recorded.** The log holds one row per second, so the ribbon is one cell per second,
+  or a stated bucket when a run is long enough that a second would be narrower than a pixel. A gap in the log is drawn
+  as a gap, never as a good frame.
+- **Event pins** come from a sidecar written beside the log when an alert fires or a profile is applied. A run
+  recorded before this version says it carries no pins instead of showing an empty row.
+- **Recording is still a decision.** With logging off the screen says nothing has been recorded and offers the start
+  button; nothing is written to disk on its own.
+
 ## 0.8.56 - the styles screen
 
 - **Styles is its own screen.** One switch at the top for night and day, then the look tiles with their live

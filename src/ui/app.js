@@ -469,7 +469,10 @@ function tlDrawRuns() {
   if (!tl.runs.length) {
     const p = document.createElement('div');
     p.className = 'tlempty';
-    p.textContent = 'Nothing recorded yet. Session logging is off, so no run has been written.';
+    // One short line, then the button: a longer explanation here would be a sentence the machine translators
+    // cannot write without inventing something ("Logging is off." came back as "Golden Week ended." in Japanese),
+    // and a wrong line is worse than no line when the button already says what to do.
+    p.textContent = 'Nothing recorded yet.';
     const b = document.createElement('button');
     b.className = 'act'; b.textContent = 'Start recording';
     b.onclick = async () => { const r = await od.logStart(); tlSay(r && r.on ? '' : 'Recording did not start.'); setTimeout(tlLoad, 800); };

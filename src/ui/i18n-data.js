@@ -320,9 +320,11 @@ window.I18N_DATA = {
   "Styles": "الأنماط",
   "Storage": "التخزين",
   "What changed": "ما تغيّر",
-  "Nothing recorded yet. Session logging is off, so no run has been written.": "لم يُسجَّل شيء بعد. تسجيل الجلسات متوقف، لذا لم تُكتب أي جلسة."
+  "Nothing recorded yet.": "لم يُسجَّل شيء بعد."
  },
  "es": {
+ "What changed": "Lo que cambió",
+ "Nothing recorded yet.": "Aún no se ha registrado nada.",
   "Storage": "Almacenamiento",
   "Styles": "Estilos",
   "Frame pacing": "Ritmo de fotogramas",
@@ -640,6 +642,8 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "fr": {
+ "What changed": "Ce qui a changé",
+ "Nothing recorded yet.": "Rien encore enregistré.",
   "Storage": "stockage",
   "Styles": "Les styles",
   "Frame pacing": "Cadence des images",
@@ -957,6 +961,8 @@ window.I18N_DATA = {
   "Wall": "Mur"
  },
  "de": {
+ "What changed": "Was sich verändert",
+ "Nothing recorded yet.": "Noch nichts aufgezeichnet.",
   "Styles": "Stile",
   "Storage": "Lagerung",
   "Frame pacing": "Framepacing",
@@ -1274,6 +1280,8 @@ window.I18N_DATA = {
   "Wall": "Wand"
  },
  "pt": {
+ "What changed": "O que mudou",
+ "Nothing recorded yet.": "Ainda nada registrado.",
   "Storage": "Armazenamento",
   "Styles": "Estilos",
   "Frame pacing": "Cadência de quadros",
@@ -1591,6 +1599,8 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "it": {
+ "What changed": "Cosa cambia",
+ "Nothing recorded yet.": "Niente ancora registrato.",
   "Storage": "Archivio",
   "Styles": "Stili",
   "Frame pacing": "Cadenza dei fotogrammi",
@@ -1908,6 +1918,8 @@ window.I18N_DATA = {
   "Wall": "Parete"
  },
  "nl": {
+ "What changed": "Wat veranderde",
+ "Nothing recorded yet.": "Nog niets geregistreerd.",
   "Storage": "opslag",
   "Styles": "stijlen",
   "Frame pacing": "Frame pacing",
@@ -2225,6 +2237,8 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "sv": {
+ "What changed": "Vad förändrades",
+ "Nothing recorded yet.": "Inget registrerat än.",
   "Storage": "Förvaring",
   "Styles": "Stilarna",
   "Frame pacing": "Bildtakt",
@@ -2542,6 +2556,8 @@ window.I18N_DATA = {
   "Wall": "Vägg"
  },
  "da": {
+ "What changed": "Hvad ændrede sig",
+ "Nothing recorded yet.": "Intet er registreret endnu.",
   "Storage": "Opbevaring",
   "Styles": "Stilarter",
   "Frame pacing": "Billedtakt",
@@ -2859,6 +2875,8 @@ window.I18N_DATA = {
   "Wall": "Væg"
  },
  "no": {
+ "What changed": "Hva endret seg",
+ "Nothing recorded yet.": "Ingenting er registrert ennå.",
   "Storage": "Lagring",
   "Styles": "Stiler",
   "Frame pacing": "Bildetakt",
@@ -3176,6 +3194,8 @@ window.I18N_DATA = {
   "Wall": "Vegg"
  },
  "fi": {
+ "What changed": "Mikä muuttui",
+ "Nothing recorded yet.": "Mikään ei ole vielä tallennettu.",
   "Storage": "Varastointi",
   "Styles": "tyyliä",
   "Frame pacing": "Ruututahti",
@@ -3493,6 +3513,8 @@ window.I18N_DATA = {
   "Wall": "Seinä"
  },
  "pl": {
+ "What changed": "Co się zmieniło",
+ "Nothing recorded yet.": "Nic jeszcze nie zarejestrowano.",
   "Storage": "magazynowania",
   "Styles": "Stylizacja",
   "Frame pacing": "Rytm klatek",
@@ -3810,6 +3832,8 @@ window.I18N_DATA = {
   "Wall": "Ściana"
  },
  "cs": {
+ "What changed": "Co se změnilo",
+ "Nothing recorded yet.": "Zatím nebylo nic zaznamenáno.",
   "Storage": "Skladování",
   "Styles": "Stylové",
   "Frame pacing": "Tempo snímků",
@@ -4127,6 +4151,8 @@ window.I18N_DATA = {
   "Wall": "Stěna"
  },
  "sk": {
+ "What changed": "Čo sa zmenilo",
+ "Nothing recorded yet.": "Zatiaľ nič nezaznamenané.",
   "Storage": "skladovanie",
   "Styles": "štýlov",
   "Frame pacing": "Frame pacing",
@@ -4444,6 +4470,8 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "hu": {
+ "What changed": "Mi változott",
+ "Nothing recorded yet.": "Még semmi nem rögzített.",
   "Storage": "tárolás",
   "Styles": "Stílusok",
   "Frame pacing": "Képkockaütem",
@@ -4761,6 +4789,8 @@ window.I18N_DATA = {
   "Wall": "Fal"
  },
  "ro": {
+ "What changed": "Ce s-a schimbat",
+ "Nothing recorded yet.": "Nimic înregistrat încă.",
   "Storage": "depozitare",
   "Styles": "Stiluri",
   "Frame pacing": "Ritmul cadrelor",
@@ -5078,6 +5108,8 @@ window.I18N_DATA = {
   "Wall": "Perete"
  },
  "bg": {
+ "What changed": "Какво се промени",
+ "Nothing recorded yet.": "Все още нищо не е записано.",
   "Storage": "съхранение",
   "Styles": "Стилът",
   "Frame pacing": "Темпо на кадрите",
@@ -5395,6 +5427,8 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "el": {
+ "What changed": "Τι άλλαξε",
+ "Nothing recorded yet.": "Τίποτα δεν έχει καταγραφεί ακόμα.",
   "Storage": "Αποθήκευση",
   "Styles": "Στυλ",
   "Frame pacing": "Ρυθμός καρέ",
@@ -5712,6 +5746,8 @@ window.I18N_DATA = {
   "Wall": "Τοίχος"
  },
  "hr": {
+ "What changed": "Što se promijenilo",
+ "Nothing recorded yet.": "Još ništa nije zabilježeno.",
   "Storage": "skladištenje",
   "Styles": "Stili",
   "Frame pacing": "Tempo kadrova",
@@ -6346,6 +6382,8 @@ window.I18N_DATA = {
   "Wall": "Зид"
  },
  "sl": {
+ "What changed": "Kaj se je spremenilo",
+ "Nothing recorded yet.": "Nič še ni zabeleženega.",
   "Storage": "skladiščenje",
   "Styles": "stilov",
   "Frame pacing": "Ritem sličic",
@@ -6663,6 +6701,8 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "uk": {
+ "What changed": "Що змінилося",
+ "Nothing recorded yet.": "Поки що нічого не записано.",
   "Storage": "Склади",
   "Styles": "Стилі",
   "Frame pacing": "Ритм кадрів",
@@ -6980,6 +7020,8 @@ window.I18N_DATA = {
   "Wall": "Стіна"
  },
  "ru": {
+ "What changed": "Что изменилось",
+ "Nothing recorded yet.": "Пока что ничего не записано.",
   "Storage": "Хранение",
   "Styles": "Стиль",
   "Frame pacing": "Ритм кадров",
@@ -7297,6 +7339,8 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "be": {
+ "What changed": "Што змянілася",
+ "Nothing recorded yet.": "Нічога не запісаў.",
   "Storage": "Складання",
   "Styles": "Стылі",
   "Frame pacing": "Frame pacing",
@@ -7522,6 +7566,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lt": {
+ "What changed": "Kas pasikeitė",
+ "Nothing recorded yet.": "Kol kas nieko neįrašyta.",
   "Storage": "Sandėliavimas",
   "Styles": "Stilių",
   "Frame pacing": "Frame pacing",
@@ -7839,6 +7885,8 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "lv": {
+ "What changed": "Kas mainījās",
+ "Nothing recorded yet.": "Nekas vēl nav ierakstīts.",
   "Storage": "Uzglabāšana",
   "Styles": "Stili",
   "Frame pacing": "Frame pacing",
@@ -8156,6 +8204,8 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "et": {
+ "What changed": "Mis muutub",
+ "Nothing recorded yet.": "Pole veel midagi salvestatud.",
   "Storage": "ladustamine",
   "Styles": "stiilid",
   "Frame pacing": "Frame pacing",
@@ -8473,6 +8523,8 @@ window.I18N_DATA = {
   "Wall": "Sein"
  },
  "tr": {
+ "What changed": "Neler Değişti",
+ "Nothing recorded yet.": "Henüz hiçbir şey kaydedilmedi.",
   "Storage": "depolama",
   "Styles": "tarzı",
   "Frame pacing": "Kare temposu",
@@ -8790,6 +8842,8 @@ window.I18N_DATA = {
   "Wall": "Duvar"
  },
  "az": {
+ "What changed": "Niyə dəyişdi",
+ "Nothing recorded yet.": "Amma heç bir şey rekordlaşmadı.",
   "Storage": "Depozitlər",
   "Styles": "Stili",
   "Frame pacing": "Frame pacing",
@@ -9107,6 +9161,8 @@ window.I18N_DATA = {
   "Wall": "Divar"
  },
  "ka": {
+ "What changed": "რა შეიცვალა",
+ "Nothing recorded yet.": "არაფერი არ ჩაწერილი.",
   "Storage": "შენახვა",
   "Styles": "სტუდია",
   "Frame pacing": "Frame pacing",
@@ -9332,6 +9388,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hy": {
+ "What changed": "Ինչ է փոխվել",
+ "Nothing recorded yet.": "Մինչեւ ոչինչ չի գրանցվել.",
   "Storage": "Սարքավորումներ",
   "Styles": "Տեսակներ",
   "Frame pacing": "Frame pacing",
@@ -9557,6 +9615,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "he": {
+ "What changed": "מה השתנה",
+ "Nothing recorded yet.": "שום דבר לא נרשם עדיין.",
   "Storage": "אחסון",
   "Styles": "סגנונות",
   "Frame pacing": "קצב פריימים",
@@ -9874,6 +9934,8 @@ window.I18N_DATA = {
   "Wall": "קיר"
  },
  "fa": {
+ "What changed": "چه تغییری",
+ "Nothing recorded yet.": "هنوز چیزی ثبت نشده است",
   "Storage": "ذخیره سازی",
   "Styles": "سبک ها",
   "Frame pacing": "آهنگ فریم‌ها",
@@ -10191,6 +10253,8 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ur": {
+ "What changed": "کیا بدل گیا",
+ "Nothing recorded yet.": "ابھی تک کوئی ریکارڈ نہیں کیا گیا",
   "Storage": "ذخیرہ",
   "Styles": "سٹائل",
   "Frame pacing": "Frame pacing",
@@ -10508,6 +10572,8 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ps": {
+ "What changed": "هغه څه چې بدل",
+ "Nothing recorded yet.": "اوس هم نه ثبت شوي.",
   "Storage": "د ذخيرې",
   "Styles": "د نمونوي",
   "Frame pacing": "Frame pacing",
@@ -10946,6 +11012,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hi": {
+ "What changed": "क्या बदल गया",
+ "Nothing recorded yet.": "अभी तक कोई रिकॉर्ड नहीं किया गया है।",
   "Storage": "भंडारण",
   "Styles": "शैलियों",
   "Frame pacing": "Frame pacing",
@@ -11166,6 +11234,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "bn": {
+ "What changed": "কী বদলেছে",
+ "Nothing recorded yet.": "এখনো কিছুই রেকর্ড করা হয়নি।",
   "Storage": "স্টোরেজ",
   "Styles": "স্টাইল",
   "Frame pacing": "Frame pacing",
@@ -11483,6 +11553,8 @@ window.I18N_DATA = {
   "Wall": "দেয়াল"
  },
  "pa": {
+ "What changed": "ਕੀ ਬਦਲਿਆ",
+ "Nothing recorded yet.": "ਕੋਈ ਵੀ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤਾ.",
   "Storage": "ਸਟੋਰੇਜ਼",
   "Styles": "ਟੈਟੂ",
   "Frame pacing": "Frame pacing",
@@ -11800,6 +11872,8 @@ window.I18N_DATA = {
   "Wall": "ਕੰਧ"
  },
  "gu": {
+ "What changed": "કેવી રીતે વિકાસ",
+ "Nothing recorded yet.": "જિંદગીને જિંદગીને જિંદગીને જિંદગીને",
   "Storage": "સંગ્રહ",
   "Styles": "સ્ટાન્ડર્ડ",
   "Frame pacing": "Frame pacing",
@@ -12117,6 +12191,8 @@ window.I18N_DATA = {
   "Wall": "દીવાલ"
  },
  "mr": {
+ "What changed": "काय बदलले",
+ "Nothing recorded yet.": "अजूनही काही रिकॉर्ड केलेले नाही.",
   "Storage": "भंडारण",
   "Styles": "शैली",
   "Frame pacing": "Frame pacing",
@@ -12434,6 +12510,8 @@ window.I18N_DATA = {
   "Wall": "भिंत"
  },
  "ta": {
+ "What changed": "என்ன மாற்றம்",
+ "Nothing recorded yet.": "இதுவரை எதுவும் பதிவு செய்யப்படவில்லை.",
   "Storage": "சேமிப்பு",
   "Styles": "ஆசைகள்",
   "Frame pacing": "சட்டகத் தாளம்",
@@ -13066,6 +13144,8 @@ window.I18N_DATA = {
   "Wall": "గోడ"
  },
  "kn": {
+ "What changed": "ಆತಂಕದ ಬಗ್ಗೆ",
+ "Nothing recorded yet.": "ಅಂತಹದ್ದೇ ದಾಖಲೆ ಬರೆದಿರುವುದಿಲ್ಲ.",
   "Storage": "ಅಧ್ಯಯನ",
   "Styles": "ಸ್ಟ್ರೀಟ್",
   "Frame pacing": "Frame pacing",
@@ -13383,6 +13463,8 @@ window.I18N_DATA = {
   "Wall": "ಗೋಡೆ"
  },
  "ml": {
+ "What changed": "എന്താണ് മാറ്റം",
+ "Nothing recorded yet.": "ഇതുവരെ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.",
   "Storage": "സ്റ്റോറേജ്",
   "Styles": "ശൈലികൾ",
   "Frame pacing": "Frame pacing",
@@ -13700,6 +13782,8 @@ window.I18N_DATA = {
   "Wall": "ചുവര്"
  },
  "si": {
+ "What changed": "මොනවද වෙනස්",
+ "Nothing recorded yet.": "තවම කිසිවක් ලියාපදිංචි වී නැත.",
   "Storage": "ගබඩා",
   "Styles": "ස්ටයිල්",
   "Frame pacing": "Frame pacing",
@@ -13920,6 +14004,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ne": {
+ "What changed": "किन परिवर्तन भयो",
+ "Nothing recorded yet.": "अब कुनै न कुनै रिकॉर्ड छ ।",
   "Storage": "भंडारण",
   "Styles": "स्टाइल",
   "Frame pacing": "Frame pacing",
@@ -14237,6 +14323,8 @@ window.I18N_DATA = {
   "Wall": "भित्ता"
  },
  "zh-CN": {
+ "What changed": "什么变化",
+ "Nothing recorded yet.": "没有什么记录了。",
   "Storage": "存储",
   "Styles": "风格",
   "Frame pacing": "帧节奏",
@@ -14554,6 +14642,8 @@ window.I18N_DATA = {
   "Wall": "墙"
  },
  "zh-TW": {
+ "What changed": "什么变化",
+ "Nothing recorded yet.": "没有什么记录了。",
   "Storage": "存储",
   "Styles": "风格",
   "Frame pacing": "影格節奏",
@@ -14871,6 +14961,8 @@ window.I18N_DATA = {
   "Wall": "牆"
  },
  "ja": {
+ "What changed": "何が変わった",
+ "Nothing recorded yet.": "まだ何も記録されていない。",
   "Storage": "倉庫",
   "Styles": "スタイル",
   "Frame pacing": "フレームペーシング",
@@ -15188,6 +15280,8 @@ window.I18N_DATA = {
   "Wall": "ウォール"
  },
  "ko": {
+ "What changed": "무엇이 바뀌었는지",
+ "Nothing recorded yet.": "아직 아무것도 기록되지 않았다.",
   "Storage": "저장소",
   "Styles": "스타일",
   "Frame pacing": "프레임 페이싱",
@@ -15406,6 +15500,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "폴더를 만들 수 없습니다: %s"
  },
  "th": {
+ "What changed": "สิ่งที่เปลี่ยนแปลง",
+ "Nothing recorded yet.": "ไม่มีอะไรที่บันทึกไว้",
   "Storage": "การจัดเก็บ",
   "Styles": "สไตล์",
   "Frame pacing": "Frame pacing",
@@ -15723,6 +15819,8 @@ window.I18N_DATA = {
   "Wall": "ผนัง"
  },
  "vi": {
+ "What changed": "Điều gì thay đổi",
+ "Nothing recorded yet.": "Chưa có gì ghi lại.",
   "Storage": "Lưu trữ",
   "Styles": "phong cách",
   "Frame pacing": "Nhịp khung hình",
@@ -16040,6 +16138,8 @@ window.I18N_DATA = {
   "Wall": "Tường"
  },
  "id": {
+ "What changed": "Apa yang berubah",
+ "Nothing recorded yet.": "Belum ada yang tercatat.",
   "Storage": "Penyimpanan",
   "Styles": "Gaya",
   "Frame pacing": "Irama bingkai",
@@ -16357,6 +16457,8 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "ms": {
+ "What changed": "Apa yang berubah",
+ "Nothing recorded yet.": "Tiada apa-apa yang telah didaftarkan.",
   "Storage": "Penyimpanan",
   "Styles": "gaya",
   "Frame pacing": "Frame pacing",
@@ -16674,6 +16776,8 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "tl": {
+ "What changed": "Ano ang changed",
+ "Nothing recorded yet.": "Walang record na ngayon.",
   "Storage": "ang storage",
   "Styles": "ang style",
   "Frame pacing": "Frame pacing",
@@ -16989,6 +17093,8 @@ window.I18N_DATA = {
   "Wall": "Pader"
  },
  "my": {
+ "What changed": "အဘယ်သူမျှမ",
+ "Nothing recorded yet.": "နည်းနည်းနည်းနည်းနည်းနည်းနည်းနည်းနည်း",
   "Storage": "အိမ်",
   "Styles": "နေအိမ်",
   "Frame pacing": "Frame pacing",
@@ -17214,6 +17320,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "km": {
+ "What changed": "អ្វីដែលបានផ្លាស់ប្តូរ",
+ "Nothing recorded yet.": "គ្មានអ្វីដែលបានចុះឈ្មោះនៅពេលនេះ",
   "Storage": "ការផ្ទុក",
   "Styles": "ប្រភេទ",
   "Frame pacing": "Frame pacing",
@@ -17434,6 +17542,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lo": {
+ "What changed": "ການປ່ຽນແປງ",
+ "Nothing recorded yet.": "ຂ້າ ພະ ເຈົ້າ ບໍ່ ມີ ການ ດໍາ ເນີນ",
   "Storage": "ລະຫັດ QR",
   "Styles": "ປະເພດ",
   "Frame pacing": "Frame pacing",
@@ -17654,6 +17764,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mn": {
+ "What changed": "Ямар ч байтугай",
+ "Nothing recorded yet.": "Үнэндээ ямар ч рекорд байхгүй.",
   "Storage": "Үйлчилгээ",
   "Styles": "Зөвлөгөө",
   "Frame pacing": "Frame pacing",
@@ -17874,6 +17986,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "kk": {
+ "What changed": "Қандай қайда",
+ "Nothing recorded yet.": "Ешкім төңкере алмаймын.",
   "Storage": "Сормаж",
   "Styles": "Стильдер",
   "Frame pacing": "Frame pacing",
@@ -18094,6 +18208,7 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "uz": {
+ "Nothing recorded yet.": "O‘z bilan o‘z kaydi.",
   "Storage": "Depozit",
   "Styles": "Stilizlar",
   "Frame pacing": "Frame pacing",
@@ -18852,6 +18967,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "sw": {
+ "What changed": "Nini kilichobadilika",
+ "Nothing recorded yet.": "Hakuna kitu cha kurekodiwa.",
   "Storage": "Uhifadhi wa",
   "Styles": "mtindo wa",
   "Frame pacing": "Frame pacing",
@@ -19169,6 +19286,8 @@ window.I18N_DATA = {
   "Wall": "Ukuta"
  },
  "am": {
+ "What changed": "ምን ይቀበላል",
+ "Nothing recorded yet.": "ነገር ግን ምንም አግኝቷል.",
   "Storage": "ማከማቻ",
   "Styles": "ስሜቶች",
   "Frame pacing": "Frame pacing",
@@ -19389,6 +19508,7 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ha": {
+ "What changed": "Yadda za a canza",
   "Storage": "Shiga",
   "Styles": "Wasanni",
   "Frame pacing": "Frame pacing",
@@ -19614,6 +19734,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "yo": {
+ "What changed": "O ṣeun",
+ "Nothing recorded yet.": "Nibẹ ni ko siwaju sii.",
   "Storage": "Iṣakoso",
   "Styles": "awọn ọja",
   "Frame pacing": "Frame pacing",
@@ -19839,6 +19961,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ig": {
+ "What changed": "Ọ bụrụ na ị na-agbanwe",
+ "Nothing recorded yet.": "Ọ dịghị ihe ọ bụla gbasara.",
   "Storage": "Nchekwa",
   "Styles": "Ngwa",
   "Frame pacing": "Frame pacing",
@@ -20059,6 +20183,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "zu": {
+ "What changed": "Yini ukuguqulwa",
+ "Nothing recorded yet.": "Ngaphandle kwalokho, akubuyekezwa.",
   "Storage": "isitoreji",
   "Styles": "Ukuhlobisa",
   "Frame pacing": "Frame pacing",
@@ -20284,6 +20410,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "xh": {
+ "What changed": "Yintoni iimveliso",
+ "Nothing recorded yet.": "Akukho okufanayo.",
   "Storage": "Ukupakisha",
   "Styles": "Ukucinga",
   "Frame pacing": "Frame pacing",
@@ -20503,6 +20631,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "af": {
+ "What changed": "Wat verander",
+ "Nothing recorded yet.": "Nog niks geregistreer nie.",
   "Styles": "Style",
   "Storage": "Die opslag",
   "Frame pacing": "Frame pacing",
@@ -20820,6 +20950,8 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "so": {
+ "What changed": "Qiimeeyo",
+ "Nothing recorded yet.": "Haddii uu ku yaalaa.",
   "Storage": "Shuruudaha",
   "Styles": "Haku",
   "Frame pacing": "Frame pacing",
@@ -21252,6 +21384,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mg": {
+ "What changed": "Inona no niova",
+ "Nothing recorded yet.": "Tsy misy na inona na inona voasoratra hatramin'izao.",
   "Storage": "Ny fitehirizana",
   "Styles": "Ny fomba",
   "Frame pacing": "Frame pacing",
@@ -21910,6 +22044,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ht": {
+ "What changed": "Ki sa ki chanje",
+ "Nothing recorded yet.": "Pa gen anyen anrejistre.",
   "Styles": "Stil",
   "Storage": "Depo",
   "Frame pacing": "Frame pacing",
@@ -22227,6 +22363,8 @@ window.I18N_DATA = {
   "Wall": "Mi"
  },
  "ceb": {
+ "What changed": "Unsa ang",
+ "Nothing recorded yet.": "maayo ok ra ang record.",
   "Storage": "Ang tanang",
   "Styles": "Ang Styles",
   "Frame pacing": "Frame pacing",
@@ -23520,6 +23658,8 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "is": {
+ "What changed": "Hvað breyttist",
+ "Nothing recorded yet.": "Ekkert skráð ennþá.",
   "Storage": "Geymsla",
   "Styles": "Stíll",
   "Frame pacing": "Rammatakt",
@@ -23837,6 +23977,8 @@ window.I18N_DATA = {
   "Wall": "Veggur"
  },
  "ga": {
+ "What changed": "Tá tús á chur",
+ "Nothing recorded yet.": "Tá sé le record.",
   "Storage": "Tá tús",
   "Styles": "Tá tús",
   "Frame pacing": "Frame pacing",
@@ -24153,6 +24295,8 @@ window.I18N_DATA = {
   "Wall": "Balla"
  },
  "cy": {
+ "What changed": "Mae'r ddiddordeb",
+ "Nothing recorded yet.": "Rwy'n cael ei recordio.",
   "Storage": "Ymchwiliad",
   "Styles": "Ymchwiliad",
   "Frame pacing": "Frame pacing",
@@ -24785,6 +24929,8 @@ window.I18N_DATA = {
   "Wall": "Ħajt"
  },
  "sq": {
+ "What changed": "Çfarë ndryshoi",
+ "Nothing recorded yet.": "Asgjë nuk është regjistruar ende.",
   "Storage": "Depozitave",
   "Styles": "Stili",
   "Frame pacing": "Frame pacing",
@@ -25102,6 +25248,8 @@ window.I18N_DATA = {
   "Wall": "Muri"
  },
  "mk": {
+ "What changed": "Што се промени",
+ "Nothing recorded yet.": "Сè уште ништо не е запишано.",
   "Storage": "Складирање",
   "Styles": "Стилот",
   "Frame pacing": "Темпо на кадри",
@@ -25419,6 +25567,8 @@ window.I18N_DATA = {
   "Wall": "Ѕид"
  },
  "bs": {
+ "What changed": "što se promijenilo",
+ "Nothing recorded yet.": "Još ništa nije zabeleženo.",
   "Storage": "skladištenje",
   "Styles": "Stilovi",
   "Frame pacing": "Tempo kadrova",
@@ -25736,6 +25886,8 @@ window.I18N_DATA = {
   "Wall": "Zid"
  },
  "ca": {
+ "What changed": "Què ha canviat",
+ "Nothing recorded yet.": "Encara no s’ha registrat res.",
   "Storage": "Emmagatzematge",
   "Styles": "Estils",
   "Frame pacing": "Ritme de fotogrames",
@@ -26368,6 +26520,8 @@ window.I18N_DATA = {
   "Wall": "Horma"
  },
  "gl": {
+ "What changed": "O que cambiou",
+ "Nothing recorded yet.": "Nada aínda rexistrado.",
   "Storage": "almacenamento",
   "Styles": "Estilos",
   "Frame pacing": "Ritmo de fotogramas",
@@ -26685,6 +26839,8 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "lb": {
+ "What changed": "Wat gëtt verändert",
+ "Nothing recorded yet.": "Et gëtt keng Rekord.",
   "Storage": "Lagerung",
   "Styles": "Stäerkt",
   "Frame pacing": "Frame pacing",
@@ -27001,6 +27157,8 @@ window.I18N_DATA = {
   "Wall": "Mauer"
  },
  "fy": {
+ "What changed": "Wat feroare",
+ "Nothing recorded yet.": "Er is noch niks opnommen.",
   "Styles": "Stilen",
   "Storage": "Opslag",
   "Frame pacing": "Frame pacing",
@@ -27318,6 +27476,8 @@ window.I18N_DATA = {
   "Wall": "Muorre"
  },
  "yi": {
+ "What changed": "מה שינה",
+ "Nothing recorded yet.": "אין די רשימות.",
   "Storage": "געגנט",
   "Styles": "סטייל",
   "Frame pacing": "Frame pacing",
@@ -27538,6 +27698,8 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "sd": {
+ "What changed": "ڇا تبديل ڪيو",
+ "Nothing recorded yet.": "ڪجهه به نه پڙهي.",
   "Storage": "ذخيرت",
   "Styles": "نمونن",
   "Frame pacing": "Frame pacing",

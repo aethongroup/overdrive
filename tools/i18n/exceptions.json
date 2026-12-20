@@ -42929,6 +42929,276 @@
    "added": "2026-12-20",
    "added_by": "redline-styles",
    "class": "unwritable"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no eo at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no eu at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no haw at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no ku at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ky",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no ky at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no la at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no mt at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ny",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no ny at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no rw at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no sm at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no sn at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sr",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no sr at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "te",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no te at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tg",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no tg at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "uz",
+   "key": "What changed",
+   "reason": "the translation endpoint either has no uz at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eo",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no eo at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "eu",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no eu at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ha",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no ha at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "haw",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no haw at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no ku at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ky",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no ky at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "la",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no la at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "mt",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no mt at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ny",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no ny at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "rw",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no rw at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sm",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no sm at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sn",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no sn at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sr",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no sr at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "te",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no te at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "tg",
+   "key": "Nothing recorded yet.",
+   "reason": "the translation endpoint either has no tg at all (unsupported_language) or returned nothing usable for this line, and nobody here reads it, so it is a recorded gap rather than a guess",
+   "added": "2026-12-20",
+   "added_by": "redline-timeline",
+   "class": "pending"
   }
  ]
 }
