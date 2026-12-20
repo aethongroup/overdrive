@@ -2,6 +2,8 @@
 // Arabic is hand-written; other languages are machine-translated and added in batches.
 window.I18N_DATA = {
  "ar": {
+  "Below 60. Check the 1% low and the frame time.": "أقل من ٦٠. راجع أدنى ١٪ وزمن الإطار.",
+  "PresentMon is not running, so there is nothing to judge.": "برنامج PresentMon لا يعمل، فلا يوجد ما يمكن الحكم عليه.",
   "Saving to %s": "الحفظ في %s",
   "Folder will be made: %s": "سيُنشأ المجلد: %s",
   "Overlay on, with per-game FPS.": "التراكب يعمل، مع FPS لكل لعبة.",

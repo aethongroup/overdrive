@@ -4447,6 +4447,22 @@
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
+  },
+  {
+   "surface": "desktop",
+   "lang": "*",
+   "key": "Below 60. Check the 1% low and the frame time.",
+   "reason": "the translation endpoint is gone: https://aethon-translate.aethongroup.workers.dev/ answers 404 with Cloudflare error 1042 for every request, so no machine translation was available on 2026-12-20; the sentence stays in the app and the engine falls back to English for it rather than shipping a guess in 96 languages",
+   "added": "2026-12-20",
+   "added_by": "redline-directions"
+  },
+  {
+   "surface": "desktop",
+   "lang": "*",
+   "key": "PresentMon is not running, so there is nothing to judge.",
+   "reason": "the translation endpoint is gone: https://aethon-translate.aethongroup.workers.dev/ answers 404 with Cloudflare error 1042 for every request, so no machine translation was available on 2026-12-20; the sentence stays in the app and the engine falls back to English for it rather than shipping a guess in 96 languages",
+   "added": "2026-12-20",
+   "added_by": "redline-directions"
   }
  ]
 }
