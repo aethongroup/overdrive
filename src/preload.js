@@ -16,6 +16,6 @@ contextBridge.exposeInMainWorld('od', {
   hwLabels: inv('hw-labels'),
   // Capture: a screenshot, a recording, the folder, and the state the main process reports back.
   capShot: inv('capture-shot'), capStart: inv('capture-start'), capStop: inv('capture-stop'),
-  capDir: inv('capture-dir'), capPick: inv('capture-pick'), capOpen: inv('capture-open'), capState: inv('capture-state'),
+  capDir: inv('capture-dir'), storage: inv('storage'), capPick: inv('capture-pick'), capOpen: inv('capture-open'), capState: inv('capture-state'),
   onCapture: on('capture-state')
 });

@@ -19,6 +19,8 @@ const fmt = (v, u, d = 0) => (typeof v !== 'number' || !Number.isFinite(v) ? 'n/
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('nav button,.tab').forEach((x) => x.classList.remove('on'));
   b.classList.add('on'); $(b.dataset.t).classList.add('on');
+  // the storage figures are measured when the screen is opened, not on a timer
+  if (b.dataset.t === 'set' && typeof storageRefresh === 'function') storageRefresh();
   // the tabs are different heights, so the window follows the content instead of leaving empty glass under it
   if (od.uiFit) setTimeout(() => od.uiFit(), 40);
 });
@@ -315,7 +317,30 @@ function drawGrid() {
   });
 }
 function syncAlerts() { const a = (cfg && cfg.alerts) || { enabled: false, cpuTemp: 90, gpuTemp: 85 }; $('alOn').checked = !!a.enabled; $('alCpu').value = a.cpuTemp; $('alGpu').value = a.gpuTemp; }
-function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; syncAlerts(); }
+function syncCfg() { $('ovPos').value = cfg.position; $('ovScale').value = cfg.scale; $('ovOp').value = cfg.opacity; $('ahide').checked = !!cfg.autoHide; syncAlerts(); syncOverlayState(); }
+// The Settings screen shows the overlay's live state: the same values the overlay itself is using,
+// read from the settings the main process sends back, never a copy kept here.
+function syncOverlayState() {
+  const p = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  p('ovStPos', cfg.position === 'custom' && cfg.custom ? `${Math.round(cfg.custom.x)}, ${Math.round(cfg.custom.y)}` : String(cfg.position || '-').replace('-', ' '));
+  p('ovStScale', Math.round((cfg.scale || 1) * 100) + '%');
+  p('ovStOp', Math.round((cfg.opacity == null ? 1 : cfg.opacity) * 100) + '%');
+  p('ovStHide', cfg.autoHide ? '\u2713' : '-');
+}
+// What the logs and the captures take on disk, measured in the main process.
+function bytesTxt(n) {
+  if (!n) return '0 MB';
+  const mb = n / 1048576;
+  return mb < 1 ? (n / 1024).toFixed(0) + ' KB' : mb.toFixed(mb < 10 ? 1 : 0) + ' MB';
+}
+async function storageRefresh() {
+  try {
+    const r = await od.storage();
+    const p = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    p('stLogsPath', r.logs.dir); p('stLogsUse', bytesTxt(r.logs.bytes));
+    p('stCapPath', r.captures.dir); p('stCapUse', bytesTxt(r.captures.bytes));
+  } catch (e) { const el = $('stMsg'); if (el) el.textContent = String(e.message || e); }
+}
 // ---- Temperature alerts ----
 $('alSave').onclick = async () => {
   cfg = await od.setOverlay({ alerts: { enabled: $('alOn').checked, cpuTemp: +$('alCpu').value, gpuTemp: +$('alGpu').value } });

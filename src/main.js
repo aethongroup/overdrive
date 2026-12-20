@@ -771,6 +771,27 @@ if (gotLock) app.whenReady().then(() => {
   // Capture: a screenshot, a recording, the folder they go in, and the one question the card asks on open.
   const capExists = (d) => { try { return fs.existsSync(d); } catch (e) { return false; } };
   handle('capture-dir', () => ({ dir: cap.dirOf(), exists: capExists(cap.dirOf()) }));
+  // Real figures for the Settings screen: what the session logs and the captures take on
+  // disk. Measured by walking the two folders - a folder that is missing reports zero
+  // files and zero bytes rather than an estimate.
+  handle('storage', () => {
+    const use = (dir) => {
+      let files = 0, bytes = 0;
+      const walk = (d, depth) => {
+        if (depth > 4) return;
+        let list = [];
+        try { list = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; }
+        for (const ent of list) {
+          const q = path.join(d, ent.name);
+          if (ent.isDirectory()) { walk(q, depth + 1); continue; }
+          try { const st = fs.statSync(q); files += 1; bytes += st.size; } catch (e) {}
+        }
+      };
+      walk(dir, 0);
+      return { dir, files, bytes };
+    };
+    return { logs: use(path.join(app.getPath('documents'), 'REDLINE')), captures: use(cap.dirOf()) };
+  });
   handle('capture-pick', async () => {
     const r = await dialog.showOpenDialog(win, { title: 'Where screenshots and clips go', properties: ['openDirectory', 'createDirectory'] });
     if (r.canceled || !r.filePaths[0]) return { ok: false, dir: cap.dirOf() };
