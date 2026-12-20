@@ -71,15 +71,19 @@ def identical_verdict(surface, lang, key, allowed=None):
         return None
     if re.match(r"^\d+\s?(fps|ms|W|MHz|GHz|GB|MB|KB|TB|%)$", key):
         return None
-    # A sentence or a format string is a miss in every language, whatever anybody declares.
+    # A per-locale declaration is a person writing down, for one language and one key, why that language's own term is
+    # the English one. It is checked before the sentence test because some legitimate values look like sentences to a
+    # machine and not to a reader: "macOS (Intel)" and "Linux (Debian/Ubuntu)" are platform names. The reason is the
+    # audit trail - an entry without one is refused below, and the fixture proves it.
+    for e in (allowed.get("allowed_per_locale") or {}).get("entries") or []:
+        if e.get("key") == key and e.get("locale") in (lang, "*") and str(e.get("reason") or "").strip():
+            return None
+    # A sentence or a format string is a miss in every language, whatever the always-list declares.
     if (" " in key and len(key) > 12) or "%s" in key:
         return (f"{surface}: {lang} carries {key[:70]!r} identical to English, which is a sentence or a format "
                 f"string and never allowed")
     if key in words:
         return None
-    for e in (allowed.get("allowed_per_locale") or {}).get("entries") or []:
-        if e.get("key") == key and e.get("locale") in (lang, "*") and str(e.get("reason") or "").strip():
-            return None
     return (f"{surface}: {lang} carries {key[:70]!r} identical to English, and that string is not on the "
             f"declared list (proper noun, unit, token, or a per-locale loanword with a reason)")
 

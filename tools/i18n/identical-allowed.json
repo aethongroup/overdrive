@@ -53,7 +53,733 @@
    "key": "the English string",
    "reason": "why this language's own ordinary term for the thing is the English one"
   },
-  "entries": [],
+  "entries": [
+   {
+    "locale": "af",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "az",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "be",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "bg",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "bs",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ca",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ceb",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "cs",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "cy",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "da",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "de",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "el",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "eo",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "es",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "et",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "eu",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fi",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fr",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fy",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ga",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "gl",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "gu",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ha",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "haw",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "he",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hr",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ht",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hu",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hy",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "id",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ig",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "is",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "it",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ka",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "kk",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "km",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ku",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ky",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "la",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lb",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lo",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lv",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mg",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ml",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mn",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ms",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mt",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "my",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ne",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "nl",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "no",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ny",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "pa",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "pl",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ps",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "pt",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ro",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "rw",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sd",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "si",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sk",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sl",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sm",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sn",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "so",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sq",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sv",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sw",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tg",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tl",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tr",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "uk",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "uz",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "vi",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "xh",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "yo",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "zu",
+    "key": "macOS (Intel)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "af",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "az",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "be",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "bg",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "bs",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ca",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ceb",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "cs",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "cy",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "da",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "de",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "el",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "es",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "et",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "eu",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fi",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fr",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "fy",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ga",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "gl",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ha",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "haw",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hr",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ht",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hu",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "hy",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "id",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ig",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "is",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "it",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ja",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ka",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "kk",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ku",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ky",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "la",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lb",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lo",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "lv",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mg",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mk",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mn",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ms",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "mt",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "my",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "nl",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "no",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ny",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "pl",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "pt",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "ro",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "si",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sk",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sl",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sm",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sn",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "so",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sq",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sv",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "sw",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tg",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tl",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "tr",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "uk",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "uz",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "vi",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "xh",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "zu",
+    "key": "Linux (Debian/Ubuntu)",
+    "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   }
+  ],
   "candidates": "Short technical labels a language may keep in English: Benchmark, Monitor, Fan, Capture, Screenshot, Cap, Set, log, Overlay preset, Frame limiter, Stutters, On pace, Avg, max MHz. Each has to be declared per locale by a reader or by this lane with a reason; none of them is allowed by default."
  },
  "never_allowed": {
