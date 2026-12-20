@@ -37,3 +37,21 @@ main #mon .iplane canvas{position:absolute!important;left:62px;top:0;height:100%
   .iprail{overflow:visible}
 }
 @media (max-width:640px){.ipnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Styles screen: the one screen he picked in the new direction. Night and day are one
+   switch at the top; the ten directions, the five presets and the full style list sit
+   under it as three blocks. Same scoping as the monitor: this tab uses the window. */
+body:has(#sty.on) main{max-width:1560px!important;padding:18px 20px 22px!important}
+.stytop{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.stymode{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{background:none;border:0;color:var(--mute);padding:8px 20px;border-radius:9px;cursor:pointer;font:inherit;font-weight:600}
+main .seg button.on{background:linear-gradient(180deg,var(--a),var(--b))!important;color:#0b0b0d!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 2px 6px rgba(0,0,0,.45)!important;border:0!important}
+.styblock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.styblock h3{margin:0 0 4px}
+.styblock>.sub{margin:0 0 12px}
+.styblock .pg{margin-top:10px}
+@media (max-width:900px){
+  .stytop{flex-direction:column;align-items:flex-start}
+  .seg button{padding:8px 14px}
+}
