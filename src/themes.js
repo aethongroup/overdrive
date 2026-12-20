@@ -218,3 +218,57 @@ LOOKS.forEach(([id, name, layout, fields, dark, light, note], i) => {
 });
 // The default look is 04, so it leads the list the Styles grid and the Look picker both read.
 THEMES.unshift(...LOOK_THEMES);
+// ---------------------------------------------------------------------------------------------------
+// The ten directions, 2026-12-20. He asked for all ten inside the program rather than as pictures, so each
+// one is a real overlay shape with its own night and day paint, picked in Settings like every other look.
+// Each is a different answer to what an overlay is for; none is a repaint of the one before it. Five of them
+// (TRACE, GAUGE, RAILS, INK, ONE NUMBER) are also one-click presets.
+const Y = (name, bg, fg, ac, bd, r) => P(name, bg, fg, ac, bd, 'Segoe UI, system-ui, sans-serif', r || '14px');
+Object.assign(PAL, {
+  oneN: Y('One Night', 'rgba(14,16,19,.97)', '#F5F2EA', '#FF8A1F', 'rgba(255,255,255,.10)', '10px'),
+  oneD: Y('One Day', 'rgba(245,242,234,.99)', '#0B0C0E', '#C2410C', 'rgba(11,12,14,.14)', '10px'),
+  loupeN: Y('Loupe Night', 'rgba(10,11,14,.86)', '#EEF2F6', '#58C8B4', 'rgba(255,255,255,.14)', '50%'),
+  loupeD: Y('Loupe Day', 'rgba(255,255,255,.90)', '#10161C', '#1F8A78', 'rgba(16,22,28,.16)', '50%'),
+  baseN: Y('Baseline Night', 'rgba(0,0,0,.62)', '#FFFFFF', '#FFD166', 'rgba(255,255,255,.16)', '0'),
+  baseD: Y('Baseline Day', 'rgba(255,255,255,.72)', '#10161C', '#B45309', 'rgba(16,22,28,.14)', '0'),
+  traceN: Y('Trace Night', 'rgba(0,0,0,.62)', '#F2F4F7', '#FFB020', 'rgba(255,255,255,.16)', '0'),
+  traceD: Y('Trace Day', 'rgba(255,255,255,.72)', '#0E141A', '#B45309', 'rgba(14,20,26,.14)', '0'),
+  shelfN: Y('Shelf Night', 'rgba(20,18,26,.94)', '#F4F1EE', '#A78BFA', 'rgba(255,255,255,.10)', '18px'),
+  shelfD: Y('Shelf Day', 'rgba(251,250,248,.98)', '#14121A', '#6E56CF', 'rgba(20,18,26,.12)', '18px'),
+  verdN: Y('Verdict Night', 'rgba(24,25,28,.97)', '#F2F1EC', '#6FCF97', 'rgba(255,255,255,.12)', '12px'),
+  verdD: Y('Verdict Day', 'rgba(250,249,245,.99)', '#14161A', '#2F6B4F', 'rgba(20,22,26,.14)', '12px'),
+  gauN: Y('Gauge Night', 'rgba(12,14,18,.94)', '#E8EDF3', '#FF6B35', 'rgba(255,255,255,.12)', '16px'),
+  gauD: Y('Gauge Day', 'rgba(250,251,253,.97)', '#12161C', '#C2410C', 'rgba(18,22,28,.14)', '16px'),
+  railN: Y('Rails Night', 'rgba(4,5,10,.97)', '#E9EEF5', '#FF8A1F', 'rgba(255,255,255,.14)', '0'),
+  railD: Y('Rails Day', 'rgba(250,250,252,.97)', '#0B0D12', '#C2410C', 'rgba(11,13,18,.14)', '0'),
+  quietN: Y('Quiet Night', 'rgba(10,12,16,.92)', '#EDF1F6', '#8FB3D9', 'rgba(255,255,255,.14)', '12px'),
+  quietD: Y('Quiet Day', 'rgba(255,255,255,.95)', '#10141A', '#2F6B8F', 'rgba(16,20,26,.14)', '12px'),
+  inkN: Y('Ink Night', 'rgba(0,0,0,.62)', '#F4F6F8', '#FFFFFF', 'rgba(255,255,255,.18)', '0'),
+  inkD: Y('Ink Day', 'rgba(255,255,255,.72)', '#0B0D10', '#0B0D10', 'rgba(11,13,16,.16)', '0')
+});
+const DIRS = [
+  ['dir-one', 'D1 · One Number', 'one', ['fps', 'low1', 'gpu', 'cpu', 'gputemp'], 'oneN', 'oneD', [212, 96], 'One reading on an opaque plate. Hold Ctrl+Shift+O for the rest; it folds to a bar when frames are steady'],
+  ['dir-loupe', 'D2 · Loupe', 'loupe', ['fps', 'frame', 'graph'], 'loupeN', 'loupeD', [300, 300], 'A magnifier over the frame trace, the frame rate at the centre of the glass'],
+  ['dir-base', 'D3 · Baseline', 'base', ['fps', 'frame', 'gpu', 'cpu'], 'baseN', 'baseD', [430, 46], 'One quiet line at the bottom edge over a scrim, nothing else on the frame'],
+  ['dir-trace', 'D4 · Trace', 'trace', ['fps', 'frame', 'graph', 'low1'], 'traceN', 'traceD', [560, 150], 'Every frame as one outlined line, with a dark under-stroke so it needs no plate'],
+  ['dir-shelf', 'D5 · Shelf', 'shelf', ['fps', 'graph', 'gputemp', 'low1', 'cpu'], 'shelfN', 'shelfD', [330, 128], 'A soft card: the number, a sparkline and one pill'],
+  ['dir-verdict', 'D6 · Verdict', 'verdict', ['fps', 'frame', 'low1', 'gpu'], 'verdN', 'verdD', [360, 132], 'A paper card that says in words whether it is holding, with the numbers under it'],
+  ['dir-gauge', 'D7 · Gauge', 'gauge', ['fps', 'gputemp', 'cputemp'], 'gauN', 'gauD', [250, 212], 'A needle instrument: the reading is a position you catch in peripheral vision'],
+  ['dir-rails', 'D8 · Rails', 'rails', ['fps', 'frame', 'low1', 'gpu', 'cpu', 'gputemp', 'graph'], 'railN', 'railD', [1600, 900], 'Letterbox bars carry the readings and the frame-time strip; the centre of the frame is never touched'],
+  ['dir-quiet', 'D9 · Quiet', 'quiet', ['fps', 'frame', 'gpu', 'cpu'], 'quietN', 'quietD', [240, 120], 'A dot at the edge of the frame that says nothing until the reveal key is held'],
+  ['dir-ink', 'D10 · Ink', 'ink', ['fps', 'frame', 'low1', 'gpu'], 'inkN', 'inkD', [300, 84], 'No plate at all: the ink is measured from the scene every quarter second and held above 4.5:1']
+];
+const DIR_THEMES = [];
+DIRS.forEach(([id, name, layout, fields, dark, light, sz, note], i) => {
+  const a = mk(id, name, layout, fields, dark); a.look = true; a.note = note; a.order = 40 + i; a.size = sz; a.direction = i + 1;
+  const b = mk(id + '-l', name, layout, fields, light); b.look = true; b.note = note; b.order = 40 + i; b.size = sz; b.day = true; b.direction = i + 1;
+  // Rails is the one shape that is the whole screen by design: the window is the display, and the middle of it is
+  // empty. src/main.js sizes the window from this flag instead of from the look's own box.
+  if (layout === 'rails') { a.fullscreen = true; b.fullscreen = true; }
+  // The two shapes that answer a held key. The window has to be the size of what they expand into, so the box is
+  // the expanded one and the dot or the plate sits inside it.
+  if (layout === 'one' || layout === 'quiet') { a.hold = true; b.hold = true; }
+  DIR_THEMES.push(a, b);
+});
+THEMES.unshift(...DIR_THEMES);
+

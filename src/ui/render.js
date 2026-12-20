@@ -95,6 +95,106 @@
   NEW.bracket = (t, r, s) => `<div class="br"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b>${r[0].val}</b><i class="u">FPS</i><div class="k">${r.slice(1).map((x) => `<span>${x.label} <b>${x.val}${x.unit}</b></span>`).join('')}</div></div>`;
   NEW.columns = (t, r, s) => `<div class="cm">${r.map((x) => `<div class="c"><b>${x.val}<i>${x.unit}</i></b><span>${x.label}</span></div>`).join('')}</div>`;
 
+
+  // ---- the ten directions, 2026-12-20. Each one answers a different question about what an overlay is for, so
+  // none of them is a repaint of the one above it. Everything here is drawn from the same live sample the rest of
+  // the gallery uses, so a direction shows the machine's real readings and never a mock-up. ----
+  const DIR = {};
+  // A frame-time line as an SVG path across w x h, clamped to the worst frame in the window.
+  const line = (g, w, h, pad) => {
+    if (!g || g.length < 2) return '';
+    const mx = Math.max(33, ...g), top = pad || 1;
+    return g.map((m, i) => `${i ? 'L' : 'M'}${((i / (g.length - 1)) * w).toFixed(1)} ${(h - top - (Math.min(m, mx) / mx) * (h - top * 2)).toFixed(1)}`).join(' ');
+  };
+  const big = (r, k) => at(r, k);
+  const rest = (r, keys) => keys.map((k) => { const x = at(r, k); return `<span>${x.label} <b>${x.val}${x.unit}</b></span>`; }).join('');
+
+  // 01 ONE NUMBER: the frame rate alone on an opaque plate. The rest is behind a held key, and after eight seconds
+  // of steady frames the plate folds to a bar.
+  DIR.one = (t, r, s) => {
+    const f = r[0];
+    return `<div class="o1n"><b>${f.val}</b><i>fps</i></div>` +
+      `<div class="o1k">${rest(r, ['low1', 'gpu', 'cpu', 'gputemp'])}</div>` +
+      `<div class="o1h">HOLD CTRL+SHIFT+O FOR THE REST</div>`;
+  };
+  // 02 LOUPE: the frame trace under a magnifier, the number at the centre of the glass.
+  DIR.loupe = (t, r, s) => {
+    const f = r[0], fr = at(r, 'frame');
+    const ticks = Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, r1 = 97, r2 = i % 5 ? 92 : 88; return `<line x1="${(100 + Math.cos(a) * r1).toFixed(1)}" y1="${(100 + Math.sin(a) * r1).toFixed(1)}" x2="${(100 + Math.cos(a) * r2).toFixed(1)}" y2="${(100 + Math.sin(a) * r2).toFixed(1)}"/>`; }).join('');
+    return `<div class="lp"><div class="rim"></div><svg class="tk" viewBox="0 0 200 200">${ticks}</svg><div class="face">` +
+      `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="${(gr(s) || []).map((m, i, a) => `${(i / Math.max(1, a.length - 1) * 100).toFixed(1)},${(38 - Math.min(m, 33) / 33 * 34).toFixed(1)}`).join(' ')}"/></svg>` +
+      `<div class="cen"><b>${f.val}</b><i>FPS</i><s>${fr.val}${fr.unit ? ' ' + fr.unit : ''}</s></div></div></div>`;
+  };
+  // 03 BASELINE: one quiet line at the bottom edge over a scrim.
+  DIR.base = (t, r, s) => {
+    const f = r[0], fr = at(r, 'frame'), g = at(r, 'gpu'), c = at(r, 'cpu');
+    return `<div class="bl"><b>${f.val}<i>fps</i></b><span>FRAME <u>${fr.val}${fr.unit}</u></span>` +
+      `<span>GPU <u>${g.val}${g.unit}</u></span><span>CPU <u>${c.val}${c.unit}</u></span></div>`;
+  };
+  // 04 TRACE: every frame as one outlined line, with a dark under-stroke so it needs no plate behind it.
+  DIR.trace = (t, r, s) => {
+    const f = r[0], fr = at(r, 'frame'), low = at(r, 'low1'), W = 560, H = 150;
+    const g = gr(s) || [];
+    const mx = Math.max(33, ...g), peak = g.length ? Math.max(...g) : 0;
+    return `<div class="tc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">` +
+      `<path class="u" d="${line(g, W, H, 10)}"/><path class="p" d="${line(g, W, H, 10)}"/></svg>` +
+      `<div class="th"><b>${f.val}</b><i>FPS</i></div>` +
+      `<div class="tn">${fr.val}${fr.unit ? ' ' + fr.unit : ''}${peak ? ' · WORST ' + peak.toFixed(1) + ' ms' : ''}</div>` +
+      `<div class="tf">1% LOW ${low.val}${low.unit}</div></div>`;
+  };
+  // 05 SHELF: a soft card holding the number, a sparkline and one pill.
+  DIR.shelf = (t, r, s) => {
+    const f = r[0], g = at(r, 'gputemp'), W = 300, H = 34;
+    return `<div class="sh"><b>${f.val}<i>fps</i></b><div class="pill"><u></u>${g.val}${g.unit}</div></div>` +
+      `<div class="spk"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${line(gr(s), W, H, 3)}"/></svg></div>` +
+      `<div class="ft"><span>${rest(r, ['low1', 'cpu'])}</span><span>LIVE</span></div>`;
+  };
+  // 06 VERDICT: a paper card that says the thing in words, with the numbers under it.
+  DIR.verdict = (t, r, s) => {
+    const f = r[0], low = at(r, 'low1'), fr = at(r, 'frame'), n = Number(f.val);
+    const head = n >= 120 ? 'Holding ' + f.val + ' fps' : n >= 60 ? 'Holding ' + f.val + ' fps' : n > 0 ? 'Down to ' + f.val + ' fps' : 'No frame data yet';
+    const why = n >= 120 ? 'Frames are landing on time. Nothing to fix.' : n >= 60 ? 'Playable. The 1% low is where it stutters.' : n > 0 ? 'Below 60. Check the 1% low and the frame time.' : 'PresentMon is not running, so there is nothing to judge.';
+    return `<div class="vd">${head}</div><div class="vs">${why}</div>` +
+      `<div class="vr"><div><b>${fr.val}</b><span>FRAME ${fr.unit || 'MS'}</span></div><div><b>${low.val}</b><span>1% LOW</span></div><div><b>${at(r, 'gpu').val}${at(r, 'gpu').unit}</b><span>GPU</span></div></div>`;
+  };
+  // 07 GAUGE: a needle instrument, 270 degrees of travel, the number under the hub.
+  DIR.gauge = (t, r, s) => {
+    // The dial is an instrument, so its scale is the frame rate's own: 0 to 240 fps across 270 degrees, not a
+    // percentage of some other bar's ceiling.
+    const f = r[0], fps = Number(f.val);
+    const p = isFinite(fps) ? Math.max(0, Math.min(100, (fps / 240) * 100)) : 0;
+    const cx = 100, cy = 100, R = 78, a0 = 135, sweep = 270;
+    const pt = (a, r0) => [cx + r0 * Math.cos((a * Math.PI) / 180), cy + r0 * Math.sin((a * Math.PI) / 180)];
+    const arc = (from, to, r0) => { const [x1, y1] = pt(from, r0), [x2, y2] = pt(to, r0); return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r0} ${r0} 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+    const ticks = Array.from({ length: 11 }, (_, i) => { const a = a0 + (sweep * i) / 10, [x1, y1] = pt(a, R - 12), [x2, y2] = pt(a, R - 20); return `<line class="tk" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
+    const na = a0 + (sweep * p) / 100, [nx, ny] = pt(na, R - 26);
+    return `<div class="gg"><svg viewBox="0 0 200 210"><path class="arc" d="${arc(a0, a0 + sweep, R)}"/><path class="fill" d="${arc(a0, na, R)}"/>${ticks}` +
+      `<line class="nd" x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/><circle class="hub" cx="${cx}" cy="${cy}" r="3.4"/>` +
+      `<text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="9" fill="currentColor" opacity=".5" letter-spacing="2">FPS</text></svg>` +
+      `<div class="gn"><b>${f.val}</b><i>FRAME RATE</i></div></div>` +
+      `<div class="gk">${rest(r, ['gputemp', 'cputemp'])}</div>`;
+  };
+  // 08 RAILS: the letterbox bars carry every reading and the frame-time strip. The centre of the frame is empty by
+  // construction, so the overlay cannot cover the game.
+  DIR.rails = (t, r, s) => {
+    const f = r[0], fr = at(r, 'frame'), low = at(r, 'low1'), g = at(r, 'gpu'), c = at(r, 'cpu'), gt = at(r, 'gputemp');
+    const W = 400, H = 12;
+    return `<div class="rail t"><div class="k fps"><b>${f.val}</b>FPS</div>` +
+      `<div class="k">FRAME <b>${fr.val}<i>${fr.unit}</i></b></div><div class="k">1% LOW <b>${low.val}</b></div>` +
+      `<div class="k">GPU <b>${g.val}<i>${g.unit}</i></b></div><div class="k">CPU <b>${c.val}<i>${c.unit}</i></b></div>` +
+      `<div class="k">TEMP <b>${gt.val}<i>${gt.unit}</i></b></div><div class="rt">REDLINE</div></div>` +
+      `<div class="rail b"><div class="k">FRAME TIME</div><div class="strip"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${(gr(s) || []).map((m, i, a) => `${(i / Math.max(1, a.length - 1) * W).toFixed(1)},${(H - Math.min(m, 33) / 33 * H).toFixed(1)}`).join(' ')}"/></svg></div>` +
+      `<div class="rt">${f.app ? String(f.app).toUpperCase() : 'LIVE'}</div></div>`;
+  };
+  // 09 QUIET: a dot at the edge that says nothing until the reveal key is held.
+  DIR.quiet = (t, r, s) => `<div class="qt"></div><div class="qc">${r.slice(0, 4).map((x) => `<div class="r"><span>${x.label}</span><b>${x.val}${x.unit}</b></div>`).join('')}</div>`;
+  // 10 INK: no plate. The ink colour is measured from the scene by the main process and set on this element.
+  DIR.ink = (t, r, s) => {
+    const f = r[0], fr = at(r, 'frame');
+    return `<div class="ik"><b>${f.val}</b><i>FPS</i></div><div class="ir">` +
+      `<span>FRAME <b>${fr.val}${fr.unit}</b></span><span>1% <b>${at(r, 'low1').val}</b></span><span>GPU <b>${at(r, 'gpu').val}${at(r, 'gpu').unit}</b></span></div>`;
+  };
+
   function draw(el, t, s, scale) {
     const c = t.css; el.className = 'ov ' + t.layout;
     el.dataset.theme = t.id || '';
@@ -110,8 +210,9 @@
     else if (L === 'hero') el.innerHTML = `<div class="fpsbig">${r[0].val}<small>FPS</small></div>` + graphSvg(s.fps) + r.slice(1).filter((x) => x.k !== 'graph').map(item).join('');
     else if (L === 'outline') el.innerHTML = r.map((x) => `<div class="it ${x.k}"><span class="l">${x.label}</span><span class="n">${x.val}<i>${x.unit}</i></span></div>`).join('');
     else if (L === 'cards' || L === 'column' || L === 'dock' || L === 'ribbon' || L === 'duo') el.innerHTML = (L === 'dock' || L === 'ribbon' ? '' : brand) + r.map(item).join('');
+    else if (DIR[L]) el.innerHTML = DIR[L](t, r, s);
     else if (NEW[L]) el.innerHTML = NEW[L](t, r, s);
     else el.innerHTML = (L === 'bar' || L === 'side' ? '' : brand) + r.map(item).join('');
   }
-  window.OVR = { draw };
+  window.OVR = { draw, DIR, line };
 })();

@@ -1,0 +1,127 @@
+/* ---- The ten directions, drawn as real overlay shapes ----
+   One block per direction. Each one is a different answer to "what is an overlay for", not a repaint of the block
+   above it. Colours come from the theme (--bg --fg --ac --ac2 --bd --lb --ho); nothing here hard-codes a palette.
+   Small text is never drawn in the accent: the accent carries one large number per direction, as the contrast gate
+   in test/desktop-overlay-contrast.py requires of the gallery. */
+
+/* 01 ONE NUMBER: one reading on an opaque plate, the rest only while the reveal key is held. */
+.ov.one{background:var(--bg);border-color:var(--bd);padding:10px 16px 9px;justify-content:center;gap:0}
+.ov.one .o1n{display:flex;align-items:flex-end;gap:7px;line-height:.86}
+.ov.one .o1n b{font-size:58px;font-weight:800;letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
+.ov.one .o1n i{font-style:normal;font-size:13px;font-weight:600;color:var(--fg);opacity:var(--lb);padding-bottom:6px}
+.ov.one .o1k{display:none;gap:12px;margin-top:7px;font-size:10.5px;opacity:var(--lb)}
+.ov.one .o1k span b{color:var(--fg);opacity:1}
+.ov.one .o1h{font-size:8px;letter-spacing:.18em;opacity:.55;margin-top:6px}
+.ov.one.reveal .o1k{display:flex}
+.ov.one.reveal .o1h{display:none}
+/* after eight seconds of steady frames the plate folds to a bar, and any movement brings it back */
+.ov.one.settle{background:transparent;border-color:transparent;padding:0;align-items:center}
+.ov.one.settle .o1n,.ov.one.settle .o1k,.ov.one.settle .o1h{display:none}
+.ov.one.settle::after{content:'';display:block;width:100%;height:6px;border-radius:3px;background:var(--fg);opacity:.75}
+
+/* 02 LOUPE: the frame trace under a magnifier, the number at the centre of the glass. */
+.ov.loupe{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;align-items:center;justify-content:center}
+.ov.loupe{position:relative}
+.ov.loupe .lp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ov.loupe .rim{position:absolute;inset:0;border-radius:50%;background:var(--bg);border:1px solid var(--bd);box-shadow:inset 0 0 0 6px rgba(0,0,0,.28),var(--gl);backdrop-filter:blur(7px)}
+.ov.loupe .tk{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);opacity:.75}
+.ov.loupe .tk line{stroke:var(--fg);stroke-width:1.1}
+.ov.loupe .face{position:relative;width:78%;height:78%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ov.loupe .face svg{position:absolute;left:10%;right:10%;top:30%;width:80%;height:30%;opacity:.9}
+.ov.loupe .face polyline{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-linejoin:round}
+.ov.loupe .cen{position:relative;text-align:center;line-height:1;margin-top:52%}
+.ov.loupe .cen b{font-size:42px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
+.ov.loupe .cen i{display:block;font-style:normal;font-size:8px;letter-spacing:.3em;opacity:var(--lb);margin-top:3px}
+.ov.loupe .cen s{display:block;text-decoration:none;font-size:9px;opacity:var(--lb);margin-top:4px}
+
+/* 03 BASELINE: one quiet line at the bottom edge, over a scrim that fades into the game. */
+.ov.base{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;justify-content:flex-end}
+.ov.base .bl{display:flex;align-items:baseline;gap:14px;padding:10px 4px;background:linear-gradient(90deg,var(--bg),transparent)}
+.ov.base .bl b{font-size:20px;font-weight:700;color:var(--fg);letter-spacing:-.01em}
+.ov.base .bl b i{font-style:normal;font-size:11px;opacity:var(--lb);margin-left:3px}
+.ov.base .bl span{font-size:10px;letter-spacing:.1em;color:var(--fg);opacity:var(--lb)}
+.ov.base .bl span u{text-decoration:none;color:var(--fg);opacity:1}
+
+/* 04 TRACE: every frame as one outlined line. No plate at all: the line carries a dark under-stroke so it reads
+   over rain and specular highlights without a card behind it. */
+.ov.trace{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;position:relative}
+.ov.trace .tc{position:absolute;inset:0}
+.ov.trace .tc svg{position:absolute;inset:0;width:100%;height:100%}
+.ov.trace .tc .u{fill:none;stroke:var(--bg);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+.ov.trace .tc .p{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ov.trace .tc .pk{fill:none;stroke:var(--ac);stroke-width:1.6}
+.ov.trace .th{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px}
+.ov.trace .th b{font-size:24px;font-weight:800;color:var(--fg)}
+.ov.trace .th i{font-style:normal;font-size:9px;letter-spacing:.2em;opacity:var(--lb);color:var(--fg)}
+.ov.trace .tf{position:absolute;right:0;bottom:0;font-size:9.5px;letter-spacing:.12em;color:var(--fg);opacity:var(--lb)}
+.ov.trace .tn{position:absolute;left:0;bottom:0;font-size:9.5px;letter-spacing:.12em;color:var(--fg);opacity:var(--lb)}
+
+/* 05 SHELF: a soft card that holds the number, a sparkline and one pill. */
+.ov.shelf{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px 14px;gap:8px}
+.ov.shelf .sh{display:flex;align-items:flex-end;justify-content:space-between}
+.ov.shelf .sh b{font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--fg);line-height:.9}
+.ov.shelf .sh b i{font-style:normal;font-size:12px;font-weight:600;opacity:var(--lb);margin-left:4px}
+.ov.shelf .pill{display:flex;align-items:center;gap:5px;font-size:10px;padding:3px 8px;border-radius:999px;background:var(--bd);color:var(--fg)}
+.ov.shelf .pill u{display:block;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.ov.shelf .spk{width:100%;height:34px}
+.ov.shelf .spk svg{width:100%;height:100%}
+.ov.shelf .spk path{fill:none;stroke:var(--ac);stroke-width:1.6}
+.ov.shelf .ft{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.12em;opacity:var(--lb);color:var(--fg)}
+.ov.shelf .ft>span{display:flex;gap:10px}
+
+/* 06 VERDICT: a paper card that says the thing in words, with the numbers under it. */
+.ov.verdict{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;gap:6px}
+.ov.verdict .vd{font-size:19px;font-weight:700;color:var(--fg);letter-spacing:-.01em;line-height:1.15}
+.ov.verdict .vd b{color:var(--fg)}
+.ov.verdict .vs{font-size:10.5px;color:var(--fg);opacity:var(--lb);letter-spacing:.02em}
+.ov.verdict .vr{display:flex;gap:14px;margin-top:5px;padding-top:8px;border-top:1px solid var(--bd)}
+.ov.verdict .vr div{display:flex;flex-direction:column;gap:1px}
+.ov.verdict .vr b{font-size:15px;font-weight:700;color:var(--fg)}
+.ov.verdict .vr span{font-size:8.5px;letter-spacing:.16em;opacity:var(--lb);color:var(--fg)}
+
+/* 07 GAUGE: a needle instrument. The reading is a position you catch in peripheral vision, not a number you parse. */
+.ov.gauge{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:8px;align-items:center;justify-content:center;gap:2px}
+.ov.gauge .gg{position:relative;width:100%;display:flex;justify-content:center}
+.ov.gauge svg{height:150px;width:auto;max-width:100%;overflow:visible}
+.ov.gauge .arc{fill:none;stroke:var(--bd);stroke-width:10;stroke-linecap:round}
+.ov.gauge .fill{fill:none;stroke:var(--ac);stroke-width:10;stroke-linecap:round}
+.ov.gauge .tk{stroke:var(--fg);stroke-width:1;opacity:.5}
+.ov.gauge .nd{stroke:var(--fg);stroke-width:2.4;stroke-linecap:round}
+.ov.gauge .hub{fill:var(--fg)}
+.ov.gauge .gn{position:absolute;left:0;right:0;bottom:6px;text-align:center;line-height:1}
+.ov.gauge .gn b{font-size:32px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
+.ov.gauge .gn i{display:block;font-style:normal;font-size:8px;letter-spacing:.28em;opacity:var(--lb);margin-top:2px}
+.ov.gauge .gk{display:flex;gap:12px;font-size:9.5px;color:var(--fg);opacity:var(--lb)}
+
+/* 08 RAILS: the letterbox carries the readings. The centre of the frame is never touched by construction. */
+.ov.rails{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;display:block;position:absolute;inset:0}
+.ov.rails .rail{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:22px;padding:0 22px;background:var(--bg);border-color:var(--bd);border-style:solid;border-width:0}
+.ov.rails .rail.t{top:0;border-bottom-width:1px}
+.ov.rails .rail.b{bottom:0;border-top-width:1px}
+.ov.rails .rail .k{display:flex;align-items:baseline;gap:6px;font-size:9px;letter-spacing:.16em;color:var(--fg);opacity:var(--lb)}
+.ov.rails .rail .k b{font-size:15px;font-weight:800;letter-spacing:0;opacity:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.ov.rails .rail .k b i{font-style:normal;font-size:9px;font-weight:600;opacity:var(--lb);margin-left:1px}
+.ov.rails .rail .fps b{font-size:21px;color:var(--ac)}
+.ov.rails .rail .strip{flex:1;height:12px;opacity:.9}
+.ov.rails .rail .strip svg{width:100%;height:100%;display:block}
+.ov.rails .rail .strip polyline{fill:none;stroke:var(--fg);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.ov.rails .rail .rt{margin-left:auto;font-size:9px;letter-spacing:.2em;opacity:var(--lb);color:var(--fg)}
+
+/* 09 QUIET: a dot at the edge of the frame that says nothing until it is asked. */
+.ov.quiet{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;align-items:flex-end;justify-content:flex-end}
+.ov.quiet .qt{width:9px;height:9px;border-radius:50%;background:var(--fg);opacity:.8;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.ov.quiet .qc{display:none;flex-direction:column;gap:5px;align-self:stretch;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;backdrop-filter:blur(7px)}
+.ov.quiet .qc .r{display:flex;justify-content:space-between;gap:14px;font-size:10.5px;color:var(--fg);opacity:var(--lb)}
+.ov.quiet .qc .r b{color:var(--fg);opacity:1;font-variant-numeric:tabular-nums}
+.ov.quiet.reveal .qt{display:none}
+.ov.quiet.reveal .qc{display:flex}
+
+/* 10 INK: no card, no plate. The ink is chosen from the scene under it every quarter second and held above the
+   4.5:1 body floor, so the same overlay reads on a white sky and in a black room. --ink and --inkh are set by
+   overlay.js from the measured scene; the fallbacks are the night ink. */
+.ov.ink{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;justify-content:center;gap:2px}
+.ov.ink .ik{display:flex;align-items:baseline;gap:9px}
+.ov.ink .ik b{font-size:34px;font-weight:800;color:var(--ink,var(--fg));letter-spacing:-.02em;text-shadow:0 0 1px var(--inkh,transparent),0 1px 3px var(--inkh,transparent)}
+.ov.ink .ik i{font-style:normal;font-size:10px;letter-spacing:.22em;color:var(--ink,var(--fg));opacity:.9;text-shadow:0 0 1px var(--inkh,transparent),0 1px 3px var(--inkh,transparent)}
+.ov.ink .ir{display:flex;gap:16px;font-size:10px;color:var(--ink,var(--fg));opacity:.88;text-shadow:0 0 1px var(--inkh,transparent),0 1px 3px var(--inkh,transparent)}
+.ov.ink .ir span b{color:var(--ink,var(--fg));opacity:1}

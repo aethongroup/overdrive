@@ -1,3 +1,19 @@
+## 0.8.53 - the ten directions, in the program
+
+- **Ten new overlay directions, each one a real shape.** One Number, Loupe, Baseline, Trace, Shelf, Verdict, Gauge,
+  Rails, Quiet and Ink are in Settings under Look, each with a night and a day paint. They are drawn from the same
+  live readings as every other style, not pictures of a design.
+- **Five of them are one-click presets:** TRACE, GAUGE, RAILS, INK and ONE NUMBER, at the top of the preset list.
+- **One Number** keeps one reading on an opaque plate and the rest behind a held key (Ctrl+Shift+O); after eight
+  seconds of steady frames it folds to a bar, and any movement brings it back.
+- **Rails** draws the letterbox: the top and bottom 34 px bars carry the readings and the frame-time strip, and the
+  middle of the frame is never touched by construction.
+- **Ink** has no plate at all: four times a second the scene around it is measured and the ink is chosen for it, so
+  the same overlay reads on a white sky and in a black room. The measured contrast is held above 4.5:1.
+- **Gauge** is a needle instrument on a 0-240 fps scale, so the reading is a position, not a number to parse.
+- The phone gets the same ten styles in its list, from the same theme table as the desktop.
+- Nothing that was already there changed: the existing styles, their colours and their positions are untouched.
+
 ## 0.8.51 - a frame limiter, and a way to check it
 
 - **New: a frame limiter that goes through NVIDIA's driver.** Set a cap in the Control tab, once the test shows your card holds it, and the driver's own limiter does the work, not something put inside the game.

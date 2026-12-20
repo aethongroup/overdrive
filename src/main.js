@@ -344,12 +344,66 @@ function buildTray() {
 function applyOverlayLook() {
   if (!overlay || overlay.isDestroyed()) return;
   const s = settings(), t = themes.get(s.theme);
-  overlay.setBounds(themes.place(screen.getPrimaryDisplay(), t.size, s.position, s.scale, s.custom));
+  // A full-screen look (RAILS) is the display itself: the letterbox bars have to sit on the screen's own edges,
+  // and the middle of the window is empty by construction, so the game under it is never covered.
+  if (t.fullscreen) overlay.setBounds(screen.getDisplayMatching(overlay.getBounds()).bounds);
+  else overlay.setBounds(themes.place(screen.getPrimaryDisplay(), t.size, s.position, s.scale, s.custom));
   overlay.setOpacity(s.opacity);
   overlay.webContents.send('theme', { theme: t, scale: s.scale });
+  watchScene(t.layout === 'ink');
+}
+// ---- INK: what the scene under the overlay actually looks like ----
+// The direction promises ink that stays readable on any frame, so the colour is not a taste: it is measured. Four
+// times a second the screen is grabbed at 192x108 and the mean light of the ring around the card is read - the ring
+// and not the card, because the card is our own window and measuring it would be measuring the overlay's own paint.
+// White ink on a dark scene and near-black ink on a light one are both above 4.5:1 for every luminance there is, and
+// the opposite colour is drawn as a halo behind the glyphs for the cases in between. Nothing is guessed and nothing
+// is hard-coded: if the measurement fails the overlay keeps the last colour it had.
+let sceneTimer = null, sceneBusy = false;
+function pickInk(lum) {
+  // WCAG relative luminance is already linear, so the ratio is (L1+0.05)/(L2+0.05). Whichever ink wins is the one
+  // drawn; the loser's colour becomes the halo, which is what carries the glyphs over a mid-tone frame.
+  const white = 1.0, black = 0.0;
+  const rw = (white + 0.05) / (lum + 0.05), rb = (lum + 0.05) / (black + 0.05);
+  return rw >= rb
+    ? { ink: '#F4F6F8', halo: 'rgba(0,0,0,.62)', contrast: rw }
+    : { ink: '#0B0D10', halo: 'rgba(255,255,255,.72)', contrast: rb };
+}
+async function sampleScene() {
+  if (!overlay || overlay.isDestroyed() || sceneBusy) return;
+  sceneBusy = true;
+  try {
+    const b = overlay.getBounds(), d = screen.getDisplayMatching(b);
+    const src = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 192, height: 108 } });
+    if (!src.length || !overlay || overlay.isDestroyed()) return;
+    const one = src.find((x) => String(x.display_id) === String(d.id)) || src[0];
+    const img = one.thumbnail, sz = img.getSize(), bmp = img.toBitmap();
+    if (!sz.width || !sz.height) return;
+    // The overlay's own rectangle in thumbnail coordinates, padded out so the ring is outside the card.
+    const x0 = ((b.x - d.bounds.x) / d.bounds.width) * sz.width, y0 = ((b.y - d.bounds.y) / d.bounds.height) * sz.height;
+    const w0 = (b.width / d.bounds.width) * sz.width, h0 = (b.height / d.bounds.height) * sz.height;
+    let sum = 0, n = 0;
+    for (let y = 0; y < sz.height; y++) {
+      for (let x = 0; x < sz.width; x++) {
+        if (x >= x0 && x <= x0 + w0 && y >= y0 && y <= y0 + h0) continue;  // the card itself
+        const i = (y * sz.width + x) * 4;
+        const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+        sum += 0.2126 * lin(bmp[i + 2]) + 0.7152 * lin(bmp[i + 1]) + 0.0722 * lin(bmp[i]);
+        n++;
+      }
+    }
+    if (!n) return;
+    const lum = sum / n, pick = pickInk(lum);
+    overlay.webContents.send('scene', { lum: Math.round(lum * 1000) / 1000, ink: pick.ink, halo: pick.halo, contrast: Math.round(pick.contrast * 100) / 100 });
+  } catch (e) { trace('scene-sample-failed ' + ((e && e.message) || e)); }
+  finally { sceneBusy = false; }
+}
+function watchScene(on) {
+  if (on && !sceneTimer) { sceneTimer = setInterval(sampleScene, 250); sampleScene(); }
+  if (!on && sceneTimer) { clearInterval(sceneTimer); sceneTimer = null; }
 }
 function toggleOverlay(on) {
-  if (!on) { if (overlay) { overlay.close(); overlay = null; } moveMode = false; return false; }
+  if (!on) { watchScene(false); if (overlay) { overlay.close(); overlay = null; } moveMode = false; return false; }
   if (overlay) return true;
   // Hidden and fully transparent until it has the theme and a sample to draw: a transparent window shown too early
   // paints the platform's blank window background, which is a white box flashing over the game.
@@ -795,6 +849,16 @@ if (gotLock) app.whenReady().then(() => {
   reg('CommandOrControl+Shift+L', () => (log ? stopLog() : startLog()));
   reg('CommandOrControl+Shift+T', cycleTheme);
   reg('CommandOrControl+Shift+M', () => setMoveMode(!moveMode));
+  // The reveal key, for the two directions that keep something back (ONE NUMBER's other readings, QUIET's card).
+  // A global shortcut has no key-up, so the key's own auto-repeat is what "held" means here: every repeat refreshes
+  // a 420 ms window and the readings go when the repeats stop. Nothing is left on screen after the key is released.
+  let revealTimer = null;
+  reg('CommandOrControl+Shift+O', () => {
+    if (!overlay || overlay.isDestroyed()) return;
+    overlay.webContents.send('reveal', true);
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => { if (overlay && !overlay.isDestroyed()) overlay.webContents.send('reveal', false); }, 420);
+  });
   // A screenshot and a recording, from anywhere. The recording key starts one and stops it, so the same press gets him
   // out of it.
   reg('CommandOrControl+Shift+S', () => { cap.shot().then((r) => send('capture-state', Object.assign({ recording: cap.state().recording }, r))).catch(() => {}); });

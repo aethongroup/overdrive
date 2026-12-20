@@ -63,10 +63,20 @@ function hex(parts) {
 
 const themes = require(THEMES).THEMES;
 if (!Array.isArray(themes) || themes.length === 0) throw new Error('themes.js has no THEMES');
+// A look is deliberately two themes under one name: the night paint and the day paint, which the picker tells
+// apart with its own day marker. So the uniqueness check is per id, and per name within each half of the pair.
+// The fault it exists to catch is a theme copied by accident, and a night/day pair is not that: until this was
+// fixed the check threw on the first look and the whole suite stopped there, so the phone's list could not be
+// regenerated at all and Styles.kt had drifted behind the gallery.
 const names = new Set();
+const ids = new Set();
 for (const t of themes) {
   if (!t || typeof t.name !== 'string' || !t.name.trim()) throw new Error('a theme has no name: ' + JSON.stringify(t && t.id));
-  if (names.has(t.name)) throw new Error('two themes share the name ' + JSON.stringify(t.name));
+  if (ids.has(t.id)) throw new Error('two themes share the id ' + JSON.stringify(t.id));
+  ids.add(t.id);
+  const key = t.name + (t.day ? '|day' : '');
+  if (names.has(key)) throw new Error('two themes share the name ' + JSON.stringify(t.name) + (t.day ? ' (day)' : ''));
+  names.add(key);
   names.add(t.name);
   if (!t.css) throw new Error('theme ' + t.name + ' has no css');
 }
