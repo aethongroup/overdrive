@@ -52,6 +52,7 @@ object Tr {
         // destination of its own now rather than a list of permissions, and the words its rows need.
         "Appearance" to "المظهر", "Theme" to "السمة", "System" to "النظام", "Light" to "فاتح", "Dark" to "غامق",
         "Look" to "الشكل",
+        "Styles" to "الأنماط",
         "App look" to "شكل التطبيق",
         "Monitor layout" to "شكل المراقبة",
         "CPU, RAM, disk, network" to "المعالج والذاكرة والقرص والشبكة",

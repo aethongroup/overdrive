@@ -1,3 +1,14 @@
+## 0.8.54 - the styles screen
+
+- **Styles is its own screen.** One switch at the top for night and day, then the look tiles with their live
+  previews, the one-click presets, and every style with the filter. Night and day are two real themes, not a light
+  shell over a dark one.
+- **Settings keeps its cards** and gains two: the overlay's live state (position, size, opacity, auto-hide) read from
+  the settings the overlay is actually using, and the two folders - session logs and captures - with their real size
+  on disk, measured rather than estimated.
+- **The monitor is the same one as 0.8.53.** A rebuilt monitor was prepared and not adopted.
+- **The tab row takes its own line** from 1040px down, so no tab hides under the language picker in a narrow window.
+
 ## 0.8.53 - the ten directions, in the program
 
 - **Ten new overlay directions, each one a real shape.** One Number, Loupe, Baseline, Trace, Shelf, Verdict, Gauge,

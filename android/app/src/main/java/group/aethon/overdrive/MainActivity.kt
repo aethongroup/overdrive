@@ -864,7 +864,7 @@ class MainActivity : Activity() {
 
     /** The stable id for a destination, so a capture script presses "tab_set" in every language. */
     private fun navViewId(id: String): Int = when (id) {
-        "mon" -> R.id.tab_mon; "ctl" -> R.id.tab_ctl; "fps" -> R.id.tab_fps
+        "mon" -> R.id.tab_mon; "sty" -> R.id.tab_sty; "ctl" -> R.id.tab_ctl; "fps" -> R.id.tab_fps
         "prof" -> R.id.tab_prof; "set" -> R.id.tab_set
         "bench" -> R.id.tab_bench; "games" -> R.id.tab_games; "perms" -> R.id.tab_perms
         else -> View.NO_ID
@@ -999,6 +999,45 @@ class MainActivity : Activity() {
             if (prefs().getString("dash", "list") == "cards") { root.id = R.id.dash_cards_root; dashboardCards(root) }
             else dashboardList(root)
         }
+        "sty" -> tabScroll { root ->
+            // The gallery: every style the desktop offers, drawn here in its own colours, so the two programs
+            // show one list instead of the phone quietly offering a shorter one.
+            val styleLabel = TextView(this); mono(styleLabel, 11f, HOT, true); styleLabel.setPadding(0, dp(12), 0, dp(6))
+            styleLabel.id = R.id.overlay_style
+            root.addView(styleLabel)
+            val cells = ArrayList<Pair<Int, TextView>>()
+            fun restyle() { if (prefs().getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE")) }
+            fun paintStyles() {
+                val cur = styleOf(prefs()).name
+                styleLabel.text = (tr("Overlay style: ") + cur).uppercase()
+                for ((i, v) in cells) {
+                    val st = STYLES[i]
+                    val bg = GradientDrawable()
+                    bg.setColor(st.bg)
+                    bg.cornerRadius = dp(6).toFloat()
+                    bg.setStroke(if (st.name == cur) dp(2) else dp(1), if (st.name == cur) st.accent else Color.argb(70, 255, 255, 255))
+                    v.background = bg; v.setTextColor(st.fg)
+                }
+            }
+            for (r in 0 until (STYLES.size + 2) / 3) {
+                val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL
+                for (c in 0 until 3) {
+                    val i = r * 3 + c
+                    if (i >= STYLES.size) { row.addView(View(this), LinearLayout.LayoutParams(0, dp(1), 1f)); continue }
+                    val st = STYLES[i]
+                    val v = TextView(this)
+                    v.text = st.name; v.textSize = 9f; v.typeface = Typeface.MONOSPACE; v.gravity = Gravity.CENTER
+                    v.setPadding(dp(4), dp(12), dp(4), dp(12))
+                    val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    lp.setMargins(dp(3), dp(3), dp(3), dp(3))
+                    row.addView(v, lp)
+                    v.setOnClickListener { saveStyle(prefs(), st.name); paintStyles(); restyle() }
+                    cells.add(i to v)
+                }
+                root.addView(row)
+            }
+            paintStyles()
+        }
         "ctl" -> tabScroll { root ->
             val c = panel(); title(c, "What this phone reports"); root.addView(c)
             val note = TextView(this); mono(note, 11f, MUTE)
@@ -1040,43 +1079,6 @@ class MainActivity : Activity() {
         "fps" -> tabScroll { root ->
             root.addView(btn("Show overlay over other apps") { startOverlay() }.apply { this.id = R.id.overlay_show })
             root.addView(btn("Hide overlay") { startService(Intent(this, OverlayService::class.java).setAction("STOP")) }.apply { this.id = R.id.overlay_hide })
-            // The gallery: every style the desktop offers, drawn here in its own colours, so the two programs
-            // show one list instead of the phone quietly offering a shorter one.
-            val styleLabel = TextView(this); mono(styleLabel, 11f, HOT, true); styleLabel.setPadding(0, dp(12), 0, dp(6))
-            styleLabel.id = R.id.overlay_style
-            root.addView(styleLabel)
-            val cells = ArrayList<Pair<Int, TextView>>()
-            fun restyle() { if (prefs().getBoolean("running", false)) startService(Intent(this, OverlayService::class.java).setAction("RESTYLE")) }
-            fun paintStyles() {
-                val cur = styleOf(prefs()).name
-                styleLabel.text = (tr("Overlay style: ") + cur).uppercase()
-                for ((i, v) in cells) {
-                    val st = STYLES[i]
-                    val bg = GradientDrawable()
-                    bg.setColor(st.bg)
-                    bg.cornerRadius = dp(6).toFloat()
-                    bg.setStroke(if (st.name == cur) dp(2) else dp(1), if (st.name == cur) st.accent else Color.argb(70, 255, 255, 255))
-                    v.background = bg; v.setTextColor(st.fg)
-                }
-            }
-            for (r in 0 until (STYLES.size + 2) / 3) {
-                val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL
-                for (c in 0 until 3) {
-                    val i = r * 3 + c
-                    if (i >= STYLES.size) { row.addView(View(this), LinearLayout.LayoutParams(0, dp(1), 1f)); continue }
-                    val st = STYLES[i]
-                    val v = TextView(this)
-                    v.text = st.name; v.textSize = 9f; v.typeface = Typeface.MONOSPACE; v.gravity = Gravity.CENTER
-                    v.setPadding(dp(4), dp(12), dp(4), dp(12))
-                    val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                    lp.setMargins(dp(3), dp(3), dp(3), dp(3))
-                    row.addView(v, lp)
-                    v.setOnClickListener { saveStyle(prefs(), st.name); paintStyles(); restyle() }
-                    cells.add(i to v)
-                }
-                root.addView(row)
-            }
-            paintStyles()
             val ivs = longArrayOf(1000, 2000, 5000)
             fun ivText() = (tr("Overlay refresh: ") + (prefs().getLong("interval", 2000L) / 1000) + tr(" s (longer saves battery)")).uppercase()
             val ivBtn = btn(ivText()) {}

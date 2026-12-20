@@ -5,6 +5,7 @@
      same in every language and survives a copy change, so every control a harness needs to find carries one. -->
 <resources>
     <item name="tab_mon" type="id" />
+    <item name="tab_sty" type="id" />
     <item name="tab_ctl" type="id" />
     <item name="tab_fps" type="id" />
     <item name="tab_prof" type="id" />

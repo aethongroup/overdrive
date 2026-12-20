@@ -11,6 +11,7 @@ object Tabs {
     /** Destination id, and the English label the i18n tables carry. */
     val ORDER: List<Pair<String, String>> = listOf(
         "mon" to "Monitor",
+        "sty" to "Styles",
         "ctl" to "Control",
         "fps" to "FPS Overlay",
         "bench" to "Benchmark",
