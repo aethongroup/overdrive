@@ -87,7 +87,11 @@ def parse_kotlin_pairs(body):
     return {_kotlin_unesc(k): _kotlin_unesc(v) for k, v in KPAIR.findall(body)}
 
 
-DESKTOP_BLOCK = re.compile(r'\n("([A-Za-z_-]+)": \{)(.*?)\n\}', re.S)
+# The desktop file indents every table one space under window.I18N_DATA, so a pattern anchored on a line
+# that starts exactly with the quote matched nothing at all: load_desktop() returned no tables, and the gate
+# then reported all 97 picker languages as having no desktop table (the 291 failures of 2026-12-20). Leading
+# whitespace is part of the file, so it is part of the pattern.
+DESKTOP_BLOCK = re.compile(r'\n\s*("([A-Za-z_-]+)": \{)(.*?)\n\s*\}', re.S)
 PAIR = re.compile(r'"((?:[^"\\]|\\.)*)":\s*"((?:[^"\\]|\\.)*)"')
 
 
