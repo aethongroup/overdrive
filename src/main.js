@@ -599,6 +599,10 @@ function startDemo() {
 }
 if (gotLock) app.whenReady().then(() => {
   trace('ready');
+  // The updater starts here, once, after the window is up: it asks the feed, verifies the sha256 the row
+  // publishes and hands the file over with the shared shape. It never throws into the app - every failure
+  // is a line in update.log, which is the file a self-update proof reads.
+  try { require('./updater').start(); } catch (e) { trace('updater-not-started ' + (e && e.message)); }
   // No page in this app may ask for a device, with one exception: the recording page, while a recording is running,
   // for the screen. That check lives in capturewin.allowPermission and refuses everything else, including the app's
   // own window and any page that replaced it.
