@@ -92,9 +92,14 @@ for t in 1 2 3 4 9 16; do
   say "captured ar-$t.png ($(wc -c < "$OUT/ar-$t.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
 done
 # THE ASSERTION, not a report. Until 2026-12-22 this block printed how many Arabic strings each frame held and
-# exited 0 whatever it found, so the workflow passed while the shipped package carried no localization at all:
-# every string in the app is an English literal in Kotlin, there is no res/values-ar, and the gate photographed
-# an English screen on an ar-EG device and called the run green. A count that nobody acts on is not a check.
+# exited 0 whatever it found, so the workflow would pass on an English screen as readily as on an Arabic one.
+# A count that nobody acts on is not a check.
+#
+# The app itself is NOT the gap, and the first version of this comment said it was: Tr.kt carries 95 locale maps
+# including a hand-written Arabic one, resolves the device's full tag then its base tag then English, and has a
+# picker and RTL handling. The English strings in the Kotlin sources are the KEYS passed to tr("..."), which is
+# the shape a translated app should have. What was missing was the assertion that the screen actually came up in
+# the language the run set - which is what this block now makes.
 python3 - "$OUT" <<'PY' || AR_FAILED=1
 import re, sys, glob, os
 out = sys.argv[1]
