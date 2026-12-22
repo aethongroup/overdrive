@@ -27,6 +27,7 @@ assert_app_focus() {
 
 mkdir -p "$OUT"
 say() { echo ":: $*"; }
+AR_FAILED=0
 PKG=group.aethon.overdrive
 ACT=$PKG/.MainActivity
 
@@ -90,7 +91,11 @@ for t in 1 2 3 4 9 16; do
   adb shell uiautomator dump /sdcard/ui-$t.xml >/dev/null 2>&1 && adb pull /sdcard/ui-$t.xml "$OUT/ui-$t.xml" >/dev/null 2>&1
   say "captured ar-$t.png ($(wc -c < "$OUT/ar-$t.png") bytes) focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
 done
-python3 - "$OUT" <<'PY'
+# THE ASSERTION, not a report. Until 2026-12-22 this block printed how many Arabic strings each frame held and
+# exited 0 whatever it found, so the workflow passed while the shipped package carried no localization at all:
+# every string in the app is an English literal in Kotlin, there is no res/values-ar, and the gate photographed
+# an English screen on an ar-EG device and called the run green. A count that nobody acts on is not a check.
+python3 - "$OUT" <<'PY' || AR_FAILED=1
 import re, sys, glob, os
 out = sys.argv[1]
 for f in sorted(glob.glob(os.path.join(out, 'ui-*.xml'))):
@@ -102,6 +107,23 @@ for f in sorted(glob.glob(os.path.join(out, 'ui-*.xml'))):
         print('   ar:', t)
     print('   language control reads the Arabic name:', any('\u0627\u0644\u0639\u0631\u0628\u064a\u0629' in t for t in texts))
     print('   latin left:', [t for t in texts if re.search(r'[A-Za-z]{3,}', t)][:6])
+
+if not glob.glob(os.path.join(out, 'ui-*.xml')):
+    print('FAIL: no ui dump was captured, so whether the app rendered Arabic was not measured')
+    sys.exit(1)
+total_ar = 0
+frames = 0
+for f in sorted(glob.glob(os.path.join(out, 'ui-*.xml'))):
+    x = open(f, encoding='utf-8').read()
+    frames += 1
+    total_ar += len([t for t in re.findall(r'text="([^"]*)"', x)
+                     if any('\u0600' <= c <= '\u06ff' for c in t)])
+print(':: %d frame(s), %d Arabic string(s) in total' % (frames, total_ar))
+if total_ar == 0:
+    print('FAIL: not one Arabic string appears in any frame the app rendered on an ar-EG device. The package')
+    print('      carries no localized UI - every string is an English literal - so this gate has been')
+    print('      photographing English and calling it Arabic.')
+    sys.exit(1)
 PY
 
 # ---- the light theme, at the two widths the owner asked for, with the labels Arabic ----
@@ -157,3 +179,10 @@ else
   say "could not find the light chip, so there is no light-theme frame in this run"
   echo "light: the light chip was not found in the dump" >> "$OUT/problems.txt"
 fi
+
+# The verdict. A language gate that reports and does not fail is a gate that certifies whatever it saw.
+if [ "${AR_FAILED:-0}" = "1" ]; then
+  echo "RESULT: FAILED - the app rendered no Arabic on an ar-EG device, so the package carries no localized UI"
+  exit 1
+fi
+echo "RESULT: the app rendered Arabic on an ar-EG device"
