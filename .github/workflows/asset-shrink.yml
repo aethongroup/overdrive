@@ -1,0 +1,36 @@
+name: asset shrink
+
+# A file that used to hold artwork and now holds a placeholder. Measured 2026-12-22 on the ORION tree: 154
+# asset paths under 2 KB whose own history holds over 20 KB, and every check in the fleet passed because a
+# placeholder and an icon are both a file with the right name. The guard reads the file's own history, so it
+# refuses to measure a shallow clone - checkout with fetch-depth: 0 or it reports COULD-NOT-RUN, never clean.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 4 * * *'
+  push:
+    branches: [main]
+
+concurrency:
+  group: asset-shrink
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The guard catches the shapes it was written for, before it judges this tree
+        run: node tools/check-asset-shrink.mjs --fixtures
+      - name: No file here holds a placeholder where artwork used to be
+        run: node tools/check-asset-shrink.mjs --root .
+      - name: The change guard catches a bulk replacement, before it judges this push
+        run: node tools/check-asset-collapse.mjs --fixtures
+      - name: No commit in this push replaced artwork in bulk
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: bash tools/check-asset-collapse-push.sh
