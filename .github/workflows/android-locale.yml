@@ -6,8 +6,11 @@ on: workflow_dispatch
 
 # One run per ref. a newer run waits instead of cancelling, because this workflow publishes a release and a cancel mid-publish leaves a partial one.
 concurrency:
+  # A publish never cancels: this workflow uploads an evidence release, and a cancel mid-publish leaves a
+  # partial one. The comment above said "a newer run waits instead of cancelling" while the key said true -
+  # the same contradiction the fleet swept on 2026-12-22, found here in a second repository.
   group: android-locale-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   locale:
     runs-on: ubuntu-24.04
