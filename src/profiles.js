@@ -4,13 +4,36 @@ const DEFAULTS = [
   { id: 'balanced', name: 'Balanced', powerPlan: 'balanced', gpuPowerPct: 100, overlay: false, log: false, preset: null },
   { id: 'quiet', name: 'Quiet', powerPlan: 'saver', gpuPowerPct: 70, overlay: false, log: false, preset: null },
   { id: 'gaming', name: 'Gaming', powerPlan: 'performance', gpuPowerPct: 100, overlay: true, log: false, preset: 'competitive' },
-  { id: 'battery', name: 'Laptop battery', powerPlan: 'saver', gpuPowerPct: 60, overlay: true, log: false, preset: 'battery' }
+  { id: 'battery', name: 'Laptop battery', powerPlan: 'saver', gpuPowerPct: 60, overlay: true, log: false, preset: 'battery' },
+  // A game whose anti-cheat refuses injected overlays gets the one reading that is still honest there: REDLINE's own
+  // frame reading, drawn by a separate window and taken from Windows' present events, never from the game. The look
+  // is the glass bar, the session is logged, and no hardware change rides along - a game starting is not the person
+  // agreeing to a power-plan change, and that rule already holds for every auto-profile.
+  { id: 'valorant', name: 'VALORANT', powerPlan: 'balanced', gpuPowerPct: 100, overlay: true, log: true, preset: null,
+    theme: 'look-aurora', position: 'bottom-left', scale: 1, opacity: 0.92, autoHide: true }
 ];
+// Bumped when a built-in profile is added, so an install that predates it receives it exactly once.
+const BUILTINS = 2;
 const file = (dir) => path.join(dir, 'profiles.json');
+const builtinMark = (dir) => path.join(dir, 'profiles-builtins.json');
 const POWER_PLANS = ['balanced', 'saver', 'performance'];
 const isProfile = (x) => x && typeof x === 'object' && typeof x.id === 'string' && x.id !== '' && typeof x.name === 'string' && x.name.trim() !== '';
 function load(dir) {
-  try { const a = JSON.parse(fs.readFileSync(file(dir), 'utf8')); return Array.isArray(a) ? a.filter(isProfile) : DEFAULTS.slice(); } catch { return DEFAULTS.slice(); }
+  let list;
+  try { const a = JSON.parse(fs.readFileSync(file(dir), 'utf8')); list = Array.isArray(a) ? a.filter(isProfile) : DEFAULTS.slice(); } catch { return DEFAULTS.slice(); }
+  // A built-in profile added after this file was written is not in it. Add the missing ones once and record it, so a
+  // profile that ships with the app also exists on an install older than it - and a built-in somebody deleted on
+  // purpose stays deleted, because the record says this has already happened.
+  try {
+    const seen = JSON.parse(fs.readFileSync(builtinMark(dir), 'utf8'));
+    if (Number(seen && seen.builtins) >= BUILTINS) return list;
+  } catch { /* no record yet: this is the run that writes it */ }
+  const have = new Set(list.map((x) => x.id));
+  const added = DEFAULTS.filter((d) => !have.has(d.id));
+  if (added.length) list = list.concat(added.map((d) => ({ ...d })));
+  try { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file(dir), JSON.stringify(list, null, 2)); fs.writeFileSync(builtinMark(dir), JSON.stringify({ builtins: BUILTINS })); }
+  catch { /* a read-only profile still reads: the merge is only lost, never the list */ }
+  return list;
 }
 function save(dir, list) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file(dir), JSON.stringify(list, null, 2)); return list; }
 // An id that works for any language: letters and digits of every script are kept ("ألعاب" stays "ألعاب"), anything else becomes "-".
@@ -29,7 +52,14 @@ function upsert(dir, p) {
     // A profile is not only hardware. It also says which overlay style to wear and whether the session is logged,
     // so assigning it to a game switches the whole setup and not one third of it.
     log: !!p.log,
-    preset: typeof p.preset === 'string' && p.preset.trim() !== '' ? p.preset.trim().slice(0, 40) : null };
+    preset: typeof p.preset === 'string' && p.preset.trim() !== '' ? p.preset.trim().slice(0, 40) : null,
+    // A profile may name its overlay look itself instead of borrowing a preset, which is how the VALORANT profile
+    // wears the glass bar without adding a preset tile that would ask for a power-plan change when clicked.
+    theme: typeof p.theme === 'string' && p.theme.trim() !== '' ? p.theme.trim().slice(0, 60) : null,
+    position: typeof p.position === 'string' && p.position.trim() !== '' ? p.position.trim().slice(0, 20) : null,
+    scale: Number.isFinite(Number(p.scale)) ? Math.min(2, Math.max(0.6, Number(p.scale))) : null,
+    opacity: Number.isFinite(Number(p.opacity)) ? Math.min(1, Math.max(0.2, Number(p.opacity))) : null,
+    autoHide: typeof p.autoHide === 'boolean' ? p.autoHide : null };
   if (i >= 0) list[i] = clean; else list.push(clean);
   return save(dir, list);
 }

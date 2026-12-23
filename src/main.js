@@ -425,14 +425,36 @@ function setMoveMode(on) {
   send('movemode', on); return on;
 }
 let pmError = null;
+// Games whose anti-cheat is documented to refuse a trace session that starts while they run, and to block injected
+// overlays outright. The list is about what the game does to the session, never about what REDLINE does to the game:
+// nothing here is injected and nothing reads the game's memory.
+const ANTI_CHEAT_GAMES = { 'valorant.exe': 'VALORANT', 'valorant-win64-shipping.exe': 'VALORANT' };
+let pendingGame = null, pendingGameAt = 0;
+const PENDING_GAME_MS = 15 * 60 * 1000;
+// A missing frame reading has two real causes in a game like this, and the administrator hint alone would be the wrong
+// answer for both. The hint is kept after the real causes because it is still true when it is the one that applies.
+function traceFailure(why) {
+  const launched = pendingGame && Date.now() - pendingGameAt < PENDING_GAME_MS ? pendingGame : null;
+  const key = String(launched || curGame || '').toLowerCase();
+  const name = ANTI_CHEAT_GAMES[key];
+  if (!name) return why;
+  const lead = odT('%s runs an anti-cheat that can refuse a frame-reading session started while the game is running, and the overlay cannot draw over the game in Fullscreen. Start REDLINE before %s and run the game in Fullscreen Windowed. Nothing is injected into the game and no game memory is read.').split('%s').join(name);
+  return (lead + ' ' + why).trim();
+}
+// The frame reading comes from PresentMon, which reads Windows' own present events. It is started apart from the
+// overlay window so a game can be launched with the session already up: a session that begins mid-match is the one an
+// anti-cheat may refuse, and the reading would then be missing for the whole game.
+function ensurePresentMon() {
+  if (pm || demo) return { ok: true, running: true };
+  const h = engine.startPresentMon(
+    (f) => { if (f) { lastFps = f; lastFpsAt = Date.now(); } else if (Date.now() - lastFpsAt > 3000) lastFps = null; },
+    (why) => { pm = null; lastFps = null; pmError = traceFailure(why); send('overlay-state', { on: !!overlay, perGameFps: false, error: pmError }); }); // PresentMon died: stop claiming per-game FPS
+  if (h.ok) { pm = h; pmError = null; } else pmError = h.error;
+  return { ok: h.ok, running: h.ok, error: h.error };
+}
 function setOverlay(on) {
   const r = toggleOverlay(on);
-  if (r && !pm && !demo) {
-    const h = engine.startPresentMon(
-      (f) => { if (f) { lastFps = f; lastFpsAt = Date.now(); } else if (Date.now() - lastFpsAt > 3000) lastFps = null; },
-      (why) => { pm = null; lastFps = null; pmError = why; send('overlay-state', { on: !!overlay, perGameFps: false, error: why }); }); // PresentMon died: stop claiming per-game FPS
-    if (h.ok) { pm = h; pmError = null; } else pmError = h.error;
-  }
+  if (r && !pm && !demo) ensurePresentMon();
   if (!r && pm) { pm.stop(); pm = null; lastFps = null; }
   const st = { on: r, perGameFps: !!pm || !!demo, error: r && !pm && !demo ? pmError : null };
   send('overlay-state', st);
@@ -480,10 +502,22 @@ async function confirmHardwareChanges(label) {
 // Kept in one place so a game starting and a person pressing Apply do exactly the same thing to the screen.
 function applyProfileOverlay(p) {
   const out = { preset: { ok: true, skipped: true }, log: { ok: true, skipped: true } };
-  const preset = p.preset ? PRESETS.find((x) => x.id === p.preset) : null;
-  if (preset) {
-    saveSettings({ theme: preset.theme, position: preset.position, scale: preset.scale, opacity: preset.opacity, autoHide: preset.autoHide });
-    out.preset = { ok: true, id: preset.id, theme: preset.theme };
+  // A profile can carry its own overlay look instead of a preset (the VALORANT profile wears the glass bar). Only one
+  // of the two paths may write these settings, or the profile's look and the preset's would fight over the same keys.
+  if (p.theme && themes.get(p.theme)) {
+    const look = { theme: p.theme };
+    if (p.position) look.position = p.position;
+    if (p.scale != null) look.scale = p.scale;
+    if (p.opacity != null) look.opacity = p.opacity;
+    if (typeof p.autoHide === 'boolean') look.autoHide = p.autoHide;
+    saveSettings(look);
+    out.preset = { ok: true, id: 'look:' + p.theme, theme: p.theme };
+  } else {
+    const preset = p.preset ? PRESETS.find((x) => x.id === p.preset) : null;
+    if (preset) {
+      saveSettings({ theme: preset.theme, position: preset.position, scale: preset.scale, opacity: preset.opacity, autoHide: preset.autoHide });
+      out.preset = { ok: true, id: preset.id, theme: preset.theme };
+    }
   }
   if (typeof p.log === 'boolean') {
     if (p.log && !log) startLog();
@@ -636,7 +670,16 @@ if (gotLock) app.whenReady().then(() => {
   handle('game-remove', (_e, p) => { gsave(gload().filter((x) => x.path !== p)); return true; });
   handle('game-launch', (_e, p) => {
     if (!gload().some((x) => x.path === p) || !okExe(p)) return { ok: false, error: 'Not in your library or file is missing' };
-    try { const c = require('child_process').spawn(p, [], { detached: true, stdio: 'ignore', cwd: path.dirname(p) }); c.on('error', () => {}); c.unref(); return { ok: true }; }
+    // The trace session goes up before the game does. The game's own profile decides whether that is wanted: a profile
+    // with the overlay on needs the reading, and a game whose anti-cheat would refuse a session started afterwards only
+    // gets an honest number this way. A failure here never stops the launch.
+    const st0 = settings();
+    const pid0 = st0.autoProfiles && st0.autoProfiles[path.basename(p)];
+    const prof0 = pid0 ? profiles.load(dir()).find((x) => x.id === pid0) : null;
+    pendingGame = path.basename(p); pendingGameAt = Date.now();
+    let traced = !!pm;
+    if ((prof0 && prof0.overlay) || overlay) { try { traced = ensurePresentMon().ok; } catch { traced = false; } }
+    try { const c = require('child_process').spawn(p, [], { detached: true, stdio: 'ignore', cwd: path.dirname(p) }); c.on('error', () => {}); c.unref(); return { ok: true, trace: traced }; }
     catch (e) { return { ok: false, error: String(e.message || e) }; }
   });
   handle('info', () => engine.staticInfo());

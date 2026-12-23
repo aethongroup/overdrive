@@ -1,3 +1,24 @@
+## 0.8.59 - VALORANT, the honest way
+
+- **A VALORANT profile that is ready to pick.** Assign VALORANT to it in Games and the program switches itself when the
+  game starts: the glass bar in the corner with the frame rate, the two temperatures and the frame time, and the match
+  recorded so the frame trace is in Timeline afterwards. No power-plan or GPU change rides along - a game starting is
+  not you agreeing to a hardware change, and that was already the rule for every auto-profile.
+- **The frame reading starts before the game does.** The reading comes from PresentMon, which watches the frames Windows
+  presents - no injection into the game, no read of its memory, nothing from the game client. It now comes up before a
+  game is launched from the library rather than when the overlay is switched on, because an anti-cheat can refuse a
+  reading session that begins while its game is already running.
+- **A missing reading now says why.** In VALORANT the two real causes are named: the game is in Fullscreen, where a
+  window cannot draw over it, or the anti-cheat refused the session. It says to start the program first and to run the
+  game in Fullscreen Windowed, instead of the administrator hint alone, which would be the wrong answer there.
+- **What it never does, in this game or any other.** Nothing is injected into a game, no game memory is read, and the
+  game client is never touched. Riot's own pages say why that matters: since 6 October 2026 they block game-memory
+  access for unknown applications, and the tools that draw by loading a DLL into the game - RivaTuner among them - are
+  now refused. The reading REDLINE shows is this machine's own frame rate, which is not game data and not on that list.
+- **No claim of approval.** Riot publishes no allow list and blesses no application by name, so nothing here says
+  "Riot-approved" and nothing promises the game will always allow it. If a reading ever stops, it shows n/a and says
+  which of the two causes it saw.
+
 ## 0.8.58 - Aurora Glass
 
 - **The look he picked.** Frosted glass cards standing on a coloured light field: every reading is a ring gauge
@@ -480,3 +501,4 @@ Desktop, web and site. **The Android APK stays at 0.7.1**: the phone launch scre
 ### Added
 - **Launch film on first open.** The app opens on the REDLINE mark drawing itself and taking one slow breath, with the wordmark under it. One tap anywhere, a key press or the end of the clip closes it. Shown once per device: the flag lives in the profile (`launch.json` on desktop, app preferences on Android, `localStorage` on the web), so installing an update does not bring it back. Reduced motion gets the last frame as a still and closes itself. No film file shipped means no launch screen at all. It is the launch screen only, never the app's own window chrome.
 - The film is the delivered file (`src/media/launch-512.mp4` / `launch-360.mp4`): phone width gets the 360 one, anything wider the 512 one.
+

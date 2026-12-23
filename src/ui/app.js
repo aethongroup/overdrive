@@ -251,7 +251,11 @@ $('bRun').onclick = async () => {
 };
 async function drawProfiles() {
   const l = await od.profiles();
-  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · <i>overlay</i>' : ''}${p.preset ? ' · <i>preset</i> ' + esc(p.preset) : ''}${p.log ? ' · <i>log</i>' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
+  // A profile can wear a look of its own instead of a preset (the VALORANT profile wears the glass bar), and the row
+  // says which one, by the name the Styles screen gives it, so the list reads the same as the screen it comes from.
+  let names = new Map();
+  try { names = new Map(((await od.themes()).themes || []).map((t) => [t.id, t.name])); } catch { /* no list: the id stands in */ }
+  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · <i>overlay</i>' : ''}${p.preset ? ' · <i>preset</i> ' + esc(p.preset) : ''}${p.theme ? ' · <i>' + esc(T('Look')) + '</i> ' + esc(names.get(p.theme) || p.theme) : ''}${p.log ? ' · <i>log</i>' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
   $('pList').querySelectorAll('button').forEach((b) => b.onclick = async () => {
     const r = await od.applyProfile(b.dataset.id); const x = r.results || {};
     $('pMsg').textContent = r.ok ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${x.gpu.ok ? 'applied' : x.gpu.error}.` : r.error;

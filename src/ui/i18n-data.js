@@ -2,6 +2,8 @@
 // Arabic is hand-written; other languages are machine-translated and added in batches.
 window.I18N_DATA = {
  "ar": {
+  "A game with a kernel anti-cheat (VALORANT) shows the overlay only in Fullscreen Windowed, because a window cannot draw over exclusive Fullscreen. The match is recorded either way, and its frame trace is in Timeline after.": "اللعبة التي تعمل بنظام مكافحة غش على مستوى النواة (VALORANT) تُظهر الطبقة فوق اللعبة في وضع Fullscreen Windowed فقط، لأن النافذة لا تستطيع الرسم فوق ملء الشاشة الحصري. تُسجَّل المباراة على أي حال، ويظهر مخطط الإطارات في Timeline بعدها.",
+  "%s runs an anti-cheat that can refuse a frame-reading session started while the game is running, and the overlay cannot draw over the game in Fullscreen. Start REDLINE before %s and run the game in Fullscreen Windowed. Nothing is injected into the game and no game memory is read.": "%s يعمل مع نظام مكافحة غش قد يرفض جلسة قراءة إطارات تبدأ بعد تشغيل اللعبة، والطبقة لا تستطيع الرسم فوق اللعبة في وضع Fullscreen. شغّل REDLINE قبل %s واجعل اللعبة في Fullscreen Windowed. لا شيء يُحقن في اللعبة ولا تُقرأ ذاكرتها.",
   "Below 60. Check the 1% low and the frame time.": "أقل من ٦٠. راجع أدنى ١٪ وزمن الإطار.",
   "PresentMon is not running, so there is nothing to judge.": "برنامج PresentMon لا يعمل، فلا يوجد ما يمكن الحكم عليه.",
   "Saving to %s": "الحفظ في %s",
