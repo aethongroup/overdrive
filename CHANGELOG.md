@@ -1,3 +1,17 @@
+## 0.8.58 - Aurora Glass
+
+- **The look he picked.** Frosted glass cards standing on a coloured light field: every reading is a ring gauge
+  with a thin numeral inside it. Night is the same glass over a dark field with the colour glowing in at the
+  edges; day is the same glass over a near-white field with the same glow at the edges. It is the default
+  dashboard now, and Timeline, Wall and Monitor are still there in Settings for anyone who wants them.
+- **The overlay is one glass bar.** The in-game overlay gains the same material as the app: a single bar with the
+  frame rate, the two temperatures and the frame time in a row, in the program's own night and day paints. It is
+  a look in the Styles screen like every other, and the phone's style list is generated from the same table, so
+  the two screens never drift.
+- **Nothing was taken away.** Every reading, row and chart the other layouts show is still on the screen; the
+  ring carries the same number the bar did, and the trace block now sits under the readings instead of above
+  them in this look.
+
 ## 0.8.57 - the monitor remembers
 
 - **Timeline.** The Monitor screen now carries the last eight recorded runs, the selected run as a frame-time heat
