@@ -43199,6 +43199,14 @@
    "added": "2026-12-20",
    "added_by": "redline-timeline",
    "class": "pending"
+  },
+  {
+   "surface": "desktop",
+   "lang": "*",
+   "key": "A game with a kernel anti-cheat (VALORANT) shows the overlay only in Fullscreen Windowed, because a window cannot draw over exclusive Fullscreen. The match is recorded either way, and its frame trace is in Timeline after.",
+   "reason": "new VALORANT string, no translation pass has run over it - it is carried in the ar map, which is hand-written, and in no other locale yet. A named dated gap rather than English written into 157 maps, which the english-words check exists to catch",
+   "added": "2026-12-23",
+   "added_by": "instinct"
   }
  ]
 }
