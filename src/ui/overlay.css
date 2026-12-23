@@ -303,3 +303,17 @@ body.drag,body.drag .ov{-webkit-app-region:drag}body.drag .ov{outline:2px dashed
 .ov.columns .c b{font-size:25px;line-height:1}
 .ov.columns .c b i{font-size:9px;font-style:normal;opacity:var(--lb)}
 .ov.columns .c span{font-size:8px;letter-spacing:.12em;opacity:var(--lb)}
+
+/* ---- AURORA GLASS (his pick, direction 8): ONE glass bar ----
+   The sheet says it plainly: a single glass bar, the same material as the app. So the bar is the theme's own
+   background and border, the readings sit in a row, and the frame rate leads in the accent. */
+.ov.aurora{flex-direction:row;align-items:center;justify-content:center;gap:0;padding:10px 18px;
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:0 16px 40px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.24)}
+.ov.aurora .au{display:flex;align-items:center;justify-content:space-between;width:100%;gap:22px}
+.ov.aurora .au-c{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.ov.aurora .au-c b{font-size:17px;font-weight:600;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.ov.aurora .au-c b i{font-style:normal;font-size:10px;opacity:var(--lb,.7);margin-left:2px;font-weight:500}
+.ov.aurora .au-c span{font-size:8px;letter-spacing:.2em;opacity:var(--lb,.7);font-weight:600;white-space:nowrap}
+.ov.aurora .au-c.lead b{font-size:30px;font-weight:700;color:var(--ac)}
+.ov.aurora .au-c + .au-c{padding-left:20px;border-left:1px solid var(--bd)}

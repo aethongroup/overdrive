@@ -14,6 +14,7 @@
     return l.filter((x) => x.look && !/-l$/.test(x.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
   };
   const DASH = [
+    ['aurora', 'Aurora Glass', 'Frosted glass on coloured light, every reading a ring'],
     ['timeline', 'Timeline', 'The frame-time line is the page, four cards under it'],
     ['wall', 'Wall', 'Every reading at once as a grid of cards'],
     ['monitor', 'Monitor', 'One dense table of rows, fastest to scan']
@@ -24,7 +25,7 @@
     try { const d = window.I18N_DATA && window.I18N_DATA[window.odLang ? odLang() : 'en']; return (d && d[x]) || x; } catch (e) { return x; }
   };
   const mode = () => localStorage.getItem(KEY_MODE) === 'light' ? 'light' : 'dark';
-  const dash = () => localStorage.getItem(KEY_DASH) || 'timeline';
+  const dash = () => localStorage.getItem(KEY_DASH) || 'aurora';
   const lookId = (id) => mode() === 'light' ? id + '-l' : id;
   const sample = () => ({
     cpu: { load: 41, tempC: 58, clockGHz: 4.9, perCore: [38, 44, 39, 51, 33, 47, 42, 36] },

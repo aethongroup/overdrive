@@ -34,6 +34,8 @@ val STYLES = listOf(
     OStyle("D9 · Quiet", 0xF2FFFFFF.toInt(), 0xFF10141A.toInt(), 0xFF2F6B8F.toInt(), 0),
     OStyle("D10 · Ink", 0x9E000000.toInt(), 0xFFF4F6F8.toInt(), 0xFFFFFFFF.toInt(), 0),
     OStyle("D10 · Ink", 0xB8FFFFFF.toInt(), 0xFF0B0D10.toInt(), 0xFF0B0D10.toInt(), 0),
+    OStyle("Aurora Glass", 0x850C101A.toInt(), 0xFFF2F6FB.toInt(), 0xFF5FF0D8.toInt(), 161),
+    OStyle("Aurora Glass", 0x9EFFFFFF.toInt(), 0xFF101828.toInt(), 0xFF08584D.toInt(), 0),
     OStyle("04 · Pin Cards", 0xED10151C.toInt(), 0xFFEEF2F6.toInt(), 0xFF58C8B4.toInt(), 0),
     OStyle("04 · Pin Cards", 0xF5FFFFFF.toInt(), 0xFF18202A.toInt(), 0xFF1F8A78.toInt(), 0),
     OStyle("T1 · Dock", 0xED1A130A.toInt(), 0xFFF7EFE2.toInt(), 0xFFD8A25E.toInt(), 0),

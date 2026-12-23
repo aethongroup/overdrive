@@ -1,0 +1,205 @@
+/* ============================================================================
+   REDLINE — AURORA GLASS (his pick: direction 8)
+   Frosted glass cards standing on a coloured light field. Every reading is a
+   ring gauge with a thin numeral inside it. Night is the same glass over a dark
+   field; day is the same glass over a soft light field.
+
+   One stylesheet, one tiny reader (aurora.js sets --v from the bar the program
+   already writes). No markup change, no behaviour change, no reading removed:
+   every number, row and chart that the other layouts show is still here.
+   ============================================================================ */
+
+/* ---------- the light field ---------------------------------------------- */
+/* The field is painted by the body itself. A ::before with a negative z-index sits behind the body's own
+   background and never shows, which is exactly what the first cut of this file did. */
+body[data-look="aurora"]{
+  background:
+    radial-gradient(620px 620px at -2% 0%, rgba(26,226,204,.38), transparent 62%),
+    radial-gradient(600px 600px at 102% 2%, rgba(132,96,255,.36), transparent 62%),
+    radial-gradient(700px 560px at 102% 100%, rgba(40,118,255,.30), transparent 64%),
+    radial-gradient(520px 480px at 0% 100%, rgba(255,120,186,.18), transparent 62%),
+    linear-gradient(180deg,#0b0e16,#080a11 55%,#0b0e16)!important;
+  background-attachment:fixed!important;
+  background-color:#080a11!important;
+}
+body[data-look="aurora"][data-mode="light"]{
+  background:
+    radial-gradient(520px 620px at -4% 8%, rgba(150,236,220,.55), transparent 62%),
+    radial-gradient(520px 620px at 104% 4%, rgba(196,186,255,.50), transparent 62%),
+    radial-gradient(620px 520px at 100% 100%, rgba(178,208,255,.45), transparent 66%),
+    radial-gradient(560px 480px at 2% 104%, rgba(255,214,196,.42), transparent 64%),
+    linear-gradient(180deg,#ffffff,#fbfcfe 60%,#ffffff)!important;
+  background-attachment:fixed!important;
+  background-color:#ffffff!important;
+}
+body[data-look="aurora"]::before{content:none!important;background:none!important}
+body[data-look="aurora"]::after{content:none!important;background:none!important}
+
+/* ---------- title bar: a strip of the same glass -------------------------- */
+body[data-look="aurora"] .tb{
+  background:rgba(12,16,26,.55)!important;
+  backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.28)!important;
+}
+body[data-look="aurora"][data-mode="light"] .tb{
+  background:rgba(255,255,255,.55)!important;
+  border-bottom:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 10px 30px rgba(40,60,100,.10)!important;
+}
+body[data-look="aurora"] nav button.on{
+  background:rgba(255,255,255,.10)!important;border-bottom-color:transparent!important;
+  border-radius:10px!important;color:#fff!important;
+}
+body[data-look="aurora"][data-mode="light"] nav button.on{background:rgba(255,255,255,.85)!important;color:#0d1220!important;box-shadow:0 4px 14px rgba(40,60,100,.12)}
+
+/* ---------- the dashboard ------------------------------------------------ */
+body[data-look="aurora"] #mon.tab.on{display:flex!important;flex-direction:column;min-height:calc(100vh - 128px);padding:0 6px}
+body[data-look="aurora"] main{max-width:1320px!important;padding:20px 22px 34px!important}
+body[data-look="aurora"] #mon .grid{
+  order:1!important;
+  display:grid!important;flex:0 0 auto!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:none!important;gap:16px!important;min-height:0!important;align-content:start!important;align-items:start!important;
+  max-width:none!important;
+}
+
+/* the glass */
+body[data-look="aurora"] #mon .grid > .card,
+body[data-look="aurora"] #mon .grid > .card:nth-child(4){
+  display:grid!important;
+  grid-template-columns:158px minmax(0,1fr)!important;
+  grid-template-rows:auto auto 1fr!important;
+  column-gap:20px!important;row-gap:8px!important;
+  align-items:center!important;text-align:left!important;
+  padding:20px 22px!important;margin:0!important;align-self:start!important;grid-column:auto!important;
+  min-height:0!important;
+  border-radius:24px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+  backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);
+  box-shadow:0 26px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.20)!important;
+}
+body[data-look="aurora"][data-mode="light"] #mon .grid > .card,
+body[data-look="aurora"][data-mode="light"] #mon .grid > .card:nth-child(4){
+  border:1px solid rgba(255,255,255,.92)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.66),rgba(255,255,255,.40))!important;
+  box-shadow:0 22px 50px rgba(38,58,102,.14), inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+
+/* the title sits over the ring, quiet */
+body[data-look="aurora"] #mon .grid > .card h3{
+  grid-column:1!important;grid-row:1!important;
+  text-align:center!important;margin:0 0 2px!important;
+  font-size:10.5px!important;letter-spacing:.22em!important;color:var(--mute)!important;font-weight:600!important;
+}
+body[data-look="aurora"] #mon .grid > .card h3::before{content:""!important}
+
+/* the ring: a thin arc of light with the numeral inside it */
+body[data-look="aurora"] #mon .grid > .card .big{
+  grid-column:1!important;grid-row:2 / span 2!important;
+  justify-self:center!important;align-self:start!important;
+  position:relative!important;
+  width:146px!important;height:146px!important;
+  display:grid!important;place-items:center!important;
+  font-size:31px!important;font-weight:300!important;line-height:1!important;
+  letter-spacing:.01em!important;font-variant-numeric:tabular-nums!important;
+  color:var(--tx)!important;
+}
+body[data-look="aurora"] #mon .grid > .card .big::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from -90deg,
+     var(--ring-a) calc(var(--v,0) * 360deg),
+     var(--ring-track) calc(var(--v,0) * 360deg));
+  -webkit-mask:radial-gradient(closest-side,transparent 0 82%,#000 83% 100%);
+          mask:radial-gradient(closest-side,transparent 0 82%,#000 83% 100%);
+  filter:drop-shadow(0 0 10px var(--ring-glow));
+}
+body[data-look="aurora"] #mon .grid > .card .big::after{
+  content:"";position:absolute;inset:14px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent 72%);
+  pointer-events:none;
+}
+body[data-look="aurora"]{
+  --ring-a:#4ff0d6;
+  --ring-track:rgba(255,255,255,.10);
+  --ring-glow:rgba(79,240,214,.35);
+}
+body[data-look="aurora"][data-mode="light"]{
+  --ring-a:#0f9d8a;
+  --ring-track:rgba(16,32,56,.12);
+  --ring-glow:rgba(15,157,138,.22);
+}
+/* GPU ring is the second hue of the aurora, RAM the third: one field, three lights */
+body[data-look="aurora"] #mon .grid > .card:nth-child(2){--ring-a:#9b8bff;--ring-glow:rgba(155,139,255,.35)}
+body[data-look="aurora"] #mon .grid > .card:nth-child(3){--ring-a:#6fb6ff;--ring-glow:rgba(111,182,255,.35)}
+body[data-look="aurora"][data-mode="light"] #mon .grid > .card:nth-child(2){--ring-a:#5b46d6;--ring-glow:rgba(91,70,214,.20)}
+body[data-look="aurora"][data-mode="light"] #mon .grid > .card:nth-child(3){--ring-a:#1f6fd0;--ring-glow:rgba(31,111,208,.20)}
+
+/* the bar the ring replaces is hidden here and only here */
+body[data-look="aurora"] #mon .grid > .card .bar{display:none!important}
+/* what the bar used to say stays, under the ring, as a line of its own */
+body[data-look="aurora"] #mon .grid > .card .sub{
+  grid-column:1!important;grid-row:4!important;
+  text-align:center!important;margin:6px 0 0!important;font-size:11px!important;color:var(--mute)!important;
+}
+body[data-look="aurora"] #mon .grid > .card{grid-template-rows:auto auto 1fr auto!important}
+
+/* rows: hairlines, value right, name left */
+body[data-look="aurora"] #mon .grid > .card .row{
+  grid-column:2!important;
+  display:flex!important;justify-content:space-between!important;align-items:baseline!important;
+  border-bottom:1px solid rgba(255,255,255,.08)!important;padding:5px 0!important;font-size:12.5px!important;
+}
+body[data-look="aurora"][data-mode="light"] #mon .grid > .card .row{border-bottom:1px solid rgba(16,32,56,.09)!important}
+body[data-look="aurora"] #mon .grid > .card .row:last-of-type{border-bottom:0!important}
+body[data-look="aurora"] #mon .grid > .card .row span:first-child{color:var(--mute)!important}
+
+/* the sparkline: a thin trace across the card's foot, never a box */
+body[data-look="aurora"] #mon .grid > .card canvas{
+  grid-column:2!important;grid-row:3!important;
+  width:100%!important;height:64px!important;margin:0!important;opacity:.95;
+}
+body[data-look="aurora"] #mon .grid > .card:nth-child(4) canvas{grid-column:1 / -1!important;grid-row:5!important}
+
+/* disk and network: no ring, because there is no single number to ring */
+body[data-look="aurora"] #mon .grid > .card:nth-child(4){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  column-gap:26px!important;row-gap:0!important;
+}
+body[data-look="aurora"] #mon .grid > .card:nth-child(4) h3{grid-column:1 / -1!important;grid-row:1!important;text-align:left!important;margin-bottom:6px!important}
+body[data-look="aurora"] #mon .grid > .card:nth-child(4) .row{grid-column:auto!important;grid-row:auto!important;padding:7px 0!important}
+body[data-look="aurora"] #mon .grid > .card:nth-child(4) .msg{grid-column:1 / -1!important;grid-row:auto!important;margin:12px 0 0!important;font-size:11px!important;color:var(--mute)!important}
+body[data-look="aurora"] #mon .grid > .card:nth-child(4) canvas{display:none!important}
+
+/* the timeline block at the top wears the same glass */
+body[data-look="aurora"] .tl{
+  order:2!important;margin-top:16px!important;
+  border-radius:24px!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.03))!important;
+  backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+  box-shadow:0 20px 50px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.18)!important;
+  padding:14px 18px!important;margin-bottom:16px!important;
+}
+body[data-look="aurora"][data-mode="light"] .tl{
+  border:1px solid rgba(255,255,255,.92)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.44))!important;
+  box-shadow:0 18px 44px rgba(38,58,102,.12), inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+
+/* ---------- narrow windows and phone width ------------------------------- */
+@media (max-width:900px){
+  body[data-look="aurora"] #mon .grid{grid-template-columns:1fr!important}
+  body[data-look="aurora"] main{padding:14px 12px 28px!important}
+  body[data-look="aurora"] #mon .grid > .card,
+  body[data-look="aurora"] #mon .grid > .card:nth-child(4){grid-template-columns:120px minmax(0,1fr)!important;padding:16px!important;border-radius:20px!important}
+  body[data-look="aurora"] #mon .grid > .card .big{width:108px!important;height:108px!important;font-size:24px!important}
+}
+@media (max-width:520px){
+  body[data-look="aurora"] #mon .grid > .card,
+  body[data-look="aurora"] #mon .grid > .card:nth-child(4){grid-template-columns:96px minmax(0,1fr)!important;column-gap:12px!important}
+  body[data-look="aurora"] #mon .grid > .card .big{width:88px!important;height:88px!important;font-size:20px!important}
+  body[data-look="aurora"] #mon .grid > .card canvas{height:44px!important}
+}

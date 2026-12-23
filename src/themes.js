@@ -84,6 +84,7 @@ function size(layout, fields) {
   if (layout === 'matrix') return [302, 104];
   if (layout === 'bracket') return [250, 130];
   if (layout === 'columns') return [330, 140];
+  if (layout === 'aurora') return [520, 62];
   return [262, 44 + (n - (g ? 1 : 0) - (c ? 1 : 0)) * 21 + g + c];
 }
 const mk = (id, name, layout, fieldKey, pal) => {
@@ -163,9 +164,12 @@ Object.assign(PAL, {
   indigoD: X('Indigo', 'rgba(10,12,28,.94)', '#e6e9f8', '#7f8ce0', 'rgba(255,255,255,.12)'),
   indigoL: X('Indigo Day', 'rgba(249,250,255,.96)', '#141833', '#3f4a9e', 'rgba(20,24,51,.12)'),
   ochreD: X('Ochre', 'rgba(22,18,8,.94)', '#f6efd9', '#d4b055', 'rgba(255,255,255,.10)'),
-  ochreL: X('Ochre Day', 'rgba(255,252,244,.96)', '#282010', '#8f6f1f', 'rgba(40,32,16,.12)')
+  ochreL: X('Ochre Day', 'rgba(255,252,244,.96)', '#282010', '#8f6f1f', 'rgba(40,32,16,.12)'),
+  auroraN: P('Aurora Glass Night', 'rgba(12,16,26,.52)', '#f2f6fb', '#5ff0d8', 'rgba(255,255,255,.24)', 'Segoe UI, system-ui, sans-serif', '22px'),
+  auroraD: P('Aurora Glass Day', 'rgba(255,255,255,.62)', '#101828', '#0f9d8a', 'rgba(16,24,40,.16)', 'Segoe UI, system-ui, sans-serif', '22px')
 });
 const LOOKS = [
+  ['look-aurora', 'Aurora Glass', 'aurora', ['fps', 'cputemp', 'gputemp', 'frame'], 'auroraN', 'auroraD', 'Frosted glass on coloured light: every reading is a ring with a thin numeral inside it'],
   ['look-04', '04 · Pin Cards', 'cards', ['fps', 'graph', 'gpu', 'cpu'], 'ink', 'inkL'],
   ['look-dock', 'T1 · Dock', 'dock', ['fps', 'gpu', 'cpu', 'ram'], 'amberD', 'amberL'],
   ['look-column', 'T2 · Column', 'column', ['fps', 'gpu', 'cpu', 'ram', 'vram'], 'sageD', 'sageL'],

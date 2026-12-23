@@ -28,7 +28,10 @@ ACCENT_THRESHOLD = 3.0
 # WCAG large text: 18pt, or 14pt bold. Every accent-text rule in the overlay is weight 800, so 18.66px is the line.
 LARGE_TEXT_PX = 18.66
 # The only selectors allowed to draw text in the accent. Each must carry its own font-size in the same rule.
-ACCENT_TEXT = {".it.fps .n", ".bar .it.fps .n", ".fpsbig", ".hud .it.fps .n", ".ov.graph .it.fps .n", ".ov.cores .it.fps .n"}
+# Every selector allowed to draw text in the accent. The accent is fitted for large text only, so each one
+# declares its own font-size at or above the large-text line, and the gate checks that it does.
+ACCENT_TEXT = {".it.fps .n", ".bar .it.fps .n", ".fpsbig", ".hud .it.fps .n", ".ov.graph .it.fps .n", ".ov.cores .it.fps .n",
+               ".ov.aurora .au-c.lead b"}
 # The same halo assumption the derivation makes: only this much of a blur's alpha lands next to a stroke.
 HALO_COVERAGE = 0.7
 WALLPAPERS = [(g, g, g) for g in range(0, 256, 5)] + [(255, 255, 255), (255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 255, 255), (255, 0, 255), (255, 255, 0)]

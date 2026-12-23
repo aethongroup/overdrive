@@ -195,6 +195,15 @@
       `<span>FRAME <b>${fr.val}${fr.unit}</b></span><span>1% <b>${at(r, 'low1').val}</b></span><span>GPU <b>${at(r, 'gpu').val}${at(r, 'gpu').unit}</b></span></div>`;
   };
 
+  // 11 AURORA GLASS: the sheet's own words are "the overlay is a single glass bar; the same material as the app,
+  // so the two feel like one object". So it is one bar, the readings in a row, and nothing else: the same glass
+  // paint the dashboard uses, the frame rate first, then the two temperatures and the frame time.
+  DIR.aurora = (t, r, s) => {
+    const f = at(r, 'fps'), fr = at(r, 'frame'), gt = at(r, 'gputemp'), ct = at(r, 'cputemp');
+    const cell = (x, cls) => `<div class="au-c ${cls}"><b>${x.val}<i>${x.unit}</i></b><span>${x.label}</span></div>`;
+    return `<div class="au">` + cell(f, 'lead') + cell(ct, '') + cell(gt, '') + cell(fr, '') + `</div>`;
+  };
+
   function draw(el, t, s, scale) {
     const c = t.css; el.className = 'ov ' + t.layout;
     el.dataset.theme = t.id || '';
