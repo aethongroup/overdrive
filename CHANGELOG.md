@@ -1,3 +1,14 @@
+## 0.8.60 - the frame limiter is in the install
+
+- **The frame cap works in the build people download.** 0.8.59 shipped without
+  `redline-fpscap.exe`: the installer carried the app and PresentMon and not the helper, so the frame
+  cap row answered `{ok:false, state:'missing', reason:'the frame limiter program is not in this
+  install'}` on every machine. The helper is compiled on the build machine and packaged into
+  `resources/native/` now, and the build refuses to produce an installer that does not carry it.
+- **The check that would have caught it.** The build opens the finished installer, reads its payload
+  back out, and requires every helper the packaged app names to be inside it - a helper the page
+  offers and the package does not carry is worse than a feature that is not there.
+
 ## 0.8.59 - VALORANT, the honest way
 
 - **A VALORANT profile that is ready to pick.** Assign VALORANT to it in Games and the program switches itself when the
