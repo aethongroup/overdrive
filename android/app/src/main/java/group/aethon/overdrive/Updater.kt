@@ -4,6 +4,7 @@ import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
@@ -142,6 +143,27 @@ object Updater {
         }
     }
 
+    /** The signing certificate of this app, or of an APK on disk, as a sha256 hex string. Null when it cannot be read. */
+    private fun signerSha(ctx: Context, apkPath: String?): String? {
+        val pm = ctx.packageManager
+        @Suppress("DEPRECATION")
+        val info = if (apkPath == null) {
+            pm.getPackageInfo(ctx.packageName, PackageManager.GET_SIGNATURES)
+        } else {
+            pm.getPackageArchiveInfo(apkPath, PackageManager.GET_SIGNATURES)
+        }
+        val sig = info?.signatures?.firstOrNull() ?: return null
+        return MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
+            .joinToString("") { String.format("%02x", it) }
+    }
+
+    /** The file is only handed over when it is signed by the same certificate as the app already installed. */
+    fun sameSigner(ctx: Context, apk: File): Boolean {
+        val mine = signerSha(ctx, null) ?: return false
+        val theirs = signerSha(ctx, apk.absolutePath) ?: return false
+        return mine.equals(theirs, ignoreCase = true)
+    }
+
     /** Whether this app is allowed to hand an APK to the installer at all. */
     fun canInstall(ctx: Context): Boolean =
         try { ctx.packageManager.canRequestPackageInstalls() } catch (e: Exception) { true }
@@ -159,6 +181,17 @@ object Updater {
     fun install(ctx: Context): Boolean {
         val f = File(ctx.cacheDir, APK)
         if (!f.exists() || f.length() == 0L) return false
+        // The hash proves the file is the one the feed named; this proves the feed's file was signed by whoever signs
+        // this app. Both are needed: a feed that named a hash for an APK somebody else signed would pass the hash and
+        // still hand the installer a different program. A file that fails this is deleted, not kept for a retry, and
+        // it THROWS: the caller already shows "Update failed" and "Retry" for a download that threw, and an updater
+        // that quietly does nothing when a signature does not match is indistinguishable, from the outside, from an
+        // updater that is broken.
+        if (!sameSigner(ctx, f)) {
+            f.delete()
+            Log.e("REDLINE", "the downloaded APK is not signed by this app's certificate; it was deleted and not handed to the installer")
+            throw IllegalStateException("the downloaded APK is not signed by this app's certificate")
+        }
         val uri = Uri.parse("content://" + AUTHORITY + "/" + APK)
         val i = Intent(Intent.ACTION_VIEW)
         i.setDataAndType(uri, "application/vnd.android.package-archive")

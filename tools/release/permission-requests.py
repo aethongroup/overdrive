@@ -37,6 +37,7 @@ MANIFEST = os.path.join(ROOT, "android/app/src/main/AndroidManifest.xml")
 PERMS_KT = os.path.join(ROOT, "android/app/src/main/java/group/aethon/overdrive/Perms.kt")
 MAIN_KT = os.path.join(ROOT, "android/app/src/main/java/group/aethon/overdrive/MainActivity.kt")
 ANDROID_SRC = os.path.join(ROOT, "android/app/src/main/java/group/aethon/overdrive")
+UPDATER_KT = os.path.join(ANDROID_SRC, "Updater.kt")
 
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
 
@@ -56,6 +57,8 @@ INSTALL_GRANTED = {
     "android.permission.FOREGROUND_SERVICE": "the overlay service is a foreground service; granted at install",
     "android.permission.FOREGROUND_SERVICE_SPECIAL_USE": "the special-use subtype of the same service; granted at install",
     "android.permission.ACCESS_NETWORK_STATE": "reading the connection state; granted at install",
+    "android.permission.INTERNET": "the updater reads the fleet's release router to find a newer build, "
+                                   "and downloads that build from the URL the feed names; granted at install",
 }
 
 # Removed on purpose: nothing in the program used them, and asking made an honest monitor look like a banking trojan.
@@ -75,13 +78,43 @@ BANNED = {
     "android.permission.READ_MEDIA_IMAGES": "the app opens no photos",
     "android.permission.READ_MEDIA_VIDEO": "the app opens no video",
     "android.permission.READ_MEDIA_AUDIO": "the app opens no audio",
-    "android.permission.REQUEST_INSTALL_PACKAGES": "the app installs nothing",
     "android.permission.QUERY_ALL_PACKAGES": "the app asks the system for the foreground app instead",
     "android.permission.WRITE_SETTINGS": "the app changes no system settings",
     # Removed 8 Dec: a foreground service with FOREGROUND_SERVICE_SPECIAL_USE covers staying alive, and overlay plus
     # battery exemption plus usage stats is the combination Play Protect and OEM installers block at install.
     "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS": "the overlay's foreground service covers staying alive",
 }
+
+# THE INSTALLER PERMISSION: A BAN THAT BECAME A CONDITION.
+#
+# It was banned outright on 2026-12-08 (5081d2a, "ask only for the permissions the app uses, so Play Protect stops
+# blocking the install"): nothing in the program used it, and a monitor that asks to install packages is the shape Play
+# Protect blocks. That judgement was right about the risk and wrong about the remedy once the app grew an updater that
+# runs inside itself (7c780e2, "the app offers a newer version inside itself"). Self-updating from inside is a standing
+# requirement, so the capability stays and the USE is what is constrained: this permission is allowed only while every
+# piece of evidence below is present in Updater.kt. Delete any one of them and the ban is back, with the missing piece
+# named - an exception that survives the removal of the check it was granted for is not a condition, it is a hole.
+INSTALLER = "android.permission.REQUEST_INSTALL_PACKAGES"
+INSTALLER_EVIDENCE = [
+    ("the sha256 the feed named is compared with the file that came down, and a mismatch aborts",
+     r"hex\.equals\(\s*r\.sha256\s*,\s*ignoreCase\s*=\s*true\s*\)"),
+    ("the APK's signing certificate is compared with this app's own certificate",
+     r"fun\s+sameSigner\s*\(\s*ctx:\s*Context\s*,\s*apk:\s*File\s*\)"),
+    ("the handover refuses a file signed by anyone else",
+     r"if\s*\(\s*!\s*sameSigner\s*\(\s*ctx\s*,\s*f\s*\)\s*\)"),
+    ("the file is handed to Android's own installer, so the person still confirms it",
+     r"application/vnd\.android\.package-archive"),
+    ("the app checks whether the system will let it ask at all, and sends the person to the system screen",
+     r"canRequestPackageInstalls\(\)"),
+]
+INSTALLER_HISTORY = ("banned 2026-12-08 in 5081d2a after Play Protect blocked the install; allowed 2026-12-26 for the "
+                     "in-app updater added in 7c780e2, on the evidence above and nothing else")
+
+
+def installer_missing(updater_src):
+    """The evidence for the installer exception that Updater.kt does not carry."""
+    return [what for what, pattern in INSTALLER_EVIDENCE if re.search(pattern, updater_src) is None]
+
 
 # The words that replaced a request with an instruction. They must not come back: the app raises the system's own
 # prompt now, and the only line it may add is the one on a permission Android has permanently refused.
@@ -130,10 +163,66 @@ def asks():
     return [{"key": k, "permission": p, "prompt": pr} for k, p, pr in found]
 
 
+def self_test():
+    """The exception has to be a condition, so prove it stops covering a tree that stops being careful.
+
+    Each case removes one piece of evidence from a real copy of Updater.kt and asserts the refusal names that piece.
+    The last case is the ban itself: a tree with no verification path at all gets every piece named, which is the
+    sentence the flat ban used to say in one word.
+    """
+    real = open(UPDATER_KT, encoding="utf-8").read()
+    failures = []
+
+    def ok(cond, msg):
+        if not cond:
+            failures.append(msg)
+
+    ok(installer_missing(real) == [], "the tree's own Updater.kt does not satisfy the exception: %s" % installer_missing(real))
+
+    no_cert = real.replace("fun sameSigner(ctx: Context, apk: File): Boolean {", "fun notSameSigner(ctx: Context, apk: File): Boolean {")
+    missing = installer_missing(no_cert)
+    ok(any("signing certificate" in m for m in missing), "a tree with no certificate comparison is still covered: %s" % missing)
+
+    no_sha = real.replace("if (!hex.equals(r.sha256, ignoreCase = true)) {", "if (false) {")
+    missing = installer_missing(no_sha)
+    ok(any("sha256" in m for m in missing), "a tree that stopped comparing the sha256 is still covered: %s" % missing)
+
+    no_handover = real.replace("application/vnd.android.package-archive", "text/plain")
+    missing = installer_missing(no_handover)
+    ok(any("Android's own installer" in m for m in missing), "a tree that stopped handing the file to the system installer is still covered: %s" % missing)
+
+    # The answer is computed and then thrown away: the comparison call stays, the refusal goes. Written as a regex so
+    # the case survives the body of that block being reformatted, which is what broke it the first time it was run.
+    no_refusal = re.sub(r"if\s*\(\s*!\s*sameSigner\(ctx, f\)\s*\)\s*\{.*?\n        \}", "sameSigner(ctx, f)", real, flags=re.S)
+    ok("sameSigner(ctx, f)" in no_refusal and "if (!sameSigner" not in no_refusal,
+       "the fixture that drops the refusal did not change the tree it tests")
+    missing = installer_missing(no_refusal)
+    ok(any("signed by anyone else" in m for m in missing), "a tree that compares certificates and then ignores the answer is still covered: %s" % missing)
+
+    empty = installer_missing("")
+    ok(len(empty) == len(INSTALLER_EVIDENCE), "an app with no verification path is covered by the exception: %s" % empty)
+    ok(INSTALLER not in BANNED, "the installer permission is still in the flat ban, so the exception is dead code")
+
+    for perm, why in (("android.permission.CAMERA", "camera"), ("android.permission.MANAGE_EXTERNAL_STORAGE", "storage")):
+        ok(perm in BANNED and why in BANNED[perm], "%s is no longer banned with its reason, so the exception widened the ban" % perm)
+
+    if failures:
+        for f in failures:
+            print("FAIL self-test: " + f)
+        return 1
+    print("self-test PASS: the exception covers this tree and stops covering a tree that removed the sha256 "
+          "comparison, the certificate comparison, the refusal, or the handover to Android's installer; an app with "
+          "no verification path gets every piece named; the flat ban on the other permissions is unchanged")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--self-test", action="store_true", help="prove the installer exception refuses a tree that stopped verifying")
     args = ap.parse_args()
+    if args.self_test:
+        sys.exit(self_test())
 
     problems = []
     man = declared()
@@ -145,7 +234,15 @@ def main():
 
     # 1 and 3: every declaration accounted for.
     asked = {a["permission"] for a in order}
+    updater_src = open(UPDATER_KT, encoding="utf-8").read()
     for p in man:
+        if p == INSTALLER:
+            missing = installer_missing(updater_src)
+            if missing:
+                problems.append("%s is declared and the exception does not cover this tree: %s. It was %s. "
+                                "Restore the evidence or take the permission out of the manifest."
+                                % (p, "; ".join("missing: " + m for m in missing), INSTALLER_HISTORY))
+            continue
         if p in BANNED:
             problems.append("%s is declared and must not be: %s" % (p, BANNED[p]))
         elif p in INSTALL_GRANTED:
