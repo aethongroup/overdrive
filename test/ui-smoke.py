@@ -28,6 +28,9 @@ window.od = {
   games: async () => [], gameAdd: ok, gameRemove: ok, gameLaunch: ok,
   onSample: on('sample'), onBenchStep: on('bench'), onTheme: on('theme'), onSettings: on('settings'), onMove: on('move'), onLog: on('log'), onGame: on('game'),
   onAutoProfile: on('auto'), onOverlayState: on('ovstate'), onAlert: on('alert'), winMin: ok, winMax: ok, winClose: ok, onWinState: on('win'),
+  // The overlay page subscribes to scene changes (overlay.js); the mock predates it, so the page threw
+  // "od.onScene is not a function" and the overlay section failed on a mock rather than on the overlay.
+  onScene: on('scene'), onReveal: on('reveal'),
   _failBench: (v) => { benchFail = v; }
 };
 """
@@ -82,7 +85,12 @@ with sync_playwright() as p:
     pg.evaluate('od._failBench(false)'); pg.click('#bRun'); pg.wait_for_timeout(300)
     check('&lt;' not in pg.inner_html('#bOut') or '<b>note' not in pg.inner_html('#bOut'), 'benchmark note is escaped')
     # Day chrome and the advertised Outline treatment must be painted by the actual renderer.
-    pg.click('nav button[data-t=set]')
+    # THE LOOK PICKER LIVES IN STYLES, NOT IN SETTINGS. Measured 2026-12-26 with a real click at 1180x760:
+    # clicking Settings leaves #set=block and every element of #lkLooks 0x0, because #lkLooks sits inside #sty,
+    # which is display:none until Styles is opened. The selector resolved to four .it elements and waited out its
+    # thirty seconds on visibility, which reads like a missing look and is a wrong tab. The picker moved there in
+    # 0.8.47 (the Look library); this check was written in 0.8.46 when it was in Settings.
+    pg.click('nav button[data-t=sty]')
     pg.wait_for_selector('#lkLooks [data-id="look-outline"] .it')
     day_css = """() => {
       const css = (s) => getComputedStyle(document.querySelector(s));
