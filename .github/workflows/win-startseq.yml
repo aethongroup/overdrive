@@ -20,7 +20,7 @@ jobs:
     permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       # Read the note before touching this path. It records why a second window cannot carry the mark
       # and why the window is only shown on its first paint. Three variants of that idea were tried and
       # all three failed; this step exists so the next person has to see the note before changing it.
@@ -29,7 +29,7 @@ jobs:
         run: |
           if (-not (Test-Path 'docs/opening-screen.md')) { throw 'docs/opening-screen.md is missing: this path is documented, do not change it blind' }
           Get-Content 'docs/opening-screen.md' | Select-Object -First 40
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         if: inputs.installer_url == ''
         with: { node-version: 22, cache: npm }
       - run: npm ci

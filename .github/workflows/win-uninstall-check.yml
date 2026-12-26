@@ -16,7 +16,7 @@ jobs:
     permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Install, run, then uninstall and list what survives
         shell: pwsh
         run: |

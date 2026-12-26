@@ -17,7 +17,7 @@ jobs:
     permissions: { contents: write }   # the evidence and handoff releases
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Fetch both published installers
         shell: pwsh
         run: |
