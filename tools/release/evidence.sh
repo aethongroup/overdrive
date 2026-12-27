@@ -56,15 +56,22 @@ if [ "$kept" -eq 0 ]; then
   exit 0
 fi
 
-rid=$(api "$API/releases/tags/$TAG" | "$PY" -c "import json,sys
-try: print(json.load(sys.stdin).get('id',''))
-except Exception: print('')")
+# THE SAME FIX AS THE HANDOFF, FOR THE SAME REASON. This release was created draft=false, so every ci-evidence release was
+# PUBLISHED and fired every `on: release: published` listener in the fleet - for a release whose own body says nothing here
+# is something to install. It is a draft now, and the lookup is the list because /releases/tags does not return drafts.
+rid=$(api "$API/releases?per_page=100" | "$PY" -c "import json,sys
+tag=sys.argv[1] if len(sys.argv)>1 else ''
+try: rels=json.load(sys.stdin)
+except Exception: rels=[]
+if not isinstance(rels,list): rels=[]
+for r in rels:
+    if r.get('tag_name')==tag: print(r.get('id','')); break" "$TAG")
 if [ -z "$rid" ]; then
   body=$("$PY" - "$TAG" <<'PY'
 import json,sys
 print(json.dumps({"tag_name": sys.argv[1], "name": "CI evidence, run " + sys.argv[1].replace("ci-evidence-", ""),
   "body": "Pictures and logs from one CI run. Not a product release: nothing here is something to install.",
-  "prerelease": True, "draft": False}))
+  "prerelease": True, "draft": True}))
 PY
 )
   rid=$(api -X POST "$API/releases" -d "$body" | "$PY" -c "import json,sys
