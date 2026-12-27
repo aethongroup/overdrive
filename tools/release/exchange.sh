@@ -25,10 +25,22 @@ TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
 API=https://api.github.com/repos/$REPO
 [ -n "$TOKEN" ] || { echo "::error::no token to hand the build output over with"; exit 1; }
 api(){ curl -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
-rid(){ api "$API/releases/tags/$TAG" | "$PY" -c "import json,sys
-try: print(json.load(sys.stdin).get('id',''))
-except Exception: print('')"; }
+# A DRAFT RELEASE IS NOT RETURNED BY /releases/tags, SO THE HANDOFF IS FOUND BY LISTING.
+# Measured 2026-12-27: this handoff was created draft=false, which means every one of them was a PUBLISHED release, and a
+# published release fires every `on: release: published` listener in the fleet - the door's pipeline spent 36m46s on one
+# whose own body says it is not for anyone to download, holding the release concurrency group the whole time. It is a draft
+# now (see open_release), so the lookup has to be the list, which does include drafts for an authenticated caller.
+rid(){ api "$API/releases?per_page=100" | "$PY" -c "import json,sys
+tag=sys.argv[1] if len(sys.argv)>1 else ''
+try: rels=json.load(sys.stdin)
+except Exception: rels=[]
+if not isinstance(rels,list): rels=[]
+for r in rels:
+    if r.get('tag_name')==tag: print(r.get('id','')); break" "$TAG"; }
 
+# DRAFT, BECAUSE A HANDOFF IS NOT A RELEASE EVENT. The assets upload to a draft and the release job reads them back
+# through the authenticated API exactly as before; what changes is that no `release: published` fires, so no listener in
+# the fleet wakes up for a release whose body says it is not a product release.
 open_release(){
   local id
   id=$(rid)
@@ -39,7 +51,7 @@ import json,sys
 print(json.dumps({"tag_name": sys.argv[1], "name": "CI build output, run " + sys.argv[1].replace("ci-build-", ""),
   "body": "The files one CI run built, handed from the build jobs to the release job. Not a product release: this is "
           "not what anyone should download, and it is replaced by the next run.",
-  "prerelease": True, "draft": False}))
+  "prerelease": True, "draft": True}))
 PY
 )
   id=$(api -X POST "$API/releases" -d "$body" | "$PY" -c "import json,sys
