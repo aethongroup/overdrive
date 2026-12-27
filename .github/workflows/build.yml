@@ -256,10 +256,28 @@ jobs:
           BASE="$RUNNER_TEMP/baseline.apk"
           # The baseline is the APK people already have: the newest published file in the public downloads repository,
           # which is where the site's cards point too. The source repository is private, so nothing here may read it.
-          curl -sSL -o "$BASE" https://github.com/aethongroup/redline-downloads/releases/latest/download/REDLINE-android.apk
-          test -s "$BASE" || { echo "FAIL: the download route served no baseline APK"; exit 1; }
+          #
+          # THE FILE IS FOUND BY PATTERN, NOT BY A NAME SOMEBODY REMEMBERED. Measured 2026-12-27: this step asked
+          # for releases/latest/download/REDLINE-android.apk, which redirected to redline-android-v0.8.60 and
+          # answered 404 with a nine-byte "Not Found", because the release's assets are named
+          # REDLINE-0.8.60-android.apk - the published name carries the version now. The permission comparison
+          # never ran, and the sentence it would have printed blamed the download route for serving "something that
+          # is not an APK" rather than itself for asking for a name that no longer exists. A check that cannot
+          # fetch its input has not compared anything, and it must say so in those words.
+          REL_JSON="$RUNNER_TEMP/baseline-release.json"
+          curl -sSL -o "$REL_JSON" https://api.github.com/repos/aethongroup/redline-downloads/releases/latest
+          BASE_URL="$(python3 -c "import json,re,sys;d=json.load(open(sys.argv[1]));h=[a.get('browser_download_url','') for a in d.get('assets',[]) if re.fullmatch(r'REDLINE-[^/]*-android[.]apk',a.get('name',''))];print(h[0] if h else '')" "$REL_JSON")"
+          if [ -z "$BASE_URL" ]; then
+            echo "COULD NOT MEASURE: the baseline APK could not be read - no asset matching REDLINE-*-android.apk in the newest redline-downloads release - so there are not two APKs to compare and no permission was compared."
+            echo "  assets on that release:"
+            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(chr(10).join('    '+a.get('name','?') for a in d.get('assets',[])))" "$REL_JSON"
+            exit 1
+          fi
+          echo "baseline asset: $BASE_URL"
+          curl -sSL -o "$BASE" "$BASE_URL"
+          test -s "$BASE" || { echo "COULD NOT MEASURE: $BASE_URL served no bytes, so no permission was compared"; exit 1; }
           python3 -c "import zipfile,sys; sys.exit(0 if zipfile.is_zipfile(sys.argv[1]) else 1)" "$BASE" || \
-            { echo "FAIL: the download route served something that is not an APK"; exit 1; }
+            { echo "COULD NOT MEASURE: $BASE_URL served something that is not an APK, so no permission was compared"; exit 1; }
           echo "baseline: $(stat -c%s "$BASE") bytes, sha256 $(sha256sum "$BASE" | cut -d' ' -f1)"
           # REQUEST_IGNORE_BATTERY_OPTIMIZATIONS is removed on purpose on 8 Dec 2026: a foreground service with
           # FOREGROUND_SERVICE_SPECIAL_USE keeps the overlay alive, and overlay plus battery exemption plus usage
