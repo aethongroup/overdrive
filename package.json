@@ -17,7 +17,7 @@
     "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
     "test:offline": "node test/engine-offline.test.js && node test/main-smoke.test.js && node test/main-i18n.test.js && node test/fpscap-answer.test.js && node test/i18n-guard.js && node test/brand-guard.js && node test/open-mark-embedded.js && node test/open-mark-hide.js && python3 test/tab-order.py && python3 test/android-arabic.py && python3 test/android-overlay-assert.py && python3 test/android-perms-screen.py && node tools/gen-android-styles.js --check && python3 test/android-overlay-contrast.py && python3 test/desktop-overlay-contrast.py && node test/hardware-validation.test.js && node test/ipc-security.test.js && node test/session-history.test.js && node test/report-export.test.js && node test/benchmark-history.test.js && node test/performance-diagnostics.test.js && node test/adaptive-intelligence.test.js && node test/performance-timeline.test.js && node test/valorant-profile.test.js",
     "test:ui": "python3 test/ui-smoke.py",
-    "dist:win": "node build/fetch-vendor.mjs && node build/assert-vendor.mjs && electron-rebuild -f -w callerid && electron-builder --win nsis --x64 --publish never",
+    "dist:win": "node build/fetch-vendor.mjs && node build/assert-vendor.mjs && pwsh -NoProfile -ExecutionPolicy Bypass -File native/fpscap/build.ps1 -Out redline-fpscap.exe && node build/assert-fpscap.mjs && electron-rebuild -f -w callerid && electron-builder --win nsis --x64 --publish never && node build/assert-fpscap.mjs --packaged",
     "test:ps": "pwsh -NoProfile -File test/win/location-check.test.ps1",
     "test:tabs": "python3 test/tab-order.py"
   },
@@ -41,10 +41,6 @@
     ],
     "extraResources": [
       {
-        "from": "native/fpscap/redline-fpscap.exe",
-        "to": "native/redline-fpscap.exe"
-      },
-      {
         "from": "vendor",
         "to": "vendor",
         "filter": [
@@ -63,7 +59,13 @@
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico",
-      "requestedExecutionLevel": "asInvoker"
+      "requestedExecutionLevel": "asInvoker",
+      "extraResources": [
+        {
+          "from": "native/fpscap/redline-fpscap.exe",
+          "to": "native/redline-fpscap.exe"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
