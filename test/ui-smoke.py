@@ -101,6 +101,26 @@ with sync_playwright() as p:
               fill: item.backgroundColor, hairline: item.borderTopStyle,
               cells: document.querySelectorAll(region + ' .it').length};
     }"""
+    # THE BAR IS PAINTED BY THE DASHBOARD LAYOUT, NOT ONLY BY DAY AND NIGHT. Measured 2026-12-27: this check
+    # asserted looks.css's Day palette (top #fbfaf7, active #0f6f61) while the page was in the default dashboard
+    # layout, Aurora Glass, whose aurora.css rules are more specific (body[data-look="aurora"][data-mode="light"])
+    # and legitimately paint rgba(255,255,255,.55) with their own nav colour. The default is the code's fallback -
+    # lookui.js:28, `localStorage.getItem(KEY_DASH) || 'aurora'` - so a fresh profile always starts there, and this
+    # check had been measuring one layout while asserting another's palette. Nobody chose that layout; the
+    # fallback is left exactly as it is, and this check now selects the layout whose palette it asserts.
+    #
+    # THE CARD IS IN SETTINGS, NOT STYLES, which is the same move that put the Look picker in Styles in 0.8.47 and
+    # left this check reading a hidden panel. The layout is chosen the way a person chooses it, and the app's own
+    # answer is asserted before any colour: dataset.look is what the switch reports it did, so a switch that
+    # stopped switching fails here instead of being covered by a colour that happens to match.
+    pg.click('nav button[data-t=set]')
+    pg.wait_for_timeout(300)
+    pg.click('#lkDash button[data-dash="timeline"]')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate('() => document.body.dataset.look') == 'timeline',
+          'the dashboard layout switch reports the layout it chose')
+    pg.click('nav button[data-t=sty]')
+    pg.wait_for_timeout(300)
     night = pg.evaluate(day_css)
     pg.click('#lkModeLight')
     pg.wait_for_timeout(250)
