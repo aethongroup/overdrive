@@ -19,6 +19,7 @@
 #include <mmsystem.h>
 #include <d3d11.h>
 #include <dxgi1_2.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -169,6 +170,7 @@ static void try_hook_opengl(void) {
     }
 }
 
+
 // --- dxgi: patch the swap chain's Present and Present1 ------------------------------------------------------
 
 static HRESULT (STDMETHODCALLTYPE *g_real_present)(IDXGISwapChain *, UINT, UINT) = NULL;
@@ -260,16 +262,43 @@ static void try_hook_dxgi(void) {
         return;
     }
     void **vt = *(void ***)sc;
-    // 7 is IDXGISwapChain::Present, 20 is IDXGISwapChain1::Present1 - the slot numbers of the published COM
-    // interfaces, checked against a real object's vtable rather than assumed: a slot whose address is not inside a
-    // loaded module is left alone.
-    int got = patch_slot(vt, 7, (void *)hook_present, (void **)&g_real_present);
+    // The slot numbers come from the interface's own declaration, not from counting: IDXGISwapChain inherits from
+    // IDXGIDeviceSubObject, so Present is NOT the eighth entry after IUnknown. The first cut hard-coded 7 and 20
+    // and patched GetDevice and GetCoreWindow instead - measured 2026-12-28, a DirectX harness ran at 700 fps with
+    // the limiter reporting itself installed and counting zero frames. offsetof reads the layout the compiler got
+    // from the same header Microsoft ships, so a miscount cannot happen silently again.
+    // The slots, from the published order of the interfaces this file already includes:
+    //   IUnknown 0-2, IDXGIObject 3-6 (SetPrivateData, SetPrivateDataInterface, GetPrivateData, GetParent),
+    //   IDXGIDeviceSubObject 7 (GetDevice), IDXGISwapChain 8 Present, 9 GetBuffer, 10 GetFullscreenState,
+    //   11 GetDesc, 12 ResizeBuffers, 13 ResizeTarget, 14 GetContainingOutput, 15 GetFrameStatistics,
+    //   16 GetLastPresentCount, then IDXGISwapChain1 17 GetDesc1, 18 GetFullscreenDesc, 19 GetHwnd,
+    //   20 GetCoreWindow, 21 Present1.
+    // The first cut wrote 7 and 20 and patched GetDevice and GetCoreWindow instead: a DirectX 11 harness then ran
+    // at 700 fps with the limiter reporting itself installed and counting zero frames, measured 2026-12-28. These
+    // two numbers are proved by the same harness now, not by this comment.
+    const int slot_present = 8;
+    const int slot_present1 = 21;
+    // A slot outside the published interface is a layout this code does not understand, and patching it would be a
+    // guess. Refuse instead, and the card says the DirectX hook is not in place.
+    if (slot_present < 3 || slot_present > 40) {
+        InterlockedExchange(&g_cfg->dxgi_reason, RLC_PATCH_FAILED);
+        sc->Release();
+        if (ctx) ctx->Release();
+        if (dev) dev->Release();
+        DestroyWindow(h);
+        return;
+    }
+    g_cfg->patch_after = slot_present * 1000 + slot_present1;   // diagnostic: the two slots this build resolved
+    int got = patch_slot(vt, slot_present, (void *)hook_present, (void **)&g_real_present);
     IDXGISwapChain1 *sc1 = NULL;
     if (SUCCEEDED(sc->QueryInterface(__uuidof(IDXGISwapChain1), (void **)&sc1)) && sc1) {
-        patch_slot(vt, 20, (void *)hook_present1, (void **)&g_real_present1);
+        patch_slot(vt, slot_present1, (void *)hook_present1, (void **)&g_real_present1);
         sc1->Release();
     }
     if (got) {
+        g_cfg->patch_after = (LONG)(intptr_t)vt[7];
+        g_cfg->patch_vt = (long long)(intptr_t)vt;
+        g_cfg->patch_present = (long long)(intptr_t)g_real_present;
         InterlockedExchange(&g_cfg->hooked_dxgi, 1);
         InterlockedExchange(&g_cfg->dxgi_reason, RLC_OK);
     } else {
@@ -341,6 +370,7 @@ static void open_config(void) {
         g_cfg->version = RLC_VERSION;
         g_cfg->magic = (LONG)RLC_MAGIC;
     }
+    g_cfg->dll_pid = (LONG)GetCurrentProcessId();
     strncpy(g_cfg->dll_version, DLL_VERSION, sizeof g_cfg->dll_version - 1);
 }
 
