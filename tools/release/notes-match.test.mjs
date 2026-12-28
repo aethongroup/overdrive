@@ -42,6 +42,24 @@ const cases = [
     wantStderr: null,
   },
   {
+    name: 'a family-prefixed desktop tag is the same release as its version',
+    changelog: CHANGELOG, tag: 'redline-desktop-v0.8.61', want: 0,
+    wantOut: '## 0.8.61 - the frame limiter',
+    wantStderr: null,
+  },
+  {
+    name: 'a family-prefixed tag naming another version is still refused',
+    changelog: CHANGELOG, tag: 'redline-desktop-v0.8.62', want: 1,
+    wantOut: null,
+    wantStderr: 'the newest changelog section is 0.8.61 and this release is 0.8.62',
+  },
+  {
+    name: 'a tag with no version in it is could-not-run',
+    changelog: CHANGELOG, tag: 'redline-desktop-nightly', want: 3,
+    wantOut: null,
+    wantStderr: 'COULD-NOT-RUN',
+  },
+  {
     name: 'a heading with no version in it is refused, not published',
     changelog: `## the frame limiter\n\n- nothing names a version.\n`, tag: 'v0.8.61', want: 1,
     wantOut: null,

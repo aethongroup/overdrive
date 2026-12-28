@@ -33,8 +33,15 @@ try {
   process.exit(3);
 }
 
-// The release version as the tag spells it: v0.8.61 and 0.8.61 are the same release.
-const release = String(tag).replace(/^v/, '');
+// The release version as the tag spells it. v0.8.61, 0.8.61 and redline-desktop-v0.8.61 are one release: a family
+// prefix says what kind of build the tag is, not which version it is, and a reader that compared the whole tag would
+// refuse every correctly-named desktop release.
+const m0 = String(tag).match(/(\d+\.\d+\.\d+)$/);
+if (!m0) {
+  console.error(`COULD-NOT-RUN: the tag "${tag}" carries no version at the end, so there is nothing to compare the changelog heading against.`);
+  process.exit(3);
+}
+const release = m0[1];
 
 const lines = text.split(/\r?\n/);
 const start = lines.findIndex((l) => /^## /.test(l));
