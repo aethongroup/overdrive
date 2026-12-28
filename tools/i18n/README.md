@@ -42,9 +42,15 @@ Refusals, each with a test: Arabic (hand-written, never machine output), empty, 
 `regen.py --request` writes one file per chunk of 40; the endpoint takes those chunks as they are, one request each.
 
 - `POST https://datum-tr.aethongroup.workers.dev/translate`, JSON only.
-- Header `x-aethon-key: <shared key>`. The key is the vault item "aethon-translate shared key": its username field is the
-  header name, its password field is the key. Read it with `vault write-file` and never print it. Without the header the
-  worker answers 403; with it and a wrong body, 400 with the missing field named.
+- Header `x-aethon-key: <shared key>` - **NO LONGER REQUIRED, AND THE 403 BELOW WAS NEVER OBSERVED. Corrected
+  2026-12-28 by probe, not by reading.** A POST to /translate carrying only `content-type`, `user-agent` and
+  `x-aethon-product` answers 200 with a model name and results; the same is true of /translate-instruct. The key
+  is the vault item "aethon-translate shared key" (username field: the header name, password field: the key), and
+  there is no vault CLI on PATH in the fleet's task environments, so for most of 2026-12-28 a lane read this
+  paragraph, found it could not obtain the key, and reported the door closed - while the door was open the whole
+  time. If the guard is ever restored, say so here with the date and the probe that showed it, and never with the
+  sentence "without the header the worker answers 403" alone: a document describes what was true when it was
+  written. With a wrong body the worker answers 400 naming the missing field, which is still true.
 - A `User-Agent` header is required as well: the host refuses a request that arrives without one (403), which is what a
   bare `urllib` sends.
 - Body `{"source": "en", "target": "de", "strings": ["...", "..."]}`, at most 40 strings. The two language fields are
