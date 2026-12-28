@@ -120,6 +120,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // 4. The helper is not in the package. The answer names the missing program, which is what 0.8.59 answered to every
   //    machine - the state name that was true and that the build never asked about.
+  //
+  //    The app looks in two places: the installed package first, then the tree it was run from. A checkout that has
+  //    just built the helper (npm run dist:win does, before packaging) has the second one, so this case is only
+  //    reachable with both absent. The tree copy is parked for the length of this case and put back afterwards, and
+  //    the test says which state it is in rather than assuming a clean tree - a test that only passes on a clean
+  //    tree is one that gets skipped or worked around.
+  const treeHelper = path.join(__dirname, '..', 'native', 'fpscap', 'redline-fpscap.exe');
+  const treeBuilt = fs.existsSync(treeHelper);
+  const parked = treeHelper + '.parked-by-test';
+  console.log(treeBuilt ? 'fpscap-answer: a built helper is in the tree, parking it for the missing-program case' : 'fpscap-answer: no built helper in the tree');
+  if (treeBuilt) fs.renameSync(treeHelper, parked);
   fs.unlinkSync(helperExe);
   helperCalls.length = 0;
   const missing = await call('fpscap-test');
@@ -128,6 +139,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert(/not in this install/.test(missing.reason), 'the answer says the program is not in the install: ' + JSON.stringify(missing));
   assert.strictEqual(helperCalls.length, 0, 'with no program there is nothing to run');
   assert.strictEqual(missing.capAfter, undefined);
+  if (treeBuilt) fs.renameSync(parked, treeHelper);
 
   console.log('FPS CAP ANSWER PASS');
   process.exit(0);

@@ -72,6 +72,18 @@
 ; app still works, the two privileged controls report the named state, and the user is not left with a broken
 ; installer over a feature they may not use.
 !macro customInstall
-  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task.ps1" -Exe "$INSTDIR\REDLINE.exe" -User "$%USERDOMAIN%\$%USERNAME%"' $1
-  DetailPrint "REDLINE helper task: exit $1"
+  ; The user the task is registered for. This used to be "$%USERDOMAIN%\$%USERNAME%" written straight into the
+  ; ExecWait line, and that was wrong twice over: NSIS 3.0.4.1 (the version electron-builder ships on every
+  ; platform) has no $%VAR% environment syntax at all, so makensis warned "unknown variable" and left the text as
+  ; literal characters, and the "\$" before the user name escaped the dollar, so the second half could never
+  ; expand either. The task was therefore registered for a user named literally "DOMAIN$%USERNAME%", which does
+  ; not exist - an installer that runs a privileged helper as the wrong user is worse than one that does not run
+  ; it. ReadEnvStr is the call this NSIS version does have, and the two halves are joined in a variable because a
+  ; backslash written before a $ in a quoted string is still an escape.
+  ReadEnvStr $0 "USERDOMAIN"
+  ReadEnvStr $2 "USERNAME"
+  StrCpy $3 "$0\"
+  StrCpy $3 "$3$2"
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\resources\helper-task.ps1" -Exe "$INSTDIR\REDLINE.exe" -User "$3"' $1
+  DetailPrint "REDLINE helper task for $3: exit $1"
 !macroend

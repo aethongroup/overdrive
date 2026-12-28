@@ -137,8 +137,20 @@ static void print_state(const char *op, bool present, NvU32 value, const char *n
     fflush(stdout);
 }
 
+// The per-game limiter, in its own file because it shares nothing with the driver path but the JSON printer.
+#ifndef REDLINE_FPCAP_TEST
+#include "fpscap_process.h"
+#endif
+
 int main(int argc, char **argv) {
     const char *op = argc > 1 ? argv[1] : "probe";
+
+    // Answered before any NVIDIA code is reached: a machine with no NVIDIA card can still cap a game with this.
+#ifndef REDLINE_FPCAP_TEST
+    if (!strcmp(op, "attach") || !strcmp(op, "detach") || !strcmp(op, "status") || !strcmp(op, "limit")) {
+        return cmd_process(argc, argv);
+    }
+#endif
 
     // The value is checked before the driver is touched, so a number outside the offered range is reported as that
     // and not as a driver problem on a machine that has no driver to blame.

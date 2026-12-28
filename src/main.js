@@ -803,6 +803,36 @@ if (gotLock) app.whenReady().then(() => {
     if (frameCapHeld == null) return { ok: false, verdict: 'not-verified', reason: 'run the limiter test first' };
     return fpscap(['clear']);
   });
+  // The per-game limiter. The game is whichever process PresentMon last reported frames from; its id is read from
+  // the process list by name, because that is the only handle REDLINE has on a running game. Nothing is injected
+  // until the person presses the button, and the answer is always the DLL's own report from inside the game.
+  const gamePid = async (app) => {
+    if (!app) return null;
+    try {
+      const list = await require('systeminformation').processes();
+      const hit = (list.list || []).filter((x) => x && x.name && String(x.name).toLowerCase() === String(app).toLowerCase());
+      if (!hit.length) return null;
+      hit.sort((a, b) => (b.pcpu || 0) - (a.pcpu || 0));
+      return { pid: hit[0].pid, app };
+    } catch { return null; }
+  };
+  const gameNow = () => (lastFps && lastFps.app ? { app: lastFps.app, fps: Math.round(lastFps.fps) } : null);
+  handle('fpscap-game', async () => {
+    const g = gameNow();
+    if (!g) return { ok: false, reason: 'no game is running, so there is nothing to cap' };
+    const p = await gamePid(g.app);
+    if (!p) return { ok: false, app: g.app, reason: 'the game is running but its process id could not be read, so it cannot be capped' };
+    return { ok: true, app: p.app, pid: p.pid, fps: g.fps };
+  });
+  handle('fpscap-attach', async (_e, a) => {
+    const pid = Number(a && a.pid), fps = Number(a && a.fps);
+    if (!Number.isFinite(pid) || pid <= 0) return { ok: false, reason: 'no game was chosen' };
+    if (!Number.isFinite(fps) || fps < 20 || fps > 1000) return { ok: false, reason: 'the cap has to be between 20 and 1000 fps' };
+    return fpscap(['attach', '--pid', String(Math.round(pid)), '--fps', String(Math.round(fps))]);
+  });
+  handle('fpscap-game-status', async (_e, pid) => fpscap(['status', '--pid', String(Math.round(Number(pid) || 0))]));
+  handle('fpscap-game-detach', async (_e, pid) => fpscap(['detach', '--pid', String(Math.round(Number(pid) || 0))]));
+
   // The dialog's words arrive from the window, which is the only place the translations live.
   handle('hw-labels', (_e, l) => {
     if (!l || typeof l !== 'object') return hwLabels;
