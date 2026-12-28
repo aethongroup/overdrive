@@ -68,6 +68,16 @@ allocation of 10,000 neurons`. The worker has one model and no cache, so a retry
 language a day on the free plan, and remember the same allocation is shared with the fleet's other Workers AI uses. The
 only ways around it are a paid plan (a card, which the user does not have) or a different translation route.
 
+**STALE ABOVE, AND THE MEASUREMENT SAYS SO. Read `aethon-desktop/tools/release/AI-SPEND.md` (taken 2026-12-21) beside
+this paragraph.** The 10,000-neuron free allocation is real and the 4006 refusal above really happened, but the
+arithmetic around it is wrong in both directions. A day's use is not bounded by the allocation: the 2026-12-10 UTC
+day spent about 76,400 neurons, 7.6x over, and the peak hour alone (15:00Z, 4,350 calls) spent 24,784 - more than two
+days' allocation in one hour, from fills running while the allowance was already gone. And "one language a day" is
+not the unit: the cost is per call and per model, and the same short UI strings cost 15x more on the 70b route than on
+m2m100 (4.8 neurons a call against 0.33). So plan a fill by its measured neuron cost on the route it will actually
+use, not by its string count, and check `ai-spend.mjs` before a run rather than after it fails. Kept rather than
+deleted because a wrong number with the reason it is wrong teaches more than a missing line.
+
 ### What the invariant list now holds
 
 Brand names, and the technical family that is the same word in every language we ship: `CPU`, `GPU`, `VRAM`, `RAM`,
