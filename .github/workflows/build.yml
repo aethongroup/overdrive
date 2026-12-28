@@ -333,12 +333,19 @@ jobs:
           ls -la
       # The release body is the newest changelog section, so what a person reads on the release page is the same text
       # that is in the tree, and a property they should not have to discover (the Linux sandbox) is stated there.
-      - name: Release notes are the newest changelog section
+      #
+      # AND IT MUST BE ABOUT THIS RELEASE. This step used to take the first section whatever it said, so a version
+      # bump without a matching section published the PREVIOUS version's heading: on 2026-12-28 the v0.8.61 cut would
+      # have gone out under "## 0.8.60" with none of the numbers for the bytes it shipped. A body that describes a
+      # different build is worse than no body, because it is confidently wrong. notes-match.mjs refuses by name when
+      # the heading's version is not this tag's, and its fixtures cover both directions.
+      - name: Release notes are the newest changelog section, and they are about this release
         run: |
           set -euo pipefail
-          awk 'BEGIN{n=0} /^## /{n++} n==1' CHANGELOG.md > notes.md
-          head -5 notes.md
+          node tools/release/notes-match.mjs --tag "$GITHUB_REF_NAME" --changelog CHANGELOG.md --out notes.md
           test -s notes.md
+      - name: The notes check would refuse a section about another version
+        run: node tools/release/notes-match.test.mjs
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with: { files: out/*, name: "REDLINE ${{ github.ref_name }}", body_path: notes.md }
       # And the other half: read the release back and compare it to what was produced. An upload that silently skips
