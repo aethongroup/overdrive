@@ -322,7 +322,14 @@ window.I18N_DATA = {
   "Styles": "الأنماط",
   "Storage": "التخزين",
   "What changed": "ما تغيّر",
-  "Nothing recorded yet.": "لم يُسجَّل شيء بعد."
+  "Nothing recorded yet.": "لم يُسجَّل شيء بعد.",
+  "Apply to the game": "طبّق على اللعبة",
+  "Find the game": "ابحث عن اللعبة",
+  "Remove the cap": "أزل الحد",
+  "Nothing is injected until you press the button.": "لا شيء يُحقن قبل الضغط على الزر.",
+  "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "يستطيع REDLINE أيضًا تثبيت المعدل بنفسه، داخل لعبة واحدة قيد التشغيل، بلا إعداد في التعريف وبلا إعادة تشغيل. يُطبَّق على اللعبة التي ترسم الإطارات الآن.",
+  "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "الحد داخل اللعبة، لكنها لم ترسم إطارًا منذ ذلك الحين، فلا شيء مثبَّت بعد.",
+  "The cap is inside the game and the game is holding it.": "الحد داخل اللعبة، واللعبة تثبّته."
  },
  "es": {
  "Apply to the game": "Aplicar al juego",
@@ -10141,12 +10148,6 @@ window.I18N_DATA = {
   "Wall": "קיר"
  },
  "fa": {
- "Apply to the game": "درخواست به بازی",
- "Find the game": "بازی را پیدا کنید",
- "Nothing is injected until you press the button.": "هیچ چیز تا زمانی که دکمه را فشار دهید، تزریق نمی شود.",
- "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE همچنین می تواند نرخ خود را در داخل یک بازی در حال اجرا، بدون تنظیم راننده و بدون راه اندازی مجدد داشته باشد.",
- "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "کلاه در بازی است، اما از آن زمان یک چارچوب نقاشی نکرده است، بنابراین هیچ چیز هنوز در دسترس نیست.",
- "The cap is inside the game and the game is holding it.": "کلاه داخل بازی است و بازی آن را نگه می دارد.",
  "What changed": "چه تغییری",
  "Nothing recorded yet.": "هنوز چیزی ثبت نشده است",
   "Storage": "ذخیره سازی",
@@ -10466,12 +10467,6 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ur": {
- "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE بھی ایک چلنے والی کھیل کے اندر خود کی شرح رکھ سکتا ہے، ڈرائیور کی ترتیبات اور کوئی دوبارہ شروع نہیں کرتا.",
- "Apply to the game": "کھیل کے لئے درخواست",
- "Find the game": "کھیل تلاش کریں",
- "Nothing is injected until you press the button.": "آپ کو بٹن پر دباؤ تک کچھ بھی انجکشن نہیں کیا جاتا ہے.",
- "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "سرکٹ کھیل میں ہے لیکن اس کے بعد سے کوئی فریم نہیں نکالا گیا ہے، لہذا ابھی تک کچھ بھی نہیں رکھا جاتا ہے.",
- "The cap is inside the game and the game is holding it.": "کپس کھیل کے اندر ہے اور کھیل اسے برقرار رکھتا ہے.",
  "What changed": "کیا بدل گیا",
  "Nothing recorded yet.": "ابھی تک کوئی ریکارڈ نہیں کیا گیا",
   "Storage": "ذخیرہ",

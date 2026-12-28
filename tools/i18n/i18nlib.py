@@ -451,10 +451,18 @@ def echo_allowed(english):
     return bool(words) and all(w in ECHO_TOKENS for w in words)
 
 
+def hand_written_script(lang):
+    """A locale whose script a person writes. Named by script, never by language: the refusal that said "ar"
+    let Pashto and Sindhi through in the same week, because a rule that lists one language is a rule the next
+    pack in that script walks past."""
+    sc = SCRIPTS.get(lang)
+    return "ARABIC" in (sc if isinstance(sc, tuple) else (sc,))
+
+
 def validate(lang, source, target):
     """Return a list of refusal reasons; empty means the pair is acceptable."""
     bad = []
-    if lang == "ar":
+    if hand_written_script(lang):
         return ["arabic-hand-written"]
     if lang not in known_languages():
         return ["unknown-language"]

@@ -51,3 +51,16 @@ check("a doubled comma is caught",
       ["doubled"])
 check("a clean map is not reported",
       gate.kotlin_shape_gaps(os.path.join(HERE, "Tr-clean.kt")), [])
+
+# the hand-written-script refusal, by script and not by name: every Arabic-script locale must refuse, and a
+# Latin one must not, or the rule is a list of languages again
+hand = sorted(l for l in i18nlib.SCRIPTS if i18nlib.hand_written_script(l))
+check("hand-written script covers the Arabic-script packs", hand, ["ar", "fa", "ku", "ps", "sd", "ur"])
+check("a Latin locale is not refused for script",
+      [l for l in ("de", "fr", "es", "ru", "he") if i18nlib.hand_written_script(l)], [])
+check("the refusal is returned before anything else",
+      i18nlib.validate("fa", "Remove the cap", "حذف الحد"), ["arabic-hand-written"])
+check("and a Latin pair passes the same guard", i18nlib.validate("de", "Remove the cap", "Obergrenze entfernen"), [])
+
+print("%d check(s) failed" % len(fails) if fails else "all checks passed")
+sys.exit(1 if fails else 0)
