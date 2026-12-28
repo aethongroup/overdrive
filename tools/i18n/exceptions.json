@@ -43207,6 +43207,286 @@
    "reason": "new VALORANT string, no translation pass has run over it - it is carried in the ar map, which is hand-written, and in no other locale yet. A named dated gap rather than English written into 157 maps, which the english-words check exists to catch",
    "added": "2026-12-23",
    "added_by": "instinct"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "Remove the cap",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "Find the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "Apply to the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "Nothing is injected until you press the button.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "fa",
+   "key": "The cap is inside the game and the game is holding it.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Remove the cap",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Find the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Apply to the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "Nothing is injected until you press the button.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ku",
+   "key": "The cap is inside the game and the game is holding it.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "Remove the cap",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "Find the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "Apply to the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "Nothing is injected until you press the button.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ps",
+   "key": "The cap is inside the game and the game is holding it.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "Remove the cap",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "Find the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "Apply to the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "Nothing is injected until you press the button.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "sd",
+   "key": "The cap is inside the game and the game is holding it.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "Remove the cap",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "Find the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "Apply to the game",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "Nothing is injected until you press the button.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
+  },
+  {
+   "surface": "desktop",
+   "lang": "ur",
+   "key": "The cap is inside the game and the game is holding it.",
+   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
+   "added": "2026-12-28",
+   "added_by": "lang-lane"
   }
  ]
 }
