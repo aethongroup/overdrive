@@ -1,3 +1,22 @@
+## 0.8.61 - the frame limiter, measured once and unproved where it is not
+
+- **What it is.** A x64 DLL injected into one game process, hooking the DXGI swap chain's Present and
+  Present1 and opengl32's wglSwapBuffers, holding each frame to its slot at the requested rate. Four
+  helper verbs - attach, limit, status, detach - each printing one line of JSON, with refusals as
+  sentences. The Frame limiter card gains its block, and every number the UI shows afterwards is the
+  DLL's own report from inside the game, never the requested value.
+- **An installer bug that predates it.** `installer.nsh:75` used `$%VAR%` syntax NSIS 3.0.4.1 does not
+  have, and an escaped `\$` before the user name, so the helper task was registered for a user
+  literally named `DOMAIN$%USERNAME%`. It uses ReadEnvStr now, verified at run time under Wine, and the
+  installer builds with warnings-as-errors at its default setting again.
+- **Measured, and the harness is synthetic.** On Linux under Wine with a software renderer: uncapped
+  1177-1184 fps, cap 144 held at 144 (readback 143.43), cap changed to 60 held at 60, detach back to
+  1208-1211.
+- **Not proved, in the lane's own words.** Never run on real Windows with a real GPU. The DirectX hook
+  installs but was not measured, only OpenGL was. Vulkan and D3D9 are not covered at all. 32-bit games
+  are refused with a sentence. The new UI strings are English only. A frame limiter is the kind of
+  feature a person assumes works in their DirectX game; on this build that has not been shown.
+
 ## 0.8.60 - the frame limiter is in the install
 
 - **The frame cap works in the build people download.** 0.8.59 shipped without
