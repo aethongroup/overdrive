@@ -325,6 +325,13 @@ window.I18N_DATA = {
   "Nothing recorded yet.": "لم يُسجَّل شيء بعد."
  },
  "es": {
+ "Apply to the game": "Aplicar al juego",
+ "Find the game": "Encuentra el juego",
+ "Nothing is injected until you press the button.": "Nada se inyecta hasta que presione el botón.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE también puede mantener la tasa en sí misma, dentro de un juego en ejecución, sin configuración de controladores y sin reinicio.",
+ "Remove the cap": "Eliminar el cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "El capó está en el juego pero no ha dibujado un marco desde entonces, por lo que nada se mantiene todavía.",
+ "The cap is inside the game and the game is holding it.": "El capó está dentro del juego y el juego lo está manteniendo.",
  "What changed": "Lo que cambió",
  "Nothing recorded yet.": "Aún no se ha registrado nada.",
   "Storage": "Almacenamiento",
@@ -644,6 +651,13 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "fr": {
+ "Apply to the game": "Appliquer au jeu",
+ "Find the game": "Trouver le jeu",
+ "Nothing is injected until you press the button.": "Rien n’est injecté jusqu’à ce que vous appuyiez sur le bouton.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE peut également tenir le taux lui-même, à l'intérieur d'un jeu en cours, sans configuration de pilote et sans redémarrage.",
+ "Remove the cap": "Supprimer le cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Le cap est dans le jeu mais il n'a pas dessiné de cadre depuis, donc rien n'est encore tenu.",
+ "The cap is inside the game and the game is holding it.": "Le cap est à l'intérieur du jeu et le jeu le tient.",
  "What changed": "Ce qui a changé",
  "Nothing recorded yet.": "Rien encore enregistré.",
   "Storage": "stockage",
@@ -963,6 +977,13 @@ window.I18N_DATA = {
   "Wall": "Mur"
  },
  "de": {
+ "Apply to the game": "Das Spiel anwenden",
+ "Find the game": "Finden Sie das Spiel",
+ "Nothing is injected until you press the button.": "Nichts wird injiziert, bis Sie den Knopf drücken.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kann auch die Rate selbst halten, innerhalb eines laufenden Spiels, ohne Treiber-Einstellung und ohne Neustart.",
+ "Remove the cap": "Entfernen Sie die Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Die Kappe ist im Spiel, aber es hat seitdem keinen Rahmen gezogen, so dass noch nichts gehalten wird.",
+ "The cap is inside the game and the game is holding it.": "Die Kappe ist im Spiel und das Spiel hält sie.",
  "What changed": "Was sich verändert",
  "Nothing recorded yet.": "Noch nichts aufgezeichnet.",
   "Styles": "Stile",
@@ -1282,6 +1303,13 @@ window.I18N_DATA = {
   "Wall": "Wand"
  },
  "pt": {
+ "Apply to the game": "Aplicar para o jogo",
+ "Find the game": "Encontre o jogo",
+ "Nothing is injected until you press the button.": "Nada é injetado até que você pressione o botão.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE também pode manter a taxa em si, dentro de um jogo em execução, sem configuração de driver e sem reinicialização.",
+ "Remove the cap": "Remova o Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "A capa está no jogo, mas não desenhou um quadro desde então, então nada está sendo mantido ainda.",
+ "The cap is inside the game and the game is holding it.": "O capô está dentro do jogo e o jogo está segurando-o.",
  "What changed": "O que mudou",
  "Nothing recorded yet.": "Ainda nada registrado.",
   "Storage": "Armazenamento",
@@ -1601,6 +1629,13 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "it": {
+ "Apply to the game": "Applicare al gioco",
+ "Find the game": "Trova il gioco",
+ "Nothing is injected until you press the button.": "Niente viene iniettato fino a quando non si preme il pulsante.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE può anche tenere il tasso stesso, all'interno di un gioco in esecuzione, senza impostazione del driver e senza riavvio.",
+ "Remove the cap": "Rimuovere il capo",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Il cappello è in gioco ma non ha tracciato un telaio da allora, quindi nulla è ancora tenuto.",
+ "The cap is inside the game and the game is holding it.": "Il cappello è all’interno del gioco e il gioco lo detiene.",
  "What changed": "Cosa cambia",
  "Nothing recorded yet.": "Niente ancora registrato.",
   "Storage": "Archivio",
@@ -1920,6 +1955,12 @@ window.I18N_DATA = {
   "Wall": "Parete"
  },
  "nl": {
+ "Apply to the game": "Toepassen op het spel",
+ "Find the game": "Vind het spel",
+ "Nothing is injected until you press the button.": "Niets wordt geïnjecteerd totdat u op de knop drukt.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kan ook het tarief zelf vasthouden, binnen één lopend spel, zonder stuurprogramma-instelling en zonder opnieuw opstarten.",
+ "Remove the cap": "Verwijder de cap",
+ "The cap is inside the game and the game is holding it.": "De cap zit in het spel en het spel houdt het vast.",
  "What changed": "Wat veranderde",
  "Nothing recorded yet.": "Nog niets geregistreerd.",
   "Storage": "opslag",
@@ -2239,6 +2280,13 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "sv": {
+ "Apply to the game": "Applicera till spelet",
+ "Find the game": "Hitta spelet",
+ "Nothing is injected until you press the button.": "Inget injiceras förrän du trycker på knappen.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kan också hålla satsen själv, inom ett löpande spel, utan någon drivrutin och ingen omstart.",
+ "Remove the cap": "Ta bort huvudet",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap är i spelet men det har inte ritat en ram sedan dess, så inget hålls ännu.",
+ "The cap is inside the game and the game is holding it.": "Cap är inne i spelet och spelet håller det.",
  "What changed": "Vad förändrades",
  "Nothing recorded yet.": "Inget registrerat än.",
   "Storage": "Förvaring",
@@ -2558,6 +2606,13 @@ window.I18N_DATA = {
   "Wall": "Vägg"
  },
  "da": {
+ "Apply to the game": "Ansøg til spillet",
+ "Find the game": "Find spillet",
+ "Nothing is injected until you press the button.": "Intet injiceres, før du trykker på knappen.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kan også holde satsen selv, inden for et løbende spil, uden driverindstilling og ingen genstart.",
+ "Remove the cap": "Fjern hovedet",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kappen er i spillet, men den har ikke tegnet en ramme siden, så intet holdes endnu.",
+ "The cap is inside the game and the game is holding it.": "Kappen er inde i spillet, og spillet holder den.",
  "What changed": "Hvad ændrede sig",
  "Nothing recorded yet.": "Intet er registreret endnu.",
   "Storage": "Opbevaring",
@@ -2877,6 +2932,13 @@ window.I18N_DATA = {
   "Wall": "Væg"
  },
  "no": {
+ "Apply to the game": "Søk om spillet",
+ "Find the game": "Finn spillet",
+ "Nothing is injected until you press the button.": "Ingenting injiseres før du trykker på knappen.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kan også holde satsen selv, i ett løpende spill, uten driverinnstilling og ingen omstart.",
+ "Remove the cap": "Fjern Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap er i spillet, men det har ikke trukket en ramme siden, så ingenting holdes ennå.",
+ "The cap is inside the game and the game is holding it.": "Kappen er inne i spillet, og spillet holder den.",
  "What changed": "Hva endret seg",
  "Nothing recorded yet.": "Ingenting er registrert ennå.",
   "Storage": "Lagring",
@@ -3196,6 +3258,13 @@ window.I18N_DATA = {
   "Wall": "Vegg"
  },
  "fi": {
+ "Apply to the game": "Sovelletaan peliin",
+ "Find the game": "Löydä peli",
+ "Nothing is injected until you press the button.": "Mitään ei pistetä ennen kuin painat painiketta.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE voi myös pitää hinnan itsestään, yhden käynnissä olevan pelin sisällä, ilman ohjainasetuksia ja ilman uudelleenkäynnistystä.",
+ "Remove the cap": "Poista pää",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Hattu on pelissä, mutta se ei ole vetänyt kehystä sen jälkeen, joten mitään ei ole vielä pidetty.",
+ "The cap is inside the game and the game is holding it.": "Se on pelin sisällä ja peli pitää sen.",
  "What changed": "Mikä muuttui",
  "Nothing recorded yet.": "Mikään ei ole vielä tallennettu.",
   "Storage": "Varastointi",
@@ -3515,6 +3584,13 @@ window.I18N_DATA = {
   "Wall": "Seinä"
  },
  "pl": {
+ "Apply to the game": "Zastosuj do gry",
+ "Find the game": "Znajdź grę",
+ "Nothing is injected until you press the button.": "Nic nie jest wstrzykiwane, dopóki nie naciśniesz przycisku.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE może również utrzymać samą stawkę, w jednej grze bieżącej, bez ustawień sterownika i bez ponownego uruchamiania.",
+ "Remove the cap": "Usuń kapturek",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapturek jest w grze, ale od tego czasu nie narysował żadnej ramki, więc nic nie jest jeszcze trzymane.",
+ "The cap is inside the game and the game is holding it.": "Kapturek jest w grze, a gra go trzyma.",
  "What changed": "Co się zmieniło",
  "Nothing recorded yet.": "Nic jeszcze nie zarejestrowano.",
   "Storage": "magazynowania",
@@ -3834,6 +3910,13 @@ window.I18N_DATA = {
   "Wall": "Ściana"
  },
  "cs": {
+ "Apply to the game": "Aplikujte na hru",
+ "Find the game": "Najděte hru",
+ "Nothing is injected until you press the button.": "Nic není vstřikováno, dokud není stisknuto tlačítko.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE může také držet sazbu sama, uvnitř jedné běžící hry, bez nastavení ovladače a bez restartu.",
+ "Remove the cap": "Odstranění hlavy",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapsa je ve hře, ale od té doby nevytvořila rám, takže se zatím nic nedrželo.",
+ "The cap is inside the game and the game is holding it.": "Kapsa je uvnitř hry a hra ji drží.",
  "What changed": "Co se změnilo",
  "Nothing recorded yet.": "Zatím nebylo nic zaznamenáno.",
   "Storage": "Skladování",
@@ -4153,6 +4236,13 @@ window.I18N_DATA = {
   "Wall": "Stěna"
  },
  "sk": {
+ "Apply to the game": "Aplikujte na hru",
+ "Find the game": "Nájsť hru",
+ "Nothing is injected until you press the button.": "Nič nie je vstrekované, kým nebudete stlačiť tlačidlo.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE môže tiež držať sadzbu sama, v rámci jednej bežiacej hry, bez nastavenia ovládača a bez reštartu.",
+ "Remove the cap": "Odstráňte hlavu",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapota je v hre, ale od tej doby nevytvorila žiadny rám, takže zatiaľ nie je nič držané.",
+ "The cap is inside the game and the game is holding it.": "Kapota je vo vnútri hry a hra ju drží.",
  "What changed": "Čo sa zmenilo",
  "Nothing recorded yet.": "Zatiaľ nič nezaznamenané.",
   "Storage": "skladovanie",
@@ -4472,6 +4562,13 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "hu": {
+ "Apply to the game": "Alkalmazza a játékot",
+ "Find the game": "Találja meg a játékot",
+ "Nothing is injected until you press the button.": "Semmi sem kerül beadásra, amíg nem nyomja meg a gombot.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "A REDLINE egy futó játékon belül is megtarthatja a sebességet, nincs illesztőprogram beállítása és nincs újraindítás.",
+ "Remove the cap": "Távolítsa el a kaput",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "A kapu a játékban van, de azóta nem húzott keretet, így még nem tartanak semmit.",
+ "The cap is inside the game and the game is holding it.": "A kapu a játékban van, és a játék megtartja.",
  "What changed": "Mi változott",
  "Nothing recorded yet.": "Még semmi nem rögzített.",
   "Storage": "tárolás",
@@ -4791,6 +4888,12 @@ window.I18N_DATA = {
   "Wall": "Fal"
  },
  "ro": {
+ "Apply to the game": "Aplicați la joc",
+ "Find the game": "Găsiți jocul",
+ "Nothing is injected until you press the button.": "Nimic nu este injectat până când apăsați butonul.",
+ "Remove the cap": "Scoateți capul",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Capul este în joc, dar nu a tras un cadru de atunci, deci nimic nu este ținut încă.",
+ "The cap is inside the game and the game is holding it.": "Capul este in interiorul jocului si jocul il detine.",
  "What changed": "Ce s-a schimbat",
  "Nothing recorded yet.": "Nimic înregistrat încă.",
   "Storage": "depozitare",
@@ -5110,6 +5213,13 @@ window.I18N_DATA = {
   "Wall": "Perete"
  },
  "bg": {
+ "Apply to the game": "Прилагайте към играта",
+ "Find the game": "Намерете играта",
+ "Nothing is injected until you press the button.": "Нищо не се инжектира, докато не натиснете бутона.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE може също така да държи самата ставка, в рамките на една игра, без настройка на драйверите и без рестартиране.",
+ "Remove the cap": "Премахване на главата",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капакът е в играта, но не е изготвил рамка оттогава, така че нищо не се държи още.",
+ "The cap is inside the game and the game is holding it.": "Капакът е вътре в играта и играта го държи.",
  "What changed": "Какво се промени",
  "Nothing recorded yet.": "Все още нищо не е записано.",
   "Storage": "съхранение",
@@ -5429,6 +5539,13 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "el": {
+ "Apply to the game": "Εφαρμόστε στο παιχνίδι",
+ "Find the game": "Βρείτε το παιχνίδι",
+ "Nothing is injected until you press the button.": "Τίποτα δεν εγχέεται μέχρι να πιέσετε το κουμπί.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "Το REDLINE μπορεί επίσης να κρατήσει το ίδιο το ποσοστό, μέσα σε ένα τρέχον παιχνίδι, χωρίς ρύθμιση του προγράμματος οδήγησης και χωρίς επανεκκίνηση.",
+ "Remove the cap": "Αφαιρέστε το κεφάλι",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Το καπάκι είναι στο παιχνίδι, αλλά δεν έχει τραβήξει ένα πλαίσιο από τότε, οπότε τίποτα δεν κρατείται ακόμα.",
+ "The cap is inside the game and the game is holding it.": "Το καπάκι είναι μέσα στο παιχνίδι και το παιχνίδι το κρατάει.",
  "What changed": "Τι άλλαξε",
  "Nothing recorded yet.": "Τίποτα δεν έχει καταγραφεί ακόμα.",
   "Storage": "Αποθήκευση",
@@ -5748,6 +5865,13 @@ window.I18N_DATA = {
   "Wall": "Τοίχος"
  },
  "hr": {
+ "Apply to the game": "Primijenite na igru",
+ "Find the game": "Pronađite igru",
+ "Nothing is injected until you press the button.": "Ništa se ne ubrizgava dok ne pritisnete gumb.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE također može držati stopu, unutar jedne igre, bez postavljanja vozača i bez ponovnog pokretanja.",
+ "Remove the cap": "Uklonite kap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapica je u igri, ali od tada nije nacrtala okvir, tako da se još ništa ne drži.",
+ "The cap is inside the game and the game is holding it.": "Kap je unutar igre i igra ga drži.",
  "What changed": "Što se promijenilo",
  "Nothing recorded yet.": "Još ništa nije zabilježeno.",
   "Storage": "skladištenje",
@@ -6067,6 +6191,11 @@ window.I18N_DATA = {
   "Wall": "Zid"
  },
  "sr": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE такође може да држи цену, унутар једне трчање игре, без подешавања драјвера и без поновног покретања.",
+ "Apply to the game": "Применити на игру",
+ "Remove the cap": "Уклоните главу",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капа је у игри, али од тада није нацртао оквир, тако да се још ништа не држи.",
+ "The cap is inside the game and the game is holding it.": "Капа је у игри и игра га држи.",
   "Storage": "складиштење",
   "Styles": "стиловима",
   "Frame pacing": "Темпо кадрова",
@@ -6384,6 +6513,13 @@ window.I18N_DATA = {
   "Wall": "Зид"
  },
  "sl": {
+ "Apply to the game": "Uporabite za igro",
+ "Find the game": "Poišči igro",
+ "Nothing is injected until you press the button.": "Nič se ne injicira, dokler ne pritisnete gumba.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE lahko tudi drži stopnjo sama, v eni tekmi, brez nastavitve gonilnika in brez ponovnega zagona.",
+ "Remove the cap": "Odstranite glavo",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapica je v igri, vendar od takrat ni narisala okvirja, zato se še nič ne drži.",
+ "The cap is inside the game and the game is holding it.": "Kapica je v igri in igra jo drži.",
  "What changed": "Kaj se je spremenilo",
  "Nothing recorded yet.": "Nič še ni zabeleženega.",
   "Storage": "skladiščenje",
@@ -6703,6 +6839,13 @@ window.I18N_DATA = {
   "Wall": "Stena"
  },
  "uk": {
+ "Apply to the game": "Застосувати до гри",
+ "Find the game": "Знайдіть гру",
+ "Nothing is injected until you press the button.": "Нічого не вводиться, поки ви не натиснете кнопку.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE також може тримати ставку сама по собі, всередині однієї гри, без налаштування драйвера і без перезапуску.",
+ "Remove the cap": "Зняти капелюх",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капелюх знаходиться в грі, але з тих пір він не намалював рамки, тому поки що нічого не тримається.",
+ "The cap is inside the game and the game is holding it.": "Капелюх знаходиться всередині гри, і гра тримає його.",
  "What changed": "Що змінилося",
  "Nothing recorded yet.": "Поки що нічого не записано.",
   "Storage": "Склади",
@@ -7022,6 +7165,12 @@ window.I18N_DATA = {
   "Wall": "Стіна"
  },
  "ru": {
+ "Apply to the game": "Применить к игре",
+ "Find the game": "Найти игру",
+ "Nothing is injected until you press the button.": "Ничто не вводится, пока вы не нажмете кнопку.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE также может держать саму ставку, внутри одной игры, без настройки драйверов и без перезагрузки.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капка находится в игре, но с тех пор она не нарисовала рамки, поэтому ничего еще не удерживается.",
+ "The cap is inside the game and the game is holding it.": "Капка находится внутри игры, и игра держит ее.",
  "What changed": "Что изменилось",
  "Nothing recorded yet.": "Пока что ничего не записано.",
   "Storage": "Хранение",
@@ -7341,6 +7490,12 @@ window.I18N_DATA = {
   "Wall": "Стена"
  },
  "be": {
+ "Apply to the game": "Запрашаем на гульню",
+ "Find the game": "Знайсці гру",
+ "Nothing is injected until you press the button.": "Нічога не ўпрыгожваецца, пакуль вы не націсніце кнопку.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE таксама можа захоўваць саму норму, у межах адной бягучай гульні, без устаноўкі драйвера і без перазагрузкі.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капсула ёсць у гульні, але з таго часу яна не выцягнула карціну, так што нічога не адбываецца яшчэ.",
+ "The cap is inside the game and the game is holding it.": "Капсулы фасуюцца па палімерным флаконы, у кожным з якіх ляжыць шэсць, дзесяць ці дваццаць штук.",
  "What changed": "Што змянілася",
  "Nothing recorded yet.": "Нічога не запісаў.",
   "Storage": "Складання",
@@ -7568,6 +7723,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lt": {
+ "Apply to the game": "Taikyti į žaidimą",
+ "Find the game": "Rasti žaidimą",
+ "Nothing is injected until you press the button.": "Niekas nėra švirkščiamas, kol nepaspaudžiate mygtuko.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "\"REDLINE\" taip pat gali laikyti pačią normą viename žaidime, be vairuotojo nustatymų ir be iš naujo paleisti.",
+ "Remove the cap": "Pašalinkite galvą",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapas yra žaidime, bet nuo to laiko jis nenustatė rėmo, todėl nieko dar nėra laikoma.",
+ "The cap is inside the game and the game is holding it.": "Kapas yra žaidimo viduje ir žaidimas jį laiko.",
  "What changed": "Kas pasikeitė",
  "Nothing recorded yet.": "Kol kas nieko neįrašyta.",
   "Storage": "Sandėliavimas",
@@ -7887,6 +8049,13 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "lv": {
+ "Apply to the game": "Pieteikties spēlei",
+ "Find the game": "Atrodi spēli",
+ "Nothing is injected until you press the button.": "Nekas netiek injicēts, līdz jūs nospiediet pogu.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE var arī turēt likmi pati, vienas spēles laikā, bez vadītāja iestatīšanas un bez restartēšanas.",
+ "Remove the cap": "Noņemiet galvu",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapsēta ir spēlē, bet kopš tā laika tā nav izveidojusi rāmi, tāpēc vēl nekas netiek turēts.",
+ "The cap is inside the game and the game is holding it.": "Kapsēta ir spēlē, un spēle to tur.",
  "What changed": "Kas mainījās",
  "Nothing recorded yet.": "Nekas vēl nav ierakstīts.",
   "Storage": "Uzglabāšana",
@@ -8206,6 +8375,13 @@ window.I18N_DATA = {
   "Wall": "Siena"
  },
  "et": {
+ "Apply to the game": "Rakenda mängu",
+ "Find the game": "Leia mäng",
+ "Nothing is injected until you press the button.": "Mitte midagi süstitakse, kuni vajutate nuppu.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE võib ka hoida kiirust ise, ühe jooksva mängu sees, ilma draiverite seadistamiseta ja ilma taaskäivitamiseta.",
+ "Remove the cap": "Eemaldage pea",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap on mängus, kuid see ei ole sellest ajast alates raami joonistanud, nii et midagi ei peeta veel.",
+ "The cap is inside the game and the game is holding it.": "Kapp on mängus ja mäng hoiab seda.",
  "What changed": "Mis muutub",
  "Nothing recorded yet.": "Pole veel midagi salvestatud.",
   "Storage": "ladustamine",
@@ -8525,6 +8701,13 @@ window.I18N_DATA = {
   "Wall": "Sein"
  },
  "tr": {
+ "Apply to the game": "Oyuna Uygulama",
+ "Find the game": "Oyunu bul",
+ "Nothing is injected until you press the button.": "Düğmeye basana kadar hiçbir şey enjekte edilmez.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE aynı zamanda, sürücü ayarlaması ve yeniden başlatma olmaksızın, bir çalıştırma oyunu içinde, oranını kendisi tutabilir.",
+ "Remove the cap": "Kapıyı çıkarın",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapak oyunda ama o zamandan beri bir çerçeve çekmemiştir, bu yüzden henüz hiçbir şey tutuluyor.",
+ "The cap is inside the game and the game is holding it.": "Kapak oyun içindedir ve oyun onu tutuyor.",
  "What changed": "Neler Değişti",
  "Nothing recorded yet.": "Henüz hiçbir şey kaydedilmedi.",
   "Storage": "depolama",
@@ -8844,6 +9027,12 @@ window.I18N_DATA = {
   "Wall": "Duvar"
  },
  "az": {
+ "Apply to the game": "Oyuna daxil olmaq",
+ "Find the game": "Oyuna baxın",
+ "Nothing is injected until you press the button.": "Düzdür, bu butona basıncaya qədər heç bir şey injeksiya olunmaz.",
+ "Remove the cap": "Qapıdan çıxmaq",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Ondan sonra heç bir oyun baş tutmadı, amma heç bir oyun baş tutmadı.",
+ "The cap is inside the game and the game is holding it.": "Oyunun içində qapı var və oyun onu saxlayır.",
  "What changed": "Niyə dəyişdi",
  "Nothing recorded yet.": "Amma heç bir şey rekordlaşmadı.",
   "Storage": "Depozitlər",
@@ -9163,6 +9352,10 @@ window.I18N_DATA = {
   "Wall": "Divar"
  },
  "ka": {
+ "Apply to the game": "პროგრამა თამაში",
+ "Find the game": "იხილეთ თამაში",
+ "Nothing is injected until you press the button.": "არაფერი არ არის ინექცია, სანამ თქვენ დააჭირეთ ღილაკს.",
+ "The cap is inside the game and the game is holding it.": "კაბა არის თამაშში, და თამაში იღებს იგი.",
  "What changed": "რა შეიცვალა",
  "Nothing recorded yet.": "არაფერი არ ჩაწერილი.",
   "Storage": "შენახვა",
@@ -9390,6 +9583,11 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hy": {
+ "Apply to the game": "Տեղադրեք խաղը",
+ "Find the game": "Տեսեք խաղը",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE- ը կարող է նույնպես վերցնել արագությունը, մի խաղի մեջ, առանց սերտիֆիկների տեղադրման եւ ոչ մի վերցնել: Այն կիրառվում է խաղի համար, որը այժմ կտրում է սերտիֆիկները:",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Խաղատունը խաղում է, բայց այնից հետո ոչինչ չի գնում, այնպես որ ոչինչ չի պահվում.",
+ "The cap is inside the game and the game is holding it.": "Խաղը ներսում է խաղը եւ խաղը վերցնում է այն:",
  "What changed": "Ինչ է փոխվել",
  "Nothing recorded yet.": "Մինչեւ ոչինչ չի գրանցվել.",
   "Storage": "Սարքավորումներ",
@@ -9617,6 +9815,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "he": {
+ "Apply to the game": "חל על המשחק",
+ "Find the game": "מצא את המשחק",
+ "Nothing is injected until you press the button.": "שום דבר לא נזרק עד שאתה לוחץ על הכפתור.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE יכול גם להחזיק את הקצב עצמו, בתוך משחק ריצה אחד, ללא הגדרת מנהל התקן ואין הפעלת מחדש.",
+ "Remove the cap": "הסר את הקופסא",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "הקופסא נמצאת במשחק, אך מאז היא לא הציגה מסגרת, כך שעדיין לא נשמר כלום.",
+ "The cap is inside the game and the game is holding it.": "הכובע נמצא בתוך המשחק והמשחק מחזיק אותו.",
  "What changed": "מה השתנה",
  "Nothing recorded yet.": "שום דבר לא נרשם עדיין.",
   "Storage": "אחסון",
@@ -9936,6 +10141,12 @@ window.I18N_DATA = {
   "Wall": "קיר"
  },
  "fa": {
+ "Apply to the game": "درخواست به بازی",
+ "Find the game": "بازی را پیدا کنید",
+ "Nothing is injected until you press the button.": "هیچ چیز تا زمانی که دکمه را فشار دهید، تزریق نمی شود.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE همچنین می تواند نرخ خود را در داخل یک بازی در حال اجرا، بدون تنظیم راننده و بدون راه اندازی مجدد داشته باشد.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "کلاه در بازی است، اما از آن زمان یک چارچوب نقاشی نکرده است، بنابراین هیچ چیز هنوز در دسترس نیست.",
+ "The cap is inside the game and the game is holding it.": "کلاه داخل بازی است و بازی آن را نگه می دارد.",
  "What changed": "چه تغییری",
  "Nothing recorded yet.": "هنوز چیزی ثبت نشده است",
   "Storage": "ذخیره سازی",
@@ -10255,6 +10466,12 @@ window.I18N_DATA = {
   "Wall": "دیوار"
  },
  "ur": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE بھی ایک چلنے والی کھیل کے اندر خود کی شرح رکھ سکتا ہے، ڈرائیور کی ترتیبات اور کوئی دوبارہ شروع نہیں کرتا.",
+ "Apply to the game": "کھیل کے لئے درخواست",
+ "Find the game": "کھیل تلاش کریں",
+ "Nothing is injected until you press the button.": "آپ کو بٹن پر دباؤ تک کچھ بھی انجکشن نہیں کیا جاتا ہے.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "سرکٹ کھیل میں ہے لیکن اس کے بعد سے کوئی فریم نہیں نکالا گیا ہے، لہذا ابھی تک کچھ بھی نہیں رکھا جاتا ہے.",
+ "The cap is inside the game and the game is holding it.": "کپس کھیل کے اندر ہے اور کھیل اسے برقرار رکھتا ہے.",
  "What changed": "کیا بدل گیا",
  "Nothing recorded yet.": "ابھی تک کوئی ریکارڈ نہیں کیا گیا",
   "Storage": "ذخیرہ",
@@ -11014,6 +11231,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "hi": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE एक चलने वाले गेम के भीतर खुद का दर भी रख सकता है, बिना ड्राइवर सेटिंग्स और बिना पुनरारंभ के।",
+ "Apply to the game": "खेल के लिए आवेदन करें",
+ "Find the game": "खेल खोजें",
+ "Nothing is injected until you press the button.": "जब तक आप बटन दबाने के लिए कुछ भी इंजेक्शन नहीं किया जाता है।",
+ "Remove the cap": "कैप को हटाएं",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "कैप खेल में है, लेकिन यह तब से एक फ्रेम नहीं खींचा है, इसलिए अभी तक कुछ भी नहीं रखा जा रहा है।",
+ "The cap is inside the game and the game is holding it.": "कैप खेल के अंदर है और खेल इसे पकड़ रहा है।",
  "What changed": "क्या बदल गया",
  "Nothing recorded yet.": "अभी तक कोई रिकॉर्ड नहीं किया गया है।",
   "Storage": "भंडारण",
@@ -11236,6 +11460,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "bn": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE একটি চলমান গেমের মধ্যে, ড্রাইভার সেটিংস ছাড়াই এবং পুনরায় চালু না করে নিজের হার রাখতে পারে।",
+ "Apply to the game": "খেলায় প্রয়োগ করুন",
+ "Find the game": "খেলা খুঁজুন",
+ "Nothing is injected until you press the button.": "আপনি বোতামটি চাপা না হওয়া পর্যন্ত কিছুই ইনজেকশন করা হয় না।",
+ "Remove the cap": "ক্যাপ মুছে ফেলুন",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "ক্যাপটি খেলায় আছে কিন্তু এরপর থেকে এটি একটি ফ্রেম আঁকেনি, তাই এখনও কিছুই রাখা হচ্ছে না।",
+ "The cap is inside the game and the game is holding it.": "ক্যাপটি খেলার ভেতরে রয়েছে এবং খেলা এটি ধরে রাখে।",
  "What changed": "কী বদলেছে",
  "Nothing recorded yet.": "এখনো কিছুই রেকর্ড করা হয়নি।",
   "Storage": "স্টোরেজ",
@@ -11555,6 +11786,12 @@ window.I18N_DATA = {
   "Wall": "দেয়াল"
  },
  "pa": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE ਇਹ ਵੀ ਇੱਕ ਲਾਈਨ ਗੇਮਸ ਵਿੱਚ, ਇੱਕ ਡਰਾਈਵਰ ਇੰਸਟਾਲ ਅਤੇ ਕੋਈ ਰੀਅਸਟਿੰਗ ਦੇ ਨਾਲ ਗੇਮਸ ਨੂੰ ਪਾਲਣਾ ਕਰ ਸਕਦਾ ਹੈ. ਇਹ ਗੇਮਸ ਲਈ ਉਪਲਬਧ ਹੈ, ਜੋ ਕਿ ਹੁਣ ਫਰੇਮਸ ਚਿੱਤਰ ਕਰ ਰਹੇ ਹਨ.",
+ "Apply to the game": "ਖੇਡ ਨੂੰ ਲਾਗੂ ਕਰੋ",
+ "Find the game": "ਖੇਡ ਨੂੰ ਲੱਭੋ",
+ "Nothing is injected until you press the button.": "ਬੋਨਸ ਨੂੰ ਦਬਾਅ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕੋਈ ਵੀ ਇੰਜੀਨੀਅਰਿੰਗ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "ਕਾਪੀਰਾਈਟ © 2018 ਟੈਟੂ ਕਲਾ ਦੇ ਵਿਚਾਰ",
+ "The cap is inside the game and the game is holding it.": "ਕਾਪੀਰਾਈਟ © 2018 ਟੈਟੂ ਕਲਾ ਦੇ ਵਿਚਾਰ",
  "What changed": "ਕੀ ਬਦਲਿਆ",
  "Nothing recorded yet.": "ਕੋਈ ਵੀ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤਾ.",
   "Storage": "ਸਟੋਰੇਜ਼",
@@ -11874,6 +12111,10 @@ window.I18N_DATA = {
   "Wall": "ਕੰਧ"
  },
  "gu": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE પણ એક અઠવાડિયે રમાયેલી રમતમાં, કોઈ ડ્રાઈવરોની સ્થાપના કરી શકે છે અને કોઈ ટ્રાન્સફર કરી શકે છે.",
+ "Apply to the game": "ઓનલાઇન ગેમ",
+ "Nothing is injected until you press the button.": "તમે બટન દબાવો ત્યારે કોઈ પણ વસ્તુને ઇન્જેક્શન નથી.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "જો કે, કેમેરા રમાયેલ છે, પરંતુ તે પછી કેમેરા નક્કી કરવામાં આવી છે, તેથી હવે તે કોઈ પણ નથી.",
  "What changed": "કેવી રીતે વિકાસ",
  "Nothing recorded yet.": "જિંદગીને જિંદગીને જિંદગીને જિંદગીને",
   "Storage": "સંગ્રહ",
@@ -12193,6 +12434,13 @@ window.I18N_DATA = {
   "Wall": "દીવાલ"
  },
  "mr": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE एक खेळ चालवताना, ड्रायव्हर सेटिंग्स आणि पुनरारंभ न करता ही दर स्वतःवर ठेवू शकते.",
+ "Apply to the game": "खेळ लागू करा",
+ "Find the game": "खेळ शोध",
+ "Nothing is injected until you press the button.": "बटन दबावता येईपर्यंत काहीही इंजेक्शन होत नाही.",
+ "Remove the cap": "कॅप काढून घ्या",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "टोपी गेम मध्ये आहे, परंतु ते आतापर्यंत एक फ्रेम काढले नाही, म्हणून अजूनही काहीच ठेवण्यात आलं नाही.",
+ "The cap is inside the game and the game is holding it.": "खेळ मध्ये आहे आणि खेळ त्याला पकडत आहे.",
  "What changed": "काय बदलले",
  "Nothing recorded yet.": "अजूनही काही रिकॉर्ड केलेले नाही.",
   "Storage": "भंडारण",
@@ -12512,6 +12760,11 @@ window.I18N_DATA = {
   "Wall": "भिंत"
  },
  "ta": {
+ "Apply to the game": "விளையாட்டு பயன்பாடு",
+ "Find the game": "விளையாட்டு கண்டுபிடிக்க",
+ "Nothing is injected until you press the button.": "நீங்கள் பிளாக் கிளிக் செய்யும் வரை எதுவும் சேமிக்கப்படவில்லை.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "இதன் பின்னணி விளையாட்டில் உள்ளது, ஆனால் இதுவரை ஒரு அட்டவணை எழுதவில்லை, எனவே எதுவும் இன்னும் வைக்கப்படவில்லை.",
+ "The cap is inside the game and the game is holding it.": "விளையாட்டு உள்ளே உள்ளது மற்றும் விளையாட்டு அதை வைத்திருக்கிறது.",
  "What changed": "என்ன மாற்றம்",
  "Nothing recorded yet.": "இதுவரை எதுவும் பதிவு செய்யப்படவில்லை.",
   "Storage": "சேமிப்பு",
@@ -13146,6 +13399,11 @@ window.I18N_DATA = {
   "Wall": "గోడ"
  },
  "kn": {
+ "Find the game": "ನಮ್ಮ ಪೇಜ್ ಲೈಕ್  ಮಾಡಲು ಮರಿಬೇಡಿ ಫ್ರೆಂಡ್ಸ್",
+ "Nothing is injected until you press the button.": "ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ ಬಿಸಿಲಿಗೆ",
+ "Remove the cap": "ಕುಡಿಯುವ ನೀರು ಕುಡಿಯುವ ನೀರು",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "ಕಲಬುರಗಿ ಸ 11:ಬರುವ ವರ್ಷದ ಅಕ್ಟೋಬರ್ 2 ರೊಳಗೆ ದೇಶವನ್ನು ಬಯಲು ಶೌಚ ಮುಕ್ತ ರಾಷ್ಟ್ರವನ್ನಾಗಿ ಘೋಷಿಸುವ ಉದ್ದೇಶವನ್ನು ಕೇಂದ್ರ ಸರಕಾರ ಹೊಂದಿದೆ ಎಂದು ಕೇಂದ್ರ ಕುಡಿಯುವ ನೀರು ಮತ್ತು ನೈರ್ಮಲ್ಯ ಖಾತೆ ಸಚಿವ ರಮೇಶ ಜಿಗಜಿಣಗಿ ಹೇಳಿದರು.",
+ "The cap is inside the game and the game is holding it.": "ಕಲಬುರಗಿ ಸ 11:ಬರುವ ವರ್ಷದ ಅಕ್ಟೋಬರ್ 2 ರೊಳಗೆ ದೇಶವನ್ನು ಬಯಲು ಶೌಚ ಮುಕ್ತ ರಾಷ್ಟ್ರವನ್ನಾಗಿ ಘೋಷಿಸುವ ಉದ್ದೇಶವನ್ನು ಕೇಂದ್ರ ಸರಕಾರ ಹೊಂದಿದೆ ಎಂದು ಕೇಂದ್ರ ಕುಡಿಯುವ ನೀರು ಮತ್ತು ನೈರ್ಮಲ್ಯ ಖಾತೆ ಸಚಿವ ರಮೇಶ ಜಿಗಜಿಣಗಿ ಹೇಳಿದರು.",
  "What changed": "ಆತಂಕದ ಬಗ್ಗೆ",
  "Nothing recorded yet.": "ಅಂತಹದ್ದೇ ದಾಖಲೆ ಬರೆದಿರುವುದಿಲ್ಲ.",
   "Storage": "ಅಧ್ಯಯನ",
@@ -13465,6 +13723,11 @@ window.I18N_DATA = {
   "Wall": "ಗೋಡೆ"
  },
  "ml": {
+ "Find the game": "കളി കണ്ടെത്തുക",
+ "Nothing is injected until you press the button.": "നിങ്ങൾക്ക് ഈ ബട്ടൺ താഴ്ത്തുന്നതുവരെ ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE ഒരു ഓടിക്കുന്ന ഗെയിമിൽ, ഡ്രൈവറുകൾ ഇൻസ്റ്റാൾ അല്ലെങ്കിൽ വീണ്ടും ആരംഭിക്കുകയുമില്ലാതെ സ്വയം റേഡ് ലിൻ നിലനിർത്താൻ കഴിയും.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "കപ്പൽ കളിയിലാണ്, എന്നാൽ അതിനുശേഷം ഒരു ഫ്ലാറ്റ് എടുത്തില്ല, അതിനാൽ ഇതുവരെ ഒന്നും നിലനിൽക്കുന്നില്ല.",
+ "The cap is inside the game and the game is holding it.": "കളിയിലാണ് കളി, കളിയിലാണ് കളി.",
  "What changed": "എന്താണ് മാറ്റം",
  "Nothing recorded yet.": "ഇതുവരെ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.",
   "Storage": "സ്റ്റോറേജ്",
@@ -13784,6 +14047,12 @@ window.I18N_DATA = {
   "Wall": "ചുവര്"
  },
  "si": {
+ "Apply to the game": "ක් රීඩාවට අයදුම් කරන්න",
+ "Find the game": "සෙල්ලම සොයා",
+ "Nothing is injected until you press the button.": "ඔබ බොත්තම තැබීමට පෙර කිසිවක් ඉස්මතු නොකරයි.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE ක්රීඩාව තුළ, ක්රියාත්මක වන ක්රීඩාව තුළ, රියදුරු සකස් කිරීමක් හෝ නැවත ආරම්භ කිරීමක් නොමැතිව ක්රියාත්මක වන ක්රීඩාව සඳහා පවා ක්රියාත්මක විය හැකිය.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "කැප් ක්රීඩාව තුළ ඇත, නමුත් එය පසුතැවිල්ලක් සකස් කර නැත, එබැවින් තවමත් කිසිවක් තබා ඇත.",
+ "The cap is inside the game and the game is holding it.": "ක්රීඩාව ඇතුළේ තියෙනවා, ක්රීඩාව එය අල්ලනවා.",
  "What changed": "මොනවද වෙනස්",
  "Nothing recorded yet.": "තවම කිසිවක් ලියාපදිංචි වී නැත.",
   "Storage": "ගබඩා",
@@ -14006,6 +14275,12 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ne": {
+ "Apply to the game": "खेलको लागि आवेदन",
+ "Find the game": "खेलको खोजी",
+ "Nothing is injected until you press the button.": "त्यही भएर नै कम्पनीले हामीलाई लाखौं खर्च गरेर तालिम लिन पठाउँछ ।",
+ "Remove the cap": "सिरिज हटाउन",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "यसअघि नै खानेपानी तथा सरसफाइ मन्त्रालयले त्यहाँ कार्यरत कामदारको भुक्तानी गरिसकेको छ ।",
+ "The cap is inside the game and the game is holding it.": "उनी आफ्नो पुस्ताका कमै मात्र भर्सटायल खेलाडीमध्ये एक हुन् ।",
  "What changed": "किन परिवर्तन भयो",
  "Nothing recorded yet.": "अब कुनै न कुनै रिकॉर्ड छ ।",
   "Storage": "भंडारण",
@@ -14325,6 +14600,13 @@ window.I18N_DATA = {
   "Wall": "भित्ता"
  },
  "zh-CN": {
+ "Apply to the game": "应用于游戏",
+ "Find the game": "找到游戏",
+ "Nothing is injected until you press the button.": "没有任何东西被注射,直到你按下按钮。",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE还可以保持速度本身,在一个运行游戏中,没有驱动程序设置和没有重新启动。",
+ "Remove the cap": "移除头部",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "帽子在游戏中,但从那时起它没有画出框架,所以还没有什么被保留。",
+ "The cap is inside the game and the game is holding it.": "帽子在游戏中,游戏正在持有它。",
  "What changed": "什么变化",
  "Nothing recorded yet.": "没有什么记录了。",
   "Storage": "存储",
@@ -14644,6 +14926,13 @@ window.I18N_DATA = {
   "Wall": "墙"
  },
  "zh-TW": {
+ "Apply to the game": "应用于游戏",
+ "Find the game": "找到游戏",
+ "Nothing is injected until you press the button.": "没有任何东西被注射,直到你按下按钮。",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE还可以保持速度本身,在一个运行游戏中,没有驱动程序设置和没有重新启动。",
+ "Remove the cap": "移除头部",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "帽子在游戏中,但从那时起它没有画出框架,所以还没有什么被保留。",
+ "The cap is inside the game and the game is holding it.": "帽子在游戏中,游戏正在持有它。",
  "What changed": "什么变化",
  "Nothing recorded yet.": "没有什么记录了。",
   "Storage": "存储",
@@ -14963,6 +15252,13 @@ window.I18N_DATA = {
   "Wall": "牆"
  },
  "ja": {
+ "Apply to the game": "ゲームに適用",
+ "Find the game": "ゲームを見つける",
+ "Nothing is injected until you press the button.": "あなたがボタンを押すまで、何も注入されません。",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINEは、ドライバーの設定もなく、現在フレームを描いているゲームにも適用できます。",
+ "Remove the cap": "キャップ削除",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "キャップはゲーム中ですが、それ以来フレームを描いていませんので、まだ何も保持されていません。",
+ "The cap is inside the game and the game is holding it.": "キャップはゲームの中にあり、ゲームはそれを保持している。",
  "What changed": "何が変わった",
  "Nothing recorded yet.": "まだ何も記録されていない。",
   "Storage": "倉庫",
@@ -15282,6 +15578,12 @@ window.I18N_DATA = {
   "Wall": "ウォール"
  },
  "ko": {
+ "Apply to the game": "게임에 적용하기",
+ "Find the game": "게임 찾기",
+ "Nothing is injected until you press the button.": "버튼을 누르기 전까지는 아무것도 주입되지 않습니다.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE은 하나의 실행 게임 내에서 스스로 비율을 유지할 수 있으며 드라이버 설정이 없으며 재시작이 없습니다.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "캡은 게임에 있지만 그 이후로 프레임을 그리지 않았으므로 아직 아무것도 보관되지 않습니다.",
+ "The cap is inside the game and the game is holding it.": "캡은 게임 안에 있고 게임은 그것을 잡고 있습니다.",
  "What changed": "무엇이 바뀌었는지",
  "Nothing recorded yet.": "아직 아무것도 기록되지 않았다.",
   "Storage": "저장소",
@@ -15502,6 +15804,12 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "폴더를 만들 수 없습니다: %s"
  },
  "th": {
+ "Apply to the game": "แอพลิเคชันสําหรับเกม",
+ "Find the game": "ค้นหาเกม",
+ "Nothing is injected until you press the button.": "ไม่มีอะไรจะถูกฉีดจนกว่าคุณจะกดปุ่ม",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE ยังสามารถถืออัตราตัวเองภายในเกมที่ทํางานได้โดยไม่มีการตั้งค่าไดรเวอร์และไม่มีการรีสตาร์ท มันใช้กับเกมที่วาดภาพตอนนี้",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "หมวกอยู่ในเกม แต่ก็ไม่ได้วาดกรอบตั้งแต่นั้นจึงไม่มีอะไรถูกเก็บไว้",
+ "The cap is inside the game and the game is holding it.": "หมวกอยู่ในเกมและเกมถือมัน",
  "What changed": "สิ่งที่เปลี่ยนแปลง",
  "Nothing recorded yet.": "ไม่มีอะไรที่บันทึกไว้",
   "Storage": "การจัดเก็บ",
@@ -15821,6 +16129,13 @@ window.I18N_DATA = {
   "Wall": "ผนัง"
  },
  "vi": {
+ "Apply to the game": "Ứng dụng cho game",
+ "Find the game": "Tìm trò chơi",
+ "Nothing is injected until you press the button.": "Không có gì được tiêm cho đến khi bạn nhấn nút.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE cũng có thể giữ tỷ lệ chính nó, trong một trò chơi chạy, không có thiết lập trình điều khiển và không khởi động lại.",
+ "Remove the cap": "Loại bỏ Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap là trong trò chơi nhưng nó đã không vẽ một khung kể từ đó, vì vậy không có gì đang được giữ cho đến nay.",
+ "The cap is inside the game and the game is holding it.": "Cap là bên trong trò chơi và trò chơi đang giữ nó.",
  "What changed": "Điều gì thay đổi",
  "Nothing recorded yet.": "Chưa có gì ghi lại.",
   "Storage": "Lưu trữ",
@@ -16140,6 +16455,13 @@ window.I18N_DATA = {
   "Wall": "Tường"
  },
  "id": {
+ "Apply to the game": "Terapkan pada permainan",
+ "Find the game": "Temukan permainan",
+ "Nothing is injected until you press the button.": "Tidak ada yang disuntikkan sampai Anda menekan tombol.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE juga dapat memegang tingkat itu sendiri, dalam satu permainan berjalan, tanpa pengaturan driver dan tanpa restart.",
+ "Remove the cap": "Menghilangkan kepala",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap adalah dalam permainan tetapi belum menarik bingkai sejak itu, jadi tidak ada yang dipegang sejauh ini.",
+ "The cap is inside the game and the game is holding it.": "Cap berada di dalam permainan dan permainan memegangnya.",
  "What changed": "Apa yang berubah",
  "Nothing recorded yet.": "Belum ada yang tercatat.",
   "Storage": "Penyimpanan",
@@ -16459,6 +16781,13 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "ms": {
+ "Apply to the game": "Memohon kepada permainan",
+ "Find the game": "Cari permainan",
+ "Nothing is injected until you press the button.": "Tiada apa-apa disuntikkan sehingga anda menekan butang.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE juga boleh mengekalkan kadar itu sendiri, dalam satu permainan berjalan, tanpa tetapan pemandu dan tidak memulakan semula.",
+ "Remove the cap": "Menghilangkan kepala",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap adalah dalam permainan tetapi ia tidak telah menarik bingkai sejak itu, jadi tiada apa-apa yang disimpan sejauh ini.",
+ "The cap is inside the game and the game is holding it.": "Kap adalah dalam permainan dan permainan memegangnya.",
  "What changed": "Apa yang berubah",
  "Nothing recorded yet.": "Tiada apa-apa yang telah didaftarkan.",
   "Storage": "Penyimpanan",
@@ -16778,6 +17107,11 @@ window.I18N_DATA = {
   "Wall": "Dinding"
  },
  "tl": {
+ "Apply to the game": "Mag-apply sa game",
+ "Find the game": "Maghanap ng Game",
+ "Nothing is injected until you press the button.": "Walang bagay ay injected hanggang sa i-press ang button.",
+ "Remove the cap": "Pumunta ang cap",
+ "The cap is inside the game and the game is holding it.": "Ang kape ay sa loob ng laro at ang laro ay tumatakbo ito.",
  "What changed": "Ano ang changed",
  "Nothing recorded yet.": "Walang record na ngayon.",
   "Storage": "ang storage",
@@ -17322,6 +17656,12 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "km": {
+ "Apply to the game": "អនុវត្តទៅក្នុងការប្រកួត",
+ "Find the game": "សូមស្វែងរកការប្រកួត",
+ "Nothing is injected until you press the button.": "គ្មានអ្វីដែលត្រូវបានដំឡើងទៅពេលដែលអ្នកចុចប៊ូតុងនេះ។",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE អាចរក្សាទុកកម្រិតដោយខ្លួនឯងនៅក្នុងការដំណើរការមួយដែលមិនមានកំណត់អ្នកដំណើរការនិងមិនមានការចាប់ផ្តើមដំណើរការថ្មី។ វាត្រូវបានអនុវត្តសម្រាប់ការប្រកួតដែលបានរចនាគំនូរឥឡូវនេះ។",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "កញ្ចក់នេះគឺនៅក្នុងការប្រកួតប៉ុន្តែវាមិនបានរចនាកញ្ចក់បន្ទាប់ពីនេះហើយដូច្នេះមិនមានអ្វីដែលត្រូវបានរក្សាទុកនៅពេលនេះ។",
+ "The cap is inside the game and the game is holding it.": "កញ្ចក់នេះមាននៅក្នុងការប្រកួតនិងការប្រកួតមានវា។",
  "What changed": "អ្វីដែលបានផ្លាស់ប្តូរ",
  "Nothing recorded yet.": "គ្មានអ្វីដែលបានចុះឈ្មោះនៅពេលនេះ",
   "Storage": "ការផ្ទុក",
@@ -17544,6 +17884,7 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "lo": {
+ "The cap is inside the game and the game is holding it.": "ກ່ອງແມ່ນໃນເກມແລະເກມແມ່ນມີມັນ.",
  "What changed": "ການປ່ຽນແປງ",
  "Nothing recorded yet.": "ຂ້າ ພະ ເຈົ້າ ບໍ່ ມີ ການ ດໍາ ເນີນ",
   "Storage": "ລະຫັດ QR",
@@ -17766,6 +18107,10 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mn": {
+ "Apply to the game": "Тоглоомд ашиглах",
+ "Find the game": "Тоглоомын",
+ "Nothing is injected until you press the button.": "Та бутлуур дээр дарна ууссан үед ямар ч инъекцид байна.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE нь нэг тоглох тоглолтонд, ямар ч драйвер тохиргоо, ямар ч шинэчлэхгүйгээр сам тавтай морилно уу. Энэ тоглолтонд одоо фреймс хуваалцах болно.",
  "What changed": "Ямар ч байтугай",
  "Nothing recorded yet.": "Үнэндээ ямар ч рекорд байхгүй.",
   "Storage": "Үйлчилгээ",
@@ -17988,6 +18333,11 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "kk": {
+ "Apply to the game": "Өнімдер төмен glycoindex.",
+ "Find the game": "Ірі қалаларыӨңдеу",
+ "Nothing is injected until you press the button.": "Әдетте, мұндай құбырдың түзілуіңізді не істеу керек.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Осылайша Франклин өз беделін қайтадан қайтарып, саяси аренаға қайта",
+ "The cap is inside the game and the game is holding it.": "Өйткені, ата-бабаларымыз бар, ата-бабаларымыз бар.",
  "What changed": "Қандай қайда",
  "Nothing recorded yet.": "Ешкім төңкере алмаймын.",
   "Storage": "Сормаж",
@@ -18210,6 +18560,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "uz": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z.",
+ "Apply to the game": "O‘z o‘z game",
+ "Find the game": "O‘z game",
+ "Nothing is injected until you press the button.": "Siz o‘z bu butonni qilmadi.",
+ "Remove the cap": "Kap qilmadi",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "O‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z.",
+ "The cap is inside the game and the game is holding it.": "O‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z o‘z.",
  "Nothing recorded yet.": "O‘z bilan o‘z kaydi.",
   "Storage": "Depozit",
   "Styles": "Stilizlar",
@@ -18969,6 +19326,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "sw": {
+ "Apply to the game": "Kuomba kwa mchezo",
+ "Find the game": "Kupata mchezo",
+ "Nothing is injected until you press the button.": "Hakuna chochote kinachotumika mpaka ukiwa na bonyeza.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE pia inaweza kuweka kiwango mwenyewe, ndani ya mchezo mmoja unaoendesha, bila mipangilio ya dereva na hakuna reboot.",
+ "Remove the cap": "Kuondoa kichwa",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Cap ni katika mchezo lakini haina kuchora frame tangu wakati huo, hivyo hakuna kitu kinachotumika bado.",
+ "The cap is inside the game and the game is holding it.": "Hatua ni ndani ya mchezo na mchezo ni kushikilia.",
  "What changed": "Nini kilichobadilika",
  "Nothing recorded yet.": "Hakuna kitu cha kurekodiwa.",
   "Storage": "Uhifadhi wa",
@@ -19288,6 +19652,12 @@ window.I18N_DATA = {
   "Wall": "Ukuta"
  },
  "am": {
+ "Apply to the game": "ጨዋታ ላይ ያግኙ",
+ "Find the game": "ጨዋታን ያግኙ",
+ "Nothing is injected until you press the button.": "እርስዎ ግምገማ ለመጫወት በፊት ምንም ነገር መውሰድ ይችላሉ.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "የ REDLINE ደግሞ አንድ ተጫዋቾች መጫወት እና ምንም አዲስ መጫወት ጋር, አንድ ተጫዋቾች ጨዋታ ውስጥ ራስ-ሰር መጫወት ይችላሉ. ይህ አሁን ተጫዋቾች መጫወት ላይ ነው.",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "የክፍያ ጨዋታ ውስጥ ነው, ነገር ግን ከሁሉም ጊዜ ከካፍያ አይቆጠሩም, ስለዚህ ምንም ነገር አሁን የተጠበቀ ነው.",
+ "The cap is inside the game and the game is holding it.": "የክፍያ ጨዋታ ውስጥ ነው, እና ጨዋታ ይህ ያካትታል.",
  "What changed": "ምን ይቀበላል",
  "Nothing recorded yet.": "ነገር ግን ምንም አግኝቷል.",
   "Storage": "ማከማቻ",
@@ -19510,6 +19880,12 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ha": {
+ "Apply to the game": "Sauke game",
+ "Find the game": "Zabi Game",
+ "Nothing is injected until you press the button.": "Duk da haka, ba za a ba da wani injection kafin ka sauke button.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE zai iya dace da farashin, a cikin wani run game, ba tare da wani driver setup kuma ba tare da reboot. Yana amfani da game da ke rarraba frames yanzu.",
+ "Remove the cap": "Sauke cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kasuwanci ne a cikin wasan, amma ya ba da wani frame tun da haka, don haka ba tare da wani abu.",
  "What changed": "Yadda za a canza",
   "Storage": "Shiga",
   "Styles": "Wasanni",
@@ -19736,6 +20112,12 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "yo": {
+ "Apply to the game": "Ṣatunkọ si awọn game",
+ "Find the game": "Ṣayẹwo awọn game",
+ "Nothing is injected until you press the button.": "Nibẹ ni ko si nkan ti o ba tẹ awọn bọtini.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE le tun ni iṣakoso awọn iye, laarin ọkan gige ere, pẹlu ko si iṣakoso iṣakoso ati ko si reboot. O ti wa ni da lori awọn ere ti o ba ti n ṣeto awọn iṣakoso bayi.",
+ "Remove the cap": "Ṣayẹwo awọn cap",
+ "The cap is inside the game and the game is holding it.": "Itọju jẹ ninu awọn ere, ati awọn ere ti wa ni itọju.",
  "What changed": "O ṣeun",
  "Nothing recorded yet.": "Nibẹ ni ko siwaju sii.",
   "Storage": "Iṣakoso",
@@ -19963,6 +20345,11 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ig": {
+ "Apply to the game": "Gbanwere na egwuregwu",
+ "Find the game": "Tinye egwuregwu",
+ "Nothing is injected until you press the button.": "Ọ dịghị ihe ọ bụla na-eme ka ị na-egbochi button.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE nwere ike nweta ego ya, n'ime otu egwuregwu na-agba ọsọ, na-enweghị ọkwọ ụgbọala na-enweghị reboot. Ọ na-atụle na egwuregwu na-eme ihe na-agba ọsọ ugbu a.",
+ "Remove the cap": "Ịgbatị Cap",
  "What changed": "Ọ bụrụ na ị na-agbanwe",
  "Nothing recorded yet.": "Ọ dịghị ihe ọ bụla gbasara.",
   "Storage": "Nchekwa",
@@ -20185,6 +20572,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "zu": {
+ "Apply to the game": "isicelo game",
+ "Find the game": "Thola umdlalo",
+ "Nothing is injected until you press the button.": "Akukho ingxubevange lapho ungcindezi i-button.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "I-REDLINE ingathola isilinganiso ngokuvamile, ngaphakathi umdlalo wokusebenza, ngaphandle kokufaka kwedivayisi futhi ngaphandle kokufaka okungenani. Lokhu kusetshenziselwa umdlalo owawufaka imibala manje.",
+ "Remove the cap": "Hlola I-Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "I-cap itholakala umdlalo kodwa akuyona i-frame ukususela, ngakho-ke akuyona akuyona.",
+ "The cap is inside the game and the game is holding it.": "I-cap iyatholakala ku-game futhi umdlalo uye uxhumane.",
  "What changed": "Yini ukuguqulwa",
  "Nothing recorded yet.": "Ngaphandle kwalokho, akubuyekezwa.",
   "Storage": "isitoreji",
@@ -20412,6 +20806,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "xh": {
+ "Apply to the game": "Qhagamshelana Game",
+ "Find the game": "Fumana umdlalo",
+ "Nothing is injected until you press the button.": "Akukho ingxubevange ngaphandle kokufaka i-button.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "I-REDLINE inokugcina isantya, ngaphakathi umdlalo wayo, ngaphandle kokufaka umqhubi kunye nokufaka kwakhona. Oku kuxhomekeke kwimidlalo ebonakalayo ngoku.",
+ "Remove the cap": "Ukukhuphela I-CAP",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "I-cap ifumaneka kwi-game, kodwa ayikho kwakhona, ngoko ke akukho nto ifumaneka ngoku.",
+ "The cap is inside the game and the game is holding it.": "I-cap ifumaneka kwi-game kunye ne-game.",
  "What changed": "Yintoni iimveliso",
  "Nothing recorded yet.": "Akukho okufanayo.",
   "Storage": "Ukupakisha",
@@ -20633,6 +21034,11 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "af": {
+ "Apply to the game": "Toepassing vir die spel",
+ "Find the game": "Vind die spel",
+ "Nothing is injected until you press the button.": "Niks word geïnjecteer totdat jy die knoppie druk nie.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kan ook die koers self hou, binne een hardloopspeletjie, sonder 'n bestuurder instelling en geen herstart nie.",
+ "Remove the cap": "Verwyder die cap",
  "What changed": "Wat verander",
  "Nothing recorded yet.": "Nog niks geregistreer nie.",
   "Styles": "Style",
@@ -20952,6 +21358,12 @@ window.I18N_DATA = {
   "Wall": "Muur"
  },
  "so": {
+ "Apply to the game": "Ku saabsan Game",
+ "Find the game": "Haku Game",
+ "Nothing is injected until you press the button.": "Waxaa laga yaabaa in ay ku yaalaa in ay ka mid ka mid ah in ka mid ka mid ah in ka mid ka mid ah in ka mid ka mid ah in ka mid ka mid ah in ka mid ka mid ah.",
+ "Remove the cap": "Qalabka Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Qalabka waa mid ka mid ah game, laakiin waxa uu ka mid ah ka mid ah mid ka mid ah mid ka mid ah mid ka mid ah mid ka mid ah mid ka mid ah.",
+ "The cap is inside the game and the game is holding it.": "Qalabka waa mid ka mid ah game iyo game waa mid ka mid ah.",
  "What changed": "Qiimeeyo",
  "Nothing recorded yet.": "Haddii uu ku yaalaa.",
   "Storage": "Shuruudaha",
@@ -21386,6 +21798,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "mg": {
+ "Apply to the game": "Ampiasao ny lalao",
+ "Find the game": "Tsidiho ny lalao",
+ "Nothing is injected until you press the button.": "Tsy misy zavatra injectable mandra-pahatongan'ny tsindrio ny bokotra.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE dia afaka mitazona ny vidiny ihany koa, ao anatin'ny lalao iray mihazakazaka, tsy misy fametrahana mpamily ary tsy manomboka indray.",
+ "Remove the cap": "Atsaharo ny Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Ny kapoaka dia ao amin'ny lalao, saingy tsy namorona fitaovana hatramin'izay, noho izany dia tsy misy na inona na inona mbola voatahiry.",
+ "The cap is inside the game and the game is holding it.": "Ny kapoaka dia ao anatin'ny lalao ary ny lalao dia mitazona azy.",
  "What changed": "Inona no niova",
  "Nothing recorded yet.": "Tsy misy na inona na inona voasoratra hatramin'izao.",
   "Storage": "Ny fitehirizana",
@@ -22046,6 +22465,13 @@ window.I18N_DATA = {
   "The folder could not be made: %s": "The folder could not be made: %s"
  },
  "ht": {
+ "Apply to the game": "Aplike nan jwèt la",
+ "Find the game": "Jwenn jwèt la",
+ "Nothing is injected until you press the button.": "Pa gen anyen se enjekte anvan ou peze bouton la.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE ka tou kenbe pousantaj la nan tèt li, nan yon sèl jwèt kouri, pa gen okenn enstale driver ak pa reboot. Li aplike nan jwèt la ki se desen an kouri kouri kouri kouri kouri.",
+ "Remove the cap": "Retire tèt la",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kap se nan jwèt la, men li pa te desen yon kouch depi, se konsa pa gen anyen te kenbe ankò.",
+ "The cap is inside the game and the game is holding it.": "Kap se nan jwèt la ak jwèt la kenbe li.",
  "What changed": "Ki sa ki chanje",
  "Nothing recorded yet.": "Pa gen anyen anrejistre.",
   "Styles": "Stil",
@@ -22365,6 +22791,12 @@ window.I18N_DATA = {
   "Wall": "Mi"
  },
  "ceb": {
+ "Apply to the game": "Ipahamtang ang game",
+ "Find the game": "Magpatingin sa Game",
+ "Nothing is injected until you press the button.": "Wala na nga injection hangtod sa pag-uswag sa button.",
+ "Remove the cap": "Gikan sa Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Ang cap mao ang sa dula, apan kini wala gikuha sa frame gikan sa, sa diha nga bisan unsa ang gihimo karon.",
+ "The cap is inside the game and the game is holding it.": "Ang cap anaa sa game ug ang game mao ang nagtan-aw niini.",
  "What changed": "Unsa ang",
  "Nothing recorded yet.": "maayo ok ra ang record.",
   "Storage": "Ang tanang",
@@ -23660,6 +24092,12 @@ window.I18N_DATA = {
   "Wall": "Muro"
  },
  "is": {
+ "Apply to the game": "Sækja um leikinn",
+ "Find the game": "Finndu leikinn",
+ "Nothing is injected until you press the button.": "Ekkert er innritað þar til þú ýtir á hnappinn.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE getur einnig haldið hraða sjálfum sér, innan einn hlaupandi leikur, án ökumanna stillingar og enginn endurstart.",
+ "Remove the cap": "Að fjarlægja höfuðið",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Hlaupið er í leiknum en það hefur ekki ritað ramma síðan, svo ekkert er haldið enn.",
  "What changed": "Hvað breyttist",
  "Nothing recorded yet.": "Ekkert skráð ennþá.",
   "Storage": "Geymsla",
@@ -23979,6 +24417,11 @@ window.I18N_DATA = {
   "Wall": "Veggur"
  },
  "ga": {
+ "Apply to the game": "Tá sé le game",
+ "Find the game": "Tá sé le game",
+ "Nothing is injected until you press the button.": "13) Cumann Uaimheadóireachta na hÉireann (cuid de Chumann Tarrtháil Uaimhe na hÉireann).",
+ "Remove the cap": "Tá sé cap",
+ "The cap is inside the game and the game is holding it.": "Nó cliceáil anseo: WEB -- (Scrollaigh síos beagán a fheiceáil ar an gCód leabú)",
  "What changed": "Tá tús á chur",
  "Nothing recorded yet.": "Tá sé le record.",
   "Storage": "Tá tús",
@@ -24297,6 +24740,13 @@ window.I18N_DATA = {
   "Wall": "Balla"
  },
  "cy": {
+ "Apply to the game": "Cwblhau i'r gêm",
+ "Find the game": "Ffoniwch y gêm",
+ "Nothing is injected until you press the button.": "Nid yw'n cael ei ymrwysiadu os ydych chi'n chwistrellu'r botwm.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "Mae REDLINE hefyd yn gallu chwilio'r cyflymder yn ei hun, mewn un gêm rhedeg, gyda unrhyw gosod rheolwr a unrhyw re-start. Mae'n cael ei ddefnyddio ar y gêm sy'n draio lluniau nawr.",
+ "Remove the cap": "Rhowch y cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Mae'r cap yn y gêm, ond nid yw'n cael ei draio cadarn, felly nid yw'n cael ei hysbysu nawr.",
+ "The cap is inside the game and the game is holding it.": "Mae'r cap yn y gêm ac mae'r gêm yn cael ei drin.",
  "What changed": "Mae'r ddiddordeb",
  "Nothing recorded yet.": "Rwy'n cael ei recordio.",
   "Storage": "Ymchwiliad",
@@ -24931,6 +25381,13 @@ window.I18N_DATA = {
   "Wall": "Ħajt"
  },
  "sq": {
+ "Apply to the game": "Aplikoni në lojë",
+ "Find the game": "Gjeni lojën",
+ "Nothing is injected until you press the button.": "Asgjë nuk injektohet derisa të shtypni butonin.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE gjithashtu mund të mbajë normën në vetvete, brenda një loje të drejtuar, pa cilësim të shoferit dhe pa rifillim.",
+ "Remove the cap": "Hiqni kapakun",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kapaku është në lojë, por nuk ka tërhequr një kornizë që atëherë, kështu që asgjë nuk është mbajtur ende.",
+ "The cap is inside the game and the game is holding it.": "Kapaku është brenda lojës dhe loja e mban atë.",
  "What changed": "Çfarë ndryshoi",
  "Nothing recorded yet.": "Asgjë nuk është regjistruar ende.",
   "Storage": "Depozitave",
@@ -25250,6 +25707,13 @@ window.I18N_DATA = {
   "Wall": "Muri"
  },
  "mk": {
+ "Apply to the game": "Аплицирајте за играта",
+ "Find the game": "Пронајдете ја играта",
+ "Nothing is injected until you press the button.": "Ништо не се инјектира додека не го притиснете копчето.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE исто така може да ја задржи стапката сама, во една игра, без поставување на возачот и без рестартирање.",
+ "Remove the cap": "Отстранете ја главата",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Капата е во игра, но оттогаш не нацрта рамка, па ништо не се одржува уште.",
+ "The cap is inside the game and the game is holding it.": "Капата е внатре во играта и играта ја држи.",
  "What changed": "Што се промени",
  "Nothing recorded yet.": "Сè уште ништо не е запишано.",
   "Storage": "Складирање",
@@ -25569,6 +26033,13 @@ window.I18N_DATA = {
   "Wall": "Ѕид"
  },
  "bs": {
+ "Apply to the game": "Aplikacija za igru",
+ "Find the game": "Pronađite igru",
+ "Nothing is injected until you press the button.": "Ništa se ne ubrizgava dok ne pritisnete dugme.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE također može držati stopu, unutar jedne igre u toku, bez podešavanja vozača i bez ponovnog pokretanja.",
+ "Remove the cap": "Uklonite kap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "Kap je u igri, ali od tada nije nacrtala okvir, tako da se još ništa ne drži.",
+ "The cap is inside the game and the game is holding it.": "Kap je unutar igre i igra ga drži.",
  "What changed": "što se promijenilo",
  "Nothing recorded yet.": "Još ništa nije zabeleženo.",
   "Storage": "skladištenje",
@@ -25888,6 +26359,13 @@ window.I18N_DATA = {
   "Wall": "Zid"
  },
  "ca": {
+ "Apply to the game": "Aplicar al joc",
+ "Find the game": "Troba el joc",
+ "Nothing is injected until you press the button.": "No s'injecta res fins que pressioni el botó.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE també pot mantenir la taxa en si mateix, dins d'un joc en execució, sense cap configuració del controlador i sense reiniciar.",
+ "Remove the cap": "Retirar el cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "El cap és en el joc, però no ha dibuixat un marc des de llavors, de manera que encara no s'està mantenint res.",
+ "The cap is inside the game and the game is holding it.": "El cap és dins del joc i el joc el manté.",
  "What changed": "Què ha canviat",
  "Nothing recorded yet.": "Encara no s’ha registrat res.",
   "Storage": "Emmagatzematge",
@@ -26522,6 +27000,13 @@ window.I18N_DATA = {
   "Wall": "Horma"
  },
  "gl": {
+ "Apply to the game": "Aplicar ao xogo",
+ "Find the game": "Atopa o xogo",
+ "Nothing is injected until you press the button.": "Non se inxecta nada ata que presione o botón.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE tamén pode manter a taxa en si, dentro dun xogo en execución, sen configuración de controladores e sen reiniciar.",
+ "Remove the cap": "Retirar o cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "A capa está no xogo, pero non debuxou un cadro desde entón, polo que aínda non se mantén nada.",
+ "The cap is inside the game and the game is holding it.": "O capón está dentro do xogo e o xogo está manténdoo.",
  "What changed": "O que cambiou",
  "Nothing recorded yet.": "Nada aínda rexistrado.",
   "Storage": "almacenamento",
@@ -26841,6 +27326,13 @@ window.I18N_DATA = {
   "Wall": "Parede"
  },
  "lb": {
+ "Apply to the game": "Applikatioun vum Spill",
+ "Find the game": "Fënnt de Spill",
+ "Nothing is injected until you press the button.": "Et gëtt keng Injektioun bis Dir de Knopf dréit.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kann och d'Rate selwecht halten, an engem Running-Spiel, ouni Driver-Einstellungen an keng Neustart.",
+ "Remove the cap": "Verëffentlechung vum Cap",
+ "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.": "De Cap ass am Spill, awer et huet keng Frame gemaach, also gëtt net nach gehalen.",
+ "The cap is inside the game and the game is holding it.": "De Cap ass am Spill an de Spill hält se.",
  "What changed": "Wat gëtt verändert",
  "Nothing recorded yet.": "Et gëtt keng Rekord.",
   "Storage": "Lagerung",
@@ -27159,6 +27651,11 @@ window.I18N_DATA = {
   "Wall": "Mauer"
  },
  "fy": {
+ "Apply to the game": "Skriuw dy yn foar de game",
+ "Find the game": "Finne it spultsje",
+ "Nothing is injected until you press the button.": "Niks wurdt ynjektearre oant jo drukke op de knop.",
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE kin ek de rate sels hâlde, yn ien rjochte spultsje, mei gjin driver setup en gjin herstart.",
+ "Remove the cap": "Skriuw dy yn Cap",
  "What changed": "Wat feroare",
  "Nothing recorded yet.": "Er is noch niks opnommen.",
   "Styles": "Stilen",
@@ -27478,6 +27975,8 @@ window.I18N_DATA = {
   "Wall": "Muorre"
  },
  "yi": {
+ "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.": "REDLINE קענען אויך באַקומען די פּערז, אין אַ רירעוודיק גיימינג, אין אַ דאַוויר אַנטוויטונג און אין ראַסטאַרט.",
+ "Apply to the game": "לייענען די משחק",
  "What changed": "מה שינה",
  "Nothing recorded yet.": "אין די רשימות.",
   "Storage": "געגנט",
