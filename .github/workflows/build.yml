@@ -195,7 +195,16 @@ jobs:
           set -euo pipefail
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           GOT=$("$BT/aapt2" dump badging REDLINE-android.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" | head -1)
-          WANT="${GITHUB_REF_NAME#v}"
+          # ONLY THE VERSION IN THE TAG IS THE APK'S BUSINESS. This stripped a leading "v", so once REDLINE's
+          # desktop tags became redline-desktop-v<version> (2026-12-28) it compared the APK's "0.8.61" against
+          # "redline-desktop-v0.8.61" and refused a correct APK: a gate turning red on a correct build is a
+          # defect in the gate, and it would have done so on every cut from here. The version is the digits at
+          # the end, the same reading notes-match.mjs uses for the release body.
+          WANT="${GITHUB_REF_NAME##*v}"
+          case "$WANT" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::COULD-NOT-RUN: the tag '$GITHUB_REF_NAME' does not end in a version, so whether the APK names this release was not measured (exit 3)"; exit 3 ;;
+          esac
           echo "the APK carries versionName '$GOT'; this release is '$WANT'"
           if [ "$GOT" != "$WANT" ]; then
             echo "::error::the APK says '$GOT' and the tag says '$WANT'. The Android version is declared in android/app/build.gradle.kts as well as in package.json; move both, or the release publishes the previous version's bytes with a new name on it."

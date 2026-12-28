@@ -9,7 +9,7 @@ android {
         // same machine, and therefore with the same signature: -Pvc=56 -Pvn=0.8.43. Nothing else passes these, and a
         // build with no flags is the version in the source.
         versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 69
-        versionName = (project.findProperty("vn") as String?) ?: "0.8.57"
+        versionName = (project.findProperty("vn") as String?) ?: "0.8.61"
     }
     // The release lane in the public repository names these KEYSTORE_FILE, KEYSTORE_PASSWORD and KEY_ALIAS; this
     // repository's own build.yml names the path KEYSTORE_PATH and hard-codes the alias. Both are read here, because the
