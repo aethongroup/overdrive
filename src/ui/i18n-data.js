@@ -55,6 +55,8 @@ window.I18N_DATA = {
   "Turn off": "إيقاف",
   "No NVIDIA driver answered on this PC, so there is no driver limiter here to test.": "لم يستجب تعريف NVIDIA على هذا الجهاز، فلا يوجد محدّد إطارات لاختباره هنا.",
   "The driver did not take the value, so no control is shown.": "التعريف لم يقبل القيمة، فلا يُعرض أي تحكم.",
+  "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.": "الحد داخل اللعبة، لكن اللعبة لم ترسم إطارًا بعد، فلا شيء يُثبَّت.",
+  "The FPS cap is inside the game and the game is holding it.": "الحد داخل اللعبة، واللعبة تُثبّته.",
   "The driver took the cap and read it back.": "التعريف أخذ الحد وقرأه مرة أخرى.",
   "The driver accepted the value but does not hold it. No control is shown.": "التعريف قبل القيمة لكنه لا يحتفظ بها. لا يُعرض أي تحكم.",
   "Driver held": "ما احتفظ به التعريف",
