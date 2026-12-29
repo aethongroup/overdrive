@@ -16,6 +16,17 @@ A string counts as translated only when it is **present** in the language table 
 
 `.github/workflows/i18n-gate.yml` runs it on every push and pull request.
 
+**A new English string is a new hole in every locale at once, so its translations join the queue in the same pass
+that adds it.** The gate counts the strings the app asks for, which means the commit that adds one sentence turns
+every language short by one cell in the same moment - and nothing about the commit says so. This has cost three
+builds in one week: the language-install keys landed in English alone and the deploy went red (orion-web,
+2026-12-28); the frame-limiter card shipped with its central noun rendered as a hat in most languages because the
+English said "cap" and did not say what was capped (2026-12-28); and the same card's two renamed sentences then
+took the desktop gate from 22 short to 71 (2026-12-29). Two rules follow, and they are cheap:
+  - if you add or change an English sentence, add the locale queue in the same commit, or record the gap by name;
+  - if the sentence names a mechanism, say which one in the English. A translator - a person or a model - cannot
+    recover a noun the source never named, and every guess lands on the nearest physical object.
+
 ## The inventory
 
 `inventory.py` prints the full leftover list, keyed, per surface and per language:
