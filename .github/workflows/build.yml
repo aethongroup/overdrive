@@ -273,20 +273,30 @@ jobs:
           # never ran, and the sentence it would have printed blamed the download route for serving "something that
           # is not an APK" rather than itself for asking for a name that no longer exists. A check that cannot
           # fetch its input has not compared anything, and it must say so in those words.
-          REL_JSON="$RUNNER_TEMP/baseline-release.json"
-          curl -sSL -o "$REL_JSON" https://api.github.com/repos/aethongroup/redline-downloads/releases/latest
-          BASE_URL="$(python3 -c "import json,re,sys;d=json.load(open(sys.argv[1]));h=[a.get('browser_download_url','') for a in d.get('assets',[]) if re.fullmatch(r'REDLINE-[^/]*-android[.]apk',a.get('name',''))];print(h[0] if h else '')" "$REL_JSON")"
-          if [ -z "$BASE_URL" ]; then
-            echo "COULD NOT MEASURE: the baseline APK could not be read - no asset matching REDLINE-*-android.apk in the newest redline-downloads release - so there are not two APKs to compare and no permission was compared."
-            echo "  assets on that release:"
-            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(chr(10).join('    '+a.get('name','?') for a in d.get('assets',[])))" "$REL_JSON"
-            exit 1
+          # THE BASELINE IS THE NEWEST RELEASE THAT ACTUALLY CARRIES AN APK, NOT THE NEWEST RELEASE. Measured
+          # 2026-12-29 on run 52476496031: releases/latest answered v0.8.44, which carries linux, mac-arm64,
+          # mac-x64 and windows assets and no APK at all, so the comparison had nothing to read and the run went
+          # red as if the app had lost a permission. The APK people already have is the one in v0.8.43, and the
+          # sentence below names the release it compared against so the next reader knows which build that was.
+          REL_JSON="$RUNNER_TEMP/baseline-releases.json"
+          curl -sSL -o "$REL_JSON" "https://api.github.com/repos/aethongroup/redline-downloads/releases?per_page=30"
+          BASE_REL="$(jq -r '[.[] | select(.draft|not) | select(any(.assets[]?; .name|test("^REDLINE-.*-android[.]apk$")))][0].tag_name // empty' "$REL_JSON")"
+          BASE_URL=""
+          if [ -n "$BASE_REL" ]; then
+            BASE_URL="$(jq -r --arg t "$BASE_REL" '[.[] | select(.tag_name==$t)][0].assets[] | select(.name|test("^REDLINE-.*-android[.]apk$")) | .browser_download_url' "$REL_JSON" | head -1)"
           fi
+          if [ -z "$BASE_URL" ]; then
+            echo "COULD-NOT-RUN: no release in aethongroup/redline-downloads carries an asset matching REDLINE-*-android.apk, so there is no installed build to compare permissions against and nothing was compared."
+            echo "  releases read: $(jq 'length' "$REL_JSON"), newest first; their assets:"
+            jq -r '.[] | "    " + .tag_name + ": " + ([.assets[].name] | join(", "))' "$REL_JSON" | head -10
+            exit 3
+          fi
+          echo "baseline release: $BASE_REL ($(jq -r --arg t "$BASE_REL" '[.[] | select(.tag_name==$t)][0].published_at' "$REL_JSON")) - the newest release that carries an APK"
           echo "baseline asset: $BASE_URL"
           curl -sSL -o "$BASE" "$BASE_URL"
-          test -s "$BASE" || { echo "COULD NOT MEASURE: $BASE_URL served no bytes, so no permission was compared"; exit 1; }
+          test -s "$BASE" || { echo "COULD-NOT-RUN: $BASE_URL served no bytes, so no permission was compared against $BASE_REL"; exit 3; }
           python3 -c "import zipfile,sys; sys.exit(0 if zipfile.is_zipfile(sys.argv[1]) else 1)" "$BASE" || \
-            { echo "COULD NOT MEASURE: $BASE_URL served something that is not an APK, so no permission was compared"; exit 1; }
+            { echo "COULD-NOT-RUN: $BASE_URL served something that is not an APK, so no permission was compared against $BASE_REL"; exit 3; }
           echo "baseline: $(stat -c%s "$BASE") bytes, sha256 $(sha256sum "$BASE" | cut -d' ' -f1)"
           # REQUEST_IGNORE_BATTERY_OPTIMIZATIONS is removed on purpose on 8 Dec 2026: a foreground service with
           # FOREGROUND_SERVICE_SPECIAL_USE keeps the overlay alive, and overlay plus battery exemption plus usage
