@@ -123,7 +123,6 @@ if (process.argv.includes('--self-test')) {
   console.log(`PASS: and it accepts the real hook, which exports ${realExports.join(', ')}`);
   process.exit(0);
 }
-if (checked !== NAMES.length) refuse(`only ${checked} of ${NAMES.length} helpers were checked, so this gate did not measure what it claims`);
 
 let checked = 0;
 for (const name of NAMES) {
@@ -159,3 +158,5 @@ for (const name of NAMES) {
   console.log(`     RECORDED, not gated: this digest is what the release body carries, so a person can compare what they downloaded with what this build made. It is not a gate because the same source built under another output name hashes differently (measured 2026-12-29).`);
   checked++;
 }
+
+if (checked !== NAMES.length) refuse(`only ${checked} of ${NAMES.length} helpers were checked, so this gate did not measure what it claims`);
