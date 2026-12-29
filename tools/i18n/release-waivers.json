@@ -1,0 +1,95 @@
+{
+  "note": "Cells a person has decided to ship in English for a stated reason. tools/i18n/release-gate.py prints every one of them on every run and FAILS when a waiver's gap closes, so this file can only shrink. The recorded gaps in exceptions.json are a different thing: those are cells the machine route cannot close and nobody looks at again.",
+  "waivers": [
+    {
+      "surface": "desktop",
+      "lang": "fa",
+      "key": "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "fa",
+      "key": "The FPS cap is inside the game and the game is holding it.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ku",
+      "key": "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ku",
+      "key": "The FPS cap is inside the game and the game is holding it.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ps",
+      "key": "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ps",
+      "key": "The FPS cap is inside the game and the game is holding it.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "sd",
+      "key": "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "sd",
+      "key": "The FPS cap is inside the game and the game is holding it.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ur",
+      "key": "The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    },
+    {
+      "surface": "desktop",
+      "lang": "ur",
+      "key": "The FPS cap is inside the game and the game is holding it.",
+      "reason": "a person writes this script by rule and there is no reader of this language in this house tonight; a machine sentence nobody can check is worse than the English it replaces",
+      "added": "2026-12-29",
+      "added_by": "abdelrhman",
+      "decision": "main, 29 Dec 16:58, route b - ship it and name it"
+    }
+  ]
+}

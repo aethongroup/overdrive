@@ -196,6 +196,22 @@ def packs_desktop_file(path):
 
 
 EXCEPTIONS = os.path.join(HERE, "exceptions.json")
+WAIVERS = os.path.join(HERE, "release-waivers.json")
+
+
+def load_waivers():
+    """The cells a person has decided to ship in English, named one by one.
+
+    Not the same thing as tools/i18n/exceptions.json, which records a gap the machine route cannot close and is
+    never looked at again. A waiver is a decision with an owner and a date, it is printed on every run so the
+    number stays visible while it stands, and it FAILS the gate the moment its gap closes: a waiver that outlives
+    its gap hides the next one. Kept in its own file because fifteen cells of a release decision would be
+    invisible among the thousands of recorded gaps, and the point of a waiver is that it is read.
+    """
+    try:
+        return json.load(open(WAIVERS, encoding="utf-8"))["waivers"]
+    except FileNotFoundError:
+        return []
 
 
 def recorded_gaps():
@@ -212,10 +228,30 @@ def recorded_gaps():
         return []
 
 
-def check(surface, asked, packs):
+def waiver_body_lines(asked, used, waived_by):
+    """The line the release body carries for each waived locale, so the person downloading can see what they get.
+
+    A waiver only the gate can see is a silent exception with paperwork. These name the locale and the strings
+    still in English, which is the difference between a waiver and a bypass.
+    """
+    out = []
+    for locale in sorted({l for l, _ in used}):
+        keys = sorted(k for l, k in used if l == locale)
+        w = waived_by[(locale, keys[0])]
+        out.append("%s: %d of %d strings are still English - %s. They stay English until a reader of that "
+                   "language can check a translation, which is why they were not machine-written."
+                   % (locale, len(keys), len(asked), "; ".join('"%s"' % k for k in keys)))
+    return out
+
+
+def check(surface, asked, packs, body_lines=False):
     if not packs:
         raise SystemExit("FAIL: %s: no language packs found to measure" % surface)
     exc = recorded_gaps()
+    waived_by = {}
+    for w in load_waivers():
+        if w.get("surface") == surface:
+            waived_by[(w.get("lang"), w.get("key"))] = w
 
     def recorded(locale, key):
         for e in exc:
@@ -226,16 +262,57 @@ def check(surface, asked, packs):
         return None
 
     failures, gaps, short = 0, 0, {}
+    used = set()
     for locale in sorted(packs):
         table = packs[locale] or {}
         gaps += sum(1 for k in asked if not table.get(k) and recorded(locale, k))
-        missing = [k for k in asked if not table.get(k) and not recorded(locale, k)]
+        missing = []
+        for k in asked:
+            if table.get(k) or recorded(locale, k):
+                continue
+            if (locale, k) in waived_by:
+                used.add((locale, k))
+                continue
+            missing.append(k)
         if missing:
             failures += 1
             short[locale] = len(missing)
             print("FAIL %s: %s is short of %d of %d asked strings: %s"
                   % (surface, locale, len(missing), len(asked),
                      ", ".join(repr(k[:60]) for k in missing[:6]) + (" ..." if len(missing) > 6 else "")))
+
+    stale = []
+    for (locale, key), w in sorted(waived_by.items()):
+        if (locale, key) in used:
+            continue
+        if locale not in packs:
+            stale.append((locale, key, "this %s has no %s locale at all" % (surface, locale)))
+        elif (packs[locale] or {}).get(key):
+            stale.append((locale, key, "the pack now carries a value for it"))
+        else:
+            stale.append((locale, key, "the program no longer asks for this string"))
+    if stale:
+        for locale, key, why in stale:
+            print("FAIL stale waiver: %s::%r - %s" % (locale, key[:60], why))
+        print("\nFAIL %s: %d waived cell(s) no longer need waiving. Remove them from "
+              "tools/i18n/release-waivers.json: a waiver that outlives its gap keeps a finished language looking "
+              "unfinished in the record and hides the next gap behind it." % (surface, len(stale)))
+        return 1
+
+    if used:
+        by_locale = sorted({l for l, _ in used})
+        print("WAIVED %d cells in %d locales, named in tools/i18n/release-waivers.json: %s"
+              % (len(used), len(by_locale),
+                 ", ".join("%s %d" % (l, sum(1 for x, _ in used if x == l)) for l in by_locale)))
+        for w in sorted(waived_by.values(), key=lambda w: (w.get("lang") or "", w.get("key") or "")):
+            if (w.get("lang"), w.get("key")) in used:
+                print("   %s :: %s :: %s :: %s"
+                      % (w.get("lang"), w.get("key"), w.get("added"), (w.get("reason") or "").strip()))
+        if body_lines:
+            print("\nrelease-body lines:")
+            for line in waiver_body_lines(asked, used, waived_by):
+                print("   " + line)
+
     if failures:
         if i18nlib.english_fallback_allowed():
             print("\nENGLISH FALLBACK ALLOWED (tools/i18n/fallback.json): %d of %d %s locales are short, and those "
@@ -254,15 +331,82 @@ def check(surface, asked, packs):
     return 0
 
 
+def self_test():
+    """Every rule this file adds carries a fixture that must fail it.
+
+    The waiver rules are the ones that can quietly turn a red gate green, so each one is exercised against a
+    synthetic pack: a waived cell passes, an unwaived short cell still fails, a waiver whose gap has closed fails,
+    and a waiver for a locale the surface does not ship fails.
+    """
+    import contextlib
+    import io
+    import tempfile
+
+    global WAIVERS
+    asked = ["A", "B"]
+    keep = WAIVERS
+    cases = []
+
+    def run(packs, waivers, body=False):
+        global WAIVERS
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        json.dump({"waivers": waivers}, tmp)
+        tmp.close()
+        WAIVERS = tmp.name
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = check("desktop", asked, packs, body_lines=body)
+        finally:
+            WAIVERS = keep
+            os.unlink(tmp.name)
+        return rc, buf.getvalue()
+
+    w = lambda lang, key: {"surface": "desktop", "lang": lang, "key": key, "reason": "no reader in this house",
+                           "added": "2026-12-29", "added_by": "abdelrhman"}
+
+    rc, out = run({"fa": {}}, [w("fa", "A"), w("fa", "B")], body=True)
+    cases.append(("waived cells pass", rc == 0 and "WAIVED 2 cells in 1 locales" in out and "release-body lines" in out))
+
+    rc, out = run({"fa": {"A": "x"}}, [w("fa", "A")])
+    cases.append(("a short cell with no waiver still fails", rc == 1 and "FAIL desktop: fa is short" in out))
+
+    rc, out = run({"fa": {"A": "x", "B": "y"}}, [w("fa", "A")])
+    cases.append(("a waiver whose gap closed fails", rc == 1 and "FAIL stale waiver" in out))
+
+    rc, out = run({"fa": {}}, [w("ku", "A")])
+    cases.append(("a waiver for a locale the surface does not ship fails", rc == 1 and "no ku locale at all" in out))
+
+    ok = sum(1 for _, passed in cases if passed)
+    for name, passed in cases:
+        print("%s %s" % ("ok  " if passed else "FAIL", name))
+    print("self-test: %d of %d fixture(s) behaved" % (ok, len(cases)))
+    if ok != len(cases):
+        return 1
+    if not cases:
+        print("FAIL: the self-test read no fixtures")
+        return 3
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--surface", required=True, choices=["web", "android", "desktop"])
+    ap.add_argument("--surface", choices=["web", "android", "desktop"])
     ap.add_argument("--base", help="web: the deployed site to measure")
     ap.add_argument("--dir", help="web: a directory of dictionaries to measure")
     ap.add_argument("--apk", help="android: the built APK to measure")
     ap.add_argument("--asar", help="desktop: the packaged app.asar to measure")
     ap.add_argument("--file", help="desktop: an i18n-data.js to measure instead of an archive")
+    ap.add_argument("--body-lines", action="store_true",
+                    help="also print the release-body line for every waived cell, so the build that ships "
+                         "says in its own notes which strings are still English")
+    ap.add_argument("--self-test", action="store_true", help="run the waiver fixtures and exit")
     args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
+    if not args.surface:
+        ap.error("--surface is required unless --self-test is given")
 
     raws = {}
     if args.surface == "web":
@@ -314,7 +458,7 @@ def main():
               % args.surface)
         return 1
     print("measuring %s against %d asked strings" % (where, len(asked)))
-    return check(args.surface, asked, packs)
+    return check(args.surface, asked, packs, body_lines=args.body_lines)
 
 
 def packs_desktop_file_bytes(raw):
