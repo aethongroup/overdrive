@@ -48,6 +48,41 @@ def english_sources():
     }
 
 
+def not_shipped():
+    """The locales a surface has decided not to ship, declared in tools/i18n/desktop-not-shipped.json.
+
+    A product may drop a language it cannot speak; what it may not do is drop it silently. The declaration is
+    read here so the picker rule can tell "this surface does not offer it" apart from "this surface forgot it",
+    and so a declaration that has gone stale - the pack still carries the table - fails instead of excusing.
+    """
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "desktop-not-shipped.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    return {k: set(v) for k, v in (d.get("not_shipped") or {}).items()}
+
+
+def picker_failures(picker, tables_by_surface, declared):
+    """One rule, one function, so the fixture can prove both directions without running the whole gate."""
+    out = []
+    for surface in ("web", "desktop", "android"):
+        tables = tables_by_surface[surface]
+        skip = declared.get(surface, set())
+        for L in picker:
+            if L in skip:
+                continue
+            if L not in tables:
+                out.append(f"{surface}: language {L} is in the picker but has no table")
+        for L in tables:
+            if L in skip:
+                out.append(f"{surface}: language {L} is declared not shipped on this surface, but the pack still "
+                           f"carries a table - remove the declaration or the table")
+            elif L not in picker:
+                out.append(f"{surface}: language {L} has a table but is not in the picker")
+    return out
+
+
 def identical_list():
     """The declared list that replaced the ceilings: what may be identical to the English, and what never may."""
     try:
@@ -185,13 +220,12 @@ def main():
     picker = json.load(open(os.path.join(i18nlib.WEB_DIR, "index.json"), encoding="utf-8"))
     # the file lists its own name too; the page filters by a language whitelist, so only codes count here
     picker = [p for p in picker if p != "en" and re.match(r"^[a-z]{2,3}(-[A-Z]{2})?$", p)]
-    for surface in ("web", "desktop", "android"):
-        missing = [L for L in picker if L not in src[surface]["tables"]]
-        extra = [L for L in src[surface]["tables"] if L not in picker]
-        for L in missing:
-            failures.append(f"{surface}: language {L} is in the picker but has no table")
-        for L in extra:
-            failures.append(f"{surface}: language {L} has a table but is not in the picker")
+    declared = not_shipped()
+    failures += picker_failures(picker, {s: src[s]["tables"] for s in ("web", "desktop", "android")}, declared)
+    for surface in sorted(declared):
+        if declared[surface]:
+            print("NOT SHIPPED on %s, declared in tools/i18n/desktop-not-shipped.json: %s"
+                  % (surface, ", ".join(sorted(declared[surface]))))
 
     # The list may only shrink. A ceiling on the number of live entries turns "one more exception" from a quiet
     # edit into a decision, and it is the only thing that stops the file growing back after it is cleaned.
