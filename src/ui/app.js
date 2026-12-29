@@ -151,13 +151,13 @@ $('fcTest').onclick = async () => {
 };
 $('fcSet').onclick = async () => {
   const r = await od.fpscapSet(+$('fcFps').value);
-  if (r && r.ok && r.limiter) fcShow('Cap set, read back from the driver.', [fcRow('Driver held', fcCap(r.limiter.cap))]);
+  if (r && r.ok && r.limiter) fcShow('FPS cap set, read back from the driver.', [fcRow('Driver held', fcCap(r.limiter.cap))]);
   else fcShow('The driver did not take the value.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
 };
 $('fcClear').onclick = async () => {
   const r = await od.fpscapClear();
-  if (r && r.ok) fcShow('Cap removed, read back from the driver.', [fcRow('Driver held', fcCap(r.capAfter))]);
-  else fcShow('The cap was not removed.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
+  if (r && r.ok) fcShow('FPS cap removed, read back from the driver.', [fcRow('Driver held', fcCap(r.capAfter))]);
+  else fcShow('The FPS cap was not removed.', [fcRow('Reason', (r && (r.reason || r.verdict)) || 'the driver did not answer')]);
 };
 // The per-game limiter card. One button finds the game that is drawing frames, the next puts the cap inside that
 // process, and every number shown afterwards is the DLL's own report from inside the game - never the value that
@@ -170,19 +170,19 @@ function fcgState(r) {
   const held = r.hooked && (r.hooked.opengl || r.hooked.dxgi);
   const rows = [fcgRow('Cap', r.cap ? `${r.cap} fps` : 'no cap'), fcgRow('Measured in the game', r.fps ? `${r.fps} fps` : 'nothing yet')];
   if (r.hooked) rows.push(fcgRow('Hooked', [r.hooked.opengl ? 'OpenGL' : null, r.hooked.dxgi ? 'DirectX' : null].filter(Boolean).join(' and ') || 'nothing yet'));
-  fcgShow(held ? 'The cap is inside the game and the game is holding it.' : 'The cap is in the game but it has not drawn a frame since, so nothing is being held yet.', rows);
+  fcgShow(held ? 'The FPS cap is inside the game and the game is holding it.' : 'The FPS cap is in the game but the game has not drawn a frame since, so nothing is being held yet.', rows);
 }
 $('fcgPick').onclick = async () => {
   $('fcgPick').disabled = true;
   try {
     const g = await od.fpscapGame();
-    if (!g || !g.ok) { $('fcgCtl').hidden = true; fcgShow((g && g.reason) || 'No game is running, so there is nothing to cap.'); }
+    if (!g || !g.ok) { $('fcgCtl').hidden = true; fcgShow((g && g.reason) || 'No game is running, so there is no FPS cap to set.'); }
     else {
       fcgPid = g.pid;
       $('fcgWho').textContent = `${g.app} (${g.pid})`;
       $('fcgCtl').hidden = false;
       if (g.fps) $('fcgFps').value = Math.max(20, Math.min(1000, Math.round(g.fps / 2)));
-      fcgShow('The game was found. Set a cap and apply it.');
+      fcgShow('The game was found. Set an FPS cap and apply it.');
     }
   } catch (e) { fcgShow('The game could not be found.', [fcgRow('Reason', String((e && e.message) || e))]); }
   finally { $('fcgPick').disabled = false; }
@@ -191,12 +191,12 @@ $('fcgOn').onclick = async () => {
   if (!fcgPid) { fcgShow('Find the game first.'); return; }
   const r = await od.fpscapAttach({ pid: fcgPid, fps: +$('fcgFps').value });
   if (r && r.ok) { fcgState(r); setTimeout(async () => { try { fcgState(await od.fpscapGameStatus(fcgPid)); } catch (e) {} }, 2000); }
-  else fcgShow((r && r.reason) || 'The cap could not be applied to this game.');
+  else fcgShow((r && r.reason) || 'The FPS cap could not be applied to this game.');
 };
 $('fcgOff').onclick = async () => {
   if (!fcgPid) { fcgShow('Find the game first.'); return; }
   const r = await od.fpscapGameDetach(fcgPid);
-  fcgShow(r && r.ok ? 'The cap was removed from the game.' : ((r && r.reason) || 'The cap could not be removed.'));
+  fcgShow(r && r.ok ? 'The FPS cap was removed from the game.' : ((r && r.reason) || 'The FPS cap could not be removed.'));
 };
 // Text the app writes at run time goes through the same table the page uses, so a sentence built in code is not left
 // in English while the rest of the window is translated. %s is filled after the lookup, so word order stays the
