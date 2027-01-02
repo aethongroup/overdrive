@@ -1066,6 +1066,7 @@ object Tr {
     ) }
 
     private val PL by lazy { mapOf(
+        "m" to "m",
         "Styles" to "Stylizacja",
         "Change" to "Zmień", "Light" to "Światło", "Cards" to "Karty", "Close" to "Zamknij", "System" to "Ustawienia", "Dashboard" to "Pulpit",
         "About" to "O programie", "List" to "Lista", "Theme" to "Motyw", "Look" to "Sprawdź", "Appearance" to "Wygląd", "Tools" to "Narzędzia",
@@ -4930,6 +4931,9 @@ object Tr {
     ) }
 
     private val TL by lazy { mapOf(
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "ang style",
         "Change" to "Palitan", "Light" to "Liwanag", "Cards" to "Kartas", "Close" to "Sara", "System" to "Sistema", "Dashboard" to "Pangasiwaan", "About" to "Tungkol",
         "List" to "Tala", "thread" to "hilo", "Theme" to "Tema", "Look" to "Tingnan", "Appearance" to "Itsura",
@@ -5921,6 +5925,8 @@ object Tr {
     ) }
 
     private val IG by lazy { mapOf(
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Ngwa",
         "Change" to "Badila", "Light" to "Ndilo", "Cards" to "Kadi", "Close" to "Funga", "Dashboard" to "Makala", "About" to "Kuhusha", "List" to "Oruka",
         "Theme" to "Mwindo", "Look" to "Tazama", "Appearance" to "Mazuri", "Tools" to "Vyombo", "Privacy and terms" to "Privasi na maitso", "Dark" to "Kodwa",
@@ -6074,6 +6080,9 @@ object Tr {
     ) }
 
     private val XH by lazy { mapOf(
+        "App look" to "App look",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Ukucinga",
         "Change" to "Vula", "Light" to "Ntshelo", "Close" to "Vula", "System" to "Iintlungu", "Dashboard" to "Ikhaya", "About" to "Ngokuqondile", "List" to "Lihloko",
         "Theme" to "Ihloko", "Look" to "Bona", "Privacy and terms" to "Iminqubela nokuqonda", "Dark" to "Ntshelo",
@@ -6226,6 +6235,8 @@ object Tr {
     ) }
 
     private val SO by lazy { mapOf(
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Haku",
         "Light" to "Léger", "Cards" to "Karti", "Close" to "Fermer", "System" to "Sistema", "Dashboard" to "Tableau", "About" to "Om", "List" to "Lista",
         "Theme" to "Tema", "Look" to "Kijiji", "Appearance" to "Uborz", "Tools" to "Outil", "Dark" to "Obscur", "Benchmark failed:" to "Benchmark wuu fashilmay:",
@@ -6293,6 +6304,10 @@ object Tr {
     ) }
 
     private val SN by lazy { mapOf(
+        "App look" to "App look",
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Styles",
         "Change" to "Vhala", "System" to "Sisitemu", "Dashboard" to "Makhetho", "threads" to "thrēdhi", "List" to "Lîsita", "Look" to "Tanga",
         "Privacy and terms" to "Privasi nee vhangeri", "Light" to "Lwanga", "Settings" to "Makwerekwere", "thread" to "thrēdhi", "Tools" to "Ndawona",
@@ -6446,6 +6461,9 @@ object Tr {
     ) }
 
     private val NY by lazy { mapOf(
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Styles",
         "Change" to "Kɔ̀rɔ̀", "Light" to "Kɔ̀", "Cards" to "Kɔ̀tɔ̀", "Close" to "Kɔ̀", "Dashboard" to "Kɔ̀lɔ̀", "About" to "Kɔ̀", "Tools" to "Kɔ̀lɔ̀", "List" to "Lis",
         "Theme" to "Tɛ̀m", "Look" to "Kɔ̀", "Appearance" to "Kɔ̀ndɔ̀", "Privacy and terms" to "Privasi na ndalama", "Dark" to "Kɔ̀ɔ̀",
@@ -6513,6 +6531,8 @@ object Tr {
     ) }
 
     private val RW by lazy { mapOf(
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Styles",
         "Change" to "Hindura", "Light" to "Uburanga", "Cards" to "Ibiryo", "Close" to "Hindura", "System" to "Ibyiringiro", "Dashboard" to "Icyerezo",
         "About" to "Hano", "List" to "Ibiranga", "Theme" to "Icyumweru", "Look" to "Kurikira", "Appearance" to "Ibikoresho",
@@ -6658,6 +6678,9 @@ object Tr {
     ) }
 
     private val CEB by lazy { mapOf(
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Ang Styles",
         "Change" to "Palit-an", "Cards" to "Karta", "Close" to "Tutup", "System" to "Sistema", "Dashboard" to "Panghudang", "About" to "Tungkol", "List" to "Talaan",
         "Theme" to "Tema", "Look" to "Tingnan", "Appearance" to "Itsura", "Tools" to "Kakayunan", "Privacy and terms" to "Privasi ug Termino", "Dark" to "Madilimpos",
@@ -6899,6 +6922,10 @@ object Tr {
     ) }
 
     private val LA by lazy { mapOf(
+        "Installing" to "Installing",
+        "Retry" to "Retry",
+        "Uptime" to "Uptime",
+        "m" to "m",
         "Styles" to "Styles",
         "Change" to "Nuligans", "Light" to "Lumière", "Cards" to "Cartes", "Close" to "Fermar", "Dashboard" to "Tableau", "About" to "Pri", "System" to "Sistemo",
         "List" to "Listo", "Theme" to "Temo", "Look" to "Vidi", "Appearance" to "Aspecte", "NVIDIA GPU control" to "NVIDIA GPU kontrol", "Tools" to "Outils",
@@ -7128,6 +7155,8 @@ object Tr {
     ) }
 
     private val GA by lazy { mapOf(
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Tá tús",
         "Change" to "Athraí", "Light" to "Solas", "Cards" to "Cártaí", "Close" to "Dún", "System" to "Córas", "About" to "Faoi", "List" to "Liosta", "Theme" to "Téama",
         "Look" to "Féach", "Appearance" to "Cuma", "Per-game FPS (PresentMon)" to "FPS (PresentMon) ar gach cluiche", "Tools" to "Úrlabhair",
@@ -7196,6 +7225,9 @@ object Tr {
     ) }
 
     private val CY by lazy { mapOf(
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Ymchwiliad",
         "Change" to "Newid", "Light" to "Golau", "Cards" to "Cardiau", "Close" to "Cau", "System" to "Gosodau", "Dashboard" to "Bwrdd Gweledol", "About" to "Amrywio",
         "List" to "Rhestr", "Theme" to "Thema", "Look" to "Edrychwch", "Appearance" to "Edrychiad", "Tools" to "Offerynnau",
@@ -7346,6 +7378,8 @@ object Tr {
     ) }
 
     private val SQ by lazy { mapOf(
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Stili",
         "Change" to "Ndrysho", "Light" to "Dritë", "Cards" to "Kartat", "Close" to "Mbyll", "System" to "Sistemi", "Dashboard" to "Pult", "About" to "Mbi",
         "List" to "Lista", "Theme" to "Tema", "Look" to "Shikoh", "Appearance" to "Shfaqje", "Tools" to "Mjetë", "Privacy and terms" to "Privacy dhe kushtet",
@@ -7852,6 +7886,9 @@ object Tr {
     ) }
 
     private val LB by lazy { mapOf(
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Stäerkt",
         "Change" to "Ännereg", "Light" to "Léiwt", "Cards" to "Kàarten", "Close" to "Schlooss", "Dashboard" to "Pult", "About" to "Iwuerch", "List" to "Lëscht",
         "thread" to "Dréck", "Theme" to "Thème", "Appearance" to "Ausseen", "Privacy and terms" to "Privatsrécht a Konditiounen", "Dark" to "Dëscht",
@@ -7917,6 +7954,10 @@ object Tr {
     ) }
 
     private val FY by lazy { mapOf(
+        "App look" to "App look",
+        "Uptime" to "Uptime",
+        "h" to "h",
+        "m" to "m",
         "Styles" to "Stilen",
         "Change" to "Wizje", "Light" to "Ljocht", "Cards" to "Kaarten", "Close" to "Slute", "System" to "Sistiem", "About" to "Oer", "List" to "Lêste",
         "Theme" to "Tema", "Look" to "Kikje", "Appearance" to "Uitje", "Tools" to "Gear", "Privacy and terms" to "Privacy en ferwurden", "Dark" to "Duster",

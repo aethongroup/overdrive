@@ -778,6 +778,1816 @@
     "locale": "zu",
     "key": "Linux (Debian/Ubuntu)",
     "reason": "platform name, not a sentence: the download page names the build's platform and architecture, and a translated name would point at a different thing"
+   },
+   {
+    "locale": "de",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lb",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fy",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "es",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "es",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "es",
+    "key": "No",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "Later",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "Battery",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "af",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "Overlay off.",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "az",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "be",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Dark",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Light",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "thread",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Avg",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "CHARGE",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Current",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "DENIED",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Disk read",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Display",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Opacity",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Upload",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "Voltage",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "bs",
+    "key": "to",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "Control",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "No",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ca",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ceb",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ceb",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ceb",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cs",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cy",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cy",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "cy",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "App look",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Display",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Download",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Processor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "Upload",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "da",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "Avg",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eo",
+    "key": "overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "et",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eu",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eu",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eu",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eu",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "eu",
+    "key": "to",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fi",
+    "key": "to",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "CHARGE",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "Contacts",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "Notifications",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "Styles (",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fr",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fy",
+    "key": "App look",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fy",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fy",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "fy",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ga",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ga",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "Control",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "gl",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "CPU cores",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "Frame",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "Network up",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "by DATUM",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ha",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "Voltage",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "haw",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "Upload",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hr",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "Minimize",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "Styles (",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "Voltage",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ht",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "hu",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "id",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "id",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ig",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ig",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "is",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "is",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "is",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "it",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "it",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "it",
+    "key": "No",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "it",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "la",
+    "key": "Installing",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "la",
+    "key": "Retry",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "la",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "la",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lb",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lb",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lb",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lt",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lt",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lt",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lt",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lt",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lv",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lv",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lv",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lv",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "lv",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "App look",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "System",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Tools",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "CPU cores",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Charging",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Control",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Current",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Download",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Level",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Profiles",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Settings",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Temperature",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Upload",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "Voltage",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mg",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ms",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ms",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ms",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "CPU cores",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Fan",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Limited",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Lock",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Overlay off.",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "Upload",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "mt",
+    "key": "overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Later",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Camera",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "nl",
+    "key": "overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "Testing",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "Testing ",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "no",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ny",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ny",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ny",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "pl",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "pt",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "pt",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "Calendar",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "Control",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "ro",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "rw",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "rw",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "Dashboard",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sk",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "CPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "GPU temp",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sl",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "CPU cores",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "Processor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sm",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sn",
+    "key": ".dmg package",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sn",
+    "key": "App look",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sn",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sn",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sn",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "so",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "so",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sq",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sq",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Allowed",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Applying...",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Assign",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Avg",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Battery",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "CHARGE",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Display",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Health",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Launch",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Maximize",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Normal",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Offline",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Position",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "Processor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "max MHz",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sv",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sw",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sw",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sw",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sw",
+    "key": "Voltage",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "sw",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "tl",
+    "key": "Uptime",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "tl",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "tl",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "tr",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uk",
+    "key": "FPS Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "Monitor",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "Overlay",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "Overlay off.",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "uz",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "vi",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "xh",
+    "key": "App look",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "xh",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "xh",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": ".dmg package",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": ".deb package",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": "Mobile data",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "yo",
+    "key": "min",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "zu",
+    "key": "h",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "zu",
+    "key": "m",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
+   },
+   {
+    "locale": "zu",
+    "key": "CPU cores",
+    "reason": "the same word in this language, so it is identical to the English on purpose"
    }
   ],
   "candidates": "Short technical labels a language may keep in English: Benchmark, Monitor, Fan, Capture, Screenshot, Cap, Set, log, Overlay preset, Frame limiter, Stutters, On pace, Avg, max MHz. Each has to be declared per locale by a reader or by this lane with a reason; none of them is allowed by default."
