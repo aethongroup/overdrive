@@ -1,5 +1,9 @@
 window.I18N_DATA = {
  "ar": {
+  "power limit": "حد الطاقة",
+  "clock lock": "تثبيت التردد",
+  "applied, the card holds %s W": "طُبّق، والكرت يقرأ %s واط",
+  "accepted %s, running at %s MHz now": "قُبل %s، ويعمل الآن على %s ميجاهرتز",
   "Power limit applied and read back from the card: %s W.": "طُبّق حد الطاقة وقُرئ من الكرت: %s واط.",
   "The card accepted the clock range; it is running at %s MHz now, which is not a readback of the lock.": "قبل الكرت نطاق التردد؛ وهو يعمل الآن على %s ميجاهرتز، وهذا ليس قراءةً للتثبيت نفسه.",
   "GPU voltage, the voltage/frequency curve and OC Scanner need the NVIDIA NVAPI SDK, which is not free to redistribute, so REDLINE does not offer them.": "جهد كرت الشاشة ومنحنى الجهد/التردد وOC Scanner تحتاج حزمة NVAPI من NVIDIA، وهي ليست مجانية لإعادة التوزيع، لذلك لا يقدّمها REDLINE.",

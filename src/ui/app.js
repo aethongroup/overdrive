@@ -298,17 +298,30 @@ async function drawProfiles() {
   // says which one, by the name the Styles screen gives it, so the list reads the same as the screen it comes from.
   let names = new Map();
   try { names = new Map(((await od.themes()).themes || []).map((t) => [t.id, t.name])); } catch { /* no list: the id stands in */ }
-  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · <i>overlay</i>' : ''}${p.preset ? ' · <i>preset</i> ' + esc(p.preset) : ''}${p.theme ? ' · <i>' + esc(T('Look')) + '</i> ' + esc(names.get(p.theme) || p.theme) : ''}${p.log ? ' · <i>log</i>' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
+  $('pList').innerHTML = l.map((p) => `<div class="row"><span><b>${esc(p.name)}</b> · ${esc(p.powerPlan)} · GPU ${esc(p.gpuPowerPct)}%${p.overlay ? ' · <i>overlay</i>' : ''}${p.powerLimitW ? ' · ' + esc(p.powerLimitW) + ' W' : ''}${p.clockLock ? ' · ' + esc(p.clockLock.min) + '-' + esc(p.clockLock.max) + ' MHz' : ''}${p.preset ? ' · <i>preset</i> ' + esc(p.preset) : ''}${p.theme ? ' · <i>' + esc(T('Look')) + '</i> ' + esc(names.get(p.theme) || p.theme) : ''}${p.log ? ' · <i>log</i>' : ''}</span><button class="ghost" data-id="${esc(p.id)}">Apply</button></div>`).join('');
   $('pList').querySelectorAll('button').forEach((b) => b.onclick = async () => {
     const r = await od.applyProfile(b.dataset.id); const x = r.results || {};
-    $('pMsg').textContent = r.ok ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${x.gpu.ok ? 'applied' : x.gpu.error}.` : r.error;
+    // Every number in this line is the card's own answer: the limit it reports holding, and the clock it reports
+    // running at. A lock has no read-back, so it is named as accepted plus the clock, never as "locked".
+    const gpu = x.gpu ? (x.gpu.ok ? TF('applied, the card holds %s W', x.gpu.applied) : x.gpu.error) : '';
+    const lock = x.clockLock ? (x.clockLock.ok
+      ? TF('accepted %s, running at %s MHz now', JSON.stringify(x.clockLock.applied), x.clockLock.clockNowMHz == null ? '?' : x.clockLock.clockNowMHz)
+      : x.clockLock.reason) : '';
+    $('pMsg').textContent = r.ok
+      ? `Plan: ${x.plan.ok ? 'applied' : x.plan.error}. GPU: ${gpu}.${lock ? ' Clock lock: ' + lock + '.' : ''}`
+      : r.error;
   });
 }
 $('pSave').onclick = async () => {
   const name = $('pName').value.trim(); if (!name) { $('pMsg').textContent = 'Enter a profile name.'; return; }
   // No id from the page: the backend builds one that works for every script (Arabic, Cyrillic, CJK...) and never collides on "-".
-  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked, log: $('pLog').checked, preset: $('pPreset').value || null });
-  $('pName').value = ''; $('pMsg').textContent = 'Profile saved.'; drawProfiles(); drawAssign();
+  // Watts and a clock range are optional: blank means the profile uses the percentage, or leaves the clocks alone.
+  const watts = $('pWatts').value.trim() === '' ? null : +$('pWatts').value;
+  const lo = $('pClkMin').value.trim(), hi = $('pClkMax').value.trim();
+  const clockLock = lo !== '' && hi !== '' ? { min: +lo, max: +hi } : null;
+  await od.saveProfile({ name, powerPlan: $('pPlan').value, gpuPowerPct: +$('pPct').value, overlay: $('pOv').checked, log: $('pLog').checked, preset: $('pPreset').value || null, powerLimitW: watts, clockLock });
+  $('pName').value = ''; $('pWatts').value = ''; $('pClkMin').value = ''; $('pClkMax').value = '';
+  $('pMsg').textContent = 'Profile saved.'; drawProfiles(); drawAssign();
 };
 drawProfiles();
 

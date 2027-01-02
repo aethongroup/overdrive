@@ -554,9 +554,22 @@ async function applyProfile(id, { hardware = true, confirmed = false, chrome = t
   }
   if (!confirmed && !(await confirmHardwareChanges(`The ${p.name} profile`))) return { ok: false, cancelled: true, error: 'Cancelled.' };
   out.plan = await engine.setPowerPlan(p.powerPlan);
-  out.gpu = clamped == null
-    ? { ok: false, error: 'No NVIDIA power control on this PC.' }
-    : await helper.setPowerLimit(clamped);
+  // A profile may name the limit in watts, which is exact, or as a percentage of the card's default, which is what a
+  // profile that travels between machines needs. Watts win when both are present, and they are refused out of range
+  // rather than clamped: a typed number that silently became another number claims a setting the card did not take.
+  let watts = clamped;
+  if (p.powerLimitW != null && caps.powerLimit) {
+    const v = hwv.validatePowerLimit(p.powerLimitW, caps.powerLimit);
+    if (v.ok) watts = v.value; else out.gpu = { ok: false, error: v.error };
+  }
+  if (!out.gpu) {
+    out.gpu = watts == null
+      ? { ok: false, error: 'No NVIDIA power control on this PC.' }
+      : await helper.setPowerLimit(watts);
+  }
+  // The clock lock is part of the profile too. Its answer carries lockReadback:false, because nvidia-smi cannot be asked
+  // what the lock is - only what the card is running at - and that sentence travels with the profile's result.
+  if (p.clockLock) out.clockLock = await helper.setClockLock({ range: [p.clockLock.min, p.clockLock.max] });
   if (p.overlay) out.overlay = setOverlay(true);
   const extra = chrome ? applyProfileOverlay(p) : { preset: { ok: true, skipped: true }, log: { ok: true, skipped: true } };
   out.preset = extra.preset; out.log = extra.log;

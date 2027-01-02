@@ -56,6 +56,17 @@ function upsert(dir, p) {
     // A profile may name its overlay look itself instead of borrowing a preset, which is how the VALORANT profile
     // wears the glass bar without adding a preset tile that would ask for a power-plan change when clicked.
     theme: typeof p.theme === 'string' && p.theme.trim() !== '' ? p.theme.trim().slice(0, 60) : null,
+    // A profile can carry the two hardware numbers the card itself reports back: an exact power limit in watts, and a
+    // clock range. Both are optional and both are validated here, so a profile file edited by hand cannot put a
+    // nonsense range into the helper: an invalid lock is dropped rather than sent.
+    powerLimitW: Number.isFinite(Number(p.powerLimitW)) && Number(p.powerLimitW) > 0 ? Math.round(Number(p.powerLimitW)) : null,
+    clockLock: (() => {
+      const c = p.clockLock;
+      if (!c || typeof c !== 'object') return null;
+      const lo = Math.round(Number(c.min)), hi = Math.round(Number(c.max));
+      if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo <= 0 || hi <= 0 || lo > hi) return null;
+      return { min: lo, max: hi };
+    })(),
     position: typeof p.position === 'string' && p.position.trim() !== '' ? p.position.trim().slice(0, 20) : null,
     scale: Number.isFinite(Number(p.scale)) ? Math.min(2, Math.max(0.6, Number(p.scale))) : null,
     opacity: Number.isFinite(Number(p.opacity)) ? Math.min(1, Math.max(0.2, Number(p.opacity))) : null,
