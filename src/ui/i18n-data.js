@@ -1,5 +1,18 @@
 window.I18N_DATA = {
  "ar": {
+ "Find the game first.": "ابحث عن اللعبة أولًا.",
+ "New profile": "ملف شخصي جديد",
+ "No game is running, so there is no FPS cap to set.": "لا توجد لعبة تعمل الآن، فلا يوجد حد إطارات لضبطه.",
+ "Plan": "الخطة",
+ "Power limit": "حد الطاقة",
+ "Preset": "إعداد مسبق",
+ "The FPS cap could not be applied to this game.": "تعذّر تطبيق حد الإطارات على هذه اللعبة.",
+ "The FPS cap could not be removed.": "تعذّر إزالة حد الإطارات.",
+ "The FPS cap was removed from the game.": "أُزيل حد الإطارات من اللعبة.",
+ "The game could not be found.": "تعذّر العثور على اللعبة.",
+ "The game was found. Set an FPS cap and apply it.": "تم العثور على اللعبة. اضبط حد الإطارات ثم طبّقه.",
+ "max": "أقصى",
+ "min": "أدنى",
   "power limit": "حد الطاقة",
   "clock lock": "تثبيت التردد",
   "applied, the card holds %s W": "طُبّق، والكرت يقرأ %s واط",
