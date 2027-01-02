@@ -180,6 +180,8 @@ def main():
         return None
 
     failures, used, identical = [], set(), {}
+    # the two populations: an identical cell the rule allows, and an identical cell it refuses
+    ident_refused = 0
     for surface, data in src.items():
         langs = data["tables"]
         for lang, table in langs.items():
@@ -212,6 +214,7 @@ def main():
                     verdict = identical_verdict(surface, lang, key, allowed)
                     if verdict:
                         failures.append(verdict)
+                        ident_refused += 1
                         continue
                     ident += 1
             identical[f"{surface}:{lang}"] = ident
@@ -267,7 +270,9 @@ def main():
     if args.verbose:
         print(f"keys: " + ", ".join(f"{s} {len(d['keys'])}" for s, d in src.items()))
         print(f"languages: {len(src['web']['tables'])}")
-        print(f"strings identical to English: {total_ident} (ceiling {base.get('identical_total', total_ident)})")
+        print(f"strings identical to English: {total_ident + ident_refused} identical - {total_ident} the rule allows "
+              f"(the ceiling of {base.get('identical_total', total_ident)} is measured against these, not against the "
+              f"total) and {ident_refused} it refuses and counts in the failures above")
         for k in sorted(identical, key=lambda x: -identical[x])[:5]:
             print(f"   {k}: {identical[k]}")
 
