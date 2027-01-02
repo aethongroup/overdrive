@@ -149,12 +149,21 @@ def kotlin_shape_gaps(path=None):
 
 
 def main():
+    # A CALLER THAT ASKED FOR DATA GETS DATA. The prose below is for a person; with --json it is held back and only
+    # the object is printed, so a preflight can parse it without stripping lines it never expected.
+    json_out = "--json" in sys.argv
+    real_stdout = sys.stdout
+    if json_out:
+        import io
+        sys.stdout = io.StringIO()
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
     # The ceilings may fall, never rise. Without a way to record a fall they only ever get lowered by hand, and a
     # ceiling that sits above the real count is slack nobody is watching. This writes the actual counts back, and it
     # refuses to write anything that would loosen a ceiling.
     ap.add_argument("--tighten-baseline", action="store_true")
+    ap.add_argument("--json", action="store_true",
+                    help="print the failing cells as data, for a caller comparing a red gate with a fill queue")
     args = ap.parse_args()
 
     exc = load_json(EXCEPTIONS, {"exceptions": []})["exceptions"]
@@ -182,6 +191,12 @@ def main():
     failures, used, identical = [], set(), {}
     # the two populations: an identical cell the rule allows, and an identical cell it refuses
     ident_refused = 0
+    # THE FAILING CELLS AS DATA, so a fill can be told whether its queue IS the repair. The prose below is for a
+    # person; a caller that wants to compare a red gate with a slot list cannot parse it, and asking it to is how a
+    # number gets re-derived by a second reader that disagrees with the first. Only cells are listed here: a picker
+    # failure or a stale exception is not a cell and is counted in `other` instead.
+    failed_cells = []
+    other_failures = 0
     for surface, data in src.items():
         langs = data["tables"]
         for lang, table in langs.items():
@@ -196,6 +211,7 @@ def main():
                         used.add(id(e))
                         continue
                     failures.append(f"{surface}: {lang} is missing {key[:70]!r}")
+                    failed_cells.append({"surface": surface, "lang": lang, "key": key, "kind": "missing", "at": len(failures) - 1})
                 elif have == key:
                     # Identical to the English is a gap too, so a recorded exception covers it and it must
                     # not also be counted as an untranslated string. Leaving this out made the gate call
@@ -215,6 +231,7 @@ def main():
                     if verdict:
                         failures.append(verdict)
                         ident_refused += 1
+                        failed_cells.append({"surface": surface, "lang": lang, "key": key, "kind": "identical", "at": len(failures) - 1})
                         continue
                     ident += 1
             identical[f"{surface}:{lang}"] = ident
@@ -304,6 +321,17 @@ def main():
             print(f"   ... and {len(failures) - 40} more")
         for g in grew:
             print("  ", g)
+        if json_out:
+            other_failures = len(failures) - len(failed_cells)
+            sys.stdout = real_stdout
+            # the first failure that is NOT a cell, so a caller can name the thing a fill cannot fix
+            cell_at = {c["at"] for c in failed_cells}
+            other_lines = [f for i, f in enumerate(failures) if i not in cell_at]
+            print(json.dumps({"ok": False, "cells": failed_cells, "cell_failures": len(failed_cells),
+                              "other_failures": max(0, other_failures), "other_sample": other_lines[:5],
+                              "failures": failures,
+                              "identical_allowed": total_ident, "identical_refused": ident_refused}, ensure_ascii=False))
+            return 1
         print("\nEither translate the string into every shipped language, or record an exception in")
         print("tools/i18n/exceptions.json with a reason and a date. The gate is what keeps the count")
         print("from growing; the exceptions file is where a deliberate gap is written down.")
@@ -316,6 +344,12 @@ def main():
         if id(e) in used:
             by_surface[e["surface"]] = by_surface.get(e["surface"], 0) + 1
     where = ", ".join(f"{k} {v}" for k, v in sorted(by_surface.items())) or "none"
+    if json_out:
+        sys.stdout = real_stdout
+        print(json.dumps({"ok": True, "cells": [], "cell_failures": 0, "other_failures": 0, "failures": [],
+                          "identical_allowed": total_ident, "identical_refused": ident_refused,
+                          "exceptions_honoured": len(used)}, ensure_ascii=False))
+        return 0
     print(f"i18n gate: every shipped language carries every English string "
           f"({total_ident} identical to English, within the recorded ceiling; "
           f"{len(used)} recorded exception(s) honoured: {where})")
