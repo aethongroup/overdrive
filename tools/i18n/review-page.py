@@ -110,18 +110,20 @@ PAGE = r"""<!doctype html>
 h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 .bar{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;position:sticky;top:0;z-index:5}
-.meter{flex:1;height:8px;background:#e6e9ee;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.meter{flex:1;height:18px;background:#eceff3;border:1px solid #d5dae1;border-radius:99px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.meter span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute)}
 .count{font-size:13px;color:var(--mute);white-space:nowrap}.count b{color:var(--tx)}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 table{table-layout:fixed}
 th,td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:#fafbfc}
 td.n{width:38px;font-size:11.5px;color:var(--mute)}
-td.en{width:27%;font-size:13px}
-td.dr{width:27%}
-td.scr{width:110px}
-td.back{width:20%}
-td.btns{width:112px}
+td.en{width:29%;font-size:13px}
+td.dr{width:29%}
+td.scr{width:104px}
+td.back{width:17%}
+td.btns{width:108px}
 textarea{width:100%;min-height:52px;resize:vertical;font:13px/1.45 inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:var(--tx);background:#fff}
 .chip{display:block;width:fit-content}
 textarea:focus{outline:2px solid #9ec5ff;border-color:#6aa4ff}
@@ -142,7 +144,7 @@ tr.done-green{background:#f6fbf8}tr.done-red{background:#fdf6f5}
 </style></head><body><div class="wrap">
 <h1>REDLINE · __LANG__ · review</h1>
 <p class="sub">Every open cell of this locale, its English, and the draft the fill produced. A cell is verified only when a reader of the language marks it green. The screens are a filter, not a verdict.</p>
-<div class="bar"><div class="meter"><i id="fill"></i></div><div class="count" id="count"></div></div>
+<div class="bar"><div class="meter"><i id="fill"></i><span id="pct">0% checked</span></div><div class="count" id="count"></div></div>
 <table><thead><tr><th>#</th><th>English</th><th>Draft (edit it if it is wrong)</th><th>Screens on the draft</th><th>Back-translation</th><th>Reader</th></tr></thead>
 <tbody id="rows"></tbody></table>
 <div class="foot"><button class="act" id="exp">Export decisions</button><span class="small" id="hint">Decisions stay in this browser until you export them.</span></div>
@@ -219,6 +221,7 @@ function render() {
   const rd = DATA.rows.filter((r) => state[r.key] === 'red').length;
   document.getElementById('count').innerHTML = '<b>' + g + '</b> green · <b>' + rd + '</b> red · <b>' + (DATA.rows.length - g - rd) + '</b> to check';
   document.getElementById('fill').style.width = (DATA.rows.length ? g * 100 / DATA.rows.length : 0) + '%';
+  document.getElementById('pct').textContent = (DATA.rows.length ? Math.round(g * 100 / DATA.rows.length) : 0) + '% checked';
 }
 
 document.getElementById('exp').onclick = () => {
