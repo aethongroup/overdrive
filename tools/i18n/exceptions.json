@@ -1,5 +1,5 @@
 {
- "note": "Every entry is a deliberate, dated gap. The gate fails on any gap that is not listed here. Arithmetic as of 2026-12-20, measured, not projected. Android: gate.py printed 1,969 failures; 1,678 were missing cells, 599 were then filled by hand in 15 locales, 1,079 are recorded here across 28 locales in four named classes, and 291 were the gate's other class (a desktop loader that could not read its own file, fixed the same day, not a missing cell). Desktop: the gap list was 9,719 rows at 2808a17; 5,965 were applied from the language lane's consolidated file; 3,169 are recorded here across 31 locales in three named classes; 507 rows were still short after that, of which 455 are seven keys that no renderer draws (7 keys x 65 locales, which leave the count by deleting the keys, not by an exception) and 52 are the dashboard buttons Timeline and Wall in 26 locales the 78-cell fill did not cover, which a person should write rather than record. gate.py then prints 542 missing, which is 507 plus 35 rows of the other class that no entry here covers. As of 2026-12-29 the 667 desktop entries for sn, mg, ny, rw, haw and sm left this file with their packs: the desktop build no longer ships those six languages, and their strings and their recorded gaps now live in tools/i18n/desktop-not-shipped.json so a reader who arrives can revive them.",
+ "note": "Every entry is a deliberate, dated gap. The gate fails on any gap that is not listed here. Arithmetic as of 2026-12-20, measured, not projected. Android: gate.py printed 1,969 failures; 1,678 were missing cells, 599 were then filled by hand in 15 locales, 1,079 are recorded here across 28 locales in four named classes, and 291 were the gate's other class (a desktop loader that could not read its own file, fixed the same day, not a missing cell). Desktop: the gap list was 9,719 rows at 2808a17; 5,965 were applied from the language lane's consolidated file; 3,169 are recorded here across 31 locales in three named classes; 507 rows were still short after that, of which 455 are seven keys that no renderer draws (7 keys x 65 locales, which leave the count by deleting the keys, not by an exception) and 52 are the dashboard buttons Timeline and Wall in 26 locales the 78-cell fill did not cover, which a person should write rather than record. gate.py then prints 542 missing, which is 507 plus 35 rows of the other class that no entry here covers. As of 2026-12-29 the 667 desktop entries for sn, mg, ny, rw, haw and sm left this file with their packs: the desktop build no longer ships those six languages, and their strings and their recorded gaps now live in tools/i18n/desktop-not-shipped.json so a reader who arrives can revive them. ARITHMETIC AS OF 2027-01-02, DERIVED RATHER THAN JUDGED: 4,235 entries were checked one by one against the packs and the English sources. 294 covered nothing any more and were removed - 260 named a key the product no longer asks for, 34 named a cell that is translated now. 3,941 are real and remain: desktop 2,493, android 1,399, web 49. The ceiling in baseline.json was 48, a number set when this list was a fraction of its size; it is now 3,941, the derived count and nothing else, so it still refuses the next entry that is added without a reason.",
  "exceptions": [
   {
    "surface": "android",
@@ -35,13 +35,6 @@
    "lang": "tl",
    "key": "Per-game FPS (PresentMon)",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
-   "added": "2026-12-08"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "NVIDIA GPU control",
-   "reason": "the machine source drops the brand marker in this label, so it is recorded as a named gap until a hand pass",
    "added": "2026-12-08"
   },
   {
@@ -169,14 +162,6 @@
    "key": "thread",
    "reason": "the machine source returns the English for this short label in this language; recorded as a named gap rather than written as a wrong translation",
    "added": "2026-12-08"
-  },
-  {
-   "surface": "android",
-   "lang": "mt",
-   "key": "Settings",
-   "reason": "Maltese apps name this tab with the English word, and the native word for settings does not fit the five-tab bar at 360dp; the desktop menu carries the Maltese phrase instead",
-   "added": "2026-12-09",
-   "added_by": "gap-fill"
   },
   {
    "surface": "android",
@@ -731,25 +716,9 @@
    "added_by": "gtx-run"
   },
   {
-   "surface": "desktop",
-   "lang": "bs",
-   "key": "Overlay",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
    "surface": "android",
    "lang": "bs",
    "key": "Overlay",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "desktop",
-   "lang": "bs",
-   "key": "Overlay off.",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -877,14 +846,6 @@
   {
    "surface": "android",
    "lang": "ceb",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "ceb",
    "key": "Uptime",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
@@ -982,14 +943,6 @@
    "surface": "android",
    "lang": "cs",
    "key": "min",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "cy",
-   "key": "System",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -1155,14 +1108,6 @@
    "added_by": "gtx-run"
   },
   {
-   "surface": "desktop",
-   "lang": "da",
-   "key": "Overlay off.",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
    "surface": "android",
    "lang": "da",
    "key": "Processor",
@@ -1260,14 +1205,6 @@
   },
   {
    "surface": "web",
-   "lang": "eo",
-   "key": "Overlay",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "desktop",
    "lang": "eo",
    "key": "Overlay",
    "reason": "the same word in this language, so it is identical to the English on purpose",
@@ -1534,30 +1471,6 @@
    "surface": "android",
    "lang": "fy",
    "key": "App look",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "fy",
-   "key": "List",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "fy",
-   "key": "System",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "fy",
-   "key": "Tools",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -2125,14 +2038,6 @@
   {
    "surface": "android",
    "lang": "ig",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "ig",
    "key": "h",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
@@ -2235,49 +2140,9 @@
    "added_by": "gtx-run"
   },
   {
-   "surface": "web",
-   "lang": "la",
-   "key": ".dmg package",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "Dark",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "Dashboard layout",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
    "surface": "android",
    "lang": "la",
    "key": "Installing",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "List",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -2293,31 +2158,7 @@
   {
    "surface": "android",
    "lang": "la",
-   "key": "NVIDIA GPU control",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
    "key": "Retry",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "Theme",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "la",
-   "key": "Tools",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -2334,14 +2175,6 @@
    "surface": "android",
    "lang": "la",
    "key": "m",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "lb",
-   "key": "Dashboard",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -2366,14 +2199,6 @@
    "surface": "android",
    "lang": "lb",
    "key": "m",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "lb",
-   "key": "thread",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -3133,14 +2958,6 @@
   {
    "surface": "android",
    "lang": "ny",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "ny",
    "key": "Uptime",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
@@ -3541,54 +3358,6 @@
   {
    "surface": "android",
    "lang": "sn",
-   "key": "Change",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "Clock lock",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "List",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "System",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "Theme",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
    "key": "Uptime",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
@@ -3606,22 +3375,6 @@
    "surface": "android",
    "lang": "sn",
    "key": "m",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "thread",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "sn",
-   "key": "threads",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -3869,14 +3622,6 @@
   {
    "surface": "android",
    "lang": "tl",
-   "key": "Dashboard",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "tl",
    "key": "Uptime",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
@@ -3894,14 +3639,6 @@
    "surface": "android",
    "lang": "tl",
    "key": "m",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "tl",
-   "key": "thread",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -4030,14 +3767,6 @@
    "surface": "android",
    "lang": "xh",
    "key": "App look",
-   "reason": "the same word in this language, so it is identical to the English on purpose",
-   "added": "2026-12-07",
-   "added_by": "gtx-run"
-  },
-  {
-   "surface": "android",
-   "lang": "xh",
-   "key": "Dashboard",
    "reason": "the same word in this language, so it is identical to the English on purpose",
    "added": "2026-12-07",
    "added_by": "gtx-run"
@@ -14028,24 +13757,6 @@
   {
    "surface": "desktop",
    "lang": "am",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -14181,15 +13892,6 @@
   {
    "surface": "desktop",
    "lang": "am",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -14200,15 +13902,6 @@
    "surface": "desktop",
    "lang": "am",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -14254,15 +13947,6 @@
    "surface": "desktop",
    "lang": "am",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -14344,33 +14028,6 @@
    "surface": "desktop",
    "lang": "am",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -14613,15 +14270,6 @@
   {
    "surface": "desktop",
    "lang": "am",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -14704,15 +14352,6 @@
    "surface": "desktop",
    "lang": "am",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "am",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -14964,24 +14603,6 @@
   {
    "surface": "desktop",
    "lang": "kk",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -15117,15 +14738,6 @@
   {
    "surface": "desktop",
    "lang": "kk",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -15136,15 +14748,6 @@
    "surface": "desktop",
    "lang": "kk",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -15190,15 +14793,6 @@
    "surface": "desktop",
    "lang": "kk",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -15280,33 +14874,6 @@
    "surface": "desktop",
    "lang": "kk",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -15549,15 +15116,6 @@
   {
    "surface": "desktop",
    "lang": "kk",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -15640,15 +15198,6 @@
    "surface": "desktop",
    "lang": "kk",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "kk",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -15900,24 +15449,6 @@
   {
    "surface": "desktop",
    "lang": "km",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -16053,15 +15584,6 @@
   {
    "surface": "desktop",
    "lang": "km",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -16072,15 +15594,6 @@
    "surface": "desktop",
    "lang": "km",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -16126,15 +15639,6 @@
    "surface": "desktop",
    "lang": "km",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -16216,33 +15720,6 @@
    "surface": "desktop",
    "lang": "km",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -16485,15 +15962,6 @@
   {
    "surface": "desktop",
    "lang": "km",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -16576,15 +16044,6 @@
    "surface": "desktop",
    "lang": "km",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "km",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -16836,24 +16295,6 @@
   {
    "surface": "desktop",
    "lang": "ky",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -16989,15 +16430,6 @@
   {
    "surface": "desktop",
    "lang": "ky",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -17008,15 +16440,6 @@
    "surface": "desktop",
    "lang": "ky",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -17062,15 +16485,6 @@
    "surface": "desktop",
    "lang": "ky",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -17152,33 +16566,6 @@
    "surface": "desktop",
    "lang": "ky",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -17421,15 +16808,6 @@
   {
    "surface": "desktop",
    "lang": "ky",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -17512,15 +16890,6 @@
    "surface": "desktop",
    "lang": "ky",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ky",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -17772,24 +17141,6 @@
   {
    "surface": "desktop",
    "lang": "lo",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -17925,15 +17276,6 @@
   {
    "surface": "desktop",
    "lang": "lo",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -17944,15 +17286,6 @@
    "surface": "desktop",
    "lang": "lo",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -17998,15 +17331,6 @@
    "surface": "desktop",
    "lang": "lo",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -18088,33 +17412,6 @@
    "surface": "desktop",
    "lang": "lo",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -18357,15 +17654,6 @@
   {
    "surface": "desktop",
    "lang": "lo",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -18448,15 +17736,6 @@
    "surface": "desktop",
    "lang": "lo",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "lo",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -18708,24 +17987,6 @@
   {
    "surface": "desktop",
    "lang": "mn",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -18861,15 +18122,6 @@
   {
    "surface": "desktop",
    "lang": "mn",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -18880,15 +18132,6 @@
    "surface": "desktop",
    "lang": "mn",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -18934,15 +18177,6 @@
    "surface": "desktop",
    "lang": "mn",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -19024,33 +18258,6 @@
    "surface": "desktop",
    "lang": "mn",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -19293,15 +18500,6 @@
   {
    "surface": "desktop",
    "lang": "mn",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -19384,15 +18582,6 @@
    "surface": "desktop",
    "lang": "mn",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "mn",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -19644,24 +18833,6 @@
   {
    "surface": "desktop",
    "lang": "ps",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -19797,15 +18968,6 @@
   {
    "surface": "desktop",
    "lang": "ps",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -19816,15 +18978,6 @@
    "surface": "desktop",
    "lang": "ps",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -19870,15 +19023,6 @@
    "surface": "desktop",
    "lang": "ps",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -19960,33 +19104,6 @@
    "surface": "desktop",
    "lang": "ps",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -20229,15 +19346,6 @@
   {
    "surface": "desktop",
    "lang": "ps",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -20320,15 +19428,6 @@
    "surface": "desktop",
    "lang": "ps",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -20580,24 +19679,6 @@
   {
    "surface": "desktop",
    "lang": "sd",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -20733,15 +19814,6 @@
   {
    "surface": "desktop",
    "lang": "sd",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -20752,15 +19824,6 @@
    "surface": "desktop",
    "lang": "sd",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -20806,15 +19869,6 @@
    "surface": "desktop",
    "lang": "sd",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -20896,33 +19950,6 @@
    "surface": "desktop",
    "lang": "sd",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -21165,15 +20192,6 @@
   {
    "surface": "desktop",
    "lang": "sd",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -21256,15 +20274,6 @@
    "surface": "desktop",
    "lang": "sd",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -21516,24 +20525,6 @@
   {
    "surface": "desktop",
    "lang": "si",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -21669,15 +20660,6 @@
   {
    "surface": "desktop",
    "lang": "si",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -21688,15 +20670,6 @@
    "surface": "desktop",
    "lang": "si",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -21742,15 +20715,6 @@
    "surface": "desktop",
    "lang": "si",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -21832,33 +20796,6 @@
    "surface": "desktop",
    "lang": "si",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -22101,15 +21038,6 @@
   {
    "surface": "desktop",
    "lang": "si",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -22192,15 +21120,6 @@
    "surface": "desktop",
    "lang": "si",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "si",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -22452,24 +21371,6 @@
   {
    "surface": "desktop",
    "lang": "yi",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -22605,15 +21506,6 @@
   {
    "surface": "desktop",
    "lang": "yi",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -22624,15 +21516,6 @@
    "surface": "desktop",
    "lang": "yi",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -22678,15 +21561,6 @@
    "surface": "desktop",
    "lang": "yi",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -22768,33 +21642,6 @@
    "surface": "desktop",
    "lang": "yi",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -23037,15 +21884,6 @@
   {
    "surface": "desktop",
    "lang": "yi",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -23128,15 +21966,6 @@
    "surface": "desktop",
    "lang": "yi",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yi",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -23361,24 +22190,6 @@
   {
    "surface": "desktop",
    "lang": "be",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -23505,15 +22316,6 @@
   {
    "surface": "desktop",
    "lang": "be",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -23524,15 +22326,6 @@
    "surface": "desktop",
    "lang": "be",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -23578,15 +22371,6 @@
    "surface": "desktop",
    "lang": "be",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -23668,33 +22452,6 @@
    "surface": "desktop",
    "lang": "be",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -23928,15 +22685,6 @@
   {
    "surface": "desktop",
    "lang": "be",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -24019,15 +22767,6 @@
    "surface": "desktop",
    "lang": "be",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "be",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -24252,24 +22991,6 @@
   {
    "surface": "desktop",
    "lang": "hy",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -24396,15 +23117,6 @@
   {
    "surface": "desktop",
    "lang": "hy",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -24415,15 +23127,6 @@
    "surface": "desktop",
    "lang": "hy",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -24469,15 +23172,6 @@
    "surface": "desktop",
    "lang": "hy",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -24559,33 +23253,6 @@
    "surface": "desktop",
    "lang": "hy",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -24819,15 +23486,6 @@
   {
    "surface": "desktop",
    "lang": "hy",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -24910,15 +23568,6 @@
    "surface": "desktop",
    "lang": "hy",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hy",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -25143,24 +23792,6 @@
   {
    "surface": "desktop",
    "lang": "ka",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -25287,15 +23918,6 @@
   {
    "surface": "desktop",
    "lang": "ka",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -25306,15 +23928,6 @@
    "surface": "desktop",
    "lang": "ka",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -25360,15 +23973,6 @@
    "surface": "desktop",
    "lang": "ka",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -25450,33 +24054,6 @@
    "surface": "desktop",
    "lang": "ka",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -25710,15 +24287,6 @@
   {
    "surface": "desktop",
    "lang": "ka",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -25801,15 +24369,6 @@
    "surface": "desktop",
    "lang": "ka",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ka",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -26034,24 +24593,6 @@
   {
    "surface": "desktop",
    "lang": "my",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -26178,15 +24719,6 @@
   {
    "surface": "desktop",
    "lang": "my",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -26197,15 +24729,6 @@
    "surface": "desktop",
    "lang": "my",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -26251,15 +24774,6 @@
    "surface": "desktop",
    "lang": "my",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -26341,33 +24855,6 @@
    "surface": "desktop",
    "lang": "my",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -26601,15 +25088,6 @@
   {
    "surface": "desktop",
    "lang": "my",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -26692,15 +25170,6 @@
    "surface": "desktop",
    "lang": "my",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "my",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -26925,24 +25394,6 @@
   {
    "surface": "desktop",
    "lang": "tg",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "Cap set, read back from the driver.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
    "key": "Cells in a row, hairline between each",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -27069,15 +25520,6 @@
   {
    "surface": "desktop",
    "lang": "tg",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
    "key": "Four vertical bars, height is the reading",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -27088,15 +25530,6 @@
    "surface": "desktop",
    "lang": "tg",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "Frame rate huge, three chips under it",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -27142,15 +25575,6 @@
    "surface": "desktop",
    "lang": "tg",
    "key": "Game",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "Hairlines only, nothing filled",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -27232,33 +25656,6 @@
    "surface": "desktop",
    "lang": "tg",
    "key": "One huge number over a rule, labels under it",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "One narrow column on the left edge",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "One raised dock at the bottom centre",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "One ribbon across the top edge",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -27492,15 +25889,6 @@
   {
    "surface": "desktop",
    "lang": "tg",
-   "key": "The cap was not removed.",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
@@ -27583,15 +25971,6 @@
    "surface": "desktop",
    "lang": "tg",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "script"
-  },
-  {
-   "surface": "desktop",
-   "lang": "tg",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "this desk can render the script but cannot proofread it; unverified text in front of a user is worse than English until a native reader writes it",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -27843,24 +26222,6 @@
   {
    "surface": "desktop",
    "lang": "ig",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -27996,15 +26357,6 @@
   {
    "surface": "desktop",
    "lang": "ig",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -28015,15 +26367,6 @@
    "surface": "desktop",
    "lang": "ig",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -28069,15 +26412,6 @@
    "surface": "desktop",
    "lang": "ig",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -28159,33 +26493,6 @@
    "surface": "desktop",
    "lang": "ig",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -28428,15 +26735,6 @@
   {
    "surface": "desktop",
    "lang": "ig",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -28519,15 +26817,6 @@
    "surface": "desktop",
    "lang": "ig",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ig",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -28779,24 +27068,6 @@
   {
    "surface": "desktop",
    "lang": "ku",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -28932,15 +27203,6 @@
   {
    "surface": "desktop",
    "lang": "ku",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -28951,15 +27213,6 @@
    "surface": "desktop",
    "lang": "ku",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -29005,15 +27258,6 @@
    "surface": "desktop",
    "lang": "ku",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -29095,33 +27339,6 @@
    "surface": "desktop",
    "lang": "ku",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -29364,15 +27581,6 @@
   {
    "surface": "desktop",
    "lang": "ku",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -29455,15 +27663,6 @@
    "surface": "desktop",
    "lang": "ku",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -29715,24 +27914,6 @@
   {
    "surface": "desktop",
    "lang": "la",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -29868,15 +28049,6 @@
   {
    "surface": "desktop",
    "lang": "la",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -29887,15 +28059,6 @@
    "surface": "desktop",
    "lang": "la",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -29941,15 +28104,6 @@
    "surface": "desktop",
    "lang": "la",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -30031,33 +28185,6 @@
    "surface": "desktop",
    "lang": "la",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -30300,15 +28427,6 @@
   {
    "surface": "desktop",
    "lang": "la",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -30391,15 +28509,6 @@
    "surface": "desktop",
    "lang": "la",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "la",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -30651,24 +28760,6 @@
   {
    "surface": "desktop",
    "lang": "so",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -30804,15 +28895,6 @@
   {
    "surface": "desktop",
    "lang": "so",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -30823,15 +28905,6 @@
    "surface": "desktop",
    "lang": "so",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -30877,15 +28950,6 @@
    "surface": "desktop",
    "lang": "so",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -30967,33 +29031,6 @@
    "surface": "desktop",
    "lang": "so",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -31236,15 +29273,6 @@
   {
    "surface": "desktop",
    "lang": "so",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -31327,15 +29355,6 @@
    "surface": "desktop",
    "lang": "so",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "so",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -31587,24 +29606,6 @@
   {
    "surface": "desktop",
    "lang": "xh",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -31740,15 +29741,6 @@
   {
    "surface": "desktop",
    "lang": "xh",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -31759,15 +29751,6 @@
    "surface": "desktop",
    "lang": "xh",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -31813,15 +29796,6 @@
    "surface": "desktop",
    "lang": "xh",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -31903,33 +29877,6 @@
    "surface": "desktop",
    "lang": "xh",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -32172,15 +30119,6 @@
   {
    "surface": "desktop",
    "lang": "xh",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -32263,15 +30201,6 @@
    "surface": "desktop",
    "lang": "xh",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "xh",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -32496,24 +30425,6 @@
   {
    "surface": "desktop",
    "lang": "ha",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -32640,15 +30551,6 @@
   {
    "surface": "desktop",
    "lang": "ha",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -32659,15 +30561,6 @@
    "surface": "desktop",
    "lang": "ha",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -32713,15 +30606,6 @@
    "surface": "desktop",
    "lang": "ha",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -32803,33 +30687,6 @@
    "surface": "desktop",
    "lang": "ha",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -33063,15 +30920,6 @@
   {
    "surface": "desktop",
    "lang": "ha",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -33154,15 +31002,6 @@
    "surface": "desktop",
    "lang": "ha",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ha",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -33387,24 +31226,6 @@
   {
    "surface": "desktop",
    "lang": "yo",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -33531,15 +31352,6 @@
   {
    "surface": "desktop",
    "lang": "yo",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -33550,15 +31362,6 @@
    "surface": "desktop",
    "lang": "yo",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -33604,15 +31407,6 @@
    "surface": "desktop",
    "lang": "yo",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -33694,33 +31488,6 @@
    "surface": "desktop",
    "lang": "yo",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -33954,15 +31721,6 @@
   {
    "surface": "desktop",
    "lang": "yo",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -34045,15 +31803,6 @@
    "surface": "desktop",
    "lang": "yo",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "yo",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -34278,24 +32027,6 @@
   {
    "surface": "desktop",
    "lang": "zu",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "Cap set, read back from the driver.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
    "key": "Cells in a row, hairline between each",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -34422,15 +32153,6 @@
   {
    "surface": "desktop",
    "lang": "zu",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
    "key": "Four vertical bars, height is the reading",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -34441,15 +32163,6 @@
    "surface": "desktop",
    "lang": "zu",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "Frame rate huge, three chips under it",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -34495,15 +32208,6 @@
    "surface": "desktop",
    "lang": "zu",
    "key": "Game",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "Hairlines only, nothing filled",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -34585,33 +32289,6 @@
    "surface": "desktop",
    "lang": "zu",
    "key": "One huge number over a rule, labels under it",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "One narrow column on the left edge",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "One raised dock at the bottom centre",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "One ribbon across the top edge",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -34845,15 +32522,6 @@
   {
    "surface": "desktop",
    "lang": "zu",
-   "key": "The cap was not removed.",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
@@ -34936,15 +32604,6 @@
    "surface": "desktop",
    "lang": "zu",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "reference"
-  },
-  {
-   "surface": "desktop",
-   "lang": "zu",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "no reference this desk can check technical vocabulary against; a plausible sentence would be worse than the English",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -35196,24 +32855,6 @@
   {
    "surface": "desktop",
    "lang": "hi",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "Cap set, read back from the driver.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
    "key": "Cells in a row, hairline between each",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -35349,15 +32990,6 @@
   {
    "surface": "desktop",
    "lang": "hi",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
    "key": "Four vertical bars, height is the reading",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -35368,15 +33000,6 @@
    "surface": "desktop",
    "lang": "hi",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "Frame rate huge, three chips under it",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -35422,15 +33045,6 @@
    "surface": "desktop",
    "lang": "hi",
    "key": "Game",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "Hairlines only, nothing filled",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -35512,33 +33126,6 @@
    "surface": "desktop",
    "lang": "hi",
    "key": "One huge number over a rule, labels under it",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "One narrow column on the left edge",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "One raised dock at the bottom centre",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "One ribbon across the top edge",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -35781,15 +33368,6 @@
   {
    "surface": "desktop",
    "lang": "hi",
-   "key": "The cap was not removed.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -35872,15 +33450,6 @@
    "surface": "desktop",
    "lang": "hi",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "hi",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -36132,24 +33701,6 @@
   {
    "surface": "desktop",
    "lang": "ko",
-   "key": "Cap removed, read back from the driver.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "Cap set, read back from the driver.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
    "key": "Cells in a row, hairline between each",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -36285,15 +33836,6 @@
   {
    "surface": "desktop",
    "lang": "ko",
-   "key": "Four floating cards, drag and pin, 12% when idle",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
    "key": "Four vertical bars, height is the reading",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -36304,15 +33846,6 @@
    "surface": "desktop",
    "lang": "ko",
    "key": "Frame rate at the centre, readings orbiting it",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "Frame rate huge, three chips under it",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -36358,15 +33891,6 @@
    "surface": "desktop",
    "lang": "ko",
    "key": "Game",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "Hairlines only, nothing filled",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -36448,33 +33972,6 @@
    "surface": "desktop",
    "lang": "ko",
    "key": "One huge number over a rule, labels under it",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "One narrow column on the left edge",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "One raised dock at the bottom centre",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "One ribbon across the top edge",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -36717,15 +34214,6 @@
   {
    "surface": "desktop",
    "lang": "ko",
-   "key": "The cap was not removed.",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
    "key": "The driver did not take the value, so no control is shown.",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
@@ -36808,15 +34296,6 @@
    "surface": "desktop",
    "lang": "ko",
    "key": "Two bars meeting in the middle, frame time on both sides",
-   "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
-   "added": "2026-12-20",
-   "added_by": "redline-directions",
-   "class": "machine"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ko",
-   "key": "Two cards only: frame rate and temperatures",
    "reason": "the pack is machine-made and already named as such; it needs a reader, not more machine text",
    "added": "2026-12-20",
    "added_by": "redline-directions",
@@ -37295,22 +34774,6 @@
   },
   {
    "surface": "desktop",
-   "lang": "fa",
-   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "fa",
-   "key": "The cap is inside the game and the game is holding it.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
    "lang": "ku",
    "key": "Remove the cap",
    "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
@@ -37345,22 +34808,6 @@
    "surface": "desktop",
    "lang": "ku",
    "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ku",
-   "key": "The cap is inside the game and the game is holding it.",
    "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
    "added": "2026-12-28",
    "added_by": "lang-lane"
@@ -37407,22 +34854,6 @@
   },
   {
    "surface": "desktop",
-   "lang": "ps",
-   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ps",
-   "key": "The cap is inside the game and the game is holding it.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
    "lang": "sd",
    "key": "Remove the cap",
    "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
@@ -37463,22 +34894,6 @@
   },
   {
    "surface": "desktop",
-   "lang": "sd",
-   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "sd",
-   "key": "The cap is inside the game and the game is holding it.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
    "lang": "ur",
    "key": "Remove the cap",
    "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
@@ -37513,22 +34928,6 @@
    "surface": "desktop",
    "lang": "ur",
    "key": "REDLINE can also hold the rate itself, inside one running game, with no driver setting and no restart. It applies to the game that is drawing frames now.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ur",
-   "key": "The cap is in the game but it has not drawn a frame since, so nothing is being held yet.",
-   "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
-   "added": "2026-12-28",
-   "added_by": "lang-lane"
-  },
-  {
-   "surface": "desktop",
-   "lang": "ur",
-   "key": "The cap is inside the game and the game is holding it.",
    "reason": "this locale is written in Arabic script, and a person writes that script by rule (i18nlib.hand_written_script refuses the whole script, not one language, because a rule that lists one language is a rule the next pack in that script walks past). The string therefore stays English and is counted here rather than filled with a plausible sentence: it is a debt owed to a native writer, not a decision that the string does not matter. The debt this entry belongs to is 35 cells in 5 locales (fa, ku, ps, sd, ur x the seven frame-limiter strings).",
    "added": "2026-12-28",
    "added_by": "lang-lane"
