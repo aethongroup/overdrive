@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Fail a release build before it starts when the account's Actions minutes are nearly gone.
+"""Report the Actions minutes a release build would spend, and refuse only when the number says so.
 
 Public repositories get unlimited minutes; private ones are metered, and Windows runners bill double while macOS
 bills ten times. The account has no card, so when the allowance runs out the builds stop - silently, which is the
 worst failure we have, because nobody notices until a release does not happen.
+
+A METER NEVER GATES A BUILD ON ITS OWN BLINDNESS. Two things follow, and both were measured the hard way:
+  - on a PUBLIC repository there is nothing to meter. Standard runners are free there, so a number invented from a
+    private-repo allowance would refuse a release for spending something it is not spending. This repository has
+    been public since 2026-12-29; before that it was private, and on 2026-12-24 runs 51592480692 and 51594520644
+    died at this job with GitHub's own sentence about payments while every leg was skipped - which is why REDLINE
+    shipped Windows-only for nine days.
+  - a number that cannot be read is NOT a refusal. It is printed as "not measured" and the build proceeds, because
+    a build that refuses to run because it cannot afford to measure itself is worse than a build with no meter.
 
 There is no billing endpoint this token can read (that needs the "user" scope), so the number is worked out from the
 workflow runs themselves: every job's wall clock, multiplied by its runner's factor. Only runs created after the
@@ -70,6 +79,20 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
+    # WHICH QUESTION IS THIS REPOSITORY'S. Public: free standard runners, so no meter applies. A visibility we
+    # cannot read is not evidence of a private repository - it is evidence of nothing, and it says so.
+    try:
+        visibility = gh("/repos/%s" % repo()).get("private")
+    except SystemExit as e:
+        print("::warning::cannot read whether %s is public (%s), so this run's minutes are not measured; the build "
+              "proceeds, because a meter that cannot read its own subject must not refuse the build" % (repo(), e))
+        return 0
+    if visibility is False:
+        print("minutes: %s is public, so standard-runner minutes are not metered here and there is nothing to spend"
+              % repo())
+        print("  the 2000-minute allowance and its floor apply to private repositories only; nothing was checked")
+        return 0
+
     if not os.path.exists(STARTED):
         print("minutes: no billing-started.json, so no metered runs are known; treating usage as 0")
         start = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -79,12 +102,10 @@ def main():
     try:
         used, per_os, runs = minutes_since(start)
     except SystemExit as e:
-        # Not being able to read the number is itself information: a release refuses to run blind, an ordinary
-        # iteration build says so out loud and carries on, because it is not the build that spends the month.
-        if args.check:
-            print("::error::cannot read the Actions minutes (%s), so this release is refused rather than run blind" % e)
-            return 1
-        print("::warning::cannot read the Actions minutes (%s); this is an iteration build, so it continues" % e)
+        # Not being able to read the number is itself information, and it is not a refusal: this job used to fail a
+        # release it could not measure, so a broken meter read as a budget verdict. It says so and the build runs.
+        print("::warning::cannot read the Actions minutes (%s), so this run's spend is NOT MEASURED; the build "
+              "proceeds" % e)
         return 0
     remaining = ALLOWANCE - used
     print("actions minutes: %.1f used across %d run(s) since %s, %.1f of %d left"
