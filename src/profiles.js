@@ -17,10 +17,26 @@ const BUILTINS = 2;
 const file = (dir) => path.join(dir, 'profiles.json');
 const builtinMark = (dir) => path.join(dir, 'profiles-builtins.json');
 const POWER_PLANS = ['balanced', 'saver', 'performance'];
-const isProfile = (x) => x && typeof x === 'object' && typeof x.id === 'string' && x.id !== '' && typeof x.name === 'string' && x.name.trim() !== '';
+// A profile name is a label in a list, not markup and not a paragraph. It is cleaned where it is STORED and where it is
+// LOADED, because the editor is not the only way in: profiles.json is a plain file a person can edit, and a name in it
+// would otherwise reach the list, the tray and the log untouched. The page escapes what it draws, and that stays the
+// last line of defence - this is the first one. Angle brackets and control characters cannot be part of a label, and a
+// name of nothing but those is not a name.
+const cleanName = (raw) => String(raw == null ? '' : raw)
+  .replace(/[\u0000-\u001f\u007f]/g, ' ')
+  .replace(/[<>]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, 40);
+const isProfile = (x) => x && typeof x === 'object' && typeof x.id === 'string' && x.id !== '' && typeof x.name === 'string' && cleanName(x.name) !== '';
 function load(dir) {
   let list;
-  try { const a = JSON.parse(fs.readFileSync(file(dir), 'utf8')); list = Array.isArray(a) ? a.filter(isProfile) : DEFAULTS.slice(); } catch { return DEFAULTS.slice(); }
+  try {
+    const a = JSON.parse(fs.readFileSync(file(dir), 'utf8'));
+    // Cleaned on the way in as well: a hand-edited file must not be able to put a tag in the list, and a name that
+    // cleans to nothing falls back to its id so the profile is still reachable and still says something.
+    list = Array.isArray(a) ? a.filter(isProfile).map((x) => ({ ...x, name: cleanName(x.name) || x.id })) : DEFAULTS.slice();
+  } catch { return DEFAULTS.slice(); }
   // A built-in profile added after this file was written is not in it. Add the missing ones once and record it, so a
   // profile that ships with the app also exists on an install older than it - and a built-in somebody deleted on
   // purpose stays deleted, because the record says this has already happened.
@@ -43,7 +59,7 @@ function makeId(name) {
   return slug || 'p-' + Date.now().toString(36);
 }
 function upsert(dir, p) {
-  const name = p && typeof p.name === 'string' ? p.name.trim().slice(0, 40) : '';
+  const name = p && typeof p.name === 'string' ? cleanName(p.name) : '';
   if (!name) return load(dir); // a profile without a name is rejected instead of being saved as "undefined"
   const id = typeof p.id === 'string' && p.id !== '' && p.id !== '-' ? p.id.slice(0, 60) : makeId(name);
   const list = load(dir); const i = list.findIndex((x) => x.id === id);

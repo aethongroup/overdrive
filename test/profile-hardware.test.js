@@ -6,7 +6,10 @@ const assert = require('assert');
 const fs = require('fs'), os = require('os'), path = require('path');
 const profiles = require('../src/profiles');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'redline-profile-hw-'));
-const one = (p) => profiles.upsert(dir, p).find((x) => x.name === p.name);
+// The store cleans a name on the way in, so the lookup uses the cleaned form: finding by the raw input would fail on
+// exactly the case this test exists for.
+const cleaned = (n) => String(n).replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+const one = (p) => profiles.upsert(dir, p).find((x) => x.name === cleaned(p.name));
 
 const ok = one({ name: 'Locked', powerLimitW: '250.4', clockLock: { min: '1200', max: '1800' } });
 assert.strictEqual(ok.powerLimitW, 250, 'watts are rounded to a whole number');
@@ -28,4 +31,18 @@ const reloaded = profiles.load(dir).find((x) => x.id === ok.id);
 assert.strictEqual(reloaded.powerLimitW, 250, 'the watts survive a reload');
 assert.deepStrictEqual(reloaded.clockLock, { min: 1200, max: 1800 }, 'the lock survives a reload');
 
-console.log('PASS profile hardware: watts rounded, a bad clock range dropped, both survive a reload');
+// A profile name is a label. The editor is not the only way into profiles.json, so the store cleans the name on the
+// way in AND on the way out; escaping at draw time stays the last line of defence, not the only one.
+const markup = one({ name: '<img src=x onerror="window.__xss=1">' });
+assert(!/[<>]/.test(markup.name), 'a name cannot carry markup: ' + markup.name);
+assert(/img src=x/.test(markup.name), 'the rest of the name is kept rather than the profile being renamed to nothing');
+const handEdited = path.join(dir, 'profiles.json');
+const written = JSON.parse(fs.readFileSync(handEdited, 'utf8'));
+written.push({ id: 'hand', name: '<script>alert(1)</script>', powerPlan: 'balanced', gpuPowerPct: 100 });
+fs.writeFileSync(handEdited, JSON.stringify(written));
+const fromFile = profiles.load(dir).find((x) => x.id === 'hand');
+assert(fromFile, 'a hand-written profile still loads');
+assert(!/[<>]/.test(fromFile.name), 'a hand-edited file cannot put a tag in the list: ' + fromFile.name);
+assert.strictEqual(fromFile.name, 'script alert(1) /script');
+
+console.log('PASS profile hardware: watts rounded, a bad clock range dropped, both survive a reload, and a name cannot carry markup');
