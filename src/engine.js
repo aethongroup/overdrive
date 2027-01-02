@@ -166,7 +166,10 @@ async function capabilities() {
   caps.perGameFps = !!presentMonPath();
   // Honest: the NVIDIA driver tool cannot set fan speed; AMD/Intel need vendor SDKs. Reported as unsupported.
   caps.notes = ['GPU fan curve control is not available through the NVIDIA driver tool; fans stay on the driver curve.',
-    'Power limit and clock lock need an NVIDIA GPU and administrator rights.'];
+    'Power limit and clock lock need an NVIDIA GPU and administrator rights.',
+    // Named rather than left as an empty space: these are the controls people expect from Afterburner and the reason
+    // REDLINE does not have them is a licence, not an oversight.
+    'GPU voltage, the voltage/frequency curve and OC Scanner need the NVIDIA NVAPI SDK, which is not free to redistribute, so REDLINE does not offer them.'];
   return caps;
 }
 
@@ -181,7 +184,15 @@ async function setGpuPowerLimit(watts, opts = {}) {
   if (opts.clamp && minW != null && maxW != null) w = clamp(w, minW, maxW);
   if ((minW != null && w < minW) || (maxW != null && w > maxW)) return { ok: false, error: `Allowed range is ${minW}-${maxW} W.` };
   const r = await run('nvidia-smi', ['-pl', String(w)]);
-  return r.ok ? { ok: true, applied: w } : { ok: false, error: r.err || r.out };
+  if (!r.ok) return { ok: false, error: r.err || r.out };
+  // The exit code says the request was sent, not that the card took it. Read it back and report what the card holds,
+  // the same way the frame cap does; a value the card did not take is a refusal, not a success.
+  const back = await run('nvidia-smi', ['--query-gpu=power.limit', '--format=csv,noheader,nounits']);
+  if (!back.ok) return { ok: false, error: 'the card did not answer when asked what power limit it holds: ' + (back.err || 'no answer') };
+  const held = Number(String(back.out).trim().split(/\r?\n/)[0]);
+  if (!isFinite(held)) return { ok: false, error: 'the card answered with a power limit that is not a number: ' + String(back.out).trim() };
+  if (Math.abs(held - w) > 0.6) return { ok: false, error: `the card accepted ${w} W but reads back ${held} W, so no limit is claimed` };
+  return { ok: true, applied: held, requested: w, readback: held };
 }
 async function resetGpu() {
   const a = await run('nvidia-smi', ['-rgc']);
@@ -193,7 +204,14 @@ async function lockGpuClocks(minMHz, maxMHz) {
   const lo = Math.round(Number(minMHz)), hi = Math.round(Number(maxMHz));
   if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo <= 0 || hi <= 0 || lo > hi) return { ok: false, error: 'Clock range must be positive numbers with min <= max.' };
   const r = await run('nvidia-smi', ['-lgc', `${lo},${hi}`]);
-  return r.ok ? { ok: true } : { ok: false, error: r.err || r.out };
+  if (!r.ok) return { ok: false, error: r.err || r.out };
+  // No query returns the lock itself: -lgc is set-only. Report the clock the card is running at and say plainly that
+  // it is not a readback of the lock, rather than dressing a current clock up as the applied value.
+  const back = await run('nvidia-smi', ['--query-gpu=clocks.gr,clocks.max.graphics', '--format=csv,noheader,nounits']);
+  const parts = back.ok ? String(back.out).trim().split(/\r?\n/)[0].split(',').map((x) => Number(String(x).trim())) : [];
+  return { ok: true, applied: [lo, hi], lockReadback: false,
+    clockNowMHz: isFinite(parts[0]) ? parts[0] : null, clockMaxMHz: isFinite(parts[1]) ? parts[1] : null,
+    note: 'a clock lock is set-only in nvidia-smi: this is the clock the card is running at now, not a readback of the lock' };
 }
 const PLANS = { balanced: '381b4222-f694-41f0-9685-ff5bb260df2e', saver: 'a1841308-3541-4fab-bc81-f71556f20b4a', performance: '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c' };
 async function setPowerPlan(name) {

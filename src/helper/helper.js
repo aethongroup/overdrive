@@ -59,7 +59,17 @@ const OPS = {
       }
       execFile('nvidia-smi', ['-i', '0', '-pl', String(want)], { timeout: 8000, windowsHide: true }, (e2, out) => {
         if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
-        cb({ ok: true, applied: want, limits: lim }, want);
+        // nvidia-smi exits 0 when it SENT the request; a card can clamp it, ignore it, or take it and report something
+        // else. So the answer is what the card says it holds afterwards, not the exit code: read it, compare it, and
+        // refuse to claim a limit the card does not report. Same rule as the frame cap, which reads its value back.
+        execFile('nvidia-smi', ['-i', '0', '--query-gpu=power.limit', '--format=csv,noheader,nounits'], { timeout: 8000, windowsHide: true }, (e3, o3) => {
+          if (e3) return cb({ ok: false, reason: 'the card did not answer when asked what power limit it holds: ' + (e3.message || 'no answer'), requested: want, limits: lim }, null);
+          const held = Number(String(o3).trim().split(/\r?\n/)[0]);
+          if (!isFinite(held)) return cb({ ok: false, reason: 'the card answered with a power limit that is not a number: ' + String(o3).trim(), requested: want, limits: lim }, null);
+          // power.limit is reported to one decimal, so a card that holds exactly what was asked can read 0.1 W off.
+          if (Math.abs(held - want) > 0.6) return cb({ ok: false, reason: `the card accepted ${want} W but reads back ${held} W, so no limit is claimed`, requested: want, readback: held, limits: lim }, null);
+          cb({ ok: true, applied: held, requested: want, readback: held, limits: lim }, held);
+        });
       });
     });
   },
@@ -83,7 +93,16 @@ const OPS = {
       execFile('nvidia-smi', args, { timeout: 8000, windowsHide: true }, (e2, out) => {
         if (e2) return cb({ ok: false, reason: 'driver refused: ' + (String(out).trim() || e2.message) }, null);
         const applied = off ? 'off' : range ? `${range[0]},${range[1]}` : want;
-        cb({ ok: true, applied, limits: lim }, applied);
+        // A lock has no read-back in nvidia-smi: -lgc and -rgc are set-only and no query returns the lock. So this
+        // reports what the card is running at and the range it accepted, and says in the answer that the lock itself
+        // was not read back. A number labelled as the lock would be a claim nobody can check.
+        execFile('nvidia-smi', ['-i', '0', '--query-gpu=clocks.gr,clocks.max.graphics', '--format=csv,noheader,nounits'], { timeout: 8000, windowsHide: true }, (e3, o3) => {
+          const parts = String(o3 || '').trim().split(/\r?\n/)[0].split(',').map((x) => Number(String(x).trim()));
+          const clockNow = isFinite(parts[0]) ? parts[0] : null;
+          const clockMax = isFinite(parts[1]) ? parts[1] : null;
+          cb({ ok: true, applied, limits: lim, lockReadback: false, clockNowMHz: clockNow, clockMaxMHz: clockMax,
+            note: 'a clock lock is set-only in nvidia-smi: this is the clock the card is running at now, not a readback of the lock' }, applied);
+        });
       });
     });
   }

@@ -9,6 +9,8 @@ const path = require('path');
 const realCp = require('child_process');
 
 const calls = { gfx: 0, nv: [] };
+let lastPl = null;          // the last -pl that was written
+let cardRefusesPower = null; // set to a number to make the card hold something other than what was written
 let fsStatsValue = { rx_sec: null, wx_sec: null, tx_sec: null };
 let gfxDelay = 0;
 const fakeSi = {
@@ -25,7 +27,20 @@ const fakeCp = Object.assign({}, realCp, {
   execFile(cmd, args, opts, cb) {
     calls.nv.push([cmd].concat(args));
     if (cmd !== 'nvidia-smi') return cb(new Error('not found'), '', 'not found');
-    if (args[0] && args[0].startsWith('--query-gpu')) return cb(null, 'Fake RTX, 150.00, 320.00, 300.00\n', '');
+    // The fake answers the question it was asked. A stub that returns one CSV line for every --query-gpu cannot tell a
+    // read-back from a range check, and that is exactly how a "write and assume it took" bug passes its own test.
+    if (args[0] === '-pl') { lastPl = Number(args[1]); return cb(null, 'ok', ''); }
+    if (args[0] && args[0].startsWith('--query-gpu')) {
+      const q = String(args[0]);
+      // The card reports what it holds. By default that is whatever was written last, the way a card that takes the
+      // value behaves; cardRefusesPower makes it hold something else, which is the case this test exists for.
+      if (q.includes('power.limit') && !q.includes('power.min_limit')) {
+        const held = cardRefusesPower != null ? cardRefusesPower : (lastPl != null ? lastPl : 150);
+        return cb(null, Number(held).toFixed(2) + '\n', '');
+      }
+      if (q.includes('clocks.gr')) return cb(null, '1200, 2100\n', '');
+      return cb(null, 'Fake RTX, 150.00, 320.00, 300.00\n', '');
+    }
     return cb(null, 'ok', '');
   }
 });
@@ -77,12 +92,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // 5. GPU controls through a fake nvidia-smi (range 150-320 W, default 300 W).
   let r = await e.setGpuPowerLimit(100); assert.strictEqual(r.ok, false); assert(/150-320/.test(r.error));
-  r = await e.setGpuPowerLimit(100, { clamp: true }); assert.deepStrictEqual(r, { ok: true, applied: 150 });
+  r = await e.setGpuPowerLimit(100, { clamp: true }); assert.deepStrictEqual(r, { ok: true, applied: 150, requested: 150, readback: 150 });
   r = await e.setGpuPowerLimit(999, { clamp: true }); assert.strictEqual(r.applied, 320);
+  // The card says it holds something else after a write that exited 0: that is a refusal, not an applied limit.
+  cardRefusesPower = 250;
+  r = await e.setGpuPowerLimit(320); assert.strictEqual(r.ok, false); assert(/accepted 320 W but reads back 250 W/.test(r.error));
+  cardRefusesPower = null;
   r = await e.setGpuPowerLimit(NaN); assert.strictEqual(r.ok, false);
   calls.nv.length = 0; r = await e.lockGpuClocks(2000, 1000); assert.strictEqual(r.ok, false); assert.strictEqual(calls.nv.length, 0, 'invalid range must not reach nvidia-smi');
   r = await e.lockGpuClocks(NaN, 1000); assert.strictEqual(r.ok, false);
-  r = await e.lockGpuClocks(1200, 1800); assert.strictEqual(r.ok, true); assert.deepStrictEqual(calls.nv.pop(), ['nvidia-smi', '-lgc', '1200,1800']);
+  r = await e.lockGpuClocks(1200, 1800); assert.strictEqual(r.ok, true);
+  assert(calls.nv.some((c) => c[1] === '-lgc' && c[2] === '1200,1800'), 'the lock must be written');
+  // A lock has no read-back in nvidia-smi, so the answer says so and reports the clock the card is running at.
+  assert.strictEqual(r.lockReadback, false); assert.strictEqual(r.clockNowMHz, 1200); assert.strictEqual(r.clockMaxMHz, 2100);
+  assert(/not a readback of the lock/.test(r.note));
   calls.nv.length = 0; r = await e.resetGpu(); assert.strictEqual(r.ok, true); assert(calls.nv.some((c) => c[1] === '-pl' && c[2] === '300'));
 
   // 6. CSV quoting keeps columns aligned.

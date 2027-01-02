@@ -99,9 +99,13 @@ if (od.helperState) od.helperState().then((s) => {
     if (!$('lkMsg').dataset.unavailable) $('lkMsg').textContent = t;
   }
 }).catch(() => {});
-$('plSet').onclick = async () => say('plMsg', await od.gpuPower(+$('plW').value), 'Power limit applied.');
+// The card reads the limit back after writing it, so the sentence can name the number the card holds rather than the
+// number that was typed. A write the card did not take comes back ok:false and the helper's own sentence is shown.
+$('plSet').onclick = async () => { const r = await od.gpuPower(+$('plW').value); say('plMsg', r, TF('Power limit applied and read back from the card: %s W.', r.applied)); };
 $('plReset').onclick = async () => say('plMsg', await od.gpuReset(), 'GPU reset to defaults.');
-$('lkSet').onclick = async () => say('lkMsg', await od.gpuLock(+$('lkMin').value, +$('lkMax').value), 'Clocks locked.');
+// A clock lock has no read-back in nvidia-smi, so this does not say "locked": it says what the card is running at and
+// that the lock itself was not read back.
+$('lkSet').onclick = async () => { const r = await od.gpuLock(+$('lkMin').value, +$('lkMax').value); say('lkMsg', r, TF('The card accepted the clock range; it is running at %s MHz now, which is not a readback of the lock.', r.clockNowMHz == null ? '?' : r.clockNowMHz)); };
 
 // The frame limiter card. One button, one run of the separate driver program, and only the numbers that program
 // reports: the value the driver held, what it held before, what it was put back to, and the frame rate that was read
