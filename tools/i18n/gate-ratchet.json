@@ -1,0 +1,6 @@
+{
+  "_note": "THE SUITE'S RATCHET ON THE I18N GATE. gate-note.mjs fails `npm run test:offline` when the gate's cell count RISES above `cells`, and only then: equal or lower prints and passes. When the count goes down, this number goes down in the same commit - never up. Measured on the tree named here, with `python3 tools/i18n/gate.py --json | jq '.cells|length'`.",
+  "cells": 5036,
+  "tree": "9b71f3da83f19cd922d820423a52b5d370a9d80e",
+  "measured": "2027-01-02"
+}

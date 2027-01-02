@@ -32,11 +32,27 @@ try { cells = (JSON.parse(out).cells || []).length; } catch { cells = null; }
 const baseline = (() => {
   try { return JSON.parse(readFileSync(path.join(repo, 'tools/i18n/baseline.json'), 'utf8')); } catch { return {}; }
 })();
+/* THE RATCHET, and it is the whole reason this file exists rather than a line of documentation: the count may stay
+ * where it is or go down, and it may not go up. A gate that only prints is a number nobody acts on; a gate that fails
+ * on the pre-existing 5036 blocks every release until the debt is paid. This fails on NEW debt only. */
+const ratchet = (() => {
+  try { return JSON.parse(readFileSync(path.join(repo, 'tools/i18n/gate-ratchet.json'), 'utf8')); } catch { return null; }
+})();
+const recorded = ratchet && Number.isFinite(ratchet.cells) ? ratchet.cells : null;
+const where = recorded === null ? '' : ' (recorded ' + recorded + ' at ' + (ratchet.tree || 'an unnamed tree') + ')';
 if (cells === null) {
   console.log('i18n gate: COULD-NOT-RUN here - the gate did not answer, so this suite says nothing about translations. Run: npm run test:i18n');
-} else if (cells === 0) {
-  console.log('i18n gate: 0 cells failing (exceptions_total ' + (baseline.exceptions_total ?? 'unread') + ')');
+} else if (recorded === null) {
+  console.log('i18n gate: ' + cells + ' cells failing, and tools/i18n/gate-ratchet.json could not be read, so whether this ' +
+    'is more than the recorded debt was NOT measured - that is a finding, not a pass. Verdict: npm run test:i18n');
+  process.exit(1);
+} else if (cells > recorded) {
+  console.log('i18n gate: FAIL - the gate now reports ' + cells + ' cells and the ratchet records ' + recorded + where +
+    '. This suite refuses NEW translation debt: translate the new cells, or move an entry into the allowed list with a ' +
+    'reason, in the same commit that adds them. A count that goes down lowers the recorded number in the same commit.');
+  process.exit(1);
 } else {
-  console.log('i18n gate: ' + cells + ' cells failing (exceptions_total ' + (baseline.exceptions_total ?? 'unread') + ') - ' +
-    'NOT covered by this suite, because build.yml runs it and a failing gate would block every release. Verdict: npm run test:i18n');
+  const moved = cells < recorded ? ' - BELOW the recorded ' + recorded + ': lower tools/i18n/gate-ratchet.json to ' + cells + ' in this commit' : '';
+  console.log('i18n gate: ' + cells + ' cells failing' + where + ' (exceptions_total ' +
+    (baseline.exceptions_total ?? 'unread') + ')' + moved);
 }
